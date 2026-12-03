@@ -2,6 +2,11 @@
 
 Where things stand, for the next Claude session.
 
+## Start here: run this from a LOCAL session
+The stills work needs the **built-in browser in Emma's Claude desktop app** (the `Claude_Browser` tools) and her **Downloads folder**. A cloud session (claude.ai/code, or "cloud" in the app) has neither: its browser and Desktop Commander run inside the cloud container, and the 299 batch-2 frames exist only in the desktop app browser's IndexedDB. A cloud session tried on 3 Dec 2026, couldn't reach them and stopped there, at Emma's choice. Start the next attempt from a **local** Claude Code session in the desktop app with this repo open, then follow "Open" item 1 below.
+
+Before starting, check that the `Claude_Browser` tools are listed. If they aren't, you're in the wrong kind of session: tell Emma instead of re-capturing in some other browser.
+
 ## Done
 - 37 Creative Commons video stills (LunarGaming, DPJ) on 12 items: g4, g9, g10, g11, g12, g13, g18, g22, v5, v8, v17 and a new item s7 "Secret Lucia hairstyles" (Chapter 3). Registry: `tools/video-stills/stills.json`.
 - The method and tools are in `docs/VIDEO-STILLS.md` and `tools/video-stills/`.
