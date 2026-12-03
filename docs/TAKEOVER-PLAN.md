@@ -54,6 +54,8 @@ The full detail is in `docs/VIDEO-STILLS.md`.
 - **Emma's Downloads**: the wiki's `side-activities.webp` is a generic kayak banner with no location.
 
 ## 6. What to do next (in order)
+**Update 3 Dec 2026 (latest):** batch 5 now covers clothes shops, tattoo studios and other shops too. Use `docs/NEXT-SESSION-PROMPT.md` and `tools/video-stills/batches/batch5-candidates.json` (56 videos); they supersede the list in point 2 below.
+
 1. **Wait for Emma.** Don't start a new batch unless she asks ("add more photos" means start batch 5).
 2. **Batch 5 candidates** (CC BY confirmed 3 Dec 2026, not used yet):
    - `FeZgt7pZ7NI` (the rest of Randy's wish list);
