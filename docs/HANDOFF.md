@@ -2,6 +2,18 @@
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
 
+## Done: batch 9 and real-picture icons (3 Dec 2026, night, local session)
+- Emma: "Get everything into the main branch ... I want icons showing hair, weapon and other things in the app to show the screenshot and not our own drawings. Real images."
+- **Icons now use real pictures.** `iconPic(...ids)` in `index.html` picks an item's last picture that isn't a map shot (captions starting "Map"), so Emma's own screenshots win. Used by `colArt` (Collect card icons: finds, guns, cars, magazine looks) and `silo` (Gun stats / Car stats rows). Drawings and silhouettes remain only where an item has no picture yet. Looks and shop cards already preferred pictures (`lkPic`, `shPic`). At Ch 2: 50 of 82 Collect cards show a picture; 10 of 40 gun stat rows.
+- Captured 275 frames from 9 CC BY videos (plan: `tools/video-stills/batches/batch9-plan.json`; IndexedDB `ccgta10`). No ads needed skipping.
+- **7 new still entries from 4 videos.** Now 365 unique stills on 123 items, 64 videos. New creators: DPJ, DEATHSHOT GAMING.
+  - `g25`: an Ammu-Nation from outside and its weapon locker (DPJ).
+  - `c13` Jason meditating; `c9` the WAiNK app on the phone (TheNeonBrief).
+  - `v1` '82 Canis Crawler (DEATHSHOT GAMING, Daily Driver).
+  - `v2` Highwayman Sanchez, two frames (DEATHSHOT GAMING, Twist Wrist, Smash, Grab).
+- Dropped after capture: DPJ's in-game store cards for the Ultimate weapons, Sara's salon, One-Eyed Willie's and Rideout (they repeat Rockstar's official pictures already on `g25`, `s3`, `m7`), and the store cards for later-chapter items.
+- Skipped: `LoxdTjTyf-4` (Veteran Hunted) and `ISRGFCdFXk0` (Hyde Island): only driving in the frames, no weapon; `1Pv3EUjG9tk` (Korean subtitles burnt into every frame); `TEagTUFCcSY` and `0_PEAFvmunk` (guide text over the footage; a body in the stunt video's shop robbery).
+
 ## Done: batch 8 (3 Dec 2026, late evening, local session)
 - Emma: "keep going". Targeted Ch 1–2 finds with no pictures (found with a script that lists `COL` items not passed to `addTo`; it misses official pictures set elsewhere, e.g. `v4` already had `bug1–4`).
 - Captured 213 frames from 8 CC BY videos (plan: `tools/video-stills/batches/batch8-plan.json`; IndexedDB `ccgta9`), POSTed to `receiver.py`. No ads needed skipping.

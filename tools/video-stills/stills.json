@@ -358,6 +358,30 @@
    "channel": "https://www.youtube.com/@DeadManDownunder",
    "title": "DON'T FINISH CHAPTER 2 BEFORE YOU DO THESE THINGS! GTA 6",
    "licence_checked": "2026-12-03"
+  },
+  "XkcuU4m4GdY": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How to CLAIM ALL Ultimate Edition Pre-Order Bonuses! (Locations Guide)",
+   "licence_checked": "2026-12-03"
+  },
+  "A8pLODSe9BY": {
+   "creator": "TheNeonBrief",
+   "channel": "https://www.youtube.com/@TheNeonBrief",
+   "title": "25 GTA 6 Mechanics You Probably Never Knew Existed",
+   "licence_checked": "2026-12-03"
+  },
+  "4gn1Y4E4VeQ": {
+   "creator": "DEATHSHOT GAMING",
+   "channel": "https://www.youtube.com/@thedeathshotgaming",
+   "title": "How to Complete DAILY DRIVER in GTA 6 | Full Mission Walkthrough",
+   "licence_checked": "2026-12-03"
+  },
+  "GC9apB7MYug": {
+   "creator": "DEATHSHOT GAMING",
+   "channel": "https://www.youtube.com/@thedeathshotgaming",
+   "title": "How to Complete TWIST WRIST, SMASH, GRAB in GTA 6 | Side Mission Walkthrough",
+   "licence_checked": "2026-12-03"
   }
  },
  "stills": [
@@ -2688,6 +2712,48 @@
    "video": "V6aR_Tpdp5o",
    "t": 241,
    "caption": "The '67 Dominator buggy at the motel"
+  },
+  {
+   "item": "g25",
+   "video": "XkcuU4m4GdY",
+   "t": 143,
+   "caption": "An Ammu-Nation (Chuck's Tackle & Shot) from outside"
+  },
+  {
+   "item": "g25",
+   "video": "XkcuU4m4GdY",
+   "t": 150,
+   "caption": "The weapon locker inside an Ammu-Nation"
+  },
+  {
+   "item": "c13",
+   "video": "A8pLODSe9BY",
+   "t": 160,
+   "caption": "Jason meditating at a spot by the water"
+  },
+  {
+   "item": "c9",
+   "video": "A8pLODSe9BY",
+   "t": 265,
+   "caption": "The WAiNK app open on the phone"
+  },
+  {
+   "item": "v1",
+   "video": "4gn1Y4E4VeQ",
+   "t": 147,
+   "caption": "The '82 Canis Crawler"
+  },
+  {
+   "item": "v2",
+   "video": "GC9apB7MYug",
+   "t": 73,
+   "caption": "Riding the Highwayman Sanchez"
+  },
+  {
+   "item": "v2",
+   "video": "GC9apB7MYug",
+   "t": 63,
+   "caption": "The Highwayman Sanchez at the start of the job"
   }
  ]
 }
