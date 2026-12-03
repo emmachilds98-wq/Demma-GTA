@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3211,7 +3211,7 @@ const search = q => {
 };
 
 const LOOK = [
- ["theme","Theme",[["auto","Match phone"],["light","Day"],["dark","Night"]]],
+ ["theme","Theme",[["dark","Night"],["light","Day"],["auto","Match phone"]]],
  ["acc","Accent colour",[["coral","Coral","#d8333d"],["teal","Lagoon","#08807f"],["gold","Sunset gold","#a35f00"],["violet","Violet","#6d3fd1"]]],
  ["size","Text size",[["std","Standard"],["large","Large"]]],
  ["dense","Spacing",[["comfy","Comfortable"],["compact","Compact"]]],
@@ -3220,7 +3220,7 @@ const LOOK = [
 ];
 const applyLook = () => {
   const L = st.look || {}, R = document.documentElement;
-  if (L.theme === "light" || L.theme === "dark") R.dataset.theme = L.theme; else if (st.lookTouched) R.removeAttribute("data-theme");
+  if (L.theme === "auto") R.removeAttribute("data-theme"); else R.dataset.theme = L.theme === "light" ? "light" : "dark"; /* Night is the default (Emma, 3 Dec 2026) */
   ["acc","size","dense","pics","style"].forEach(k => { if (L[k]) R.dataset[k] = L[k]; else R.removeAttribute("data-" + k); });
   const box = $("#lookBox"); if (box) box.innerHTML = LOOK.map(o => `<div class="lk"><b>${o[1]}</b><div class="seg">${o[2].map(v => `<button data-lk="${o[0]}" data-lv="${v[0]}" class="${(L[o[0]] || o[2][0][0]) === v[0] ? "on" : ""}">${v[2] ? `<i style="background:${v[2]}"></i>` : ""}${v[1]}</button>`).join("")}</div></div>`).join("");
 };
