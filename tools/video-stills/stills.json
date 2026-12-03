@@ -334,6 +334,30 @@
    "channel": "https://www.youtube.com/@LionkaMeow",
    "title": "GTA 6 Car Customization I Paid $2,340 for a Paint Job Vice Auto Customs",
    "licence_checked": "2026-12-03"
+  },
+  "5xjhkheNXno": {
+   "creator": "TheNeonBrief",
+   "channel": "https://www.youtube.com/@TheNeonBrief",
+   "title": "GTA 6's Hidden Drift Car Is FREE",
+   "licence_checked": "2026-12-03"
+  },
+  "s0Pz2UxTcL4": {
+   "creator": "Hermano Gamer BR",
+   "channel": "https://www.youtube.com/@HermanoGamerBR",
+   "title": "GTA 6: 12 LEGENDARY WEAPONS you will NEVER LOSE AGAIN (all locations)",
+   "licence_checked": "2026-12-03"
+  },
+  "_5fJk75NFSo": {
+   "creator": "MoneyGlitchGod",
+   "channel": "https://www.youtube.com/@moneyglitchgod",
+   "title": "99% of GTA 6 Players Missed What’s HIDDEN Inside Room 115… 🤯💰 (Secret Free Heist + Rare Gen 5!)",
+   "licence_checked": "2026-12-03"
+  },
+  "V6aR_Tpdp5o": {
+   "creator": "Dead Man Downunder",
+   "channel": "https://www.youtube.com/@DeadManDownunder",
+   "title": "DON'T FINISH CHAPTER 2 BEFORE YOU DO THESE THINGS! GTA 6",
+   "licence_checked": "2026-12-03"
   }
  },
  "stills": [
@@ -2616,6 +2640,54 @@
    "video": "yawJ_axP9QQ",
    "t": 161,
    "caption": "Vice Auto Customs: the workshop under the overpass"
+  },
+  {
+   "item": "v6",
+   "video": "5xjhkheNXno",
+   "t": 45,
+   "caption": "Map: the paddock workshop at Gellhorn International Raceway"
+  },
+  {
+   "item": "v6",
+   "video": "5xjhkheNXno",
+   "t": 65,
+   "caption": "The workshop building in the raceway lot"
+  },
+  {
+   "item": "g14",
+   "video": "s0Pz2UxTcL4",
+   "t": 284,
+   "caption": "Map: the Kingfishers' island and its fishing shack"
+  },
+  {
+   "item": "g14",
+   "video": "s0Pz2UxTcL4",
+   "t": 314,
+   "caption": "The fishing shack on stilts"
+  },
+  {
+   "item": "g14",
+   "video": "s0Pz2UxTcL4",
+   "t": 329,
+   "caption": "The weapon case on the kitchen counter inside"
+  },
+  {
+   "item": "g21",
+   "video": "_5fJk75NFSo",
+   "t": 136,
+   "caption": "Map: the Big Day Motel, north of Ambrosia by the racetrack"
+  },
+  {
+   "item": "g21",
+   "video": "_5fJk75NFSo",
+   "t": 186,
+   "caption": "Room 115"
+  },
+  {
+   "item": "v4",
+   "video": "V6aR_Tpdp5o",
+   "t": 241,
+   "caption": "The '67 Dominator buggy at the motel"
   }
  ]
 }

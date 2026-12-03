@@ -2,6 +2,16 @@
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
 
+## Done: batch 8 (3 Dec 2026, late evening, local session)
+- Emma: "keep going". Targeted Ch 1–2 finds with no pictures (found with a script that lists `COL` items not passed to `addTo`; it misses official pictures set elsewhere, e.g. `v4` already had `bug1–4`).
+- Captured 213 frames from 8 CC BY videos (plan: `tools/video-stills/batches/batch8-plan.json`; IndexedDB `ccgta9`), POSTed to `receiver.py`. No ads needed skipping.
+- **8 new still entries from 4 videos.** Now 358 unique stills on 118 items, 60 videos; a new full pack `op/y18.json`. New creators: Hermano Gamer BR, MoneyGlitchGod, Dead Man Downunder.
+  - `v6` Drift Elegy: map marker on the paddock workshop at Gellhorn International Raceway, and the workshop (TheNeonBrief; caption text sits at the bottom of these frames).
+  - `g14` Kingfishers W-22: map of the island, the fishing shack, the weapon case on the counter (Hermano Gamer BR, Portuguese UI).
+  - `g21` Stoner K17 MCD: map north of Ambrosia and the Room 115 door (MoneyGlitchGod: a small facecam sits in the bottom-left corner).
+  - `v4` '67 Dominator buggy at the motel (Dead Man Downunder).
+- Skipped: `4YjM053SFR0` (bodies in most frames); `LFXcsGNwPck` (its garage names don't match the app's `p*` garages, apart from 7th Avenue which already has a picture); `0NHfzal89k4` and the Delights card in `V6aR_Tpdp5o` (adult card art); `1lymltCSUHE` (large facecam); the rest of `V6aR_Tpdp5o` (story scenes, end-of-chapter map text).
+
 ## Done: batch 7 (3 Dec 2026, late evening, local session)
 - Emma asked to keep adding photos. Captured 359 frames from 11 CC BY videos (plan: `tools/video-stills/batches/batch7-plan.json`; IndexedDB `ccgta8`), POSTed to `receiver.py` (no Save click). Skip was pressed by hand when YouTube's own skipper didn't.
 - **8 new still entries from 5 videos.** The app now has 350 unique stills on 114 items (56 videos, still in `op/y0–y17.json` + `op/yt0–yt2.json`). New creator: Lionka Meow.
