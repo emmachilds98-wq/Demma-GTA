@@ -2,6 +2,18 @@
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
 
+## Done: batch 6 (3 Dec 2026, evening, local session)
+- Emma asked (from her phone) for dark mode by default and more in-game pictures. Dark mode ("Night") is now the default theme (commit ff655a4).
+- Captured 437 frames from 16 CC BY videos (plan: `tools/video-stills/batches/batch6-plan.json`; IndexedDB `ccgta7`). **No Save click needed:** the frames were POSTed to `tools/video-stills/receiver.py` on 127.0.0.1:8777, so nothing went to Emma's Downloads. Skip was pressed by hand on 6 ads.
+- **57 new still entries from 11 videos.** The app now has 342 unique stills on 110 items (`op/y0–y17.json` + `op/yt0–yt2.json`, 51 videos). New creators: DEATHSHOT GAMING, H4Community, Nippton Games, Ftug - No Copyright Gameplay.
+  - **First real hair pictures in Looks**: Lucia `Lh` Wavy Topknot, Braided Cornrows, Straight Classic, Short Straight Ponytail, Wavy Ponytail, Sleek Bun, Straight Bob; makeup Soft Dewy Neutral, Subtle Sunkissed. Jason `Jh` Caesar Cut, Straight Quiff, Messy Fringe Side Swept, Shaggy Side Fringe, Long Slick Back, Wavy Slick Back, Buzz Cut; beards Heavy Growth, Untrimmed Growth, Chevron Mustache, 5 O'Clock Shadow, Heavy Stubble, Short Stubble, Shaped Stubble; colours Vivid Copper Brown, Intense Light Blonde.
+  - **Salons**: `hs17` Pearl House (Emma's next mission, New Look), `hs1` Barnacle Beauties; `s1` Story looks.
+  - **Shops**: `ks67` Bargain World, `ks42` Key Lento Kahuna, `ks38` Ferruccio Tucci and `ks28` Alpha Sports in Waning Sands (Ch 3, hidden at Ch 2), `xs11` Freedom Tattoo, `n2` Chuck's Tackle & Shot, `o2` Capri Classic.
+  - **Guns** at Chuck's: `w2` Girardi ES9, `w30` Shrewsbury Hobo, `w27` Laird 350.
+  - **Garages**: `p2`, `p3`, `p5`, `p6` Real Estate app listings. TheNeonBrief's video shows 7th Avenue at $15,000 and Wyatt Motors at $27,000; the app says $12,000 and $21,600 (Mitchel $5,000 vs $4,000, Bonita Court $42,500 vs $34,000). Not changed: check which is right before editing Emma's data.
+- Skipped: every How to Everything video (the Port Gellhorn encounters one is guide text over unrelated footage); `d4toGT7dV_s` (a compilation of other creators' footage); `msob5VusYMo` (facecam over every frame); `LMfR_bdjBXo` (a money-glitch advert over every frame; it shows `e42`); `eJvdEt_jJIo` (too dark, nothing new); `SuKeFq9dYUk` (wardrobe only); the Dodge Charger maps (zoomed out).
+- Checked at 420 px: looks and shop sheets show the pictures, the lightbox says "Video still: H4Community (CC BY)", no console errors, Ch 3 branches stay hidden at Ch 2.
+
 ## Cloud session, 3 Dec 2026 (latest): clothes, tattoos and wiki pictures
 Emma asked for clothes and tattoos as well as hair, and pictures for the other places that have none. The session was a cloud one (no built-in browser), so no video stills were captured; everything below is ready for the local batch 5 session.
 - **More → Looks → Clothes / Tattoos** (new tabs): one card per clothes brand or tattoo studio from `STY`, showing only branches open in Emma's chapter (at Ch 2: 9 clothes shops, 3 studios; later ones are counted, not named). The card shows a real picture when a reachable branch has one, else a hanger / tattoo-machine drawing. The sheet lists each branch with Map and **Add photo**, plus every picture. Page title is now "Looks: hair, clothes, tattoos".

@@ -61,6 +61,7 @@ Use a **new** `--db` and `--out` name each batch. It writes `capture.js` (don't 
 - Run `capture.js` with the javascript tool. It returns at once and works in the background.
 - Poll progress: `JSON.stringify({state: __job.state, n: __job.log.length})`. Roughly one frame per second while the pane is visible.
 - When it finishes it downloads `gta-cc-frames-N.json`. Emma clicks Save **once**.
+- **No Save click (batch 6 onwards):** if Emma is away (on her phone), run `tools/video-stills/receiver.py` in the background and swap the download for the form POST described at the top of that file. The frames land straight in the scratch folder.
 - If the page reloads mid-run, run the same script again: frames already in IndexedDB are skipped.
 
 ### 4. Bring the frames over and look at them
