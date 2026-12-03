@@ -10,7 +10,8 @@ The point of these pictures is to help Emma **find things she hasn't found yet**
 2. **Never download a video.** Frames are grabbed from the video while it plays in the browser, one still at a time. No youtube-dl / yt-dlp, no saving the stream.
 3. **Credit every creator.** Each still carries its creator in the lightbox ("Video still: DPJ (CC BY)"), and every video is listed with a link in More → Look → Credits. `build_stills.py` writes both from `stills.json`, so record every video there.
 4. **Spoiler-light.** Skip frames that show story missions, mission text for later chapters, characters you meet later, or endings. If a frame shows a mission prompt for a later chapter, pick another frame. Attach stills to items that are already chapter-gated (the item's chapter decides when its pictures appear).
-5. **No other sources by this route.** This method is for CC BY videos only. The site rules in `CLAUDE.md` still apply to everything else (GTA Wiki pages are saved by Emma by hand; commercial guide sites are facts-only, paraphrased, no images; no scraping of sites that block tools).
+5. **The footage must be the creator's own gameplay.** Some CC-licensed videos are screen recordings of guide websites (PowerPyx, Push Square, Sportskeeda…). The uploader can't license those sites' images, so skip such videos entirely.
+6. **No other sources by this route.** This method is for CC BY videos only. The site rules in `CLAUDE.md` still apply to everything else (GTA Wiki pages are saved by Emma by hand; commercial guide sites are facts-only, paraphrased, no images; no scraping of sites that block tools).
 
 ## How it works
 
@@ -28,7 +29,10 @@ Why this shape:
 - Frames come back as files only through a download, and the browser asks about **every** download. Storing frames in IndexedDB and saving one JSON at the end means **one** save prompt per batch.
 - YouTube ads have to finish before the main video's frames are available, and ads stall while the Browser pane is hidden. Ask Emma to keep the pane open (**Ctrl+Shift+B** in the Claude desktop app) during a capture.
 - Embedded players (`/embed/`, youtube-nocookie) refuse to play in the pane (error 153), so capture on normal `youtube.com/watch` pages.
-- The capture script plays a few seconds, pauses, then seeks. It doesn't skip or tamper with ads; it waits for them.
+- The capture script plays a few seconds, pauses, then seeks. When YouTube shows its own **Skip ad** button, the script presses it, as a viewer would (Emma asked for this; keep it). It never mutes, speeds up, hides or blocks ads: unskippable ones play out and the script waits for them. Seeking past mid-video ad breaks triggers most ads, so long videos (over about 8 minutes) cost the most waiting: sample them more sparsely.
+- YouTube sometimes ignores the script's click on Skip (it can tell the click didn't come from a real pointer). If `__job.state` sits at `waiting … ad=true` with the Skip button showing, press the button with the browser's own click tool (`computer` → `left_click` on it). This poll finds it and returns its position in the 800-px screenshot frame:
+  `const b=[...document.querySelectorAll('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern')].find(x=>x.offsetParent!==null); const r=b&&b.getBoundingClientRect(); JSON.stringify({state:__job.state, n:__job.log.length, skip:r?[Math.round((r.x+r.width/2)*800/innerWidth),Math.round((r.y+r.height/2)*800/innerWidth)]:null})`
+- If YouTube shows its cookie consent dialog ("Before you continue"), the video won't start. Choose **Reject all**.
 
 ## Step by step
 
@@ -46,6 +50,8 @@ Write a plan input (see `plan-input.example.json`), then:
 cd tools/video-stills
 python3 make_plan.py my-input.json --db ccgta4 --out gta-cc-frames-4.json
 ```
+
+To revisit only some chapters of a video already used, give `"ranges": "1:09-2:26 3:33-4:43", "every": 8` instead of `chapters`.
 
 Use a **new** `--db` and `--out` name each batch. It writes `capture.js` (don't commit it).
 
@@ -79,7 +85,9 @@ Then from the repo root:
 ```
 python3 tools/video-stills/build_stills.py --frames /tmp/cc/frames
 ```
-It only needs frame files for new stills; existing ones are reused from the packs. It rewrites:
+It only needs frame files for new stills; existing ones are reused from the packs.
+
+On Windows, run the scripts with `python -I -X utf8 …`: without `-X utf8` Python reads `stills.json` in the local code page and mangles characters such as en dashes in titles. With `-I`, Pillow must be installed into Python itself, not with `pip install --user`. It rewrites:
 - `op/y0.json, y1.json …` (full 1280 px) and `op/yt0.json …` (400 px thumbs), each under about 2.5 MB;
 - the block between `/* STILLS:START */` and `/* STILLS:END */` in `index.html` (don't hand-edit it);
 - the credits paragraph between `<!-- STILLS-CREDITS:START -->` and `<!-- STILLS-CREDITS:END -->`.
@@ -87,7 +95,7 @@ It only needs frame files for new stills; existing ones are reused from the pack
 ### 6. Check, then publish
 - Open the app, find one of the items, tap a picture: it should open full size with "Video still: <creator> (CC BY)".
 - Commit and push to `main`; GitHub Actions deploys Pages.
-- If you also keep the Claude artifact copy in sync, see "Two copies" in `CLAUDE.md` (the artifact has a 512-file limit, so keep stills in a few big packs).
+- GitHub Pages is the only copy kept up to date; the Claude artifact copy is no longer synced (see "Where the app lives" in `CLAUDE.md`).
 
 ### 7. Tidy up
 The batch JSON stays in Emma's Downloads. Claude can't delete files there, so tell her its name so she can bin it.

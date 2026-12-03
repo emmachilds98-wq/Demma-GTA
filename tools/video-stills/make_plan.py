@@ -4,7 +4,8 @@
 Input: a JSON file like plan-input.example.json:
   {"videos": {
      "<videoId>": {"length": 573, "chapters": "0:10 0:40 1:46 4:38 5:09"},   # chapter starts from the description
-     "<videoId>": {"length": 489, "every": 20}                               # no chapters: one frame every N seconds
+     "<videoId>": {"length": 489, "every": 20},                              # no chapters: one frame every N seconds
+     "<videoId>": {"length": 853, "ranges": "1:09-2:26 3:33-4:43", "every": 8} # only these stretches, every N seconds
   }}
 Output: capture.js (paste into the browser) and plan.json (the times).
 
@@ -21,7 +22,13 @@ def secs(s):
 plan = {}
 for vid, c in json.load(open(a.input))["videos"].items():
     L = int(c["length"])
-    if c.get("chapters"):
+    if c.get("ranges"):
+        pts = []
+        for r in c["ranges"].split():
+            s, e = (secs(x) for x in r.split("-"))
+            pts += list(range(s + 3, min(e, L - 3), int(c.get("every", 8))))
+        plan[vid] = sorted(set(pts))
+    elif c.get("chapters"):
         st = [secs(x) for x in c["chapters"].split()] + [L - 8]
         pts = []
         for i in range(len(st) - 1):
