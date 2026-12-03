@@ -30,7 +30,7 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 - **GTA Wiki (gta.wiki)**: reuse with a link back is allowed, but its robots.txt blocks tools. Emma saves pages by hand and attaches them. Don't fetch it, don't drive her browser to scrape it, and don't write her a downloader.
 - **gta6database**: no copying or scraping. Emma has asked them for permission.
 - **igrandtheftauto, State of Leonida**: reference and link only.
-- **MeowDB, Fandom, ViMap**: they block tools. Don't work around that.
+- **MeowDB, Fandom, ViMap**: they block tools. Don't work around that. (MeowDB/NiaDB gave Emma permission for the salon looks data already in the app; still no tool access to the site.)
 - **Commercial guide sites** (PowerPyx, Dexerto, GTABase…): facts only, in our own words, no images.
 - **YouTube**: only videos under the **Creative Commons Attribution** licence, as single frames grabbed while watching, never by downloading the video. See `docs/VIDEO-STILLS.md`.
 - **Never** leaked or extracted game files.

@@ -2,6 +2,15 @@
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
 
+## Cloud session, 3 Dec 2026 (late)
+- **Next local session: paste `docs/NEXT-SESSION-PROMPT.md`.** It sets up stills batch 5 (hairstyles and the items with no pictures).
+- YouTube shows a cloud container "Sign in to confirm you're not a bot", so captures **must** run locally. Search pages still work from the cloud: 29 licence-checked candidates are in `tools/video-stills/batches/batch5-candidates.json`.
+- New `tools/coverage.js` writes `docs/COVERAGE.md`: 160 of 221 finds, secrets and encounters have no pictures, and 0 of 414 salon looks have a real picture.
+- The 18 secret-hairstyle stills (s7) are now also attached to their magazine items: ml3, ml5, ml7, ml8, ml10 and ml15. Each magazine look's sheet in More → Looks shows them under "Unlock it first", gated by the magazine's chapter.
+- The Now card shows the next mission's GTA 6 Wiki route picture.
+- Emma confirmed that MeowDB/NiaDB gave permission for the looks data (noted in CLAUDE.md). She will take console screenshots in the salon during New Look; the packing tool for them (`pack_own.py`, PLAN.md Phase 1.1) isn't written yet.
+- `tools/gta6wiki-missing.json`: 75 GTA 6 Wiki pictures not in the app yet.
+
 ## How the last session worked
 A **local** Claude Code session in Emma's Claude desktop app, with the repo cloned to `C:\Users\Emma\Downloads\Demma-GTA` and the built-in browser (`Claude_Browser` tools). This works; use the same setup for any further stills work. A cloud session can't reach the built-in browser or Emma's Downloads.
 
