@@ -7,6 +7,8 @@ The stills work needs the **built-in browser in Emma's Claude desktop app** (the
 
 Before starting, check that the `Claude_Browser` tools are listed. If they aren't, you're in the wrong kind of session: tell Emma instead of re-capturing in some other browser.
 
+**Next work is planned in `docs/PLAN.md`** (design, real in-game hair pictures, picture coverage). Read it after this file.
+
 ## Done
 - 37 Creative Commons video stills (LunarGaming, DPJ) on 12 items: g4, g9, g10, g11, g12, g13, g18, g22, v5, v8, v17 and a new item s7 "Secret Lucia hairstyles" (Chapter 3). Registry: `tools/video-stills/stills.json`.
 - The method and tools are in `docs/VIDEO-STILLS.md` and `tools/video-stills/`.
