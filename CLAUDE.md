@@ -1,0 +1,49 @@
+# GTA VI guide — notes for Claude
+
+Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (Ultimate Edition). It's a single-file web app served by GitHub Pages from this repo. Private use; not affiliated with Rockstar Games.
+
+## What the app is for
+- Track her **chapter**; everything is gated by it, so nothing from a later chapter shows until she gets there.
+- Quests, side jobs, encounters, finds (collectibles, unique weapons and cars), secrets, codes, trophies, tips, radio.
+- Reminders for **chapter deadlines and missables**, **Ultimate Edition** items, **who to play** as, and waits.
+- Pictures that help her **find things she hasn't found yet**.
+- Style: spoiler-light, clear chapter labels, compact on a phone, no blur/tap-to-reveal tricks. UK English.
+
+## Layout
+- `index.html`: the whole app (vanilla JS inside one `{ }` block, so its consts aren't globals). State lives in localStorage (`leonida-guide`); routing is by URL hash.
+- Data arrays in `index.html`: `M` (missions by chapter), `SIDE`, `COL` (finds: `[id, type, name, where, chapter, missableChapter, missable?, ultimate?]`), `SECRETS`, `ENC`, `TIPS`, `GPL` (map places), `WIKI`, `RADIO`, …
+- Pictures:
+  - `img/o/<key>.jpg` (+ `img/o/t/` thumbs), or packed as data URLs in `op/<pack>.json` with `OPI[key] = pack` and `OPT[key] = thumbPack`. `oimg(key)` returns the right URL; packs load on demand.
+  - Key prefixes decide the credit shown in the lightbox: `gw-` GTA 6 Wiki, `gd-` gtadb.org community map, `yt-` Creative Commons video still, anything else = official Rockstar image.
+  - `addTo(itemId, [keys])` attaches pictures to an item; `addG(galleryId, [[key, caption]])` makes a gallery.
+  - `pp/N.json`: place photos for the map.
+- Maps: Leaflet with `L.CRS.Simple`; `pt/` official poster tiles, `mt/` detailed community tiles.
+- Credits live in More → Look → Credits (`#credits` in `index.html`). Keep them there, out of sight.
+- `robots.txt` disallows everything and the page has `noindex`: it isn't meant to be found.
+
+## Where content may come from
+- **Rockstar's official media** (rockstargames.com/VI): fine, credited.
+- **gtadb.org** (CC BY 4.0) and **Mysteries of Leonida** (CC BY 4.0): fine with credit.
+- **GTA 6 Wiki** (gta6wiki.wiki): allowed; credited as "GTA 6 Wiki".
+- **GTA Wiki (gta.wiki)**: reuse with a link back is allowed, but its robots.txt blocks tools. Emma saves pages by hand and attaches them. Don't fetch it, don't drive her browser to scrape it, and don't write her a downloader.
+- **gta6database**: no copying or scraping. Emma has asked them for permission.
+- **igrandtheftauto, State of Leonida**: reference and link only.
+- **MeowDB, Fandom, ViMap**: they block tools. Don't work around that.
+- **Commercial guide sites** (PowerPyx, Dexerto, GTABase…): facts only, in our own words, no images.
+- **YouTube**: only videos under the **Creative Commons Attribution** licence, as single frames grabbed while watching, never by downloading the video. See `docs/VIDEO-STILLS.md`.
+- **Never** leaked or extracted game files.
+
+## Two copies
+1. **This repo → GitHub Pages** (https://emmachilds98-wq.github.io/Demma-GTA/). Push to `main`; `.github/workflows/pages.yml` deploys.
+2. **A Claude artifact** of the same app, owned by Emma. Its `index.html` is the same body, but without the PWA meta tags in `<head>` (manifest, icons, theme colour, robots) and with one wrapper line at the top. When syncing between the two, change only that head part. The artifact has a **512-file limit** (currently near 490), so add new pictures as a few large packs rather than many files.
+
+If you only work on the repo, the repo is the source of truth. Tell Emma what changed so her artifact copy can be updated too.
+
+## Adding video stills
+Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, the `/* STILLS:START */ … /* STILLS:END */` block and the credits paragraph. Don't hand-edit the generated parts.
+
+## Checking a change
+Serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
+- no console errors;
+- the item you changed renders and its pictures open in the lightbox with the right credit;
+- nothing from a later chapter appears at Emma's current chapter.
