@@ -1,6 +1,13 @@
-# Handoff (3 Dec 2026, late night)
+# Handoff (3 Dec 2026, very late)
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
+
+## Done: batch 11, gun rows (3 Dec 2026, very late, local session)
+- Emma: "Yes, keep going" (a batch aimed at the guns still without pictures).
+- Captured 787 frames from 9 CC BY videos (plan: `tools/video-stills/batches/batch11-plan.json`; IndexedDB `ccgta12`), sent in 8 chunks of 100 from `robots.txt` to `receiver.py --chunks`. The long Portuguese walkthrough threw a mid-roll ad every ten or so seeks; each was skipped with YouTube's own Skip button (a real click: the capture script's JS click on it doesn't register; the button sat at about (714, 415) in the seed tab).
+- **6 new still entries from 3 videos (2 new: GameResource, Jay 1224 Jay).** Now 392 unique stills on 148 items, 77 videos; packs `op/y0–y20.json` + `op/yt0–yt2.json`.
+  - Gun stats rows that had no picture: `w21` Hawk & Little Mediator (Ammu-Nation menu, GameResource), `w17` Kozlov Hind (Jason's weapon locker, Jay 1224 Jay), `w24` FF-SR (a variant in Progress → Weapons → Variants, LunarGaming). Extra shots for `w28` Moreland 850 (suppressed), `w7` Nipper .38 (Assassin variant) and `w14` Duke 556 (Cockroach Xtreme variant), all from the same weapon locker. 17 of 40 gun rows now have a picture.
+- Skipped: the GameResource Moreland 850 menu frame and the Portuguese Ammu-Nation menu (`I9hx_krFBW0`) because of burnt-in dialogue subtitles; the rest of `I9hx_krFBW0` (story and car customising); `LlJl71XS2Mg` (a montage with trailer clips, other creators' footage and a facecam); `rSIqsSFPrQA` (heavy caption overlays); `NUYMeHSRurQ` and most of `XXCSNMLzO9U` (dark, bodies, or the gun only as a tiny wheel icon; the French Black Eagle M306 pickup at 417 s is readable but too dark); `gsY2nRA_rBo` (practice range, no gun names).
 
 ## Done: batch 10, accurate icons (3 Dec 2026, late night, local session)
 - Emma: "Make sure everything now has an accurate in game image of what it's describing".

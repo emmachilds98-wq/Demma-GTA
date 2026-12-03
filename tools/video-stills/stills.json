@@ -448,6 +448,18 @@
    "channel": "https://www.youtube.com/@OSgaming9134",
    "title": "GTA 6 Cruel Huntsman's SM 69 Hunting Sniper Rifle (Early Game)  - Unique Weapon Location",
    "licence_checked": "2026-12-03"
+  },
+  "ClG_cDlbjwo": {
+   "creator": "GameResource",
+   "channel": "https://www.youtube.com/@GameResourceHD",
+   "title": "GTA 6 | Gear UP! | Gameplay Walkthrough | PS5 Pro | 4K HDR | AMMUNATION NOSTALGIA",
+   "licence_checked": "2026-12-03"
+  },
+  "QAbPzX7A84Q": {
+   "creator": "Jay 1224 Jay",
+   "channel": "https://www.youtube.com/@Jay1224Jay",
+   "title": "Are These The Most BROKEN Weapons for Focus in GTA 6?",
+   "licence_checked": "2026-12-03"
   }
  },
  "stills": [
@@ -2952,6 +2964,42 @@
    "video": "4Gp05YbNXAg",
    "t": 68,
    "caption": "Subtle Natural makeup at Pearl House ($40)"
+  },
+  {
+   "item": "w21",
+   "video": "ClG_cDlbjwo",
+   "t": 717,
+   "caption": "The Hawk & Little Mediator in the Ammu-Nation menu"
+  },
+  {
+   "item": "w17",
+   "video": "QAbPzX7A84Q",
+   "t": 141,
+   "caption": "Jason's Kozlov Hind in his weapon locker"
+  },
+  {
+   "item": "w28",
+   "video": "QAbPzX7A84Q",
+   "t": 147,
+   "caption": "A Moreland 850 fitted with a suppressor and grip, in the weapon locker"
+  },
+  {
+   "item": "w7",
+   "video": "QAbPzX7A84Q",
+   "t": 171,
+   "caption": "The Assassin Nipper .38, a silenced Nipper variant, in the weapon locker"
+  },
+  {
+   "item": "w14",
+   "video": "QAbPzX7A84Q",
+   "t": 129,
+   "caption": "The Cockroach Xtreme 556, a Duke 556 variant, in the weapon locker"
+  },
+  {
+   "item": "w24",
+   "video": "sDCywhYV3EA",
+   "t": 230,
+   "caption": "An FF-SR variant in Progress, Weapons, Variants"
   }
  ]
 }
