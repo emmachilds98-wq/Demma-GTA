@@ -90,7 +90,7 @@ On Windows, run the scripts with `python -I -X utf8 …`: without `-X utf8` Pyth
 ### 6. Check, then publish
 - Open the app, find one of the items, tap a picture: it should open full size with "Video still: <creator> (CC BY)".
 - Commit and push to `main`; GitHub Actions deploys Pages.
-- If you also keep the Claude artifact copy in sync, see "Two copies" in `CLAUDE.md` (the artifact has a 512-file limit, so keep stills in a few big packs).
+- GitHub Pages is the only copy kept up to date; the Claude artifact copy is no longer synced (see "Where the app lives" in `CLAUDE.md`).
 
 ### 7. Tidy up
 The batch JSON stays in Emma's Downloads. Claude can't delete files there, so tell her its name so she can bin it.

@@ -29,7 +29,7 @@ Windows notes for this machine:
 
 ## Open
 1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json` (all used), plus `cc-test-0XJyw.jpg` and `ccgta-CdYIk_8AEC8-0025.jpg` if still there. Claude doesn't delete there.
-2. **Artifact copy is behind** this commit: it needs the `index.html` body changes plus the new packs `op/y2.json`–`op/y5.json` (and updated `op/y1.json`, `op/yt0.json`). That's 4 more files: about 496 of 512.
+2. **GitHub only from now on.** Emma decided on 3 Dec 2026 not to update the Claude artifact copy any more (its 512-file limit can't take more pictures). It stays at its last version, without batch 2. Work only on this repo; see "Where the app lives" in CLAUDE.md.
 3. **Not yet checked in the app:** whether the encounter `r31` displays its two pictures (they're wired with `addTo`, as for e52).
 4. **Waiting on Emma:** her hand-saved GTA Wiki pages (Official Screenshots page and the Trailer screenshots category). Add those images with a link back to each picture's page.
 5. **Waiting on a reply:** gta6database's answer to Emma's permission request. Nothing from that site until then.

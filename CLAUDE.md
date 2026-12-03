@@ -33,11 +33,10 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 - **YouTube**: only videos under the **Creative Commons Attribution** licence, as single frames grabbed while watching, never by downloading the video. See `docs/VIDEO-STILLS.md`.
 - **Never** leaked or extracted game files.
 
-## Two copies
-1. **This repo → GitHub Pages** (https://emmachilds98-wq.github.io/Demma-GTA/). Push to `main`; `.github/workflows/pages.yml` deploys.
-2. **A Claude artifact** of the same app, owned by Emma. Its `index.html` is the same body, but without the PWA meta tags in `<head>` (manifest, icons, theme colour, robots) and with one wrapper line at the top. When syncing between the two, change only that head part. The artifact has a **512-file limit** (currently near 490), so add new pictures as a few large packs rather than many files.
+## Where the app lives
+**This repo → GitHub Pages** (https://emmachilds98-wq.github.io/Demma-GTA/) is the only copy that's kept up to date. Push to `main`; `.github/workflows/pages.yml` deploys.
 
-If you only work on the repo, the repo is the source of truth. Tell Emma what changed so her artifact copy can be updated too.
+There's also an older Claude artifact copy ("GTA VI"). Since 3 Dec 2026 Emma has decided **not to update it**: its 512-file limit can't take more pictures. Don't sync to it or offer to, unless Emma brings it up or you find a workaround she agrees to (for example, the artifact loading its picture packs from the Pages site instead of bundling them).
 
 ## Adding video stills
 Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, the `/* STILLS:START */ … /* STILLS:END */` block and the credits paragraph. Don't hand-edit the generated parts.
