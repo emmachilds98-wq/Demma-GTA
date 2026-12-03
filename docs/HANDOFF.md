@@ -1,4 +1,4 @@
-# Handoff (3 Dec 2026, evening)
+# Handoff (3 Dec 2026, late evening)
 
 Where things stand, for the next Claude session.
 
@@ -10,7 +10,21 @@ Windows notes for this machine:
 - Run the stills scripts with `-I -X utf8`, e.g. `python.exe -I -X utf8 tools\video-stills\build_stills.py --frames <dir>`. Without `-X utf8` Python reads `stills.json` as cp1252 and mangles the en dashes in titles.
 - To preview the app, `C:\Users\Emma\Downloads\.claude\launch.json` has a `guide` server (http.server on port 8765 serving the repo). It sits outside the repo on purpose.
 
-## Done
+## Done: batch 3 (3 Dec 2026, late evening)
+- Captured 254 frames from 14 CC BY videos (plan: `tools/video-stills/batches/batch3-plan.json`; IndexedDB `ccgta4`; file `gta-cc-frames-4.json` in Emma's Downloads). 83 "Skip ad" presses, no timeouts.
+- **Ads:** Emma asked that capture press YouTube's own **Skip ad** button whenever it's offered. `capture.template.js` now does this itself; nothing is muted, sped up or blocked. If YouTube's cookie dialog blocks playback, choose **Reject all**. Both are in `docs/VIDEO-STILLS.md`. (The skip counter over-counts a little: it ticks once a second while the button is still showing.)
+- **81 new still entries** from 11 of those videos (licence line checked on each page, 3 Dec 2026). The app now has 169 unique stills on 40 items in `op/y0–y9.json` + `op/yt0–yt1.json`. Credits now also list EverythingGaming and Dead Man Downunder.
+  - Existing items: e15 Thrax (map of each of the 10 No Flusher tags, a tag, the HQ keypad), e12 Applesauce Bobcat barn (5), e32 + g26 Satan's garage (3 each), e3 missing persons start (3), e36 Cursed Knife route (4), g1 Gutterball (2), r16 Marabunta Grande Hobo storage building (2), r19 Smuggler's boat (2), e14 Capri Cops cage (1), v13 Royal Ruby Emerus (3), v24 + e53 Penumbra/Eclipse garage (2 each), v25 boxed-in SCOOP container (2).
+  - New items in `COL`:
+    - `g28` Shotguns around Port Gellhorn and the north, Ch 2, 7 stills.
+    - `v29` More supercars: Vice City, Ch 3, 6 stills.
+    - `v30` Toppers, Ch 2, 12 stills.
+    - `v31` Donks: Vice City, Ch 3, 10 stills.
+- Checked at 420 px: no console errors; at Chapter 2 the Collect list hides v29/v31 and shows g28/v30; lightbox shows caption and "Video still: LunarGaming (CC BY)"; all 338 images (full + thumbs) decode. Search lists later-chapter finds with a "From Ch 3" label; that was already how search worked.
+- Skipped: `PiywNTMtbKE` (Donnie's revolver is mission content), `MMjCpdWLY-M` (Mahi Nipper is already in the shop list, n2), `5DseNL71Wro` (mostly Moses' garage; no usable map), the Satan boss fight, the "Final Chapter Shortstraw" shotgun, and the Fast & Furious maps that only show a zoomed-out cursor. The Vice City shop shotguns (Woodhatch Longshot, Watcher Pro, Bruiser, Backdoor Hobo, Nitepower, San4San, Unpacked Comshot, Hostile Super400) have frames in the batch but weren't added. Their exact spots weren't clear enough.
+- Possible data clash to look at: `v24` (Maibatsu '97 Penumbra FF) and `e53` (Fast and Furious Eclipse) look like the same car.
+
+## Done: batch 2
 - **Batch 2 is used up.** The 299 frames had already been saved to Emma's Downloads as `gta-cc-frames-2.json` (and an identical copy, `gta-cc-frames-3.json`), so nothing was re-captured. The IndexedDB `ccgta2` is gone and isn't needed.
 - **56 new stills** from 9 CC BY videos (licence line checked on each video's own page on 3 Dec 2026). The app now has 93 stills on 23 items in `op/y0–y5.json` + `op/yt0.json`. Credits paragraph regenerated (DPJ, LunarGaming, TheNeonBrief, WILIscredia).
   - Existing items: e63 sniper nests (4), e52 Dexter's apartment (3, two shared with r31), g20 Little Friend (2), e26 Ambrosia UFO house (1), e30 Gliding Man fire tower (1).
@@ -28,12 +42,12 @@ Windows notes for this machine:
 - Frames showing bodies, story scenes, other people's dialogue or later-chapter prompts were left out.
 
 ## Open
-1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json` (all used), plus `cc-test-0XJyw.jpg` and `ccgta-CdYIk_8AEC8-0025.jpg` if still there. Claude doesn't delete there.
+1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json` (all used), plus `cc-test-0XJyw.jpg` and `ccgta-CdYIk_8AEC8-0025.jpg` if still there. Claude doesn't delete there.
 2. **GitHub only from now on.** Emma decided on 3 Dec 2026 not to update the Claude artifact copy any more (its 512-file limit can't take more pictures). It stays at its last version, without batch 2. Work only on this repo; see "Where the app lives" in CLAUDE.md.
 3. **Not yet checked in the app:** whether the encounter `r31` displays its two pictures (they're wired with `addTo`, as for e52).
 4. **Waiting on Emma:** her hand-saved GTA Wiki pages (Official Screenshots page and the Trailer screenshots category). Add those images with a link back to each picture's page.
 5. **Waiting on a reply:** gta6database's answer to Emma's permission request. Nothing from that site until then.
 6. **Offered, not answered:** a weekly scheduled update sweep.
-7. Ideas for a batch 3: Rampant Stallion has no map frame yet (the hot rods video around 3:51–4:43); LunarGaming says the Keys video is part 1 of a 400-item series, so later parts may cover other counties.
+7. Ideas for a batch 4: the Vice City shop shotguns above (sample those chapters more densely to catch the map marker); Rampant Stallion has no map frame yet (the hot rods video around 3:51–4:43); LunarGaming says the Keys video is part 1 of a 400-item series, so later parts may cover other counties.
 
 Emma is in Chapter 2; her next mission is "New Look".

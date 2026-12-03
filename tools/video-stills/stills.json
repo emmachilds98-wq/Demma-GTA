@@ -95,6 +95,72 @@
    "channel": "https://www.youtube.com/@WILIscredia",
    "title": "I Found Dexter Morgan's Apartment in GTA VI! (And Something MUCH Darker...)",
    "licence_checked": "2026-12-03"
+  },
+  "O5HxL0WpN0w": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – All 18 SECRET Shotgun Locations (Legendary & Unique Weapons)",
+   "licence_checked": "2026-12-03"
+  },
+  "bqJ1qr2PKnQ": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – How To Get The Secret CURSED KNIFE Legendary Weapon",
+   "licence_checked": "2026-12-03"
+  },
+  "m8touRIwKkQ": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - 5 SECRET FAST & FURIOUS CARS You DON'T Wanna Miss! (Car Locations)",
+   "licence_checked": "2026-12-03"
+  },
+  "AgYn_SjNAT4": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - 10 SECRET & UNIQUE SUPERCARS You DON'T Wanna Miss! (Car Locations)",
+   "licence_checked": "2026-12-03"
+  },
+  "km51HmZK8Ug": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – How To Unlock The BEST CAR Without Glitches (Andrew Node's Truffade Thrax)",
+   "licence_checked": "2026-12-03"
+  },
+  "_eE4C75oVW4": {
+   "creator": "EverythingGaming",
+   "channel": "https://www.youtube.com/@EverythingGaming",
+   "title": "GTA 6 - How To Find The SECRET Declasse Applesauce Bobcat",
+   "licence_checked": "2026-12-03"
+  },
+  "66_pjLjTsyI": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - How To Get The Secret Hellspawn Comshot 12 Shotgun (Hidden Boss Fight)",
+   "licence_checked": "2026-12-03"
+  },
+  "lH41IxkBYNc": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - I Found A Secret In This Shipping Container",
+   "licence_checked": "2026-12-03"
+  },
+  "enfckZ2t458": {
+   "creator": "Dead Man Downunder",
+   "channel": "https://www.youtube.com/@DeadManDownunder",
+   "title": "HOW TO COMPLETE THE PORT GELLHORN MISSING PERSONS CASES IN GTA 6!",
+   "licence_checked": "2026-12-03"
+  },
+  "DF8urO5k68w": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – All 5 Unique DONKS Motorcycle Locations (Rare Standout Cars)",
+   "licence_checked": "2026-12-03"
+  },
+  "UFVJ8d6xzoE": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – All 6 Unique TOPPER Vehicle Locations (Rare Standout Cars)",
+   "licence_checked": "2026-12-03"
   }
  },
  "stills": [
@@ -667,6 +733,492 @@
    "video": "z7ORZ1xC35s",
    "t": 360,
    "caption": "Map: Dr Sheehan's Boat, Grassrivers"
+  },
+  {
+   "item": "g26",
+   "video": "O5HxL0WpN0w",
+   "t": 21,
+   "caption": "Map: Satan's garage, northern Port Gellhorn"
+  },
+  {
+   "item": "g26",
+   "video": "66_pjLjTsyI",
+   "t": 15,
+   "caption": "The garage door, open midnight to 4 a.m."
+  },
+  {
+   "item": "g26",
+   "video": "66_pjLjTsyI",
+   "t": 95,
+   "caption": "Inside: talk to the two metalheads"
+  },
+  {
+   "item": "e32",
+   "video": "O5HxL0WpN0w",
+   "t": 21,
+   "caption": "Map: Satan's garage, northern Port Gellhorn"
+  },
+  {
+   "item": "e32",
+   "video": "66_pjLjTsyI",
+   "t": 15,
+   "caption": "The garage door, open midnight to 4 a.m."
+  },
+  {
+   "item": "e32",
+   "video": "66_pjLjTsyI",
+   "t": 95,
+   "caption": "Inside: talk to the two metalheads"
+  },
+  {
+   "item": "g1",
+   "video": "O5HxL0WpN0w",
+   "t": 269,
+   "caption": "Map: the bowling alley, Port Gellhorn"
+  },
+  {
+   "item": "g1",
+   "video": "O5HxL0WpN0w",
+   "t": 278,
+   "caption": "The pool room where the gun case sits"
+  },
+  {
+   "item": "r16",
+   "video": "O5HxL0WpN0w",
+   "t": 88,
+   "caption": "Map: the storage building south of Hamlet"
+  },
+  {
+   "item": "r16",
+   "video": "O5HxL0WpN0w",
+   "t": 95,
+   "caption": "The room with the Marabunta Grande Hobo"
+  },
+  {
+   "item": "r19",
+   "video": "O5HxL0WpN0w",
+   "t": 106,
+   "caption": "Map: the Permit Keys islet by Southwind"
+  },
+  {
+   "item": "r19",
+   "video": "O5HxL0WpN0w",
+   "t": 114,
+   "caption": "The smuggler's boat on the beach"
+  },
+  {
+   "item": "e14",
+   "video": "O5HxL0WpN0w",
+   "t": 54,
+   "caption": "The station cage you break out of"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 292,
+   "caption": "Map: Pawn & Gun, Port Gellhorn"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 300,
+   "caption": "Basher Gorse 425 in the Pawn & Gun list"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 320,
+   "caption": "Darknite Drifter in the Gellhorn Outfitters list"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 349,
+   "caption": "Map: Throttler Vero, north of Belville"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 357,
+   "caption": "Throttler Vero: the bar counter"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 395,
+   "caption": "Map: Dirty Drifter, Bonassa, East Lummox County"
+  },
+  {
+   "item": "g28",
+   "video": "O5HxL0WpN0w",
+   "t": 402,
+   "caption": "Dirty Drifter: by the wrecked car on the rocks"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 53,
+   "caption": "Map: No Flusher tag 1"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 73,
+   "caption": "Map: No Flusher tag 2"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 93,
+   "caption": "Map: No Flusher tag 3"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 109,
+   "caption": "Map: No Flusher tag 4"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 126,
+   "caption": "Map: No Flusher tag 5"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 143,
+   "caption": "Map: No Flusher tag 6"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 161,
+   "caption": "Map: No Flusher tag 7"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 178,
+   "caption": "Map: No Flusher tag 8"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 195,
+   "caption": "Map: No Flusher tag 9"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 209,
+   "caption": "Map: No Flusher tag 10"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 116,
+   "caption": "What a tag looks like on the pavement"
+  },
+  {
+   "item": "e15",
+   "video": "km51HmZK8Ug",
+   "t": 261,
+   "caption": "The HQ door keypad"
+  },
+  {
+   "item": "e12",
+   "video": "_eE4C75oVW4",
+   "t": 27,
+   "caption": "Map: the Red Apple orchard, Manifest Canyon"
+  },
+  {
+   "item": "e12",
+   "video": "_eE4C75oVW4",
+   "t": 111,
+   "caption": "The red barn"
+  },
+  {
+   "item": "e12",
+   "video": "_eE4C75oVW4",
+   "t": 123,
+   "caption": "The barn loft: the magazine is here"
+  },
+  {
+   "item": "e12",
+   "video": "_eE4C75oVW4",
+   "t": 135,
+   "caption": "Manly Gaze: the code is on the cover"
+  },
+  {
+   "item": "e12",
+   "video": "_eE4C75oVW4",
+   "t": 63,
+   "caption": "The garage with the Applesauce Bobcat"
+  },
+  {
+   "item": "e3",
+   "video": "enfckZ2t458",
+   "t": 15,
+   "caption": "Map: the Starlet Motel"
+  },
+  {
+   "item": "e3",
+   "video": "enfckZ2t458",
+   "t": 90,
+   "caption": "The locked warehouse across the road"
+  },
+  {
+   "item": "e3",
+   "video": "enfckZ2t458",
+   "t": 115,
+   "caption": "The way in at the back"
+  },
+  {
+   "item": "e36",
+   "video": "bqJ1qr2PKnQ",
+   "t": 35,
+   "caption": "Climb the ladder to the top of the lighthouse"
+  },
+  {
+   "item": "e36",
+   "video": "bqJ1qr2PKnQ",
+   "t": 215,
+   "caption": "The boat at the Little Hardin Island jetty"
+  },
+  {
+   "item": "e36",
+   "video": "bqJ1qr2PKnQ",
+   "t": 235,
+   "caption": "Follow the green light out to sea"
+  },
+  {
+   "item": "e36",
+   "video": "bqJ1qr2PKnQ",
+   "t": 315,
+   "caption": "Dive to the wreck on the seabed"
+  },
+  {
+   "item": "v13",
+   "video": "AgYn_SjNAT4",
+   "t": 49,
+   "caption": "Map: Neptune Circle, Vespucci Island"
+  },
+  {
+   "item": "v13",
+   "video": "AgYn_SjNAT4",
+   "t": 73,
+   "caption": "Climb the gate"
+  },
+  {
+   "item": "v13",
+   "video": "AgYn_SjNAT4",
+   "t": 96,
+   "caption": "The Royal Ruby Emerus in the garage"
+  },
+  {
+   "item": "v29",
+   "video": "AgYn_SjNAT4",
+   "t": 646,
+   "caption": "Big Cat Furia (leopard print) outside a mansion"
+  },
+  {
+   "item": "v29",
+   "video": "AgYn_SjNAT4",
+   "t": 678,
+   "caption": "Map: the Vespucci Mansion (Seaspray Emerus)"
+  },
+  {
+   "item": "v29",
+   "video": "AgYn_SjNAT4",
+   "t": 731,
+   "caption": "Map: Peacock Estates (Tsunami Zorruso)"
+  },
+  {
+   "item": "v29",
+   "video": "AgYn_SjNAT4",
+   "t": 753,
+   "caption": "Tsunami Zorruso: the mansion gate"
+  },
+  {
+   "item": "v29",
+   "video": "AgYn_SjNAT4",
+   "t": 864,
+   "caption": "Map: Vela Rota Dr (Splattered Vitello)"
+  },
+  {
+   "item": "v29",
+   "video": "AgYn_SjNAT4",
+   "t": 884,
+   "caption": "The Splattered Vitello in the driveway"
+  },
+  {
+   "item": "v24",
+   "video": "m8touRIwKkQ",
+   "t": 285,
+   "caption": "The house: the garage is on the left"
+  },
+  {
+   "item": "v24",
+   "video": "m8touRIwKkQ",
+   "t": 308,
+   "caption": "Inside the garage: the '97 Penumbra FF"
+  },
+  {
+   "item": "e53",
+   "video": "m8touRIwKkQ",
+   "t": 285,
+   "caption": "The house: the garage is on the left"
+  },
+  {
+   "item": "e53",
+   "video": "m8touRIwKkQ",
+   "t": 308,
+   "caption": "Inside the garage: the '97 Penumbra FF"
+  },
+  {
+   "item": "v25",
+   "video": "lH41IxkBYNc",
+   "t": 39,
+   "caption": "Boxed in: push the other containers away with the bulldozer"
+  },
+  {
+   "item": "v25",
+   "video": "lH41IxkBYNc",
+   "t": 99,
+   "caption": "The SCOOP container once it is clear"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 22,
+   "caption": "Map: Cousin Carlo's Akane, Key Lento"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 31,
+   "caption": "Cousin Carlo's Akane outside the restaurant"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 46,
+   "caption": "Map: Shrimp & Save Shifter, Key Lento"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 56,
+   "caption": "Shrimp & Save Shifter"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 70,
+   "caption": "Map: Cherry Popper Ice Cream, Grassrivers"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 77,
+   "caption": "Brute Cherry Popper Boxville"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 88,
+   "caption": "Map: Smush Ganado"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 95,
+   "caption": "Smush Ganado at the juice stand"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 105,
+   "caption": "Map: Fruit Outlet Walton"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 111,
+   "caption": "Fruit Outlet Walton at the juice stand"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 119,
+   "caption": "Map: Red Apple Orchard Rancher, North Kelly County"
+  },
+  {
+   "item": "v30",
+   "video": "UFVJ8d6xzoE",
+   "t": 124,
+   "caption": "Red Apple Orchard Rancher"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 14,
+   "caption": "Map: Pink Gin Tulip"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 21,
+   "caption": "Pink Gin Tulip in the garage"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 31,
+   "caption": "Map: Charred Torros"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 38,
+   "caption": "Charred Torros: down this street"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 48,
+   "caption": "Map: Bourbon Windsor (recording studio)"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 55,
+   "caption": "Bourbon Windsor inside the studio"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 69,
+   "caption": "Map: Peppermint Stanier"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 83,
+   "caption": "Map: Peppermint Stanier, close up"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 97,
+   "caption": "Map: Blue Silk Walton"
+  },
+  {
+   "item": "v31",
+   "video": "DF8urO5k68w",
+   "t": 100,
+   "caption": "Map: Blue Silk Walton, close up"
   }
  ]
 }

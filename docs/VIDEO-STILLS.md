@@ -29,7 +29,8 @@ Why this shape:
 - Frames come back as files only through a download, and the browser asks about **every** download. Storing frames in IndexedDB and saving one JSON at the end means **one** save prompt per batch.
 - YouTube ads have to finish before the main video's frames are available, and ads stall while the Browser pane is hidden. Ask Emma to keep the pane open (**Ctrl+Shift+B** in the Claude desktop app) during a capture.
 - Embedded players (`/embed/`, youtube-nocookie) refuse to play in the pane (error 153), so capture on normal `youtube.com/watch` pages.
-- The capture script plays a few seconds, pauses, then seeks. It doesn't skip or tamper with ads; it waits for them.
+- The capture script plays a few seconds, pauses, then seeks. When YouTube shows its own **Skip ad** button, the script presses it, as a viewer would (Emma asked for this; keep it). It never mutes, speeds up, hides or blocks ads: unskippable ones play out and the script waits for them. Seeking past mid-video ad breaks triggers most ads, so long videos (over about 8 minutes) cost the most waiting: sample them more sparsely.
+- If YouTube shows its cookie consent dialog ("Before you continue"), the video won't start. Choose **Reject all**.
 
 ## Step by step
 
