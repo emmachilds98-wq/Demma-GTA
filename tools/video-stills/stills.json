@@ -382,6 +382,72 @@
    "channel": "https://www.youtube.com/@thedeathshotgaming",
    "title": "How to Complete TWIST WRIST, SMASH, GRAB in GTA 6 | Side Mission Walkthrough",
    "licence_checked": "2026-12-03"
+  },
+  "7hYzKf2k3FE": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: PFISTER COMET S2 Porsche 911 (992) Convertible Gameplay Review",
+   "licence_checked": "2026-12-03"
+  },
+  "otr2k_RKjGI": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: RARE SECRET GROTTI ITALI RSX (FERRARI SF90 STRADALE) LOCATION ‘RANDY’S LIST’",
+   "licence_checked": "2026-12-03"
+  },
+  "EQZ8lwYxksk": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: RARE SECRET GRANFORMA ZORRUSSO (BUGATTI DIVO) HYPERCAR GAMEPLAY REVIEW",
+   "licence_checked": "2026-12-03"
+  },
+  "5hGMF3m0ktc": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - How To Steal The Mamba GT For Randy Without Alerting The Police",
+   "licence_checked": "2026-12-03"
+  },
+  "ZQmh9T2eG8E": {
+   "creator": "Turbo Bobby",
+   "channel": "https://www.youtube.com/@TurboBobbyGaming",
+   "title": "GTA VI - Pfister Comet '88 customization - Porsche 911 (930) Turbo",
+   "licence_checked": "2026-12-03"
+  },
+  "VcCfthgGeYI": {
+   "creator": "RiosGTAstate",
+   "channel": "https://www.youtube.com/@RiosGTAstate",
+   "title": "GTA 6 VAPID FIREBUG DOMINATOR",
+   "licence_checked": "2026-12-03"
+  },
+  "c5AyUlYNXMc": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - How To Steal The Police Impaler For Wyman Without A Police Shootout",
+   "licence_checked": "2026-12-03"
+  },
+  "ks3jdxv1LZg": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: PFISRER GROWLER (PORSCHE 718 CAYMAN) GAMEPLAY REVIEW",
+   "licence_checked": "2026-12-03"
+  },
+  "1rV9xFVxH1A": {
+   "creator": "EverythingGaming",
+   "channel": "https://www.youtube.com/@EverythingGaming",
+   "title": "GTA 6 - Emperor Sultan (Lexus IS200/Evo) Customization - TUNER Build",
+   "licence_checked": "2026-12-03"
+  },
+  "6iQfBSSlB4I": {
+   "creator": "OSgaming9134",
+   "channel": "https://www.youtube.com/@OSgaming9134",
+   "title": "GTA 6 Scrapper VF5C Compact Military SMG Unique Weapon Location with a Suppressor",
+   "licence_checked": "2026-12-03"
+  },
+  "76yrY49H9Hs": {
+   "creator": "OSgaming9134",
+   "channel": "https://www.youtube.com/@OSgaming9134",
+   "title": "GTA 6 Cruel Huntsman's SM 69 Hunting Sniper Rifle (Early Game)  - Unique Weapon Location",
+   "licence_checked": "2026-12-03"
   }
  },
  "stills": [
@@ -2754,6 +2820,138 @@
    "video": "GC9apB7MYug",
    "t": 63,
    "caption": "The Highwayman Sanchez at the start of the job"
+  },
+  {
+   "item": "d2",
+   "video": "7hYzKf2k3FE",
+   "t": 53,
+   "caption": "A Pfister Comet S2 convertible"
+  },
+  {
+   "item": "d4",
+   "video": "otr2k_RKjGI",
+   "t": 3,
+   "caption": "A Grotti Itali RSX, with its name shown as you get in"
+  },
+  {
+   "item": "d5",
+   "video": "EQZ8lwYxksk",
+   "t": 173,
+   "caption": "A Grandforma Zorrusso"
+  },
+  {
+   "item": "d6",
+   "video": "5hGMF3m0ktc",
+   "t": 193,
+   "caption": "The '64 Mamba GT"
+  },
+  {
+   "item": "d8",
+   "video": "ZQmh9T2eG8E",
+   "t": 111,
+   "caption": "An '88 Pfister Comet"
+  },
+  {
+   "item": "d9",
+   "video": "VcCfthgGeYI",
+   "t": 138,
+   "caption": "A Vapid Dominator (Firebug version) at a mod shop"
+  },
+  {
+   "item": "d13",
+   "video": "c5AyUlYNXMc",
+   "t": 183,
+   "caption": "A '95 Declasse Impaler SZ, police version"
+  },
+  {
+   "item": "d15",
+   "video": "_WeQ-65jid0",
+   "t": 153,
+   "caption": "A '32 Vapid Hustler (this one has flame paint)"
+  },
+  {
+   "item": "d18",
+   "video": "ks3jdxv1LZg",
+   "t": 63,
+   "caption": "A Pfister Growler"
+  },
+  {
+   "item": "d19",
+   "video": "1rV9xFVxH1A",
+   "t": 135,
+   "caption": "A Sultan at Vice Auto Customs"
+  },
+  {
+   "item": "w14",
+   "video": "iWlKQsFdoxY",
+   "t": 111,
+   "caption": "The Duke 556 in the Ammu-Nation menu"
+  },
+  {
+   "item": "w20",
+   "video": "iWlKQsFdoxY",
+   "t": 113,
+   "caption": "The Wortham W-14 in the Ammu-Nation menu ($1,400)"
+  },
+  {
+   "item": "g3",
+   "video": "6iQfBSSlB4I",
+   "t": 3,
+   "caption": "The Scrapper VF5C, with its suppressor"
+  },
+  {
+   "item": "w26",
+   "video": "76yrY49H9Hs",
+   "t": 3,
+   "caption": "A Shrewsbury SM-69 hunting rifle (the Cruel Huntsman's one)"
+  },
+  {
+   "item": "g10",
+   "video": "76yrY49H9Hs",
+   "t": 3,
+   "caption": "The Cruel Huntsman's SM-69"
+  },
+  {
+   "item": "lkJh-straight-side-part",
+   "video": "vuONxsysUyM",
+   "t": 44,
+   "caption": "Straight Side Part at Barnacle Beauties ($55)"
+  },
+  {
+   "item": "lkJh-crew-cut",
+   "video": "vuONxsysUyM",
+   "t": 54,
+   "caption": "Crew Cut at Barnacle Beauties ($38)"
+  },
+  {
+   "item": "lkJb-medium-growth",
+   "video": "vuONxsysUyM",
+   "t": 72,
+   "caption": "Medium Growth at Barnacle Beauties ($27)"
+  },
+  {
+   "item": "lkJb-smart-stubble",
+   "video": "vuONxsysUyM",
+   "t": 76,
+   "caption": "Smart Stubble at Barnacle Beauties ($18)"
+  },
+  {
+   "item": "lkLh-straight-high-ponytail",
+   "video": "4Gp05YbNXAg",
+   "t": 24,
+   "caption": "Straight High Ponytail at Pearl House ($63)"
+  },
+  {
+   "item": "lkLh-long-straight-ponytail",
+   "video": "4Gp05YbNXAg",
+   "t": 25,
+   "caption": "Long Straight Ponytail at Pearl House ($80)"
+  },
+  {
+   "item": "lkLm-subtle-natural",
+   "video": "4Gp05YbNXAg",
+   "t": 68,
+   "caption": "Subtle Natural makeup at Pearl House ($40)"
   }
  ]
 }

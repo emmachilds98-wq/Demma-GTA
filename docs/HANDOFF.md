@@ -1,6 +1,16 @@
-# Handoff (3 Dec 2026, night)
+# Handoff (3 Dec 2026, late night)
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
+
+## Done: batch 10, accurate icons (3 Dec 2026, late night, local session)
+- Emma: "Make sure everything now has an accurate in game image of what it's describing".
+- **Icon accuracy.** `iconPic` now skips pictures that only show the way to an item (`ICONSKIP`: `g8 g9 g11 g17 g18 g20 g21 g26 g32 v6 c2`, which show a route, a map, a portrait or a generic motel) and uses `ICONKEY` to pick the frame that shows the thing itself (`g3 g10 g27 g28 s4 s8 v32`). Those items fall back to the drawing until a real shot of the item exists; their pictures still open from the card.
+- Captured 845 frames from 26 CC BY videos (plan: `tools/video-stills/batches/batch10-plan.json`; IndexedDB `ccgta11`). **The single 140 MB POST crashed the tab's renderer**; the frames were safe in IndexedDB and went across in 9 POSTs of 100 from `https://www.youtube.com/robots.txt`. `receiver.py` now has a `--chunks <folder>` mode for this (see its header).
+- **22 new still entries from 15 videos (11 new videos).** Now 386 unique stills on 143 items, 75 videos; packs `op/y0–y19.json` + `op/yt0–yt2.json`. New creators: OSgaming9134, RiosGTAstate, Turbo Bobby.
+  - Car stats rows that had only an outline: `d2` Comet S2, `d4` Itali RSX, `d5` Zorrusso, `d6` '64 Mamba GT, `d8` '88 Comet, `d9` Dominator, `d13` '95 Impaler SZ (police version), `d15` '32 Hustler, `d18` Growler, `d19` Sultan. 19 of 23 rows now show the car; still outlines: `d10` '90 Elegy (its find only has route shots), `d12` '80 Impaler, `d16` Kamacho, `d22` Alvino V1.
+  - Gun stats: `w14` Duke 556 and `w20` Wortham W-14 (Ammu-Nation menu, Nippton Games), `w26` SM-69 (OSgaming9134); finds `g3` Scrapper VF5C and `g10` Cruel Huntsman's SM-69 now show the gun itself. 14 of 40 gun rows have a picture.
+  - Looks: Jason hair Straight Side Part and Crew Cut, beards Medium Growth and Smart Stubble (Barnacle Beauties); Lucia Straight High Ponytail, Long Straight Ponytail and Subtle Natural makeup (Pearl House). All from H4Community's menu walkthroughs, with the style name on screen.
+- Skipped: the four How to Everything tier lists (`s7n3VmCSQ_k`, `tRHH302QXnI`, `6QHMtaZ5mik`, `2PhJ-Es-UGE`: general driving b-roll, no guns); `oLnYCuMJ37s` (no knives in the sampled frames); `hYiv3y_fNVw` (facecam); `IlBzhisvTaY`, `S4SitYF1GUQ`, `SGckiglGvS8`, `1NG6f_C6u2Q`, `_rjyx_IyWAY` (unique-gun runs: dark, bodies, or the gun too small to read); the Ammu-Nation intro talk in `iWlKQsFdoxY` (dialogue scene); Lucia frames with dialogue subtitles; the Mamba and Sultan frames with a knocked-out guard or body on the ground; `ZQmh9T2eG8E`'s real-world car photos.
 
 ## Done: batch 9 and real-picture icons (3 Dec 2026, night, local session)
 - Emma: "Get everything into the main branch ... I want icons showing hair, weapon and other things in the app to show the screenshot and not our own drawings. Real images."
