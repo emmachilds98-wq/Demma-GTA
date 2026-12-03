@@ -10,6 +10,20 @@ Windows notes for this machine:
 - Run the stills scripts with `-I -X utf8`, e.g. `python.exe -I -X utf8 tools\video-stills\build_stills.py --frames <dir>`. Without `-X utf8` Python reads `stills.json` as cp1252 and mangles the en dashes in titles.
 - To preview the app, `C:\Users\Emma\Downloads\.claude\launch.json` has a `guide` server (http.server on port 8765 serving the repo). It sits outside the repo on purpose.
 
+## Done: batch 5 (3 Dec 2026, late night)
+- Emma asked for more pictures of guns, hair, clothes and more. Captured 384 frames from 15 new CC BY videos (plan: `tools/video-stills/batches/batch5-plan.json`; IndexedDB `ccgta6`; file `gta-cc-frames-6.json` in Emma's Downloads). Skip was pressed by hand when YouTube ignored the script's click.
+- **99 new still entries from 11 videos.** The app now has 286 unique stills on 68 items (`op/y0–y15.json` + `op/yt0–yt1.json`). New creators in the credits: GRAVE GAMING, JayWayyPlays, friiezaagaming.
+  - **Hair and makeup**: 14 of Lucia's magazine looks now have their own pictures. Eight makeup sets come from DPJ's guide (`ml1`, `ml2`, `ml4`, `ml6`, `ml9`, `ml11`, `ml13`, `ml14`). The batch 1 and 4 hairstyle stills are now also on `ml3`, `ml5`, `ml7`, `ml8`, `ml10` and `ml15`.
+  - **Fixed `ml5`** (Black Ear Web Buzz Cut): the map and pickup frames show it's in Mariana County (Palmetto Ave), not Vice-Dale, so its chapter is now 1.
+  - **Guns**:
+    - `g3` Scrapper VF5C (4) and `g8` Martha's 1992 (2);
+    - more for `g9`, `g1`, `g28` (Throttler Vero map) and `e63` (car park and towers);
+    - new `g30` Kingfishers Akulus (Ch 1), `g31` Low Point Nipper .38 (Lucia's lost pistol, Ch 3) and `g32` Marabunta Grande KZ-59 (Nova Auto Junkyard, Ch 1; also on `r17`).
+  - **Clothes**: `e33` cowboy hat yard sale (4; the price in the video is $5, so the text now says about $5); new `s8` tactical gear (Phil's Ammu-Nation, Quickscope; Ch 3).
+  - **Cars**: new `v32` Jason's own rides after Chapter 1 (Ganado, Enduro, boat, kayak; Ch 2).
+  - Shop `n24` Rusty Willis Jr. lists its exclusive, the Firebreak SM-69.
+- Checked at 420 px: all 80 new pictures decode, no console errors, Chapter 3 items stay hidden at Chapter 2, and the lightbox shows "Video still: DPJ (CC BY)".
+
 ## Done: wrap-up (3 Dec 2026, night)
 - Reviewed every frame left over from batches 3 and 4 and every picture in Emma's Downloads. **Nothing usable is left to go in.**
 - Added the last 8 stills from `O5HxL0WpN0w` (LunarGaming):
@@ -62,7 +76,7 @@ Windows notes for this machine:
 - Frames showing bodies, story scenes, other people's dialogue or later-chapter prompts were left out.
 
 ## Open
-1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json`, `gta-cc-frames-5.json` (all used), plus the test pictures `cc-test-0XJyw.jpg`, `ccgta.jpg` and `ccgta-CdYIk_8AEC8-*.jpg` (0025, 0031, 0039, 0049, 0054, 0070). Claude doesn't delete there.
+1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json`, `gta-cc-frames-5.json`, `gta-cc-frames-6.json` (all used), plus the test pictures `cc-test-0XJyw.jpg`, `ccgta.jpg` and `ccgta-CdYIk_8AEC8-*.jpg` (0025, 0031, 0039, 0049, 0054, 0070). Claude doesn't delete there.
 2. **GitHub only from now on.** Emma decided on 3 Dec 2026 not to update the Claude artifact copy any more (its 512-file limit can't take more pictures). It stays at its last version, without batch 2. Work only on this repo; see "Where the app lives" in CLAUDE.md.
 3. **Not yet checked in the app:** whether the encounter `r31` displays its two pictures (they're wired with `addTo`, as for e52).
 4. **Waiting on Emma:** her hand-saved GTA Wiki pages (Official Screenshots page and the Trailer screenshots category). Add those images with a link back to each picture's page.

@@ -5,7 +5,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 1. Where things stand
 - **The app**: `index.html` in this repo, deployed to https://emmachilds98-wq.github.io/Demma-GTA/ by `.github/workflows/pages.yml` on every push to `main`. That's the only copy kept up to date. The old Claude artifact copy is frozen (Emma's decision, 3 Dec 2026). Don't sync it.
 - **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Her state is in her phone's localStorage (`leonida-guide`), not in the repo.
-- **Video stills**: 206 unique stills on 45 items from 29 CC BY videos (215 registry entries; some stills are shared by two items). Packs: `op/y0–y11.json` (full) and `op/yt0–yt1.json` (thumbs). The registry is `tools/video-stills/stills.json`.
+- **Video stills**: 286 unique stills on 68 items from 40 CC BY videos (314 registry entries; some stills are shared by two items). Packs: `op/y0–y15.json` (full) and `op/yt0–yt1.json` (thumbs). The registry is `tools/video-stills/stills.json`.
 - **Audit (3 Dec 2026)**: every registered still is in both a full and a thumb pack. There are no orphans, every key is wired in the STILLS block, every item id exists, and every creator and video is credited.
 - **Nothing is waiting to go in.** Every frame captured in batches 1–4 was reviewed. Each was either used or deliberately left out (section 5). Every picture in Emma's Downloads is already in the app, apart from one generic banner that shows no location.
 
@@ -29,7 +29,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 4. The stills pipeline in one page
 The full detail is in `docs/VIDEO-STILLS.md`.
 1. **Find videos**: run `tools/video-stills/find_cc_videos.js` in the built-in browser on a youtube.com page. Keep only rows with `cc: true`, and check the licence line on each video's own page.
-2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta6`** and **`gta-cc-frames-6.json`**. Commit the plan under `tools/video-stills/batches/`.
+2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta7`** and **`gta-cc-frames-7.json`**. Commit the plan under `tools/video-stills/batches/`.
 3. **Capture**:
    - Show the Browser pane with `mcp__ccd_view__show_pane` (pane `preview`); ads stall while it's hidden. Run `capture.js` with the javascript tool on a `youtube.com/watch` page.
    - It presses Skip by itself. If YouTube ignores that, poll for the Skip button's position (the snippet is in VIDEO-STILLS.md) and press it with `computer` → `left_click`.
@@ -49,19 +49,21 @@ The full detail is in `docs/VIDEO-STILLS.md`.
 - **Items with no app entry and no clear map frame**:
   - Buntosaurus Bat (Dino Golf, `8BBr9KQB-7Q` ~6:31);
   - the Badger R&D Tower sniper, parachute and Delights Dancers card (`6NuvCYycfJ8` ~5:15);
-  - the Marabunta Grande KZ-59 (`8BBr9KQB-7Q` ~1:09).
+  - the Convict Kalinga .50 in a pit (`5oMIJNjyddc` ~0:11) and the Quarter Mile ES9 on Waxman Island (`Jza3XbSmJIw` ~1:29): no clear spot.
 - **From `O5HxL0WpN0w`**: Nitepower (no shop name or map in the frames), and Donnie's revolver (`PiywNTMtbKE`, mission content).
+- **From batch 5**: `ePjTmLIKFnA` (Andy's job, mission-like) and `nYXQ4dPeyH4` (gloves come from a story job) gave nothing to add; frames with bodies in `kToqJQzMnzY` and `Jza3XbSmJIw` were skipped.
 - **Emma's Downloads**: the wiki's `side-activities.webp` is a generic kayak banner with no location.
 
 ## 6. What to do next (in order)
-1. **Wait for Emma.** Don't start a new batch unless she asks ("add more photos" means start batch 5).
-2. **Batch 5 candidates** (CC BY confirmed 3 Dec 2026, not used yet):
+1. **Wait for Emma.** Don't start a new batch unless she asks ("add more photos" means start batch 6).
+2. **Batch 6 candidates** (CC BY confirmed 3 Dec 2026, not used yet):
    - `FeZgt7pZ7NI` (the rest of Randy's wish list);
    - `-yc3MdLMPRU` (six more SCOOP cars);
    - `ugQIeaJ-m78` (F&F Charger);
    - `_bM4rxLlmp8` (safe codes; pictures of the safes' locations, not the codes screen);
-   - `Jza3XbSmJIw` (best weapons);
    - `d4toGT7dV_s` (18 cars; first check it's the creator's own footage).
+   - `vuONxsysUyM` / `4Gp05YbNXAg` (H4Community barber showcases: looks only, no locations, so low value), `gsY2nRA_rBo` (AXAGEM, practice-range guns), `xI7twuVoVdI` (drift Skyline), `qmvCUzKVq5Q` (Banshee), `GCy-diB-EYs` (another Arthur Morgan outfit video).
+   - Jason's magazine looks (`mj1`–`mj13`) have no pictures yet: no CC BY video covering them was found on 3 Dec 2026. Search again.
    - Also: a map frame for Rampant Stallion (hot rods video, ~3:51–4:43), and later parts of LunarGaming's "400 items" Keys series.
    - Re-check the licence line on each page on the day you use it.
 3. **Small checks still open**:
