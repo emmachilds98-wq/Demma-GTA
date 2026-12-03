@@ -1,0 +1,565 @@
+{
+ "note": "Candidates found by a cloud session's YouTube search with the Creative Commons filter; the licence row was seen on each watch page on 3 Dec 2026. Re-check on the day you capture. How to Everything videos: earlier ones were screen recordings of guide sites (PowerPyx etc.) and were rejected; look at the frames before using any. Clothes, tattoo and shop candidates added 3 Dec 2026 (later): \"for\" is clothes / tattoos / shops; attach their stills to the shop ids in docs/COVERAGE.md (STY ks*/xs*/hs*, SHOPS n*, MODS o*, PNS ps*). Left out: nude/undress glitch videos, GTA V/Online videos, money glitches, and 'Vice City shopping' / 'Nike store' videos that look like PC mods.",
+ "candidates": [
+  {
+   "video": "vuONxsysUyM",
+   "for": "hair",
+   "use": "Jason haircuts and beards, every barber style: one frame per menu preview → Jason looks (Hair, Beards)",
+   "creator": "H4Community",
+   "channel": "https://www.youtube.com/@GamerCommunity",
+   "title": "GTA 6 – ALL Jason Haircuts & Beards (Every Barber Style)",
+   "length": "3:50",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "4Gp05YbNXAg",
+   "for": "hair",
+   "use": "Lucia hairstyles, hair colours and makeup showcase → Lucia looks (Hair, Colours, Makeup)",
+   "creator": "H4Community",
+   "channel": "https://www.youtube.com/@GamerCommunity",
+   "title": "GTA 6 – ALL Lucia Hairstyles, Hair Colours & Makeup (Full Showcase)",
+   "length": "1:53",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "_d9qzUox25I",
+   "for": "hair",
+   "use": "Jason hair customisation → Jason looks",
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: JASON GETS A NEW LOOK! GTA 6 HAIR CUSTOMIZATION!",
+   "length": "2:38",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "Ojbi8P2Ir20",
+   "for": "hair",
+   "use": "All hairstyles, Jason and Lucia → looks. How to Everything: check it is the creator's own gameplay, not a recording of a guide site",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL HAIRSTYLES (Jason & Lucia)",
+   "length": "1:21",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "uy_1bRGPFZ0",
+   "for": "hair",
+   "use": "8 secret Lucia makeup magazines (DPJ): map, door, magazine → ml1 ml2 ml4 ml6 ml9 ml11 ml13 ml14",
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How To Get ALL 8 SECRET LUCIA MAKEUP SETS! (Magazine Location Guide)",
+   "length": "10:37",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "eJvdEt_jJIo",
+   "for": "hair",
+   "use": "Hidden style magazines → mj*/ml* items without pictures",
+   "creator": "GRAVE GAMING ",
+   "channel": "https://www.youtube.com/@GRAVEGAMING",
+   "title": "GTA 6 Has Hidden Magazines That Unlock Different Styles",
+   "length": "2:34",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "9aLDDN5bRps",
+   "for": "hair",
+   "use": "All barber locations → salon map pins / Looks salons",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL BARBER Locations - GTA 6",
+   "length": "0:37",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "I4ZRbIyoylA",
+   "for": "hair",
+   "use": "New Look walkthrough (Ch 2, Emma's next mission): the Pearl House entrance and menu only",
+   "creator": "DEATHSHOT GAMING",
+   "channel": "https://www.youtube.com/@thedeathshotgaming",
+   "title": "How to Complete NEW LOOK in GTA 6 | Full Mission Walkthrough",
+   "length": "1:44",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "6-pjR7bJUGc",
+   "for": "gap",
+   "use": "Random encounters in Port Gellhorn → r1–r14, r23 (Ch 2)",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - All Random Encounters In Port Gellhorn",
+   "length": "8:03",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "s_oxyutrM-g",
+   "for": "gap",
+   "use": "Random encounters in the Keys → r17 r20 r21 r22 (Ch 1)",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - All Random Encounters In The Keys",
+   "length": "8:04",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "nry5ziEJA-Y",
+   "for": "gap",
+   "use": "Random encounters in Vice City → Ch 3+ encounters",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - All Random Encounters In Vice City",
+   "length": "8:02",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "_4Nqm_jNWBI",
+   "for": "gap",
+   "use": "Random encounters in Capri → matching r-items",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - All Random Encounters In Capri",
+   "length": "8:03",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "2xg0XW2vEl0",
+   "for": "gap",
+   "use": "Every random encounter (32 min) → fill whatever the four above miss",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - EVERY RANDOM ENCOUNTER",
+   "length": "32:11",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "875YMxxbfVw",
+   "for": "gap",
+   "use": "All 18 meditation spots → c13",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL 18 MEDITATION Spots",
+   "length": "8:06",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "WG1TpRa4bxg",
+   "for": "gap",
+   "use": "All 34 luxury watches → c12",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL LUXURY WATCH Locations (34 Watches)",
+   "length": "8:08",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "gt_VJB9wcV8",
+   "for": "gap",
+   "use": "All magazines, books and comics → c1 c3 c6",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL MAGAZINES, BOOKS & COMICS Locations (34)",
+   "length": "8:05",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "sa5fcgPk9O8",
+   "for": "gap",
+   "use": "Buying garages, all prices → p1–p8",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To BUY GARAGES In GTA 6 (All Prices + Little Boxes Trophy)",
+   "length": "0:52",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "pQn8WUiHc8E",
+   "for": "gap",
+   "use": "Keeping more cars / garages (TheNeonBrief) → p1–p8",
+   "creator": "TheNeonBrief",
+   "channel": "https://www.youtube.com/@TheNeonBrief",
+   "title": "GTA 6 Only Lets You Keep 3 Cars (Here's How to Get 18)",
+   "length": "5:13",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "y_gVt2Q52Pk",
+   "for": "gap",
+   "use": "All rare car locations → v1 v2 v6 v7 and other cars without pictures",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL RARE CAR LOCATIONS — GTA 6",
+   "length": "8:06",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "VUMzHP9xXyc",
+   "for": "gap",
+   "use": "31 WAiNK landmarks → c9",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL 31 WAiNK LANDMARK Locations",
+   "length": "8:03",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "CgQnTj2NiYg",
+   "for": "gap",
+   "use": "23 WAiNK sculptures → c9",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL 23 WAiNK SCULPTURE Locations",
+   "length": "8:03",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "Pk-XDvux_Dc",
+   "for": "gap",
+   "use": "35 WAiNK curiosities → c9",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL 35 WAiNK CURIOSITIES Locations",
+   "length": "8:02",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "z9geBJZ2Ox0",
+   "for": "gap",
+   "use": "Aliens, all locations → e2 e29 e59",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Find ALIENS In GTA 6 (ALL LOCATIONS)",
+   "length": "1:39",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "rgivswMt63A",
+   "for": "gap",
+   "use": "All easter eggs and secret locations → secrets with no pictures",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL EASTER EGGS & Secret Locations In GTA 6",
+   "length": "8:07",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "-DcBwcar7SU",
+   "for": "gap",
+   "use": "Exclusive Ammu-Nation weapons → g3 g5 g21 and shop items",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL Exclusive AMMU-NATION Weapons (Locations)",
+   "length": "1:45",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "0HTjAvtX6P0",
+   "for": "gap",
+   "use": "40 unique race locations → activities",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL 40 UNIQUE RACE Locations In GTA 6",
+   "length": "8:02",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "ugQIeaJ-m78",
+   "for": "gap",
+   "use": "F&F Dodge Charger (DPJ) → from TAKEOVER-PLAN batch 5 list",
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How To Get VIN DIESEL'S FAST & FURIOUS DODGE CHARGER! (Car Location)",
+   "length": "10:55",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "d4toGT7dV_s",
+   "for": "gap",
+   "use": "18 secret cars and hidden garages → check it's the creator's own footage first",
+   "creator": "Grand Theft Auto Clips",
+   "channel": "https://www.youtube.com/@grandtheftauto_clips",
+   "title": "GTA 6 SECRET CARS & HIDDEN GARAGES! (18 LOCATIONS)",
+   "length": "10:00",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "Jza3XbSmJIw",
+   "for": "gap",
+   "use": "Best weapon of each type (LunarGaming) → guns without pictures",
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – What Is the BEST WEAPON of Every Type & How to Get Them",
+   "length": "7:10",
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "xsn00TdCuCM",
+   "for": "clothes",
+   "use": "All clothing store locations: map and storefront per branch → STY clothes ids (ks*). How to Everything: check it's their own gameplay",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL CLOTHING STORE Locations - GTA 6",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "yFZIXDLgbOo",
+   "for": "clothes",
+   "use": "Lucia trying on outfits at the Bargain thrift shop (Port Gellhorn, Ch 2) → Bargain World entrance and racks",
+   "creator": "H4Community",
+   "channel": "https://www.youtube.com/@GamerCommunity",
+   "title": "GTA 6 – Lucia's Best & Worst Outfits! Trying On Everything (From the Bargain Thrift Store)",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "bOqnezOBgFM",
+   "for": "clothes",
+   "use": "Every clothing item, Jason & Lucia → interiors per brand, attach to the branch shown. How to Everything: check first",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "EVERY CLOTHING ITEM In GTA 6 (Jason & Lucia)",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "SuKeFq9dYUk",
+   "for": "clothes",
+   "use": "Jason's outfits, shoes and watch close-ups → clothes shops shown on screen",
+   "creator": "Nikhil Malankar",
+   "channel": "https://www.youtube.com/@nikmlnkr",
+   "title": "GTA 6 Jason Customization: Outfits, Shoes and Watch Close-Up",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "w0qTrXQVBW0",
+   "for": "clothes",
+   "use": "All 79 discovered Styles (outfits & watches) → the Styles collectible; only frames that show where. How to Everything: check first",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL Discovered STYLES (79 Outfits & Watches)",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "Kc2deUFtke8",
+   "for": "clothes",
+   "use": "Where to buy skirts for Lucia → the shop that sells them",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - Where To Buy SKIRTS FOR LUCIA (Rare Clothing)",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "oGDVtAp4kjA",
+   "for": "clothes",
+   "use": "Where to buy masks → the shop that sells them",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "Where To Buy MASKS In GTA 6",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "msob5VusYMo",
+   "for": "clothes",
+   "use": "Every sneaker you can buy → shoe shops (check it's in-game, not a mod)",
+   "creator": "cxstiillo",
+   "channel": "https://www.youtube.com/@cxstiillo",
+   "title": "EVERY SNEAKER You Can BUY in GTA 6",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "UFQuZppOMX0",
+   "for": "clothes",
+   "use": "Clothing store, free-to-use gameplay (Ftug) → interior of the shop shown",
+   "creator": "Ftug - No Copyright Gameplay",
+   "channel": "https://www.youtube.com/@FTUGAMEPLAYY",
+   "title": "Gta 6 Clothing Store, Eating a Hotdog (Grand Theft Auto 6) Free To Use Gameplay No Copyright",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "_eN_w417ZJA",
+   "for": "clothes",
+   "use": "Military/tactical outfits and where to get them (LunarGaming)",
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – The Best Military Tactical Outfits & Black Ops Gear (How To Get)",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "nYXQ4dPeyH4",
+   "for": "clothes",
+   "use": "How to get gloves (LunarGaming)",
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – How To Get Gloves (Working After Update)",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "B1nzt2h6c5s",
+   "for": "clothes",
+   "use": "New Look & How Do I Look? guide (Ch 2, Emma's next missions): Pearl House and Bargain World entrances only, no story scenes. How to Everything: check first",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - NEW LOOK & HOW DO I LOOK? Missions Guide",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "oIgr1kvSUa4",
+   "for": "tattoos",
+   "use": "All tattoo shop locations: map and storefront → STY tattoo ids (xs1–xs11). How to Everything: check first",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL TATTOO SHOP Locations - GTA 6",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "XHgoA7zQaek",
+   "for": "tattoos",
+   "use": "Jason's full tattoo catalogue, every design & piercing (Nippton) → the studio shown; one frame per style",
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: JASON'S FULL TATTOO CATALOGUE! EVERY DESIGN & PIERCING!",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "I6fxrthAffU",
+   "for": "tattoos",
+   "use": "Ultimate Edition tattoo shop, salon and shops (Electric Fang xs8, Sara's hs5, Stock 305 ks8)",
+   "creator": "BrokenGamezHDR",
+   "channel": "https://www.youtube.com/@BrokenGamezHDR",
+   "title": "GTA 6 Ultimate Edition Locks Tattoo Shop, Salon, Vehicle Shop & More Behind Paywall",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "LMfR_bdjBXo",
+   "for": "tattoos",
+   "use": "Free secret tattoo + max stamina (Soiscool Mec) → where it is; check the chapter",
+   "creator": "Soiscool Mec",
+   "channel": "https://www.youtube.com/@soiscoolmec",
+   "title": "GTA 6's Only Up | FREE SECRET TATTOO + max stamina bonus",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "9Q_KndhAwIQ",
+   "for": "shops",
+   "use": "All gun store locations → SHOPS n1–n24 (map + entrance). How to Everything: check first",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL GUN STORE Locations - GTA 6",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "iWlKQsFdoxY",
+   "for": "shops",
+   "use": "Full Ammu-Nation review (Nippton) → shop interior for the branch shown",
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: ALL GUNS & WEAPONS – Full AMMU-NATION Review!",
+   "length": 142,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "PDQ79z327MI",
+   "for": "shops",
+   "use": "All car mod shop locations → MODS o1–o14. How to Everything: check first",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL CAR MOD SHOP Locations - GTA 6",
+   "length": 36,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "tb9FfBc86IU",
+   "for": "shops",
+   "use": "One-Eyed Willie's mod shop access → o13 / m7",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Access ONE-EYED WILLIE'S Mod Shop In GTA 6",
+   "length": 126,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "TZfA63-EXO4",
+   "for": "shops",
+   "use": "Rideout Customs access → o7 / m7",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Access RIDEOUT CUSTOMS In GTA 6",
+   "length": 130,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "LlfOD3CXGLQ",
+   "for": "shops",
+   "use": "All Pay 'n' Spray locations → PNS ps1–ps19 (none has a picture yet)",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL PAY 'N' SPRAY Locations In GTA 6",
+   "length": 41,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "IlHm4ry-LbQ",
+   "for": "gap",
+   "use": "All 1010 mural locations → c8",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL 1010 MURAL Locations",
+   "length": 484,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "vjRI_9VRlNM",
+   "for": "gap",
+   "use": "Los Santos Pounders card locations → c7 collectible cards",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL LOS SANTOS POUNDERS Card Locations (100% GUIDE)",
+   "length": 92,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "efnwYUemj_8",
+   "for": "gap",
+   "use": "Every safehouse → safehouse places (Ch-gated)",
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "EVERY SAFEHOUSE In GTA 6!",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "enfckZ2t458",
+   "for": "gap",
+   "use": "Port Gellhorn missing persons cases (Dead Man Downunder) → e3; frames of where, not the bodies",
+   "creator": "Dead Man Downunder",
+   "channel": "https://www.youtube.com/@DeadManDownunder",
+   "title": "HOW TO COMPLETE THE PORT GELLHORN MISSING PERSONS CASES IN GTA 6!",
+   "length": null,
+   "licence_seen_in_cloud": "2026-12-03"
+  },
+  {
+   "video": "XN71jpXNSvE",
+   "for": "gap",
+   "use": "Everygreen Mall visit (LunarGaming) → mall shops",
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - What Happens If You Go To The Everygreen Mall",
+   "length": 221,
+   "licence_seen_in_cloud": "2026-12-03"
+  }
+ ]
+}

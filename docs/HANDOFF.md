@@ -1,6 +1,24 @@
 # Handoff (3 Dec 2026, night)
 
-Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history.
+Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
+
+## Cloud session, 3 Dec 2026 (latest): clothes, tattoos and wiki pictures
+Emma asked for clothes and tattoos as well as hair, and pictures for the other places that have none. The session was a cloud one (no built-in browser), so no video stills were captured; everything below is ready for the local batch 5 session.
+- **More → Looks → Clothes / Tattoos** (new tabs): one card per clothes brand or tattoo studio from `STY`, showing only branches open in Emma's chapter (at Ch 2: 9 clothes shops, 3 studios; later ones are counted, not named). The card shows a real picture when a reachable branch has one, else a hanger / tattoo-machine drawing. The sheet lists each branch with Map and **Add photo**, plus every picture. Page title is now "Looks: hair, clothes, tattoos".
+- **Look sheet:** a real picture now shows large (drawing only as fallback), the note says "In-game pictures…" instead of "Drawing based on the name…", card thumbnails use the small pack, and `nameOf` knows look ids, so the lightbox shows the look's name.
+- **GTA 6 Wiki:** 65 of the 75 pictures in `tools/gta6wiki-missing.json` added to their own wiki pages (bars, cafés, car washes, gyms, gas stations, convenience stores, street food, golf, book swaps, 1010 murals, Ammu-Nation, Peewee's billboards, mission step pictures). New packs `op/w21–w23.json` + `op/wt5.json`; they inherit the page's chapter gating. The 10 character portraits with no page in the app are left out (no known chapter).
+- **Batch 5 candidates:** 27 more CC BY videos (licence line seen 3 Dec 2026): 12 clothes, 4 tattoos, 6 shops (gun stores, mod shops, Pay 'n' Spray), 5 gaps (1010 murals, Pounders cards, safehouses, Port Gellhorn missing persons, Everygreen Mall). 56 in all.
+- **`tools/coverage.js`** now also lists shops with no picture (clothes 63 of 67, tattoos 9 of 11, salons 15 of 18, gun shops 19 of 24, mod shops 8 of 14, Pay 'n' Spray 19 of 19).
+- `docs/NEXT-SESSION-PROMPT.md` updated with the clothes/tattoos/shops step.
+
+## Cloud session, 3 Dec 2026 (late)
+- **Next local session: paste `docs/NEXT-SESSION-PROMPT.md`.** It sets up stills batch 5 (hairstyles and the items with no pictures).
+- YouTube shows a cloud container "Sign in to confirm you're not a bot", so captures **must** run locally. Search pages still work from the cloud: 29 licence-checked candidates are in `tools/video-stills/batches/batch5-candidates.json`.
+- New `tools/coverage.js` writes `docs/COVERAGE.md`: 160 of 221 finds, secrets and encounters have no pictures, and 0 of 414 salon looks have a real picture.
+- The 18 secret-hairstyle stills (s7) are now also attached to their magazine items: ml3, ml5, ml7, ml8, ml10 and ml15. Each magazine look's sheet in More → Looks shows them under "Unlock it first", gated by the magazine's chapter.
+- The Now card shows the next mission's GTA 6 Wiki route picture.
+- Emma confirmed that MeowDB/NiaDB gave permission for the looks data (noted in CLAUDE.md). She will take console screenshots in the salon during New Look; the packing tool for them (`pack_own.py`, PLAN.md Phase 1.1) isn't written yet.
+- `tools/gta6wiki-missing.json`: 75 GTA 6 Wiki pictures not in the app yet.
 
 ## How the last session worked
 A **local** Claude Code session in Emma's Claude desktop app, with the repo cloned to `C:\Users\Emma\Downloads\Demma-GTA` and the built-in browser (`Claude_Browser` tools). This works; use the same setup for any further stills work. A cloud session can't reach the built-in browser or Emma's Downloads.

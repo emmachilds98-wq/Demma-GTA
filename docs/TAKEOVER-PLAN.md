@@ -29,7 +29,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 4. The stills pipeline in one page
 The full detail is in `docs/VIDEO-STILLS.md`.
 1. **Find videos**: run `tools/video-stills/find_cc_videos.js` in the built-in browser on a youtube.com page. Keep only rows with `cc: true`, and check the licence line on each video's own page.
-2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta7`** and **`gta-cc-frames-7.json`**. Commit the plan under `tools/video-stills/batches/`.
+2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta7`** and **`gta-cc-frames-7.json`** (`ccgta6` was used by batch 5). Commit the plan under `tools/video-stills/batches/`.
 3. **Capture**:
    - Show the Browser pane with `mcp__ccd_view__show_pane` (pane `preview`); ads stall while it's hidden. Run `capture.js` with the javascript tool on a `youtube.com/watch` page.
    - It presses Skip by itself. If YouTube ignores that, poll for the Skip button's position (the snippet is in VIDEO-STILLS.md) and press it with `computer` → `left_click`.
@@ -55,6 +55,8 @@ The full detail is in `docs/VIDEO-STILLS.md`.
 - **Emma's Downloads**: the wiki's `side-activities.webp` is a generic kayak banner with no location.
 
 ## 6. What to do next (in order)
+**Update 3 Dec 2026 (latest):** stills batch 5 is done (local session, late night: DPJ's makeup magazines, guns, the cowboy hat, tactical gear, Jason's rides; see HANDOFF.md). The cloud session's list in `tools/video-stills/batches/batch5-candidates.json` (clothes shops, tattoo studios, other shops, salon menus for hairstyles, gaps) is still to do: run it next as **batch 6** with `docs/NEXT-SESSION-PROMPT.md`, using `ccgta7` / `gta-cc-frames-7.json`. It supersedes point 2 below.
+
 1. **Wait for Emma.** Don't start a new batch unless she asks ("add more photos" means start batch 6).
 2. **Batch 6 candidates** (CC BY confirmed 3 Dec 2026, not used yet):
    - `FeZgt7pZ7NI` (the rest of Randy's wish list);
