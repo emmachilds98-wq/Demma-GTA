@@ -30,6 +30,8 @@ Why this shape:
 - YouTube ads have to finish before the main video's frames are available, and ads stall while the Browser pane is hidden. Ask Emma to keep the pane open (**Ctrl+Shift+B** in the Claude desktop app) during a capture.
 - Embedded players (`/embed/`, youtube-nocookie) refuse to play in the pane (error 153), so capture on normal `youtube.com/watch` pages.
 - The capture script plays a few seconds, pauses, then seeks. When YouTube shows its own **Skip ad** button, the script presses it, as a viewer would (Emma asked for this; keep it). It never mutes, speeds up, hides or blocks ads: unskippable ones play out and the script waits for them. Seeking past mid-video ad breaks triggers most ads, so long videos (over about 8 minutes) cost the most waiting: sample them more sparsely.
+- YouTube sometimes ignores the script's click on Skip (it can tell the click didn't come from a real pointer). If `__job.state` sits at `waiting … ad=true` with the Skip button showing, press the button with the browser's own click tool (`computer` → `left_click` on it). This poll finds it and returns its position in the 800-px screenshot frame:
+  `const b=[...document.querySelectorAll('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern')].find(x=>x.offsetParent!==null); const r=b&&b.getBoundingClientRect(); JSON.stringify({state:__job.state, n:__job.log.length, skip:r?[Math.round((r.x+r.width/2)*800/innerWidth),Math.round((r.y+r.height/2)*800/innerWidth)]:null})`
 - If YouTube shows its cookie consent dialog ("Before you continue"), the video won't start. Choose **Reject all**.
 
 ## Step by step
@@ -48,6 +50,8 @@ Write a plan input (see `plan-input.example.json`), then:
 cd tools/video-stills
 python3 make_plan.py my-input.json --db ccgta4 --out gta-cc-frames-4.json
 ```
+
+To revisit only some chapters of a video already used, give `"ranges": "1:09-2:26 3:33-4:43", "every": 8` instead of `chapters`.
 
 Use a **new** `--db` and `--out` name each batch. It writes `capture.js` (don't commit it).
 

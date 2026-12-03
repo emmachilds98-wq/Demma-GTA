@@ -161,6 +161,18 @@
    "channel": "https://www.youtube.com/@xLunarGaming",
    "title": "GTA 6 – All 6 Unique TOPPER Vehicle Locations (Rare Standout Cars)",
    "licence_checked": "2026-12-03"
+  },
+  "bNqea0o7q5Q": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - President Russo’s Pistol & Cold War Rifle (Secret Bunker Door Codes)",
+   "licence_checked": "2026-12-03"
+  },
+  "APhhOVif-3o": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - The Abandoned Research Safe Code & Door Code (Unique Jetski)",
+   "licence_checked": "2026-12-03"
   }
  },
  "stills": [
@@ -366,13 +378,13 @@
    "item": "s7",
    "video": "krhKsi7VkmQ",
    "t": 50,
-   "caption": "Map: Spiky Bun & Framing"
+   "caption": "Map: Black Ear Web Buzz Cut, Mariana County"
   },
   {
    "item": "s7",
    "video": "krhKsi7VkmQ",
    "t": 90,
-   "caption": "The magazine is inside the house"
+   "caption": "Black Ear Web Buzz Cut: the magazine is inside this house"
   },
   {
    "item": "s7",
@@ -1219,6 +1231,192 @@
    "video": "DF8urO5k68w",
    "t": 100,
    "caption": "Map: Blue Silk Walton, close up"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 60,
+   "caption": "Map close-up: the Ear Web Buzz Cut house, Palmetto Ave"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 84,
+   "caption": "Ear Web Buzz Cut: the front door"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 100,
+   "caption": "Ear Web Buzz Cut: the magazine on the table"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 126,
+   "caption": "Map: Rose High Twin Buns"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 134,
+   "caption": "Rose High Twin Buns: the motel block"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 150,
+   "caption": "Rose High Twin Buns: the door of Room 05"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 166,
+   "caption": "Rose High Twin Buns: the magazine on the bed"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 331,
+   "caption": "Map: Floral Bun & Wavy Framing"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 355,
+   "caption": "Floral Bun & Wavy Framing: the back door"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 363,
+   "caption": "Floral Bun & Wavy Framing: the storeroom inside"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 400,
+   "caption": "Map: Pixie Cut, Washington Beach"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 416,
+   "caption": "Pixie Cut: the side entrance of the Albany Hotel"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 456,
+   "caption": "Pixie Cut: the ladders up to the roof"
+  },
+  {
+   "item": "s7",
+   "video": "krhKsi7VkmQ",
+   "t": 488,
+   "caption": "Pixie Cut: the magazine by the spa pool"
+  },
+  {
+   "item": "r15",
+   "video": "6NuvCYycfJ8",
+   "t": 110,
+   "caption": "Map: the motel south of Hamlet"
+  },
+  {
+   "item": "r15",
+   "video": "6NuvCYycfJ8",
+   "t": 182,
+   "caption": "The rundown motel at night"
+  },
+  {
+   "item": "r15",
+   "video": "6NuvCYycfJ8",
+   "t": 191,
+   "caption": "The Laird 350 case in the room"
+  },
+  {
+   "item": "r18",
+   "video": "8BBr9KQB-7Q",
+   "t": 622,
+   "caption": "Map: the south-eastern Permit Keys island"
+  },
+  {
+   "item": "r18",
+   "video": "8BBr9KQB-7Q",
+   "t": 636,
+   "caption": "Climb into the wreck on the beach"
+  },
+  {
+   "item": "e18",
+   "video": "APhhOVif-3o",
+   "t": 39,
+   "caption": "The boardwalk to the research outpost"
+  },
+  {
+   "item": "e18",
+   "video": "APhhOVif-3o",
+   "t": 51,
+   "caption": "The keypad on the door"
+  },
+  {
+   "item": "g11",
+   "video": "APhhOVif-3o",
+   "t": 39,
+   "caption": "The boardwalk to the research outpost"
+  },
+  {
+   "item": "g11",
+   "video": "APhhOVif-3o",
+   "t": 51,
+   "caption": "The keypad on the door"
+  },
+  {
+   "item": "e18",
+   "video": "APhhOVif-3o",
+   "t": 15,
+   "caption": "The safe inside the outpost"
+  },
+  {
+   "item": "e18",
+   "video": "APhhOVif-3o",
+   "t": 75,
+   "caption": "A unique jet ski in the boathouse"
+  },
+  {
+   "item": "e6",
+   "video": "bNqea0o7q5Q",
+   "t": 15,
+   "caption": "Map: the memorial, Downtown Vice City"
+  },
+  {
+   "item": "e6",
+   "video": "bNqea0o7q5Q",
+   "t": 25,
+   "caption": "The memorial wall: talk to the veteran"
+  },
+  {
+   "item": "e6",
+   "video": "bNqea0o7q5Q",
+   "t": 45,
+   "caption": "Map: Sharktooth Island"
+  },
+  {
+   "item": "e6",
+   "video": "bNqea0o7q5Q",
+   "t": 75,
+   "caption": "The bunker door on Sharktooth Island"
+  },
+  {
+   "item": "e6",
+   "video": "bNqea0o7q5Q",
+   "t": 135,
+   "caption": "Map: the black site in the woods"
+  },
+  {
+   "item": "e6",
+   "video": "bNqea0o7q5Q",
+   "t": 165,
+   "caption": "The hatch keypad on a tree"
   }
  ]
 }

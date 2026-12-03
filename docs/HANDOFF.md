@@ -10,6 +10,17 @@ Windows notes for this machine:
 - Run the stills scripts with `-I -X utf8`, e.g. `python.exe -I -X utf8 tools\video-stills\build_stills.py --frames <dir>`. Without `-X utf8` Python reads `stills.json` as cp1252 and mangles the en dashes in titles.
 - To preview the app, `C:\Users\Emma\Downloads\.claude\launch.json` has a `guide` server (http.server on port 8765 serving the repo). It sits outside the repo on purpose.
 
+## Done: batch 4 (3 Dec 2026, night)
+- Captured 152 frames from 5 CC BY videos (plan: `tools/video-stills/batches/batch4-plan.json`; IndexedDB `ccgta5`; file `gta-cc-frames-5.json` in Emma's Downloads). Three of the videos had been used lightly in batch 1, so `make_plan.py` gained a `ranges` option to sample only the unused chapters.
+- **Ads:** YouTube sometimes ignored the script's own click on Skip this time, so Skip was pressed with the browser's click tool instead. How is in `docs/VIDEO-STILLS.md`.
+- **31 new still entries.** The app now has 198 unique stills on 44 items (`op/y0–y10.json` + `op/yt0–yt1.json`).
+  - s7 Secret Lucia hairstyles: map, door and magazine for Ear Web Buzz Cut, Rose High Twin Buns (Room 05), Floral Bun & Wavy Framing and Pixie Cut (14).
+  - **Fixed a batch 1 caption:** the 0:50 map in `krhKsi7VkmQ` was labelled Spiky Bun & Framing because the creator's on-screen title says so. The magazine picked up there is the Ear Web Buzz Cut, so the caption now says that.
+  - r15 Kingfisher's motel tiger (3), r18 Assassin Nipper wreck (2), e18 Giant crab + g11 Crabshack (boardwalk, door keypad; plus safe and jet ski for e18), e6 President's bunker trail (memorial, Sharktooth Island, black site hatch; 6).
+- Checked at 420 px: no console errors; all 396 images decode; Giant crab lightbox shows "1 of 4" and "Video still: LunarGaming (CC BY)".
+- Not added, for later: Buntosaurus Bat (Dino Golf adventure golf and batting cages, `8BBr9KQB-7Q` ~6:31) and the Badger R&D Tower sniper, parachute and Delights Dancers card (`6NuvCYycfJ8` ~5:15): no app item, and the maps don't pin the spot. The Marabunta Grande KZ-59 (`8BBr9KQB-7Q` ~1:09) has the same problem. The cash-stash segment of `6NuvCYycfJ8` shows bodies, so skip it.
+- More CC BY videos found but not used yet: `FeZgt7pZ7NI` (rest of Randy's wish list), `ugQIeaJ-m78` (F&F Charger), `d4toGT7dV_s` (Grand Theft Auto Clips, 18 cars: check it's their own footage), `Jza3XbSmJIw` (best weapons), `_bM4rxLlmp8` (safe codes), `-yc3MdLMPRU` (6 more SCOOP cars).
+
 ## Done: batch 3 (3 Dec 2026, late evening)
 - Captured 254 frames from 14 CC BY videos (plan: `tools/video-stills/batches/batch3-plan.json`; IndexedDB `ccgta4`; file `gta-cc-frames-4.json` in Emma's Downloads). 83 "Skip ad" presses, no timeouts.
 - **Ads:** Emma asked that capture press YouTube's own **Skip ad** button whenever it's offered. `capture.template.js` now does this itself; nothing is muted, sped up or blocked. If YouTube's cookie dialog blocks playback, choose **Reject all**. Both are in `docs/VIDEO-STILLS.md`. (The skip counter over-counts a little: it ticks once a second while the button is still showing.)
@@ -42,7 +53,7 @@ Windows notes for this machine:
 - Frames showing bodies, story scenes, other people's dialogue or later-chapter prompts were left out.
 
 ## Open
-1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json` (all used), plus `cc-test-0XJyw.jpg` and `ccgta-CdYIk_8AEC8-0025.jpg` if still there. Claude doesn't delete there.
+1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json`, `gta-cc-frames-5.json` (all used), plus `cc-test-0XJyw.jpg` and `ccgta-CdYIk_8AEC8-0025.jpg` if still there. Claude doesn't delete there.
 2. **GitHub only from now on.** Emma decided on 3 Dec 2026 not to update the Claude artifact copy any more (its 512-file limit can't take more pictures). It stays at its last version, without batch 2. Work only on this repo; see "Where the app lives" in CLAUDE.md.
 3. **Not yet checked in the app:** whether the encounter `r31` displays its two pictures (they're wired with `addTo`, as for e52).
 4. **Waiting on Emma:** her hand-saved GTA Wiki pages (Official Screenshots page and the Trailer screenshots category). Add those images with a link back to each picture's page.
