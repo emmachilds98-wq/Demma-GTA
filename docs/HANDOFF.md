@@ -2,6 +2,17 @@
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
 
+## Done: batch 7 (3 Dec 2026, late evening, local session)
+- Emma asked to keep adding photos. Captured 359 frames from 11 CC BY videos (plan: `tools/video-stills/batches/batch7-plan.json`; IndexedDB `ccgta8`), POSTed to `receiver.py` (no Save click). Skip was pressed by hand when YouTube's own skipper didn't.
+- **8 new still entries from 5 videos.** The app now has 350 unique stills on 114 items (56 videos, still in `op/y0–y17.json` + `op/yt0–yt2.json`). New creator: Lionka Meow.
+  - Looks: Jason beard Light Growth and hair colour Blonde Balayage (Barnacle Beauties menu, DEATHSHOT GAMING).
+  - `c11` Kenton's treasures: a wreck dive with the site counter, and the pick-up prompt (Nippton Games).
+  - `g13` Turnt Nipper .38: taking it from the crashed ultralight.
+  - `v28` Free helicopters and planes: the Buzzard helipad west of Port Gellhorn (map + pad).
+  - `o5` Vice Auto Customs: the workshop under the overpass (Ch 3, hidden at Ch 2).
+- Skipped: `jr9j9vTWStQ` (a compilation with podcast footage and story spoilers); `UISQUeH9KxY` (Just Moved In mission walkthrough); `d-a5lSo_VsQ` (same tasks as `QFy-rzdnF50`, with a channel watermark and Korean UI); Mammatus, Duster and Volatus videos (`ugZetANGMmE`, `CLcCz93fYJ0`, `ErttmYJfID0`: no frame shows where the aircraft is; the Volatus is on a Vice City rooftop); the rest of `QFy-rzdnF50` (Jason's Chapter 1 errands; the jeweller has no app entry); the other `yawJ_axP9QQ` frames (caption text over the picture).
+- Checked at 420 px: Light Growth shows its picture, the lightbox says "Video still: DEATHSHOT GAMING (CC BY)", Kenton's treasures shows the two new thumbs, no console errors.
+
 ## Done: batch 6 (3 Dec 2026, evening, local session)
 - Emma asked (from her phone) for dark mode by default and more in-game pictures. Dark mode ("Night") is now the default theme (commit ff655a4).
 - Captured 437 frames from 16 CC BY videos (plan: `tools/video-stills/batches/batch6-plan.json`; IndexedDB `ccgta7`). **No Save click needed:** the frames were POSTed to `tools/video-stills/receiver.py` on 127.0.0.1:8777, so nothing went to Emma's Downloads. Skip was pressed by hand on 6 ads.

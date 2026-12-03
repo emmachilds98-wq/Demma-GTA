@@ -5,7 +5,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 1. Where things stand
 - **The app**: `index.html` in this repo, deployed to https://emmachilds98-wq.github.io/Demma-GTA/ by `.github/workflows/pages.yml` on every push to `main`. That's the only copy kept up to date. The old Claude artifact copy is frozen (Emma's decision, 3 Dec 2026). Don't sync it.
 - **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Her state is in her phone's localStorage (`leonida-guide`), not in the repo.
-- **Video stills**: 342 unique stills on 110 items from 51 CC BY videos (372 registry entries; some stills are shared by two items). Packs: `op/y0–y17.json` (full) and `op/yt0–yt2.json` (thumbs). Batch 6 (3 Dec 2026) added the first real hair, beard and makeup pictures in Looks, plus salons and shops. The registry is `tools/video-stills/stills.json`.
+- **Video stills**: 350 unique stills on 114 items from 56 CC BY videos (380 registry entries; some stills are shared by two items). Packs: `op/y0–y17.json` (full) and `op/yt0–yt2.json` (thumbs). Batch 6 (3 Dec 2026) added the first real hair, beard and makeup pictures in Looks, plus salons and shops; batch 7 added a few more looks, Kenton's dives, the Buzzard pad and Vice Auto Customs. The registry is `tools/video-stills/stills.json`.
 - **Audit (3 Dec 2026)**: every registered still is in both a full and a thumb pack. There are no orphans, every key is wired in the STILLS block, every item id exists, and every creator and video is credited.
 - **Nothing is waiting to go in.** Every frame captured in batches 1–4 was reviewed. Each was either used or deliberately left out (section 5). Every picture in Emma's Downloads is already in the app, apart from one generic banner that shows no location.
 
@@ -29,7 +29,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 4. The stills pipeline in one page
 The full detail is in `docs/VIDEO-STILLS.md`.
 1. **Find videos**: run `tools/video-stills/find_cc_videos.js` in the built-in browser on a youtube.com page. Keep only rows with `cc: true`, and check the licence line on each video's own page.
-2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta8`** and **`gta-cc-frames-8.json`** (`ccgta7` was used by batch 6). Commit the plan under `tools/video-stills/batches/`.
+2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta9`** and **`gta-cc-frames-9.json`** (`ccgta8` was used by batch 7). Commit the plan under `tools/video-stills/batches/`.
 3. **Capture**:
    - Show the Browser pane with `mcp__ccd_view__show_pane` (pane `preview`); ads stall while it's hidden. Run `capture.js` with the javascript tool on a `youtube.com/watch` page.
    - It presses Skip by itself. If YouTube ignores that, poll for the Skip button's position (the snippet is in VIDEO-STILLS.md) and press it with `computer` → `left_click`.
@@ -52,11 +52,12 @@ The full detail is in `docs/VIDEO-STILLS.md`.
   - the Convict Kalinga .50 in a pit (`5oMIJNjyddc` ~0:11) and the Quarter Mile ES9 on Waxman Island (`Jza3XbSmJIw` ~1:29): no clear spot.
 - **From `O5HxL0WpN0w`**: Nitepower (no shop name or map in the frames), and Donnie's revolver (`PiywNTMtbKE`, mission content).
 - **From batch 5**: `ePjTmLIKFnA` (Andy's job, mission-like) and `nYXQ4dPeyH4` (gloves come from a story job) gave nothing to add; frames with bodies in `kToqJQzMnzY` and `Jza3XbSmJIw` were skipped.
+- **From batch 7**: `jr9j9vTWStQ` (compilation with podcast footage and story spoilers); `UISQUeH9KxY` (mission walkthrough); `d-a5lSo_VsQ` (watermark, duplicate of `QFy-rzdnF50`); aircraft videos with no location in frame (`ugZetANGMmE`, `CLcCz93fYJ0`, `ErttmYJfID0`).
 - **From batch 6**: all How to Everything videos (guide text over unrelated footage); `d4toGT7dV_s` (other creators' footage); `msob5VusYMo` (facecam); `LMfR_bdjBXo` (money-glitch advert overlay).
 - **Emma's Downloads**: the wiki's `side-activities.webp` is a generic kayak banner with no location.
 
 ## 6. What to do next (in order)
-**Update 3 Dec 2026 (evening):** batch 6 is done (see HANDOFF.md). Still open from the candidate list: Lucia hair colours (the app has no matching colour entries), more salons' menus, tattoo studios other than Freedom Tattoo, and the garage price clash noted in HANDOFF.md. Use `ccgta8` / `gta-cc-frames-8.json` next.
+**Update 3 Dec 2026 (evening):** batch 6 is done (see HANDOFF.md). Still open from the candidate list: Lucia hair colours (the app has no matching colour entries), more salons' menus, tattoo studios other than Freedom Tattoo, and the garage price clash noted in HANDOFF.md. Batch 7 used `ccgta8`; use `ccgta9` / `gta-cc-frames-9.json` next.
 
 **Earlier update:** stills batch 5 is done (local session, late night: DPJ's makeup magazines, guns, the cowboy hat, tactical gear, Jason's rides; see HANDOFF.md). The cloud session's list in `tools/video-stills/batches/batch5-candidates.json` (clothes shops, tattoo studios, other shops, salon menus for hairstyles, gaps) is still to do: run it next as **batch 6** with `docs/NEXT-SESSION-PROMPT.md`, using `ccgta7` / `gta-cc-frames-7.json`. It supersedes point 2 below.
 
