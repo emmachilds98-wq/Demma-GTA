@@ -1,5 +1,7 @@
 # GTA VI guide — notes for Claude
 
+**Taking over?** Read `docs/TAKEOVER-PLAN.md` first (current state, Emma's rules, setup, next steps), then `docs/HANDOFF.md` for the history.
+
 Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (Ultimate Edition). It's a single-file web app served by GitHub Pages from this repo. Private use; not affiliated with Rockstar Games.
 
 ## What the app is for

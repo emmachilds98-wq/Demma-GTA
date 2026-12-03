@@ -1,6 +1,6 @@
-# Handoff (3 Dec 2026, late evening)
+# Handoff (3 Dec 2026, night)
 
-Where things stand, for the next Claude session.
+Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history.
 
 ## How the last session worked
 A **local** Claude Code session in Emma's Claude desktop app, with the repo cloned to `C:\Users\Emma\Downloads\Demma-GTA` and the built-in browser (`Claude_Browser` tools). This works; use the same setup for any further stills work. A cloud session can't reach the built-in browser or Emma's Downloads.
@@ -9,6 +9,15 @@ Windows notes for this machine:
 - Python 3.12 is installed per-user at `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (not on PATH; `python`/`python3` hit the Microsoft Store stub). Pillow is installed into it.
 - Run the stills scripts with `-I -X utf8`, e.g. `python.exe -I -X utf8 tools\video-stills\build_stills.py --frames <dir>`. Without `-X utf8` Python reads `stills.json` as cp1252 and mangles the en dashes in titles.
 - To preview the app, `C:\Users\Emma\Downloads\.claude\launch.json` has a `guide` server (http.server on port 8765 serving the repo). It sits outside the repo on purpose.
+
+## Done: wrap-up (3 Dec 2026, night)
+- Reviewed every frame left over from batches 3 and 4 and every picture in Emma's Downloads. **Nothing usable is left to go in.**
+- Added the last 8 stills from `O5HxL0WpN0w` (LunarGaming):
+  - `g28` is renamed "Shotguns outside Vice City" and gains the Watcher Pro Moreland 850 (Tactical Outlet Guns, Belville: map and listing) and the Woodhatch Longshot (Woodhatch, Capri: map and listing). It now has 11 stills.
+  - New `g29` "Shotguns: Vice City" (Ch 3, 4 stills): the Bruiser Super400 at Vice City Gun & Pawn, Rockridge, and the Backdoor Hobo at Zenon's Pawn Shop, La Perle.
+  - Shop `n5` Woodhatch now lists its exclusive, the Woodhatch Longshot.
+- The app now has 206 unique stills on 45 items (`op/y0–y11.json` + `op/yt0–yt1.json`). The audit is clean. Checked at 420 px: the new pictures decode, and the lightbox shows "11 of 11" and "Video still: LunarGaming (CC BY)".
+- Wrote `docs/TAKEOVER-PLAN.md` for the next instance.
 
 ## Done: batch 4 (3 Dec 2026, night)
 - Captured 152 frames from 5 CC BY videos (plan: `tools/video-stills/batches/batch4-plan.json`; IndexedDB `ccgta5`; file `gta-cc-frames-5.json` in Emma's Downloads). Three of the videos had been used lightly in batch 1, so `make_plan.py` gained a `ranges` option to sample only the unused chapters.
@@ -53,12 +62,12 @@ Windows notes for this machine:
 - Frames showing bodies, story scenes, other people's dialogue or later-chapter prompts were left out.
 
 ## Open
-1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json`, `gta-cc-frames-5.json` (all used), plus `cc-test-0XJyw.jpg` and `ccgta-CdYIk_8AEC8-0025.jpg` if still there. Claude doesn't delete there.
+1. **Emma's Downloads** has leftover files she can delete: `gta-cc-frames.json`, `gta-cc-frames-2.json`, `gta-cc-frames-3.json`, `gta-cc-frames-4.json`, `gta-cc-frames-5.json` (all used), plus the test pictures `cc-test-0XJyw.jpg`, `ccgta.jpg` and `ccgta-CdYIk_8AEC8-*.jpg` (0025, 0031, 0039, 0049, 0054, 0070). Claude doesn't delete there.
 2. **GitHub only from now on.** Emma decided on 3 Dec 2026 not to update the Claude artifact copy any more (its 512-file limit can't take more pictures). It stays at its last version, without batch 2. Work only on this repo; see "Where the app lives" in CLAUDE.md.
 3. **Not yet checked in the app:** whether the encounter `r31` displays its two pictures (they're wired with `addTo`, as for e52).
 4. **Waiting on Emma:** her hand-saved GTA Wiki pages (Official Screenshots page and the Trailer screenshots category). Add those images with a link back to each picture's page.
 5. **Waiting on a reply:** gta6database's answer to Emma's permission request. Nothing from that site until then.
 6. **Offered, not answered:** a weekly scheduled update sweep.
-7. Ideas for a batch 4: the Vice City shop shotguns above (sample those chapters more densely to catch the map marker); Rampant Stallion has no map frame yet (the hot rods video around 3:51–4:43); LunarGaming says the Keys video is part 1 of a 400-item series, so later parts may cover other counties.
+7. Ideas for batch 5 are in `docs/TAKEOVER-PLAN.md` §6. The Vice City shop shotguns from batch 3 are now in (`g28`, `g29`); Nitepower stays out because its frames show neither a shop name nor a map.
 
 Emma is in Chapter 2; her next mission is "New Look".
