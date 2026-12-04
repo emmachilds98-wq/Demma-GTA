@@ -106,3 +106,7 @@ app = re.sub(r"<!-- STILLS-CREDITS:START -->.*?<!-- STILLS-CREDITS:END -->", lam
 open(a.app, "w", encoding="utf-8").write(app)
 print("%d stills on %d items, %d full packs, %d thumb packs, %.1f MB" %
       (len(full), len(items), len(P), len(T), sum(map(len, full.values())) / 1e6))
+
+# one small file per thumbnail (op/t/<key>.jpg), so the app doesn't pull whole thumb packs
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "split_thumbs.py")], check=False)

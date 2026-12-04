@@ -13,9 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>GTA VI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..100,400..800;1,75..100,700..900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE everyday companion app for a long game, calm but with holiday heat
    IDEA a pocket road-trip guide for the Leonida coast: stops along one highway, a checklist per stop
@@ -326,6 +324,7 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .hero2 .hp{color:#ffb0b2;font-weight:700}
 .hero2 .htp b{color:#46d3c9}
 .hero2 .hbtn{display:flex;gap:8px;margin-top:4px}
+.hbtn{flex-wrap:wrap}.hbtn .bthen,.hero2 .hbtn .bthen{flex:1 0 100%;white-space:normal;overflow:visible}
 /* More start page */
 .mth{margin:18px 0 8px}
 .appupd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 10px}.appupd small{opacity:.7}
@@ -1732,7 +1731,7 @@ button,a,[role=button],input[type=checkbox]{-webkit-tap-highlight-color:transpar
   <button data-v="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>More</button>
 </div></nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -2383,6 +2382,8 @@ const midOf = t => t.startsWith("sq") ? t : ((ALL.find(m => m.n === t) || {}).id
 const LINKS_BY = {};
 Object.keys(COL_LINK).forEach(cid => { const [t, rel] = COL_LINK[cid]; const mid = midOf(t); if (!mid) return; (LINKS_BY[mid] = LINKS_BY[mid] || []).push([cid, rel]); });
 const COLN = {}; COL.forEach(c => { COLN[c[0]] = c; });
+/* offline cache (sw.js); "Check for update" below clears it and reloads */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 const SECN = {}; const appUpdate = async () => { const b = $("#appUpd"); b.disabled = true; b.textContent = "Checking…"; try { if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } await fetch(location.pathname + "?v=" + Date.now(), {cache: "reload"}); } catch (e) {} const u = new URL(location.href); u.searchParams.set("v", Date.now()); location.replace(u.toString()); };
 const appVer = () => { const el = $("#appVer"); if (!el) return; const d = new Date(document.lastModified); if (!isNaN(d)) el.textContent = "This copy: " + d.toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); };
 setTimeout(appVer, 0);
@@ -2438,7 +2439,7 @@ Object.assign(OPI, {"gd-L1074":"x0","gd-L1369":"x0","gd-L1482":"x0","gd-L1488":"
 const OPC = {}, OPL = {};
 const opLoad = f => OPL[f] || (OPL[f] = fetch("op/" + f + ".json").then(r => r.json()).then(d => { Object.keys(d).forEach(k => OPC[/^[wxy]?t\d*$/.test(f) ? "t:" + k : k] = d[k]); }).catch(() => {}));
 /* packs load only when one of their pictures is near the screen (pictures in hidden tabs or far down a list wait) */
-const opGet = im => { const m = /#op(t?):([\w-]+)$/.exec(im.getAttribute("src") || ""); if (!m) return; const k = m[2], key = m[1] ? "t:" + k : k; const go = () => { if (OPC[key]) im.src = OPC[key]; }; if (OPC[key]) go(); else opLoad(m[1] ? (OPT[k] || "t") : OPI[k]).then(go); };
+const opGet = im => { const m = /#op(t?):([\w-]+)$/.exec(im.getAttribute("src") || ""); if (!m) return; const k = m[2], key = m[1] ? "t:" + k : k; const go = () => { if (OPC[key]) im.src = OPC[key]; }; if (m[1] && !im.dataset.tp) { im.dataset.tp = 1; im.addEventListener("error", function f() { im.removeEventListener("error", f); opLoad(OPT[k] || "t").then(() => { if (OPC[key]) im.src = OPC[key]; }); }); im.src = "op/t/" + k + ".jpg"; return; } /* thumbnails: one small file each (tools/split_thumbs.py), whole pack only as a fallback */ if (OPC[key]) go(); else opLoad(m[1] ? (OPT[k] || "t") : OPI[k]).then(go); };
 const opIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { opIO.unobserve(e.target); opGet(e.target); } }), {rootMargin:"900px 600px"}) : null;
 const opFix = im => { const m = /#op(t?):([\w-]+)$/.exec(im.getAttribute("src") || ""); if (!m) return; if (OPC[m[1] ? "t:" + m[2] : m[2]] || !opIO) opGet(im); else opIO.observe(im); };
 try { new MutationObserver(ms => ms.forEach(m => { if (m.type === "attributes") { if (m.target.tagName === "IMG") opFix(m.target); return; } m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === "IMG") opFix(n); else n.querySelectorAll && n.querySelectorAll('img[src*="#op"]').forEach(opFix); }); })).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:["src"]}); } catch (e) {}
@@ -3864,7 +3865,7 @@ const renderNow = nx => {
   if (nx) {
     const after = ALL.slice(ALL.indexOf(nx) + 1).find(m => m.t === "m");
     const tot = ALL.filter(m => m.ch === nx.ch).length;
-    $("#nextBox").innerHTML = `<div class="hero2"><div class="hrow"><span class="pill">Next up</span><span class="meta">Mission ${mNo(nx)} of ${tot}</span></div><div class="hwho">${nx.w ? WHOT[nx.w] : "Check the map icon for who to play"}</div>${(() => { const wk = Object.keys(WAITS).find(k => WAITS[k].nx === nx.n && st.done[waitKeyId(k)]); const own = WAITS[nx.n] && WAITS[nx.n].k === "gate" ? WAITS[nx.n] : null; const w = wk ? WAITS[wk] : own; return w ? `<div class="hwait"><b>${w.k === "gate" ? "First, money:" : "First, wait:"}</b> ${w.t}</div>` : ""; })()}<div class="ht">${nx.n}</div>${nx.hs ? `<p><b>How to start:</b> ${nx.hs}</p>` : ""}${nx.o ? `<p>${nx.o}</p>` : ""}${nx.pk ? `<p class="hp">Pick: ${nx.pk}</p>` : ""}${choiceBox(nx.n)}${nx.tip ? `<p class="htp"><b>Tip</b> ${nx.tip}</p>` : ""}${nx.get ? `<p class="htp"><b>You get</b> ${nx.get}</p>` : ""}${missionLinks(nx.id)}${wkStrip(WKM[nx.n], nx.ch, nx.id)}<div class="hbtn"><button class="b1" data-done="${nx.id}">Mark done</button>${nx.n !== "Prologue" ? `<button class="b2" data-storymap>On the map</button>` : ""}${after ? `<button class="b2" data-go2="missions" data-ch2="${after.ch}">Then: ${after.n}</button>` : ""}</div></div>`;
+    $("#nextBox").innerHTML = `<div class="hero2"><div class="hrow"><span class="pill">Next up</span><span class="meta">Mission ${mNo(nx)} of ${tot}</span></div><div class="hwho">${nx.w ? WHOT[nx.w] : "Check the map icon for who to play"}</div>${(() => { const wk = Object.keys(WAITS).find(k => WAITS[k].nx === nx.n && st.done[waitKeyId(k)]); const own = WAITS[nx.n] && WAITS[nx.n].k === "gate" ? WAITS[nx.n] : null; const w = wk ? WAITS[wk] : own; return w ? `<div class="hwait"><b>${w.k === "gate" ? "First, money:" : "First, wait:"}</b> ${w.t}</div>` : ""; })()}<div class="ht">${nx.n}</div>${nx.hs ? `<p><b>How to start:</b> ${nx.hs}</p>` : ""}${nx.o ? `<p>${nx.o}</p>` : ""}${nx.pk ? `<p class="hp">Pick: ${nx.pk}</p>` : ""}${choiceBox(nx.n)}${nx.tip ? `<p class="htp"><b>Tip</b> ${nx.tip}</p>` : ""}${nx.get ? `<p class="htp"><b>You get</b> ${nx.get}</p>` : ""}${missionLinks(nx.id)}${wkStrip(WKM[nx.n], nx.ch, nx.id)}<div class="hbtn"><button class="b1" data-done="${nx.id}">Mark done</button>${nx.n !== "Prologue" ? `<button class="b2" data-storymap>On the map</button>` : ""}${after ? `<button class="b2 bthen" data-go2="missions" data-ch2="${after.ch}">Then: ${after.n}</button>` : ""}</div></div>`;
   } else $("#nextBox").innerHTML = '<p class="empty">Every story mission is ticked.</p>';
   $("#nowH").textContent = nx ? `Chapter ${nx.ch} · ${CHN[nx.ch]}` : "Story complete";
   $("#segs").innerHTML = [1,2,3,4,5].map(k => `<button data-go="ch${k}" aria-label="Open Chapter ${k}" class="${k < (nx ? nx.ch : 6) ? "d" : k === (nx ? nx.ch : 0) ? "h" : ""}"><i></i></button>`).join("");
