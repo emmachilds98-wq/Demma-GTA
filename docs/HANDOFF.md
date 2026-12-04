@@ -3,16 +3,20 @@
 ## Now (keep this section short and current; history is below)
 *Updated 4 Dec 2026.*
 - **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Plays passively and spares people.
-- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 14 (checked with `tools/check_live.py`).
+- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 15 (checked with `tools/check_live.py`).
 - **How to work**: open Code sessions in the Claude desktop app on `C:\Users\Emma\Downloads\Demma-GTA`. **/stills-batch** runs a picture batch (local sessions only: YouTube blocks cloud ones). **/go-live** commits, pushes and proves the deploy ran. Cloud sessions can do map, data and code work, then /go-live.
-- **Stills**: 405 unique stills on 158 items from 82 CC BY videos (437 registry entries). Packs `op/y0–y20.json`, `op/yt0–yt2.json`.
-- **Next capture names**: `ccgta16` / `gta-cc-frames-16.json`; next plan file `batch15-plan.json`.
+- **Stills**: 411 unique stills on 165 items from 82 CC BY videos (445 registry entries). Packs `op/y0–y20.json`, `op/yt0–yt2.json`.
+- **Next capture names**: `ccgta17` / `gta-cc-frames-17.json`; next plan file `batch16-plan.json`.
 - **Ads**: the capture script's own `click()` on Skip is ignored by YouTube (untrusted event). Poll for the button's position and press it with a real click (browser `computer` left_click). Prefer short videos: long ones get a mid-roll ad on nearly every seek.
-- **Still without a picture**: gun rows `w1 w4 w5 w6 w8–w13 w23 w25 w29 w31–w35 w37–w40` (needs an Ammu-Nation or weapon-wheel video that isn't How to Everything); finds `g2 g5 g6 g7 g15 g16 g17 g23 g24`; cars `d10 d12 d16 d22`; most Looks (Jason creative cuts, Lucia colours, nails); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
+- **Still without a picture**: gun rows `w1 w5 w6 w9–w13 w23 w25 w29 w31 w32 w34 w35 w37–w40` (Ammu-Nation videos so far only show the starter stock); finds `g2 g5 g6 g7 g15 g17 g24`; cars `d10 d12 d16 d22`; most Looks (~380 of ~414 salon looks: Jason creative cuts, Lucia colours, makeup, nails; the CC BY salon videos found so far only show the starter menus); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
 - **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: batch 15 (4 Dec 2026, local session)
+- Densely re-captured 6 known CC BY videos (`batch15-plan.json`, IndexedDB `ccgta16`, 424 frames, 4 chunks): Ammu-Nation menus (`iWlKQsFdoxY`), the LunarGaming weapon-variant showcase (`Jza3XbSmJIw`), Lucia's magazine route (`krhKsi7VkmQ`) and three salon videos. Ads were no problem with the real-click Skip.
+- New pictures: `g16` and `w4` (Gil's Kalinga .50, @59), `g23` (Francisco's LMG, @131), `w33` (Throttler Verro, @152), `w8` (Guardia Brothers VF5, @101), `ml12` and look `lkLh-spiky-bun-and-framing` (`krhKsi7VkmQ` @172 the look, @300 the magazine on the rooftop counter). Variant pictures on gun rows say which variant is shown.
+- Nothing new for the other shop guns or salon looks: the Ammu-Nation video only has the starter stock (all pictured already) and the salon videos show the starter menus, already used.
 ## Done: Chapter 3–5 walkthroughs, 100% counters, gang operations, batch 14 (4 Dec 2026, local session)
 - Emma: "fill all gaps for every chapter and complete photos for all our missing items, hair, places and more ... bring more walkthrough depth ... as well as any other function we're missing that other sites offer". Mid-batch: "can you optimise work to stop being slowed down by ads, youre not skippingg".
 - **Walkthroughs**: every blank story row in Chapters 3–5 now has an objective and practical tips (36 rows: Raul's Next Job, Heist Planning, all of Chapter 4's blanks, all of Chapter 5). Facts from Output Lag, finalboss, etalongame, gtafieldguide, PowerPyx, gtabay and similar, in our own words, spoiler-light (no twists or deaths).
