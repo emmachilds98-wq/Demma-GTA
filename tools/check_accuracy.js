@@ -41,7 +41,7 @@ const srv = http.createServer((q, r) => {
 }).listen(0, async () => {
   const url = `http://localhost:${srv.address().port}/`;
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 420, height: 900 } });
+  const p = await b.newPage({ viewport: { width: 420, height: 900 }, serviceWorkers: "block" });
   const errors = [];
   p.on("pageerror", e => errors.push(String(e)));
   p.on("console", m => { if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) errors.push(m.text()); });

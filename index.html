@@ -13,9 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>GTA VI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..100,400..800;1,75..100,700..900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="vendor/fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE everyday companion app for a long game, calm but with holiday heat
    IDEA a pocket road-trip guide for the Leonida coast: stops along one highway, a checklist per stop
@@ -103,6 +101,26 @@ select:focus,input[type=number]:focus,button:focus-visible,.hd input:focus-visib
 .lab{font-weight:700}
 .lab.tp{color:var(--sea)}
 .lab.gt{color:var(--sun)}
+.chz{margin:8px 0 6px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.chzh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}.chz .psb{width:100%;display:flex}.chz .psb button{flex:1 1 0}
+.chz ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.chz li{padding:6px 8px;border-radius:9px;border:1px solid transparent;line-height:1.35}
+.chz li.fit{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,var(--card))}
+.chz li b{margin-left:4px}.chz li span:not(.cs){color:var(--muted)}
+.chz .note{margin:6px 0 0}
+.cs{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;margin-right:3px;vertical-align:1px}
+.cs.ps-g{background:color-mix(in srgb,var(--sea) 18%,var(--card));color:var(--sea)}
+.cs.ps-n{background:var(--soft);color:var(--ink)}
+.cs.ps-e{background:color-mix(in srgb,var(--coral) 18%,var(--card));color:var(--coral)}
+.cs.bad{background:color-mix(in srgb,var(--coral) 30%,var(--card));color:var(--coral)}
+.fitm{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--sea);margin-top:2px}
+.psb{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.psb button{padding:4px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.psb button+button{border-left:1px solid var(--line)}
+.psb button.on.ps-g{background:var(--sea);color:#fff}.psb button.on.ps-n{background:var(--ink);color:var(--card)}.psb button.on.ps-e{background:var(--coral);color:#fff}
+.chz .psb button.ps-g,.chz .psb button.ps-n,.chz .psb button.ps-e{background:transparent;background-image:none;height:auto;min-height:0;min-width:0;width:auto;box-shadow:none;border-radius:0;margin:0;padding:3px 9px;font-size:12px;line-height:1.3;color:var(--muted)}.chz .psb button.on.ps-g{background:var(--sea);color:#fff}.chz .psb button.on.ps-n{background:var(--ink);color:var(--card)}.chz .psb button.on.ps-e{background:var(--coral);color:#fff}
+.wps{margin:6px 0 0;font-weight:600}.wps3{grid-template-columns:repeat(3,1fr)}
+.bd.ch{background:color-mix(in srgb,var(--sea) 16%,var(--card));color:var(--sea)}
 .pk{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--coral) 14%,var(--card));color:var(--coral);font-weight:700;font-size:15px}
 .ms.next{border:2px solid var(--coral)}
 .bd.nx{background:var(--coral);color:#fff}
@@ -306,6 +324,7 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .hero2 .hp{color:#ffb0b2;font-weight:700}
 .hero2 .htp b{color:#46d3c9}
 .hero2 .hbtn{display:flex;gap:8px;margin-top:4px}
+.hbtn{flex-wrap:wrap}.hbtn .bthen,.hero2 .hbtn .bthen{flex:1 0 100%;white-space:normal;overflow:visible}
 /* More start page */
 .mth{margin:18px 0 8px}
 .appupd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 10px}.appupd small{opacity:.7}
@@ -1712,7 +1731,7 @@ button,a,[role=button],input[type=checkbox]{-webkit-tap-highlight-color:transpar
   <button data-v="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>More</button>
 </div></nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -2309,6 +2328,36 @@ const WHO_FIX = {"Thrillbillies (Billy 1)":"E","Twist Wrist, Smash, Grab (Billy 
 const ALL = [];
 Object.keys(M).forEach(c => M[c].forEach((m, i) => ALL.push({id:"m" + c + "-" + i, ch:+c, n:m[0], w:m[1]||WHO_FIX[m[0]]||(+c === 1 ? "J" : ""), t:m[2]||"m", o:m[3]||"", pk:m[4]||"", tip:m[5]||"", get:m[6]||"", fl:m[7]||"", hs:START[m[0]]||""})));
 if (FIRST) { st.ch = 1; st.fch = 1; st.v2 = 1; st.wNeed = 1; }
+/* ===== Playthrough style (st.style: g good, n neutral, e evil). It only steers: every option stays on the card, the one that fits is highlighted.
+   CHOICES: mission name → {u: 1 if single-source (shown as unconfirmed), n: note under the options, o: [[styles that fit, option, what it does]]}.
+   Sources (facts in our own words): GTA 6 Wiki (criminal-profile, endings-guide, bad-driver, afternoon-delight, starting-from-zero), MetaForge choices list, game8 choices list, Radio Times, space4games; plus picks already in M. ===== */
+const PSTYLE = {g:["Good", "Spare people, talk things down, keep the Criminal Profile clean."], n:["Neutral", "No lean either way: whatever pays or plays best."], e:["Evil", "Ruthless: take the violent options."]};
+const CHOICES = {
+ "Hey Arnold!": {o:[["gn", "Spare him", "Counts towards a clean Criminal Profile for Jason. He's reported to send $10,000 later in the story as thanks."], ["e", "Shoot him", "Pushes Jason's Criminal Profile the harder way. No reward."]]},
+ "Clean Up After Donnie": {u:1, o:[["gn", "Reason", "Talk only."], ["en", "Threaten", "Talk only."]], n:"It turns into a fight either way. How you finish the fight still counts towards the Criminal Profile."},
+ "Day Release": {u:1, o:[["gn", "Ride the jet ski together, hold hands at the club and the hotel", "Each one raises the relationship."], ["e", "Ride alone, don't hold hands", "No relationship boost."]]},
+ "Swamped": {u:1, o:[["gn", "Back home, tell Lucia that Brian is retiring", "Raises the relationship."], ["e", "Keep it to yourself", "No boost."]]},
+ "Girl's Trip": {o:[["gn", "Defuse, both times", "No fight, and Lucia gets Professional points."], ["e", "Provoke", "Starts a fight. The mission carries on the same."]]},
+ "Collect Chemicals for Kyle (Kyle 2)": {o:[["g", "Pay the bikers $5,000", "No fight and no chase."], ["ne", "Refuse to pay and take the van", "A gunfight and a two-star chase, but you keep your $5,000."]], n:"Kyle pays $1,000 either way."},
+ "Twist Wrist, Smash, Grab (Billy 2)": {u:1, o:[["g", "Calm the guard down", ""], ["n", "Leave him", ""], ["e", "Threaten him", ""]], n:"Nothing changes: you get your $2,000 whichever you pick."},
+ "Afternoon Delight": {o:[["gn", "Help: Jason dances", "Longer. Lucia goes for the safe alone and Jason has to get her out, and Jason needs new clothes afterwards."], ["en", "Don't help", "Quicker. Jason starts the robbery early and the whole club is alerted."]], n:"Same pay either way: $10,000 from Vicki the next day."},
+ "Dealer's Choice": {o:[["gn", "Pure product", "The deal goes through smoothly."], ["n", "Cut product, then \"My Bad, Half Price?\"", "The buyers accept, but you're paid less."], ["e", "Cut product, then \"Take It or Leave It\"", "A shootout with the buyers, then the police. Letting the timer run out does the same."]]},
+ "Dubious Provenance": {o:[["gn", "Spare Halifax at the end", "Keeps the Criminal Profile clean. You still get his stash."], ["e", "Shoot him", "Pushes the profile towards Violent. You still get the stash."]]},
+ "The Missing Link": {o:[["gn", "Set Monty down on land", "Get all the answers without lowering him fully into the water for Professional points."], ["e", "Drop him to the alligator", ""]], n:"He doesn't make it out of the mission either way."},
+ "Safe Word": {o:[["gn", "Turn down the next scenes", "Lucia stays happy, and you still get into Gil's office."], ["e", "Join in", "Upsets Lucia."]]},
+ "Bricked Up": {u:1, o:[["gne", "Grab Boobie's red bag of bricks during the raid", "Professional bonus and extra cash."]]},
+ "Bad Driver!": {o:[["gn", "Spare Felipe", "Opens Collect Felipe's Gift: his '80 Impaler."], ["en", "Kill him", "Andrea pays you $20,000."]]},
+ "Child's Play": {o:[["gn", "Don't shoot", ""], ["en", "Shoot", ""]], n:"Same outcome either way. One guide says Jason shooting doesn't count against his profile (unconfirmed)."},
+ "This is a Free Call From...": {u:1, o:[["gn", "Talk Shayna down, then talk the gang down", "No fight, and the gang leaves the drugs behind."], ["e", "Shoot the gang", "Adds a fight."]]},
+ "Starting From Zero": {o:[["gn", "Shoot neither: let the timer run out", "Restrained profile points."], ["e", "Pull the trigger", "The story carries on the same way."]]},
+ "VC Baby": {o:[["gn", "Help", "Better Criminal Profile."]]},
+ "Protective Custody": {o:[["gne", "Wait until Family Savings is $2,000,000, then take the shoot option", "Needed for the best ending."], ["", "Accept the offer", "Leads to a bad ending, whatever your style."]]}
+};
+const psBtns = (cls) => `<div class="psb${cls ? " " + cls : ""}" role="group" aria-label="Playthrough style">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="ps-${k}${st.style === k ? " on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}</button>`).join("")}</div>`;
+const choiceBox = n => { const c = CHOICES[n]; if (!c) return ""; const s = st.style;
+  return `<div class="chz" data-cn="${n.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"><div class="chzh"><b>Choice${c.o.length > 1 ? "s" : ""} here${c.u ? ' <span class="bd y">Unconfirmed</span>' : ""}</b>${psBtns("sm")}</div>${s ? "" : `<p class="note">Pick a playthrough style to highlight the option that fits. Every option stays listed.</p>`}<ul>${c.o.map(o => { const fit = s && o[0].includes(s); const tags = o[0].split("").map(k => `<span class="cs ps-${k}">${PSTYLE[k][0]}</span>`).join("") || '<span class="cs bad">Avoid</span>'; return `<li class="${fit ? "fit" : ""}">${tags}<b>${o[1]}</b>${o[2] ? ` <span>${o[2]}</span>` : ""}${fit ? '<em class="fitm">Fits your style</em>' : ""}</li>`; }).join("")}</ul>${c.n ? `<p class="note">${c.n}</p>` : ""}</div>`; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-pstyle]"); if (!b) return; e.stopPropagation(); const k = b.dataset.pstyle; st.style = st.style === k ? "" : k; save();
+  if (!$("#welcome").hidden) { const y = $("#welcome").scrollTop; wDraw(); $("#welcome").scrollTop = y; } document.querySelectorAll(".chz[data-cn]").forEach(x => { x.outerHTML = choiceBox(x.dataset.cn); }); }, true);
 if (!st.v2) { ALL.forEach((m, i) => { if (m.ch === 1 || (m.ch === 2 && i <= ALL.findIndex(x => x.n === "Moses"))) st.done[m.id] = true; }); st.ch = 2; st.v2 = 1; save(); }
 
 
@@ -2333,6 +2382,8 @@ const midOf = t => t.startsWith("sq") ? t : ((ALL.find(m => m.n === t) || {}).id
 const LINKS_BY = {};
 Object.keys(COL_LINK).forEach(cid => { const [t, rel] = COL_LINK[cid]; const mid = midOf(t); if (!mid) return; (LINKS_BY[mid] = LINKS_BY[mid] || []).push([cid, rel]); });
 const COLN = {}; COL.forEach(c => { COLN[c[0]] = c; });
+/* offline cache (sw.js); "Check for update" below clears it and reloads */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 const SECN = {}; const appUpdate = async () => { const b = $("#appUpd"); b.disabled = true; b.textContent = "Checking…"; try { if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } await fetch(location.pathname + "?v=" + Date.now(), {cache: "reload"}); } catch (e) {} const u = new URL(location.href); u.searchParams.set("v", Date.now()); location.replace(u.toString()); };
 const appVer = () => { const el = $("#appVer"); if (!el) return; const d = new Date(document.lastModified); if (!isNaN(d)) el.textContent = "This copy: " + d.toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); };
 setTimeout(appVer, 0);
@@ -2388,7 +2439,7 @@ Object.assign(OPI, {"gd-L1074":"x0","gd-L1369":"x0","gd-L1482":"x0","gd-L1488":"
 const OPC = {}, OPL = {};
 const opLoad = f => OPL[f] || (OPL[f] = fetch("op/" + f + ".json").then(r => r.json()).then(d => { Object.keys(d).forEach(k => OPC[/^[wxy]?t\d*$/.test(f) ? "t:" + k : k] = d[k]); }).catch(() => {}));
 /* packs load only when one of their pictures is near the screen (pictures in hidden tabs or far down a list wait) */
-const opGet = im => { const m = /#op(t?):([\w-]+)$/.exec(im.getAttribute("src") || ""); if (!m) return; const k = m[2], key = m[1] ? "t:" + k : k; const go = () => { if (OPC[key]) im.src = OPC[key]; }; if (OPC[key]) go(); else opLoad(m[1] ? (OPT[k] || "t") : OPI[k]).then(go); };
+const opGet = im => { const m = /#op(t?):([\w-]+)$/.exec(im.getAttribute("src") || ""); if (!m) return; const k = m[2], key = m[1] ? "t:" + k : k; const go = () => { if (OPC[key]) im.src = OPC[key]; }; if (m[1] && !im.dataset.tp) { im.dataset.tp = 1; im.addEventListener("error", function f() { im.removeEventListener("error", f); opLoad(OPT[k] || "t").then(() => { if (OPC[key]) im.src = OPC[key]; }); }); im.src = "op/t/" + k + ".jpg"; return; } /* thumbnails: one small file each (tools/split_thumbs.py), whole pack only as a fallback */ if (OPC[key]) go(); else opLoad(m[1] ? (OPT[k] || "t") : OPI[k]).then(go); };
 const opIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { opIO.unobserve(e.target); opGet(e.target); } }), {rootMargin:"900px 600px"}) : null;
 const opFix = im => { const m = /#op(t?):([\w-]+)$/.exec(im.getAttribute("src") || ""); if (!m) return; if (OPC[m[1] ? "t:" + m[2] : m[2]] || !opIO) opGet(im); else opIO.observe(im); };
 try { new MutationObserver(ms => ms.forEach(m => { if (m.type === "attributes") { if (m.target.tagName === "IMG") opFix(m.target); return; } m.addedNodes.forEach(n => { if (n.nodeType !== 1) return; if (n.tagName === "IMG") opFix(n); else n.querySelectorAll && n.querySelectorAll('img[src*="#op"]').forEach(opFix); }); })).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:["src"]}); } catch (e) {}
@@ -2681,7 +2732,7 @@ const waitBd = w => w ? `<span class="bd wt">${WAIT_LAB[w.k]}</span>` : "";
 const waitCal = w => w ? `<div class="cal w"><b>${WAIT_HEAD[w.k]}</b><p>${w.t}</p>${w.k === "call" || w.k === "later" ? '<button class="lnk" data-go2="tips">Still nothing after a day or two?</button>' : ""}</div>` : "";
 const idOfName = n => { if (!n) return ""; if (/^(sq|e|v|g|c|m)\d/.test(n) && !ALL.some(m => m.n === n)) return n; const m = ALL.find(x => x.n === n); return m ? m.id : ""; };
 const waitKeyId = k => /^(sq|e)\d/.test(k) ? k : idOfName(k);
-const mCard = m => { const lk = missionLinks(m.id); const wk = wkStrip(WKM[m.n], m.ch, m.id); const has = m.o||m.pk||m.tip||m.get||m.hs||lk||wk; const gc = grabCount(m.id); return `<div class="it ms${isOpen(m.id) ? " open" : ""}" data-mid="${m.id}">${head(m.id, `<span class="no">${mNo(m)}</span>` + m.n, (gc ? `<span class="bd r">${gc} to grab</span>` : "") + badges(m) + waitBd(waitOf(m.id, m.n)), has || waitOf(m.id, m.n))}${has || waitOf(m.id, m.n) ? `<div class="bdy">${m.hs ? `<p><span class="hs">How to start:</span> ${m.hs}</p>` : ""}${m.o ? `<p>${m.o}</p>` : ""}${m.pk ? `<div class="pk">Pick: ${m.pk}</div>` : ""}${m.tip ? `<p><span class="lab tp">Tip:</span> ${m.tip}</p>` : ""}${lk}${m.get ? `<p><span class="lab gt">You get:</span> ${m.get}</p>` : ""}${waitCal(waitOf(m.id, m.n))}${wk}<p class="note" style="margin:6px 0 0"><a class="lnk" href="${vidUrl(m.n, " walkthrough")}" target="_blank" rel="noopener">Watch a video guide</a></p>${acts(m.id, m.n, 0)}</div>` : ""}</div>`; };
+const mCard = m => { const lk = missionLinks(m.id); const wk = wkStrip(WKM[m.n], m.ch, m.id); const has = m.o||m.pk||m.tip||m.get||m.hs||lk||wk||CHOICES[m.n]; const gc = grabCount(m.id); return `<div class="it ms${isOpen(m.id) ? " open" : ""}" data-mid="${m.id}">${head(m.id, `<span class="no">${mNo(m)}</span>` + m.n, (gc ? `<span class="bd r">${gc} to grab</span>` : "") + badges(m) + (CHOICES[m.n] ? '<span class="bd ch">Choice</span>' : "") + waitBd(waitOf(m.id, m.n)), has || waitOf(m.id, m.n))}${has || waitOf(m.id, m.n) ? `<div class="bdy">${m.hs ? `<p><span class="hs">How to start:</span> ${m.hs}</p>` : ""}${m.o ? `<p>${m.o}</p>` : ""}${m.pk ? `<div class="pk">Pick: ${m.pk}</div>` : ""}${choiceBox(m.n)}${m.tip ? `<p><span class="lab tp">Tip:</span> ${m.tip}</p>` : ""}${lk}${m.get ? `<p><span class="lab gt">You get:</span> ${m.get}</p>` : ""}${waitCal(waitOf(m.id, m.n))}${wk}<p class="note" style="margin:6px 0 0"><a class="lnk" href="${vidUrl(m.n, " walkthrough")}" target="_blank" rel="noopener">Watch a video guide</a></p>${acts(m.id, m.n, 0)}</div>` : ""}</div>`; };
 const sideCard = (s, k, i) => { const id = "sq" + k + "-" + i; const fl = s[2] || ""; const bds = `<span class="bd c">${k ? "Ch " + k : "Any ch"}</span>${wc(SIDE_WHO[id] || "")}<span class="bd g">Side quest</span>${fl.includes("f") ? '<span class="bd y lo">Trophy</span>' : ""}${fl.includes("x") ? '<span class="bd r">Missable</span>' : ""}${fl.includes("u") ? '<span class="bd y">Ultimate</span>' : ""}${waitBd(waitOf(id))}`; const lk = missionLinks(id); const wt = waitCal(waitOf(id)); const wk = wkStrip(WKS[id], k, id); return `<div class="it ms${isOpen(id) ? " open" : ""}" data-mid="${id}">${head(id, '<span class="no sd"></span>' + s[0], bds, s[1] || lk || wt || wk)}${s[1] || lk || wt || wk ? `<div class="bdy">${s[1] ? `<p><span class="hs">How to start:</span> ${s[1]}</p>` : ""}${lk}${wt}${wk}</div>` : ""}</div>`; };
 const colBadge = c => c[6] ? `<span class="bd r">Missable, Ch ${c[5] || c[4]}</span>` : c[5] ? `<span class="bd y">Before Ch ${c[5]} ends</span>` : `<span class="bd g">From Ch ${c[4]}</span>`;
 const CATN = {g:"Gun",v:"Vehicle",p:"Garage",m:"Mods & paint",s:"Clothes & style",c:"Collectible"};
@@ -3814,7 +3865,7 @@ const renderNow = nx => {
   if (nx) {
     const after = ALL.slice(ALL.indexOf(nx) + 1).find(m => m.t === "m");
     const tot = ALL.filter(m => m.ch === nx.ch).length;
-    $("#nextBox").innerHTML = `<div class="hero2"><div class="hrow"><span class="pill">Next up</span><span class="meta">Mission ${mNo(nx)} of ${tot}</span></div><div class="hwho">${nx.w ? WHOT[nx.w] : "Check the map icon for who to play"}</div>${(() => { const wk = Object.keys(WAITS).find(k => WAITS[k].nx === nx.n && st.done[waitKeyId(k)]); const own = WAITS[nx.n] && WAITS[nx.n].k === "gate" ? WAITS[nx.n] : null; const w = wk ? WAITS[wk] : own; return w ? `<div class="hwait"><b>${w.k === "gate" ? "First, money:" : "First, wait:"}</b> ${w.t}</div>` : ""; })()}<div class="ht">${nx.n}</div>${nx.hs ? `<p><b>How to start:</b> ${nx.hs}</p>` : ""}${nx.o ? `<p>${nx.o}</p>` : ""}${nx.pk ? `<p class="hp">Pick: ${nx.pk}</p>` : ""}${nx.tip ? `<p class="htp"><b>Tip</b> ${nx.tip}</p>` : ""}${nx.get ? `<p class="htp"><b>You get</b> ${nx.get}</p>` : ""}${missionLinks(nx.id)}${wkStrip(WKM[nx.n], nx.ch, nx.id)}<div class="hbtn"><button class="b1" data-done="${nx.id}">Mark done</button>${nx.n !== "Prologue" ? `<button class="b2" data-storymap>On the map</button>` : ""}${after ? `<button class="b2" data-go2="missions" data-ch2="${after.ch}">Then: ${after.n}</button>` : ""}</div></div>`;
+    $("#nextBox").innerHTML = `<div class="hero2"><div class="hrow"><span class="pill">Next up</span><span class="meta">Mission ${mNo(nx)} of ${tot}</span></div><div class="hwho">${nx.w ? WHOT[nx.w] : "Check the map icon for who to play"}</div>${(() => { const wk = Object.keys(WAITS).find(k => WAITS[k].nx === nx.n && st.done[waitKeyId(k)]); const own = WAITS[nx.n] && WAITS[nx.n].k === "gate" ? WAITS[nx.n] : null; const w = wk ? WAITS[wk] : own; return w ? `<div class="hwait"><b>${w.k === "gate" ? "First, money:" : "First, wait:"}</b> ${w.t}</div>` : ""; })()}<div class="ht">${nx.n}</div>${nx.hs ? `<p><b>How to start:</b> ${nx.hs}</p>` : ""}${nx.o ? `<p>${nx.o}</p>` : ""}${nx.pk ? `<p class="hp">Pick: ${nx.pk}</p>` : ""}${choiceBox(nx.n)}${nx.tip ? `<p class="htp"><b>Tip</b> ${nx.tip}</p>` : ""}${nx.get ? `<p class="htp"><b>You get</b> ${nx.get}</p>` : ""}${missionLinks(nx.id)}${wkStrip(WKM[nx.n], nx.ch, nx.id)}<div class="hbtn"><button class="b1" data-done="${nx.id}">Mark done</button>${nx.n !== "Prologue" ? `<button class="b2" data-storymap>On the map</button>` : ""}${after ? `<button class="b2 bthen" data-go2="missions" data-ch2="${after.ch}">Then: ${after.n}</button>` : ""}</div></div>`;
   } else $("#nextBox").innerHTML = '<p class="empty">Every story mission is ticked.</p>';
   $("#nowH").textContent = nx ? `Chapter ${nx.ch} · ${CHN[nx.ch]}` : "Story complete";
   $("#segs").innerHTML = [1,2,3,4,5].map(k => `<button data-go="ch${k}" aria-label="Open Chapter ${k}" class="${k < (nx ? nx.ch : 6) ? "d" : k === (nx ? nx.ch : 0) ? "h" : ""}"><i></i></button>`).join("");
@@ -4054,6 +4105,7 @@ const wDraw = () => {
   <div class="wwhere" id="wWhere"><h2>Where are you in the story?</h2><p class="lead">Change this when you move on. Everything before the mission you pick gets ticked.</p>
   <h3>Your chapter</h3><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
   ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><p class="lead">The one you haven't done yet.</p><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
+  <h3 id="wStyle">How do you want to play?</h3><p class="lead">This only steers the guide. Nothing is hidden: mission cards with a choice list every option, and the one that fits your style is highlighted. Change it here or on any choice, any time.</p><div class="wgrid wps3">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="${st.style === k ? "on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}<small>${PSTYLE[k][1]}</small></button>`).join("")}</div>${st.style === "e" ? `<p class="wps">The best ending needs a clean Criminal Profile, so cards still say which options cost it.</p>` : ""}<p class="note">Free roam counts too: Jason and Lucia each have a Criminal Profile. Robberies where nobody gets killed keep it clean; killing civilians and police drags it down.</p>
   ${first || wPick ? `<div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${!wSel ? "Pick where you are" : !first && nx && wSel === nx.id ? "Keep this and show what's next" : "Save and show what's next"}</button></div>` : ""}
   <h3>Your controller</h3><div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
   <details><summary>Moving from another device?</summary><p>On the old one, make a code in More → Backup, then paste it here.</p><textarea id="wCode" aria-label="Backup code"></textarea><button class="btn ghost" id="wLoad" type="button">Restore</button> <span class="msg" id="wMsg"></span></details></div></div>`;
