@@ -322,5 +322,17 @@
   "how": "landmark",
   "err_m": 5,
   "date": "2026-12-04"
+ },
+ "mj12": {
+  "src": "gtadb landmark L4993 \"The Emerald, Thompson Ave, Ocean Beach\"; IGN, beebom, gfinity: magazine on The Emerald's roof pool deck",
+  "how": "landmark",
+  "err_m": 20,
+  "date": "2026-12-04"
+ },
+ "ml12": {
+  "src": "gtadb landmark L123 \"Annabelle Hotel, Ocean Beach\"; app text: rooftop jacuzzi counter",
+  "how": "landmark",
+  "err_m": 20,
+  "date": "2026-12-04"
  }
 }

@@ -1853,7 +1853,7 @@ const COL = [
  ["g9","g","Lyle's H&L .38","Car boot inside an old barn at a dead-end road in Bonanza. Use the side door.",2,0],
  ["g10","g","Swamp Bait Akulus + Cruel Huntsman's SM-69","Wrecked cabin in the Pelican Valley swamp: one inside, one on the boardwalk.",1,0],
  ["g11","g","Crabshack VF5","Keypad room at the abandoned research outpost, Pelican Valley. Needs the PC password, safe code and door code. Go by day: gators.",1,0],
- ["g12","g","Conspiracist Type 9","Bunker under a satellite-dish trailer in a Mariana County trailer lot. A rocket launcher sits nearby; keep it in your car boot.",1,0],
+ ["g12","g","Conspiracist Type 9","Bunker under a satellite-dish trailer in the fenced trailer lot across from Griffin Shooting Range, Balsero (west Vice City). A rocket launcher sits nearby; keep it in your car boot.",1,0],
  ["g13","g","Turnt Nipper .38","Crashed ultralight in a tree at the north tip of Bobcat Bay.",1,0],
  ["g14","g","Kingfishers W-22","Weapon case in the Kingfishers' fishing shack. Comes with scope and suppressor.",1,0],
  ["g15","g","Monty's 1992 Pistol","Photo-room floor during The Missing Link. No mission replays.",3,3,1],
@@ -3342,6 +3342,10 @@ const GMAN = {o13:[-1843,5650], o14:[-5658,6773], e10:[-1840,7080], e42:[-3000,6
 Object.assign(SEC_REG, {e21:"GR", e22:"GR", e25:"LE", e27:"AM"});
 Object.assign(COL_REG, {g3:"PG", g4:"PG", g7:"LX", g8:"LX", g18:"VC", g19:"VC", g21:"AM", g31:"VC", g32:"GR", g33:"AM", g34:"AM", g35:"VC", g36:"VC", c16:"PG", v6:"PG", v8:"PG", v12:"GR", v13:"VC", v16:"VC", v19:"VC", mj7:"VC", mj8:"VC", ml9:"VC", ml10:"VC"});
 Object.assign(GMAN, {g3:[-6866,3959], g21:[-2782,4526], c16:[-5366,3480], g32:[-2500,-3375,60], v19:[1946,649], ml10:[1965,1815], e25:[48,3512,300], g31:[-1284,394,60], g33:[-2025,3904,80], g34:[-2700,4060,150], g4:[-6470,3690,120], g19:[-1721,419,150], v6:[-6472,1968,400], v8:[-7013,4698,250], v13:[537,1301,150], v16:[768,470,200], g7:[-2619,8236,500], g8:[-3908,7889,300], g18:[722,-522,300], g35:[722,-522,300]});
+/* more finds placed (unpinned-finds thread, 4 Dec 2026; sources in docs/pins-sources.json and HANDOFF) */
+Object.assign(SEC_REG, {e18:"GR", e23:"KY"});
+Object.assign(COL_REG, {g11:"GR", g12:"VC", g13:"GR", g26:"PG", g30:"GR", v9:"VC", v10:"VC", v14:"VC", mj11:"VC", mj12:"VC", ml8:"VC", ml12:"VC"});
+Object.assign(GMAN, {mj12:[1729,1059], ml12:[1845,-245], e18:[-4070,-4310,350], g11:[-4070,-4310,350], e23:[-2470,-5965,70], g12:[-2650,570,150], g13:[-7240,-1322,200], g26:[-6338,4440,90], g30:[-3477,-4497,80], v9:[-989,1405,40], v10:[-1420,-1150,250], v14:[260,320,200], mj11:[-243,2180,50], ml8:[-235,2034,40]});
 /* no fixed spot (random roadside encounters, activities spread over many places): drawn as a shaded area, not a pin point */
 const GRAND = new Set("r1 r2 r5 r6 r8 r10 r11 r12 r14 r20 r21 r22 r23 r33 r34 r35 r36 r37 r38 r39 r40 e19 e37 e44 e62 a14 a16 a20 a22 r24 r26 r28 r32 r43 r44 r45 r49 r51 a15 e15 e16".split(" "));
 const g2ll = (x, y) => [-((16384 - y) / 2 - 2688 - 320) / 16, ((x + 16384) / 2 - 3200) / 16];
