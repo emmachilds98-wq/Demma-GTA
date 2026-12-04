@@ -13,6 +13,12 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: Looks polish and undo bar (4 Dec 2026, cloud session)
+- **NiaDB wording**: Looks footer no longer links meowdb; it says the drawings are the guide's own and real pictures replace them. Credits keep one plain line, "NiaDB (MeowDB), used with their permission" (CLAUDE.md records the permission), no link. There were never per-look deep links: the 4th `LOOKS_RAW` field is only the look's key (used in `st.lk` ids), so it stays.
+- **Looks header**: page title is just "Looks"; one-sentence intro; Jason/Lucia and the categories share one scroll row (`.lkbar`); sort, salon and the two toggles sit behind a **Filter** button (`#lkFp`), with active filters as removable chips (`#lkAct`, `data-lkun`). First look card starts about 190 px into the page at 420 px.
+- **Grid**: 3 columns by default (`.lkgrid.cmp`, Want/Got icon-only); "Big cards" toggles back (`st.lkBig`). Shops and the search results keep the old grid.
+- **Undo bar**: ticking any checkbox (`input[data-id]`) shows "Ticked: <name> · Undo" for 5 s (`#undo`, `undoBar`). All ticking now goes through `doneSet(id, v)`.
+
 ## Done: map thread: story pin, gang operations, start view, sea seams (4 Dec 2026, cloud session)
 - **Start view bug**: opening the app straight on `#map` on a fresh device built the map while the welcome screen still said Chapter 1, so it stayed on the Keys. `mapHome()` now centres on the story pin plus the chapter's area, and `showMap()` re-homes whenever the next story mission or chapter changes (`mapHomeFor`).
 - **"You are here in the story" pin**: yellow letter marker (J / L / J L, pulsing) from `storyAt()`: `MSPOT` (mission → named community-map place) or else `MBASE` (where you stay each chapter: Key Lento stilt house, Starlet Motel, Bayside apartment, Ocean Beach hotel). Sheet: who to play, goal, Open in Missions, Zoom, Set waypoint. Yellow **Story** chip in the map bar; **On the map** button on Now's Next up card.

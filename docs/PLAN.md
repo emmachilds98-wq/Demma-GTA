@@ -12,7 +12,7 @@ Never MeowDB, Fandom, ViMap, gta6database or commercial guide images.
 
 ---
 
-## Phase 0: check first (small, do before anything else)
+## Phase 0: check first (done 4 Dec 2026: see HANDOFF)
 - **Looks data source.** More → Looks and the Credits both say "data from NiaDB (meowdb.com/gta6/barbers)". `CLAUDE.md` says MeowDB blocks tools and must not be worked around. **Ask Emma how that data was obtained** (by hand, or with permission?). If nobody knows, keep the facts (names and prices are facts) but rewrite any copied wording and drop the per-look deep links. Don't add anything more from MeowDB.
 - **Looks intro says "real in-game shots"** but the look cards are drawings. Either add real shots (Phase 1) or change the sentence until they exist.
 
@@ -36,7 +36,7 @@ Goal: each hairstyle card in More → Looks can show a real picture of the look,
 - **Collect list thumbnails** are generic silhouettes (shotgun, car, hanger). When an item has a picture, use its real thumb in the row instead; keep the silhouette as the fallback.
 - **Map pins:** when a place or secret has a picture, show its thumb in the pin popup.
 
-## Phase 3: design polish (phone first)
+## Phase 3: design polish (phone first; Looks header and grid done 4 Dec 2026)
 Observed at 420 px:
 - **Looks header is too tall:** about 560 px of title, tabs, intro, Jason/Lucia, categories, search, sort, salon, chapter and picks before the first look. Proposed layout:
   - title on one line ("Looks");
