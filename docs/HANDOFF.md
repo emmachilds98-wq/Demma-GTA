@@ -13,6 +13,10 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: content sweep, Ch 2–3 missables (4 Dec 2026, cloud session)
+- Emma: "continue sweeping for more content we may have missed". Checked four Ch 2 and four Ch 3 missables guides (gtabase, metaforge, keengamer, ofzenandcomputing, gameriv, beebom) against the app: nearly everything was already in.
+- Added: rent-timing note on Overnight Charges (one source), save-first warning on Kyle 1, the Two Pricks in the Bush magazine (`c5`), the club bass dial and VIP booth on Welcome to Vice City, the alligator-pool Professional bonus on The Missing Link, and a "finish it in Chapter 2" warning on Alvan's missing tourists (one source).
+
 ## Done: Looks polish and undo bar (4 Dec 2026, cloud session)
 - **NiaDB wording**: Looks footer no longer links meowdb; it says the drawings are the guide's own and real pictures replace them. Credits keep one plain line, "NiaDB (MeowDB), used with their permission" (CLAUDE.md records the permission), no link. There were never per-look deep links: the 4th `LOOKS_RAW` field is only the look's key (used in `st.lk` ids), so it stays.
 - **Looks header**: page title is just "Looks"; one-sentence intro; Jason/Lucia and the categories share one scroll row (`.lkbar`); sort, salon and the two toggles sit behind a **Filter** button (`#lkFp`), with active filters as removable chips (`#lkAct`, `data-lkun`). First look card starts about 190 px into the page at 420 px.
