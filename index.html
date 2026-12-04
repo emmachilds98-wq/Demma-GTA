@@ -202,6 +202,14 @@ body.welc-on{overflow:hidden}
 .tier.got{background:color-mix(in srgb,var(--sea) 14%,var(--card));border-color:var(--sea)}
 .tier.next{border:2px solid var(--sun)}
 .tip .nm{font-size:16px}
+.tipbar{display:flex;gap:8px;align-items:center;margin:6px 0 4px}.tipbar .seg2{flex:none;margin:0}.tipbar .seg2 button{min-height:36px;padding:0 12px;font-size:13px}
+.tipbar input{flex:1;min-width:0;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Archivo,sans-serif;padding:0 12px}
+#tipList .find{margin:8px 0}#tipList .find summary{font-size:16px}#tipList .tip{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:10px 0;background:none;box-shadow:none}
+.tgn{margin-left:8px;font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:1px 8px}
+kbd.pb{display:inline-flex;align-items:center;gap:3px;min-height:22px;padding:0 6px;margin:0 1px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--soft);color:var(--ink);font:700 13px/1 Archivo,sans-serif;white-space:nowrap;vertical-align:1px}
+kbd.pf i{font-style:normal;font-weight:900}kbd.pf-x i{color:#6f9bff}kbd.pf-o i{color:#ff5f6d}kbd.pf-t i{color:#2fcf8f}kbd.pf-s i{color:#f27ad3}
+kbd.pf-a{background:#2e9e3f;color:#fff;border-color:#2e9e3f}kbd.pf-b{background:#d43b3b;color:#fff;border-color:#d43b3b}kbd.pf-xx{background:#2f6fd6;color:#fff;border-color:#2f6fd6}kbd.pf-y{background:#d9a400;color:#1c1b2b;border-color:#d9a400}
+kbd.pf-a,kbd.pf-b,kbd.pf-xx,kbd.pf-y{border-radius:999px;min-width:22px;justify-content:center;padding:0}
 .note{color:var(--muted);font-size:15px}
 .grp{font-size:14px;font-weight:700;color:var(--muted);margin:18px 0 4px}
 .empty{padding:28px 0;text-align:center;color:var(--muted)}
@@ -1550,9 +1558,8 @@ button,a,[role=button],input[type=checkbox]{-webkit-tap-highlight-color:transpar
       <div id="trList"></div>
     </div>
     <div class="sub" id="sub-tips">
-      <p class="lead">Buttons, and the moves and fixes the game never explains. Pick your controller and every button below changes to match.</p>
-      <div class="chips" id="padSw" role="group" aria-label="Controller"><button data-pad="ps">PlayStation</button><button data-pad="xb">Xbox</button></div>
-      <div class="chips" id="tipTabs"></div>
+      <p class="lead">Buttons, and the moves and fixes the game never explains.</p>
+      <div class="tipbar"><div class="seg2" id="padSw" role="group" aria-label="Controller"><button data-pad="ps">PlayStation</button><button data-pad="xb">Xbox</button></div><input id="tipQ" type="search" placeholder="Search: sprint, cover, radio…" aria-label="Search controls and tips"></div>
       <div id="tipList"></div>
     </div>
     <div class="sub" id="sub-backup">
@@ -2775,10 +2782,21 @@ $("#mnRules").innerHTML = RULES.map(t => `<div class="it">${t}</div>`).join("");
 $("#howList").innerHTML = CRIME.map((c, i) => `<details class="find"${i === 0 ? " open" : ""}><summary>${c[0]}</summary><ol>${c[1].map(x => `<li>${x}</li>`).join("")}</ol></details>`).join("");
 $("#starList").innerHTML = STARS.map(s => `<div class="it tip"><div class="nm">${s[0]}</div><p>${s[1]}</p></div>`).join("");
 $("#heatList").innerHTML = HEAT.map(s => `<div class="it tip"><div class="nm">${s[0]}</div><p>${s[1]}</p></div>`).join("");
-$("#tipTabs").innerHTML = [`<button data-tp="all">All</button>`].concat(TIPS.map((g, i) => `<button data-tp="${i}">${g[0]}</button>`)).join("");
 const PADX = {Cross:"A", Square:"X", Triangle:"Y", Circle:"B", L1:"LB", R1:"RB", L2:"LT", R2:"RT", L3:"LS", R3:"RS", Options:"Menu", Touchpad:"View"};
 const padTxt = t => t.replace(/\b(Cross|Square|Triangle|Circle|X|L1|R1|L2|R2|L3|R3|Options|Touchpad) \/ (A|B|X|Y|LB|RB|LT|RT|LS|RS|Menu|View)\b|\b(Cross|Square|Triangle|Circle|L1|R1|L2|R2|L3|R3|Options|Touchpad)\b/g, (m, a, b, c) => c ? (st.pad === "xb" ? PADX[c] : c) : st.pad === "xb" ? b : a === "X" ? "Cross" : a);
-const renderTips = () => { $$("#padSw button").forEach(b => { const on = b.dataset.pad === (st.pad || "ps"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); const tp = ($("#tipTabs .on") || {}).dataset; $("#tipList").innerHTML = TIPS.map((g, i) => `<div class="tg2" data-tg="${i}"${tp && tp.tp !== "all" && +tp.tp !== i ? ' style="display:none"' : ""}><h2>${g[0]}</h2>${g[1].map(t => `<div class="it tip"><div class="nm">${t[0]}</div><p>${padTxt(t[1])}</p></div>`).join("")}</div>`).join(""); };
+const PBS = {Cross:["✕","x"], Circle:["○","o"], Triangle:["△","t"], Square:["□","s"], A:["A","a"], B:["B","b"], X:["X","xx"], Y:["Y","y"]};
+const padChips = t => t.replace(/\bD-pad (Up|Down|Left|Right)\b|\b(Cross|Circle|Triangle|Square|L1|R1|L2|R2|L3|R3|Options|Touchpad|LB|RB|LT|RT|LS|RS|Menu|View)\b|\b([ABXY])\b(?![\w+'-])/g, (m, d, b, x) => {
+  if (d) return `<kbd class="pb">D-pad ${d}</kbd>`;
+  if (x) { if (st.pad !== "xb") return m; const f = PBS[x]; return `<kbd class="pb pf pf-${f[1]}" aria-label="${x} button">${x}</kbd>`; }
+  const f = PBS[b]; return f ? `<kbd class="pb pf pf-${f[1]}"><i aria-hidden="true">${f[0]}</i>${b}</kbd>` : `<kbd class="pb">${b}</kbd>`; });
+const tipOpen = new Set(["0"]);
+const renderTips = () => { $$("#padSw button").forEach(b => { const on = b.dataset.pad === (st.pad || "ps"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const q = (($("#tipQ") || {}).value || "").trim().toLowerCase();
+  const html = TIPS.map((g, i) => { const hits = g[1].filter(t => !q || (t[0] + " " + padTxt(t[1])).toLowerCase().includes(q)); if (!hits.length) return ""; const op = q || tipOpen.has(String(i));
+    return `<details class="tg2 find" data-tg="${i}"${op ? " open" : ""}><summary>${g[0].replace(/^Controls: (.)/, (m, c) => c.toUpperCase())}<span class="tgn">${hits.length}</span></summary>${hits.map(t => `<div class="it tip"><div class="nm">${t[0]}</div><p>${padChips(padTxt(t[1]))}</p></div>`).join("")}</details>`; }).join("");
+  $("#tipList").innerHTML = html || `<p class="empty">Nothing matches "${q.replace(/[<&"]/g, "")}".</p>`; };
+document.addEventListener("input", e => { if (e.target.id === "tipQ") renderTips(); });
+document.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("#tipList details") && !(($("#tipQ") || {}).value || "").trim()) { if (d.open) tipOpen.add(d.dataset.tg); else tipOpen.delete(d.dataset.tg); } }, true);
 renderTips();
 ["pj","pl"].forEach(id => { $("#" + id).innerHTML = PROFILES.map(p => `<option>${p}</option>`).join(""); });
 
@@ -3411,7 +3429,7 @@ const tracker = () => {
 /* navigation */
 const VIEWS = ["now","missions","map","collect","more"];
 const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","backup","look"];
-const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Looks",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Hidden mechanics",backup:"Backup"};
+const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Looks",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",backup:"Backup"};
 const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); const act = v === "more" && st.sub === "secrets" ? "secrets" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = st.sub === "secrets" || st.sub === "home"; };
 const go = (v, push) => {
@@ -3432,7 +3450,7 @@ const fromHash = () => { const h = (location.hash || "#now").slice(1); if (h.sta
 const search = q => {
   q = q.trim().toLowerCase();
   if (q.length < 2) { fromHash(); return; }
-  const pool = [ALL.map(mCard).join(""), COL.map(cCard).join(""), EARN.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join(""), AV.map(a => `<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`).join(""), $("#tipList").innerHTML, CODES.map(codeRow).join(""), TROPHIES.map(trCard).join(""), SECRETS.map(secCard).join(""), ACT.map(actCard).join(""), ROB.map(robRow).join("") + FENCE.map(fenceRow).join(""), CHAL.map(g => g[4].map((c, i) => chalCard(g, c, i)).join("")).join(""), CHEATS.map(cheatRow).join("")];
+  const pool = [ALL.map(mCard).join(""), COL.map(cCard).join(""), EARN.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join(""), AV.map(a => `<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`).join(""), TIPS.map(g => g[1].map(t => `<div class="it tip"><div class="nm">${t[0]}</div><p>${padChips(padTxt(t[1]))}</p></div>`).join("")).join(""), CODES.map(codeRow).join(""), TROPHIES.map(trCard).join(""), SECRETS.map(secCard).join(""), ACT.map(actCard).join(""), ROB.map(robRow).join("") + FENCE.map(fenceRow).join(""), CHAL.map(g => g[4].map((c, i) => chalCard(g, c, i)).join("")).join(""), CHEATS.map(cheatRow).join("")];
   const names = ["Missions","Collect","Money","Don't","Tips","Codes","Trophies","Secrets","Activities","Robbery","Challenges","Cheats"];
   const box = document.createElement("div");
   const out = [];
@@ -3560,7 +3578,7 @@ document.addEventListener("click", e => {
   else if (b.id === "rsYes") { st = {done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional", v2:1, fch:2, sub:"backup"}; save(); tracker(); renderFiltered(); $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; $("#rsMsg").className = "msg"; $("#rsMsg").textContent = "Everything cleared."; }
   else if (b.id === "expBtn") { expAll = !expAll; $$(".panel.on .ms").forEach(x => { if (expAll) openSet.add(x.dataset.mid); else openSet.delete(x.dataset.mid); }); sync(); }
   else if (b.dataset.cf) { cat = b.dataset.cf; $$("#colTabs button").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
-  else if (b.dataset.tp) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
+  else if (b.dataset.tp && $("#tipTabs")) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
 });
 /* ===== Home screen: where are you in the story? Shown on a new device; More → Backup reopens it ===== */
 let wCh = 0, wSel = "";
@@ -3963,7 +3981,6 @@ renderLooks();
 if (st.fch === undefined) st.fch = st.ch;
 $("#colTabs button").classList.add("on");
 setSub(SUBS.includes(st.sub) ? st.sub : "money");
-$("#tipTabs button").classList.add("on");
 applyLook(); tracker(); renderFiltered(); fromHash();
 }
 </script>
