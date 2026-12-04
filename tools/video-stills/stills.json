@@ -490,6 +490,36 @@
    "channel": "https://www.youtube.com/@TheNeonBrief",
    "title": "The Most Dangerous Gang in GTA 6 Isn't Even a Gang",
    "licence_checked": "2026-12-04"
+  },
+  "XXCSNMLzO9U": {
+   "creator": "Soiscool Mec",
+   "channel": "https://www.youtube.com/@soiscoolmec",
+   "title": "GTA 6 : Emplacements des ARMES LÉGENDAIRES GRATUITES dès le début",
+   "licence_checked": "2026-12-04"
+  },
+  "y_HlexmUeDs": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - DON'T MISS These 2 OP EARLY WEAPONS! (Legendary SMG & Rocket Launcher)",
+   "licence_checked": "2026-12-04"
+  },
+  "ofcW3xbv_OI": {
+   "creator": "GRAVE GAMING",
+   "channel": "https://www.youtube.com/@GRAVEGAMING",
+   "title": "GTA 6 Hides 2 Insane Guns in a Swamp",
+   "licence_checked": "2026-12-04"
+  },
+  "o8tYMSip_mc": {
+   "creator": "OSgaming9134",
+   "channel": "https://www.youtube.com/@OSgaming9134",
+   "title": "GTA 6 Gun Nut SMS-01 - Advanced Sniper Rifle - Unique Weapon Location",
+   "licence_checked": "2026-12-04"
+  },
+  "rSIqsSFPrQA": {
+   "creator": "Street Level Intel",
+   "channel": "https://www.youtube.com/@StreetLevelIntelTV",
+   "title": "GTA 6: Turned Into The HUNGER GAMES… For a LEGENDARY Sniper!",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3162,6 +3192,66 @@
    "video": "krhKsi7VkmQ",
    "t": 172,
    "caption": "Spiky Bun & Framing ($77)"
+  },
+  {
+   "item": "w10",
+   "video": "y_HlexmUeDs",
+   "t": 6,
+   "caption": "Conspiracist variant shown, with its stats"
+  },
+  {
+   "item": "w10",
+   "video": "XXCSNMLzO9U",
+   "t": 300,
+   "caption": "Conspiracist variant in its case in the bunker"
+  },
+  {
+   "item": "g12",
+   "video": "XXCSNMLzO9U",
+   "t": 300,
+   "caption": "The gun case in the bunker"
+  },
+  {
+   "item": "w5",
+   "video": "ofcW3xbv_OI",
+   "t": 83,
+   "caption": "Swamp Bait variant shown"
+  },
+  {
+   "item": "w6",
+   "video": "XXCSNMLzO9U",
+   "t": 543,
+   "caption": "Couch Potato variant: you get it by sitting on the sofa (French game text)"
+  },
+  {
+   "item": "g4",
+   "video": "XXCSNMLzO9U",
+   "t": 543,
+   "caption": "Sit on the sofa to get it (French game text)"
+  },
+  {
+   "item": "w13",
+   "video": "XXCSNMLzO9U",
+   "t": 621,
+   "caption": "A unique Vatra variant on the weapon wheel (French game text)"
+  },
+  {
+   "item": "w25",
+   "video": "o8tYMSip_mc",
+   "t": 102,
+   "caption": "Gun Nut variant shown"
+  },
+  {
+   "item": "w23",
+   "video": "rSIqsSFPrQA",
+   "t": 372,
+   "caption": "Island Poacher variant shown"
+  },
+  {
+   "item": "g2",
+   "video": "rSIqsSFPrQA",
+   "t": 372,
+   "caption": "At the boathouse with the rifle"
   }
  ]
 }
