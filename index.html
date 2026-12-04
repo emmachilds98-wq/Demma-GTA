@@ -3255,7 +3255,7 @@ const initLeaflet = () => {
   const tb = [[-9180 / 16, 0], [0, 6600 / 16]];
   LM = L.map("lmap", {crs:L.CRS.Simple, minZoom:-1, maxZoom:6, zoomSnap:0, zoomDelta:0.5, wheelPxPerZoomLevel:90, wheelDebounceTime:20, bounceAtZoomLimits:false, maxBounds:[[-9180 / 16 - 60, -60], [60, 6600 / 16 + 60]], attributionControl:false, zoomControl:true});
   const tlo = {tileSize:1024, minZoom:-2, maxZoom:6, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
-  LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg", tlo); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg", tlo); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0;
+  LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg?v=2", tlo); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg", tlo); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0;
     LM.zoomControl.setPosition("bottomright");
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
   LPlaces.addTo(LM);
