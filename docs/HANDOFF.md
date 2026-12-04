@@ -9,9 +9,19 @@
 - **Next capture names**: `ccgta19` / `gta-cc-frames-19.json`; next plan file `batch18-plan.json`.
 - **Ads**: the capture script's own `click()` on Skip is ignored by YouTube (untrusted event). Poll for the button's position and press it with a real click (browser `computer` left_click). Prefer short videos: long ones get a mid-roll ad on nearly every seek.
 - **Still without a picture**: gun rows `w1 w9 w11 w12 w29 w31 w32 w35 w37–w40` (Ammu-Nation videos so far only show the starter stock); finds `g5 g6 g7 g15 g17 g24`; cars `d10 d12 d16 d22`; most Looks (~380 of ~414 salon looks: Jason creative cuts, Lucia colours, makeup, nails; the CC BY salon videos found so far only show the starter menus); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
-- **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
+- **Open**: Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
+
+## Done: content thread, Ch 2–3 gaps (4 Dec 2026, cloud session)
+- Emma (project thread "Content"): the open questions, her hand-saved GTA Wiki pages, then gaps in Chapter 2 and Chapter 3.
+- **Garage prices settled**: both sets were right. Full prices (TheNeonBrief's app video, AlcastHQ, t-minus) are 25% above the discounted ones most guides quote; 20% off comes from BuckMe Gold ($100,000 deposited in Family Savings). `p1`–`p8` now show both ("$15,000, or $12,000 with the discount"); the garage note says $200,000 / $160,000 and one car each.
+- **`v24` / `e53`**: Emma chose to keep both and link them; each row now says it's the same car.
+- **`r31`**: both pictures show; the lightbox credits TheNeonBrief (CC BY).
+- **GTA Wiki pages**: none attached in the project files yet.
+- **Ch 2**: walkthroughs for Hit Avery Pawn and Impounded Vehicle; Slam Dunk warns about Kolt ambushes; a "Car impounded?" tip under Tips → Cars; encounters `r33`–`r40` (burning car, wounded dealer, stash bust, Paleo bro, barn, hotel dealers, garage lab, ghost roads).
+- **Ch 3**: Sinfrontera National Bank, Security Expert (bedroom watch), Caught Slipping and Cooties filled in; encounters `r41`–`r52` (Tempesta tow truck, Sahara truck, dumpster lawyer, choke bet, Jackson at Griffin range, Kitty Litter patrol car, overpass deal, passenger-seat gunman and others). Single-source ones carry the Unconfirmed badge. Sources: gtabase, metaforge, powerpyx, gta6guides.cc, gtascoop, gtavioffair, gta6pocket, togame; facts only, own words.
+- Not done: Brother To Brother (Yago 4) still has no tips (pages failed to load); Scarlet Sun's start is still unknown.
 
 ## Done: phone-first pass on Now, Missions, Collect, More (4 Dec 2026, App and design thread, cloud)
 - Emma's thread prompt: a phone-first pass on Now, Missions, Collect and More; do the clear wins, ask about bigger ones. On the decision card she picked **More: a start page of tiles** over the Looks compact header and an undo bar.
