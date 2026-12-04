@@ -334,5 +334,11 @@
   "how": "landmark",
   "err_m": 20,
   "date": "2026-12-04"
+ },
+ "mt7": {
+  "src": "gtadb landmark \"Abandoned Observatory, Kelly County\" (L833) = Hoffman Observatory on Moonstone Highway; the magazine is inside it (GameSpot, games.gg, theclick)",
+  "how": "landmark",
+  "err_m": 30,
+  "date": "2026-12-04"
  }
 }
