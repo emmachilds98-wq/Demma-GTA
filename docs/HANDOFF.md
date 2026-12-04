@@ -14,7 +14,14 @@
 - **Accuracy** (accuracy thread): rules in `docs/ACCURACY.md`, clashes in `docs/CONFLICTS.md`, pin sources in `docs/pins-sources.json`. Run `node tools/check_accuracy.js` before /go-live. Open flag: four Chapter 3 salons (`hs5 hs9 hs15 hs16`) are named in Looks at Chapter 2.
 
 - **Pins** (pins thread): all 24 gun shops placed (19 exact, `n4`/`n12` dashed pending names); method and calibrations in the 4 Dec pins entry below; sources per pin in `docs/pins-sources.json`, clashes in `docs/CONFLICTS.md`. Shops/garages: 131 exact pins now (from 111), 41 shaded areas; what's left is listed in the pins entry below.
+- **Home screen** (landing on first visit and when the top-bar brand is tapped, `#welcome`, `wDraw` in index.html): next-mission card, area buttons, shortcuts, then "Where are you in the story?" lower down. See the 4 Dec entry below.
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
+
+## Done: home screen redesign (4 Dec 2026, cloud session)
+- Emma: "make the landing page on first entrance better. give area buttons as well. the which story mission youre on can come lower down as this page will be the home screen when clicking the top bar too".
+- `#welcome` is now a home page: title "Home" ("Welcome to Leonida" on first visit, with a "Set where I am" card that scrolls to the picker); a card with the chapter photo (`CHPH`), next story mission, who to play, **Carry on** (→ Now) and **Mission details**; **Areas**: the 7 `JUMPS` regions plus Whole map, each with its photo (`RPH`) or postcard, a sub-area from `REGN` (`WSUB`), "You're based here" for the chapter base (`MBASE`), and how many open, not-done things are there (`wRegs`: secrets, encounters, activities, finds, gang ops at `st.ch` only, ignoring the map's own filters) plus how many are due this chapter. Tapping an area sets the map's Area filter (`mapReg`) and zooms there. **Go to**: 8 shortcut tiles. Then "Where are you in the story?" (chapter, mission list only after tapping a chapter or "Pick a different one", Save button), controller, backup restore. × and Escape close it (not on first visit).
+- `tools/check_accuracy.js` now also checks the home screen's text ("landing").
+- Areas whose count is 0 at your chapter say "Nothing to do here yet"; region names were already public on the map.
 
 ## In progress: exact map pins, all chapters (4 Dec 2026, pins thread, cloud session)
 - Emma: make the dashed shop and garage pins exact from the GTA 6 Wiki's in-game location maps, Chapter 2 first, then all chapters and areas; check the Watson Bay gun shops; YouTube allowed for locations.

@@ -178,6 +178,39 @@ body.welc-on{overflow:hidden}
 .welc .win{max-width:600px;margin:0 auto}
 .welc .kick{display:block;margin-bottom:6px}
 .welc h2{font-size:22px;margin:26px 0 8px}
+.welc h3{font-size:17px;margin:20px 0 8px}
+.welc .wtop{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+.welc .wx{width:40px;height:40px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 24px/1 Archivo,sans-serif;cursor:pointer}
+.welc h1{margin:2px 0 0}
+.wstory{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:#1b1030;color:#fff;min-height:200px;display:flex}
+.wstory>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wstory::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 0%,#0006 35%,#000d 100%)}
+.wsi{position:relative;z-index:1;align-self:flex-end;padding:18px 16px 14px;width:100%}
+.wsi .wk{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#0008;padding:4px 8px;border-radius:8px}
+.wsi small{display:block;margin-top:10px;font-size:13px;opacity:.85}
+#welcome .wsi h2{margin:2px 0 2px;color:#fff;font-size:26px;border:0;padding:0}
+.wsi p{margin:2px 0 0;opacity:.9}
+.wacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wacts .btn.ghost{background:#fff2;color:#fff;backdrop-filter:none}
+.wprog{display:block;margin-top:10px;font-size:12px;opacity:.8}
+.wareas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wa{display:flex;flex-direction:column;align-items:stretch;padding:0;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.wa .pcard{display:block;width:100%;height:78px;object-fit:cover}
+.wa.base{border-color:var(--coral)}
+.wat{display:flex;flex-direction:column;gap:1px;padding:8px 10px 10px}
+.wat b{font:700 15px/1.2 Archivo,sans-serif}
+.wat small{color:var(--muted);font-size:12px}
+.wat em{font-style:normal;font-size:13px;font-weight:600;color:var(--sea);margin-top:4px}
+.wat em.z{color:var(--muted);font-weight:500}
+.wdue{display:block;color:var(--coral);font-weight:600}
+.wbase{font-size:12px;font-weight:700;color:var(--coral)}
+.wa.all{justify-content:flex-end;background:linear-gradient(140deg,#4c1d95,#be185d);border-color:transparent;color:#fff;min-height:120px}
+.wa.all small,.wa.all em,.wa.all em.z{color:#fff;opacity:.9}
+.wa:active,.wgo2 button:active{transform:scale(.98)}
+.wgo2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wgo2 button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;min-height:68px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px/1.2 Archivo,sans-serif;cursor:pointer}
+.wgo2 svg{width:24px;height:24px;fill:none;stroke:var(--coral);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wwhere{margin-top:34px;padding-top:4px;border-top:1.5px solid var(--line)}
 .welc .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:8px}
 .welc .wgrid button,.welc .wml button{min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.3 Archivo,sans-serif;text-align:left;cursor:pointer}
 .welc .wgrid button small{display:block;color:var(--muted);font-weight:500;font-size:13px}
@@ -186,10 +219,12 @@ body.welc-on{overflow:hidden}
 .welc .wml{display:flex;flex-direction:column;gap:6px}
 .welc .wml button i{font-style:normal;color:var(--muted);margin-right:8px}
 .welc button.on i{color:inherit}
-.welc .wgo{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
+.welc .wgo{padding:14px 0 4px}
 .welc .wgo .btn{width:100%;height:52px;font-size:17px}
 .welc .wgo .btn:disabled{opacity:.45;cursor:default}
 .welc details{margin-top:22px}
+.welc .wnow{margin:14px 0 0}
+.welc .wnow .lnk{margin-left:4px}
 .welc textarea{width:100%;min-height:80px;margin:8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace}
 .panel.on,.sub.on{display:block}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
@@ -1350,7 +1385,7 @@ button,a,[role=button],input[type=checkbox]{-webkit-tap-highlight-color:transpar
 </head>
 <body>
 <header class="top"><div class="topin">
-  <button class="brand" id="brandBtn" type="button" aria-label="Home: choose where you are">GTA VI <span class="bw2">Guide</span><small>Story mode, spoiler-light</small></button>
+  <button class="brand" id="brandBtn" type="button" aria-label="Home">GTA VI <span class="bw2">Guide</span><small>Story mode, spoiler-light</small></button>
   <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"></div>
   <div class="prog"><b id="pc">0/0</b>missions done</div>
 </div>
@@ -3615,27 +3650,56 @@ document.addEventListener("click", e => {
   else if (b.dataset.cf) { cat = b.dataset.cf; $$("#colTabs button").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
   else if (b.dataset.tp && $("#tipTabs")) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
 });
-/* ===== Home screen: where are you in the story? Shown on a new device; More → Backup reopens it ===== */
-let wCh = 0, wSel = "";
+/* ===== Home screen (first visit, and the brand button in the top bar): your next mission, areas, shortcuts, then "where are you in the story" lower down ===== */
+let wCh = 0, wSel = "", wPick = false;
 const wEsc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const WSUB = {KY:"", GR:"Hamlet", PG:"Kelly County", AM:"Millport", LX:"Lummox", LE:"Belville, Waning Sands", VC:""};
+const WICO = {now:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', missions:'<circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M11 6h9M11 12h9M11 18h9"/>', collect:'<path d="M4 8h16l-1.5 11h-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>', secrets:'<path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.2 5.8L12 16.1 7.1 19l1.2-5.8L4 9.3l5.6-.7Z"/>', looks:'<path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><circle cx="12" cy="8" r="4"/>', play:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/>', tips:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>'};
+const WGO = [["now", "This chapter"], ["missions", "Missions"], ["collect", "Collect"], ["map", "Map"], ["secrets", "Secrets"], ["looks", "Looks"], ["play", "Activities"], ["tips", "Controls"]];
+/* things still to do in each area at your chapter (never counts later chapters, ignores the map's own filters) */
+const wRegs = () => { const sv = [mapF, mapWho, mapReg, mapUE, mapHideDone, mapDue, mapQ, st.fch], c = {all:{n:0, due:0}};
+  try { mapF = {sec:1, enc:1, act:1, col:1, shop:0, car:0, style:0, gop:1}; mapWho = "all"; mapReg = "all"; mapUE = false; mapHideDone = true; mapDue = false; mapQ = ""; st.fch = st.ch;
+    mapItems().forEach(i => { [i.r, "all"].forEach(r => { const o = c[r] || (c[r] = {n:0, due:0}); o.n++; if (i.dl && i.dl === st.ch) o.due++; }); }); }
+  finally { [mapF, mapWho, mapReg, mapUE, mapHideDone, mapDue, mapQ, st.fch] = sv; }
+  return c; };
 const wDraw = () => {
-  const el = $("#welcome"), pad = st.pad || "ps", mains = ALL.filter(m => m.t === "m");
+  const el = $("#welcome"), pad = st.pad || "ps", mains = ALL.filter(m => m.t === "m"), first = !!st.wNeed;
   const chs = [[0, "Just starting", "Nothing played yet"]].concat([1,2,3,4,5].map(k => [k, "Chapter " + k, CHN[k]]));
-  const list = wCh ? mains.filter(m => m.ch === wCh) : [];
-  el.innerHTML = `<div class="win"><span class="kick">GTA VI guide</span><h1 id="wH">Where are you?</h1><p class="lead">Tell the guide how far you've got. It only shows what's open to you, so nothing from later in the story slips through.</p>
-  <h2>Your controller</h2><div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
-  <h2>Your chapter</h2><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
-  ${list.length ? `<h2>Which story mission is next?</h2><p class="lead">The one you haven't done yet. Everything before it gets ticked.</p><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : ""}
-  <details><summary>Moving from another device?</summary><p>On the old one, make a code in More → Backup, then paste it here.</p><textarea id="wCode" aria-label="Backup code"></textarea><button class="btn ghost" id="wLoad" type="button">Restore</button> <span class="msg" id="wMsg"></span></details>
-  <div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${wSel ? "Show me what's next" : "Pick where you are"}</button></div></div>`;
+  const list = wCh && (wPick || first) ? mains.filter(m => m.ch === wCh) : [];
+  const nx = nextMain(), ch = st.ch, done = mains.filter(m => st.done[m.id]).length, base = (MBASE[ch] || [])[3];
+  const who = nx && {J:"Jason", L:"Lucia", B:"Jason and Lucia"}[nx.w];
+  const rc = wRegs(), regs = JUMPS.slice().sort((x, y) => (y[0] === base) - (x[0] === base));
+  const cnt = o => !o || !o.n ? `<em class="z">Nothing to do here yet</em>` : `<em>${o.n} to do${o.due ? `<span class="wdue">${o.due} before the chapter ends</span>` : ""}</em>`;
+  const story = first
+    ? `<div class="wstory"><img src="${oimg(CHPH[1])}" alt=""><div class="wsi"><span class="wk">New here?</span><h2>Tell the guide where you are</h2><p>It only shows what's open to you, so nothing from later in the story slips through.</p><div class="wacts"><button class="btn" type="button" data-wscroll="1">Set where I am</button></div></div></div>`
+    : `<div class="wstory"><img src="${oimg(CHPH[ch] || "vc08")}" alt=""><div class="wsi"><span class="wk">Chapter ${ch} · ${CHN[ch] || ""}</span>${nx ? `<small>Next story mission</small><h2>${wEsc(nx.n)}</h2>${who ? `<p>Play as ${who}</p>` : ""}` : `<h2>Story finished</h2>`}<div class="wacts"><button class="btn" type="button" data-wnav="now">Carry on</button>${nx ? `<button class="btn ghost" type="button" data-wjump="${nx.id}">Mission details</button>` : ""}</div><span class="wprog">${done} of ${mains.length} story missions done</span></div></div>`;
+  el.innerHTML = `<div class="win"><div class="wtop"><span class="kick">GTA VI guide</span>${first ? "" : `<button class="wx" type="button" data-wclose="1" aria-label="Close the home screen">×</button>`}</div><h1 id="wH">${first ? "Welcome to Leonida" : "Home"}</h1>
+  ${story}
+  <h2>Areas</h2><p class="lead">Jump to a part of the map. The count is what's open to you there that you haven't done yet.</p>
+  <div class="wareas">${regs.map(j => `<button type="button" class="wa${j[0] === base ? " base" : ""}" data-warea="${j[0]}">${RPH[j[0]] ? `<img class="pcard" src="${thumb(oimg(RPH[j[0]]))}" alt="" loading="lazy">` : postcard(j[0]).replace("<svg", '<svg preserveAspectRatio="xMidYMid slice"')}<span class="wat"><b>${j[1]}</b>${WSUB[j[0]] ? `<small>${WSUB[j[0]]}</small>` : ""}${j[0] === base ? `<span class="wbase">You're based here</span>` : ""}${cnt(rc[j[0]])}</span></button>`).join("")}<button type="button" class="wa all" data-warea="all"><span class="wat"><b>Whole map</b><small>All of Leonida</small>${cnt(rc.all)}</span></button></div>
+  <h2>Go to</h2><div class="wgo2">${WGO.map(g => `<button type="button" data-wnav="${g[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${WICO[g[0]]}</svg>${g[1]}</button>`).join("")}</div>
+  <div class="wwhere" id="wWhere"><h2>Where are you in the story?</h2><p class="lead">Change this when you move on. Everything before the mission you pick gets ticked.</p>
+  <h3>Your chapter</h3><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
+  ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><p class="lead">The one you haven't done yet.</p><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
+  ${first || wPick ? `<div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${!wSel ? "Pick where you are" : !first && nx && wSel === nx.id ? "Keep this and show what's next" : "Save and show what's next"}</button></div>` : ""}
+  <h3>Your controller</h3><div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
+  <details><summary>Moving from another device?</summary><p>On the old one, make a code in More → Backup, then paste it here.</p><textarea id="wCode" aria-label="Backup code"></textarea><button class="btn ghost" id="wLoad" type="button">Restore</button> <span class="msg" id="wMsg"></span></details></div></div>`;
 };
-const welcome = () => { const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
+const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
 $("#welcome").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.wclose) { wClose(); return; }
+  if (b.dataset.wscroll) { $("#wWhere").scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if (b.dataset.wnav) { wClose(); go(b.dataset.wnav, true); return; }
+  if (b.dataset.wjump) { wClose(); jumpTo(b.dataset.wjump); return; }
+  if (b.dataset.warea) { const r = b.dataset.warea; wClose(); mapReg = r; mfSave(); go("map", true);
+    setTimeout(() => { if (!LM) return; const j = JUMPS.find(x => x[0] === r); if (j) LM.setView(g2ll(j[2], j[3]), j[4] + 0.5); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); renderMap(); }, 150); return; }
   if (b.dataset.wpad) { st.pad = b.dataset.wpad; save(); renderTips(); wDraw(); return; }
-  if (b.dataset.wch !== undefined) { wCh = +b.dataset.wch; const first = ALL.find(m => m.t === "m" && (wCh ? m.ch === wCh : true)); wSel = wCh ? "" : first.id; wDraw(); if (wCh) { const h = $("#welcome h2:nth-of-type(3)"); if (h) h.scrollIntoView({behavior:"smooth", block:"start"}); } return; }
-  if (b.dataset.wm) { wSel = b.dataset.wm; wDraw(); const g = $("#wGo"); if (g) g.focus(); return; }
+  if (b.dataset.wpick) { wPick = true; const y = $("#welcome").scrollTop; wDraw(); $("#welcome").scrollTop = y; return; }
+  if (b.dataset.wch !== undefined) { wPick = true; wCh = +b.dataset.wch; const first = ALL.find(m => m.t === "m" && (wCh ? m.ch === wCh : true)); wSel = wCh ? "" : first.id; const y = $("#welcome").scrollTop; wDraw(); $("#welcome").scrollTop = y; if (wCh) { const h = $("#wMl"); if (h) h.scrollIntoView({behavior:"smooth", block:"start"}); } return; }
+  if (b.dataset.wm) { wSel = b.dataset.wm; const y = $("#welcome").scrollTop; wDraw(); $("#welcome").scrollTop = y; const g = $("#wGo"); if (g) g.focus({preventScroll:true}); return; }
   if (b.id === "wLoad") { const ok = readCode($("#wCode").value); if (ok) { wClose(); go("now", true); } else { $("#wMsg").className = "msg err"; $("#wMsg").textContent = "That code didn't work. Check it was copied in full."; } return; }
   if (b.id === "wGo" && wSel) {
     const idx = ALL.findIndex(m => m.id === wSel); if (idx < 0) return;

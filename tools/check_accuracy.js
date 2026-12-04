@@ -76,9 +76,11 @@ const srv = http.createServer((q, r) => {
   d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows at Ch ${CH}`));
   const later = d.items.filter(x => x[3] > CH && String(x[2]).length >= 8);
   const earlierNames = new Set(d.items.filter(x => !(x[3] > CH)).map(x => String(x[2]).toLowerCase()));
-  const pages = ["now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "look"];
+  const pages = ["landing", "now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "look"];
   for (const pg of pages) {
-    await p.evaluate(h => { location.hash = h; }, pg); await p.waitForTimeout(250);
+    if (pg === "landing") await p.evaluate(() => { location.hash = "now"; document.querySelector("#brandBtn").click(); }); // the home screen (top bar)
+    else await p.evaluate(h => { const w = document.querySelector("#welcome"); if (w && !w.hidden) w.querySelector("[data-wclose]").click(); location.hash = h; }, pg);
+    await p.waitForTimeout(250);
     const txt = (await p.evaluate(() => document.body.innerText)).toLowerCase();
     for (const [arr, id, name, ch] of later) { const n = String(name).toLowerCase();
       if (earlierNames.has(n)) continue;
