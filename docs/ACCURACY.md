@@ -48,5 +48,5 @@ Fix what it flags, or say in the HANDOFF entry why it's fine.
 Several threads work at once, and they all touch `index.html` and `docs/HANDOFF.md`.
 - `git pull --rebase` before starting each batch, not just at the start of the session. Commit small and push often, so others pull your work quickly.
 - Stay in your own lane: **Pins** own `GMAN`, `GRAND` and `pins-sources.json`; **Pictures** own `stills.json`, the `op/` packs and the STILLS block; **Content** owns the data rows (`M`, `SIDE`, `COL`, `SECRETS`, `ENC`, `TIPS`…). Need a change in another lane? Note it in your HANDOFF entry for that thread.
-- In the HANDOFF **Now** section, each thread edits only its own line under "Threads". Put history in a new entry, never rewrite another thread's.
+- In `docs/HANDOFF.md`, add your own entry to the Log and only change the line in section 2 or 3 that your thread owns; never rewrite another thread's entry.
 - On a rebase conflict in `index.html`, keep both sides' rows; never take a whole side blindly. Re-run `check_accuracy.js` after resolving.

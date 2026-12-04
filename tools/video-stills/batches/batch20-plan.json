@@ -1,4 +1,14 @@
 {"videos": {
-  "KScZyAEfCjc": {"length": 484, "every": 4},
-  "-DcBwcar7SU": {"length": 105, "every": 3}
+ "jgLMvU7YA5M": {"length": 60, "ranges": "0:00-1:00", "every": 4},
+ "Xg6oTOBEVIY": {"length": 542, "ranges": "0:45-2:15 2:56-8:18", "every": 12},
+ "9XN39A2nZ5o": {"length": 192, "ranges": "0:00-3:12", "every": 8},
+ "Q6SlIy0TY8I": {"length": 224, "ranges": "0:00-3:44", "every": 9},
+ "qBB2dOD8myc": {"length": 872, "every": 18},
+ "PSjbZwc4nVY": {"length": 177, "ranges": "0:00-2:57", "every": 8},
+ "--mU3IJVZ6I": {"length": 316, "ranges": "1:52-3:46", "every": 8},
+ "B8PzW5JhK7Q": {"length": 315, "ranges": "0:00-5:15", "every": 10},
+ "rWNDVE6BnWo": {"length": 670, "ranges": "1:07-2:54", "every": 7},
+ "MyHYW3jn9cE": {"length": 614, "every": 16},
+ "d-a5lSo_VsQ": {"length": 953, "every": 15},
+ "21ncAzuCNX0": {"length": 622, "ranges": "0:00-1:30", "every": 8}
 }}
