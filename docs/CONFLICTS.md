@@ -4,6 +4,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-04 | Pearl House Hair Salon (`hs17`) | GTA 6 Wiki New Look page: the mission is at Pearl House in Port Gellhorn. gtadb has one `#hair` spot in Port Gellhorn ([-6333, 3292], on I-404) but no name; Captain Starlings (`hs18`) is also a Kelly County salon. | **Open**. Dashed 60 m pin on the gtadb spot. Emma can confirm on New Look. |
 | 2026-12-04 | Richardson Hunting Supplies (`n4`) | Guides (games.gg, PlayDay.One, PowerPyx via wastedguide.com) say "Breakwater Quarry, north Mariana"; gtadb's Breakwater Quarry label is 1.6 km east of the only gun icon in north Mariana on the GTA 6 Wiki map. | **Open**. Pin is a dashed 80 m area on the icon; text says "(exact shop unconfirmed)". Needs a still or Emma's game naming the shop. |
 | 2026-12-04 | Jackson Firearms (`n12`) | No source names its area. The far-west Vice City gun icon (on both the Vice-Dale and Kelly wiki maps) is the only one left once every other Vice-Dale shop is matched to a named area. | **Open**. Dashed 80 m pin, "(unconfirmed)" in the text. |
 | 2026-12-04 | Slinger Peacock Bay and Downtown (`ks2`, `ks4`) | The wiki clothing map (casual filter) shows one casual-shop icon in each area; the app has only Slinger there, but Urban Legendz and Drip Drops have no known area. | **Open**. Dashed 80 m pins. |

@@ -208,5 +208,11 @@
   "how": "overlay",
   "err_m": 15,
   "date": "2026-12-04"
+ },
+ "ps15": {
+  "src": "gtadb landmark \"?, Port Gellhorn\" (#pay'n'spray); the other Port Gellhorn #pay'n'spray tag (Watkins Auto Parts) sits on Moses' repair shop (f4)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
  }
 }
