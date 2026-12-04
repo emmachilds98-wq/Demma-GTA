@@ -1,6 +1,6 @@
 # Takeover plan (for the next Claude instance)
 
-Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLAUDE.md`, then `docs/HANDOFF.md` (history) and `docs/VIDEO-STILLS.md` (the method).
+Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLAUDE.md`, then `docs/HANDOFF.md` (the handover; history in `docs/HISTORY.md`) and `docs/VIDEO-STILLS.md` (the method).
 
 ## 1. Where things stand
 - **The app**: `index.html` in this repo, deployed to https://emmachilds98-wq.github.io/Demma-GTA/ by `.github/workflows/pages.yml` on every push to `main`. That's the only copy kept up to date. The old Claude artifact copy is frozen (Emma's decision, 3 Dec 2026). Don't sync it.
@@ -30,7 +30,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 4. The stills pipeline in one page
 The full detail is in `docs/VIDEO-STILLS.md`.
 1. **Find videos**: run `tools/video-stills/find_cc_videos.js` in the built-in browser on a youtube.com page. Keep only rows with `cc: true`, and check the licence line on each video's own page.
-2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are in the **Now** section of `docs/HANDOFF.md`. Over ~300 frames, send them back in chunks (`receiver.py --chunks`): one giant POST crashes the tab. Commit the plan under `tools/video-stills/batches/`.
+2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are in section 3 of `docs/HANDOFF.md`. Over ~300 frames, send them back in chunks (`receiver.py --chunks`): one giant POST crashes the tab. Commit the plan under `tools/video-stills/batches/`.
 3. **Capture**:
    - Show the Browser pane with `mcp__ccd_view__show_pane` (pane `preview`); ads stall while it's hidden. Run `capture.js` with the javascript tool on a `youtube.com/watch` page.
    - It presses Skip by itself. If YouTube ignores that, poll for the Skip button's position (the snippet is in VIDEO-STILLS.md) and press it with `computer` → `left_click`.
@@ -41,7 +41,7 @@ The full detail is in `docs/VIDEO-STILLS.md`.
 6. **Register**: add the video and the stills to `stills.json` (indent 1, `ensure_ascii=False`). If the item doesn't exist yet, add a `COL` entry with the right chapter first.
 7. **Build**: `build_stills.py --frames <scratch>\frames`. Never hand-edit the generated blocks.
 8. **Check**: re-run an audit like the one in section 1. In the app at 420 px: the pictures open in the lightbox with "Video still: <creator> (CC BY)", there are no console errors, and later-chapter items keep their "From Ch N" label.
-9. **Publish**: update `docs/HANDOFF.md` (entry + Now section), then run **/go-live**: it commits, pushes and runs `tools/check_live.py`, which proves the deploy ran and the site serves the new files.
+9. **Publish**: update `docs/HANDOFF.md` (Log entry + sections 2 and 3), then run **/go-live**: it commits, pushes and runs `tools/check_live.py`, which proves the deploy ran and the site serves the new files.
 10. **Tell Emma** which `gta-cc-frames-N.json` she can delete from Downloads. Claude doesn't delete there.
 
 ## 5. Left out on purpose (don't redo)

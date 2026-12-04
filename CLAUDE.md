@@ -1,6 +1,6 @@
 # GTA VI guide — notes for Claude
 
-**Taking over?** Read the **Now** section at the top of `docs/HANDOFF.md` (current state, next capture names, gaps), then `docs/TAKEOVER-PLAN.md` (Emma's rules, setup, the pipeline). The rest of HANDOFF is history; read it only when you need a detail.
+**Taking over?** Read `docs/HANDOFF.md` (the handover: Emma's rules, current state, what's left by priority, open conflicts), then `docs/TAKEOVER-PLAN.md` (setup and the stills pipeline). Older entries are in `docs/HISTORY.md`; read it only when you need a detail. The ready-made starter prompt is in `docs/NEXT-SESSION-PROMPT.md`.
 
 **Project commands** (in `.claude/skills/`):
 - **/stills-batch**: one batch of CC BY YouTube stills, from search to live. Local desktop-app sessions only; YouTube blocks cloud sessions.
