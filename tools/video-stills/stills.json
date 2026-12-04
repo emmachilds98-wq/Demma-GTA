@@ -520,6 +520,12 @@
    "channel": "https://www.youtube.com/@StreetLevelIntelTV",
    "title": "GTA 6: Turned Into The HUNGER GAMES… For a LEGENDARY Sniper!",
    "licence_checked": "2026-12-04"
+  },
+  "_rjyx_IyWAY": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6:  SECRET (CHRONIC VATRA SMG) LOCATION! RARE WEAPON REVEALED!",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3252,6 +3258,18 @@
    "video": "rSIqsSFPrQA",
    "t": 372,
    "caption": "At the boathouse with the rifle"
+  },
+  {
+   "item": "w13",
+   "video": "_rjyx_IyWAY",
+   "t": 187,
+   "caption": "Chronic variant shown"
+  },
+  {
+   "item": "w34",
+   "video": "Jza3XbSmJIw",
+   "t": 131,
+   "caption": "Francisco's variant shown, in the weapon locker"
   }
  ]
 }
