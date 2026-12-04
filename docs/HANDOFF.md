@@ -13,6 +13,13 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: map thread: story pin, gang operations, start view, sea seams (4 Dec 2026, cloud session)
+- **Start view bug**: opening the app straight on `#map` on a fresh device built the map while the welcome screen still said Chapter 1, so it stayed on the Keys. `mapHome()` now centres on the story pin plus the chapter's area, and `showMap()` re-homes whenever the next story mission or chapter changes (`mapHomeFor`).
+- **"You are here in the story" pin**: yellow letter marker (J / L / J L, pulsing) from `storyAt()`: `MSPOT` (mission → named community-map place) or else `MBASE` (where you stay each chapter: Key Lento stilt house, Starlet Motel, Bayside apartment, Ocean Beach hotel). Sheet: who to play, goal, Open in Missions, Zoom, Set waypoint. Yellow **Story** chip in the map bar; **On the map** button on Now's Next up card.
+- **Gang operations** as map pin type `gop` (off by default, chapter-gated by `GOPS[4]`, region in `GOP_REG`). Sheet shows gang, valuables, safe, tip; ticking syncs the 100% counter (`goSync`).
+- **Pin sheet** sat under the Full screen button: `#pinSheet` z-index raised (pointer-events pass through its padding).
+- **Sea seams**: gtadb's tiles only have the depth/hill shading in a middle band, ending in hard straight lines (north y≈1668/1472, south y≈7814/7622 in z4 px). All `mt/` tiles were rebuilt with the shading faded out over ~380 px towards those lines (script idea: flatten blue to #2c68a6 and green to #c3d984 by a distance weight).
+- "Which one?" list: still not hit in testing (no pins closer than 12 px at zoom ≥ 4.5 in Ch 2, even with every layer on). Code path unchanged.
 ## Done: content thread, Ch 2–3 gaps (4 Dec 2026, cloud session)
 - Emma (project thread "Content"): the open questions, her hand-saved GTA Wiki pages, then gaps in Chapter 2 and Chapter 3.
 - **Garage prices settled**: both sets were right. Full prices (TheNeonBrief's app video, AlcastHQ, t-minus) are 25% above the discounted ones most guides quote; 20% off comes from BuckMe Gold ($100,000 deposited in Family Savings). `p1`–`p8` now show both ("$15,000, or $12,000 with the discount"); the garage note says $200,000 / $160,000 and one car each.
