@@ -1151,6 +1151,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .ivr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .ivr:last-child{border-bottom:0}.ivr i{flex:none;width:14px;height:14px;border-radius:50%}.ivr span{flex:1}.ivr small{color:var(--muted)}
 .ivr .bd{flex:none}
+.ctools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px}.ctools span{font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.ctools button{min-height:34px;padding:0 12px;border-radius:10px;border:1.5px dashed var(--line);background:none;color:var(--ink);font:600 13px Archivo,sans-serif;cursor:pointer}.ctools button.on{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.cgrp{margin:16px 0 4px;padding:2px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--c,var(--sea)) 7%,transparent);border-left:4px solid var(--c,var(--sea))}
+.cgrp.cg-r{--c:var(--coral)}.cgrp.cg-y{--c:#e8a200}.cgrp.cg-t{--c:var(--sea)}
+.cgrp>.gh{margin:10px 0 2px}.cgn{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.csh{display:flex;align-items:baseline;gap:6px;margin:12px 2px 6px;font:800 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.csh b{color:var(--ink)}.csh span{font-weight:600}
+.cgrp>.csh:first-of-type{margin-top:4px}
+.cis{display:inline-flex;gap:8px;align-items:center;margin-left:2px}.ci{display:inline-flex;align-items:center;gap:3px;font:600 12px Archivo,sans-serif;color:var(--muted)}.ci svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .ivr .ivth{flex:none;width:52px;height:40px;object-fit:cover;border-radius:8px;border:2px solid;background:var(--soft)}
 .mcred{font-size:13px;color:var(--muted);margin:8px 0 0}
 
@@ -1489,8 +1497,9 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 
   <section class="view" id="v-collect" data-name="Collect">
     <h1>Collect</h1>
-    <p class="lead">Red groups vanish when the chapter ends. Tap a row for where.</p>
-    <div class="chips" id="colTabs"></div>
+    <p class="lead">Things to pick up, buy or unlock. Tap a row for where it is, pictures and steps.</p>
+    <div class="chips" id="colTabs" aria-label="Show"></div>
+    <div class="ctools" id="colTools"><span>Tools</span></div>
     <div id="colList"></div>
   </section>
 
@@ -2750,7 +2759,11 @@ const sideCard = (s, k, i) => { const id = "sq" + k + "-" + i; const fl = s[2] |
 const colBadge = c => c[6] ? `<span class="bd r">Missable, Ch ${c[5] || c[4]}</span>` : c[5] ? `<span class="bd y">Before Ch ${c[5]} ends</span>` : `<span class="bd g">From Ch ${c[4]}</span>`;
 const CATN = {g:"Gun",v:"Vehicle",p:"Garage",m:"Mods & paint",s:"Clothes & style",c:"Collectible"};
 const cArt = (c, s) => { try { return s.replace('<span class="tx">', colArt(c) + '<span class="tx">'); } catch (e) { return s; } };
-const cCard = c => `<div class="it ms co${isOpen(c[0]) ? " open" : ""}" data-mid="${c[0]}" data-cat="${c[1]}" data-from="${c[4]}" data-until="${c[5]}" data-ue="${c[7] ? 1 : 0}">${cArt(c, head(c[0], c[2], colBadge(c) + `<span class="bd lo">${CATN[c[1]]}</span>` + (c[7] ? '<span class="bd y">Ultimate</span>' : ""), 1))}<div class="bdy"><p>${c[3]}</p>${colLinks(c[0])}${acts(c[0], c[2], 1)}</div></div>`;
+/* Collect rows say what is inside: pictures, a map pin, a linked mission. cOpt is set by renderCollect only */
+let cOpt = {};
+const CI = {cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>', pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>', fl:'<svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'};
+const cInside = c => { const n = picsOf(c[0]).length, b = []; if (n) b.push(`<span class="ci" title="${n} picture${n > 1 ? "s" : ""}">${CI.cam}${n}</span>`); if (typeof COL_REG !== "undefined" && COL_REG[c[0]]) b.push(`<span class="ci" title="On the map">${CI.pin}Map</span>`); if (COL_LINK[c[0]]) b.push(`<span class="ci" title="Tied to a mission">${CI.fl}Mission</span>`); return b.length ? `<span class="cis">${b.join("")}</span>` : ""; };
+const cCard = c => `<div class="it ms co${isOpen(c[0]) ? " open" : ""}" data-mid="${c[0]}" data-cat="${c[1]}" data-from="${c[4]}" data-until="${c[5]}" data-ue="${c[7] ? 1 : 0}">${cArt(c, head(c[0], c[2], (cOpt.newCh === c[4] && !c[5] ? "" : colBadge(c)) + (cOpt.sub ? "" : `<span class="bd lo">${CATN[c[1]]}</span>`) + (c[7] ? '<span class="bd y">Ultimate</span>' : "") + cInside(c), 1))}<div class="bdy"><p>${c[3]}</p>${colLinks(c[0])}${acts(c[0], c[2], 1)}</div></div>`;
 
 
 /* codes: [name, code, where, chapter, flags] */
@@ -3091,7 +3104,9 @@ $("#chPanels").innerHTML = [1,2,3,4,5].map(k => {
   const sides = (SIDE[k] || []).map((s, i) => sideCard(s, k, i)).join("") + (k === 2 ? SIDE[0].map((s, i) => sideCard(s, 0, i)).join("") : "");
   return `<div class="panel" id="ch-${k}">${scene(k)}<div class="prgbar"><i id="pb${k}"></i></div><div class="hdnote" id="hdn${k}"></div><div class="tl">${list.map(m => (ENDS[k] && m.n === ENDS[k].m ? endBanner(k) : "") + mCard(m)).join("")}</div>${sides ? `<div class="gh"><i class="dot t"></i><b>Side quests opening in Chapter ${k}</b></div><div class="tl">${sides}</div>` : ""}</div>`;
 }).join("");
-$("#colTabs").innerHTML = CATS.map(c => `<button data-cf="${c[0]}">${c[1]}</button>`).join("");
+const CTOOLS = ["wdb", "wb", "vdb"];
+$("#colTabs").innerHTML = CATS.filter(c => !CTOOLS.includes(c[0])).map(c => `<button data-cf="${c[0]}">${c[1]}</button>`).join("");
+$("#colTools").insertAdjacentHTML("beforeend", CATS.filter(c => CTOOLS.includes(c[0])).map(c => `<button type="button" data-cf="${c[0]}">${c[1]}</button>`).join(""));
 $("#mnRules").innerHTML = RULES.map(t => `<div class="it">${t}</div>`).join("");
 $("#howList").innerHTML = CRIME.map((c, i) => `<details class="find"${i === 0 ? " open" : ""}><summary>${c[0]}</summary><ol>${c[1].map(x => `<li>${x}</li>`).join("")}</ol></details>`).join("");
 $("#starList").innerHTML = STARS.map(s => `<div class="it tip"><div class="nm">${s[0]}</div><p>${s[1]}</p></div>`).join("");
@@ -3126,6 +3141,10 @@ renderTips();
 let cat = "all";
 const F = () => st.fch === "all" ? "all" : +st.fch;
 const renderMissions = () => { const f = F(); $$(".panel").forEach(p => p.classList.toggle("on", f === "all" || p.id === "ch-" + f)); };
+const CORD = ["c", "g", "v", "p", "m", "s"], CPL = {g:"Guns", v:"Vehicles", p:"Garages", m:"Mods & paint", s:"Clothes & style", c:"Collectibles"};
+const cgrp = (dot, title, list, note) => { if (!list.length) return ""; const split = cOpt.sub && list.length > 5 && new Set(list.map(c => c[1])).size > 1;
+  const body = split ? CORD.map(k => { const l = list.filter(c => c[1] === k); return l.length ? `<div class="csh"><b>${CPL[k]}</b><span>${l.length}</span></div><div class="gc">${l.map(cCard).join("")}</div>` : ""; }).join("") : `<div class="gc">${list.map(cCard).join("")}</div>`;
+  return `<section class="cgrp cg-${dot}"><div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div>${note ? `<p class="cgn">${note}</p>` : ""}${body}</section>`; };
 const grp = (dot, title, list) => list.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div><div class="gc">${list.map(cCard).join("")}</div>` : "";
 const renderCollect = () => {
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }
@@ -3134,18 +3153,22 @@ const renderCollect = () => {
   const okCat = c => cat === "all" || (cat === "u" ? c[7] : c[1] === cat);
   const items = COL.filter(okCat);
   let html = "";
+  cOpt = {sub:cat === "all"};
   if (f === "all") {
-    [1,2,3,4,5].forEach(k => { html += grp(k === st.ch ? "r" : "t", cn(k), items.filter(c => c[4] === k)); });
+    [1,2,3,4,5].forEach(k => { html += cgrp(k === st.ch ? "r" : "t", cn(k), items.filter(c => c[4] === k)); });
   } else {
-    html += grp("r", `Gone after ${ENDS[f] ? ENDS[f].m : "Chapter " + f}`, items.filter(c => c[5] === f && c[4] <= f));
-    html += grp("t", `New in Chapter ${f}`, items.filter(c => c[4] === f && c[5] !== f));
-    html += grp("y", "Still available from earlier", items.filter(c => c[4] < f && c[5] === 0));
+    html += cgrp("r", `Gone after ${ENDS[f] ? ENDS[f].m : "Chapter " + f}`, items.filter(c => c[5] === f && c[4] <= f), "Get these before the chapter ends, or they're lost.");
+    cOpt.newCh = f;
+    html += cgrp("t", `New in Chapter ${f}`, items.filter(c => c[4] === f && c[5] !== f), "Open from now on. No rush unless a row says otherwise.");
+    cOpt.newCh = 0;
+    html += cgrp("y", "Still available from earlier", items.filter(c => c[4] < f && c[5] === 0), "Opened in an earlier chapter and still there.");
     const later = items.filter(c => c[4] > f).length;
     if (later) html += `<p class="note">${later} more unlock in later chapters. Pick a later chapter or All to see them.</p>`;
   }
   if (cat === "g") html = `<details class="find"><summary>Gun buying guide</summary>${GEAR.map(g => `<p><b>${g[0]}:</b> ${g[1]}</p>`).join("")}</details>` + html;
   if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each holds one car. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
   $("#colList").innerHTML = html || '<p class="empty">Nothing in this group.</p>';
+  cOpt = {};
 };
 const renderMoney = () => {
   const f = F();
@@ -3994,8 +4017,8 @@ const jumpTo = id => {
   else if (/^r\d+$/.test(id)) { view = "secrets"; const e = ENC.find(x => x[0] === id); ch = e ? Math.max(e[2], st.ch) : st.ch; }
   else if (/^a\d+$/.test(id)) { view = "play"; const a = ACT.find(x => x[0] === id); ch = a ? Math.max(a[4], st.ch) : st.ch; }
   else if (/^t\d+$/.test(id)) { view = "trophies"; ch = "all"; }
-  else if (/^[wd]\d+$/.test(id)) { view = "collect"; ch = st.ch; cat = id[0] === "w" ? "wdb" : "vdb"; $$("#colTabs button").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); }
-  else { view = "collect"; const c = COLN[id]; ch = c ? (c[5] || Math.max(c[4], st.ch)) : st.ch; cat = "all"; $$("#colTabs button").forEach(x => x.classList.toggle("on", x.dataset.cf === "all")); }
+  else if (/^[wd]\d+$/.test(id)) { view = "collect"; ch = st.ch; cat = id[0] === "w" ? "wdb" : "vdb"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); }
+  else { view = "collect"; const c = COLN[id]; ch = c ? (c[5] || Math.max(c[4], st.ch)) : st.ch; cat = "all"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "all")); }
   st.fch = ch; openSet.add(id); save(); renderFiltered(); go(view, true);
   setTimeout(() => { const el = [...document.querySelectorAll(`.view.on .it[data-mid="${id}"]`)][0]; if (el) { el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60);
 };
@@ -4065,7 +4088,7 @@ document.addEventListener("click", e => {
   const mzz = e.target.closest("[data-mzoom]"); if (mzz && LM) { const p = GPL[+mzz.dataset.mzoom]; $("#pinSheet").hidden = true; LM.flyTo(g2ll(p[2], p[3]), 4, {duration:0.6}); return; }
   const mz = e.target.closest("[data-mz]"); if (mz) { const w = $(".mapwrap"), cx = (w.scrollLeft + w.clientWidth / 2) / w.scrollWidth, cy = (w.scrollTop + w.clientHeight / 2) / w.scrollHeight; mapZ = Math.max(1, Math.min(4, mapZ * (mz.dataset.mz > 0 ? 1.6 : 1 / 1.6))); renderMap(); requestAnimationFrame(() => { w.scrollLeft = cx * w.scrollWidth - w.clientWidth / 2; w.scrollTop = cy * w.scrollHeight - w.clientHeight / 2; }); return; }
   const ds = e.target.closest("[data-dbs]"); if (ds) { dbSort = ds.dataset.dbs; renderCollect(); sync(); return; }
-  const gbw = e.target.closest("[data-gbw]"); if (gbw) { const g = gbState(), w = gbw.dataset.gbw; if (w && g.b[g.cur].w !== w) { if (cat === "wb" || g.b.length >= 3) g.b[g.cur] = {w, p:{}}; else { g.b.push({w, p:{}}); g.cur = g.b.length - 1; } } save(); const was = cat; cat = "wb"; $$("#colTabs button").forEach(x => x.classList.toggle("on", x.dataset.cf === "wb")); renderCollect(); sync(); if (was !== "wb") { const l = $("#colList"); if (l) l.scrollIntoView({block:"start"}); } else { const c = $(".gbc"); if (c) { c.scrollIntoView({block:"start"}); window.scrollBy(0, -120); } } return; }
+  const gbw = e.target.closest("[data-gbw]"); if (gbw) { const g = gbState(), w = gbw.dataset.gbw; if (w && g.b[g.cur].w !== w) { if (cat === "wb" || g.b.length >= 3) g.b[g.cur] = {w, p:{}}; else { g.b.push({w, p:{}}); g.cur = g.b.length - 1; } } save(); const was = cat; cat = "wb"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "wb")); renderCollect(); sync(); if (was !== "wb") { const l = $("#colList"); if (l) l.scrollIntoView({block:"start"}); } else { const c = $(".gbc"); if (c) { c.scrollIntoView({block:"start"}); window.scrollBy(0, -120); } } return; }
   const gbt = e.target.closest("[data-gbt]"); if (gbt) { gbState().cur = +gbt.dataset.gbt; save(); renderCollect(); return; }
   if (e.target.closest("[data-gbadd]")) { const g = gbState(); if (g.b.length < 3) { g.b.push({w:g.b[g.cur].w, p:Object.assign({}, g.b[g.cur].p)}); g.cur = g.b.length - 1; } save(); renderCollect(); return; }
   if (e.target.closest("[data-gbdel]")) { const g = gbState(); if (g.b.length > 1) { g.b.splice(g.cur, 1); g.cur = Math.max(0, g.cur - 1); } save(); renderCollect(); return; }
@@ -4091,7 +4114,7 @@ document.addEventListener("click", e => {
   else if (b.id === "rsNo") { $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; }
   else if (b.id === "rsYes") { st = {done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional", v2:1, fch:2, sub:"backup"}; save(); tracker(); renderFiltered(); $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; $("#rsMsg").className = "msg"; $("#rsMsg").textContent = "Everything cleared."; }
   else if (b.id === "expBtn") { expAll = !expAll; $$(".panel.on .ms").forEach(x => { if (expAll) openSet.add(x.dataset.mid); else openSet.delete(x.dataset.mid); }); sync(); }
-  else if (b.dataset.cf) { cat = b.dataset.cf; $$("#colTabs button").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
+  else if (b.dataset.cf) { cat = b.dataset.cf; $$("[data-cf]").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
   else if (b.dataset.tp && $("#tipTabs")) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
 });
 /* ===== Home screen (first visit, and the brand button in the top bar): your next mission, areas, shortcuts, then "where are you in the story" lower down ===== */
