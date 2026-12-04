@@ -254,145 +254,145 @@ The chapter is when the shop's area opens. Clothes and tattoo pictures show in M
 
 | id | shop | where | from |
 |---|---|---|---|
+| ks18 | Alpha Sports | Downtown, Vice-Dale | Ch 1 |
+| ks21 | Alpha Sports | Ocean Beach, Vice-Dale | Ch 1 |
+| ks23 | Alpha Sports | Ocean Beach (second), Vice-Dale | Ch 1 |
+| ks25 | Alpha Sports | Ocean Beach (third), Vice-Dale | Ch 1 |
+| ks26 | Alpha Sports | Ocean Beach (fourth), Vice-Dale | Ch 1 |
+| ks62 | Beach Please | Ocean Beach, Vice-Dale | Ch 1 |
+| ks57 | Coastal Souvenirs | Vice-Dale | Ch 1 |
+| ks53 | Coquina Box | Vice-Dale | Ch 1 |
+| ks58 | De'luge Swimwear | Vice-Dale | Ch 1 |
+| ks52 | Dock Ring Souvenirs | Vice-Dale | Ch 1 |
+| ks45 | Dollar Domain | Vice-Dale | Ch 1 |
+| ks66 | Dr Froogal | Vice-Dale | Ch 1 |
+| ks7 | Drip Drops | Vice-Dale | Ch 1 |
+| ks19 | Endzone | Downtown, Vice-Dale | Ch 1 |
+| ks22 | Endzone | Ocean Beach, Vice-Dale | Ch 1 |
+| ks24 | Endzone | Ocean Beach (second), Vice-Dale | Ch 1 |
+| ks27 | Endzone | Washington Beach, Vice-Dale | Ch 1 |
+| ks20 | Eris | Vice-Dale | Ch 1 |
 | ks30 | Ferruccio Tucci | Capri, Mariana | Ch 1 |
+| ks33 | Ferruccio Tucci | Ocean Beach, Vice-Dale | Ch 1 |
+| ks35 | Ferruccio Tucci | Ocean Beach (second), Vice-Dale | Ch 1 |
+| ks61 | Gifts A GoGo | Vice-Dale | Ch 1 |
+| ks64 | Hamlet Thrift | Hamlet, Vice-Dale | Ch 1 |
+| ks55 | Island Gifts | Vice-Dale | Ch 1 |
+| ks54 | Knick Knack Paddle Shack | Vice-Dale | Ch 1 |
+| ks59 | Larry's Lagoon | Ocean Beach, Vice-Dale | Ch 1 |
 | ks39 | Leroy's | Mariana | Ch 1 |
+| ks46 | Little Cuba Souvenir Store | Little Cuba, Vice-Dale | Ch 1 |
 | ks43 | Lost Mines Souvenirs | Mariana | Ch 1 |
+| ks12 | Mid | Ocean Beach, Vice-Dale | Ch 1 |
+| ks14 | Mid | Ocean Beach (second), Vice-Dale | Ch 1 |
+| ks17 | Mid | Waning Sands, Leonard | Ch 1 |
 | ks63 | Nifty Threads Island Wear | Mariana | Ch 1 |
-| ks18 | Alpha Sports | Downtown, Vice-Dale | Ch 3 |
-| ks21 | Alpha Sports | Ocean Beach, Vice-Dale | Ch 3 |
-| ks23 | Alpha Sports | Ocean Beach (second), Vice-Dale | Ch 3 |
-| ks25 | Alpha Sports | Ocean Beach (third), Vice-Dale | Ch 3 |
-| ks26 | Alpha Sports | Ocean Beach (fourth), Vice-Dale | Ch 3 |
-| ks62 | Beach Please | Ocean Beach, Vice-Dale | Ch 3 |
-| ks57 | Coastal Souvenirs | Vice-Dale | Ch 3 |
-| ks53 | Coquina Box | Vice-Dale | Ch 3 |
-| ks58 | De'luge Swimwear | Vice-Dale | Ch 3 |
-| ks52 | Dock Ring Souvenirs | Vice-Dale | Ch 3 |
-| ks45 | Dollar Domain | Vice-Dale | Ch 3 |
-| ks66 | Dr Froogal | Vice-Dale | Ch 3 |
-| ks7 | Drip Drops | Vice-Dale | Ch 3 |
-| ks19 | Endzone | Downtown, Vice-Dale | Ch 3 |
-| ks22 | Endzone | Ocean Beach, Vice-Dale | Ch 3 |
-| ks24 | Endzone | Ocean Beach (second), Vice-Dale | Ch 3 |
-| ks27 | Endzone | Washington Beach, Vice-Dale | Ch 3 |
-| ks20 | Eris | Vice-Dale | Ch 3 |
-| ks33 | Ferruccio Tucci | Ocean Beach, Vice-Dale | Ch 3 |
-| ks35 | Ferruccio Tucci | Ocean Beach (second), Vice-Dale | Ch 3 |
-| ks61 | Gifts A GoGo | Vice-Dale | Ch 3 |
-| ks64 | Hamlet Thrift | Hamlet, Vice-Dale | Ch 3 |
-| ks55 | Island Gifts | Vice-Dale | Ch 3 |
-| ks54 | Knick Knack Paddle Shack | Vice-Dale | Ch 3 |
-| ks59 | Larry's Lagoon | Ocean Beach, Vice-Dale | Ch 3 |
-| ks46 | Little Cuba Souvenir Store | Little Cuba, Vice-Dale | Ch 3 |
-| ks12 | Mid | Ocean Beach, Vice-Dale | Ch 3 |
-| ks14 | Mid | Ocean Beach (second), Vice-Dale | Ch 3 |
-| ks17 | Mid | Waning Sands, Leonard | Ch 3 |
-| ks31 | Nola | Peacock Bay, Vice-Dale | Ch 3 |
-| ks32 | Nola | Ocean Beach, Vice-Dale | Ch 3 |
-| ks34 | Nola | Ocean Beach (second), Vice-Dale | Ch 3 |
-| ks36 | Nola | Decor District, Vice-Dale | Ch 3 |
-| ks48 | Sea Swell Gifts | Vice-Dale | Ch 3 |
-| ks1 | Slinger | Southside, Vice-Dale | Ch 3 |
-| ks2 | Slinger | Peacock Bay, Vice-Dale | Ch 3 |
-| ks3 | Slinger | Tequesta, Vice-Dale | Ch 3 |
-| ks4 | Slinger | Downtown, Vice-Dale | Ch 3 |
-| ks9 | Slinger | Decor District, Vice-Dale | Ch 3 |
-| ks11 | Slinger | Ocean Beach, Vice-Dale | Ch 3 |
-| ks44 | Souvenir Shop | Vice-Dale | Ch 3 |
-| ks49 | Starboard Souvenirs | Vice-Dale | Ch 3 |
-| ks51 | Sunshine Sally's | Vice-Dale | Ch 3 |
-| ks47 | Telegraphe | Vice-Dale | Ch 3 |
-| ks10 | This / That | Decor District, Vice-Dale | Ch 3 |
-| ks13 | This / That | Ocean Beach, Vice-Dale | Ch 3 |
-| ks15 | This / That | Ocean Beach (second), Vice-Dale | Ch 3 |
-| ks16 | This / That | Waning Sands, Leonard | Ch 3 |
-| ks6 | Urban Legendz | Vice-Dale | Ch 3 |
-| ks50 | Vice Style | Vice-Dale | Ch 3 |
-| ks56 | Washed Ashore Souvenirs | Vice-Dale | Ch 3 |
-| ks60 | Waves | Ocean Beach, Vice-Dale | Ch 3 |
+| ks31 | Nola | Peacock Bay, Vice-Dale | Ch 1 |
+| ks32 | Nola | Ocean Beach, Vice-Dale | Ch 1 |
+| ks34 | Nola | Ocean Beach (second), Vice-Dale | Ch 1 |
+| ks36 | Nola | Decor District, Vice-Dale | Ch 1 |
+| ks48 | Sea Swell Gifts | Vice-Dale | Ch 1 |
+| ks1 | Slinger | Southside, Vice-Dale | Ch 1 |
+| ks2 | Slinger | Peacock Bay, Vice-Dale | Ch 1 |
+| ks3 | Slinger | Tequesta, Vice-Dale | Ch 1 |
+| ks4 | Slinger | Downtown, Vice-Dale | Ch 1 |
+| ks9 | Slinger | Decor District, Vice-Dale | Ch 1 |
+| ks11 | Slinger | Ocean Beach, Vice-Dale | Ch 1 |
+| ks44 | Souvenir Shop | Vice-Dale | Ch 1 |
+| ks49 | Starboard Souvenirs | Vice-Dale | Ch 1 |
+| ks51 | Sunshine Sally's | Vice-Dale | Ch 1 |
+| ks47 | Telegraphe | Vice-Dale | Ch 1 |
+| ks10 | This / That | Decor District, Vice-Dale | Ch 1 |
+| ks13 | This / That | Ocean Beach, Vice-Dale | Ch 1 |
+| ks15 | This / That | Ocean Beach (second), Vice-Dale | Ch 1 |
+| ks16 | This / That | Waning Sands, Leonard | Ch 1 |
+| ks6 | Urban Legendz | Vice-Dale | Ch 1 |
+| ks50 | Vice Style | Vice-Dale | Ch 1 |
+| ks56 | Washed Ashore Souvenirs | Vice-Dale | Ch 1 |
+| ks60 | Waves | Ocean Beach, Vice-Dale | Ch 1 |
 
 ### Tattoos (8 of 11)
 
 | id | shop | where | from |
 |---|---|---|---|
-| xs10 | Blood Sugar Tattoo | Kelly | Ch 2 |
-| xs9 | Black Spot Tattoo | Vice-Dale | Ch 3 |
-| xs5 | Cross My Heart | Vice City, Vice-Dale | Ch 3 |
-| xs3 | Dominion Ink | Vice-Dale | Ch 3 |
-| xs4 | Hyper Ink | Vice-Dale | Ch 3 |
-| xs6 | Inkomplete Tattoo Co. | Vice-Dale | Ch 3 |
-| xs2 | Layin' Ink | Vice-Dale | Ch 3 |
-| xs7 | Twa Ponya Tattoo | Vice-Dale | Ch 3 |
+| xs9 | Black Spot Tattoo | Vice-Dale | Ch 1 |
+| xs10 | Blood Sugar Tattoo | Kelly | Ch 1 |
+| xs5 | Cross My Heart | Vice City, Vice-Dale | Ch 1 |
+| xs3 | Dominion Ink | Vice-Dale | Ch 1 |
+| xs4 | Hyper Ink | Vice-Dale | Ch 1 |
+| xs6 | Inkomplete Tattoo Co. | Vice-Dale | Ch 1 |
+| xs2 | Layin' Ink | Vice-Dale | Ch 1 |
+| xs7 | Twa Ponya Tattoo | Vice-Dale | Ch 1 |
 
 ### Hair (12 of 18)
 
 | id | shop | where | from |
 |---|---|---|---|
-| hs18 | Captain Starlings Barber Shop | Kelly | Ch 2 |
-| hs16 | A Better You | Belville, Leonard | Ch 3 |
-| hs6 | AU Courant | Peacock Bay, Vice-Dale | Ch 3 |
-| hs8 | Bellissima Hair Salon | Vice-Dale | Ch 3 |
-| hs12 | Clip & Fade | Vice-Dale | Ch 3 |
-| hs11 | Crosstown Cutz | Crosstown, Vice-Dale | Ch 3 |
-| hs10 | Fabiola's Unisex Salon | Rockridge, Vice-Dale | Ch 3 |
-| hs15 | Gabriel Wexler | Vice-Dale | Ch 3 |
-| hs13 | Onyx Salon | Vice-Dale | Ch 3 |
-| hs14 | Oomph! | Vice-Dale | Ch 3 |
-| hs9 | Salon Belle | Vice-Dale | Ch 3 |
-| hs7 | Salon Pérez | Vice-Dale | Ch 3 |
+| hs16 | A Better You | Belville, Leonard | Ch 1 |
+| hs6 | AU Courant | Peacock Bay, Vice-Dale | Ch 1 |
+| hs8 | Bellissima Hair Salon | Vice-Dale | Ch 1 |
+| hs18 | Captain Starlings Barber Shop | Kelly | Ch 1 |
+| hs12 | Clip & Fade | Vice-Dale | Ch 1 |
+| hs11 | Crosstown Cutz | Crosstown, Vice-Dale | Ch 1 |
+| hs10 | Fabiola's Unisex Salon | Rockridge, Vice-Dale | Ch 1 |
+| hs15 | Gabriel Wexler | Vice-Dale | Ch 1 |
+| hs13 | Onyx Salon | Vice-Dale | Ch 1 |
+| hs14 | Oomph! | Vice-Dale | Ch 1 |
+| hs9 | Salon Belle | Vice-Dale | Ch 1 |
+| hs7 | Salon Pérez | Vice-Dale | Ch 1 |
 
 ### Gun shop (15 of 24)
 
 | id | shop | where | from |
 |---|---|---|---|
 | n1 | Barrage Gun Supply | Southwind, near Mile Zero Air Station | Ch 1 |
+| n23 | Biff's Gun Supply | Ambrosia, near Lake Leonida | Ch 1 |
 | n6 | Big Shots | Hamlet | Ch 1 |
+| n16 | Black Eagle | Balsero, Vice City | Ch 1 |
+| n22 | Gellhorn Outfitters | Port Gellhorn | Ch 1 |
 | n7 | Hamlet Traders | Hamlet | Ch 1 |
+| n12 | Jackson Firearms | West Vice City, near the Leonard County line (unconfirmed) | Ch 1 |
+| n11 | Martez Empeños | Little Cuba, Vice City | Ch 1 |
+| n14 | Pawn & Gun (Crosstown) | Crosstown, Vice City | Ch 1 |
+| n19 | Prestige Firearms | North Ocean Beach, Vice Beach | Ch 1 |
+| n15 | Quickscope | Downtown, Vice City, opposite Kensinger Tower | Ch 1 |
 | n4 | Richardson Hunting Supplies | North Mariana County (exact shop unconfirmed) | Ch 1 |
-| n23 | Biff's Gun Supply | Ambrosia, near Lake Leonida | Ch 2 |
-| n22 | Gellhorn Outfitters | Port Gellhorn | Ch 2 |
-| n16 | Black Eagle | Balsero, Vice City | Ch 3 |
-| n12 | Jackson Firearms | West Vice City, near the Leonard County line (unconfirmed) | Ch 3 |
-| n11 | Martez Empeños | Little Cuba, Vice City | Ch 3 |
-| n14 | Pawn & Gun (Crosstown) | Crosstown, Vice City | Ch 3 |
-| n19 | Prestige Firearms | North Ocean Beach, Vice Beach | Ch 3 |
-| n15 | Quickscope | Downtown, Vice City, opposite Kensinger Tower | Ch 3 |
-| n20 | Tactical Outlet Guns | Belville | Ch 3 |
-| n9 | Tequesta Guns & Ammo | Tequesta, Vice City | Ch 3 |
-| n10 | Vice City Firearms | Salton, Vice City | Ch 3 |
+| n20 | Tactical Outlet Guns | Belville | Ch 1 |
+| n9 | Tequesta Guns & Ammo | Tequesta, Vice City | Ch 1 |
+| n10 | Vice City Firearms | Salton, Vice City | Ch 1 |
 
 ### Mod shop (4 of 14)
 
 | id | shop | where | from |
 |---|---|---|---|
-| o11 | Dirt Merchants | South of Port Gellhorn | Ch 2 |
-| o14 | Ledford Motorcycle Workshop | Grayson shoreline | Ch 2 |
-| o12 | Wasteland Off-Road | North of Port Gellhorn | Ch 2 |
-| o3 | Two Wheel Fury Motorsport | West of Southside | Ch 3 |
+| o11 | Dirt Merchants | South of Port Gellhorn | Ch 1 |
+| o14 | Ledford Motorcycle Workshop | Grayson shoreline | Ch 1 |
+| o3 | Two Wheel Fury Motorsport | West of Southside | Ch 1 |
+| o12 | Wasteland Off-Road | North of Port Gellhorn | Ch 1 |
 
 ### Pay 'n' Spray (19 of 19)
 
 | id | shop | where | from |
 |---|---|---|---|
+| ps16 | Pay 'n' Spray, Ambrosia | Ambrosia | Ch 1 |
+| ps7 | Pay 'n' Spray, Balsero | Salton | Ch 1 |
+| ps8 | Pay 'n' Spray, Downtown | Downtown | Ch 1 |
 | ps4 | Pay 'n' Spray, Grassrivers | Capri | Ch 1 |
+| ps18 | Pay 'n' Spray, Grayson | Grayson | Ch 1 |
+| ps5 | Pay 'n' Spray, Hamlet | Hamlet | Ch 1 |
 | ps2 | Pay 'n' Spray, Key Lento | Key Lento | Ch 1 |
+| ps9 | Pay 'n' Spray, La Perle | Rockridge | Ch 1 |
+| ps19 | Pay 'n' Spray, Millport | Millport | Ch 1 |
+| ps11 | Pay 'n' Spray, Ocean Beach | Ocean Beach | Ch 1 |
+| ps15 | Pay 'n' Spray, Port Gellhorn | Port Gellhorn | Ch 1 |
+| ps6 | Pay 'n' Spray, Salton | Peacock Bay | Ch 1 |
 | ps1 | Pay 'n' Spray, Southwind | Southwind | Ch 1 |
+| ps10 | Pay 'n' Spray, Stockyard | Stockyard | Ch 1 |
+| ps17 | Pay 'n' Spray, Waning Sands | Waning Sands | Ch 1 |
+| ps12 | Pay 'n' Spray, Washington Beach | Washington Beach | Ch 1 |
 | ps3 | Pay 'n' Spray, Watson Bay | Watson Bay | Ch 1 |
-| ps16 | Pay 'n' Spray, Ambrosia | Ambrosia | Ch 2 |
-| ps18 | Pay 'n' Spray, Grayson | Grayson | Ch 2 |
-| ps19 | Pay 'n' Spray, Millport | Millport | Ch 2 |
-| ps15 | Pay 'n' Spray, Port Gellhorn | Port Gellhorn | Ch 2 |
-| ps7 | Pay 'n' Spray, Balsero | Salton | Ch 3 |
-| ps8 | Pay 'n' Spray, Downtown | Downtown | Ch 3 |
-| ps5 | Pay 'n' Spray, Hamlet | Hamlet | Ch 3 |
-| ps9 | Pay 'n' Spray, La Perle | Rockridge | Ch 3 |
-| ps11 | Pay 'n' Spray, Ocean Beach | Ocean Beach | Ch 3 |
-| ps6 | Pay 'n' Spray, Salton | Peacock Bay | Ch 3 |
-| ps10 | Pay 'n' Spray, Stockyard | Stockyard | Ch 3 |
-| ps17 | Pay 'n' Spray, Waning Sands | Waning Sands | Ch 3 |
-| ps12 | Pay 'n' Spray, Washington Beach | Washington Beach | Ch 3 |
-| ps13 | Pay 'n' Spray, Waxman Island | Waxman Island | Ch 3 |
-| ps14 | Pay 'n' Spray, West Vice-Dale | West Vice-Dale County | Ch 3 |
+| ps13 | Pay 'n' Spray, Waxman Island | Waxman Island | Ch 1 |
+| ps14 | Pay 'n' Spray, West Vice-Dale | West Vice-Dale County | Ch 1 |
 
 ## Guns and melee with no picture
 
