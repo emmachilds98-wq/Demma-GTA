@@ -2,6 +2,15 @@
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
 
+## Done: map extras and batch 12, gun rows (4 Dec 2026, local session)
+- Emma: "Can you do both, if there are improvements to be made to the map you should do them" (more map work plus more gun pictures).
+- **Map**: a game-style **waypoint** (long-press the map, right-click on a computer, or Set waypoint on any pin or place card; kept in `st.wp`, with a Waypoint button to fly back and a clear button). **Search by category**: `qCat()` / `plSearch()` map words like hospital, gun shop, airport, police, petrol, hotel, marina, metro to a `PCAT` category; matching places are listed and highlighted (`.blp.hit`) whatever the filters or zoom. **Cluster bubbles** are filled with the most common pin type and ringed with the mix (conic gradient; the title lists the counts). The chip row fades at its right edge to show it scrolls.
+- **Batch 12**: captured 234 frames from 5 CC BY videos (plan: `tools/video-stills/batches/batch12-plan.json`; IndexedDB `ccgta13`), sent in 3 chunks to `receiver.py --chunks`. Ads skipped with YouTube's own Skip button (real clicks at about (712, 413)).
+- **6 new still entries (1 new video: Mitsos Talks Games, `8gnvXQISZs0`, Greek voice-over, no subtitles on the frames used).** Now 398 unique stills on 152 items, 78 videos.
+  - Gun rows: `w18` Hillinger Heathen (Kingpin Heathen variant) and `w19` ADB FRA (Guardia Brothers variant), both from Jason's weapon locker (`QAbPzX7A84Q` @140/@142); `w22` Hillinger M306 (Black Eagle Import TMR variant in its case, `8gnvXQISZs0` @332). 20 of 40 gun rows now have a picture.
+  - Find `g19` Black Eagle Import Kalinga (Ch 3): the warehouse at night, the office safe, the safe open (@368, @340, @452).
+- Skipped: `dMf1RqghNR4` (GTA 6 Vanilla: big text overlays on the Ammu-Nation part); `GVQLjIa9Daw` (facecam); the rest of `ClG_cDlbjwo` 11:40–13:20 (only guns we have, plus attachments and armour); `8gnvXQISZs0` frames with dialogue subtitles or bodies (the Shrewsbury Drifter pickup at 484 s has a body beside it), and the Soldier's Combat Knife on the beach (too small). New CC BY How to Everything weapon videos (`KScZyAEfCjc`, `-DcBwcar7SU`, `9JoYNjRJRJ0`, `ZmzvorCxi58`, `IeX07xGfrdU`, `9Q_KndhAwIQ`) were not used, following the earlier rule on that channel.
+
 ## Done: game-style map (4 Dec 2026, local session)
 - Emma: "Can you make the map zoom in properly like the game and icons for everything like airport, gun range etc and other markers that are useful. Make it so I can filter and unfiltered things properly and clearly".
 - **Zoom**: smooth fractional zoom (`zoomSnap:0`, `zoomDelta:0.5`, gentler wheel/pinch). The detailed community map (`mt/`) is now the default style. A **Full screen** button (`data-mf="fs"`, `body.mapfs`) fills the phone; Escape, Close or leaving `#map` exits.

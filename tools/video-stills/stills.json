@@ -460,6 +460,12 @@
    "channel": "https://www.youtube.com/@Jay1224Jay",
    "title": "Are These The Most BROKEN Weapons for Focus in GTA 6?",
    "licence_checked": "2026-12-03"
+  },
+  "8gnvXQISZs0": {
+   "creator": "Mitsos Talks Games",
+   "channel": "https://www.youtube.com/@MitsosTalksGames",
+   "title": "Sniper, Πολυβόλο, Καραμπίνα και ό,τι Άλλο θα Χρειαστείτε στο GTA 6",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3000,6 +3006,42 @@
    "video": "sDCywhYV3EA",
    "t": 230,
    "caption": "An FF-SR variant in Progress, Weapons, Variants"
+  },
+  {
+   "item": "w18",
+   "video": "QAbPzX7A84Q",
+   "t": 140,
+   "caption": "A Hillinger Heathen bullpup rifle (Kingpin Heathen variant) in the weapon locker"
+  },
+  {
+   "item": "w19",
+   "video": "QAbPzX7A84Q",
+   "t": 142,
+   "caption": "An ADB FRA battle rifle (Guardia Brothers variant) in the weapon locker"
+  },
+  {
+   "item": "w22",
+   "video": "8gnvXQISZs0",
+   "t": 332,
+   "caption": "A Hillinger M306 rifle (Black Eagle Import TMR variant) in its case at the Black Eagle warehouse"
+  },
+  {
+   "item": "g19",
+   "video": "8gnvXQISZs0",
+   "t": 368,
+   "caption": "The Black Eagle warehouse in Balsero at night"
+  },
+  {
+   "item": "g19",
+   "video": "8gnvXQISZs0",
+   "t": 340,
+   "caption": "The office safe inside the warehouse"
+  },
+  {
+   "item": "g19",
+   "video": "8gnvXQISZs0",
+   "t": 452,
+   "caption": "The safe open, with the Black Eagle Import Kalinga inside"
   }
  ]
 }
