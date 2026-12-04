@@ -17,6 +17,14 @@
 - **Home screen** (landing on first visit and when the top-bar brand is tapped, `#welcome`, `wDraw` in index.html): next-mission card, area buttons, shortcuts, then "Where are you in the story?" lower down. See the 4 Dec entry below.
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: pin accuracy pass against gtadb (4 Dec 2026, cloud session, pins-accuracy thread)
+- Emma: "verify and make sure pins are all accurate". Scope (set when work was split into threads): fix the **existing** pins only; adding missing pins is another thread's job.
+- Method: dumped every map item with its real placement (`placeOf`, all filters on, Ch 5) and matched names against all 5,723 gtadb landmarks (`raw.githubusercontent.com/rolux/gtadb.org/main/map/data/6/landmarks.json`, reachable from the cloud), with chain shops matched by area. Every exact `GMAN` pin with a same-named gtadb landmark sits within 1 m of it, except `o13`.
+- **Fixed**: `o13` One-Eyed Willie's moved 272 m onto gtadb L3912. `g2` Island Poacher was in region VC, so it fell back to the middle of Vice City; now LX with a dashed 250 m area on Hyde Island.
+- **Made exact** (they were scattered up to 500 m around a matching place): ks8 ks9 ks40 ks41 ks46 ks59 ks62 ks65 hs10 o8 go6 e70 (rows in `docs/pins-sources.json`). **Dashed**: a8 Delights (gtadb marks it unconfirmed), go2 Sunrise RV Park, go14 Biker Hideout (behind The Thirsty Wolf), go15 Hog Stars Garage (by the Ambrosia Pay 'n' Spray).
+- **Areas filled** in `STY` from gtadb: ks5 ks59 ks60 ks62 ks65 hs1 hs2 hs4 hs6 hs16 xs11 (were "area not published yet").
+- Left alone, ambiguous: Alpha Sports ks21/23/25/26 and Endzone ks22/24 (four and two Ocean Beach branches, two gtadb spots each, no way to tell which is which); ks35 second Ferruccio Tucci; ks52 Dock Ring Souvenirs. Note: `GMAN` has `o3` twice; the later `[-2064,-2110,80]` wins.
+
 ## Done: recovery check and content sweep batch 3 (4 Dec 2026, cloud session, recovery thread)
 - Emma: "are you able to find lost work and complete it from the last team". Compared her uploaded folder (a snapshot from about 12:30 UTC today), every branch and every PR with `main`: **nothing was lost**. Every uploaded file matches a commit on `main` (her copies have Windows line endings); only the git-ignored `capture.js`/`plan.json` live outside git. The old branch `claude/ecstatic-einstein-4crk6r` (3 Dec) is fully superseded by `main`. No PRs were ever opened.
 - **Batch 3 leads**, all checked (YouTube pages and transcripts read with Keenable's page fetch, which works from the cloud; facts cross-checked with guide sites, in our own words):

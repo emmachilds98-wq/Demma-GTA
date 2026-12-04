@@ -214,5 +214,83 @@
   "how": "landmark",
   "err_m": 0,
   "date": "2026-12-04"
+ },
+ "ks8": {
+  "src": "gtadb landmark L1488 \"Stock 305, Stockyard\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks9": {
+  "src": "gtadb landmark L5206 \"Slinger, Decor District\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks41": {
+  "src": "gtadb landmark L1186 \"Billie's Key Lento Gift Shop\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks46": {
+  "src": "gtadb landmark L3079 \"Little Cuba Souvenir Shop\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks59": {
+  "src": "gtadb landmark L1229 \"Larry's Lagoon, Ocean Beach\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks62": {
+  "src": "gtadb landmark L4893 \"Beach Please, Ocean Beach\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks65": {
+  "src": "gtadb landmark L703 \"Aline's Thrift Store, La Perle\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "hs10": {
+  "src": "gtadb landmark L1096 \"Fabiola's, Rockridge\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "o8": {
+  "src": "gtadb landmark L1781 \"Vice Vinyl, Stockyard\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "go6": {
+  "src": "gtadb landmark L806 \"La Cascara Motel\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "e70": {
+  "src": "gtadb landmark L5138 \"Vice Noveltease, Decor District\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "ks40": {
+  "src": "gtadb landmark L332 \"Wonder Whale, Key Lento\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "o13": {
+  "src": "gtadb landmark L3912 \"One Eyed Willie (moved 272 m from the old pin)\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
  }
 }
