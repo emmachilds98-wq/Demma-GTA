@@ -8,7 +8,7 @@ description: Publish the GTA guide app and prove it's live. Commit, push to main
 The app is only "done" when https://emmachilds98-wq.github.io/Demma-GTA/ serves it. On 4 Dec 2026 batch 13 was pushed but its deploy never started, and nobody noticed until the next session. This routine exists so that can't happen again.
 
 ## 1. Check before committing
-- Run `node tools/check_accuracy.js` (Emma's PC needs `npm i playwright` once). Exit 0 = clean. Exit 1: fix what it lists (broken ids, later-chapter items showing at Emma's chapter), or say in the HANDOFF entry why a flag is fine. Rules: `docs/ACCURACY.md`.
+- Run `node tools/check_accuracy.js` and `node tools/smoke.js` (Emma's PC needs `npm i playwright` once). The smoke test opens every tab, More page, Collect group and chapter, a search, two pictures and the map at 420 px, and fails on console errors, local files that 404 and pages wider than the screen. Exit 0 = clean; fix anything it lists before pushing. For `check_accuracy.js`: exit 0 = clean. Exit 1: fix what it lists (broken ids, later-chapter items showing at Emma's chapter), or say in the HANDOFF entry why a flag is fine. Rules: `docs/ACCURACY.md`.
 - If `index.html` or anything under `op/`, `img/`, `pp/`, `mt/` or `pt/` changed, check the app at phone width first (see "Checking a change" in `CLAUDE.md`). Local sessions: `preview_start` with name `guide` (http://localhost:8765/), `resize_window` to 420 × 900, no console errors, the changed item renders, then reset to `desktop`. Cloud sessions: serve the folder and use Playwright.
 - Nothing from a later chapter may appear at Emma's chapter (see section 1 of `docs/HANDOFF.md`).
 - `git status`: don't commit `capture.js`, `plan.json`, frame folders or anything from Emma's Downloads.

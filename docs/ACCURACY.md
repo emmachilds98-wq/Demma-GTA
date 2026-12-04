@@ -34,13 +34,15 @@ Record each new exact pin in `docs/pins-sources.json`:
 ```json
 "n2": {"src": "GTA 6 Wiki gun shop map, Mariana", "how": "overlay", "err_m": 30, "date": "2026-12-04"}
 ```
-`how` is `landmark`, `overlay` or `still`; `err_m` is the worst landmark error for overlays. Pins placed before 4 Dec 2026 have no row yet; `check_accuracy.js` lists them as info. Fill them in when a thread touches them.
+`how` is `landmark`, `overlay` or `still`; `err_m` is the worst landmark error for overlays. Dashed pins need no row. On 4 Dec 2026 the tidy thread filled every exact pin that sits on a same-named gtadb landmark; the 19 left have no recorded source, and `check_accuracy.js` lists them as info. Recheck them before trusting them as exact, then add a row or make them dashed.
 
 ## 5. Checks before every go-live
 Run `node tools/check_accuracy.js` (needs Playwright: preinstalled in cloud sessions, `npm i playwright` on Emma's PC). It changes nothing and exits 1 if something needs a look:
 - **Data**: duplicate ids; pins (`GMAN`, `GRAND`), pictures (`addTo`) and `stills.json` entries that point at an item that doesn't exist; exact pins with no source row (info only).
 - **Chapter gating**: opens the app on a fresh 420 px page set to Chapter 2 (`--ch N` for another), lists any map pin from a later chapter, then visits every view and More page with the default filters and flags any later-chapter item name in the visible text. It can't read pictures or the meaning of tips; still look at what you changed.
 - Console errors.
+
+Then run `node tools/smoke.js`: it opens every tab, More page, Collect group and chapter, a search, two pictures and the map at 420 px, and fails on console errors, local files that 404 and pages wider than the screen.
 
 Fix what it flags, or say in the HANDOFF entry why it's fine.
 
