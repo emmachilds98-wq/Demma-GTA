@@ -484,6 +484,12 @@
    "channel": "https://www.youtube.com/@DampfDödel",
    "title": "GTA 6 🌇 GEHEIME FUNDORTE! Legendäre Waffen, seltene Autos & mehr!",
    "licence_checked": "2026-12-04"
+  },
+  "q_QLjn74o4Q": {
+   "creator": "TheNeonBrief",
+   "channel": "https://www.youtube.com/@TheNeonBrief",
+   "title": "The Most Dangerous Gang in GTA 6 Isn't Even a Gang",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3090,6 +3096,24 @@
    "video": "UPFvLA2StJ4",
    "t": 122,
    "caption": "A Hauners H-AT launcher on a workbench"
+  },
+  {
+   "item": "g34",
+   "video": "q_QLjn74o4Q",
+   "t": 344,
+   "caption": "Hog Stars Garage, Ambrosia: the way in"
+  },
+  {
+   "item": "g34",
+   "video": "O5HxL0WpN0w",
+   "t": 338,
+   "caption": "The Shortstraw stand, under the framed club vest"
+  },
+  {
+   "item": "g33",
+   "video": "eohh-4vQCOs",
+   "t": 61,
+   "caption": "Map: Monarch Avarus, Thirsty Wolf"
   }
  ]
 }

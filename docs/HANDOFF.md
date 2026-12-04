@@ -3,11 +3,11 @@
 ## Now (keep this section short and current; history is below)
 *Updated 4 Dec 2026.*
 - **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Plays passively and spares people.
-- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 13 (checked with `tools/check_live.py`).
+- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 14 (checked with `tools/check_live.py`).
 - **How to work**: open Code sessions in the Claude desktop app on `C:\Users\Emma\Downloads\Demma-GTA`. **/stills-batch** runs a picture batch (local sessions only: YouTube blocks cloud ones). **/go-live** commits, pushes and proves the deploy ran. Cloud sessions can do map, data and code work, then /go-live.
-- **Stills**: 403 unique stills on 156 items from 81 CC BY videos (434 registry entries). Packs `op/y0–y20.json`, `op/yt0–yt2.json`.
-- **Next capture names**: `ccgta15` / `gta-cc-frames-15.json`; next plan file `batch14-plan.json`.
-- **Still without a picture**: gun rows `w1 w4 w8 w9 w11 w12 w13 w23 w29 w31–w35 w37–w40`; cars `d10 d12 d16 d22`; most Looks (Jason creative cuts, Lucia colours, nails); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
+- **Stills**: 405 unique stills on 158 items from 82 CC BY videos (437 registry entries). Packs `op/y0–y20.json`, `op/yt0–yt2.json`.
+- **Next capture names**: `ccgta16` / `gta-cc-frames-16.json`; next plan file `batch15-plan.json`.
+- **Still without a picture**: gun rows `w1 w4 w5 w6 w8–w13 w23 w25 w29 w31–w35 w37–w40` (needs an Ammu-Nation or weapon-wheel video that isn't How to Everything); finds `g2 g5 g6 g7 g15 g16 g17 g23 g24`; cars `d10 d12 d16 d22`; most Looks (Jason creative cuts, Lucia colours, nails); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
 - **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
