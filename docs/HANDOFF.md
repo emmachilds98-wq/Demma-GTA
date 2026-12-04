@@ -13,6 +13,14 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: phone-first pass on Now, Missions, Collect, More (4 Dec 2026, App and design thread, cloud)
+- Emma's thread prompt: a phone-first pass on Now, Missions, Collect and More; do the clear wins, ask about bigger ones. On the decision card she picked **More: a start page of tiles** over the Looks compact header and an undo bar.
+- **Picture packs load on demand**: `opFix` now hands `#op` images to an IntersectionObserver (`opIO`, 900 px margin) and only `opGet` fetches the pack when the picture nears the screen. Opening the app went from ~17 MB of packs (every thumb pack, because all panels render at start) to ~6 MB on Now and one pack on Collect. A few templated `<img>` got `loading="lazy"`; `#nowImg` no longer loads `vcnight.jpg` before the chapter picture is set.
+- **Tick boxes**: `.hd input` keeps its 28 px look but has a transparent 8 px border (44 px tap area, `margin:-8px`, ring drawn with an inset box-shadow).
+- **Now**: long lists (Also open, Things to do near you, New secrets) show 6 then a "Show all N" button (`capList`, `NOWX`; deadline and Ultimate lists stay in full). Page 5,400 → 4,000 px at 420 px. The next-mission buttons stay on one line ("Mark done" sized to its text, "Then: …" ellipsised).
+- **More start page**: `sub-home` with grouped tiles (Playing / Checklists and lookups / This app). The More tab always opens it; an "All" chip leads back from a section. Sub pages now get their own hash (`#radio`, `#money`…), so a reload stays put; `radio` and `wiki` were added to `SUBS`/`SUBN` (reloading `#radio` used to fall back to Now).
+- Not done (offered, not picked): Looks compact header + 3-column grid (PLAN.md Phase 3); an undo bar after ticking. The thumb packs themselves are 0.8–2.4 MB each; smaller packs would need `build_stills.py` changes.
+
 ## Done: map pin groups, foldable icon row (4 Dec 2026, local session)
 - Emma: "continue on the demma gta repo upgrades from last time" (cluster pins at the starting zoom, collapsible filter bar on phones, Elegy/Impaler/Kamacho pictures).
 - **Pin groups at every zoom**: `renderMap()` now groups pins closer than 44 px (zoom < 1.75), 24 px (up to 4.5) or 12 px (above), measured as a real distance. Before, there was no grouping from zoom 1.75 up, so the Chapter 2 start view (zoom 2) had overlapping pins. Groups past the first level are smaller (`.mcl.sm`). Tapping a group flies in just far enough to split it (`need` from the members' spread); if they'd never split, or zoom is already ≥ 4.5, `openGroup()` lists them in the pin sheet ("Which one?"). The list sheet wasn't hit in testing (every Ch 2 group split by zoom 4).
