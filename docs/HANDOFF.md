@@ -15,6 +15,7 @@
 
 - **Pins** (pins thread): all 24 gun shops placed (19 exact, `n4`/`n12` dashed pending names); method and calibrations in the 4 Dec pins entry below; sources per pin in `docs/pins-sources.json`, clashes in `docs/CONFLICTS.md`. Shops/garages: 131 exact pins now (from 111), 41 shaded areas; what's left is listed in the pins entry below.
 - **Home screen** (landing on first visit and when the top-bar brand is tapped, `#welcome`, `wDraw` in index.html): next-mission card, area buttons, shortcuts, then "Where are you in the story?" lower down. See the 4 Dec entry below.
+- **Gun builder** (guns thread): Collect → Gun builder: pick a gun and its parts, see the four ratings move, compare up to three builds (`st.gb`). Data and rules in the 4 Dec "Gun builder" entry below. `WDB` now has all 53 guns plus 9 melee (`w1`–`w62`).
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
 ## Done: more unpinned finds placed (4 Dec 2026, unpinned-finds thread, cloud session)
@@ -33,6 +34,12 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
 - Seven new clashes logged in `docs/CONFLICTS.md` (Stallion code, tunnel chapter, Copperheads Gauntlet building, Bonanza church entry, hovercraft island, Spaceship House, a tattoo name).
 - **Leads not done** (for a batch 5): ~60 more standout vehicles in Kelly/Lummox/Leonard (gameta's list: Trippin' Picador, Meteor Duster, 1776 Phantom, Sweet Land Caddy, Allegiance Dorado, Gravekeeper Walton, DriveShaft Gauntlet in Grayson…); Kelly loot stashes (gtatown, 20); individual collectible cards (Gellhorn Drive-In safe card needs the Ch 3 Snap Gun); Game Horde "We Came Together" Last of Us joke (gtafieldguide, one source); Mamba GT scan spots for Wyman (`v5` only says "four exclusive cars"); Chapters 4–5.
 
+## Done: gun builder and full gun list (4 Dec 2026, cloud session, guns thread)
+- Emma: "an area for comparing best guns and attachments with the stats so i can make the perfect build".
+- **Collect → Gun builder** (`cat === "wb"`, `renderGB` after `renderDB`): gun picker, one select per part slot, bars showing the new rating with a tick at the stock value, rounds and total cost; quick builds (most accurate, best handling, longest range, quiet, no parts: `gbAuto`); up to three builds saved in `st.gb` (so backups carry them) and a Compare table with the best value in each row highlighted; "Best gun in each class"; "How parts work". Gun stats cards have a "Try parts and compare" button (`data-gbw`), and Gun stats can sort by accuracy, handling and range too.
+- **Data**: `WDB` rows got a 12th column (fire mode). Added `w41`–`w57` (the 17 missing guns) and `w58`–`w62` (brass knuckles, hunting, bushcraft, EDC and diving knives; prices only). Ids were agreed with the pictures thread, which only adds `addTo("wN", …)`. `w46` Hawk & Little Morgan (Ultimate) is hidden before Chapter 2. Stock numbers: games.gg in-game reads first, then IGN and gta6info; clashes in `docs/CONFLICTS.md`, shown on the card from `GNOTE`.
+- **Parts**: `GPART` (effects from the Mediator's Modify menu, tech4gamers 23 Nov; `sure` 2 = two guides, 1 = one guide, 0 = effect not published, counted as no change), `GMAG` (magazine options per gun), `GKIT` (parts named in a gun's own menu: Mediator, Duke 556, PD-90, FRA, Moreland 850, ES9, Laird 350), `GKIT_CLS` (usual parts per class, shown with a "check the Modify menu" note), `GPRICE` (per-gun prices). Revolvers, break-action shotguns, LMGs, launchers and the Morgan get no parts.
+- Next: as guides publish more guns' Modify menus, add them to `GKIT`/`GMAG`/`GPRICE`; Emma's own Modify screenshots would settle the optic effects.
 
 ## Done: missing map pins (4 Dec 2026, missing-pins thread, cloud session)
 - Emma: "verify and make sure pins are all accurate and add any missing". This thread added items with a fixed spot that had no pin at all; the accuracy thread handles existing pins.
