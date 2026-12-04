@@ -35,7 +35,7 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
 - **Photos**: `gd-L2406` (gtadb Randy's Big Gas Mart) on `n3` Guns Aplenty!, now that the pins thread settled Watson Bay. Added to `op/x4.json`/`op/xt1.json`.
 - **Pins**: `o11` Dirt Merchants dashed 80 m on gtadb's unnamed `#modshop` L282 south of Port Gellhorn (logged open in `docs/CONFLICTS.md`). Note: `GMAN` has `o3` twice; the later `[-2064,-2110,80]` wins.
 - Map: `g45`, `s10` (Key Lento, town level), `s11` (exact on The Rusty Anchor), `g46` (dashed 200 m; Saint Attaway and Hyde Island are only ~500 m apart, so both descriptions fit) and `e75` (dashed 150 m) have map regions. `s9` stays off the map: it's on the yacht during Day Release.
-- Not done here: Andy's jacket (Ch 1 missable in IGN's list; no detail read yet), the rest of the pins list, YouTube stills (local only).
+- Andy's jacket was done later as `s12` (PR 3: Home Sweet Home, call Andy and reach her car unseen; seven guides agree; "may vanish, save it as an outfit" is one video). Lead left: Tomás' photo by the front door in Home Sweet Home, also missable, not in the app. Not done here: the rest of the pins list, YouTube stills (local only).
 
 ## Done: home screen redesign (4 Dec 2026, cloud session)
 - Emma: "make the landing page on first entrance better. give area buttons as well. the which story mission youre on can come lower down as this page will be the home screen when clicking the top bar too".
