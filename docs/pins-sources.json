@@ -358,5 +358,17 @@
   "how": "landmark",
   "err_m": 20,
   "date": "2026-12-04"
+ },
+ "f5": {
+  "src": "gtadb landmark L910 (#fence, La Perle): the only fence gtadb tags in La Perle; Tyrone's fence is in La Perle",
+  "how": "landmark",
+  "err_m": 20,
+  "date": "2026-12-04"
+ },
+ "f6": {
+  "src": "gtadb landmark L4616 (#fence, Little Cuba): the only fence gtadb tags in Little Cuba; Yasmani's fence is in Little Cuba",
+  "how": "landmark",
+  "err_m": 20,
+  "date": "2026-12-04"
  }
 }
