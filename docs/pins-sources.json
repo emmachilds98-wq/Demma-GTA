@@ -340,5 +340,17 @@
   "how": "landmark",
   "err_m": 30,
   "date": "2026-12-04"
+ },
+ "o10": {
+  "src": "YouTube still rWNDVE6BnWo @112 (DPJ, CC BY): in-game map with the Whisler Motorsport icon and its name, just west of I-404 at the raceway entrance below Port Gellhorn's south end; placed on the tiles against the highway and the town's building cluster",
+  "how": "still",
+  "err_m": 50,
+  "date": "2026-12-04"
+ },
+ "hs3": {
+  "src": "gtadb landmark L2380 (unnamed pink, enterable hair salon, Capri); guides agree Hair By Clair is Capri's only salon; gta6gps puts it at [-6941,179], 10 m off",
+  "how": "landmark",
+  "err_m": 10,
+  "date": "2026-12-04"
  }
 }
