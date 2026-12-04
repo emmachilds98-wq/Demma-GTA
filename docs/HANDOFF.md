@@ -1,7 +1,7 @@
 # Handoff
 
 ## Now (keep this section short and current; history is below)
-*Updated 4 Dec 2026.*
+*Updated 4 Dec 2026.* Work is split into project threads: starter prompts in `docs/NEXT-SESSION-PROMPT.md`.
 - **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Plays passively and spares people.
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 16 (checked with `tools/check_live.py`).
 - **How to work**: open Code sessions in the Claude desktop app on `C:\Users\Emma\Downloads\Demma-GTA`. **/stills-batch** runs a picture batch (local sessions only: YouTube blocks cloud ones). **/go-live** commits, pushes and proves the deploy ran. Cloud sessions can do map, data and code work, then /go-live.
@@ -12,6 +12,13 @@
 - **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
+
+## Done: map pin groups, foldable icon row (4 Dec 2026, local session)
+- Emma: "continue on the demma gta repo upgrades from last time" (cluster pins at the starting zoom, collapsible filter bar on phones, Elegy/Impaler/Kamacho pictures).
+- **Pin groups at every zoom**: `renderMap()` now groups pins closer than 44 px (zoom < 1.75), 24 px (up to 4.5) or 12 px (above), measured as a real distance. Before, there was no grouping from zoom 1.75 up, so the Chapter 2 start view (zoom 2) had overlapping pins. Groups past the first level are smaller (`.mcl.sm`). Tapping a group flies in just far enough to split it (`need` from the members' spread); if they'd never split, or zoom is already ≥ 4.5, `openGroup()` lists them in the pin sheet ("Which one?"). The list sheet wasn't hit in testing (every Ch 2 group split by zoom 4).
+- **Foldable icon row on phones** (≤ 600 px): an "Icons n/7 ▾" / "Hide icons ▴" button (`data-mf="fold"`, `.mfold`) at the end of the `#mapF` row hides `#mapT`. Folded by default; `st.mapFold` keeps the choice. Desktop always shows the row.
+- Not done: car pictures for `d10 d12 d16` (moved to the pictures thread). Seen while testing: a fresh device set to Chapter 2 on the home screen opened the map on the Keys, not Port Gellhorn (map thread to check).
+- Threads: `docs/NEXT-SESSION-PROMPT.md` now holds starter prompts for four project threads (pictures, map, content, app/design) and how they share `index.html`.
 
 ## Done: design polish, Alvino picture (4 Dec 2026, local session)
 - Emma: "get everything on live and do design improvements throughout the app including any improvements to the map" (near the usage limit, so a small, safe pass).

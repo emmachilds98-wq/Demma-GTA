@@ -1,38 +1,50 @@
-# Prompt for the next LOCAL session (paste into Claude Code in the desktop app)
+# Project threads: starter prompts (written 4 Dec 2026)
+
+The upgrades are split into four threads. Each one is a Claude Code session in the desktop app, opened on `C:\Users\Emma\Downloads\Demma-GTA`. Name each session after its thread and keep going back to the same session for that kind of work.
+
+**How they share the code.** Every thread edits `index.html`, so:
+- Run **one thread at a time** in this folder. If you want two at once, start the second one in its own worktree (the session's "worktree" option).
+- Every thread starts with `git pull` and ends with **/go-live**, so the next thread starts from what's live.
+- Only the **Pictures** thread captures YouTube stills (capture names and `stills.json` would clash otherwise).
+- Each thread adds its entry to `docs/HANDOFF.md` and updates the **Now** section.
 
 ---
 
-I'm Emma. Carry on with my GTA VI guide app (repo emmachilds98-wq/Demma-GTA, live at https://emmachilds98-wq.github.io/Demma-GTA/). This is a **local** session in my Claude desktop app, so you have the built-in browser (`Claude_Browser` tools) and my Downloads folder. Check the browser tools are listed before you start; if they aren't, tell me rather than using another browser.
+## 1. Pictures (local sessions only: YouTube blocks cloud ones)
 
-Read these first and follow them strictly: `CLAUDE.md`, `docs/TAKEOVER-PLAN.md` (setup on my Windows PC, the stills pipeline, ads rule), `docs/VIDEO-STILLS.md`, `docs/PLAN.md`, then `docs/HANDOFF.md`.
+```text
+Pictures thread for my GTA VI guide. Read CLAUDE.md, the Now section of docs/HANDOFF.md and docs/VIDEO-STILLS.md first. git pull, then work through this list, one /stills-batch at a time, and /go-live after each batch:
+1. Cars still showing outlines: d10 '90 Elegy, d12 '80 Impaler, d16 Kamacho. Try GTA 6 Wiki pictures first (gw- keys, like gw-alvino-v1 on d22), then Rockstar media, then CC BY stills.
+2. New finds seen in batch 17: the Mercenary LMG 6 (s2o1mxQ7EAk @39/@45) and Samasan M7 (TMTyeMas66Y @41-43). Add them as g finds once their chapter is known, then attach the frames.
+3. Gun rows still without a picture (w1 w9 w11 w12 w29 w31 w32 w35 w37-w40) and finds g5 g6 g7 g15 g17 g24.
+4. Salon looks: the CC BY salon videos only show starter menus. Look for another allowed source (GTA 6 Wiki, Rockstar) before more YouTube searches.
+Follow the content rules in CLAUDE.md strictly. Check at 420 px, nothing from later chapters at mine (Chapter 2).
+```
 
-**Job: stills batch 6. Real pictures for hairstyles, clothes shops, tattoo studios and the other places that have none.**
+## 2. Map (local or cloud)
 
-1. Candidates are in `tools/video-stills/batches/batch5-candidates.json` (the file keeps its name; it's batch 6 now) (56 videos; `"for"` is hair / clothes / tattoos / shops / gap). A cloud session found them with YouTube's Creative Commons search and saw the licence row on each page on 3 Dec 2026. **Re-check the licence line on each video's page on the day.**
-   - Be careful with **How to Everything** videos. Earlier ones were screen recordings of guide websites (PowerPyx watermark) and were rejected. Look at a few frames first, and drop any that aren't the creator's own gameplay.
-2. What's missing is listed in `docs/COVERAGE.md`. Regenerate it with `node tools/coverage.js --md docs/COVERAGE.md`; this needs Playwright, so if it won't run on Windows, use the committed copy. Do Chapter 1–2 items first; I'm in Chapter 2, next mission "New Look".
-3. **Hairstyles (top priority).** Sample the salon-menu videos (H4Community Jason / Lucia, Nippton, How to Everything "ALL HAIRSTYLES") every 2–3 s, so each menu preview is its own frame. Then:
-   - Match each frame to a look in `LOOKS_RAW` by its on-screen name. Only use frames where the name or the menu position is certain.
-   - Register them in `stills.json` with `"item": "<look id>"`. The look id is `lk` + who+category + `-` + anchor, e.g. `lkLh-pixie-cut`. `lkPic()` already shows a look's last picture instead of the drawing, and the look sheet's gallery shows them all.
-   - `build_stills.py` takes any item id, so look ids need no changes. The look sheet already shows a real picture large (drawing only as the fallback) and its note says "In-game pictures"; `nameOf` knows look ids, so the lightbox title is the look's name.
-   - Done in batch 5: DPJ's "8 secret Lucia makeup sets" (ml1 ml2 ml4 ml6 ml9 ml11 ml13 ml14). Skip any candidate already in `stills.json` `videos`.
-4. **Clothes, tattoos and shops** (the `clothes`, `tattoos` and `shops` candidates). More → Looks now has **Clothes** and **Tattoos** tabs: one card per brand or studio, showing only branches open in my chapter.
-   - Attach frames to the shop's own id from `STY` (clothes `ks*`, salons `hs*`, tattoo studios `xs*`), `SHOPS` (gun shops `n*`), `MODS` (`o*`) or `PNS` (Pay 'n' Spray `ps*`). The ids still without pictures are at the end of `docs/COVERAGE.md`.
-   - Best frames: the storefront or sign, the map with the shop marked, then one or two of the inside (racks, the tattoo chair or menu). For a tattoo catalogue, one frame per style, on the studio where it was filmed.
-   - Only attach a frame to a branch you can identify from the sign or map. Branches in later chapters (Vice City is Ch 3) stay hidden on their own until I get there.
-5. **Gaps.** Use the random-encounter videos for r1–r23 (Port Gellhorn and the Keys first), meditation c13, watches c12, magazines c1/c3/c6, garages p1–p8, WAiNK c9, aliens e2/e29/e59, and the rest per the candidates file.
-   - Pick frames that help me **find** things: a map with a marker, the entrance, the door or container.
-   - Skip story scenes, bodies, later-chapter mission text and other people's dialogue.
-   - Attach stills only to items with the right chapter, so later-chapter content stays hidden.
-6. Use new capture names: `--db ccgta7 --out gta-cc-frames-7.json` (then 8, 9… if you split it into several batches). `ccgta6` was used by batch 5. I'll keep the Browser pane open and click Save once per batch. Press YouTube's own Skip button for ads; never mute, speed up or block them.
-7. Build with `build_stills.py`. Credit every creator; the build writes the credits.
-8. Check at 420 px: no console errors, the lightbox credit reads "Video still: <creator> (CC BY)", and nothing from Chapter 3+ shows at Chapter 2.
-9. Commit and push to `main`, confirm the Pages deploy, update `docs/HANDOFF.md` and `docs/COVERAGE.md`, and tell me which `gta-cc-frames-N.json` files I can delete from Downloads.
+```text
+Map thread for my GTA VI guide. Read CLAUDE.md and the Now section plus the two latest map entries in docs/HANDOFF.md. git pull, then:
+1. Check the map's start view: on a fresh device set to Chapter 2 from the home screen it opened on the Keys, not Port Gellhorn. Fix it if it's a bug.
+2. Test the "Which one?" list for pins in one spot (openGroup) at high zoom; it wasn't hit in the last test.
+3. A "you are here in the story" pin: where my next story mission starts, marked differently, with a button to jump to it.
+4. Gang operations (GOPS, go1-go39) as an optional pin type, chapter-gated like everything else.
+5. Any other map improvements you spot, phone first.
+Check each change at 420 px with no console errors, then /go-live.
+```
 
-**Also open (a cloud session can do these too):**
-- The GTA 6 Wiki pictures are done (65 of 75, 3 Dec 2026). The 10 left are portraits of characters with no page in the app (Briana, Bush, César, Camila Fuentes, Cecilia, Celine, Charles, Dardan, DJ Tip Dollaz, DWNPLY); add them only with a character page and a known chapter.
-- Design items in `docs/PLAN.md` Phase 3: a compact Looks header, a 3-column look grid, fades on the tab rows, and found counts on the Collect groups.
+## 3. Content and walkthroughs (local or cloud)
 
-Ask me before anything that can't be undone; otherwise just get on with it and tell me what changed at the end.
+```text
+Content thread for my GTA VI guide. Read CLAUDE.md, the Now section of docs/HANDOFF.md and docs/TAKEOVER-PLAN.md. git pull, then:
+1. Go through the Open list in the Now section: the garage price clash, r31 pictures, and ask me before merging v24/e53.
+2. Use my hand-saved GTA Wiki pages if I've attached any (never fetch gta.wiki yourself).
+3. Fill thin spots for my current chapter (Chapter 2, next "New Look") first, then Chapter 3: side jobs, encounters, missables, tips. Facts in our own words, spoiler-light, UK English.
+/go-live after each chunk.
+```
 
----
+## 4. App and design (local or cloud)
+
+```text
+App and design thread for my GTA VI guide. Read CLAUDE.md, docs/PLAN.md (Phase 3) and the Now section of docs/HANDOFF.md. git pull, then do a phone-first pass on the screens outside the map: Now, Missions, Collect, More. Look for cramped layouts, slow loading of picture packs, things that are hard to tap, and anything a guide site offers that we're missing. Propose a short list, do the clear wins, ask me about bigger changes. Check at 420 px, no console errors, nothing from later chapters showing, then /go-live.
+```
