@@ -27,7 +27,7 @@ const hook = `window.__acc = () => ({
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
   ],
-  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), grand: [...GRAND], pics: Object.keys(OFF),
+  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
 html = html.slice(0, end) + "\n" + hook + html.slice(end);
@@ -69,8 +69,9 @@ const srv = http.createServer((q, r) => {
   } catch (e) { out.push("stills.json: could not read (" + e.message + ")"); }
   const pf = path.join(root, "docs/pins-sources.json");
   if (fs.existsSync(pf)) { const ps = JSON.parse(fs.readFileSync(pf, "utf8"));
-    const miss = d.gman.filter(k => !ps[k]);
-    if (miss.length) out.push(`${miss.length} GMAN pins have no row in docs/pins-sources.json (info): ${miss.slice(0, 15).join(" ")}${miss.length > 15 ? " …" : ""}`); }
+    const miss = d.gexact.filter(k => !ps[k]); // dashed [x, y, r] pins are estimates and need no row
+    if (miss.length) out.push(`${miss.length} exact pins have no row in docs/pins-sources.json (info): ${miss.join(" ")}`);
+    Object.keys(ps).filter(k => !d.gman.includes(k)).forEach(k => out.push(`pins-sources.json row ${k}: no pin with that id (info)`)); }
 
   // 2. Chapter gating: map pins at the default filter, then visible text on every page
   d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows at Ch ${CH}`));
@@ -91,6 +92,6 @@ const srv = http.createServer((q, r) => {
   await b.close(); srv.close();
   const flagged = out.filter(x => !x.includes("(info)"));
   console.log(out.length ? out.join("\n") : "OK");
-  console.log(`\n${d.items.length} items, ${d.gman.length} exact pins, ${d.grand.length} areas; ${flagged.length} problems at Ch ${CH}.`);
+  console.log(`\n${d.items.length} items, ${d.gexact.length} exact pins, ${d.gman.length - d.gexact.length} dashed, ${d.grand.length} areas; ${flagged.length} problems at Ch ${CH}.`);
   process.exit(flagged.length ? 1 : 0);
 });

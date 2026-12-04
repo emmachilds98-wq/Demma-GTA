@@ -370,5 +370,275 @@
   "how": "landmark",
   "err_m": 20,
   "date": "2026-12-04"
+ },
+ "a12": {
+  "src": "gtadb landmark \"Thrillbilly Mud Club, Route 32, Kelly County\" (L512); where you win the race; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "v4": {
+  "src": "gtadb landmark \"Thrillbilly Mud Club, Route 32, Kelly County\" (L512); the race you win it in; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "e3": {
+  "src": "gtadb landmark \"Starlet Motel, Historic Route 628, Kelly County\" (L304); reception posters; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "c2": {
+  "src": "gtadb landmark \"Starlet Motel, Historic Route 628, Kelly County\" (L304); reception desk copy; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "e4": {
+  "src": "gtadb landmark \"Corsair Key, Mariana County\" (L1825); the toilet poster is on Corsair Key; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "e14": {
+  "src": "gtadb landmark \"Beacon Circle Park, Capri\" (L1606); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "e24": {
+  "src": "gtadb landmark \"Jason's House, Key Lento\" (L266); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "e51": {
+  "src": "gtadb landmark \"Jason's House, Key Lento\" (L266); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "e36": {
+  "src": "gtadb landmark \"St. Lucia Lighthouse, Little Hardin Island\" (L3422) (gtadb marks it unconfirmed); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "e47": {
+  "src": "gtadb landmark \"The Cherry Popper, Mariana County\" (L4485); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "e2": {
+  "src": "gtadb landmark \"Southpoint Airfield, Mariana County\" (L1562) (gtadb marks it unconfirmed); pin is the airfield; the lab is under it; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "e59": {
+  "src": "gtadb landmark \"Southpoint Airfield, Mariana County\" (L1562) (gtadb marks it unconfirmed); pin is the airfield; the lab is under it; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "a9": {
+  "src": "gtadb landmark \"Jacob's Tavern Bar, Millport\" (L3398); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "a11": {
+  "src": "gtadb landmark \"Gellhorn International Raceway, Port Gellhorn\" (L281); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "a13": {
+  "src": "gtadb landmark \"Ambrosia Raceway Park, Ambrosia\" (L590) (gtadb marks it unconfirmed); pin is the Ambrosia track of the two; matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "a17": {
+  "src": "gtadb landmark \"King Gator Adventure Golf, Buckskin\" (L3785); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "n5": {
+  "src": "gtadb landmark \"Woodhatch Gunsmith, Capri\" (L2874); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "n24": {
+  "src": "gtadb landmark \"Rusty Willis Jr. Hunting Supplies, Lummox County\" (L3818); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks29": {
+  "src": "gtadb landmark \"NOLA, Capri\" (L2381); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "hs2": {
+  "src": "gtadb landmark \"Lori Scott Hair & Beauty, Watson Bay\" (L5229); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "xs11": {
+  "src": "gtadb landmark \"Freedom Tattoo, Port Gellhorn\" (L964); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "f3": {
+  "src": "gtadb landmark \"Dunk's Trailer, Port Gellhorn\" (L3957); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "o2": {
+  "src": "gtadb landmark \"Capri Classic, Capri\" (L1616); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "e54": {
+  "src": "gtadb landmark \"Marbelle Hotel, Crosstown, Vice City\" (L1690); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "r25": {
+  "src": "gtadb landmark \"Apollo Aggregates, Peregrine Bay\" (L2453); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "g20": {
+  "src": "gtadb landmark \"Sunlite Motel, Ocean Beach, Vice Beach\" (L46); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "n18": {
+  "src": "gtadb landmark \"Iron & Oak, Stockyard, Vice City\" (L1661); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks5": {
+  "src": "gtadb landmark \"Suburban, Downtown, Vice City\" (L522); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks3": {
+  "src": "gtadb landmark \"Slinger, Tequesta, Vice City\" (L3324); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks13": {
+  "src": "gtadb landmark \"This / That, Ocean Beach, Vice Beach\" (L2869); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks15": {
+  "src": "gtadb landmark \"This / That, Ocean Beach, Vice Beach\" (L4835); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks10": {
+  "src": "gtadb landmark \"This / That, Vice Decor District, Vice City\" (L3303); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks36": {
+  "src": "gtadb landmark \"Nola, Decor District, Vice City\" (L3747); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks37": {
+  "src": "gtadb landmark \"Ferruccio Tucci, Vice Decor District, Vice City\" (L1504); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks32": {
+  "src": "gtadb landmark \"Nola, Ocean Beach, Vice Beach\" (L4838); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "ks34": {
+  "src": "gtadb landmark \"Nola, Ocean Beach, Vice Beach\" (L4896); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-04"
+ },
+ "ks33": {
+  "src": "gtadb landmark \"Ferruccio Tucci, Ocean Beach, Vice Beach\" (L4894); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks27": {
+  "src": "gtadb landmark \"Endzone, Washington Beach, Vice Beach\" (L4860); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks60": {
+  "src": "gtadb landmark \"Waves, Ocean Beach, Vice Beach\" (L752) (gtadb marks it unconfirmed); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "hs6": {
+  "src": "gtadb landmark \"Au Courant Unisex Hair Salon, Peacock Bay, Vice City\" (L3786); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "go20": {
+  "src": "gtadb landmark \"Janjak's Garage, La Perle, Vice City\" (L2796) (gtadb marks it unconfirmed); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "go21": {
+  "src": "gtadb landmark \"Parlor Apartments Rockridge, Vice City\" (L192); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "a19": {
+  "src": "gtadb landmark \"Leaf Links Golf Club, Vice-Dale County\" (L533); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "s11": {
+  "src": "gtadb landmark \"The Rusty Anchor, Key Lento\" (L325); matched from the coordinates, 4 Dec 2026 tidy",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "n2": {
+  "src": "GTA 6 Wiki gun shop map, Mariana (commit b3619d5); calibration error not recorded",
+  "how": "overlay",
+  "err_m": null,
+  "date": "2026-12-04"
  }
 }
