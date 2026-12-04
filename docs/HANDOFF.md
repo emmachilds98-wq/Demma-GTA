@@ -12,6 +12,14 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: sweep, found counts, Chapter 3 detail (4 Dec 2026, local session)
+- Emma: "i want you to do all that now not a weekly sweep" (no scheduled task; she'll ask if she wants one).
+- **Sweep** (news, guides and GTA 6 Wiki, 19 Nov–4 Dec): the app already had nearly every reported find. Added `g33` Ride Free H&L .38 (Biker Hideout, Thirsty Wolf) and `g34` Final Chapter Shortstraw (Hog Stars Garage, Ambrosia), both Ch 2; `c16` Starlet Motel and Delights cards (gone after Checking Out); secret `e64` (the Easter egg on the tower by Hamlet's graveyard); the second half of the Scarface egg on `g20`; Eddie Acosta's escape-without-paying route; a tip about the 30 Nov update (1.003.000); the cowboy-hat price spread ($5 vs $35) and its yard-sale spot.
+- Not added: TMNT storm drain (no location), the "Terminator" NPC (sniping pedestrians; not Emma's style), datamined "player_three" (leaked files).
+- **Found counts**: Collect group headers show "N of M" once anything is ticked (`grp` + `data-gids`, updated in `sync`), green when complete. Backup and the chapter-end checklist already existed.
+- **Walkthroughs**: Ch 3 `Get Your Wheels`, `Send Money to Lorena`, `Encrypted Hard Drive`, `Send More Money to Lorena` filled in; `Hidden Charges` gained the three tower routes. Ch 4 left for when Emma nears it (spoiler-light; the wiki's Ch 4 coverage is thin). Still empty in Ch 3: Raul's Next Job, Heist Planning.
+- Preview: another session's server holds port 8765, so `Downloads\.claude\launch.json` gained `guide-2` on 8767 and the repo's own `.claude/launch.json` now uses 8767.
+
 ## Done: project setup (4 Dec 2026, local session)
 - Emma: "check demma gta repo for live". Batch 13 (`c0b8e00`) had been pushed but **no deploy run ever started**; the site still served batch 12. Started it by hand (`workflow_dispatch`), checked the live files match.
 - Emma then asked whether to continue in a project and agreed to: sessions opened on the repo folder (her GTA memory note copied to that folder's memory), `.claude/launch.json` in the repo (git-ignored: Windows paths), project commands `.claude/skills/go-live` and `.claude/skills/stills-batch`, `tools/check_live.py` (pushed? deploy ran? live files match?), and this Now section.
