@@ -466,6 +466,24 @@
    "channel": "https://www.youtube.com/@MitsosTalksGames",
    "title": "Sniper, Πολυβόλο, Καραμπίνα και ό,τι Άλλο θα Χρειαστείτε στο GTA 6",
    "licence_checked": "2026-12-04"
+  },
+  "UPFvLA2StJ4": {
+   "creator": "GAMERLLIL Games",
+   "channel": "https://www.youtube.com/@GAMERLLILGames",
+   "title": "THE BEST FREE SECRET and LEGENDARY GTA 6 Weapons EARLIER and MUCH MORE!!!",
+   "licence_checked": "2026-12-04"
+  },
+  "eIYVCeCUjRA": {
+   "creator": "HadesPlays",
+   "channel": "https://www.youtube.com/@HadesPlaysGame",
+   "title": "PEGUE essas ARMAS ÚNICAS no seu JOGO! - GTA 6",
+   "licence_checked": "2026-12-04"
+  },
+  "VTifCMTOgg0": {
+   "creator": "Dampfdödel",
+   "channel": "https://www.youtube.com/@DampfDödel",
+   "title": "GTA 6 🌇 GEHEIME FUNDORTE! Legendäre Waffen, seltene Autos & mehr!",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3042,6 +3060,36 @@
    "video": "8gnvXQISZs0",
    "t": 452,
    "caption": "The safe open, with the Black Eagle Import Kalinga inside"
+  },
+  {
+   "item": "w3",
+   "video": "UPFvLA2StJ4",
+   "t": 682,
+   "caption": "A Duke 1922 (The Silver variant) in the Big Shots Ammu-Nation menu"
+  },
+  {
+   "item": "w15",
+   "video": "eIYVCeCUjRA",
+   "t": 205,
+   "caption": "A Vom Feuer VF-G1 (La Polilla Negra variant) in the weapon locker"
+  },
+  {
+   "item": "w16",
+   "video": "eIYVCeCUjRA",
+   "t": 105,
+   "caption": "A Kozlov KZ-59 (Marabunta Grande variant) in the weapon locker"
+  },
+  {
+   "item": "w16",
+   "video": "VTifCMTOgg0",
+   "t": 958,
+   "caption": "The standard Kozlov KZ-59 in the weapon locker"
+  },
+  {
+   "item": "w36",
+   "video": "UPFvLA2StJ4",
+   "t": 122,
+   "caption": "A Hauners H-AT launcher on a workbench"
   }
  ]
 }

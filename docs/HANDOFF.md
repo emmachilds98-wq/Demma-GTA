@@ -182,3 +182,9 @@ Windows notes for this machine:
 7. Ideas for batch 5 are in `docs/TAKEOVER-PLAN.md` §6. The Vice City shop shotguns from batch 3 are now in (`g28`, `g29`); Nitepower stays out because its frames show neither a shop name nor a map.
 
 Emma is in Chapter 2; her next mission is "New Look".
+
+## Done: batch 13, gun rows (4 Dec 2026, local session)
+- Added stills: w3 Duke 1922 (UPFvLA2StJ4@682), w15 VF-G1 (eIYVCeCUjRA@205), w16 KZ-59 (eIYVCeCUjRA@105, VTifCMTOgg0@958), w36 H-AT (UPFvLA2StJ4@122). Now 403 stills on 156 items.
+- New CC BY videos: GAMERLLIL Games (corner logo kept, it's their attribution), HadesPlays, Dampfdödel.
+- Skipped: t6PpuYSDTEQ (overlays), gMimQFx-ETM (trailer art, real guns), s2o1mxQ7EAk (subscribe overlay), QsZW1Dj6lGw and Nfe6L_5sNfo (facecams).
+- Pushed in a hurry (Emma near her usage limit): the 420 px app check and TAKEOVER-PLAN counts were not updated. Next batch names: ccgta15 / gta-cc-frames-15.json. Gun rows still missing: w1 w4 w8 w9 w11 w12 w13 w23 w29 w31–w35 w37–w40.
