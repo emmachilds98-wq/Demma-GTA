@@ -46,10 +46,22 @@ def run(*cmd, check=True, raw=False):
     return p.stdout if raw else p.stdout.decode("utf-8", errors="replace").strip()
 
 
+def gh_json(*args, tries=6):
+    """gh ... --json, retrying GitHub's passing server errors (502s on 4 Dec 2026)."""
+    for i in range(tries):
+        p = subprocess.run(["gh", *args], capture_output=True)
+        if p.returncode == 0:
+            return json.loads(p.stdout.decode("utf-8", errors="replace") or "null")
+        err = p.stderr.decode(errors="replace").strip()
+        if i == tries - 1:
+            sys.exit(f"gh {' '.join(args)} kept failing:\n{err}")
+        print(f"  (GitHub hiccup, retrying: {err.splitlines()[-1] if err else 'no message'})")
+        time.sleep(10)
+
+
 def runs_for(sha):
-    out = run("gh", "run", "list", "--workflow", WORKFLOW, "--commit", sha, "--limit", "5",
-              "--json", "databaseId,status,conclusion,event,createdAt,url")
-    return json.loads(out or "[]")
+    return gh_json("run", "list", "--workflow", WORKFLOW, "--commit", sha, "--limit", "5",
+                   "--json", "databaseId,status,conclusion,event,createdAt,url") or []
 
 
 def fetch(path):
@@ -112,11 +124,16 @@ def main():
         if not a.wait:
             print("Deploy still running; re-run with --wait to wait for it.")
             return 0
-        p = subprocess.run(["gh", "run", "watch", str(r["databaseId"]), "--exit-status", "--interval", "10"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        r = runs_for(head)[0]
+        # Poll the run ourselves: `gh run watch` gives up on a single 502.
+        deadline = time.time() + 20 * 60
+        while r["status"] != "completed" and time.time() < deadline:
+            time.sleep(15)
+            r = {**r, **gh_json("run", "view", str(r["databaseId"]), "--json", "status,conclusion")}
+        if r["status"] != "completed":
+            print("Deploy still not finished after 20 minutes: check the run link above.")
+            return 4
         print(f"Deploy run  finished: {r['conclusion']}")
-        if p.returncode != 0:
+        if r["conclusion"] != "success":
             print("DEPLOY FAILED: open the run link above.")
             return 4
     elif r["conclusion"] != "success":

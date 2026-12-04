@@ -8,7 +8,7 @@
 - **Stills**: 403 unique stills on 156 items from 81 CC BY videos (434 registry entries). Packs `op/y0–y20.json`, `op/yt0–yt2.json`.
 - **Next capture names**: `ccgta15` / `gta-cc-frames-15.json`; next plan file `batch14-plan.json`.
 - **Still without a picture**: gun rows `w1 w4 w8 w9 w11 w12 w13 w23 w29 w31–w35 w37–w40`; cars `d10 d12 d16 d22`; most Looks (Jason creative cuts, Lucia colours, nails); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
-- **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works).
+- **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 two pushes in a row (`c0b8e00`, `486be23`) started no deploy** while GitHub's API was returning 502s; `check_live.py --dispatch` starts one. If it keeps happening, look at the repo's Actions settings.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
