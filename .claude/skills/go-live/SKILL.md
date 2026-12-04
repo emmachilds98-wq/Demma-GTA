@@ -10,11 +10,11 @@ The app is only "done" when https://emmachilds98-wq.github.io/Demma-GTA/ serves 
 ## 1. Check before committing
 - Run `node tools/check_accuracy.js` (Emma's PC needs `npm i playwright` once). Exit 0 = clean. Exit 1: fix what it lists (broken ids, later-chapter items showing at Emma's chapter), or say in the HANDOFF entry why a flag is fine. Rules: `docs/ACCURACY.md`.
 - If `index.html` or anything under `op/`, `img/`, `pp/`, `mt/` or `pt/` changed, check the app at phone width first (see "Checking a change" in `CLAUDE.md`). Local sessions: `preview_start` with name `guide` (http://localhost:8765/), `resize_window` to 420 × 900, no console errors, the changed item renders, then reset to `desktop`. Cloud sessions: serve the folder and use Playwright.
-- Nothing from a later chapter may appear at Emma's chapter (see the Now section of `docs/HANDOFF.md`).
+- Nothing from a later chapter may appear at Emma's chapter (see section 1 of `docs/HANDOFF.md`).
 - `git status`: don't commit `capture.js`, `plan.json`, frame folders or anything from Emma's Downloads.
 
 ## 2. Commit and push
-- Add a short entry to `docs/HANDOFF.md` (what Emma asked, in her words; what changed; what was skipped) and update its **Now** section if counts or next steps changed.
+- Add a short entry to the Log in `docs/HANDOFF.md` (what Emma asked, in her words; what changed; what was skipped) and update its sections 2 and 3 if counts or next steps changed.
 - Commit on `main`, ending the message with the Co-Authored-By line from the session's attribution reminder. Emma's standing rule is that work goes to `main` and deploys; pushing there is expected, no need to ask each time.
 - `git push origin main`. If the push is refused because main moved, `git pull --rebase` and push again; never force-push. Other threads push to `main` too: on a conflict keep both sides' rows and re-run `check_accuracy.js` (`docs/ACCURACY.md` §6).
 

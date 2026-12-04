@@ -10,12 +10,12 @@ The full method and its reasons are in `docs/VIDEO-STILLS.md`; the setup and pip
 ## 0. Can this session do it?
 - The built-in browser tools (`mcp__Claude_Browser__*`) must be listed. If they aren't (a cloud session, or another client), **stop** and tell Emma a stills batch needs a local session in the Claude desktop app's Code tab, opened on `C:\Users\Emma\Downloads\Demma-GTA`. YouTube blocks cloud sessions with "confirm you're not a bot". Don't use Claude in Chrome unless she asks.
 - Python: `$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"`; always `& $py -I -X utf8 …`.
-- Read the **Now** section at the top of `docs/HANDOFF.md`: Emma's chapter, the next free capture names (`ccgtaN` / `gta-cc-frames-N.json`), and what still has no picture.
+- Read `docs/HANDOFF.md` (sections 1 to 3): Emma's chapter, the next free capture names (`ccgtaN` / `gta-cc-frames-N.json`), and what still has no picture.
 - Work files (frames, chunks, contact sheets) go in the session's scratchpad, never in the repo or Emma's Downloads.
 
 ## 1. Pick targets
-- What Emma asked for first. Otherwise the gaps listed in the Now section and `docs/TAKEOVER-PLAN.md` §6, Chapter 1–2 items first.
-- Don't redo anything in `docs/TAKEOVER-PLAN.md` §5 or the "Skipped" lines in `docs/HANDOFF.md`. Skip videos already in `tools/video-stills/stills.json` `videos` unless sampling new ranges.
+- What Emma asked for first. Otherwise the gaps in section 3 of `docs/HANDOFF.md` and `docs/COVERAGE.md`, Chapter 1–2 items first.
+- Don't redo anything in `docs/TAKEOVER-PLAN.md` §5 or the "Skipped" lines in `docs/HISTORY.md`. Skip videos already in `tools/video-stills/stills.json` `videos` unless sampling new ranges.
 
 ## 2. Find videos
 - Run `tools/video-stills/find_cc_videos.js` (edit `QUERIES`) with `javascript_tool` on a youtube.com page in the built-in browser. Keep rows with `cc: true`.
@@ -43,6 +43,6 @@ Leave out: story scenes, bodies, later-chapter mission text, other people's dial
 `preview_start` name `guide`, `resize_window` 420 × 900: open two or three of the changed items; the picture shows, the lightbox opens it with "Video still: <creator> (CC BY)"; no console errors; nothing from a later chapter at Emma's chapter. Reset with preset `desktop`.
 
 ## 7. Publish and hand over
-- Update `docs/HANDOFF.md`: a "Done: batch K" entry (Emma's words, what was added per item, new creators, what was skipped and why) and the **Now** section (counts, next free names `ccgta(N+1)` / `gta-cc-frames-(N+1).json`, what's still missing).
+- Update `docs/HANDOFF.md`: a "batch K" entry in the Log (Emma's words, what was added per item, new creators, what was skipped and why) and section 2 or 3 of HANDOFF (counts, next free names `ccgta(N+1)` / `gta-cc-frames-(N+1).json`, what's still missing).
 - Then run **/go-live** (commit, push, prove the deploy ran and the site serves it). A batch isn't done until that says LIVE.
 - Tell Emma in a few lines what now has a picture, and the name of any file she can delete from Downloads (Claude doesn't delete there).
