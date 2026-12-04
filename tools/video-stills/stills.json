@@ -688,6 +688,24 @@
    "channel": "https://www.youtube.com/@xLunarGaming",
    "title": "GTA 6 – How To Make 140K An Hour From ATM Robberies (Complete Guide)",
    "licence_checked": "2026-12-04"
+  },
+  "CTPHg-W02Cc": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - How To Get Lucia's Bunny Pajamas & Unlock Hurricanes",
+   "licence_checked": "2026-12-04"
+  },
+  "eJvdEt_jJIo": {
+   "creator": "GRAVE GAMING",
+   "channel": "https://www.youtube.com/@GRAVEGAMING",
+   "title": "GTA 6 Has Hidden Magazines That Unlock Different Styles",
+   "licence_checked": "2026-12-04"
+  },
+  "NscCQPleozc": {
+   "creator": "BornInGame",
+   "channel": "https://www.youtube.com/@borningame",
+   "title": "GTA 6 DLSS 5 PC 4K - Jason Buys Gold and Roses with a Fresh New Haircut",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -4092,6 +4110,48 @@
    "video": "DmJic-Nlf2Y",
    "t": 196,
    "caption": "Dragging the ATM loose"
+  },
+  {
+   "item": "e13",
+   "video": "CTPHg-W02Cc",
+   "t": 85,
+   "caption": "Freddie's bunker door"
+  },
+  {
+   "item": "e13",
+   "video": "CTPHg-W02Cc",
+   "t": 134,
+   "caption": "The bulldozer by the fence"
+  },
+  {
+   "item": "e13",
+   "video": "CTPHg-W02Cc",
+   "t": 260,
+   "caption": "The Dubsta in the bunker garage"
+  },
+  {
+   "item": "s14",
+   "video": "CTPHg-W02Cc",
+   "t": 246,
+   "caption": "Pajama T-shirt pickup in the bunker"
+  },
+  {
+   "item": "s14",
+   "video": "CTPHg-W02Cc",
+   "t": 232,
+   "caption": "Lucia in the bunny pyjamas"
+  },
+  {
+   "item": "ml1",
+   "video": "eJvdEt_jJIo",
+   "t": 19,
+   "caption": "Pop Star magazine spot in Key Lento, with the map"
+  },
+  {
+   "item": "hs1",
+   "video": "NscCQPleozc",
+   "t": 115,
+   "caption": "Barnacle Beauties hair menu"
   }
  ]
 }
