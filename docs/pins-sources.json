@@ -352,5 +352,11 @@
   "how": "landmark",
   "err_m": 10,
   "date": "2026-12-04"
+ },
+ "e77": {
+  "src": "gtadb landmark L46 \"Sunlite Motel, Ocean Beach\"; the secret is in its upstairs room",
+  "how": "landmark",
+  "err_m": 20,
+  "date": "2026-12-04"
  }
 }
