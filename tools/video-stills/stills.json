@@ -568,6 +568,12 @@
    "channel": "https://www.youtube.com/@JayWayyPlays",
    "title": "3 Secret Legendary Gun Locations in GTA 6 (but i respect your time)",
    "licence_checked": "2026-12-04"
+  },
+  "emNE9RrUQ7A": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: HIDDEN COLLECTIBLE CARD (RIGHT WING AMERICA'S HERO) SECRET LAIRD 350 SNIPER (LOCATION)",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3618,6 +3624,60 @@
    "video": "_bM4rxLlmp8",
    "t": 367,
    "caption": "The safe"
+  },
+  {
+   "item": "c7",
+   "video": "emNE9RrUQ7A",
+   "t": 19,
+   "caption": "Map: the lookout tower with a card"
+  },
+  {
+   "item": "c7",
+   "video": "emNE9RrUQ7A",
+   "t": 23,
+   "caption": "The lookout tower top"
+  },
+  {
+   "item": "c7",
+   "video": "emNE9RrUQ7A",
+   "t": 31,
+   "caption": "Right Wing card on the tower railing"
+  },
+  {
+   "item": "v25",
+   "video": "-yc3MdLMPRU",
+   "t": 310,
+   "caption": "Map: Caliente Picador container, Mariana County"
+  },
+  {
+   "item": "v25",
+   "video": "-yc3MdLMPRU",
+   "t": 373,
+   "caption": "The Picador's SCOOP container"
+  },
+  {
+   "item": "v25",
+   "video": "-yc3MdLMPRU",
+   "t": 382,
+   "caption": "Caliente Picador inside"
+  },
+  {
+   "item": "v25",
+   "video": "-yc3MdLMPRU",
+   "t": 418,
+   "caption": "Map: Bandito container, Key Lento"
+  },
+  {
+   "item": "v25",
+   "video": "-yc3MdLMPRU",
+   "t": 463,
+   "caption": "The Bandito's SCOOP container in the scrapyard"
+  },
+  {
+   "item": "v25",
+   "video": "-yc3MdLMPRU",
+   "t": 481,
+   "caption": "Muckspreader Bandito inside"
   }
  ]
 }
