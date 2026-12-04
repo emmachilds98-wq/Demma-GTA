@@ -18,6 +18,7 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
 - `GRAND` (next to GMAN) lists items with no fixed spot: drawn as a shaded circle, card says "No fixed spot".
 - Sources used: gtadb landmarks (`raw.githubusercontent.com/rolux/gtadb.org/main/map/data/6/landmarks.json`, search by name), gtadb static maps (`api.gtadb.org/staticmap?gta=6&x=&y=&w=&h=&scale=` px per metre) to match in-game map stills, and GTA 6 Wiki location pages (`gta6wiki.wiki/wiki/all-*-locations`, gallery images under `/images/walkthrough/`, in-game maps with icons).
 - Status: all chapters 342 pins: 109 exact, 41 shaded (no fixed spot), 192 approximate. Ch 2: 63 exact of 170.
+- Done since: n2 Chuck's and ps1 Southwind from the wiki gun/Pay 'n' Spray maps. The wiki Mariana gun map shows only ONE gun icon in Watson Bay (about [-4839,-3311]) though n1, n3 and n4 all say Watson Bay: check which. The Kelly County gun map didn't calibrate (Ambrosia icon came out ~1.4 km west), so redo it with two sure landmarks.
 - Left: shops (gun, Pay 'n' Spray, clothes, salons, tattoo, mod shops), garages p1-p8, most gang operations. Next: match the GTA 6 Wiki county maps to gtadb static maps, Ch 2 areas first (Key Lento, Watson Bay, Capri, Port Gellhorn, Ambrosia).
 
 ## Done: content sweep, Ch 2–3 missables (4 Dec 2026, cloud session)
