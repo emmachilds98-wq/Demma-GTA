@@ -112,5 +112,101 @@
   "how": "landmark",
   "err_m": 40,
   "date": "2026-12-04"
+ },
+ "hs1": {
+  "src": "gtadb landmark \"?, Route 1, Key Lento\" (#hair); GTA 6 Wiki salon map marker 65 m away",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "o1": {
+  "src": "gtadb landmark \"?, Key Lento\" (#modshop); GTA 6 Wiki mod shop map marker 59 m away",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "o4": {
+  "src": "gtadb landmark \"Euroform Automotive\" (#modshop)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "o6": {
+  "src": "gtadb landmark \"Lowballers Customs\" (#modshop)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "o7": {
+  "src": "gtadb landmark \"Rideout Customs\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "o9": {
+  "src": "gtadb landmark \"Stockyard Speedshop\" (#modshop)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "hs4": {
+  "src": "gtadb landmark \"Kurt's Barber Shop\" (#hair)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "hs5": {
+  "src": "gtadb landmark \"Sara's Unisex Salon\" (#hair)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "hs16": {
+  "src": "gtadb landmark \"A Better You\" (#hair)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "xs8": {
+  "src": "gtadb landmark \"Electric Fang Tattoo\" (#tattoos)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks11": {
+  "src": "gtadb landmark \"Slinger, Ocean Beach\" (#clothes)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks12": {
+  "src": "gtadb landmark \"Mid, Ocean Beach\" (#clothes)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "p1": {
+  "src": "GTA 6 Wiki garage map (Kelly County), Mitchel Auto Center (selected marker); lined up with the Kelly gun map (land/water match 0.98)",
+  "how": "overlay",
+  "err_m": 15,
+  "date": "2026-12-04"
+ },
+ "p2": {
+  "src": "GTA 6 Wiki garage map (Kelly County), Persistence Road Garage; lined up with the Kelly gun map (land/water match 0.98)",
+  "how": "overlay",
+  "err_m": 15,
+  "date": "2026-12-04"
+ },
+ "p4": {
+  "src": "GTA 6 Wiki garage map (Kelly County), Store 'N' Bolt (the northern of the two Ambrosia garage icons); lined up with the Kelly gun map (land/water match 0.98)",
+  "how": "overlay",
+  "err_m": 15,
+  "date": "2026-12-04"
+ },
+ "p5": {
+  "src": "GTA 6 Wiki garage map (Kelly County), Wyatt Motors (the central Ambrosia garage icon); lined up with the Kelly gun map (land/water match 0.98)",
+  "how": "overlay",
+  "err_m": 15,
+  "date": "2026-12-04"
  }
 }
