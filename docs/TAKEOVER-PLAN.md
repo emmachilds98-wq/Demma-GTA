@@ -24,13 +24,13 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 ## 3. Setting up (Windows, Emma's PC)
 - **Session**: a *local* Claude Code session in the Claude desktop app, working directory `C:\Users\Emma\Downloads\Demma-GTA` or its parent. A cloud session can't reach the built-in browser or her Downloads folder.
 - **Python**: Python 3.12 lives at `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` and has Pillow. It isn't on PATH, and `python` opens the Store stub. Always run the scripts with `-I -X utf8`.
-- **Preview**: `C:\Users\Emma\Downloads\.claude\launch.json` has the `guide` server on port 8765. The app is at `http://localhost:8765/` (not `/Demma-GTA/`). Test at 420 px wide with `resize_window`, and reset to `desktop` afterwards.
+- **Preview**: `.claude\launch.json` in the repo (git-ignored; a copy also sits in `C:\Users\Emma\Downloads\.claude\`) has the `guide` server on port 8765. The app is at `http://localhost:8765/` (not `/Demma-GTA/`). Test at 420 px wide with `resize_window`, and reset to `desktop` afterwards.
 - **Git**: commit with `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -F <msgfile>`, end the message with the Co-Authored-By line, push to `main`, then check the deploy with `gh run list` / `gh run watch`.
 
 ## 4. The stills pipeline in one page
 The full detail is in `docs/VIDEO-STILLS.md`.
 1. **Find videos**: run `tools/video-stills/find_cc_videos.js` in the built-in browser on a youtube.com page. Keep only rows with `cc: true`, and check the licence line on each video's own page.
-2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are **`ccgta14`** and **`gta-cc-frames-14.json`** (`ccgta13` was used by batch 12). Over ~300 frames, send them back in chunks (`receiver.py --chunks`): one giant POST crashes the tab. Commit the plan under `tools/video-stills/batches/`.
+2. **Plan**: write the plan input with `chapters`, or with `ranges` + `every` for videos you've already used. Then run `make_plan.py input.json --db ccgtaN --out gta-cc-frames-N.json`. The next free names are in the **Now** section of `docs/HANDOFF.md`. Over ~300 frames, send them back in chunks (`receiver.py --chunks`): one giant POST crashes the tab. Commit the plan under `tools/video-stills/batches/`.
 3. **Capture**:
    - Show the Browser pane with `mcp__ccd_view__show_pane` (pane `preview`); ads stall while it's hidden. Run `capture.js` with the javascript tool on a `youtube.com/watch` page.
    - It presses Skip by itself. If YouTube ignores that, poll for the Skip button's position (the snippet is in VIDEO-STILLS.md) and press it with `computer` → `left_click`.
@@ -41,7 +41,7 @@ The full detail is in `docs/VIDEO-STILLS.md`.
 6. **Register**: add the video and the stills to `stills.json` (indent 1, `ensure_ascii=False`). If the item doesn't exist yet, add a `COL` entry with the right chapter first.
 7. **Build**: `build_stills.py --frames <scratch>\frames`. Never hand-edit the generated blocks.
 8. **Check**: re-run an audit like the one in section 1. In the app at 420 px: the pictures open in the lightbox with "Video still: <creator> (CC BY)", there are no console errors, and later-chapter items keep their "From Ch N" label.
-9. **Publish**: commit, push, confirm the Pages run succeeded, and update `docs/HANDOFF.md`.
+9. **Publish**: update `docs/HANDOFF.md` (entry + Now section), then run **/go-live**: it commits, pushes and runs `tools/check_live.py`, which proves the deploy ran and the site serves the new files.
 10. **Tell Emma** which `gta-cc-frames-N.json` she can delete from Downloads. Claude doesn't delete there.
 
 ## 5. Left out on purpose (don't redo)

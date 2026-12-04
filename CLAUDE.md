@@ -1,6 +1,12 @@
 # GTA VI guide — notes for Claude
 
-**Taking over?** Read `docs/TAKEOVER-PLAN.md` first (current state, Emma's rules, setup, next steps), then `docs/HANDOFF.md` for the history.
+**Taking over?** Read the **Now** section at the top of `docs/HANDOFF.md` (current state, next capture names, gaps), then `docs/TAKEOVER-PLAN.md` (Emma's rules, setup, the pipeline). The rest of HANDOFF is history; read it only when you need a detail.
+
+**Project commands** (in `.claude/skills/`):
+- **/stills-batch**: one batch of CC BY YouTube stills, from search to live. Local desktop-app sessions only; YouTube blocks cloud sessions.
+- **/go-live**: commit, push to `main`, and prove the Pages deploy ran and the site serves the new files (`tools/check_live.py`). Use after every change. A push alone isn't enough: batch 13's push never started a deploy.
+
+Sessions should be opened on this folder (`C:\Users\Emma\Downloads\Demma-GTA`), so this file, the commands and the `guide` preview server (`.claude/launch.json`, git-ignored) load.
 
 Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (Ultimate Edition). It's a single-file web app served by GitHub Pages from this repo. Private use; not affiliated with Rockstar Games.
 

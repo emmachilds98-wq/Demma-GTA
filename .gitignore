@@ -1,3 +1,6 @@
 tools/video-stills/capture.js
 tools/video-stills/plan.json
 __pycache__/
+# Emma's own machine: Windows paths and local permissions
+.claude/launch.json
+.claude/settings.local.json

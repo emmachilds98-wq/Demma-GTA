@@ -1,6 +1,20 @@
-# Handoff (4 Dec 2026)
+# Handoff
 
-Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
+## Now (keep this section short and current; history is below)
+*Updated 4 Dec 2026.*
+- **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Plays passively and spares people.
+- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 13 (checked with `tools/check_live.py`).
+- **How to work**: open Code sessions in the Claude desktop app on `C:\Users\Emma\Downloads\Demma-GTA`. **/stills-batch** runs a picture batch (local sessions only: YouTube blocks cloud ones). **/go-live** commits, pushes and proves the deploy ran. Cloud sessions can do map, data and code work, then /go-live.
+- **Stills**: 403 unique stills on 156 items from 81 CC BY videos (434 registry entries). Packs `op/y0–y20.json`, `op/yt0–yt2.json`.
+- **Next capture names**: `ccgta15` / `gta-cc-frames-15.json`; next plan file `batch14-plan.json`.
+- **Still without a picture**: gun rows `w1 w4 w8 w9 w11 w12 w13 w23 w29 w31–w35 w37–w40`; cars `d10 d12 d16 d22`; most Looks (Jason creative cuts, Lucia colours, nails); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
+- **Open**: garage price clash (HANDOFF batch 6), `v24`/`e53` maybe the same car (ask Emma before merging), `r31` pictures unchecked, Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works).
+
+Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
+
+## Done: project setup (4 Dec 2026, local session)
+- Emma: "check demma gta repo for live". Batch 13 (`c0b8e00`) had been pushed but **no deploy run ever started**; the site still served batch 12. Started it by hand (`workflow_dispatch`), checked the live files match.
+- Emma then asked whether to continue in a project and agreed to: sessions opened on the repo folder (her GTA memory note copied to that folder's memory), `.claude/launch.json` in the repo (git-ignored: Windows paths), project commands `.claude/skills/go-live` and `.claude/skills/stills-batch`, `tools/check_live.py` (pushed? deploy ran? live files match?), and this Now section.
 
 ## Done: map extras and batch 12, gun rows (4 Dec 2026, local session)
 - Emma: "Can you do both, if there are improvements to be made to the map you should do them" (more map work plus more gun pictures).
