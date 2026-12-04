@@ -26,6 +26,7 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
   - Already in the app: Mario/Luigi caps (`e34`), cowboy hat (`e33`), luchador mask (`e22`), Mr Enigma outfit (`c22`), luxury watches (`c12`). "Easy Money" in video `IjH6DRmYb5s` is the iguana bet, already `e41`.
 - **Photos**: `gd-L2406` (gtadb Randy's Big Gas Mart) on `n3` Guns Aplenty!, now that the pins thread settled Watson Bay. Added to `op/x4.json`/`op/xt1.json`.
 - **Pins**: `o11` Dirt Merchants dashed 80 m on gtadb's unnamed `#modshop` L282 south of Port Gellhorn (logged open in `docs/CONFLICTS.md`). Note: `GMAN` has `o3` twice; the later `[-2064,-2110,80]` wins.
+- Map: `g45`, `s10` (Key Lento, town level), `s11` (exact on The Rusty Anchor), `g46` (dashed 200 m; Saint Attaway and Hyde Island are only ~500 m apart, so both descriptions fit) and `e75` (dashed 150 m) have map regions. `s9` stays off the map: it's on the yacht during Day Release.
 - Not done here: Andy's jacket (Ch 1 missable in IGN's list; no detail read yet), the rest of the pins list, YouTube stills (local only).
 
 ## Done: home screen redesign (4 Dec 2026, cloud session)
