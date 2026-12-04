@@ -115,30 +115,43 @@ def main():
         if not found:
             print("Started a deploy but can't see its run yet; check `gh run list`.")
             return 3
-    r = found[0]
+    # 3. Follow the deploy to the end. Only one Pages deploy runs at a time
+    #    (cancel-in-progress), and on 4 Dec 2026 GitHub delivered push events up
+    #    to ~16 minutes late, so a late run can cancel ours. When that happens,
+    #    follow whichever run for this commit is still going or succeeded.
+    def pick(runs):
+        for want in (lambda x: x["status"] != "completed", lambda x: x["conclusion"] == "success"):
+            hit = [x for x in runs if want(x)]
+            if hit:
+                return hit[0]
+        return runs[0]
+
+    r = pick(found)
     print(f"Deploy run  {r['databaseId']}  {r['event']}  {r['status']} {r['conclusion'] or ''}".rstrip())
     print(f"            {r['url']}")
-
-    # 3. Wait for it?
-    if r["status"] != "completed":
-        if not a.wait:
-            print("Deploy still running; re-run with --wait to wait for it.")
-            return 0
-        # Poll the run ourselves: `gh run watch` gives up on a single 502.
-        deadline = time.time() + 20 * 60
-        while r["status"] != "completed" and time.time() < deadline:
+    if r["status"] != "completed" and not a.wait:
+        print("Deploy still running; re-run with --wait to wait for it.")
+        return 0
+    deadline = time.time() + 25 * 60
+    while time.time() < deadline:
+        if r["status"] != "completed":
+            # Poll ourselves: `gh run watch` gives up on a single 502.
             time.sleep(15)
             r = {**r, **gh_json("run", "view", str(r["databaseId"]), "--json", "status,conclusion")}
-        if r["status"] != "completed":
-            print("Deploy still not finished after 20 minutes: check the run link above.")
-            return 4
-        print(f"Deploy run  finished: {r['conclusion']}")
-        if r["conclusion"] != "success":
-            print("DEPLOY FAILED: open the run link above.")
-            return 4
-    elif r["conclusion"] != "success":
-        print("DEPLOY FAILED: open the run link above.")
+            continue
+        if r["conclusion"] == "success":
+            break
+        nxt = pick(runs_for(head))
+        if nxt["databaseId"] != r["databaseId"] and (nxt["status"] != "completed" or nxt["conclusion"] == "success"):
+            print(f"Deploy run  {r['databaseId']} was {r['conclusion']}; following {nxt['databaseId']} ({nxt['event']})")
+            r = nxt
+            continue
+        print(f"DEPLOY {str(r['conclusion']).upper()}: open https://github.com/emmachilds98-wq/Demma-GTA/actions/runs/{r['databaseId']}")
         return 4
+    else:
+        print("Deploy still not finished after 25 minutes: check the run link above.")
+        return 4
+    print(f"Deploy run  {r['databaseId']} finished: success")
 
     # 4. Live site == commit?
     base = f"HEAD~{a.files_from}"
