@@ -215,6 +215,36 @@
   "err_m": 0,
   "date": "2026-12-04"
  },
+ "g3": {
+  "src": "gtadb landmark L806 \"La Cascara Motel, Gellhorn Ave, Port Gellhorn\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "g21": {
+  "src": "gtadb landmark L1199 \"Big Day Motel, Ambrosia\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "c16": {
+  "src": "gtadb landmark L304 \"Starlet Motel, Historic Route 628, Kelly County\" (the cards are inside the motel)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "v19": {
+  "src": "gtadb landmark L36 \"Ocean View Hotel, Shore Dr, Ocean Beach\" (the car is parked outside)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ml10": {
+  "src": "gtadb landmark L13 \"Albany Hotel, Washington Beach\" (the magazine is on the roof)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
  "ks8": {
   "src": "gtadb landmark L1488 \"Stock 305, Stockyard\"",
   "how": "landmark",
