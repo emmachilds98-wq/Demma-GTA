@@ -13,6 +13,11 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## Done: design polish, Alvino picture (4 Dec 2026, local session)
+- Emma: "get everything on live and do design improvements throughout the app including any improvements to the map" (near the usage limit, so a small, safe pass).
+- `d22` Alvino V1 shows the GTA 6 Wiki picture already in the packs (`addTo("d22", ["gw-alvino-v1"])`).
+- CSS block "Design polish" at the end of the main `<style>`: fade on the right edge of scrolling chip rows (`.chips`, `.jumps`) so they read as swipeable, with snap; keyboard focus rings; no grey tap flash on phones; press feedback on chips; map overlay (`.lfwrap .mtop`) sits on a soft dark gradient and is more compact on phones; pins a little smaller at zoom level 1 (`.zl1 .mp`); sea-blue map background while tiles load; reduced-motion respected.
+- Ideas not done yet (bigger jobs): cluster overlapping map pins at the default zoom; a collapsible map filter bar on phones; a "you are here in the story" pin; car pictures for `d10 d12 d16` (no CC BY video found yet; the search was cut short).
 ## Done: batch 17, nothing usable (4 Dec 2026, local session)
 - Emma: "do the salon looks next and more weapons". Two CC BY searches (gun names, unique weapons, salon/hair/makeup) found few new GTA 6 videos; most hits are How to Everything (skipped by rule). Captured 438 frames (`ccgta18`, `batches/batch17-plan.json`).
 - No usable look frames: `I6fxrthAffU` is a facecam talk; `jr9j9vTWStQ` (savedrop) is a subtitled podcast with story clips and a body; `d-a5lSo_VsQ` (cutekillerTV) is a Korean-UI shop tour with a big channel logo over every frame. **CC BY salon footage with menus on screen still hasn't been found**; the remaining looks may need another source.
