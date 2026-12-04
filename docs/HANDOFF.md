@@ -9,7 +9,7 @@
 - **Next capture names**: `ccgta21` / `gta-cc-frames-21.json`; next plan file `batch20-plan.json`.
 - **Ads**: the capture script's own `click()` on Skip is ignored by YouTube (untrusted event). Poll for the button's position and press it with a real click (browser `computer` left_click). Prefer short videos: long ones get a mid-roll ad on nearly every seek.
 - **Still without a picture**: gun rows `w9 w11 w12 w29 w31 w32 w35 w37–w40` (Ammu-Nation videos so far only show the starter stock); finds `g5 g6 g7 g15 g17 g24`; car `d12` (the '80 Impaler: only a How to Everything video found); most Looks (~380 of ~414 salon looks: Jason creative cuts, Lucia colours, makeup, nails; the CC BY salon videos found so far only show the starter menus); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
-- **Content sweep** (content thread): batch 1 of the all-chapter sweep is in (book swaps, Peewees billboards, knife flights, 10 secrets); see its entry below.
+- **Content sweep** (content thread): batches 1–2 of the all-chapter sweep are in (book swaps, Peewees billboards, knife flights, 10 secrets, 12 guns and cars from YouTube); see its entry below.
 - **Open**: Emma OK'd binning the old files in her Downloads (`gta-cc-frames.json`, `-2` to `-6`, `cc-test-0XJyw.jpg`, `ccgta.jpg`, `ccgta-CdYIk_8AEC8-*.jpg`; all used or tests) but Claude's delete was blocked by the permission check; she can delete them herself. Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
 - **Accuracy** (accuracy thread): rules in `docs/ACCURACY.md`, clashes in `docs/CONFLICTS.md`, pin sources in `docs/pins-sources.json`. Run `node tools/check_accuracy.js` before /go-live. Open flag: four Chapter 3 salons (`hs5 hs9 hs15 hs16`) are named in Looks at Chapter 2.
 
@@ -29,7 +29,14 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
   - `e64` egg nest tower: mobalytics, metaforge and conquestcapped say a radio tower in south Vice-Dale County; the earlier entry said the tower by Hamlet's graveyard. Card now gives both; chapter left at 1.
   - `e8` Vice City portal: 6 of the 12 substations are in Vice City (mobalytics), so it can't be finished before Vice City opens. Moved from Ch 1 to Ch 3.
   - Radio-tower influencer: mobalytics says the streamer climbed "because Kelly Explores did it"; conquestcapped only says an influencer films there.
-- Next: YouTube/news sweep for finds from the last week (Ch 1 → 3), then Chapters 4–5.
+- **Batch 2** (YouTube transcripts read through Firecrawl; no frames taken): finds `g37` Badger R&D tower loot, `g38` Assassin Nipper .38 (Southwind shipwreck), `g39` Hamlet loot warehouse, `g40` tiger motel Kingfisher sniper (Ch 1); `g41` Redneck W-22 + Lavinia card (Moreau), `g42` Ambrosia motel safe 4242, `v35` snake-wrap muscle car, `v36` Emerus on a transporter (Ch 2); `v37` Capri classic Pfister (Ch 1); `g43` Cockroach Extreme 556 (Tequesta), `g44` Black Eagle sniper, `v38` Vice City gold cars (Ch 3). `v33` now gives both reported spots; Papa Audacity notes the Bayside lobby poster. All single-source, marked unconfirmed in their text.
+  - Videos: Zyro `Zlh4qbD5X_w` (20 Nov 2026), `tj6NX3Q7AOM` (29 Nov), `gGuMesrCTck` (3 Dec); Mature Minded Gamers `jtstNVc_VJ4` (1 Dec); HazardousHDTV `idWkj21Uos0`; `vUq2JTqXxoE` (Papa Audacity poster). Firecrawl returns YouTube transcripts and upload dates, which is how to read a video's facts from a cloud session.
+  - Already in the app, checked: Kyle's farm, Cool Dog, dumpster lawyer, Eclipse, both bunkers, serial killer, Capri ritual, Skunk Ape, UFO, Growler laptop puzzle, most gang-op guns (`GOPS`).
+- More conflicts:
+  - `v33` '74 Vamos: conquestcapped says west Capri; Zyro (`gGuMesrCTck`) shows it in Lummox County north of Kelly County.
+  - SCOOP containers (`v25`): the app says you need the Cut-off Tool from Meet the Heders (Ch 3); Zyro (`gGuMesrCTck`) opens one above the Grassrivers sign with an angle grinder and says it works in Chapter 1. Not changed.
+  - Papa Audacity start: the app said the Ocean Beach grass; `vUq2JTqXxoE` says a poster in the Bayside Apartments lobby. Both kept.
+- Next: more YouTube/news (Ch 1 → 3: outfits, missables, encounters), then Chapters 4–5.
 
 ## Done: accuracy rules and checks (4 Dec 2026, cloud session, accuracy thread)
 - Emma: "you should review the strategy and processes we use to ensure accuracy". She approved all of the recommendations on the decision card.
