@@ -22,6 +22,7 @@ const hook = `window.__acc = () => ({
     ...Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => ["SIDE", "sq" + k + "-" + i, s[0], +k])),
     ...ACT.map(a => ["ACT", a[0], a[2], a[4]]), ...FENCE.map((f, i) => ["FENCE", "f" + (i + 1), "Fence: " + f[0], f[2]]),
     ...WDB.map(w => ["WDB", w[0], w[1], 0]), ...VDB.map(v => ["VDB", v[0], v[1], 0]),
+    ...WUNQ.map(v => ["WUNQ", v[0], v[1], v[5]]),
     ...GOPS.map(g => ["GOPS", "go" + g[0], g[1], g[4]]),
     ...STY.map(s => ["STY", s[0], s[1], SHOP_CH[s[5]] || 0]), ...SHOPS.map(s => ["SHOPS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
