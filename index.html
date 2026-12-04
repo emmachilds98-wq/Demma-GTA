@@ -168,6 +168,25 @@ h2 .ct{font-size:.7em;color:var(--muted);font-weight:700;margin-left:4px}
 .chips button{flex:none;height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .panel,.sub{display:none}
+.welc{position:fixed;inset:0;z-index:1000;background:var(--bg);overflow-y:auto;padding:max(22px,env(safe-area-inset-top,0px)) max(16px,4%) calc(40px + env(safe-area-inset-bottom,0px))}
+.welc[hidden]{display:none}
+body.welc-on{overflow:hidden}
+.welc .win{max-width:600px;margin:0 auto}
+.welc .kick{display:block;margin-bottom:6px}
+.welc h2{font-size:22px;margin:26px 0 8px}
+.welc .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:8px}
+.welc .wgrid button,.welc .wml button{min-height:48px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.3 Archivo,sans-serif;text-align:left;cursor:pointer}
+.welc .wgrid button small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.welc button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.welc button.on small{color:inherit;opacity:.8}
+.welc .wml{display:flex;flex-direction:column;gap:6px}
+.welc .wml button i{font-style:normal;color:var(--muted);margin-right:8px}
+.welc button.on i{color:inherit}
+.welc .wgo{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(transparent,var(--bg) 30%)}
+.welc .wgo .btn{width:100%;height:52px;font-size:17px}
+.welc .wgo .btn:disabled{opacity:.45;cursor:default}
+.welc details{margin-top:22px}
+.welc textarea{width:100%;min-height:80px;margin:8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace}
 .panel.on,.sub.on{display:block}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .btn{height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--coral);color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer}
@@ -1275,7 +1294,7 @@ img.pcard{object-fit:cover}
 </head>
 <body>
 <header class="top"><div class="topin">
-  <div class="brand">GTA VI <span class="bw2">Guide</span><small>Story mode, spoiler-light</small></div>
+  <button class="brand" id="brandBtn" type="button" aria-label="Home: choose where you are">GTA VI <span class="bw2">Guide</span><small>Story mode, spoiler-light</small></button>
   <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"></div>
   <div class="prog"><b id="pc">0/0</b>missions done</div>
 </div>
@@ -1283,6 +1302,7 @@ img.pcard{object-fit:cover}
 </header>
 
 <main class="app">
+  <div class="welc" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wH"></div>
   <section class="view" id="v-now" data-name="Now">
     <div class="nowban" aria-hidden="true"><img id="nowImg" src="img/vcnight.jpg" alt=""></div>
     <div class="nowhd"><span class="kick">You are in</span><h1 id="nowH">Chapter 2 · Paradise Lost</h1></div>
@@ -1350,7 +1370,7 @@ img.pcard{object-fit:cover}
 
   <section class="view" id="v-more" data-name="More">
     <h1 id="moreH">More</h1>
-    <div class="chips" id="subTabs"><button data-sub="photos">Photos</button><button data-sub="looks">Looks</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Tips</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
+    <div class="chips" id="subTabs"><button data-sub="photos">Photos</button><button data-sub="looks">Looks</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
     <div class="sub" id="sub-photos">
       <p class="lead">Official Rockstar shots of every region, the cast and the edition extras, plus a checklist for your own shots of guns, cars, salons and shops.</p>
       <div class="chips" id="galTabs"></div>
@@ -1476,11 +1496,13 @@ img.pcard{object-fit:cover}
       <div id="trList"></div>
     </div>
     <div class="sub" id="sub-tips">
-      <p class="lead">Controls the game never explains. PlayStation / Xbox buttons.</p>
+      <p class="lead">Buttons, and the moves and fixes the game never explains. Pick your controller and every button below changes to match.</p>
+      <div class="chips" id="padSw" role="group" aria-label="Controller"><button data-pad="ps">PlayStation</button><button data-pad="xb">Xbox</button></div>
       <div class="chips" id="tipTabs"></div>
       <div id="tipList"></div>
     </div>
     <div class="sub" id="sub-backup">
+      <p class="lead"><button class="btn ghost" id="wOpen" type="button">Change where I am in the story</button></p>
       <p class="lead">Your ticks and tracker live only in this browser. Copy a backup code and keep it somewhere safe, such as your notes app.</p>
       <h2>Back up</h2>
       <div class="row"><button class="btn" id="bkMake">Make backup code</button><button class="btn ghost" id="bkCopy">Copy code</button></div>
@@ -1578,7 +1600,8 @@ img.pcard{object-fit:cover}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let st = {done:{}, ch:2, rel:3, sav:5000, pj:"Professional", pl:"Professional", reveal:{}, shield:true};
-try { const s = JSON.parse(localStorage.getItem("leonida-guide") || "null"); if (s) st = Object.assign(st, s); } catch (e) {}
+let FIRST = false;
+try { const s = JSON.parse(localStorage.getItem("leonida-guide") || "null"); if (s) st = Object.assign(st, s); else FIRST = true; } catch (e) {}
 st.reveal = st.reveal || {}; st.done = st.done || {};
 const save = () => { try { localStorage.setItem("leonida-guide", JSON.stringify(st)); } catch (e) {} };
 const PROFILES = ["Professional","Hardened","Violent","Psycho","Irredeemable"];
@@ -1918,6 +1941,10 @@ const RULES = [
  "<b>Keep it clean.</b> No needless kills keeps your profile on Professional."
 ];
 const TIPS = [
+ ["Controls: getting about",[["Run and sprint","Click L3 to run, click it again to sprint. Tapping Cross / A no longer sprints on foot (it still does on a bicycle)."],["Jump, climb, keep going","Cross / A jumps and climbs. Press it again straight after a climb to jump on from the top."],["Crouch and rest","Circle / B crouches. Hold it to rest: lean on a car or wall, or sit at the end of a dock."],["Interact, get in","Triangle / Y. To talk to someone, hold L2 / LT with no weapon out."],["Look behind","Hold R3 / RS, on foot or driving."],["Inspect your surroundings","Hold L2 / LT, then press R3 / RS."],["Map, phone, pause","Map: Touchpad / View. Phone: D-pad Up; hold it for the WAiNK app. Pause: Options / Menu."],["Minimap and Quick Navigation","D-pad Down shows the objective and minimap; hold it for Quick Navigation."],["Partner and switching","Hold D-pad Right for the partner menu; add R1 / RB to switch between Jason and Lucia."],["Radio","Hold D-pad Left for the radio menu."]]],
+ ["Controls: fighting",[["Aim and shoot","Hold L2 / LT to aim, R2 / RT to fire. Fire a handgun without aiming for one-handed hip fire."],["Cover","R1 / RB takes and leaves cover. In cover, Cross / A moves you round a corner."],["Melee","Square / X."],["Holster and loadout","Tap L1 / LB to holster or draw. Hold it for the loadout wheel: guns, items and armour."],["While aiming","Triangle / Y quick-swaps weapons. D-pad Left or Right swaps shoulder. R3 / RS looks through a scope, or turns the throw arc on and off."],["Dodge roll","Hold L2 / LT, push the left stick the way you want to go, then press Cross / A."],["Explosives","D-pad Right sets off charges you've placed."],["Shoot from a car","Draw your sidearm with L1 / LB and fire with R1 / RB, because R2 / RT stays on the accelerator. Drive-By Assist (a lock-on) is in Settings, Gameplay, Combat."]]],
+ ["Controls: driving",[["Pedals and handbrake","R2 / RT accelerates, L2 / LT brakes and reverses, Cross / A is the handbrake."],["Lights and ducking","Circle / B switches the headlights; hold it to duck."],["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren."],["Indicators and radio","Tap D-pad Left or Right to indicate. Double-tap D-pad Left to turn the radio on or off; hold it for the vehicle menu, where L1 / LB and R1 / RB change station."],["Notice people","Hold D-pad Up while driving to focus on someone you pass."],["Bikes","Square / X kicks out to the side. Wheelie: pull the left stick back and press R2 / RT. Stoppie: push it forward and press L2 / LT."],["Swimming","Click L3 to swim faster, twice for full speed. Hold L2 / LT to swim backwards. Hold Cross / A at the edge of a dock for a trick dive."]]],
+ ["Control settings",[["Three layouts","Settings, Control Scheme: Default, Classic and Left-Handed, each with a preview. Single buttons can't be remapped."],["Classic","Closest to GTA V on foot: Cross / A runs, Square / X jumps, Circle / B is melee, L3 / LS crouches. Vehicles stay the same."],["Tired of clicking to run?","Set Movement Speed to Run under Settings, Gameplay, and keep the Default layout."]]],
  ["Waiting or stuck",[["Explore Leonida with no marker","The game is usually waiting for money, time, a call, or the other character. It isn't broken."],["Check the Story diary","Map, then D-pad Right, then the pink Story diary. Some entries are instructions (visit someone, earn money) rather than named missions."],["Check both phones","Switch to the other character and look for texts, missed calls and Reminders. Some calls only go to one of them."],["Let time pass","Stay on the character the next job needs and sleep or play for one or two in-game days."],["Call them yourself","If a story call got cut off, phone the contact. That often replays it."],["Full restart","Make a manual save, quit the game fully (not Rest Mode), restart, then wait a few minutes in free roam. Updates since 23 November fixed many missing calls."],["Keep the game updated","The 30 November update (1.003.000 on PS5) fixed stuck optional missions, Chapter 2's clock not moving, BuckMe interest not being paid, stunt jumps not counting and Ultimate Edition items missing from shops. If something's stuck, check you have it."],["The guide's Waiting on list","When you tick something that has a wait, it appears on Now under Waiting on until you tap It came or tick the next part."]]],
  ["Jason, Lucia or both",[["When can I switch?","From Coffee Break in Chapter 2. Hold D-pad Right and press R1 / RB. Triangle / Y meets up with your partner."],["Greyed out?","At home the other character may be greyed out. Step outside first."],["Which one does a job need?","The map icon shows the character. If a job won't start or a call never comes, switch to the other one."],["Go alone","Some secrets only trigger with no partner beside you: the UFO, Defeat Satan, Cool Dog, La Llorona. Eddie Acosta's party is solo too."],["Take both","Some want both: the missing persons ending, carving J+L, and robberies, where your partner carries the second bag."],["Train both","Strength, Cardio and Focus are tracked per character, and the Regime challenges need both."],["The chips in this guide","Jason, Lucia, Both (the mission switches for you), Either, Go alone, Take both, Train both. See map icon means guides don't agree yet."]]],
  ["Finding missions",[["The mission list","Open the map and press the story book icon for every waiting mission."],["Icon colours","Pink icon, dark letter: story. Dark icon, pink letter: optional. Purple: side tasks and strangers. Hourglass: time-limited."],["Nothing showing?","Do other missions or sleep: many next parts arrive by call or text a few in-game days later."],["Right person","Some calls only reach Jason or Lucia, and some jobs need you alone."]]],
@@ -1986,6 +2013,7 @@ const START = {
 const WHO_FIX = {"Thrillbillies (Billy 1)":"E","Twist Wrist, Smash, Grab (Billy 2)":"E","Hit Avery Pawn":"E","Hit Kingpin Bowling":"E","Dubious Provenance":"B","Meet the Heders":"B","Clonin' Keys, Makin' GS":"B","Security Expert":"B","Company Property":"B","Bricked Up":"B","Get Your Wheels":"E","Buddy? (Kyle 3)":"E","Mall Rats (Billy 3)":"E","Yasmani's Jewelry Jobs":"E","Ocean Beach":"B","Company Cars":"B","Lawyer Up":"B","Party Hard":"B","Photo/Shoot":"B","Dirty Work":"B","Child's Play":"B","Headliners":"B","Fully Catered":"B","Sunset":"B","Bad Driver!":"E","Attend Eddie Acosta's Party":"A","Bird in the Hand":"B","Protective Custody":"B"};
 const ALL = [];
 Object.keys(M).forEach(c => M[c].forEach((m, i) => ALL.push({id:"m" + c + "-" + i, ch:+c, n:m[0], w:m[1]||WHO_FIX[m[0]]||(+c === 1 ? "J" : ""), t:m[2]||"m", o:m[3]||"", pk:m[4]||"", tip:m[5]||"", get:m[6]||"", fl:m[7]||"", hs:START[m[0]]||""})));
+if (FIRST) { st.ch = 1; st.fch = 1; st.v2 = 1; st.wNeed = 1; }
 if (!st.v2) { ALL.forEach((m, i) => { if (m.ch === 1 || (m.ch === 2 && i <= ALL.findIndex(x => x.n === "Moses"))) st.done[m.id] = true; }); st.ch = 2; st.v2 = 1; save(); }
 
 
@@ -2688,7 +2716,10 @@ $("#howList").innerHTML = CRIME.map((c, i) => `<details class="find"${i === 0 ? 
 $("#starList").innerHTML = STARS.map(s => `<div class="it tip"><div class="nm">${s[0]}</div><p>${s[1]}</p></div>`).join("");
 $("#heatList").innerHTML = HEAT.map(s => `<div class="it tip"><div class="nm">${s[0]}</div><p>${s[1]}</p></div>`).join("");
 $("#tipTabs").innerHTML = [`<button data-tp="all">All</button>`].concat(TIPS.map((g, i) => `<button data-tp="${i}">${g[0]}</button>`)).join("");
-$("#tipList").innerHTML = TIPS.map((g, i) => `<div class="tg2" data-tg="${i}"><h2>${g[0]}</h2>${g[1].map(t => `<div class="it tip"><div class="nm">${t[0]}</div><p>${t[1]}</p></div>`).join("")}</div>`).join("");
+const PADX = {Cross:"A", Square:"X", Triangle:"Y", Circle:"B", L1:"LB", R1:"RB", L2:"LT", R2:"RT", L3:"LS", R3:"RS", Options:"Menu", Touchpad:"View"};
+const padTxt = t => t.replace(/\b(Cross|Square|Triangle|Circle|X|L1|R1|L2|R2|L3|R3|Options|Touchpad) \/ (A|B|X|Y|LB|RB|LT|RT|LS|RS|Menu|View)\b|\b(Cross|Square|Triangle|Circle|L1|R1|L2|R2|L3|R3|Options|Touchpad)\b/g, (m, a, b, c) => c ? (st.pad === "xb" ? PADX[c] : c) : st.pad === "xb" ? b : a === "X" ? "Cross" : a);
+const renderTips = () => { $$("#padSw button").forEach(b => { const on = b.dataset.pad === (st.pad || "ps"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); const tp = ($("#tipTabs .on") || {}).dataset; $("#tipList").innerHTML = TIPS.map((g, i) => `<div class="tg2" data-tg="${i}"${tp && tp.tp !== "all" && +tp.tp !== i ? ' style="display:none"' : ""}><h2>${g[0]}</h2>${g[1].map(t => `<div class="it tip"><div class="nm">${t[0]}</div><p>${padTxt(t[1])}</p></div>`).join("")}</div>`).join(""); };
+renderTips();
 ["pj","pl"].forEach(id => { $("#" + id).innerHTML = PROFILES.map(p => `<option>${p}</option>`).join(""); });
 
 /* chapter-filtered renders */
@@ -3392,6 +3423,8 @@ document.addEventListener("click", e => {
   const wd = e.target.closest("[data-wdone]");
   if (wd) { st.done[wd.dataset.wdone + "~w"] = true; save(); sync(); return; }
   const g2 = e.target.closest("[data-go2]");
+  const padB = e.target.closest("[data-pad]"); if (padB) { st.pad = padB.dataset.pad; save(); renderTips(); return; }
+  if (e.target.closest("#wOpen") || e.target.closest("#brandBtn")) { welcome(); return; }
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],#expBtn,#bkMake,#bkCopy,#bkLoad,#rsAsk,#rsYes,#rsNo");
@@ -3410,6 +3443,35 @@ document.addEventListener("click", e => {
   else if (b.dataset.cf) { cat = b.dataset.cf; $$("#colTabs button").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
   else if (b.dataset.tp) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
 });
+/* ===== Home screen: where are you in the story? Shown on a new device; More → Backup reopens it ===== */
+let wCh = 0, wSel = "";
+const wEsc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const wDraw = () => {
+  const el = $("#welcome"), pad = st.pad || "ps", mains = ALL.filter(m => m.t === "m");
+  const chs = [[0, "Just starting", "Nothing played yet"]].concat([1,2,3,4,5].map(k => [k, "Chapter " + k, CHN[k]]));
+  const list = wCh ? mains.filter(m => m.ch === wCh) : [];
+  el.innerHTML = `<div class="win"><span class="kick">GTA VI guide</span><h1 id="wH">Where are you?</h1><p class="lead">Tell the guide how far you've got. It only shows what's open to you, so nothing from later in the story slips through.</p>
+  <h2>Your controller</h2><div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
+  <h2>Your chapter</h2><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
+  ${list.length ? `<h2>Which story mission is next?</h2><p class="lead">The one you haven't done yet. Everything before it gets ticked.</p><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : ""}
+  <details><summary>Moving from another device?</summary><p>On the old one, make a code in More → Backup, then paste it here.</p><textarea id="wCode" aria-label="Backup code"></textarea><button class="btn ghost" id="wLoad" type="button">Restore</button> <span class="msg" id="wMsg"></span></details>
+  <div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${wSel ? "Show me what's next" : "Pick where you are"}</button></div></div>`;
+};
+const welcome = () => { const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
+const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
+$("#welcome").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.wpad) { st.pad = b.dataset.wpad; save(); renderTips(); wDraw(); return; }
+  if (b.dataset.wch !== undefined) { wCh = +b.dataset.wch; const first = ALL.find(m => m.t === "m" && (wCh ? m.ch === wCh : true)); wSel = wCh ? "" : first.id; wDraw(); if (wCh) { const h = $("#welcome h2:nth-of-type(3)"); if (h) h.scrollIntoView({behavior:"smooth", block:"start"}); } return; }
+  if (b.dataset.wm) { wSel = b.dataset.wm; wDraw(); const g = $("#wGo"); if (g) g.focus(); return; }
+  if (b.id === "wLoad") { const ok = readCode($("#wCode").value); if (ok) { wClose(); go("now", true); } else { $("#wMsg").className = "msg err"; $("#wMsg").textContent = "That code didn't work. Check it was copied in full."; } return; }
+  if (b.id === "wGo" && wSel) {
+    const idx = ALL.findIndex(m => m.id === wSel); if (idx < 0) return;
+    ALL.forEach((m, i) => { if (m.t === "m") { if (i < idx) st.done[m.id] = true; else delete st.done[m.id]; } });
+    st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
+  }
+});
+if (st.wNeed) welcome();
 $("#q").addEventListener("input", e => search(e.target.value));
 window.addEventListener("hashchange", fromHash);
 /* ===== LOOKS: salon menus [who+category, name, flags 1=Ultimate 2=Magazine 4=Exclusive, NiaDB anchor, [salon, price]..., nail length]. Data from NiaDB (meowdb.com/gta6/barbers) ===== */
