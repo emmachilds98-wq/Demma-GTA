@@ -1,0 +1,94 @@
+// Accuracy checks: run before every /go-live (see docs/ACCURACY.md).
+// Usage (repo root):  node tools/check_accuracy.js [--ch 2]
+//   1. Data: duplicate ids, map pins (GMAN/GRAND) and pictures (addTo, stills.json)
+//      pointing at items that don't exist, exact pins with no row in docs/pins-sources.json.
+//   2. Chapter gating: opens the app at chapter N (default 2) on a fresh phone-sized page,
+//      visits every main view and More page with the default filters, and flags any
+//      later-chapter item name found in the visible text.
+// Loads index.html in headless Chromium with a small hook, like tools/coverage.js.
+// Changes nothing. Exit code 1 if anything is flagged, so a human looks before going live.
+const fs = require("fs"), path = require("path"), http = require("http");
+const { chromium } = require("playwright");
+const root = path.resolve(__dirname, "..");
+const CH = (() => { const i = process.argv.indexOf("--ch"); return i > 0 ? +process.argv[i + 1] : 2; })();
+
+let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const hook = `window.__acc = () => ({
+  items: [
+    ...COL.map(c => ["COL", c[0], c[1], c[4]]),
+    ...SECRETS.map(s => ["SECRETS", s[0], s[1], s[2]]),
+    ...ENC.map(e => ["ENC", e[0], e[1], e[2]]),
+    ...ALL.map(m => ["M", m.id, m.n, m.ch]),
+    ...Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => ["SIDE", "sq" + k + "-" + i, s[0], +k])),
+    ...ACT.map(a => ["ACT", a[0], a[2], a[4]]), ...FENCE.map((f, i) => ["FENCE", "f" + (i + 1), "Fence: " + f[0], f[2]]),
+    ...WDB.map(w => ["WDB", w[0], w[1], 0]), ...VDB.map(v => ["VDB", v[0], v[1], 0]),
+    ...GOPS.map(g => ["GOPS", "go" + g[0], g[1], g[4]]),
+    ...STY.map(s => ["STY", s[0], s[1], SHOP_CH[s[5]] || 0]), ...SHOPS.map(s => ["SHOPS", s[0], s[1], SHOP_CH[s[4]] || 0]),
+    ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
+    ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
+  ],
+  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), grand: [...GRAND], pics: Object.keys(OFF),
+});`;
+const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
+html = html.slice(0, end) + "\n" + hook + html.slice(end);
+
+const srv = http.createServer((q, r) => {
+  const u = decodeURIComponent(q.url.split("?")[0]);
+  if (u === "/" || u === "/index.html") { r.writeHead(200, { "content-type": "text/html" }); return r.end(html); }
+  const f = path.join(root, u);
+  if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200); fs.createReadStream(f).pipe(r);
+}).listen(0, async () => {
+  const url = `http://localhost:${srv.address().port}/`;
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 420, height: 900 } });
+  const errors = [];
+  p.on("pageerror", e => errors.push(String(e)));
+  p.on("console", m => { if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await p.addInitScript(ch => { if (!sessionStorage.getItem("acc")) { sessionStorage.setItem("acc", 1);
+    localStorage.setItem("leonida-guide", JSON.stringify({ done: {}, ch, fch: ch, v2: 1 })); } }, CH);
+  await p.goto(url);
+  await p.waitForFunction(() => window.__acc, null, { timeout: 15000 });
+  const d = await p.evaluate(() => window.__acc());
+  const out = [];
+
+  // 1. Data
+  const seen = new Map();
+  for (const [arr, id] of d.items) { if (!id) continue; const k = String(id);
+    if (seen.has(k) && seen.get(k) !== arr + ":" + id) out.push(`duplicate id ${k} (${seen.get(k)} and ${arr})`);
+    else if (seen.has(k)) out.push(`duplicate id ${k} in ${arr}`); else seen.set(k, arr + ":" + id); }
+  const ids = new Set(d.items.map(x => String(x[1])));
+  d.gman.filter(k => !ids.has(k)).forEach(k => out.push(`GMAN pin ${k}: no item with that id`));
+  d.grand.filter(k => !ids.has(k)).forEach(k => out.push(`GRAND area ${k}: no item with that id`));
+  d.pics.filter(k => !/^(gal|wk):/.test(k) && !ids.has(k)).forEach(k => out.push(`pictures attached to ${k}: no item with that id (check it's a gallery or a row id)`));
+  try {
+    const sj = JSON.parse(fs.readFileSync(path.join(root, "tools/video-stills/stills.json"), "utf8"));
+    const st = Array.isArray(sj) ? sj : sj.stills || [];
+    [...new Set(st.map(s => s.item).filter(Boolean))].filter(k => !k.startsWith("gal:") && !ids.has(k))
+      .forEach(k => out.push(`stills.json item ${k}: no item with that id`));
+  } catch (e) { out.push("stills.json: could not read (" + e.message + ")"); }
+  const pf = path.join(root, "docs/pins-sources.json");
+  if (fs.existsSync(pf)) { const ps = JSON.parse(fs.readFileSync(pf, "utf8"));
+    const miss = d.gman.filter(k => !ps[k]);
+    if (miss.length) out.push(`${miss.length} GMAN pins have no row in docs/pins-sources.json (info): ${miss.slice(0, 15).join(" ")}${miss.length > 15 ? " …" : ""}`); }
+
+  // 2. Chapter gating: map pins at the default filter, then visible text on every page
+  d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows at Ch ${CH}`));
+  const later = d.items.filter(x => x[3] > CH && String(x[2]).length >= 8);
+  const earlierNames = new Set(d.items.filter(x => !(x[3] > CH)).map(x => String(x[2]).toLowerCase()));
+  const pages = ["now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "look"];
+  for (const pg of pages) {
+    await p.evaluate(h => { location.hash = h; }, pg); await p.waitForTimeout(250);
+    const txt = (await p.evaluate(() => document.body.innerText)).toLowerCase();
+    for (const [arr, id, name, ch] of later) { const n = String(name).toLowerCase();
+      if (earlierNames.has(n)) continue;
+      const i = txt.indexOf(n); if (i < 0) continue;
+      out.push(`#${pg}: Ch ${ch} ${arr} ${id} "${name}" is visible at Ch ${CH}: …${txt.slice(Math.max(0, i - 50), i + n.length + 30).replace(/\s+/g, " ")}…`); }
+  }
+  errors.forEach(e => out.push("console error: " + e));
+  await b.close(); srv.close();
+  const flagged = out.filter(x => !x.includes("(info)"));
+  console.log(out.length ? out.join("\n") : "OK");
+  console.log(`\n${d.items.length} items, ${d.gman.length} exact pins, ${d.grand.length} areas; ${flagged.length} problems at Ch ${CH}.`);
+  process.exit(flagged.length ? 1 : 0);
+});

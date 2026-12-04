@@ -41,6 +41,9 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 - **YouTube**: only videos under the **Creative Commons Attribution** licence, as single frames grabbed while watching, never by downloading the video. See `docs/VIDEO-STILLS.md`.
 - **Never** leaked or extracted game files.
 
+## Getting it right
+Follow `docs/ACCURACY.md`: which source wins when they disagree (on-screen evidence first), log clashes in `docs/CONFLICTS.md`, mark single-source facts unconfirmed, only call a pin exact with a landmark, a two-landmark overlay within ~50 m or a still (and log it in `docs/pins-sources.json`), and run `node tools/check_accuracy.js` before every go-live. Several threads work at once: pull before each batch and stay in your lane (§6).
+
 ## Where the app lives
 **This repo → GitHub Pages** (https://emmachilds98-wq.github.io/Demma-GTA/) is the only copy that's kept up to date. Push to `main`; `.github/workflows/pages.yml` deploys.
 
@@ -50,7 +53,7 @@ There's also an older Claude artifact copy ("GTA VI"). Since 3 Dec 2026 Emma has
 Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, the `/* STILLS:START */ … /* STILLS:END */` block and the credits paragraph. Don't hand-edit the generated parts.
 
 ## Checking a change
-Serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
+Run `node tools/check_accuracy.js` (data links and chapter gating at Chapter 2; exits 1 if anything needs a look). Then serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
 - no console errors;
 - the item you changed renders and its pictures open in the lightbox with the right credit;
 - nothing from a later chapter appears at Emma's current chapter.

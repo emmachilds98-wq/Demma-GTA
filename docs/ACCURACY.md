@@ -1,0 +1,52 @@
+# Accuracy rules
+
+Written 4 Dec 2026 after a review of how the guide checks its facts (Emma approved all of it). `CLAUDE.md` says *which* sources are allowed; this file says how to make sure what we take from them is *right*. Every thread follows it.
+
+## 1. Which source wins
+When sources disagree, trust them in this order:
+1. **What's on screen in the game**: Emma's own game, a CC BY video still, or an in-game map with icons (e.g. the GTA 6 Wiki's location galleries).
+2. **GTA 6 Wiki** text and lists.
+3. **gtadb.org** landmarks and community map.
+4. **Guide sites** (facts only, own words).
+5. **YouTube narration or titles** with nothing on screen to back them up.
+
+A count on an in-game map (one gun icon in Watson Bay) beats a list that says three, unless the list names the extra shops and we can see them somewhere.
+
+## 2. Conflicts are written down, not guessed
+- Every clash goes in `docs/CONFLICTS.md`: the item, what each source says, and the status (open / settled, with how).
+- While it's open, mark the item unconfirmed instead of guessing: the **Unconfirmed** badge (`r` flag) on side jobs and encounters, or the words "(unconfirmed)" in the text of other items. Its pin stays approximate.
+- Don't delete an item because one source lacks it; log it and look for on-screen proof.
+
+## 3. Single sources and fast-moving YouTube info
+- A fact from one source is marked unconfirmed (as above). It loses the flag when a second *independent* source agrees (two guide sites copying each other count as one) or Emma confirms it in her game.
+- For anything from a video, note the video id, timestamp and the date watched in the HANDOFF entry (stills already record this in `stills.json`). If a later video or patch contradicts it, the newer on-screen evidence wins and the clash goes in `CONFLICTS.md`.
+- Emma is the best tester: when she says something is wrong, fix it, and log it in `CONFLICTS.md` as settled by "Emma, in game".
+
+## 4. When a map pin counts as exact
+A pin goes in `GMAN` as `[x, y]` (exact) only if one of these holds:
+- **gtadb landmark** with the same name (or the same building, checked on the tiles);
+- **Overlay of an in-game or wiki map**, calibrated on **two landmarks we're sure of**, with each landmark landing within about **50 m** of its gtadb position. If a calibration is worse (the Kelly County map came out about 1.4 km off), don't use it;
+- **A still or Emma's game** showing the spot clearly enough to place it on the tiles.
+
+Otherwise it stays `[x, y, r]` (dashed). Areas with no fixed spot stay in `GRAND`.
+
+Record each new exact pin in `docs/pins-sources.json`:
+```json
+"n2": {"src": "GTA 6 Wiki gun shop map, Mariana", "how": "overlay", "err_m": 30, "date": "2026-12-04"}
+```
+`how` is `landmark`, `overlay` or `still`; `err_m` is the worst landmark error for overlays. Pins placed before 4 Dec 2026 have no row yet; `check_accuracy.js` lists them as info. Fill them in when a thread touches them.
+
+## 5. Checks before every go-live
+Run `node tools/check_accuracy.js` (needs Playwright: preinstalled in cloud sessions, `npm i playwright` on Emma's PC). It changes nothing and exits 1 if something needs a look:
+- **Data**: duplicate ids; pins (`GMAN`, `GRAND`), pictures (`addTo`) and `stills.json` entries that point at an item that doesn't exist; exact pins with no source row (info only).
+- **Chapter gating**: opens the app on a fresh 420 px page set to Chapter 2 (`--ch N` for another), lists any map pin from a later chapter, then visits every view and More page with the default filters and flags any later-chapter item name in the visible text. It can't read pictures or the meaning of tips; still look at what you changed.
+- Console errors.
+
+Fix what it flags, or say in the HANDOFF entry why it's fine.
+
+## 6. Parallel threads
+Several threads work at once, and they all touch `index.html` and `docs/HANDOFF.md`.
+- `git pull --rebase` before starting each batch, not just at the start of the session. Commit small and push often, so others pull your work quickly.
+- Stay in your own lane: **Pins** own `GMAN`, `GRAND` and `pins-sources.json`; **Pictures** own `stills.json`, the `op/` packs and the STILLS block; **Content** owns the data rows (`M`, `SIDE`, `COL`, `SECRETS`, `ENC`, `TIPS`…). Need a change in another lane? Note it in your HANDOFF entry for that thread.
+- In the HANDOFF **Now** section, each thread edits only its own line under "Threads". Put history in a new entry, never rewrite another thread's.
+- On a rebase conflict in `index.html`, keep both sides' rows; never take a whole side blindly. Re-run `check_accuracy.js` after resolving.

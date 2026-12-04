@@ -11,6 +11,7 @@
 - **Still without a picture**: gun rows `w9 w11 w12 w29 w31 w32 w35 w37–w40` (Ammu-Nation videos so far only show the starter stock); finds `g5 g6 g7 g15 g17 g24`; car `d12` (the '80 Impaler: only a How to Everything video found); most Looks (~380 of ~414 salon looks: Jason creative cuts, Lucia colours, makeup, nails; the CC BY salon videos found so far only show the starter menus); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
 - **Content sweep** (content thread): batch 1 of the all-chapter sweep is in (book swaps, Peewees billboards, knife flights, 10 secrets); see its entry below.
 - **Open**: Emma OK'd binning the old files in her Downloads (`gta-cc-frames.json`, `-2` to `-6`, `cc-test-0XJyw.jpg`, `ccgta.jpg`, `ccgta-CdYIk_8AEC8-*.jpg`; all used or tests) but Claude's delete was blocked by the permission check; she can delete them herself. Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
+- **Accuracy** (accuracy thread): rules in `docs/ACCURACY.md`, clashes in `docs/CONFLICTS.md`, pin sources in `docs/pins-sources.json`. Run `node tools/check_accuracy.js` before /go-live. Open flag: four Chapter 3 salons (`hs5 hs9 hs15 hs16`) are named in Looks at Chapter 2.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
@@ -29,6 +30,14 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
   - `e8` Vice City portal: 6 of the 12 substations are in Vice City (mobalytics), so it can't be finished before Vice City opens. Moved from Ch 1 to Ch 3.
   - Radio-tower influencer: mobalytics says the streamer climbed "because Kelly Explores did it"; conquestcapped only says an influencer films there.
 - Next: YouTube/news sweep for finds from the last week (Ch 1 → 3), then Chapters 4–5.
+
+## Done: accuracy rules and checks (4 Dec 2026, cloud session, accuracy thread)
+- Emma: "you should review the strategy and processes we use to ensure accuracy". She approved all of the recommendations on the decision card.
+- **`docs/ACCURACY.md`**: which source wins (on-screen evidence first), conflicts logged not guessed, single-source facts marked unconfirmed, when a pin counts as exact (gtadb landmark, two-landmark overlay within ~50 m, or a still), checks before go-live, and lanes for parallel threads.
+- **`docs/CONFLICTS.md`**: started with Watson Bay gun shops and the Kelly County overlay (open), garage prices and v24/e53 (settled).
+- **`docs/pins-sources.json`**: source per exact pin; empty for now (86 older `GMAN` pins listed as info by the check).
+- **`tools/check_accuracy.js`**: data links (duplicate ids, pins/pictures/stills pointing at missing items: none found) and chapter gating at Ch 2 (map pins at the default filter, plus visible text on every view and More page). First run: no broken links. Flagged four Ch 3 salons (`hs5` Sara's Unisex Salon, `hs9` Salon Belle, `hs15` Gabriel Wexler, `hs16` A Better You) named on look cards in Looks at Ch 2. Left for the content thread; data and app code weren't touched.
+- CLAUDE.md, the go-live skill and NEXT-SESSION-PROMPT.md now point to these.
 
 ## In progress: exact map pins (4 Dec 2026, local session, pictures thread)
 - Pins are placed by `GMAN` in index.html (`id:[x,y]` = exact, `id:[x,y,r]` = dashed estimate of radius r). Coordinates are gtadb game coordinates.

@@ -3,7 +3,8 @@
 The upgrades are split into four threads. Each one is a Claude Code session in the desktop app, opened on `C:\Users\Emma\Downloads\Demma-GTA`. Name each session after its thread and keep going back to the same session for that kind of work.
 
 **How they share the code.** Every thread edits `index.html`, so:
-- Run **one thread at a time** in this folder. If you want two at once, start the second one in its own worktree (the session's "worktree" option).
+- Run **one thread at a time** in this folder. If you want two at once, start the second one in its own worktree (the session's "worktree" option); cloud threads each have their own copy.
+- Each thread follows `docs/ACCURACY.md`: pull before every batch, stay in its lane (§6), run `node tools/check_accuracy.js` before /go-live.
 - Every thread starts with `git pull` and ends with **/go-live**, so the next thread starts from what's live.
 - Only the **Pictures** thread captures YouTube stills (capture names and `stills.json` would clash otherwise).
 - Each thread adds its entry to `docs/HANDOFF.md` and updates the **Now** section.
