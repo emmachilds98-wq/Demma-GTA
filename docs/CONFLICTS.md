@@ -4,6 +4,8 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-04 | Raul's 1922 (`g53`) chapter | GameSpot, GTABase: Chapter 5. game8: Chapter 3. | **Open**. Listed at Ch 5 (not missable); card says one guide gives Ch 3. |
+| 2026-12-04 | Jason's '70 Ganado (`v32` vs `v46`) | App `v32` (earlier batch): his Ganado turns up outside a house on Pigeon Plum Rd after Ch 1. Vice, TheGamer, gfinity: it seems destroyed in Ch 1 and comes back only after Ch 5, inside McClane Garage, Hamlet. | **Open**. Both kept; Emma can check Pigeon Plum Rd in Ch 2. |
 | 2026-12-04 | Tomás' photo (`c24`), Home Sweet Home | Eurogamer: if you run past it, Lucia turns back for it on her own. iplaygta6: "in some playthroughs" she takes it automatically. GamesRadar+, IGN, sixstash, leonidastreets, Screen Rant and the video `FwxbaLAnAAw`: a missable pickup, lost if you leave without it. GamesRadar+ alone says Jason and Lucia can look at it later for relationship. The son's name: most say Tomás; gtaexplained says Tommy. | **Open**. Kept as missable (most sources), card mentions the auto-pickup report; the relationship use says "(unconfirmed)". Emma can settle both on Home Sweet Home. |
 | 2026-12-04 | Dynamix Fitness car park (`v15`) | gta6madeeasy, gta6autos: Balsero. gta6gps: Crosstown. | **Open**. No pin. |
 | 2026-12-04 | Tootsie the cow (`e46`) | finalboss, iplaygta6, gta6hintbook, gtawiki.lol: the road by Howe Dairy, west of Ambrosia. GameRant: usually near the farm in Emerald Springs. Roadside encounter, so it may move. | **Open**. No pin. |
