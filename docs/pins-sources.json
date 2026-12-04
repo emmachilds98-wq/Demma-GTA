@@ -1,1 +1,116 @@
-{}
+{
+ "n1": {
+  "src": "gtadb landmark \"Ammu Nation, Southwind\"; wiki Mariana gun map icon within 5 m",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "n3": {
+  "src": "gtadb landmark \"Randy's Big Gas Mart\" (#guns), the only gun icon in Watson Bay on the wiki Mariana gun map",
+  "how": "landmark",
+  "err_m": 17,
+  "date": "2026-12-04"
+ },
+ "n8": {
+  "src": "gtadb landmark \"Phil's Ammu-Nation\"; wiki Vice-Dale gun map icon within 11 m",
+  "how": "landmark",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n9": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon in Tequesta)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n10": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon in Salton)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n11": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon in Little Cuba)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n13": {
+  "src": "gtadb landmark \"Vice City Gun & Pawn\"; wiki icon within 8 m",
+  "how": "landmark",
+  "err_m": 8,
+  "date": "2026-12-04"
+ },
+ "n14": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon in Crosstown)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n15": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon opposite Kensinger Tower)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n16": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon in Balsero)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n17": {
+  "src": "gtadb landmark \"Zenon's Pawn Shop\"; wiki icon within 10 m",
+  "how": "landmark",
+  "err_m": 10,
+  "date": "2026-12-04"
+ },
+ "n19": {
+  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon at north Ocean Beach)",
+  "how": "overlay",
+  "err_m": 11,
+  "date": "2026-12-04"
+ },
+ "n20": {
+  "src": "GTA 6 Wiki gun shop maps, Kelly and Leonard (same icon on both, 15 m apart)",
+  "how": "overlay",
+  "err_m": 15,
+  "date": "2026-12-04"
+ },
+ "n21": {
+  "src": "gtadb landmark \"Pawn & Gun, Port Gellhorn\" (#guns); wiki Kelly gun map icon within 5 m",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "n22": {
+  "src": "gtadb landmark \"Gellhorn Outfitters\" (#guns); wiki Kelly gun map icon within 5 m",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-04"
+ },
+ "n23": {
+  "src": "GTA 6 Wiki gun shop maps, Kelly and Leonard (same icon on both, 5 m apart)",
+  "how": "overlay",
+  "err_m": 15,
+  "date": "2026-12-04"
+ },
+ "o12": {
+  "src": "gtadb landmark \"Wasteland Off-Road\" (GTA 6 Wiki atlas L960)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-04"
+ },
+ "ks1": {
+  "src": "GTA 6 Wiki clothing map (selected marker), matched to the Vice-Dale gun map; Suburban and Slinger Tequesta land 20 m and 10 m from gtadb",
+  "how": "overlay",
+  "err_m": 20,
+  "date": "2026-12-04"
+ },
+ "xs1": {
+  "src": "gtadb landmark \"?, Key Lento\" (#tattoos); GTA 6 Wiki tattoo map marker within 40 m",
+  "how": "landmark",
+  "err_m": 40,
+  "date": "2026-12-04"
+ }
+}
