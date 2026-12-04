@@ -628,6 +628,66 @@
    "channel": "https://www.youtube.com/@cutekillerTV",
    "title": "루시아 가석방 출소 전 해야 할 일! 미용실·목걸이·장보기·옷 준비 | GTA 6",
    "licence_checked": "2026-12-04"
+  },
+  "e1M1b9f6zcY": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How to Get RICH EARLY! (Secret Loot Location - Cash & Weapons)",
+   "licence_checked": "2026-12-04"
+  },
+  "sj0Z3YEBsKg": {
+   "creator": "C3NSOR",
+   "channel": "https://www.youtube.com/@C3NSORPRO",
+   "title": "I Found the GIANT CRAB in GTA 6... (Secret SMG Location)",
+   "licence_checked": "2026-12-04"
+  },
+  "ibfjrQE1_F4": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - Brook Boatworks 100% Stealth Walkthrough (Valuables, Safe Code, Drugs, Cash, Guns)",
+   "licence_checked": "2026-12-04"
+  },
+  "r5Gm_H7c_Jc": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - La Cascara Hotel 100% Stealth Walkthrough (Valuables, Safe Code, Drugs, Cash, Guns)",
+   "licence_checked": "2026-12-04"
+  },
+  "bw-LOghsU9A": {
+   "creator": "TheNeonBrief",
+   "channel": "https://www.youtube.com/@TheNeonBrief",
+   "title": "GTA 6 Wants You to Land in an ORCA Tank",
+   "licence_checked": "2026-12-04"
+  },
+  "oRMyVKD7mDE": {
+   "creator": "TheCh0pper",
+   "channel": "https://www.youtube.com/@thech0pper119",
+   "title": "GTA 6 How to get GOLD Shotgun in CRAZY Easter Egg Mission EASY",
+   "licence_checked": "2026-12-04"
+  },
+  "sm0K36JfmHw": {
+   "creator": "GRAVE GAMING",
+   "channel": "https://www.youtube.com/@GRAVEGAMING",
+   "title": "GTA 6 Ghostbusters Car Location",
+   "licence_checked": "2026-12-04"
+  },
+  "QiAS0u_iLGM": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "You Can Find Lucia's SECRET PROLOGUE PISTOL in GTA 6! (Hidden Weapon)",
+   "licence_checked": "2026-12-04"
+  },
+  "PiywNTMtbKE": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How to Get DONNIE'S REVOLVER! (Secret Unique Weapon Location)",
+   "licence_checked": "2026-12-04"
+  },
+  "DmJic-Nlf2Y": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 – How To Make 140K An Hour From ATM Robberies (Complete Guide)",
+   "licence_checked": "2026-12-04"
   }
  },
  "stills": [
@@ -3870,6 +3930,168 @@
    "video": "d-a5lSo_VsQ",
    "t": 15,
    "caption": "Barnacle Beauties from the car park"
+  },
+  {
+   "item": "e21",
+   "video": "e1M1b9f6zcY",
+   "t": 82,
+   "caption": "Map: the spot east of Hamlet"
+  },
+  {
+   "item": "e21",
+   "video": "e1M1b9f6zcY",
+   "t": 100,
+   "caption": "The yard outside the warehouse"
+  },
+  {
+   "item": "e21",
+   "video": "e1M1b9f6zcY",
+   "t": 208,
+   "caption": "Inside: teddy bears in the van"
+  },
+  {
+   "item": "g11",
+   "video": "sj0Z3YEBsKg",
+   "t": 15,
+   "caption": "Map: the outpost in the Pelican Valley swamp"
+  },
+  {
+   "item": "g11",
+   "video": "sj0Z3YEBsKg",
+   "t": 103,
+   "caption": "The outpost's shacks"
+  },
+  {
+   "item": "g11",
+   "video": "sj0Z3YEBsKg",
+   "t": 125,
+   "caption": "Door to the keypad room"
+  },
+  {
+   "item": "g11",
+   "video": "sj0Z3YEBsKg",
+   "t": 48,
+   "caption": "The safe inside"
+  },
+  {
+   "item": "go7",
+   "video": "ibfjrQE1_F4",
+   "t": 15,
+   "caption": "Gap in the fence"
+  },
+  {
+   "item": "go7",
+   "video": "ibfjrQE1_F4",
+   "t": 63,
+   "caption": "Outside stairs to the office"
+  },
+  {
+   "item": "go7",
+   "video": "ibfjrQE1_F4",
+   "t": 27,
+   "caption": "Clunker 556 rifle in its case"
+  },
+  {
+   "item": "go6",
+   "video": "r5Gm_H7c_Jc",
+   "t": 15,
+   "caption": "La Cascara Motel from the street"
+  },
+  {
+   "item": "go6",
+   "video": "r5Gm_H7c_Jc",
+   "t": 39,
+   "caption": "The motel's upper walkway"
+  },
+  {
+   "item": "c15",
+   "video": "bw-LOghsU9A",
+   "t": 35,
+   "caption": "A stunt jump ramp"
+  },
+  {
+   "item": "c15",
+   "video": "bw-LOghsU9A",
+   "t": 107,
+   "caption": "Mariana County: 6 jumps at Goliath Global Quarry"
+  },
+  {
+   "item": "c15",
+   "video": "bw-LOghsU9A",
+   "t": 139,
+   "caption": "Broken bridges count as jumps"
+  },
+  {
+   "item": "r29",
+   "video": "oRMyVKD7mDE",
+   "t": 21,
+   "caption": "Map: central Capri"
+  },
+  {
+   "item": "r29",
+   "video": "oRMyVKD7mDE",
+   "t": 27,
+   "caption": "The Capri street"
+  },
+  {
+   "item": "v48",
+   "video": "sm0K36JfmHw",
+   "t": 9,
+   "caption": "Map: the house in Capri"
+  },
+  {
+   "item": "v48",
+   "video": "sm0K36JfmHw",
+   "t": 21,
+   "caption": "The Halloween house and the car"
+  },
+  {
+   "item": "v48",
+   "video": "sm0K36JfmHw",
+   "t": 93,
+   "caption": "Registering it at a Pay 'n' Spray"
+  },
+  {
+   "item": "g56",
+   "video": "QiAS0u_iLGM",
+   "t": 301,
+   "caption": "Map: Little Cuba"
+  },
+  {
+   "item": "g56",
+   "video": "QiAS0u_iLGM",
+   "t": 287,
+   "caption": "The rooftop under the highway"
+  },
+  {
+   "item": "g56",
+   "video": "QiAS0u_iLGM",
+   "t": 238,
+   "caption": "The pistol by the roof vent"
+  },
+  {
+   "item": "g55",
+   "video": "PiywNTMtbKE",
+   "t": 94,
+   "caption": "Donnie's car: open the boot"
+  },
+  {
+   "item": "g55",
+   "video": "PiywNTMtbKE",
+   "t": 118,
+   "caption": "Donnie's H&L .38 in the boot"
+  },
+  {
+   "item": "m6",
+   "video": "DmJic-Nlf2Y",
+   "t": 100,
+   "caption": "A winch pickup backed up to an ATM"
+  },
+  {
+   "item": "m6",
+   "video": "DmJic-Nlf2Y",
+   "t": 196,
+   "caption": "Dragging the ATM loose"
   }
  ]
 }
