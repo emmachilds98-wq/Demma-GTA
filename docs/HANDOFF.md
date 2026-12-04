@@ -13,6 +13,13 @@
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
+## In progress: exact map pins (4 Dec 2026, local session, pictures thread)
+- Pins are placed by `GMAN` in index.html (`id:[x,y]` = exact, `id:[x,y,r]` = dashed estimate of radius r). Coordinates are gtadb game coordinates.
+- `GRAND` (next to GMAN) lists items with no fixed spot: drawn as a shaded circle, card says "No fixed spot".
+- Sources used: gtadb landmarks (`raw.githubusercontent.com/rolux/gtadb.org/main/map/data/6/landmarks.json`, search by name), gtadb static maps (`api.gtadb.org/staticmap?gta=6&x=&y=&w=&h=&scale=` px per metre) to match in-game map stills, and GTA 6 Wiki location pages (`gta6wiki.wiki/wiki/all-*-locations`, gallery images under `/images/walkthrough/`, in-game maps with icons).
+- Status: all chapters 342 pins: 109 exact, 41 shaded (no fixed spot), 192 approximate. Ch 2: 63 exact of 170.
+- Left: shops (gun, Pay 'n' Spray, clothes, salons, tattoo, mod shops), garages p1-p8, most gang operations. Next: match the GTA 6 Wiki county maps to gtadb static maps, Ch 2 areas first (Key Lento, Watson Bay, Capri, Port Gellhorn, Ambrosia).
+
 ## Done: content sweep, Ch 2–3 missables (4 Dec 2026, cloud session)
 - Emma: "continue sweeping for more content we may have missed". Checked four Ch 2 and four Ch 3 missables guides (gtabase, metaforge, keengamer, ofzenandcomputing, gameriv, beebom) against the app: nearly everything was already in.
 - Added: rent-timing note on Overnight Charges (one source), save-first warning on Kyle 1, the Two Pricks in the Bush magazine (`c5`), the club bass dial and VIP booth on Welcome to Vice City, the alligator-pool Professional bonus on The Missing Link, and a "finish it in Chapter 2" warning on Alvan's missing tourists (one source).
