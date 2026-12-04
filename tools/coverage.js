@@ -18,6 +18,8 @@ const hook = `window.__cov = () => ({
           ...SHOPS.map(s => [s[0], s[1], "Gun shop", s[3], SHOP_CH[s[4]] || 9, picsOf(s[0]).length]),
           ...MODS.map(s => [s[0], s[1], "Mod shop", s[4], SHOP_CH[s[5]] || 9, picsOf(s[0]).length]),
           ...PNS.map(s => [s[0], s[1], "Pay 'n' Spray", s[2], SHOP_CH[s[4]] || 9, picsOf(s[0]).length])],
+  guns: WDB.map(w => [w[0], w[1], w[3], picsOf(w[0]).length]),
+  cars: VDB.map(v => [v[0], v[1], v[3], picsOf(v[0]).length]),
 });`;
 // insert just before the end of the app's main block (the last "\n}\n" before </script>)
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
@@ -50,6 +52,9 @@ const srv = http.createServer((q, r) => {
   lines.push(`- Finds, secrets, encounters: ${rows.length - none.length} of ${rows.length} have pictures; **${none.length} have none**.`);
   lines.push(`- Salon looks: ${lk.length - lkNone.length} of ${lk.length} have a real picture; the rest show the drawing.`);
   const sh = d.shops, shNone = sh.filter(s => !s[5]);
+  const gn = d.guns.filter(g => !g[3]), cn = d.cars.filter(c => !c[3]);
+  lines.push(`- Guns and melee (More → Database, build and compare): ${d.guns.length - gn.length} of ${d.guns.length} have a picture; **${gn.length} have none** (listed at the end).`);
+  lines.push(`- Cars in the database: ${d.cars.length - cn.length} of ${d.cars.length} have a picture.`);
   lines.push(`- Shops (clothes, salons, tattoo studios, gun and mod shops, Pay 'n' Spray): ${sh.length - shNone.length} of ${sh.length} have a picture; **${shNone.length} have none** (listed at the end).`, ``);
   let ch = null;
   for (const r of none) {
@@ -64,6 +69,9 @@ const srv = http.createServer((q, r) => {
     lines.push(``, `### ${k} (${l.length} of ${sh.filter(s => s[2] === k).length})`, ``, `| id | shop | where | from |`, `|---|---|---|---|`);
     l.forEach(s => lines.push(`| ${s[0]} | ${String(s[1]).replace(/\|/g, "/")} | ${String(s[3]).replace(/\|/g, "/")} | Ch ${s[4]} |`));
   }
+  const tbl = (title, l) => { if (!l.length) return; lines.push(``, `## ${title}`, ``, `| id | name | class |`, `|---|---|---|`); l.forEach(g => lines.push(`| ${g[0]} | ${String(g[1]).replace(/\|/g, "/")} | ${g[2]} |`)); };
+  tbl("Guns and melee with no picture", gn);
+  tbl("Database cars with no picture", cn);
   const out = lines.join("\n") + "\n";
   if (mdOut) { fs.writeFileSync(path.join(root, mdOut), out); console.log("Wrote " + mdOut); }
   console.log(lines.slice(0, 6).join("\n"));
