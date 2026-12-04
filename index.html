@@ -1015,7 +1015,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mp.dl{outline:4px solid #e5484d;outline-offset:1px}.mp.late{outline:3px dashed #9aa3a8}
 .mp.dn{background:#9aa3a8;opacity:.8}.zl0 .mp{width:18px;height:18px;border-width:2px;font-size:9px}.zl0 .mp.dl{outline-width:3px}
 .mp.hit{transform:scale(1.35);z-index:999}
-.mp .pg{width:14px;height:14px;fill:#fff}.zl0 .mp .pg{width:10px;height:10px}.mcl{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5fa8,#b2265e);border:3px solid #fff;color:#fff;display:grid;place-items:center;font:900 13px/1 Archivo,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)}.mcl.dl{outline:4px solid #e5484d;outline-offset:1px}#lmap.poster{background:#32eed2}#lmap.poster.leaflet-container{background:#32eed2}.msw{background:linear-gradient(90deg,#19d3c5,#2b9bd6)!important;color:#fff!important;border-color:transparent!important}.plc.ph{box-shadow:0 0 0 2px #ff8a3d}
+.mp .pg{width:14px;height:14px;fill:#fff}.blp{--c:#888;width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5);display:grid;place-items:center;box-sizing:border-box;cursor:pointer}.blp svg{width:13px;height:13px;fill:#fff}.blp.sm{width:18px;height:18px;margin:3px;border-width:1.5px}.blp.sm svg{width:10px;height:10px}.blp.ph{box-shadow:0 0 0 2px #ff8a3d,0 1px 5px rgba(0,0,0,.5)}.chips.mf.mt{gap:6px;padding:0 0 2px}.chips.mf.mt .mtg{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 4px;border-radius:17px;border:1.5px solid var(--c);background:var(--c);color:#fff;font:700 13px/1 Archivo,sans-serif;white-space:nowrap;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.28)}.chips.mf.mt .mtg .gi{width:24px;height:24px;margin:0;border-radius:50%;background:rgba(255,255,255,.24);display:grid;place-items:center;flex:0 0 24px}.chips.mf.mt .mtg .gi svg{width:14px;height:14px;fill:#fff}.chips.mf.mt .mtg:not(.on){background:rgba(11,9,18,.78);color:#a9a3b8;border-color:rgba(255,255,255,.16);box-shadow:none}.chips.mf.mt .mtg:not(.on) .gi{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c);opacity:.75}.chips.mf.mt .mtg:not(.on) .gi svg{fill:var(--c)}.chips.mf.mt .mtg.all{padding:0 12px;background:var(--card);color:var(--ink);border-color:var(--line)}.mfh2{display:flex;align-items:center;gap:12px}.mfh2 h4{flex:1}.mfh2 .lnk{font-size:14px}.mfull{position:absolute;z-index:500;left:10px;bottom:12px;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border-radius:20px;border:0;background:rgba(11,9,18,.82);color:#fff;font:700 14px Archivo,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}.mfull svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}body.mapfs{overflow:hidden}.lfwrap.fs{position:fixed;inset:0;z-index:1100;background:#0b0912}.lfwrap.fs #lmap{height:100vh;height:100dvh;border-radius:0;border:0}.lfwrap.fs .mtop{top:calc(8px + env(safe-area-inset-top,0px))}.lfwrap.fs .mfull{bottom:calc(14px + env(safe-area-inset-bottom,0px))}.lfwrap.fs .leaflet-bottom{bottom:env(safe-area-inset-bottom,0px)}body.mapfs #pinSheet{z-index:1150;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}body.mapfs #mapFS{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.zl0 .mp .pg{width:10px;height:10px}.mcl{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5fa8,#b2265e);border:3px solid #fff;color:#fff;display:grid;place-items:center;font:900 13px/1 Archivo,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4)}.mcl.dl{outline:4px solid #e5484d;outline-offset:1px}#lmap.poster{background:#32eed2}#lmap.poster.leaflet-container{background:#32eed2}.msw{background:linear-gradient(90deg,#19d3c5,#2b9bd6)!important;color:#fff!important;border-color:transparent!important}.plc.ph{box-shadow:0 0 0 2px #ff8a3d}
 .plc{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #1d2b36;box-sizing:border-box}
 .plc.h{border-color:#b54738}.plc.t{border-color:#2a6bb0}.plc.s{border-color:#c07a00}.plc.n{border-color:#2f8a4a}.plc.l{border-color:#6b4fd8}
 .zl0 .plc,.zl1 .plc{display:none}
@@ -1492,7 +1492,8 @@ img.pcard{object-fit:cover}
     <div class="ph2"><h1>Map</h1><span class="note" id="mapN"></span></div>
     <div class="lfwrap">
       <div id="lmap" role="application" aria-label="Map of Leonida with pins"></div>
-      <div class="mtop"><input type="search" id="mapQ" class="mq" placeholder="Search the map: a place, shop or secret" aria-label="Search the map"><div class="chips mf" id="mapF"></div></div>
+      <div class="mtop"><input type="search" id="mapQ" class="mq" placeholder="Search the map: a place, shop or secret" aria-label="Search the map"><div class="chips mf" id="mapF"></div><div class="chips mf mt" id="mapT" aria-label="Show or hide on the map"></div></div>
+      <button class="mfull" data-mf="fs" aria-label="Full-screen map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
     </div>
     <div class="jumps" id="mapJump"></div>
     <p class="mdue" id="mapDue"></p>
@@ -2896,14 +2897,72 @@ const COL_REG = {g1:"PG",g2:"VC",g10:"GR",g14:"GR",g20:"VC",v7:"PG",v3:"PG",v4:"
 const MTYPES = [["sec","Secrets","#8d73ff"],["enc","Encounters","#ff7a7d"],["act","Activities","#14a6a0"],["col","Items & garages","#e8a200"],["shop","Guns & fences","#3d6fd6"],["car","Mods & Pay 'n' Spray","#5d6475"],["style","Clothes, hair & tattoos","#c2409f"]];
 let mapF = {sec:1, enc:1, act:1, col:1, shop:0, car:0, style:0}, mapZ = 1, mapHideDone = false, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false;
 const MF_DEF = {sec:1, enc:1, act:1, col:1, shop:0, car:0, style:0};
-if (st.mapf) { Object.assign(mapF, st.mapf.t || {}); mapWho = st.mapf.who || "all"; mapReg = st.mapf.reg || "all"; mapUE = !!st.mapf.ue; mapHideDone = !!st.mapf.hd; mapDue = !!st.mapf.due; }
-const mfSave = () => { st.mapf = {t:{...mapF}, who:mapWho, reg:mapReg, ue:mapUE ? 1 : 0, hd:mapHideDone ? 1 : 0, due:mapDue ? 1 : 0}; save(); };
+const MGL = {plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+  pistol:'<path d="M2 6h16.5l.8-1H22v4.5h-3.2L17.6 12H13l-.8 2.2h-2.4L8.5 20H4.2l1.6-6.4L4.6 12H2z"/>',
+  target:'<path fill-rule="evenodd" d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 2.6a7.4 7.4 0 100 14.8 7.4 7.4 0 000-14.8zm0 2.6a4.8 4.8 0 110 9.6 4.8 4.8 0 010-9.6zm0 2.6a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z"/>',
+  cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  shield:'<path fill-rule="evenodd" d="M12 2l8.5 3v6.2c0 5-3.6 9.3-8.5 10.8-4.9-1.5-8.5-5.8-8.5-10.8V5zm0 5l1.5 3.1 3.4.4-2.5 2.3.7 3.4-3.1-1.7-3.1 1.7.7-3.4-2.5-2.3 3.4-.4z"/>',
+  flame:'<path d="M12.5 2c.6 4.2 5.5 6.2 5.5 11.5A6 6 0 016 13.8c0-2.5 1.3-4.3 2.7-5.5.1 2.3 1.2 3.6 2.6 3.8-.7-3.6.2-7.2 1.2-10.1z"/>',
+  pump:'<path fill-rule="evenodd" d="M4 3h10v18H4zm2.2 2.2v5h5.6v-5zM15 7.5l1.4-1.4 3.1 3.1V17a2.5 2.5 0 01-5 0v-3.5h-.5v-2h1.5a1 1 0 011 1V17a.5.5 0 001 0V10z"/>',
+  train:'<path fill-rule="evenodd" d="M12 2c-4.4 0-7.5.6-7.5 4.2v9.6A3.2 3.2 0 007.7 19L6 20.7V22h2.2l2-2h3.6l2 2H18v-1.3L16.3 19a3.2 3.2 0 003.2-3.2V6.2C19.5 2.6 16.4 2 12 2zM6.8 6.5h10.4v4.6H6.8zm1.7 6.8a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2zm7 0a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2z"/>',
+  anchor:'<path fill-rule="evenodd" d="M12 2a3 3 0 011 5.8V10h3.5v2H13v7.8a6.3 6.3 0 005.2-4.8H16l3.3-3.3 3.2 3.3h-2.2A8.4 8.4 0 0112 22a8.4 8.4 0 01-8.3-7h-2.2L4.7 11.7 8 15H5.8a6.3 6.3 0 005.2 4.8V12H7.5v-2H11V7.8A3 3 0 0112 2zm0 1.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/>',
+  bed:'<path d="M2 5h2.4v8H11V8h7.5A3.5 3.5 0 0122 11.5V20h-2.4v-3H4.4v3H2zm5.2 2.6a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z"/>',
+  bag:'<path fill-rule="evenodd" d="M5.5 7H8a4 4 0 018 0h2.5l1.3 15H4.2zM10 7h4a2 2 0 00-4 0z"/>',
+  obelisk:'<path d="M12 2l2.2 4.5h-.7V17h3.3v2.2H18V22H6v-2.8h1.2V17h3.3V6.5h-.7z"/>',
+  tree:'<path d="M12 2l6.5 8.3h-3.3l4.3 6.2H13.2V22h-2.4v-5.5H4.5l4.3-6.2H5.5z"/>',
+  spanner:'<path d="M14.7 6.3a4 4 0 00-5.4 5L3 17.6 6.4 21l6.3-6.3a4 4 0 005-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  scissors:'<path d="M6 3a3 3 0 110 6 3 3 0 010-6zm0 12a3 3 0 110 6 3 3 0 010-6zm2.6-7.4L21 20h-3l-7.6-7.6zM21 4L13 12l-1.5-1.5L18 4z"/>',
+  spray:'<path d="M9.5 2h5v3.3h-5zM8 6.5h8V22H8zM17.5 2.3h2.2v1.6h-2.2zm0 2.8h2.2v1.6h-2.2zM20.8 3.7H23v1.6h-2.2z"/>',
+  shirt:'<path d="M8.3 3L2.5 6.2l2.3 4.6 2.4-1.1V21h9.6V9.7l2.4 1.1 2.3-4.6L15.7 3a3.7 3.7 0 01-7.4 0z"/>',
+  pen:'<path d="M17.2 2L22 6.8l-9.6 9.6-4.8-4.8zM6.6 13l4.4 4.4-3.2 1.1L3.6 22.7 1.3 20.4l4.2-4.2z"/>',
+  dumbbell:'<path d="M1.5 9.5h2V7h3.3v10H3.5v-2.5h-2zm21 0h-2V7h-3.3v10h3.3v-2.5h2zM8 10.8h8v2.4H8z"/>',
+  ball:'<path fill-rule="evenodd" d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 4.6a2.7 2.7 0 00-1.8 4.7 3.1 3.1 0 101.8-.6 3.1 3.1 0 101.8.6A2.7 2.7 0 0012 6.6zm0 1.7a1 1 0 110 2 1 1 0 010-2zm0 4.2a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6z"/>',
+  flag:'<path d="M4.5 2h2.3v20H4.5zM8 3.2c3.2-1.3 5.6 1 8.8.2 1.5-.4 2.9-1 3.7-1.4V13c-.8.4-2.2 1-3.7 1.4-3.2.8-5.6-1.5-8.8-.2z"/>',
+  drone:'<path d="M2 4h6v2.2H6.2V8H11v2.6h2V8h4.8V6.2H16V4h6v2.2h-1.8v4H3.8v-4H2zm7.5 8h5v4.5h-5zM5 16h3.2v2.2H5zm10.8 0H19v2.2h-3.2z"/>',
+  golf:'<path d="M9.8 2h2.2v13.3h-2.2zM12 2.5l7.5 3.6L12 9.8zM4.5 19.8c0-1.6 3.4-2.4 7.5-2.4s7.5.8 7.5 2.4-3.4 2.2-7.5 2.2-7.5-.6-7.5-2.2z"/>',
+  pad:'<path fill-rule="evenodd" d="M7.2 6.5h9.6a5.2 5.2 0 015.1 6.3l-1 4.5a2.6 2.6 0 01-4.6 1.1L14 15.8h-4l-2.3 2.6a2.6 2.6 0 01-4.6-1.1l-1-4.5a5.2 5.2 0 015.1-6.3zm-.7 3v1.8H4.7v1.8h1.8v1.8h1.8v-1.8h1.8v-1.8H8.3V9.5zm9.8.4a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zm2 2.3a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2z"/>',
+  paw:'<path d="M12 11.5c3.3 0 6.3 3.4 6.3 6.4 0 2.1-1.9 2.9-3.3 2.4-1-.4-1.9-.9-3-.9s-2 .5-3 .9c-1.4.5-3.3-.3-3.3-2.4 0-3 3-6.4 6.3-6.4zM5.3 7a2.2 2.6 0 110 5.2 2.2 2.6 0 010-5.2zm13.4 0a2.2 2.6 0 110 5.2 2.2 2.6 0 010-5.2zM9.2 2.6a2.2 2.6 0 110 5.2 2.2 2.6 0 010-5.2zm5.6 0a2.2 2.6 0 110 5.2 2.2 2.6 0 010-5.2z"/>'};
+const KGL = {"Ammu-Nation":MGL.pistol, "Mod shop":MGL.spanner, "Pay 'n' Spray":MGL.spray, Clothes:MGL.shirt, Hair:MGL.scissors, Tattoos:MGL.pen};
+const AGL = {fit:MGL.dumbbell, shoot:MGL.target, pool:MGL.ball, race:MGL.flag, drone:MGL.drone, golf:MGL.golf, game:MGL.pad, out:MGL.paw};
+/* place categories: key, label, colour, glyph, zoom it appears at, on by default, description */
+const PCAT = [["air","Airports","#2f7fe0","plane",-1,1,"Airports and airfields"],["gun","Gun shops","#3d6fd6","pistol",0,1,"Ammu-Nation and other gun stores"],["hosp","Hospitals","#e5484d","cross",0,1,"Hospitals and clinics"],["pol","Police","#25469c","shield",0.5,1,"Police stations"],["boat","Marinas","#0a9bb8","anchor",0.5,1,"Marinas and boatyards"],["fire","Fire stations","#ef7a1a","flame",2,0,"Fire and rescue stations"],["gas","Gas stations","#d99a00","pump",2,0,"Places to fill up"],["train","Stations","#7357e6","train",2.5,0,"Train, metro and bus stations"],["hotel","Hotels & motels","#b54738","bed",2.5,0,"Places to stay"],["shop","Shops & food","#c07a00","bag",2.5,0,"Stores, diners and bars"],["nat","Nature","#2f8a4a","tree",2,0,"Parks, springs and wild spots"],["lmk","Landmarks","#7d8799","obelisk",3,0,"Named buildings and sights"]];
+const PCM = Object.fromEntries(PCAT.map(c => [c[0], c]));
+const PC_DEF = Object.fromEntries(PCAT.map(c => [c[0], c[5]]));
+let mapPC = {...PC_DEF};
+const placeCat = p => { const n = p[0].toLowerCase(), t = p[4];
+  if (/international airport spot/.test(n)) return "vcia";
+  if (/airport|airfield|air station|airstrip|heliport/.test(n) && !/radar|tower|substation|hangar/.test(n)) return "air";
+  if (/ammu|\bgun|shooting range|gun range/.test(n)) return "gun";
+  if (/hospital|medical|clinic|hospice/.test(n)) return "hosp";
+  if (/police|sheriff/.test(n)) return "pol";
+  if (/\bfire\b/.test(n)) return "fire";
+  if (/\bgas\b|fuel/.test(n)) return "gas";
+  if (/marina|boat|harbou?r|ferry|yacht/.test(n)) return "boat";
+  if (/train|metro|mover|bus|railyard/.test(n) || (t === "t" && /station/.test(n))) return "train";
+  if (t === "h" || /motel|hotel|\binn\b|resort/.test(n)) return "hotel";
+  return t === "s" ? "shop" : t === "n" ? "nat" : "lmk"; };
+let PLC = null;
+const plList = () => { if (PLC) return PLC; const seen = new Set(), out = [], vc = [];
+  GPL.forEach((p, k) => { const key = p[0].toLowerCase() + "|" + Math.round(p[2] / 60) + "|" + Math.round(p[3] / 60); if (seen.has(key)) return; seen.add(key); let c = placeCat(p); if (c === "vcia") { vc.push(out.length); c = "lmk"; } out.push({k, c, ll:g2ll(p[2], p[3]), n:p[0]}); });
+  if (vc.length) { const ax = vc.reduce((t, i) => t + GPL[out[i].k][2], 0) / vc.length, ay = vc.reduce((t, i) => t + GPL[out[i].k][3], 0) / vc.length; let b = vc[0], bd = 1e12; vc.forEach(i => { const p = GPL[out[i].k], d = (p[2] - ax) ** 2 + (p[3] - ay) ** 2; if (d < bd) { bd = d; b = i; } }); out[b].c = "air"; out[b].n = "Vice City International Airport"; }
+  return PLC = out; };
+const plCount = c => plList().filter(p => p.c === c).length;
+const renderPlaces = () => { if (!LM || !LPlaces) return; LPlaces.clearLayers(); const z = LM.getZoom(), b = LM.getBounds().pad(0.25); let n = 0;
+  for (const p of plList()) { const c = PCM[p.c]; if (!mapPC[p.c] || z < c[4] || !b.contains(p.ll)) continue; if (++n > 450) break;
+    L.marker(p.ll, {icon:L.divIcon({className:"", html:`<div class="blp${z < c[4] + 1 ? " sm" : ""}${GPL[p.k][7] ? " ph" : ""}" style="--c:${c[2]}"><svg viewBox="0 0 24 24">${MGL[c[3]]}</svg></div>`, iconSize:[24, 24]}), keyboard:false, zIndexOffset:-1000, title:p.n}).on("click", () => openPlace(p.k)).addTo(LPlaces); } };
+const mapToggles = () => `<button class="mtg all" data-mf="allon">Show all</button><button class="mtg all" data-mf="alloff">Hide all</button>` + MTYPES.map(t => `<button class="mtg${mapF[t[0]] ? " on" : ""}" data-mf="${t[0]}" aria-pressed="${!!mapF[t[0]]}" style="--c:${t[2]}"><i class="gi"><svg viewBox="0 0 24 24">${PIC[t[0]]}</svg></i>${t[1]}</button>`).join("") + PCAT.map(c => `<button class="mtg${mapPC[c[0]] ? " on" : ""}" data-mf="pc:${c[0]}" aria-pressed="${!!mapPC[c[0]]}" style="--c:${c[2]}"><i class="gi"><svg viewBox="0 0 24 24">${MGL[c[3]]}</svg></i>${c[1]}</button>`).join("");
+const FSI = on => on ? `<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Close</span>` : `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span>`;
+const mapFull = on => { document.body.classList.toggle("mapfs", on); const w = document.querySelector(".lfwrap"); if (w) w.classList.toggle("fs", on); const b = document.querySelector(".mfull"); if (b) { b.innerHTML = FSI(on); b.setAttribute("aria-label", on ? "Close full-screen map" : "Full-screen map"); } if (LM) setTimeout(() => { LM.invalidateSize(); renderMap(); }, 60); };
+addEventListener("hashchange", () => { if (document.body.classList.contains("mapfs")) mapFull(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("mapfs") && $("#mapFS").hidden && $("#pinSheet").hidden) mapFull(false); });
+if (st.mapf) { Object.assign(mapF, st.mapf.t || {}); mapWho = st.mapf.who || "all"; mapReg = st.mapf.reg || "all"; mapUE = !!st.mapf.ue; mapHideDone = !!st.mapf.hd; mapDue = !!st.mapf.due; if (st.mapf.pc) Object.assign(mapPC, st.mapf.pc); }
+const mfSave = () => { st.mapf = {t:{...mapF}, who:mapWho, reg:mapReg, ue:mapUE ? 1 : 0, hd:mapHideDone ? 1 : 0, due:mapDue ? 1 : 0, pc:{...mapPC}}; save(); };
 const MDESC = {sec:"Easter eggs, hidden items and secret spots", enc:"Strangers and street events", act:"Gyms, races, hobbies and side jobs", col:"Collectibles, unlockables and garages", shop:"Ammu-Nation and fences", car:"Mod shops and Pay 'n' Spray", style:"Clothes shops, salons and tattoo studios"};
-const mfActive = () => Object.keys(MF_DEF).filter(k => !!mapF[k] !== !!MF_DEF[k]).length + (mapWho !== "all") + (mapReg !== "all") + mapUE + mapHideDone + mapDue;
+const mfActive = () => Object.keys(MF_DEF).filter(k => !!mapF[k] !== !!MF_DEF[k]).length + PCAT.filter(c => !!mapPC[c[0]] !== !!PC_DEF[c[0]]).length + (mapWho !== "all") + (mapReg !== "all") + mapUE + mapHideDone + mapDue;
 const mapItems = () => { const out = []; const f = F(), okc = c => f === "all" || c <= f;
   SECRETS.forEach(x => { const r = SEC_REG[x[0]]; if (r && okc(x[2])) out.push({id:x[0], t:"sec", n:x[1], r, ch:x[2], w:SEC_WHO[x[0]] || "E", where:x[3], get:x[5], dl:(x[6] || "").includes("x") ? x[2] : 0}); });
   ENC.forEach(x => { if (okc(x[2])) out.push({id:x[0], t:"enc", n:x[1], r:x[3], ch:x[2], w:x[7], where:x[4], get:x[6]}); });
-  ACT.forEach(x => { const r = ACT_REG[x[0]]; if (r && okc(x[4])) out.push({id:x[0], t:"act", n:x[2], r, ch:x[4], w:(typeof ACT_WHO !== "undefined" && ACT_WHO[x[0]]) || "E", where:x[3], get:x[7]}); });
+  ACT.forEach(x => { const r = ACT_REG[x[0]]; if (r && okc(x[4])) out.push({id:x[0], t:"act", ak:x[1], n:x[2], r, ch:x[4], w:(typeof ACT_WHO !== "undefined" && ACT_WHO[x[0]]) || "E", where:x[3], get:x[7]}); });
   COL.forEach(x => { const r = COL_REG[x[0]]; if (r && okc(x[4])) out.push({id:x[0], t:"col", n:x[2], r, ch:x[4], w:"E", where:x[3], get:"", dl:x[6] ? (x[5] || x[4]) : x[5], ue:x[7]}); });
   SHOPS.forEach(x => { const c = SHOP_CH[x[4]]; if (okc(c)) out.push({id:x[0], t:"shop", n:x[1], r:x[4], ch:c, w:"E", where:`${x[3]}, ${x[2]} County`, get:"Guns, ammo, body armour and parachutes" + (x[6] ? `. Unique variant: ${x[6]}` : ""), kind:"Ammu-Nation", sel:x[5]}); });
   PNS.forEach(x => { const c = SHOP_CH[x[4]]; if (okc(c)) out.push({id:x[0], t:"car", n:x[1], r:x[4], ch:c, w:"E", where:`${x[2]}, ${x[3]} County`, get:"Repairs, resprays, registering cars you want to keep, and buying cars. Respray to lose police who know your car.", kind:"Pay 'n' Spray"}); });
@@ -2920,7 +2979,7 @@ const renderMap = () => {
     groups.forEach(g => { if (g.m.length === 1) { const i = g.m[0], pl = placeOf(i); L.marker(g2ll(...pl.g), {icon:L.divIcon({className:"", html:pinHtml(i), iconSize:[26, 26]}), riseOnHover:true, zIndexOffset:i.dl && !st.done[i.id] ? 500 : 0}).on("click", () => openPin(i.id)).addTo(LPins); return; }
       const ll = LM.unproject(L.point(g.m.reduce((t, i) => t + LM.project(g2ll(...placeOf(i).g), zz).x, 0) / g.m.length, g.m.reduce((t, i) => t + LM.project(g2ll(...placeOf(i).g), zz).y, 0) / g.m.length), zz); const due = g.m.some(i => i.dl && !st.done[i.id]);
       L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="mcl${due ? " dl" : ""}">${g.m.length}</div>`, iconSize:[34, 34]}), zIndexOffset:due ? 600 : 100}).on("click", () => LM.flyTo(ll, zz + 1.5, {duration:0.5})).addTo(LPins); });
-    if (mapPlaces) LPlaces.addTo(LM); else LPlaces.remove(); $("#lmap").classList.toggle("nolab", !mapLabels);
+    renderPlaces(); $("#lmap").classList.toggle("nolab", !mapLabels);
     const q = mapQ.trim().toLowerCase(); if (q.length > 2 && renderMap.lq !== q) { renderMap.lq = q; const pm = GPL.filter(p => p[0].toLowerCase().includes(q)); const pts = items.map(i => g2ll(...placeOf(i).g)).concat(pm.slice(0, 8).map(p => g2ll(p[2], p[3]))); if (pts.length === 1) LM.setView(pts[0], Math.max(LM.getZoom(), 3)); else if (pts.length) LM.fitBounds(pts, {padding:[40, 40], maxZoom:3}); } if (!q) renderMap.lq = "";
     renderInView(); }
   const col = Object.fromEntries(MTYPES.map(t => [t[0], t[2]]));
@@ -2934,14 +2993,14 @@ const renderMap = () => {
   const mfS = mapF, cnt = {}; mapF = {sec:1, enc:1, act:1, col:1, shop:1, car:1, style:1}; mapItems().forEach(i => cnt[i.t] = (cnt[i.t] || 0) + 1); mapF = mfS;
   const nA = mfActive(), RN2 = Object.fromEntries(JUMPS.map(j => [j[0], j[1]]));
   const pills = [mapWho !== "all" ? [`who:all`, "As " + WHON[mapWho]] : 0, mapReg !== "all" ? ["reg:all", RN2[mapReg] || mapReg] : 0, mapUE ? ["ue", "Ultimate only"] : 0, mapHideDone ? ["done", "Hiding done"] : 0].filter(Boolean);
-  $("#mapF").innerHTML = `<button data-mf="open" class="mfo"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>Filters${nA ? `<span class="b">${nA}</span>` : ""}</button><button data-mf="due" class="due${mapDue ? " on" : ""}"><i class="ring"></i>Deadlines</button>` + pills.map(p => `<button data-mf="${p[0]}" class="pill">${p[1]} <span aria-hidden="true">✕</span><span class="sr">Remove</span></button>`).join("") + (nA ? "" : MTYPES.filter(t => mapF[t[0]]).map(t => `<span class="tdot"><i style="background:${t[2]}"></i>${t[1]}</span>`).join(""));
+  $("#mapF").innerHTML = `<button data-mf="open" class="mfo"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>Filters${nA ? `<span class="b">${nA}</span>` : ""}</button><button data-mf="due" class="due${mapDue ? " on" : ""}"><i class="ring"></i>Deadlines</button>` + pills.map(p => `<button data-mf="${p[0]}" class="pill">${p[1]} <span aria-hidden="true">✕</span><span class="sr">Remove</span></button>`).join("") ; $("#mapT").innerHTML = mapToggles();
   mapCnt = cnt; if (!$("#mapFS").hidden) renderMapFS();
   $("#mapN").textContent = items.length + (items.length === 1 ? " pin" : " pins");
   const ch = st.ch; const open = [...SECRETS.filter(x => (x[6] || "").includes("x") && x[2] === ch && !st.done[x[0]]), ...COL.filter(x => !st.done[x[0]] && (x[5] === ch || (x[6] && (x[5] || x[4]) === ch)))].length;
   $("#mapDue").innerHTML = open ? `<b>Chapter ${ch} deadline:</b> ${open} thing${open > 1 ? "s" : ""} to do before ${ENDS[ch] ? ENDS[ch].m : "the chapter ends"}. Red rings mark them.${mapDue ? "" : ` <button class="lnk" data-mf="due">Show only those</button>`}` : `Nothing with a Chapter ${ch} deadline left.`;
 };
 let mapCnt = {};
-const renderMapFS = () => { const n = mapItems().length, row = t => `<button class="mfr${mapF[t[0]] ? " on" : ""}" data-mf="${t[0]}" role="switch" aria-checked="${!!mapF[t[0]]}"><i class="mp" style="--c:${t[2]}">${PIC[t[0]] ? `<svg viewBox="0 0 24 24" class="pg">${PIC[t[0]]}</svg>` : ({shop:"A", car:"M", style:"C"})[t[0]]}</i><span><b>${t[1]}</b><small>${MDESC[t[0]]}</small></span><em>${mapCnt[t[0]] || 0}</em><s class="sw"></s></button>`,
+const renderMapFS = () => { const n = mapItems().length, prow = c => `<button class="mfr${mapPC[c[0]] ? " on" : ""}" data-mf="pc:${c[0]}" role="switch" aria-checked="${!!mapPC[c[0]]}"><i class="mp" style="--c:${c[2]}"><svg viewBox="0 0 24 24" class="pg">${MGL[c[3]]}</svg></i><span><b>${c[1]}</b><small>${c[6]}${c[4] > 0 ? " · appears as you zoom in" : ""}</small></span><em>${plCount(c[0])}</em><s class="sw"></s></button>`, row = t => `<button class="mfr${mapF[t[0]] ? " on" : ""}" data-mf="${t[0]}" role="switch" aria-checked="${!!mapF[t[0]]}"><i class="mp" style="--c:${t[2]}">${PIC[t[0]] ? `<svg viewBox="0 0 24 24" class="pg">${PIC[t[0]]}</svg>` : ({shop:"A", car:"M", style:"C"})[t[0]]}</i><span><b>${t[1]}</b><small>${MDESC[t[0]]}</small></span><em>${mapCnt[t[0]] || 0}</em><s class="sw"></s></button>`,
   tog = (k, on, b, sm, ic) => `<button class="mfr${on ? " on" : ""}" data-mf="${k}" role="switch" aria-checked="${!!on}">${ic || ""}<span><b>${b}</b><small>${sm}</small></span><s class="sw"></s></button>`,
   seg = (opts, cur) => `<div class="seg">${opts.map(o => `<button data-mf="${o[0]}" class="${o[1] === cur ? "on" : ""}">${o[2]}</button>`).join("")}</div>`, f = F();
   const pre = MTYPES.every(t => !!mapF[t[0]] === !!MF_DEF[t[0]]) ? "find" : MTYPES.every(t => mapF[t[0]] === (["shop","car","style"].includes(t[0]) ? 1 : 0)) ? "shop" : MTYPES.every(t => mapF[t[0]]) ? "all" : "";
@@ -2950,11 +3009,12 @@ const renderMapFS = () => { const n = mapItems().length, row = t => `<button cla
   <h4>Quick pick</h4>${seg([["pre:find","find","Things to find"],["pre:shop","shop","Shops & services"],["pre:all","all","Everything"]], pre)}
   <h4>Things to find</h4>${MTYPES.slice(0, 4).map(row).join("")}
   <h4>Shops &amp; services</h4>${MTYPES.slice(4).map(row).join("")}
+  <div class="mfh2"><h4>Places on the map</h4><button class="lnk" data-mf="pcall">All on</button><button class="lnk" data-mf="pcnone">All off</button></div>${PCAT.map(prow).join("")}<p class="note">Places come from the gtadb.org community map. Small ones appear as you zoom in, like the game's map.</p>
   <h4>Who are you playing?</h4>${seg([["who:all","all","Anyone"],["who:J","J","Jason"],["who:L","L","Lucia"]], mapWho)}<p class="note">Hides things only the other character can do.</p>
   <h4>Area</h4><div class="seg wrap">${[["reg:all","all","All of Leonida"], ...JUMPS.map(j => ["reg:" + j[0], j[0], j[1]])].map(o => `<button data-mf="${o[0]}" class="${o[1] === mapReg ? "on" : ""}">${o[2]}</button>`).join("")}</div>
   <h4>Show only</h4>${tog("due", mapDue, "Chapter deadlines", "Things you lose if the chapter ends first", `<i class="mp dl" style="--c:#e5484d"></i>`)}${tog("ue", mapUE, "Ultimate Edition extras", "Your edition's bonus shops, cars and items", `<i class="mp" style="--c:#8b5cf6">U</i>`)}${tog("done", mapHideDone, "Hide what I've done", "Ticked things drop off the map", `<i class="mp dn" style="--c:#9aa3a8">✓</i>`)}
-  ${LM ? `<h4>Map</h4>${seg([["sty:off","off","Official poster"],["sty:det","det","Detailed"]], mapStyle())}${tog("places", mapPlaces, "Places", "White dots for named spots, with photos", `<i class="mp" style="--c:#fff;width:14px;height:14px;flex:0 0 14px;margin:0 5px"></i>`)}${tog("labels", mapLabels, "Town names", "Labels on the map", "")}` : ""}
-  <h4>Pin letters</h4><p class="pkey"><span><i class="mp" style="--c:#3d6fd6">A</i>Ammu-Nation</span><span><i class="mp" style="--c:#3d6fd6">$</i>Fence</span><span><i class="mp" style="--c:#5d6475">M</i>Mod shop</span><span><i class="mp" style="--c:#5d6475">P</i>Pay 'n' Spray</span><span><i class="mp" style="--c:#c2409f">C</i>Clothes</span><span><i class="mp" style="--c:#c2409f">H</i>Hair</span><span><i class="mp" style="--c:#c2409f">T</i>Tattoos</span><span><i class="mp" style="--c:#8b5cf6">U</i>Ultimate</span></p>
+  ${LM ? `<h4>Map</h4>${seg([["sty:off","off","Official poster"],["sty:det","det","Detailed"]], mapStyle())}${tog("labels", mapLabels, "Town names", "Labels on the map", "")}` : ""}
+  <h4>Pin key</h4><p class="pkey">${[["#3d6fd6", MGL.pistol, "Ammu-Nation"], ["#3d6fd6", "$", "Fence"], ["#5d6475", MGL.spanner, "Mod shop"], ["#5d6475", MGL.spray, "Pay 'n' Spray"], ["#c2409f", MGL.shirt, "Clothes"], ["#c2409f", MGL.scissors, "Hair"], ["#c2409f", MGL.pen, "Tattoos"], ["#14a6a0", MGL.dumbbell, "Gym"], ["#14a6a0", MGL.target, "Shooting range"], ["#14a6a0", MGL.flag, "Racing"], ["#14a6a0", MGL.golf, "Golf"], ["#14a6a0", MGL.ball, "Pool"], ["#14a6a0", MGL.paw, "Outdoors"], ["#8b5cf6", "U", "Ultimate"]].map(k => `<span><i class="mp" style="--c:${k[0]}">${k[1].length > 2 ? `<svg viewBox="0 0 24 24" class="pg">${k[1]}</svg>` : k[1]}</i>${k[2]}</span>`).join("")}</p>
   <p class="note">Pins are close, not exact. Numbers in circles are groups: zoom in or tap to split them.</p>
   <div class="mff"><button class="btn" data-mf="close">Show ${n} pin${n === 1 ? "" : "s"}</button></div></div>`; };
 const openPin = id => { const i = mapItems().find(x => x.id === id) || null; if (!i) return; const tn = MTYPES.find(t => t[0] === i.t); const pl = placeOf(i);
@@ -3046,20 +3106,20 @@ const ppLoad = n => PPL[n] || (PPL[n] = fetch("pp/" + n + ".json").then(r => r.j
 const ppFill = root => (root || document).querySelectorAll("img[data-pp]").forEach(im => { const id = im.dataset.pp; if (PPC[id]) { im.src = PPC[id]; im.removeAttribute("data-pp"); return; } ppLoad(PPI[id]).then(() => { if (PPC[id]) { im.src = PPC[id]; im.removeAttribute("data-pp"); } }); });
 const ppImg = (k, cls, extra) => `<img class="${cls}" data-pp="${plPic(k)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" ${extra || ""}>`;
 const PIC = {sec:'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>', enc:'<path d="M10.5 3h3l-.6 11h-1.8zM12 16.5a2 2 0 110 4 2 2 0 010-4z"/>', act:'<path d="M7 4l13 8-13 8z"/>', col:'<path d="M3 8h18v4H3zM5 12h14v9H5zM11 8h2v13h-2zM12 8C9 8 7 6.5 8 4.5S12 5 12 8c0-3 3-5.5 4-3.5S15 8 12 8z"/>', shop:'<path d="M3 9h11l1-2h6v4h-5l-1 3h-3l-1 6H7l1-6H3z"/>', car:'<path d="M14.7 6.3a4 4 0 00-5.4 5L3 17.6 6.4 21l6.3-6.3a4 4 0 005-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>', style:'<path d="M6 3a3 3 0 110 6 3 3 0 010-6zm0 12a3 3 0 110 6 3 3 0 010-6zm2.6-7.4L21 20h-3l-7.6-7.6zM21 4L13 12l-1.5-1.5L18 4z"/>'};
-const mapStyle = () => st.mapStyle || "off";
-const pinHtml = i => { const d = st.done[i.id], late = i.dl && !d && i.dl < st.ch; const col = (MTYPES.find(t => t[0] === i.t) || [0, 0, "#888"])[2]; const tx = d ? "✓" : i.ue ? "U" : ({Fence:"$", "Mod shop":"M", "Pay 'n' Spray":"P", "Ammu-Nation":"A", Clothes:"C", Hair:"H", Tattoos:"T"})[i.kind] || (PIC[i.t] ? `<svg viewBox="0 0 24 24" class="pg">${PIC[i.t]}</svg>` : ""); return `<div class="mp${d ? " dn" : ""}${i.dl && !d ? (late ? " late" : " dl") : ""}${mapSel === i.id ? " hit" : ""}" style="--c:${col}">${tx}</div>`; };
+const mapStyle = () => st.mapStyle || "det";
+const pinHtml = i => { const d = st.done[i.id], late = i.dl && !d && i.dl < st.ch; const col = (MTYPES.find(t => t[0] === i.t) || [0, 0, "#888"])[2]; const gl = KGL[i.kind] || (i.t === "act" && AGL[i.ak]) || PIC[i.t]; const tx = d ? "✓" : i.ue ? "U" : i.kind === "Fence" ? "$" : gl ? `<svg viewBox="0 0 24 24" class="pg">${gl}</svg>` : ""; return `<div class="mp${d ? " dn" : ""}${i.dl && !d ? (late ? " late" : " dl") : ""}${mapSel === i.id ? " hit" : ""}" style="--c:${col}">${tx}</div>`; };
 const initLeaflet = () => {
   if (LM || typeof L === "undefined") return !!LM;
   const tb = [[-9180 / 16, 0], [0, 6600 / 16]];
-  LM = L.map("lmap", {crs:L.CRS.Simple, minZoom:-1, maxZoom:6, zoomSnap:0.5, zoomDelta:1, maxBounds:[[-9180 / 16 - 60, -60], [60, 6600 / 16 + 60]], attributionControl:false, zoomControl:true});
+  LM = L.map("lmap", {crs:L.CRS.Simple, minZoom:-1, maxZoom:6, zoomSnap:0, zoomDelta:0.5, wheelPxPerZoomLevel:90, wheelDebounceTime:20, bounceAtZoomLimits:false, maxBounds:[[-9180 / 16 - 60, -60], [60, 6600 / 16 + 60]], attributionControl:false, zoomControl:true});
   const tlo = {tileSize:1024, minZoom:-2, maxZoom:6, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
   LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg", tlo); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg", tlo); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0;
     LM.zoomControl.setPosition("bottomright");
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
-  GPL.forEach((p, k) => L.marker(g2ll(p[2], p[3]), {icon:L.divIcon({className:"", html:`<div class="plc ${p[4]}${p[7] ? " ph" : ""}"></div>`, iconSize:[10, 10]}), keyboard:false}).on("click", () => openPlace(k)).addTo(LPlaces));
+  LPlaces.addTo(LM);
   TOWNS.forEach(t => L.marker(g2ll(t[1], t[2]), {icon:L.divIcon({className:"", html:`<div class="tl ${t[3]}">${t[0]}</div>`, iconSize:[0, 0]}), interactive:false, keyboard:false}).addTo(LTowns));
   const zc = () => { const z = Math.max(0, Math.round(LM.getZoom())); $("#lmap").className = $("#lmap").className.replace(/\bzl\d\b/g, "") + " zl" + Math.min(z, 4); };
-  LM.on("zoomend", () => { zc(); renderMap(); }); LM.on("moveend", renderInView);
+  LM.on("zoomend", () => { zc(); renderMap(); }); LM.on("moveend", () => { renderInView(); renderPlaces(); });
   const ch = st.ch, jj = JUMPS.find(j => j[0] === (ch <= 1 ? "KY" : ch === 2 ? "PG" : "VC"));
   LM.fitBounds(tb); if (jj) LM.setView(g2ll(jj[2], jj[3]), jj[4]); zc();
   $("#mapJump").innerHTML = `<button data-mj="all" class="pj all"><b>Whole map</b></button>` + JUMPS.map(j => `<button data-mj="${j[0]}" class="pj">${RPH[j[0]] ? `<img class="pcard" src="${thumb(oimg(RPH[j[0]]))}" alt="" loading="lazy">` : postcard(j[0])}<b>${j[1]}</b></button>`).join("");
@@ -3070,7 +3130,7 @@ const renderInView = () => { if (!LM) return; const b = LM.getBounds(), q = mapQ
   const pm = q.length > 2 ? GPL.map((p, k) => [p, k]).filter(x => x[0][0].toLowerCase().includes(q)).slice(0, 8) : [];
   $("#ivH").textContent = q ? `Matches for "${mapQ.trim()}" (${items.length + pm.length})` : items.length ? `In this part of the map (${items.length})` : "In this part of the map";
   $("#ivList").innerHTML = items.slice(0, 40).map(i => `<button class="ivr" data-pin="${i.id}"><i style="background:${st.done[i.id] ? "#9aa3a8" : col[i.t]}"></i><span>${i.n}<br><small>${placeOf(i).near || REGN[i.r]}</small></span>${i.dl && !st.done[i.id] ? `<span class="bd r">Ch ${i.dl} deadline</span>` : st.done[i.id] ? '<span class="bd g">Done</span>' : ""}</button>`).join("") + (items.length > 40 ? `<p class="note">Zoom in to see the other ${items.length - 40}.</p>` : "") + pm.map(x => `<button class="ivr" data-plc="${x[1]}"><i style="background:#fff;border:2px solid #1d2b36"></i><span>${x[0][0]}<br><small>${GPLN[x[0][4]]} · ${x[0][1] || "Leonida"}</small></span></button>`).join("") || (q ? '<p class="empty">Nothing matches. Check the layer chips are on.</p>' : '<p class="empty">No pins here with your filters. Zoom out or turn layers on.</p>'); };
-const openPlace = k => { const p = GPL[k]; if (!p) return; $("#pinSheet").innerHTML = `<div class="ps">${plPic(k) ? `<div class="psb big">${ppImg(k, "pscov")}<span>${p[0]}</span></div>` : ""}<button class="psx" data-pclose aria-label="Close">×</button><small>${GPLN[p[4]]} · place from the community map${plPic(k) ? " · in-game photo" : ""}</small><h3>${p[0]}</h3><p>${p[1] || "Leonida"}</p>${p[5] ? `<p><b>Real-life inspiration:</b> ${p[5]}</p>` : ""}${p[6] ? "" : '<p class="note">Fans aren\'t fully sure of this one yet.</p>'}<div class="acts"><a class="ab" href="${photoUrl(p[0])}" target="_blank" rel="noopener">See photos</a><a class="ab" href="${vidUrl(p[0])}" target="_blank" rel="noopener">Watch</a><button class="ab" data-mzoom="${k}">Zoom here</button></div><p class="note">Community placement, roughly where fans have matched it from trailers and screenshots.</p></div>`; $("#pinSheet").hidden = false; ppFill($("#pinSheet")); };
+const openPlace = k => { const p = GPL[k]; if (!p) return; $("#pinSheet").innerHTML = `<div class="ps">${plPic(k) ? `<div class="psb big">${ppImg(k, "pscov")}<span>${p[0]}</span></div>` : ""}<button class="psx" data-pclose aria-label="Close">×</button><small>${(PCM[placeCat(p)] || [0, GPLN[p[4]]])[1]} · place from the community map${plPic(k) ? " · in-game photo" : ""}</small><h3>${p[0]}</h3><p>${p[1] || "Leonida"}</p>${p[5] ? `<p><b>Real-life inspiration:</b> ${p[5]}</p>` : ""}${p[6] ? "" : '<p class="note">Fans aren\'t fully sure of this one yet.</p>'}<div class="acts"><a class="ab" href="${photoUrl(p[0])}" target="_blank" rel="noopener">See photos</a><a class="ab" href="${vidUrl(p[0])}" target="_blank" rel="noopener">Watch</a><button class="ab" data-mzoom="${k}">Zoom here</button></div><p class="note">Community placement, roughly where fans have matched it from trailers and screenshots.</p></div>`; $("#pinSheet").hidden = false; ppFill($("#pinSheet")); };
 
 const renderSecrets = () => {
   const f = F();
@@ -3278,9 +3338,12 @@ document.addEventListener("click", e => {
   const pn = e.target.closest("[data-pin]"); if (pn) { openPin(pn.dataset.pin); return; }
   const pd = e.target.closest("[data-pdone]"); if (pd) { const id = pd.dataset.pdone; st.done[id] = !st.done[id]; save(); renderMap(); openPin(id); sync(); return; }
   if (e.target.closest("[data-pclose]")) { $("#pinSheet").hidden = true; return; }
-  const mf = e.target.closest("[data-mf]"); if (mf) { const k = mf.dataset.mf; if (k === "open") { $("#pinSheet").hidden = true; renderMapFS(); $("#mapFS").hidden = false; return; } if (k === "close") { $("#mapFS").hidden = true; return; }
-    if (k === "reset") { mapF = {...MF_DEF}; mapWho = "all"; mapReg = "all"; mapUE = false; mapHideDone = false; mapDue = false; }
-    else if (k.startsWith("pre:")) { const v = k.slice(4); MTYPES.forEach(t => { mapF[t[0]] = v === "all" ? 1 : v === "shop" ? (["shop","car","style"].includes(t[0]) ? 1 : 0) : MF_DEF[t[0]]; }); }
+  const mf = e.target.closest("[data-mf]"); if (mf) { const k = mf.dataset.mf; if (k === "open") { $("#pinSheet").hidden = true; renderMapFS(); $("#mapFS").hidden = false; return; } if (k === "close") { $("#mapFS").hidden = true; return; } if (k === "fs") { mapFull(!document.body.classList.contains("mapfs")); return; }
+    if (k === "reset") { mapF = {...MF_DEF}; mapPC = {...PC_DEF}; mapWho = "all"; mapReg = "all"; mapUE = false; mapHideDone = false; mapDue = false; }
+    else if (k.startsWith("pre:")) { const v = k.slice(4); MTYPES.forEach(t => { mapF[t[0]] = v === "all" ? 1 : v === "shop" ? (["shop","car","style"].includes(t[0]) ? 1 : 0) : MF_DEF[t[0]]; }); if (v === "all") PCAT.forEach(c => { mapPC[c[0]] = 1; }); }
+    else if (k.startsWith("pc:")) { const c = k.slice(3); mapPC[c] = mapPC[c] ? 0 : 1; }
+    else if (k === "pcall" || k === "pcnone") PCAT.forEach(c => { mapPC[c[0]] = k === "pcall" ? 1 : 0; });
+    else if (k === "allon" || k === "alloff") { const v = k === "allon" ? 1 : 0; MTYPES.forEach(t => { mapF[t[0]] = v; }); PCAT.forEach(c => { mapPC[c[0]] = v; }); }
     else if (k.startsWith("who:")) mapWho = k.slice(4);
     else if (k.startsWith("reg:")) { mapReg = k.slice(4); if (LM) { const j = JUMPS.find(x => x[0] === mapReg); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); } }
     else if (k.startsWith("sty:")) { if (LM && mapStyle() !== k.slice(4)) { LBase[mapStyle()].remove(); st.mapStyle = k.slice(4); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0; } }
@@ -3297,7 +3360,7 @@ document.addEventListener("click", e => {
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],#expBtn,#bkMake,#bkCopy,#bkLoad,#rsAsk,#rsYes,#rsNo");
-  if (!b) return;
+  if (!b || b === document.body || b === document.documentElement) return;
   if (b.dataset.v) go(b.dataset.v, true);
   else if (b.dataset.go) go(b.dataset.go, true);
   else if (b.dataset.f) { st.fch = b.dataset.f === "all" ? "all" : +b.dataset.f; save(); renderFiltered(); window.scrollTo(0, 0); }

@@ -1,6 +1,14 @@
-# Handoff (3 Dec 2026, very late)
+# Handoff (4 Dec 2026)
 
 Where things stand, for the next Claude session. **Start with `docs/TAKEOVER-PLAN.md`**: it has the rules, the setup, the pipeline on one page and what to do next. This file is the history. **Design and picture work (real in-game hair pictures, Looks layout, coverage) is planned in `docs/PLAN.md`.**
+
+## Done: game-style map (4 Dec 2026, local session)
+- Emma: "Can you make the map zoom in properly like the game and icons for everything like airport, gun range etc and other markers that are useful. Make it so I can filter and unfiltered things properly and clearly".
+- **Zoom**: smooth fractional zoom (`zoomSnap:0`, `zoomDelta:0.5`, gentler wheel/pinch). The detailed community map (`mt/`) is now the default style. A **Full screen** button (`data-mf="fs"`, `body.mapfs`) fills the phone; Escape, Close or leaving `#map` exits.
+- **Place icons** (`PCAT`): gtadb places are sorted by `placeCat()` into airports, gun shops, hospitals, police, marinas, fire stations, gas stations, stations, hotels, shops & food, nature and landmarks. Each has a colour, a glyph from `MGL` and a `minZoom`, so the busy ones only appear when you zoom in (like the game's radar). `renderPlaces()` draws only what's in view, max 450. The five useful ones are on by default (`PC_DEF`); state is `st.mapf.pc`.
+- **Pin glyphs**: shop pins use `KGL` (Ammu-Nation, mods, Pay 'n' Spray, clothes, hair, tattoos…) and activity pins use `AGL` (gym, shooting range, racing, drones, golf…). Shooting ranges are activity pins: gtadb has none as places.
+- **Filtering**: a chip row under the search (Show all / Hide all, then one `.mtg` chip per pin type and place category, `aria-pressed`). The Filters sheet has a "Places on the map" section with All on / All off and an icon pin key.
+- **Bug fix**: the generic click handler matched `body[data-sub]`, so any tap with no handler (for example a map icon) jumped to Looks. It now ignores `document.body` and `<html>`.
 
 ## Done: batch 11, gun rows (3 Dec 2026, very late, local session)
 - Emma: "Yes, keep going" (a batch aimed at the guns still without pictures).
