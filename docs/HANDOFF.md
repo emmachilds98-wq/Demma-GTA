@@ -3,13 +3,13 @@
 ## Now (keep this section short and current; history is below)
 *Updated 4 Dec 2026.* Work is split into project threads: starter prompts in `docs/NEXT-SESSION-PROMPT.md`.
 - **Emma**: Chapter 2, Ultimate Edition, next mission "New Look". Plays passively and spares people.
-- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 16 (checked with `tools/check_live.py`).
+- **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main` up to batch 18 (checked with `tools/check_live.py`). More has a **Get the latest version** button (reloads with `?v=`; Pages caches pages for 10 minutes; there is no service worker).
 - **How to work**: open Code sessions in the Claude desktop app on `C:\Users\Emma\Downloads\Demma-GTA`. **/stills-batch** runs a picture batch (local sessions only: YouTube blocks cloud ones). **/go-live** commits, pushes and proves the deploy ran. Cloud sessions can do map, data and code work, then /go-live.
-- **Stills**: 419 unique stills on 173 items from 88 CC BY videos (457 registry entries). Packs `op/y0–y21.json`, `op/yt0–yt2.json`.
-- **Next capture names**: `ccgta19` / `gta-cc-frames-19.json`; next plan file `batch18-plan.json`.
+- **Stills**: 467 unique stills on 192 items from 95 CC BY videos (508 registry entries). Packs `op/y0–y23.json`, `op/yt0–yt3.json`. Gang operation cards (`go1`–`go39`) now show pictures too (`galBox` in `goCard`).
+- **Next capture names**: `ccgta20` / `gta-cc-frames-20.json`; next plan file `batch19-plan.json`.
 - **Ads**: the capture script's own `click()` on Skip is ignored by YouTube (untrusted event). Poll for the button's position and press it with a real click (browser `computer` left_click). Prefer short videos: long ones get a mid-roll ad on nearly every seek.
-- **Still without a picture**: gun rows `w1 w9 w11 w12 w29 w31 w32 w35 w37–w40` (Ammu-Nation videos so far only show the starter stock); finds `g5 g6 g7 g15 g17 g24`; cars `d10 d12 d16 d22`; most Looks (~380 of ~414 salon looks: Jason creative cuts, Lucia colours, makeup, nails; the CC BY salon videos found so far only show the starter menus); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
-- **Open**: Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
+- **Still without a picture**: gun rows `w9 w11 w12 w29 w31 w32 w35 w37–w40` (Ammu-Nation videos so far only show the starter stock); finds `g5 g6 g7 g15 g17 g24`; car `d12` (the '80 Impaler: only a How to Everything video found); most Looks (~380 of ~414 salon looks: Jason creative cuts, Lucia colours, makeup, nails; the CC BY salon videos found so far only show the starter menus); Ch 1–2 finds listed in `docs/TAKEOVER-PLAN.md` §6.
+- **Open**: Emma OK'd binning the old files in her Downloads (`gta-cc-frames.json`, `-2` to `-6`, `cc-test-0XJyw.jpg`, `ccgta.jpg`, `ccgta-CdYIk_8AEC8-*.jpg`; all used or tests) but Claude's delete was blocked by the permission check; she can delete them herself. Emma's hand-saved GTA Wiki pages, gta6database's reply, the weekly sweep offer (unanswered). Deploy actions use Node 20 (GitHub forces Node 24; still works). **On 4 Dec 2026 GitHub delivered push events up to ~16 minutes late** (and its API returned 502s), so deploys looked missing and late ones cancelled newer runs. `check_live.py --dispatch --wait` starts a deploy if none shows within a minute, follows whichever run for the commit survives, and checks the live files, so a stale late deploy is caught too.
 
 Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs/PLAN.md`. Everything below is history, newest first (batch 13 is at the very end).
 
@@ -37,6 +37,14 @@ Rules, setup and the full pipeline: `docs/TAKEOVER-PLAN.md`. Design plans: `docs
 - **Now**: long lists (Also open, Things to do near you, New secrets) show 6 then a "Show all N" button (`capList`, `NOWX`; deadline and Ultimate lists stay in full). Page 5,400 → 4,000 px at 420 px. The next-mission buttons stay on one line ("Mark done" sized to its text, "Then: …" ellipsised).
 - **More start page**: `sub-home` with grouped tiles (Playing / Checklists and lookups / This app). The More tab always opens it; an "All" chip leads back from a section. Sub pages now get their own hash (`#radio`, `#money`…), so a reload stays put; `radio` and `wiki` were added to `SUBS`/`SUBN` (reloading `#radio` used to fall back to Now).
 - Not done (offered, not picked): Looks compact header + 3-column grid (PLAN.md Phase 3); an undo bar after ticking. The thumb packs themselves are 0.8–2.4 MB each; smaller packs would need `build_stills.py` changes.
+
+## Done: batch 18, refresh button (4 Dec 2026, local session, pictures thread)
+- Emma: pictures thread list, plus "do hairstyles and other things", "make a refresh button for me to use to pull new versions". Captured 637 frames into `ccgta19` (plans `batches/batch18-plan.json`, `18b`, `18c`), sent to `receiver.py` in 7 chunks.
+- New finds `g35` Mercenary LMG 6 (yellow SCOOP container, Port Vice City, Ch 3; JoeyRahmz) and `g36` San4San K17 (Sound4Sound Studio storeroom, Ch 3; JayWayyPlays; linked from gang op 17). The batch 17 "Samasan M7" was the San4San K17 misread; its picture is also on gun row `w1`.
+- Cars: `d10` ('90 Elegy: AlphaWandar stock car, EverythingGaming Drift Elegy, DPJ Pixel Elegy), `d16` (Lucia's Kamacho, LunarGaming getaway-cars video), `v6` Drift Elegy (+4, map of Wheeler Motorsport), `v17` (+4 Randy cars), `v25` (+3 Pixel Elegy).
+- Gang operations: map and safe pictures for 14 operations from LunarGaming's safe-codes video (`_bM4rxLlmp8`), not the keypad screens.
+- Hairstyles: new CC BY finds only repeat the starter menus (How to Everything `Ojbi8P2Ir20` shows the 9 Jason cuts, all already pictured). `w0qTrXQVBW0` (How to Everything outfits) is a screen recording of a guide site: skip. gtadb has no looks; GTA 6 Wiki has salon locations only. Still no allowed source for creative cuts, colours, makeup or nails.
+- More → **Get the latest version** button with the copy's date (`document.lastModified`).
 
 ## Done: map pin groups, foldable icon row (4 Dec 2026, local session)
 - Emma: "continue on the demma gta repo upgrades from last time" (cluster pins at the starting zoom, collapsible filter bar on phones, Elegy/Impaler/Kamacho pictures).
