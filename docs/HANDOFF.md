@@ -18,7 +18,7 @@
 
 ## 2. State (5 Dec 2026, 18:50 UTC)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: there a green Pages run is the proof ("deploy succeeded, live files not checked from the cloud").
-- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 4 map layers (74 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
+- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 8 map layers (194 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
 - **Pictures**: finds, secrets and encounters 143 of 367 have one; salon looks 35 of 414. Guns, cars and shops: recount with `node tools/coverage.js --md docs/COVERAGE.md` (the checked-in file is older: guns 37/75, cars 25/182, shops 75/170).
 - **Already in the app** (don't rebuild): chapter bar with All and 1–5 that never touches progress; all-chapter search with chapter labels, aliases (`ALIAS`) and a My chapter filter; Back button stays in the app (`pushState`); search in the address (`#q=`); More reopens the last More page; Collect tools have their own addresses; map Filters badge counts every non-default setting; "Near here"; notes and own pins on every item; backup code; Move pin (`st.mv`).
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted from github.com (Emma said yes; cloud can't delete branches).
@@ -65,6 +65,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 19:45 UTC: collectible sets as map layers (lane 2)
+- Emma (18:49): "learn from other wikis and videos more things to put on the map ... display it in our way". New layers, linked to their Collect rows: `ws` WAiNK sculptures (23, 22 exact: Field Guide sculpture pins within 12 m), `md` meditation spots (11, 8 exact), `lw` luxury watches (42, dashed, one map), `kt` Kenton's treasures (44, dashed 25 m, one map; the Field Guide only marks dive sites). Count clashes in CONFLICTS. Lane 1's renderer shows them with no UI change (colours in `LYC`).
+- Next on the ranked list (`docs/GAPS.md`): free weapon pickups and SCOOP containers (dashed), hunting and fishing zones, then a wiki/video sweep for new map content.
+
 ### 5 Dec 2026, 19:20 UTC: Criminal Profile help and who's who (content thread)
 - Emma (18:47): "Make sure criminal profile explanations and help are somewhere in the app and tips on other characters info".
 - Two new `TIPS` groups in `data/info.js`, shown on More → Tips and found by search; no `index.html` change. **Criminal Profile** (12 cards): what it is, where to see it, the five ratings, what keeps it clean or drags it down, recovery, the cracked-icon warning, partner effect, Focus, good deeds (unconfirmed), best ending, saving. Sources: GTABase, AltChar, NoobFeed, VGC, allthings.how (it calls tier 2 "Aggressive"; the rest say Hardened, kept Hardened). **Who's who** (23 cards): role, what they do for you and first chapter (in the title) for Brian to Arlo; roles from GTABase's list, chapters and tips from our own M/SIDE/EARN/AVOID/ENDS data. No plot turns.

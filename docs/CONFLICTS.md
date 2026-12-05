@@ -111,6 +111,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-05 | Gun Nut SMS-01 (`uv117`) | Ours: a gun collector's house near Key Lento. Open GTA 6 Map has three Gun Nut points: Key Lento (-2772, -6494), north Key Lento (-2225, -5392) and Ambrosia (-3256, 4084); the Field Guide has none within 50 m. | **Open**, no pin. |
 | 2026-12-05 | Midlife Crisis VF5 (`uv51`, `r13`) | Open GTA 6 Map: a van with rear doors at (-4399, 5560), 2.4 km from our dashed `r13` ring. `r13` is already disputed (see above). | **Open**, `r13` unchanged. |
 | 2026-12-05 | Laundromat wall safe 62412 (`CODES`) | Our Codes list: abandoned laundry, north-west Belville. GTA VI Field Guide: an abandoned laundromat area pin in Ambrosia (-3085, 4194). | **Open**, not on the codes layer. |
+| 2026-12-05 | Collectible set counts (`c11`, `c12`, `c13`) | Our rows: 34 luxury watches, 41 Kenton's treasures, 18 meditations for the trophy. Open GTA 6 Map: 42 watch spots, 44 treasure spots (some look doubled), 11 meditation spots. | **Open**: layers show every fan-map spot as a dashed ring (meditation mostly exact); counts on the cards unchanged. |
 
 ## Paranoid prepper's bunker (`r65`): where is it? (open, 5 Dec 2026)
 - gtascoop.com random-encounters guide: Ambrosia ("doomsday prepper's bunker").
