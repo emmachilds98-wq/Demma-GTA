@@ -712,6 +712,18 @@
    "channel": "https://www.youtube.com/@GRAVEGAMING",
    "title": "GTA 6's Strangest Secret Gives a Permanent Boost",
    "licence_checked": "2026-12-05"
+  },
+  "vtdRm_xxV6w": {
+   "creator": "cxstiillo",
+   "channel": "https://www.youtube.com/@cxstiillo",
+   "title": "This Is What a Nike Store Looks Like in GTA VI",
+   "licence_checked": "2026-12-05"
+  },
+  "msob5VusYMo": {
+   "creator": "cxstiillo",
+   "channel": "https://www.youtube.com/@cxstiillo",
+   "title": "EVERY SNEAKER You Can BUY in GTA 6",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -4818,6 +4830,42 @@
    "video": "66_pjLjTsyI",
    "t": 393,
    "caption": "Pick-up prompt for the Hellspawn Comshot 12 afterwards"
+  },
+  {
+   "item": "ks20",
+   "video": "vtdRm_xxV6w",
+   "t": 243,
+   "caption": "The Eris store entrance (cropped)"
+  },
+  {
+   "item": "ks20",
+   "video": "vtdRm_xxV6w",
+   "t": 129,
+   "caption": "Inside the Eris store (cropped)"
+  },
+  {
+   "item": "ks20",
+   "video": "vtdRm_xxV6w",
+   "t": 189,
+   "caption": "Eris store displays (cropped)"
+  },
+  {
+   "item": "ks68",
+   "video": "msob5VusYMo",
+   "t": 115,
+   "caption": "Walking into Flip Flop House (cropped)"
+  },
+  {
+   "item": "ks68",
+   "video": "msob5VusYMo",
+   "t": 155,
+   "caption": "Sandals and sliders on the wall at Flip Flop House (cropped)"
+  },
+  {
+   "item": "ks68",
+   "video": "msob5VusYMo",
+   "t": 135,
+   "caption": "Flip Flop House buy menu, Spanish game text (cropped)"
   }
  ]
 }
