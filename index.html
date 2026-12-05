@@ -2790,17 +2790,18 @@ const openATM = (a, ai) => { $("#pinSheet").innerHTML = `<div class="ps"><button
 /* Extra map layers (LAYERS in data/map.js, map/content lane, 5 Dec 2026). Off by default, chips labelled with their chapter.
    A route (order 1) gets numbered markers and its own stop ticks in st.route[k], never in st.done, so "Reset route" can't touch real progress. */
 const LYC = {kl:"#b04ad8", vp:"#f08c1a"};
-let LLY = null;
+let LLY = null, LYR = null; /* 5 Dec 2026 (Emma: loading got slow): ~4,900 layer spots as DOM markers took seconds on a phone, so plain spots and their rings draw on one canvas; numbered route stops stay as markers */
 const LYS = () => typeof LAYERS === "undefined" ? [] : Object.keys(LAYERS);
 const LYHOW = {landmark:"gtadb landmark", twosrc:"two maps agree", still:"seen in a video still", overlay:"in-game map overlay", fanmap:"one fan map, not checked in the game"};
 const lyNum = (l, i) => { const t = l.pts[i][3], m = /^(\d+)/.exec(t); return m ? m[1] : t[0]; };
 const lyRt = k => (st.route || {})[k] || [];
-const drawLY = () => { if (LLY) { LLY.remove(); LLY = null; } if (!LM || mapOff) return; const on = LYS().filter(k => mapL[k]); if (!on.length) return; LLY = L.layerGroup().addTo(LM);
+const drawLY = () => { if (LLY) { LLY.remove(); LLY = null; } document.body.dataset.lyn = 0; if (!LM || mapOff) return; const on = LYS().filter(k => mapL[k]); if (!on.length) return; LLY = L.layerGroup().addTo(LM); if (!LYR) LYR = L.canvas({padding:.3, tolerance:4}); let n = 0;
   on.forEach(k => { const l = LAYERS[k], c = LYC[k] || "#7a5cff", rt = lyRt(k);
     if (l.order) L.polyline(l.pts.map(q => g2ll(q[0], q[1])), {color:c, weight:2, opacity:.5, dashArray:"6 6", interactive:false}).addTo(LLY);
     l.pts.forEach((q, i) => { const ll = g2ll(q[0], q[1]), dn = l.order && rt.includes(i);
-      if (q[2]) L.circle(ll, {radius:q[2] / 16, weight:1, dashArray:"4 4", color:c, fillOpacity:.12, interactive:false}).addTo(LLY);
-      L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd${dn ? " dn" : ""}" style="--c:${c}">${l.order ? (dn ? "✓" : lyNum(l, i)) : ""}</div>`, iconSize:[22, 22]}), keyboard:false, title:q[3], riseOnHover:true}).on("click", () => openLY(k, i)).addTo(LLY); }); }); };
+      if (q[2]) L.circle(ll, {radius:q[2] / 16, weight:1, dashArray:"4 4", color:c, fillOpacity:.12, interactive:false, renderer:LYR}).addTo(LLY);
+      n++; if (!l.order) { L.circleMarker(ll, {renderer:LYR, radius:9, weight:2, color:"#fff", fillColor:c, fillOpacity:1}).on("click", () => openLY(k, i)).addTo(LLY); return; }
+      L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd${dn ? " dn" : ""}" style="--c:${c}">${dn ? "✓" : lyNum(l, i)}</div>`, iconSize:[22, 22]}), keyboard:false, title:q[3], riseOnHover:true}).on("click", () => openLY(k, i)).addTo(LLY); }); }); document.body.dataset.lyn = n; };
 const openLY = (k, i) => { const l = LAYERS[k], q = l.pts[i], its = l.items || [], lyOwn = q[6] ? [q[6]] : its.filter(id => { const n = String(nameOf(id) || "").replace(/<[^>]*>/g, "").toLowerCase(); if (n.length > 3 && String(q[3]).toLowerCase().includes(n)) return true; const m = n.match(/^([^:]+?)s?: (.+)$/), tx = (q[3] + " " + q[4]).toLowerCase(); if (!m) return false; /* "Magazines: Port Gellhorn" / "Book swaps: Keys and Capri": same kind of spot, and one of its places named in the spot */ const sw = /^book swap/.test(m[1]); return sw === /^book swap/i.test(q[3]) && m[2].split(/,| and /).map(x => x.trim()).some(x => x.length > 3 && tx.includes(x)); }), /* 5 Dec 2026: a spot names its own item; otherwise a long list of linked items is one compact line, not a wall of buttons */ c = LYC[k] || "#7a5cff", rt = lyRt(k), nx = l.order ? l.pts.findIndex((_, j) => !rt.includes(j)) : -1, ll = g2ll(q[0], q[1]);
   $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${c}">${l.name} · Ch ${l.ch} ${l.order ? "" : ` · spot ${i + 1} of ${l.pts.length}`}</small><h3>${q[3]}</h3><p>${q[4]}</p>`
     + (l.order ? `<p class="note"><b>${rt.length} of ${l.pts.length} stops done</b>${nx >= 0 ? `; next: ${l.pts[nx][3]}` : ""}. ${l.about}</p>` : `<p class="note">${l.about}</p>`)
@@ -3127,7 +3128,7 @@ const renderSecrets = () => {
 };
 const renderFiltered = () => {
   $$("#chbar button").forEach(b => { b.classList.toggle("on", b.dataset.f == st.fch); b.classList.toggle("cur", +b.dataset.f === st.ch); b.setAttribute("aria-selected", b.dataset.f == st.fch); });
-  renderMissions(); renderCollect(); renderMoney(); renderAvoid(); renderCodes(); renderTrophies(); renderSecrets(); renderEnc(); if ($("#mapSvg")) renderMap(); renderPlay(); renderRadio(); renderWiki(); renderCrime(); renderChal(); renderCheats(); sync();
+  renderMissions(); renderCollect(); renderSecrets(); renderEnc(); if ($("#mapSvg")) renderMap(); subLazy(); sync();
 };
 
 /* dynamic state */
@@ -3225,7 +3226,10 @@ let moreLast = "";
 const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = snaps();
   el.innerHTML = a.length ? a.map((c, i) => { let n = 0, ch = ""; try { const o = JSON.parse(c.s); n = Object.keys(o.done || {}).filter(k => o.done[k]).length; ch = o.ch ? ` · Ch ${o.ch}` : ""; } catch (e) {}
     return `<div class="row bkc"><span><b>${new Date(c.at).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}</b><br><small>${c.why} · ${n} ticks${ch}</small></span><button type="button" class="btn ghost" data-bkcopy="${i}">Restore</button></div>`; }).join("") : `<p class="note">None yet.</p>`; };
-const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "backup") { bkCopies(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
+/* REVIEW-2 item 7 (Emma, 5 Dec 2026: loading got slow): More pages are drawn when first opened, not all at start; a chapter change marks them to draw again */
+const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats()}, SUBD = new Set();
+const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset.view === "more" && st.sub === k) SUBR[k](); else SUBD.add(k); });
+const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { bkCopies(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); const act = v === "more" && st.sub === "secrets" ? "secrets" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = st.sub === "secrets" || st.sub === "home"; };
 let mapFrom = null;
 const NAVL = {now:"Now", missions:"Missions", res:"results"};
