@@ -1210,7 +1210,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .gal{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.gal[hidden]{display:none}.gth{flex:none;width:96px;height:64px;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);cursor:pointer}.gth img{width:100%;height:100%;object-fit:cover;display:block}.gth.off{border-color:#ff8a3d}.lboff{align-self:center;color:#ffd2e6;font-size:14px}
 .nowban{margin:-18px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;height:150px;overflow:hidden;position:relative}.nowban img{width:100%;height:100%;object-fit:cover;display:block}.nowban::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 70%)}.nowban+.nowhd{position:relative;margin-top:-46px}:root[data-style=classic] .nowban{display:none}:root[data-style=classic] .nowban+.nowhd{margin-top:0}
 .phb{cursor:pointer}
-#lightbox{position:fixed;inset:0;z-index:40;background:#0b0618ee;display:grid;place-items:center;padding:16px}#lightbox[hidden]{display:none}.lbin{max-width:960px;width:100%;display:grid;gap:10px}.lbin img{width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#000}.lbbar{display:flex;justify-content:space-between;gap:10px;color:#fbefff}.lbbtn{display:flex;flex-wrap:wrap;gap:8px}.lbbtn .ab{background:#2f1c58;color:#fbefff;border-color:#4d3585}.lbbtn .ab.pri{background:linear-gradient(90deg,#ff2e88,#ff6a3d);border-color:transparent}
+#lightbox{position:fixed;inset:0;z-index:40;background:#0b0618ee;display:grid;place-items:center;padding:16px}#lightbox[hidden]{display:none}.lbin{max-width:960px;width:100%;display:grid;gap:10px}.lbin img{width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#000}
+@media(max-width:600px){html:not(#z) #lightbox{padding:8px;background:#07040ff7}.lbin img{max-height:78vh;border-radius:8px}}
+.cart.pic[data-gview]{cursor:zoom-in}.lbbar{display:flex;justify-content:space-between;gap:10px;color:#fbefff}.lbbtn{display:flex;flex-wrap:wrap;gap:8px}.lbbtn .ab{background:#2f1c58;color:#fbefff;border-color:#4d3585}.lbbtn .ab.pri{background:linear-gradient(90deg,#ff2e88,#ff6a3d);border-color:transparent}
 
 @media(max-width:560px){:root:not([data-style=classic]):not([data-style=vice]) .brand{font-size:28px}:root:not([data-style=classic]):not([data-style=vice]) .brand .bw2{display:none}}
 /* ===== Clean "database" theme (default): near-black, purple-pink gradient, cyan links, condensed caps ===== */
@@ -2664,6 +2666,12 @@ const nrm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replac
 const phMatch = (fname, names) => { const base = fname.replace(/\.[a-z0-9]+$/i, ""), f = nrm(base.replace(/[\s_-]*\(?\d{1,2}\)?$/, "")); const byId = names.find(x => nrm(x[0]) === f.split(" ")[0] && /\d/.test(x[0])); if (byId) return byId[0]; let best = null; for (const [id, n] of names) { const k = nrm(n); if (k.length < 4) continue; if ((f.includes(k) || (f.length >= 5 && k.includes(f))) && (!best || k.length > best[1])) best = [id, k.length]; } return best ? best[0] : null; };
 const phImport = async files => { const names = phNames(); let ok = 0; const miss = []; for (const f of files) { if (!/^image\//.test(f.type)) continue; const id = phMatch(f.name, names); if (id && await phPut(id, f)) ok++; else miss.push(f.name); } await phLoad(); $("#phRes").innerHTML = `Attached ${ok} photo${ok === 1 ? "" : "s"}.` + (miss.length ? ` Couldn't match ${miss.length}: ${miss.slice(0, 8).map(x => x.replace(/[<>&"]/g, "")).join(", ")}${miss.length > 8 ? "…" : ""}. Rename them to the item's name, or use Add photo on the item's card.` : ""); };
 const lbOpen = (id, i) => { const l = picsOf(id); if (!l.length) return; i = (i + l.length) % l.length; const x = l[i]; $("#lightbox").innerHTML = `<div class="lbin"><img src="${x.url}" alt="${lbTitle(id, x).replace(/"/g, "")}"><div class="lbbar"><b>${lbTitle(id, x)}</b><span>${i + 1} of ${l.length}</span></div><div class="lbbtn">${l.length > 1 ? `<button class="ab" data-lb="${id}" data-li="${i - 1}">Previous</button><button class="ab" data-lb="${id}" data-li="${i + 1}">Next</button>` : ""}${x.off ? (x.off === 2 ? '<span class="lboff">My screenshot</span>' : (x.url.includes("#op:yt-") ? `<span class="lboff">Video still: ${CCV[x.url.split("#op:")[1]] || ""} (CC BY)</span>` : x.url.includes("gw-") ? '<span class="lboff">Picture: GTA 6 Wiki</span>' : x.url.includes("gd-") ? '<span class="lboff">Photo: gtadb.org community map</span>' : '<span class="lboff">Official image, Rockstar Games</span>')) : `<button class="ab" data-lbdel="${x.k}" data-lbid="${id}">Delete</button>`}<button class="ab pri" data-lbx>Close</button></div></div>`; $("#lightbox").hidden = false; };
+{ let sx = 0, sy = 0; const lb = $("#lightbox");
+  lb.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, {passive:true});
+  lb.addEventListener("touchend", e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { const b = lb.querySelectorAll("[data-lb]")[dx < 0 ? 1 : 0]; if (b) b.click(); }
+    else if (dy > 70 && Math.abs(dy) > Math.abs(dx)) lb.hidden = true; });
+  lb.addEventListener("click", e => { if (e.target.matches(".lbin img")) lb.hidden = true; }); }
 const toast = t => { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); };
 
 
@@ -3324,11 +3332,12 @@ var ICONKEY = {g3:"yt-6iQfBSSlB4I-0003", g10:"yt-76yrY49H9Hs-0003", g27:"yt-z7OR
 var ICONSKIP = new Set(["g8","g9","g11","g17","g18","g20","g21","g26","g32","v6","c2"]);
 var iconPic = (...ids) => { for (const id of ids) { if (!id || ICONSKIP.has(id)) continue; const p = picsOf(id).filter(x => !/^map[\s:]/i.test(x.cap || "")); if (!p.length) continue;
   const own = p.filter(x => x.off !== 1), k = ICONKEY[id], pick = own.length ? own[own.length - 1] : (k && p.find(x => x.url.endsWith(":" + k) || x.url.endsWith("/" + k + ".jpg"))) || p[p.length - 1];
+  iconPic.src = [id, p === picsOf(id) ? picsOf(id).indexOf(pick) : picsOf(id).findIndex(x => x.url === pick.url)];
   return pick.off ? thumb(pick.url) : pick.url; } return ""; };
 var colArt = c => {
   const mg = /^m[jl]\d+$/.test(c[0]) && MAGS.find(x => x[0] === c[0]), wd = c[1] === "g" && WDB.find(x => x[10] === c[0]), vd = c[1] === "v" && VDB.find(x => x[9] === c[0]);
   const u = iconPic(c[0], mg && mg.look, wd && wd[0], vd && vd[0]);
-  if (u) return `<span class="cart pic"><img loading="lazy" src="${u}" alt=""></span>`;
+  if (u) return `<span class="cart pic" data-gview="${iconPic.src[0]}" data-gi="${Math.max(0, iconPic.src[1])}" role="button" aria-label="See the picture big"><img loading="lazy" src="${u}" alt=""></span>`;
   if (/^m[jl]\d+$/.test(c[0])) { const m = MAGS.find(x => x[0] === c[0]), L = m && LKBY[m.look]; return L ? `<span class="cart lka">${lookArt(L)}</span>` : ""; }
   let k = "", box = SIL;
   if (c[1] === "g") { const w = WDB.find(x => x[10] === c[0]); k = w ? w[2] : /shotgun|comshot|moreland/i.test(c[2]) ? "shotgun" : /LMG/.test(c[2]) ? "lmg" : /bat\b/i.test(c[2]) ? "knife" : /W-22|FF-50|Akulus|Kalinga/i.test(c[2]) ? "rifle" : /Mustang|\.38|revolver/i.test(c[2]) ? "revolver" : "pistol"; }
