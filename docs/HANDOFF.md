@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 00:05 UTC (6 Dec): background and how-to for thin collectible sets (lane 2)
+- Emma (23:33): "Add more info for quests like cocaine flamingo and other things we don't have much in the guide for in the way of background and walkthrough". First five rewritten from two or more guides each (PowerPyx/GTABase via completegta6, Lootmapped, gtavitips, gta6guides.cc, IGN, GameSpot, gta6bugs, Eurogamer, consolyte, totalgta, gta6wikidb, iplaygta6, bo3): `c9` WAiNK scans (108 in five sets, extras), `c10` Cocaine Flamingos (which beaks count, 50 = cheat, 100 for 100%), `c11` Kenton's treasures (how diving and selling work), `c12` luxury watches, `c14` arcade machines. Next: the other thin rows (cards, murals, stunts, meditation, book swaps) and thin side quests.
+
 ### 5 Dec 2026, 23:50 UTC: clearer layer pins (lane 2)
 - Emma (23:30): "Separate special items from garages. How else can you make the map pins clearer and better info for the user. Review all". Pin data side: 2,663 layer spots that had no note, or the same generic label as 5+ others ("Cocaine Flamingo", "Yellow Loot Box"), now carry Open GTA 6 Map's own description of that spot (CC BY 4.0, credited; matched within 2 m and on the name; UK spelling; capped ~220 characters). 74 names cut at 40 characters restored in full, old names recorded in `tools/inventory.json` moved/why (ticks are by index, so unaffected). `data/map.js` 593 → 716 KB; `#map` still loads in 2.3 s at 4x CPU after lane 1's canvas fix.
 - For lane 1 (UI): the split of "Items & garages" (`MTYPES` `col`) into special items and garages; COL type `p` already marks garages.
