@@ -22,7 +22,7 @@ YouTube (built-in browser pane in the Claude desktop app)
             └─ Claude reads it from the connected Downloads folder (device_stage_files)
                  └─ unpack_frames.py → frames/*.jpg + contact sheets
                       └─ look at the sheets, pick frames → stills.json
-                           └─ build_stills.py → op/y*.json packs + index.html wiring + credits
+                           └─ build_stills.py → op/y*.json packs + data/stills.js + credits in index.html
 ```
 
 Why this shape:
@@ -90,7 +90,7 @@ It only needs frame files for new stills; existing ones are reused from the pack
 
 On Windows, run the scripts with `python -I -X utf8 …`: without `-X utf8` Python reads `stills.json` in the local code page and mangles characters such as en dashes in titles. With `-I`, Pillow must be installed into Python itself, not with `pip install --user`. It rewrites:
 - `op/y0.json, y1.json …` (full 1280 px) and `op/yt0.json …` (400 px thumbs), each under about 2.5 MB;
-- the block between `/* STILLS:START */` and `/* STILLS:END */` in `index.html` (don't hand-edit it);
+- `data/stills.js` (don't hand-edit it; index.html applies it on the "video stills: data/stills.js" line);
 - the credits paragraph between `<!-- STILLS-CREDITS:START -->` and `<!-- STILLS-CREDITS:END -->`.
 
 ### 6. Check, then publish

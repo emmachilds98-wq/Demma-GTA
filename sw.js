@@ -1,9 +1,11 @@
 /* Offline cache for the guide (REVIEW.md item 2).
-   The page itself: network first, so a new version shows as soon as there is signal; the saved copy when offline.
+   The page and its data files (data/*.js): network first, so a new version shows as soon as there is signal; the saved copy when offline.
+   The data files go with the page, so the page never runs with an older copy of its data.
    Everything else (map, fonts, pictures, tiles): the saved copy at once, refreshed in the background.
    More > "Check for update" still clears all of this and reloads. */
 const CACHE = "leonida-v1";
-const CORE = ["./", "index.html", "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
+const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "wiki", "stills"].map(n => "data/" + n + ".js");
+const CORE = ["./", "index.html", ...DATA, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())); });
@@ -12,9 +14,11 @@ self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
   const page = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
-  if (page) {
-    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put("index.html", c)); } return res; })
-      .catch(() => caches.match("index.html")));
+  const data = /\/data\/[\w-]+\.js$/.exec(u.pathname);
+  if (page || data) {
+    const key = page ? "index.html" : "data/" + data[0].split("/").pop();
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(key, c)); } return res; })
+      .catch(() => caches.match(key)));
     return;
   }
   e.respondWith(caches.open(CACHE).then(ca => ca.match(r, {ignoreSearch: true}).then(hit => {
