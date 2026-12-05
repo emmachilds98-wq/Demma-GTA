@@ -112,7 +112,7 @@ const srv = http.createServer((q, r) => {
   await p.evaluate(() => { location.hash = "map"; }); await settle(1500);
   const tiles = await p.evaluate(() => [...document.querySelectorAll(".leaflet-tile")].filter(t => t.complete && t.naturalWidth > 0).length);
   if (!tiles) fails.push("[map] no map tiles drew");
-  const pins = await p.evaluate(() => document.querySelectorAll(".leaflet-marker-icon, .leaflet-interactive").length);
+  const pins = await p.evaluate(() => document.querySelectorAll(".leaflet-marker-icon, .leaflet-interactive").length + Math.max(0, (+document.body.dataset.lyn || 0) - document.querySelectorAll(".lyd").length)); // layer spots draw on a canvas (5 Dec 2026)
   if (!pins) fails.push("[map] no pins drew");
 
   // UX-TEST P1 checks (5 Dec 2026): Back stays in the app, search finds catalogues, tabs and the map return you to where you were

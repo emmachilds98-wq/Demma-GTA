@@ -86,11 +86,11 @@ const srv = http.createServer((q, r) => {
   if (await p.evaluate(() => typeof LAYERS !== "undefined" && LAYERS.vp)) {
     const doneBefore = JSON.stringify((await state()).done);
     await mf("open"); await mf("reset");
-    t(await p.evaluate(() => LAYERS && document.querySelectorAll(".lyd").length === Object.values(LAYERS).reduce((a, l) => a + l.pts.length, 0)), "layers: all on at Defaults");
+    t(await p.evaluate(() => LAYERS && +document.body.dataset.lyn === Object.values(LAYERS).reduce((a, l) => a + l.pts.length, 0)), "layers: all on at Defaults");
     for (const k of await p.evaluate(() => Object.keys(LAYERS))) if (k !== "vp") await mf("ly:" + k);
     t(await p.evaluate(() => /Vice City portal route · Ch 3/.test(document.querySelector('#mapFS [data-mf="ly:vp"]').textContent)), "layers: portal chip says Ch 3");
     bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = await p.evaluate(() => Object.keys(LAYERS).length - 1);
-    t(bd.n === nl && await p.evaluate(n => document.querySelectorAll(".lyd").length === n, nv), "layers: others off, portal shows every stop, badge counts the ones off", `${bd.n}, ${nv}`);
+    t(bd.n === nl && await p.evaluate(n => +document.body.dataset.lyn === n, nv), "layers: others off, portal shows every stop, badge counts the ones off", `${bd.n}, ${nv}`);
     await mf("close"); await p.evaluate(() => document.querySelectorAll(".lyd")[1].click()); await wait(200);
     t(await p.evaluate(() => /portal route/i.test(document.querySelector("#pinSheet").innerText) && !!document.querySelector("[data-lytick]")), "layers: tapping stop 2 opens its card");
     await p.evaluate(() => document.querySelector("[data-lytick]").click()); await wait(150);
@@ -98,7 +98,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { const b = document.querySelector("[data-lyreset]"); b.click(); b.click(); }); await wait(150);
     const s3 = await state(); t(!(s3.route || {}).vp && JSON.stringify(s3.done) === doneBefore, "layers: Reset route clears the stops and leaves ticks alone");
     await p.evaluate(() => document.querySelector("[data-pclose]").click());
-    await mf("open"); await mf("alloff"); t(await p.evaluate(() => document.querySelectorAll(".lyd").length === 0), "layers: Clear all turns them off");
+    await mf("open"); await mf("alloff"); t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll(".lyd").length), "layers: Clear all turns them off");
     await mf("reset"); await mf("close"); }
 
   // filter sheet: folding parts, open state kept as a display setting only
