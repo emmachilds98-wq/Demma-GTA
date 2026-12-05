@@ -396,10 +396,10 @@
   "date": "2026-12-04"
  },
  "e4": {
-  "src": "gtadb landmark \"Corsair Key, Mariana County\" (L1825); the toilet poster is on Corsair Key; matched from the coordinates, 4 Dec 2026 tidy",
-  "how": "landmark",
-  "err_m": 0,
-  "date": "2026-12-04"
+  "src": "Open GTA 6 Map \"Easter Egg: QR Code (NoFlushers)\" and GTA VI Field Guide \"Scan the bathroom poster\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
  },
  "e14": {
   "src": "gtadb landmark \"Beacon Circle Park, Capri\" (L1606); matched from the coordinates, 4 Dec 2026 tidy",
@@ -1935,6 +1935,72 @@
   "src": "Open GTA 6 Map Festive Poodle and GTA VI Field Guide Christmas House Festive Poodle, 18 m apart",
   "how": "twosrc",
   "err_m": 18,
+  "date": "2026-12-05"
+ },
+ "e91": {
+  "src": "Open GTA 6 Map \"Fairy Lane\" and GTA VI Field Guide \"Fairy Lane\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "v48": {
+  "src": "Open GTA 6 Map \"Declasse Ghosts Exposed Parkland\" and GTA VI Field Guide \"Halloween House (ghost hunters' wagon)\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e26": {
+  "src": "Open GTA 6 Map \"Spaceship Sighting\" and GTA VI Field Guide \"Spaceship House\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e31": {
+  "src": "Open GTA 6 Map \"Monument of Leonidan Supremacy\" and GTA VI Field Guide \"beeping horse monument\" agree",
+  "how": "twosrc",
+  "err_m": 27,
+  "date": "2026-12-05"
+ },
+ "v42": {
+  "src": "Open GTA 6 Map \"Anti Sugar Residence\" and GTA VI Field Guide \"Anti Sugar Residence\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e6": {
+  "src": "Open GTA 6 Map \"IAA's Friends of Freedom\" and GTA VI Field Guide \"President's two bunkers: first bunker\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e45": {
+  "src": "Open GTA 6 Map \"Killer Clown (elevator)\" and GTA VI Field Guide \"balloon-filled elevator at the Haymarket\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e69": {
+  "src": "Open GTA 6 Map \"Merman Encounter\" and GTA VI Field Guide \"merman's beach photoshoot\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e46": {
+  "src": "Open GTA 6 Map \"Tutsi the Cow\" and GTA VI Field Guide \"Tootsie the show cow\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e34": {
+  "src": "Open GTA 6 Map \"Super Mario Block\" and GTA VI Field Guide \"Headbutt a floating block for J and L caps\" agree",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "e92": {
+  "src": "Open GTA 6 Map \"Frontier Adventure Golf (mini golf)\" and GTA VI Field Guide \"tiny Arthur Morgan riding a chihuahua\" agree",
+  "how": "twosrc",
+  "err_m": 10,
   "date": "2026-12-05"
  }
 }
