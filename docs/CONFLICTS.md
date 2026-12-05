@@ -4,6 +4,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-05 | Grill and piercing counts and prices (Your look → Grills, Piercings) | Gold Window Frame grill: six guides $4,000; gta6-japan saw $3,600 on Lucia's menu and paid $4,000. Jason's piercings: HowToVideoGame and GTA Playbook 13 with matching prices; Viced lists 11. | **Open**, minor: app uses $4,000 and 13. Lucia rows with no second source say "one source". |
 | 2026-12-05 | Vapid Caracara 4x4 (`d138`) register cost | Rock Paper Shotgun: $18,500. SPACE4GAMES (own WAiNK scans): $5,550. | **Settled** (two to one): howtovideogame's WAiNK scans also read $18,500. |
 | 2026-12-05 | Suppressor effects on the Laird 350 (`w27`) | allthings.how (Laird Modify screen): Aftermath +0.2 acc −0.3 hand −0.3 range, Deever Tech +0.4/−0.4/−0.5. Retrobroker and heistatlas (Mediator): the other way round. | **Open**. Gun builder keeps one effect per part (the Mediator's, two guides); Laird prices from allthings. |
 | 2026-12-05 | Sultan's maker (`d19`) | App before: Karin Sultan. Rock Paper Shotgun, GTA Master, HTH Gaming and Lootmapped: Emperor Sultan. | **Settled** (four sources): renamed Emperor Sultan. Moses' gift (`v7`) unchanged. |
