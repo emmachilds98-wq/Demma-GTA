@@ -730,6 +730,30 @@
    "channel": "https://www.youtube.com/@harryodini588",
    "title": "Walkthrough #005 REUPLOAD: Kapitel 2 Start - GTA6 Deutsch 4K PS5P",
    "licence_checked": "2026-12-05"
+  },
+  "ltkNnqjhHBo": {
+   "creator": "阿將 Jonstyle",
+   "channel": "",
+   "title": "GTA6｜黑鷹武器倉庫！沙漠之鷹級手槍＋隱藏消音步槍｜Jonstyle阿將",
+   "licence_checked": "2026-12-05"
+  },
+  "1cmWNoWZuYw": {
+   "creator": "阿將 Jonstyle",
+   "channel": "",
+   "title": "GTA6｜朋友假扮鹿竟被開槍！救人免費拿金色獵槍｜隱藏事件攻略｜JONSTYLE",
+   "licence_checked": "2026-12-05"
+  },
+  "DiWezj5JfyI": {
+   "creator": "Hermano Gamer BR",
+   "channel": "https://www.youtube.com/@HermanoGamerBR",
+   "title": "GTA 6: SALVEI UM CAÇADOR E GANHEI UMA ARMA LENDÁRIA... e um velhinho me matou com UM SOCO #3",
+   "licence_checked": "2026-12-05"
+  },
+  "Nfe6L_5sNfo": {
+   "creator": "Sweetlou2022",
+   "channel": "",
+   "title": "3 GEHEIME WAFFEN-SPOTS direkt am Anfang! | GTA VI",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -4968,6 +4992,66 @@
    "video": "D0F-Mam0tcs",
    "t": 8720,
    "caption": "Declasse Yosemite 1500 in Moses' garage"
+  },
+  {
+   "item": "uv12",
+   "video": "ltkNnqjhHBo",
+   "t": 18,
+   "caption": "Map: the Black Eagle warehouse, Balsero"
+  },
+  {
+   "item": "uv12",
+   "video": "ltkNnqjhHBo",
+   "t": 394,
+   "caption": "Opening the office safe with the code from the computer"
+  },
+  {
+   "item": "uv12",
+   "video": "ltkNnqjhHBo",
+   "t": 410,
+   "caption": "Pick-up prompt for the Black Eagle Import Kalinga in the office"
+  },
+  {
+   "item": "uv102",
+   "video": "ltkNnqjhHBo",
+   "t": 298,
+   "caption": "Gun case with the Black Eagle Import M306 TMR, behind the boxes"
+  },
+  {
+   "item": "uv102",
+   "video": "ltkNnqjhHBo",
+   "t": 306,
+   "caption": "Weapon wheel: Black Eagle Import M306 TMR and its stats"
+  },
+  {
+   "item": "uv108",
+   "video": "1cmWNoWZuYw",
+   "t": 282,
+   "caption": "Weapon wheel: Hunter's Laird 350 and its stats"
+  },
+  {
+   "item": "e44",
+   "video": "1cmWNoWZuYw",
+   "t": 282,
+   "caption": "The reward: the Hunter's Laird 350 on the weapon wheel"
+  },
+  {
+   "item": "uv108",
+   "video": "DiWezj5JfyI",
+   "t": 10,
+   "caption": "The Hunter's Laird 350 in hand (cropped)"
+  },
+  {
+   "item": "uv117",
+   "video": "Nfe6L_5sNfo",
+   "t": 162,
+   "caption": "Unique variant unlocked: the Gun Nut SMS-01 (German screen, cropped)"
+  },
+  {
+   "item": "uv117",
+   "video": "Nfe6L_5sNfo",
+   "t": 58,
+   "caption": "Map: the gun collector's house near Key Lento (cropped)"
   }
  ]
 }
