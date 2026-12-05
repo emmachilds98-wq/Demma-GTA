@@ -1708,5 +1708,11 @@
   "how": "overlay",
   "err_m": 20,
   "date": "2026-12-05"
+ },
+ "ml6": {
+  "src": "Map still yt-uy_1bRGPFZ0-0358 (DPJ, CC BY): destination in the block west of Westbrook Dr, north of the road under the freeway; overlay on Westbrook Dr and that road puts it ~10 m from the Open GTA 6 Map spot",
+  "how": "overlay",
+  "err_m": 10,
+  "date": "2026-12-05"
  }
 }
