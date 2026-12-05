@@ -1406,7 +1406,7 @@ img.pcard{object-fit:cover}
 .mfh .x{background:var(--soft);border:0;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer}
 .mfs h4{margin:16px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .mfs .note{margin:4px 0 0;font-size:13px}
-.trkh{margin:8px 0 0}.lylk .lnk{background:none;border:0;padding:0;color:var(--sea);font:700 13px Archivo,sans-serif;text-decoration:underline;cursor:pointer}.trkh .lnk{background:none;border:0;padding:0;color:var(--sea);font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
+.trkh{margin:8px 0 0}#sub-backup h3.bkf{margin:18px 0 4px;font-size:16px}#sub-backup label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.lylk .lnk{background:none;border:0;padding:0;color:var(--sea);font:700 13px Archivo,sans-serif;text-decoration:underline;cursor:pointer}.trkh .lnk{background:none;border:0;padding:0;color:var(--sea);font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
 .mfg{border-top:1px solid var(--line)}.mfg>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-size:16px}.mfg>summary::-webkit-details-marker{display:none}.mfg>summary b{flex:1}.mfg>summary em{font-style:normal;color:var(--muted);font-size:13px;font-weight:700}.mfg>summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .15s}.mfg[open]>summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}.mfg[open]{padding-bottom:10px}.mfg h4:first-child{margin-top:4px}.mfh2 span{flex:1}
 .seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
 .seg button{flex:1;border:0;background:none;color:var(--ink);font:600 14px/1.2 inherit;padding:9px 6px;border-radius:9px;cursor:pointer}
@@ -1784,14 +1784,21 @@ p.note{font-size:13px;margin:6px 0}
     </div>
     <div class="sub" id="sub-backup">
       <p class="lead"><button class="btn ghost" id="wOpen" type="button">Change where I am in the story</button></p>
-      <p class="lead">Ticks live only in this browser. Keep a code somewhere safe.</p>
+      <p class="lead">Ticks live only on this phone. Save a backup file (or a code) somewhere safe now and then.</p>
       <h2>Back up</h2>
-      <div class="row"><button class="btn" id="bkMake">Make backup code</button><button class="btn ghost" id="bkCopy">Copy code</button></div>
+      <p class="note">A file holds your ticks, notes, own pins and your own photos. Save it to Files or send it to yourself, and restore it on any phone.</p>
+      <div class="row"><button class="btn" id="bkFile" type="button">Save backup file</button></div>
+      <p class="note" id="bkFileN"></p>
+      <p class="note" id="bkKeep"></p>
+      <h3 class="bkf">Or a backup code</h3>
+      <p class="note">Text you can paste anywhere; it doesn't include photos.</p>
+      <div class="row"><button class="btn ghost" id="bkMake">Make backup code</button><button class="btn ghost" id="bkCopy">Copy code</button></div>
       <textarea id="bkOut" readonly aria-label="Backup code"></textarea>
       <div class="msg" id="bkMsg"></div>
       <h2>Restore</h2>
       <textarea id="bkIn" aria-label="Paste a backup code" placeholder="Paste a backup code here"></textarea>
       <div class="row"><button class="btn" id="bkLoad">Restore from code</button></div>
+      <div class="row"><label class="btn ghost" for="bkFileIn">Restore from a backup file</label><input type="file" id="bkFileIn" accept=".json,application/json" hidden></div>
       <div class="msg" id="rsMsg"></div>
       <h2>Copies on this phone</h2>
       <p class="note">Kept automatically once a day and before a restore, a reset or a story move. Restoring keeps a copy of what you have now.</p>
@@ -3214,7 +3221,7 @@ let moreLast = "";
 const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = snaps();
   el.innerHTML = a.length ? a.map((c, i) => { let n = 0, ch = ""; try { const o = JSON.parse(c.s); n = Object.keys(o.done || {}).filter(k => o.done[k]).length; ch = o.ch ? ` · Ch ${o.ch}` : ""; } catch (e) {}
     return `<div class="row bkc"><span><b>${new Date(c.at).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}</b><br><small>${c.why} · ${n} ticks${ch}</small></span><button type="button" class="btn ghost" data-bkcopy="${i}">Restore</button></div>`; }).join("") : `<p class="note">None yet.</p>`; };
-const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "backup") bkCopies(); if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
+const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "backup") { bkCopies(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); const act = v === "more" && st.sub === "secrets" ? "secrets" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = st.sub === "secrets" || st.sub === "home"; };
 let mapFrom = null;
 const NAVL = {now:"Now", missions:"Missions", res:"results"};
@@ -3370,6 +3377,30 @@ const jumpTo = id => {
   setTimeout(() => { const el = [...document.querySelectorAll(`.view.on .it[data-mid="${id}"]`)][0]; if (el) { el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60);
 };
 const makeCode = () => "LFG1." + btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+/* REVIEW-2 items 5 and 6 (Emma, 5 Dec 20:59): a backup FILE with the save and her own photos; restoring keeps a copy first and only ADDS photos (never deletes) */
+const b64 = blob => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => res(""); r.readAsDataURL(blob); });
+const fmtMB = n => n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + " KB" : (n / 1e6).toFixed(1) + " MB";
+const bkFileInfo = async () => { const el = $("#bkFileN"); if (!el) return; const ph = await phAll(), sz = ph.reduce((t, x) => t + ((x.blob && x.blob.size) || 0), 0) * 1.37 + JSON.stringify(st).length;
+  el.textContent = `About ${fmtMB(sz)}${ph.length ? `, with ${ph.length} photo${ph.length === 1 ? "" : "s"}` : ", no photos of your own yet"}.${st.bkFileAt ? ` Last saved ${new Date(st.bkFileAt).toLocaleDateString("en-GB", {day:"numeric", month:"short"})}.` : ""}`;
+  const k = $("#bkKeep"); if (k) { let ok = null; try { ok = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) {} const sa = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    k.textContent = ok ? "This browser has agreed to keep the guide's data." : sa ? "Opened from your Home Screen, so the data is kept between visits. A backup file is still the safe copy." : "In a browser tab, the data can be cleared if you don't visit for a while. Add the guide to your Home Screen, and save a backup file now and then."; } };
+const bkFileSave = async () => { const ph = await phAll(), photos = [];
+  for (const x of ph) if (x.blob) photos.push({item:x.item, name:x.name || "", at:x.at || 0, type:x.blob.type || "image/jpeg", data:await b64(x.blob)});
+  const txt = JSON.stringify({app:"leonida-guide", v:1, at:Date.now(), state:st, photos}), d = new Date(), nm = `gta-guide-backup-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`;
+  const f = new File([txt], nm, {type:"application/json"}); let done = false;
+  try { if (navigator.canShare && navigator.canShare({files:[f]})) { await navigator.share({files:[f], title:"GTA VI guide backup"}); done = true; } } catch (e) { if (e && e.name === "AbortError") return; }
+  if (!done) { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = nm; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+  st.bkAt = st.bkFileAt = Date.now(); save(); bkFileInfo(); toast(`Backup file ready (${fmtMB(txt.length)})`); };
+const bkFileLoad = async file => { const m = $("#rsMsg"); let o = null; try { o = JSON.parse(await file.text()); } catch (e) {}
+  if (!o || o.app !== "leonida-guide" || !o.state || typeof o.state.done !== "object") { m.className = "msg err"; m.textContent = "That isn't a guide backup file."; return; }
+  snap("before restoring a file"); st = migrate(Object.assign({done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional"}, o.state)); st.v2 = 1; save(); tracker(); renderFiltered(); bkCopies();
+  let n = 0; const have = new Set((await phAll()).map(x => x.item + "|" + (x.name || "") + "|" + (x.at || 0))), d = await phDB();
+  if (d) for (const x of o.photos || []) { if (!x || !x.data || have.has(x.item + "|" + (x.name || "") + "|" + (x.at || 0))) continue; try { const bin = atob(x.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    await new Promise(res => { const tx = d.transaction("p", "readwrite"); tx.objectStore("p").add({item:x.item, name:x.name, blob:new Blob([u8], {type:x.type || "image/jpeg"}), at:x.at || Date.now()}); tx.oncomplete = () => { n++; res(); }; tx.onerror = () => res(); }); } catch (e) {} }
+  await phLoad(); bkFileInfo(); m.className = "msg"; m.textContent = `Restored from the file${n ? `, and ${n} photo${n === 1 ? "" : "s"} added` : ""}. A copy of what you had is kept under Copies on this phone.`; };
+document.addEventListener("change", e => { if (e.target.id === "bkFileIn" && e.target.files[0]) { bkFileLoad(e.target.files[0]); e.target.value = ""; } });
+/* ask once for storage that the browser won't clear on its own (Safari clears unused site data after about a week outside the Home Screen) */
+try { if (navigator.storage && navigator.storage.persist && !st.persistAsk) navigator.storage.persisted().then(p => { if (p) return; return navigator.storage.persist().then(r => { st.persistAsk = r ? 2 : 1; save(); }); }).catch(() => {}); } catch (e) {}
 const readCode = s => { try { s = (s || "").trim(); if (!s.startsWith("LFG1.")) return false; const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))); if (!o || typeof o !== "object" || typeof o.done !== "object") return false; snap("before restoring a code"); st = migrate(Object.assign({done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional"}, o)); st.v2 = 1; save(); tracker(); renderFiltered(); return true; } catch (e) { return false; } };
 phLoad();
 /* events */
@@ -3485,7 +3516,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#appUpd")) { appUpdate(); return; }
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
-  const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkLater,#rsAsk,#rsYes,#rsNo");
+  const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkFile,#bkLater,#rsAsk,#rsYes,#rsNo");
   if (!b || b === document.body || b === document.documentElement) return;
   if (b.dataset.v) { const tab = b.closest("#tabs"), vw = document.body.dataset.view;
     if (tab && b.dataset.v === "more" && vw !== "more" && moreLast && !["home", "secrets"].includes(moreLast)) go(moreLast, true);
@@ -3495,6 +3526,7 @@ document.addEventListener("click", e => {
   else if (b.dataset.go) go(b.dataset.go, true);
   else if (b.dataset.f) { st.fch = b.dataset.f === "all" ? "all" : +b.dataset.f; save(); renderFiltered(); window.scrollTo(0, 0); }
   else if (b.dataset.sub) { const tg = b.dataset.tipg ? TIPS.findIndex(g => g[0] === b.dataset.tipg) : -1; if (tg >= 0) { tipF = "all"; if ($("#tipQ")) $("#tipQ").value = ""; tipOpen.add(String(tg)); setTimeout(() => { renderTips(); const d = document.querySelector(`#tipList details[data-tg="${tg}"]`); if (d) { d.open = true; window.scrollTo(0, Math.max(0, d.getBoundingClientRect().top + window.scrollY - 76)); } }, 60); } if (b.dataset.lka) { st.lkCat = b.dataset.lka; if (typeof lkV !== "undefined") lkV.show = 48; } const fromHome = st.sub === "home" || b.dataset.sub === "home", y0 = window.scrollY; setSub(b.dataset.sub); moreLast = b.dataset.sub; $("#q").value = ""; setView("more"); save(); navTo(b.dataset.sub === "home" ? "more" : b.dataset.sub, false, y0); if (fromHome) window.scrollTo(0, 0); }
+  else if (b.id === "bkFile") { bkFileSave(); }
   else if (b.id === "bkMake") { st.bkAt = Date.now(); save(); $("#bkOut").value = makeCode(); $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Backup code ready. Copy it and keep it safe."; }
   else if (b.id === "bkCopy") { st.bkAt = Date.now(); save(); if (!$("#bkOut").value) $("#bkOut").value = makeCode(); const v = $("#bkOut").value; try { navigator.clipboard.writeText(v).then(() => { $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Copied."; }, () => { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; }); } catch (er) { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; } }
   else if (b.dataset.bkcopy !== undefined) { const i = +b.dataset.bkcopy, c = snaps()[i]; if (!c) return;
@@ -3553,7 +3585,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidd
 /* one-time tip in iPhone/iPad Safari: add to Home Screen (never shown when already opened from the Home Screen) */
 { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
   if (ios && !standalone && !st.a2hs) { const t = document.createElement("div"); t.className = "a2hs"; t.setAttribute("role", "status");
-    t.innerHTML = '<span>Install: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button type="button" aria-label="Dismiss">×</button>';
+    t.innerHTML = '<span>Keep your ticks safe: tap <b>Share</b>, then <b>Add to Home Screen</b>. Safari can clear a website\'s data if you don\'t visit for a while.</span><button type="button" aria-label="Dismiss">×</button>';
     t.querySelector("button").onclick = () => { st.a2hs = 1; save(); t.remove(); }; document.body.appendChild(t); } }
 $("#welcome").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;

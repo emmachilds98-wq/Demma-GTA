@@ -175,6 +175,21 @@ const srv = http.createServer((q, r) => {
   await p.evaluate(() => localStorage.setItem("leonida-guide", "{not json")); await p.reload(); await wait(800);
   t(await p.evaluate(() => localStorage.getItem("leonida-guide-unreadable") === "{not json"), "an unreadable save is kept untouched");
   await closeW(); await restoreBest(); s2 = await state(); t(tickN(s2) === seedN, "and progress comes back from Copies on this phone", tickN(s2));
+  // backup FILE with own photos (REVIEW-2 items 5-6): save, reset, restore from the file; photos are only added
+  { const idb = (fn, arg) => p.evaluate(([fn, arg]) => new Promise(res => { const r = indexedDB.open("lfg-photos", 1); r.onupgradeneeded = () => { const s2 = r.result.createObjectStore("p", {keyPath:"k", autoIncrement:true}); s2.createIndex("item", "item"); };
+      r.onsuccess = () => { const d = r.result, tx = d.transaction("p", "readwrite"), o = tx.objectStore("p");
+        if (fn === "add") o.add({item:arg, name:"test.jpg", blob:new Blob([new Uint8Array([255, 216, 255, 217])], {type:"image/jpeg"}), at:12345});
+        if (fn === "clear") o.clear(); let n = 0; const c = o.count(); c.onsuccess = () => { n = c.result; }; tx.oncomplete = () => res(n); }; }), [fn, arg]);
+    await idb("add", "e52"); await p.evaluate(() => { location.hash = "now"; }); await wait(300); await p.evaluate(() => { location.hash = "backup"; }); await wait(600);
+    t(await p.evaluate(() => /with 1 photo/.test(document.querySelector("#bkFileN").textContent)), "backup file: size and photo count shown before saving", await p.evaluate(() => document.querySelector("#bkFileN").textContent));
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 5000 }).catch(() => null), p.evaluate(() => document.querySelector("#bkFile").click())]);
+    const fp = dl ? await dl.path() : null, js = fp ? JSON.parse(fs.readFileSync(fp, "utf8")) : {};
+    t(js.app === "leonida-guide" && tickN(js.state || {}) === seedN && (js.photos || []).length === 1, "backup file holds the save and the photo");
+    if (fp) { await p.evaluate(() => { document.querySelector("#rsAsk").click(); document.querySelector("#rsYes").click(); }); await wait(300); await idb("clear");
+      await p.setInputFiles("#bkFileIn", fp); await wait(1200); const s5 = await state();
+      t(tickN(s5) === seedN && s5.notes && s5.notes["m2-0"] === "test note" && (await idb("count")) === 1, "restoring the file brings ticks, notes and the photo back", `${tickN(s5)} ticks, ${await idb("count")} photos`);
+      t((await copies()).some(c => c.why === "before restoring a file"), "restoring a file keeps a copy first");
+      await p.setInputFiles("#bkFileIn", fp); await wait(1000); t((await idb("count")) === 1, "restoring the same file twice doesn't duplicate photos"); } }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
