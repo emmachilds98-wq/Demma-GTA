@@ -573,6 +573,14 @@ const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"
    mod-shop specialist (VSPEC in shops.js), areas guides often see it in, flags], all from Rock Paper Shotgun's class guides (5 Dec 2026); register costs without the p flag are confirmed by a second guide (SPACE4GAMES or howtovideogame WAiNK scans, gta6resell) or were never single-source.
    Flags: s = stats from one guide, x = guides differ on its stats (the card shows the ones most agree on), p = price from one guide
    (otherwise GTA Master's list agrees), k = some of these are keyless (Key Cloner, Chapter 3), u = Ultimate Edition route (Wyman's jobs). */
+/* Fixed spots where guides found a car that has no find of its own (5 Dec 2026; techwiser and gtabay unless marked). Shown as "Guides found one ...". */
+const VSPOT = {
+ d26:"on level 7 of the Crosstown police station car park, NW 9th St, Vice City (follow an officer through the gate; heavily guarded)",
+ d28:"in the garage beside a villa on Flamingo Pkwy, Waning Sands, Leonard County",
+ d25:"in the garage of a guarded mansion on Palladia Ln, Peacock Estates (go over the hedge and along the strip by the water)",
+ d27:"in the south car park of Boone Speedway, Hamlet, sometimes on a trailer behind a pickup (one guide; it doesn't always spawn)",
+ d4:"outside the Ocean View Rooftop Bar, Vice Beach, or in a house garage on Vespucci Island that needs the Key Cloner (guides differ)"
+};
 const VINFO = {
  d1:[59900,21890,"a","Luxury","",""],
  d2:[31250,16500,"a","Luxury","Gellhorn International Raceway, Bayside, Starfish Island, Rialto Islands and Leaf Links",""],
