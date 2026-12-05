@@ -66,6 +66,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 19:15 UTC: the map shows every chapter (lane 1)
+- Emma (19:00): "ensure all finds for all chapters get into the map. I don't want just chapter two things showing ... Things I can find whenever and don't depend on story so i might not end up getting them until too late if we filter wrong".
+- The map no longer follows the chapter bar (hidden on the map view): every find, secret, encounter, activity, shop and gang op from every chapter shows by default; pins from after her chapter carry a small "Ch N" badge, and the card says "Ch N+". Filters → "Only up to my chapter" (off by default, counted in the badge, cleared by Defaults) brings back the old view. Main story pins stay on her chapter.
+- `check_accuracy` §2: a later-chapter map pin must carry its badge, and the default map must include later chapters. Lane 2: the chapter on each item is when it opens; items open from the start but labelled later should be relabelled, and finds with no map region/pin still don't show.
 ### 5 Dec 2026, 20:00 UTC: weapon pickups, SCOOP, hunting and fishing layers (lane 2)
 - New dashed one-map layers from Open GTA 6 Map: `wp` free weapon pickups (178), `sp` SCOOP containers (335, Ch 3 like `g57`, linked to it), `hu` hunting zones (32, 150 m rings, animals named), `fi` fishing hotspots (36, 100 m rings). Labels are item, fish or animal names only. Off by default like every layer. Second-map confirmation is the next step for these (the Field Guide has no SCOOP, pickup or fishing pins).
 - Checks: `check_accuracy` 0 at Ch 2, `smoke` 0, `regress` 59/59 at 420.
