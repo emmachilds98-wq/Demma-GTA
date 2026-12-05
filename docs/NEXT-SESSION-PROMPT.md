@@ -21,3 +21,9 @@ Start with git pull and git status; there are no open PRs. Then work through sec
 
 For every batch: pull first, run node tools/check_accuracy.js (must say 0 problems at Ch 2) and node tools/smoke.js, check at about 420 px with no console errors, commit and push to main, add a short entry to the Log in docs/HANDOFF.md, and end with /go-live. Ask me before anything that can't be undone.
 ```
+
+## Car builder: stages left (Emma agreed "build it in stages", 5 Dec 2026)
+Stage 1 is live (Collect → Tools → Car builder; see the HANDOFF log entry "Car builder (stage 1 of 3)"). Emma allows videos and social media as sources for this (banned sites in CLAUDE.md still apply; MeowDB and gta.wiki stay off-limits). Mark anything with a single source as unconfirmed.
+- **Stage 2, more vehicles**: grow `VDB` in `data/weapons.js` (currently 24, including bikes and one boat; no aircraft yet). Add stats where guides read them, a `VKIT` entry when a guide lists a car's own menu, `VEFF` where a car's numbers differ from the Ganado's, and `VSHOPV` picks. Boats and aircraft can't be kept or modded.
+- **Stage 3, guns**: the gun builder covers all 62 guns, but only 7 have guide-confirmed part kits (`GKIT` in index.html). Fill more from guides and videos, and add Ammu-Nation map-pin buttons (`data-pin` with a SHOPS id) to the builder and the gun cards.
+- Missing numbers: turbo/supercharger, stage 1 engine, transmission level 1, and anything for bikes.
