@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 22:35 UTC: Ch 1–2 encounter sweep (lane 2)
+- §4 lane 2 item 1, first slice: the Keys, Port Gellhorn, Ambrosia and Hamlet encounters from the GTABase random-events map (gtaforever and ~8 copies: one source), Dexerto's NPC wiki, gta6guides.cc and neoncoast. 7 new `ENC` rows `r71`–`r77` (2 confirmed, 5 marked unconfirmed), `r14` reward now the Laird 350 (CONFLICTS), `r9` notes the $6,000 version. Details and skip list in `docs/SWEEP-SEEN.md`. Next slice: Ch 3+ regions.
+
 ### 5 Dec 2026, 22:05 UTC: `kind` on activities, encounters and layers (lane 2)
 - §4 lane 2 item 2 done as plain data for lane 1's item 1: every `ACT` and `ENC` row now ends with a kind (index 9; ACT rows without flags padded with `""` at index 8), every `LAYERS` entry has `"kind"`. The kinds and their labels are `KINDS` at the end of `data/map.js` (smash, robbery, drugs, job, race, stunt, hunting, fishing, hobby, encounter, collectible, loot, weapon, vehicle, secret). Encounters stay `encounter` even when themed (drug plane, bank robbery). `SIDE` and `GOPS` carry no kind: they are jobs and robberies by type. No UI change; check_accuracy 0 at Ch 2, smoke 0, regress 78/78 at 360/420/1280.
 
