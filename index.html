@@ -2477,14 +2477,15 @@ const mapFold = () => st.mapFold !== false;
 /* "you are here in the story": where the next story mission is picked up.
    MBASE: where you're staying each chapter (game x, y, label, region). MSPOT: a mission whose start is a named place on the community map. */
 const MBASE = {1:[-2512, -5918, "Jason's stilt house, Key Lento", "KY"], 2:[-5313, 3513, "the Starlet Motel, Kelly County", "PG"], 3:[-356, 1063, "the Bayside apartment, Vice City", "VC"], 4:[1727, 706, "your Ocean Beach hotel suite", "VC"], 5:[-900, 300, "Vice City", "VC"]};
-const MSPOT = {"Prologue":null, "Afternoon Delight":"Delights"};
+/* where a main mission starts: a gtadb place name (GPL), or [x, y, "label"] for a spot that isn't a GPL place; missions not listed start at their chapter's MBASE */
+const MSPOT = {"Prologue":null, "Afternoon Delight":"Delights", "New Look":[-6330, 3291, "Pearl House Hair Salon, Port Gellhorn"], "How Do I Look?":[-6358, 2781, "Bargain World, southern Port Gellhorn"], "Moses":[-6445, 3280, "Watkins Auto Parts (Moses' garage), Port Gellhorn"]};
 const SPI = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>';
 let LStory = null, LMS = null, LATM = null, mapHomeFor = "";
 const storyAt = () => { const m = nextMain(); if (!m) return null; let g = null, near = "", exact = false;
-  if (m.n in MSPOT) { const nm = MSPOT[m.n]; if (!nm) return null; const p = GPL.find(x => x[0] === nm); if (p) { g = [p[2], p[3]]; near = p[0] + (p[1] ? ", " + p[1] : ""); exact = true; } }
+  if (m.n in MSPOT) { const nm = MSPOT[m.n]; if (!nm) return null; if (Array.isArray(nm)) { g = [nm[0], nm[1]]; near = nm[2]; exact = true; } const p = Array.isArray(nm) ? null : GPL.find(x => x[0] === nm); if (p) { g = [p[2], p[3]]; near = p[0] + (p[1] ? ", " + p[1] : ""); exact = true; } }
   if (!g) { const b = MBASE[m.ch]; if (!b) return null; g = [b[0], b[1]]; near = b[2]; }
   return {m, ll:g2ll(g[0], g[1]), near, exact}; };
-const msSpot = m => { if (m.n in MSPOT) { const nm = MSPOT[m.n]; if (!nm) return null; const p = GPL.find(x => x[0] === nm); if (p) return {k:nm, g:[p[2], p[3]], near:p[0] + (p[1] ? ", " + p[1] : ""), exact:true}; } const b = MBASE[m.ch]; return b ? {k:"b" + m.ch, g:[b[0], b[1]], near:b[2], exact:false} : null; };
+const msSpot = m => { if (m.n in MSPOT) { const nm = MSPOT[m.n]; if (!nm) return null; if (Array.isArray(nm)) return {k:"c" + nm[0] + "," + nm[1], g:[nm[0], nm[1]], near:nm[2], exact:true}; const p = GPL.find(x => x[0] === nm); if (p) return {k:nm, g:[p[2], p[3]], near:p[0] + (p[1] ? ", " + p[1] : ""), exact:true}; } const b = MBASE[m.ch]; return b ? {k:"b" + m.ch, g:[b[0], b[1]], near:b[2], exact:false} : null; };
 const msGroups = () => { const nx = nextMain(), out = {}; ALL.filter(m => m.t === "m" && m.ch <= st.ch && m !== nx).forEach(m => { const sp = msSpot(m); if (!sp) return; (out[sp.k] = out[sp.k] || {sp, l:[]}).l.push(m); }); return Object.values(out); };
 /* ATMs: a light layer of small dots, off until the ATMs chip is on (data: ATMS in data/map.js, Open GTA 6 Map) */
 const atmNear = (x, y) => { let b = null, bd = 1e9; TOWNS.forEach(t => { const d = Math.hypot(t[1] - x, t[2] - y); if (d < bd) { bd = d; b = t; } }); return b ? (bd < 1500 ? b[0] : "near " + b[0]) : "Leonida"; };

@@ -682,5 +682,11 @@
   "how": "landmark",
   "err_m": 5,
   "date": "2026-12-05"
+ },
+ "hs17": {
+  "src": "gtadb L952 \"?, I-404, Port Gellhorn\" (#hair), the only salon landmark in Port Gellhorn; Open GTA 6 Map names the same spot Pearl House Hair Salon (7 m away); GTA 6 Wiki: New Look is at the Port Gellhorn salon",
+  "how": "landmark",
+  "err_m": 7,
+  "date": "2026-12-05"
  }
 }
