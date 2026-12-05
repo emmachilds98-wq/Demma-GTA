@@ -880,6 +880,18 @@
    "channel": "https://www.youtube.com/@xLunarGaming",
    "title": "Purple Drank Emerus (GTA 6)",
    "licence_checked": "2026-12-05"
+  },
+  "Gp-hpZH6xrM": {
+   "creator": "Soiscool Mec",
+   "channel": "https://www.youtube.com/@soiscoolmec",
+   "title": "GTA 6 : Emplacements de 70 VÉHICULES RARES et GRATUITS",
+   "licence_checked": "2026-12-05"
+  },
+  "SajU-r501wk": {
+   "creator": "Max Vianna",
+   "channel": "https://www.youtube.com/@MaxVianna",
+   "title": "I FOUND A \"MERMAN\" IN GTA 6",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5700,6 +5712,60 @@
    "video": "O5HxL0WpN0w",
    "t": 166,
    "caption": "Inside the radar base: the Hostile Super400 is one of its key valuables"
+  },
+  {
+   "item": "v35",
+   "video": "Gp-hpZH6xrM",
+   "t": 490,
+   "caption": "The riverside house's garage door (BAN THE RODEO? sign), Ambrosia (cropped)"
+  },
+  {
+   "item": "v35",
+   "video": "Gp-hpZH6xrM",
+   "t": 500,
+   "caption": "The Copperheads Gauntlet inside that garage (cropped)"
+  },
+  {
+   "item": "v42",
+   "video": "Gp-hpZH6xrM",
+   "t": 670,
+   "caption": "The Anti Sugar Residence at night, with its STOP signs (cropped)"
+  },
+  {
+   "item": "v42",
+   "video": "Gp-hpZH6xrM",
+   "t": 685,
+   "caption": "The red Holdout Sungrazer in the white garage beside it (cropped)"
+  },
+  {
+   "item": "v45",
+   "video": "Gp-hpZH6xrM",
+   "t": 736,
+   "caption": "Gold Rope Infernus under the porch roof, Reservoir St, Ambrosia (cropped)"
+  },
+  {
+   "item": "v16",
+   "video": "Gp-hpZH6xrM",
+   "t": 2045,
+   "caption": "The Class Act Comet by the villa garage, Starfish Island (cropped)"
+  },
+  {
+   "item": "v41",
+   "video": "Gp-hpZH6xrM",
+   "t": 2234,
+   "caption": "The Bonanza Giant holding the Midsummer Erode bike up (cropped)"
+  },
+  {
+   "item": "v41",
+   "video": "Gp-hpZH6xrM",
+   "t": 2249,
+   "caption": "The bike hanging from the Giant's hand: shoot the lines (cropped)"
+  },
+  {
+   "item": "e69",
+   "video": "SajU-r501wk",
+   "t": 235,
+   "caption": "The merman lying on the island beach, with his tripod and cooler (cropped)"
   }
  ]
 }
