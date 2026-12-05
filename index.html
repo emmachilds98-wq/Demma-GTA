@@ -2726,7 +2726,7 @@ const plList = () => { if (PLC) return PLC; const seen = new Set(), out = [], vc
   if (vc.length) { const ax = vc.reduce((t, i) => t + GPL[out[i].k][2], 0) / vc.length, ay = vc.reduce((t, i) => t + GPL[out[i].k][3], 0) / vc.length; let b = vc[0], bd = 1e12; vc.forEach(i => { const p = GPL[out[i].k], d = (p[2] - ax) ** 2 + (p[3] - ay) ** 2; if (d < bd) { bd = d; b = i; } }); out[b].c = "air"; out[b].n = "Vice City International Airport"; }
   return PLC = out; };
 const plCount = c => plList().filter(p => p.c === c).length;
-const PSYN = [["gun","gun"],["ammu","gun"],["weapon","gun"],["airport","air"],["airfield","air"],["airstrip","air"],["plane","air"],["hospital","hosp"],["medical","hosp"],["clinic","hosp"],["doctor","hosp"],["police","pol"],["cop","pol"],["sheriff","pol"],["marina","boat"],["boat","boat"],["dock","boat"],["harbour","boat"],["fire","fire"],["petrol","gas"],["fuel","gas"],["gas","gas"],["train","train"],["metro","train"],["station","train"],["bus","train"],["hotel","hotel"],["motel","hotel"],["shop","shop"],["food","shop"],["store","shop"],["park","nat"],["beach","nat"],["nature","nat"],["landmark","lmk"]];
+const PSYN = [["gun","gun"],["ammu","gun"],["weapon","gun"],["airport","air"],["airfield","air"],["airstrip","air"],["plane","air"],["hospital","hosp"],["medical","hosp"],["clinic","hosp"],["doctor","hosp"],["police","pol"],["cop","pol"],["sheriff","pol"],["marina","boat"],["boat","boat"],["dock","boat"],["harbour","boat"],["fire","fire"],["petrol","gas"],["fuel","gas"],["gas","gas"],["train","train"],["metro","train"],["station","train"],["bus","train"],["hotel","hotel"],["motel","hotel"],["shop","shop"],["food","shop"],["store","shop"],["park","nat"],["beach","nat"],["nature","nat"],["landmark","lmk"],["restaurant","shop"],["diner","shop"],["eat","shop"],["drink","shop"],["ems","hosp"],["heal","hosp"],["hotels","hotel"],["sleep","hotel"],["lighthouse","lmk"],["hike","nat"],["airports","air"]];
 const qCat = q => { q = (q || "").trim().toLowerCase(); if (q.length < 3) return ""; const m = PSYN.find(x => q === x[0] || q === x[0] + "s" || q.startsWith(x[0] + " ") || (q.length >= 4 && x[0].startsWith(q))); return m ? m[1] : (PCAT.find(c => c[1].toLowerCase().startsWith(q)) || [""])[0]; };
 const plSearch = q => { q = (q || "").trim().toLowerCase(); if (q.length < 3) return []; const c = qCat(q); return plList().filter(p => p.n.toLowerCase().includes(q) || (c && p.c === c)); };
 const renderPlaces = () => { if (!LM || !LPlaces) return; LPlaces.clearLayers(); if (mapOff) return; const z = LM.getZoom(), b = LM.getBounds().pad(0.25), hits = plSearch(mapQ); let n = 0;
@@ -3234,7 +3234,7 @@ const route = (h, push) => {
 const fromHash = () => route(navHash().slice(1), false);
 /* UX-TEST P1 item 2: the main search also finds places (shops, salons, map places), guns, cars and Your look.
    Shops and places are never gated (they aren't story); special guns keep to your chapter through wvOk. */
-const SQSYN = [[/^(gun|guns|gun ?shops?|ammu|ammu-?nation|weapons?|weapon shops?)$/, x => x.kind === "Gun shop"], [/^(mod|mods|mod ?shops?|tuning|upgrades?)$/, x => x.kind === "Mod shop"], [/^(respray|paint|spray|pay ?n'? ?spray)$/, x => x.kind === "Pay 'n' Spray"], [/^(barbers?|salons?|hair|haircuts?|hairdressers?|beauty)$/, x => /^Hair/.test(x.kind)], [/^(grills?|grillz)$/, x => typeof GRILL_AT !== "undefined" && GRILL_AT.includes(x.id)], [/^piercings?$/, x => typeof PIERCE_AT !== "undefined" && PIERCE_AT.includes(x.id)], [/^tattoos?$/, x => /^Tattoo/.test(x.kind)], [/^(clothes|clothing|outfits?|fashion|clothes shops?)$/, x => /^Clothes/.test(x.kind)]];
+const SQSYN = [[/^(gun|guns|gun ?shops?|ammu|ammu-?nation|weapons?|weapon shops?)$/, x => x.kind === "Gun shop"], [/^(mod|mods|mod ?shops?|tuning|upgrades?)$/, x => x.kind === "Mod shop"], [/^(respray|paint|spray|pay ?n'? ?spray|repairs?|fix (my )?car)$/, x => x.kind === "Pay 'n' Spray"], [/^(barbers?|salons?|hair|haircuts?|hairdressers?|beauty)$/, x => /^Hair/.test(x.kind)], [/^(grills?|grillz)$/, x => typeof GRILL_AT !== "undefined" && GRILL_AT.includes(x.id)], [/^piercings?$/, x => typeof PIERCE_AT !== "undefined" && PIERCE_AT.includes(x.id)], [/^tattoos?$/, x => /^Tattoo/.test(x.kind)], [/^(clothes|clothing|outfits?|fashion|clothes shops?)$/, x => /^Clothes/.test(x.kind)]];
 let SQSH = null;
 const sqShops = () => SQSH || (SQSH = [].concat(
   SHOPS.map(x => ({id:x[0], n:x[1], kind:"Gun shop", where:`${x[3]}, ${x[2]} County`, r:x[4], x:`${x[5]} stock${x[6] ? ". Special gun: " + x[6] : ""}`})),
@@ -3253,6 +3253,13 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   const more = Math.max(0, sh.length - 15) + Math.max(0, pl.length - 12);
   if (more) ph += `<p class="note">${more} more. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`;
   if (ph) g.push(["Places", ph]);
+  /* extra map layers (LAYERS, lane 2): a layer named like the search, and single spots whose name or note matches; chapter on every row, "Up to my chapter" respected */
+  const lyOk = k => st.sScope !== "cur" || LAYERS[k].ch <= (st.ch || 1), lyBd = k => `<span class="bd c">Map layer · Ch ${LAYERS[k].ch}</span>`;
+  const lyN = LYS().filter(k => lyOk(k) && (has(LAYERS[k].name) || (q.length > 3 && q.split(/\s+/).filter(w => w.length > 2).every(qw => LAYERS[k].name.toLowerCase().split(/\W+/).some(w => w.length > 2 && w.startsWith(qw.replace(/s$/, "")))))));
+  const lyP = LYS().filter(lyOk).flatMap(k => LAYERS[k].pts.map((pt, i) => [k, i, pt]).filter(x => q.length > 2 && has(x[2][3] + " " + x[2][4])));
+  const lh0 = lyN.map(k => sqCard(sqEsc(LAYERS[k].name), lyBd(k), sqEsc(LAYERS[k].about || ""), `<button class="jl t" data-mly="${k}">${LAYERS[k].order ? "Route on the map" : `All ${LAYERS[k].pts.length} on the map`}</button>`)).join("")
+    + lyP.slice(0, 12).map(x => sqCard(sqEsc(x[2][3]), lyBd(x[0]) + `<span class="bd c">${sqEsc(LAYERS[x[0]].name)}</span>`, sqEsc(x[2][4] || ""), `<button class="jl t" data-mlyp="${x[0]}:${x[1]}">On the map</button>`)).join("") + (lyP.length > 12 ? `<p class="note">${lyP.length - 12} more spots in the map layers.</p>` : "");
+  if (lh0) g.push(["Map layers", lh0]);
   /* guns: shop guns (catalogue) and special versions at your chapter */
   const gs = WDB.filter(w => (w[0] !== "w46" || st.ch >= 2 || st.sScope !== "cur") && has(w[1] + " " + w[3])), us = WUNQ.filter(v => (st.sScope !== "cur" || wvOk(v)) && has(v[1]));
   const gh = gs.map(w => sqCard(sqEsc(w[1]), `<span class="bd c">${w[3]}</span>`, "", `<button class="jl t" data-jump="${w[0]}">Gun stats</button>${wvOf(w[0]).length ? `<button class="jl t" data-gosp="${w[0]}">Shop vs special (${wvOf(w[0]).length})</button>` : ""}`, w[9])).join("")
@@ -3272,6 +3279,8 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   return g; };
 const search = q => {
   q = q.trim().toLowerCase();
+  /* intent words (HANDOFF §4 lane 1 item 4): "where do I buy a grill", "where is Pearl House", "how do I get the Shark Knife" search for the thing itself */
+  const q0 = q, qi = q.replace(/^(where (do|can) (i|you) (buy|get|find|go for)|where (to|can i) (buy|get|find)|where('?s| is| are)|how (do i|to|can i) (get|find|unlock|buy)|i need( to find)?|find( me)?|buy)\s+((an?|the|some|my)\s+)?/, "").replace(/\?+$/, "").trim(); if (qi.length >= 2 && qi !== q) q = qi;
   if (q.length < 2) { const keep = $("#q").value; fromHash(); $("#q").value = keep; return; }
   /* 5 Dec 2026 (Emma): search covers every chapter by default, each hit labelled with its chapter; "Up to my chapter" is an optional filter she picks (st.sScope = "cur"). Nothing is hidden silently: the filter says how many it hid. */
   const cap = st.ch || 1, curOnly = st.sScope === "cur", hid = [0], AL = typeof ALIAS !== "undefined" ? ALIAS : {};
@@ -3311,6 +3320,7 @@ const search = q => {
   out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (extra) out.splice(out.length && out[0][0] === 0 ? 1 : 0, 0, [9, 99, extra]);
   const res = out.map(o => o[2]);
   $("#resH").textContent = res.length ? "Results" : "No matches";
+  if (q !== q0.trim()) res.unshift(`<p class="note sint">Showing results for <b>${sqEsc(q)}</b>.</p>`);
   const scope = `<div class="seg sscope" role="group" aria-label="Search chapters"><button data-ss="all" class="${curOnly ? "" : "on"}" aria-pressed="${!curOnly}">All chapters</button><button data-ss="cur" class="${curOnly ? "on" : ""}" aria-pressed="${curOnly}">Up to my chapter (${cap})</button></div>`;
   if (hid[0]) res.push(`<p class="empty">${hid[0]} more ${hid[0] === 1 ? "match is" : "matches are"} from later chapters. <button class="lnk" data-ss="all">Show all chapters</button></p>`);
   $("#resList").innerHTML = scope + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car.</p>`);
@@ -3393,8 +3403,9 @@ document.addEventListener("click", e => {
     setTimeout(() => { if (!LM) return; if (d.mpin) { const i = mapAll("all").find(x => x.id === d.mpin); if (i) LM.setView(g2ll(...placeOf(i).g), Math.max(LM.getZoom(), 3.5)); try { openPin(d.mpin); } catch (er) {} } else if (d.mplc) { const p = GPL[+d.mplc]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(+d.mplc); } else renderMap(); }, 250); return; }
   const gsp = e.target.closest("[data-gosp]"); if (gsp) { const w = gsp.dataset.gosp; cat = "wdb"; dbSort = "sp"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "wdb")); renderCollect(); go("collect", true); setTimeout(() => { const el = w ? $(`.it.wvc[data-wv="${w}"]`) : [...$$(".view.on .gh")].pop(); if (el) { el.scrollIntoView({block:"start"}); window.scrollBy(0, -70); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60); return; }
   const lsl = e.target.closest("[data-lksal]"); if (lsl) { lkV.sal = +lsl.dataset.lksal; lkV.show = 48; if (!["h", "c", "k", "mag", "b", "m", "n"].includes(st.lkCat)) st.lkCat = "h"; save(); if ($("#pinSheet")) $("#pinSheet").hidden = true; go("looks", true); return; }
-  const lyb = e.target.closest("[data-mly],[data-lytick],[data-lyreset]"); if (lyb) { const d = lyb.dataset;
+  const lyb = e.target.closest("[data-mly],[data-mlyp],[data-lytick],[data-lyreset]"); if (lyb) { const d = lyb.dataset;
     if (d.mly) { lyShow(d.mly); return; }
+    if (d.mlyp) { const [k, i] = d.mlyp.split(":"), n = +i, pt = LAYERS[k] && LAYERS[k].pts[n]; if (!pt) return; mapL[k] = 1; mapOff = false; mfSave(); go("map", true); setTimeout(() => { if (!LM) return; drawLY(); LM.setView(g2ll(pt[0], pt[1]), Math.max(LM.getZoom(), 4)); openLY(k, n); }, 250); return; }
     if (d.lytick) { const [k, i] = d.lytick.split(":"), n = +i; st.route = st.route || {}; const a = (st.route[k] || []).filter(x => x !== n); if (a.length === lyRt(k).length) a.push(n); st.route[k] = a; save(); drawLY(); openLY(k, n); return; }
     if (d.lyreset) { if (!d.sure) { d.sure = 1; lyb.textContent = "Tap again to reset the route"; return; } const k = d.lyreset; if (st.route) delete st.route[k]; save(); drawLY(); openLY(k, 0); toast("Route reset: start again at the first stop"); return; } }
   const jp = e.target.closest("[data-jump]");

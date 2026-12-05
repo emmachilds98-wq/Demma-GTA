@@ -110,6 +110,15 @@ const srv = http.createServer((q, r) => {
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
     return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText })); };
   for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
+  { let r = await srch("where do I buy a grill"); t(r.n > 0 && /Showing results for grill/.test(r.txt), "search: intent words are dropped and the note says so", r.n);
+    r = await srch("how do i get the shark knife?"); t(/Shark Knife/i.test(r.txt), "search: how-do-I question finds the item");
+    if (await p.evaluate(() => typeof LAYERS !== "undefined")) {
+      r = await srch("safe codes"); t(/Map layers/.test(r.txt) && /Safe and door codes/.test(r.txt) && /Map layer · Ch \d/.test(r.txt), "search: a map layer is found by name with its chapter");
+      r = await srch("meditation"); const dn1 = JSON.stringify((await state()).done);
+      await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await wait(1200);
+      t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Meditation/i.test(document.querySelector("#pinSheet").innerText)), "search: a layer spot opens on the map with its card");
+      t(JSON.stringify((await state()).done) === dn1 && (await state()).ch === ch0, "search: opening a layer spot leaves ticks and chapter alone");
+      await p.evaluate(() => document.querySelector("[data-pclose]").click()); } }
   let r = await srch(later); t(r.later > 0, `later-chapter "${later}" is labelled as later at Chapter 2`);
   await p.evaluate(() => document.querySelector('#resList [data-ss="cur"]').click()); await wait(300);
   r = await p.evaluate(() => ({ later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText }));
