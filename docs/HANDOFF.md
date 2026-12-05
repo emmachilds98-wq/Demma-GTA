@@ -19,7 +19,7 @@
 
 ## 2. State (5 Dec 2026, 18:50 UTC)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: there a green Pages run is the proof ("deploy succeeded, live files not checked from the cloud").
-- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 8 map layers (194 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
+- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 12 map layers (775 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
 - **Pictures**: finds, secrets and encounters 143 of 367 have one; salon looks 35 of 414. Guns, cars and shops: recount with `node tools/coverage.js --md docs/COVERAGE.md` (the checked-in file is older: guns 37/75, cars 25/182, shops 75/170).
 - **Already in the app** (don't rebuild): chapter bar with All and 1–5 that never touches progress; all-chapter search with chapter labels, aliases (`ALIAS`) and a My chapter filter; Back button stays in the app (`pushState`); search in the address (`#q=`); More reopens the last More page; Collect tools have their own addresses; map Filters badge counts every non-default setting; "Near here"; notes and own pins on every item; backup code; Move pin (`st.mv`).
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted from github.com (Emma said yes; cloud can't delete branches).
@@ -66,6 +66,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 20:00 UTC: weapon pickups, SCOOP, hunting and fishing layers (lane 2)
+- New dashed one-map layers from Open GTA 6 Map: `wp` free weapon pickups (178), `sp` SCOOP containers (335, Ch 3 like `g57`, linked to it), `hu` hunting zones (32, 150 m rings, animals named), `fi` fishing hotspots (36, 100 m rings). Labels are item, fish or animal names only. Off by default like every layer. Second-map confirmation is the next step for these (the Field Guide has no SCOOP, pickup or fishing pins).
+- Checks: `check_accuracy` 0 at Ch 2, `smoke` 0, `regress` 59/59 at 420.
+
 ### 5 Dec 2026, 19:45 UTC: collectible sets as map layers (lane 2)
 - Emma (18:49): "learn from other wikis and videos more things to put on the map ... display it in our way". New layers, linked to their Collect rows: `ws` WAiNK sculptures (23, 22 exact: Field Guide sculpture pins within 12 m), `md` meditation spots (11, 8 exact), `lw` luxury watches (42, dashed, one map), `kt` Kenton's treasures (44, dashed 25 m, one map; the Field Guide only marks dive sites). Count clashes in CONFLICTS. Lane 1's renderer shows them with no UI change (colours in `LYC`).
 - Next on the ranked list (`docs/GAPS.md`): free weapon pickups and SCOOP containers (dashed), hunting and fishing zones, then a wiki/video sweep for new map content.
