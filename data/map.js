@@ -75,3 +75,6 @@ const LAYERS = {"kl": {"name": "Kitty Litter labs","ch": 3,"items": ["r47"],"sid
 /* No Paws Clause follow-up (map/content lane, 5 Dec 2026): the Furverts' hideout, north Starfish Island. Open GTA 6 Map spot; beebom, GTABase and SVG all say Starfish Island (beebom: a mansion in the north). Dashed. */
 Object.assign(COL_REG, {g58:"VC"});
 Object.assign(GMAN, {g58:[750,559,60]});
+/* Gang operations (map/content lane, 5 Dec 2026): Open GTA 6 Map spots with the same name as a GTA VI Field Guide hideout within 8 m are exact (pins-sources.json, twosrc).
+   Dashed: go8 Stash House, go10 Weed Grow and go24 Saber Shipping Yard are the gang's only unnamed "robbery opportunity" spot on both maps (matched by elimination); go35 Vespucci Mansion is on Open GTA 6 Map alone. */
+Object.assign(GMAN, {go5:[-6499, 3558], go11:[-5357, -3136], go12:[-4576, -2938], go13:[-1197, 3722], go16:[-3021, 3965], go17:[-390, 1920], go18:[-784, 1706], go22:[-1715, -2160], go23:[-1683, -1971], go27:[-2454, -5984], go28:[-4947, -2547], go29:[-5341, -1168], go30:[-1427, -1344], go31:[-2342, 691], go33:[125, 358], go34:[1818, 602], go36:[-3379, 2822], go37:[-4714, 4150], go38:[-6336, 3283], go8:[-6362, 4323, 40], go10:[-1357, 7114, 60], go24:[-1418, 179, 40], go35:[496, 1213, 40]});
