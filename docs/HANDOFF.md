@@ -2,6 +2,34 @@
 
 *Sections 2 to 4 refreshed 5 Dec 2026, 01:40 UTC, for the next team (Emma: "Get everything on main and I'll start the rest with another team to finish. Update plans for them"). First written 4 Dec 2026. This is the one file to read first. Older entries, word for word, are in `docs/HISTORY.md`: look things up there by id when you need a method or a source.*
 
+## 0. Next team: start here (written 5 Dec 2026 by the first pictures thread, updated 10:55 UTC; Emma: "tie up work and leave clear instructions for next team to continue with thread breakdown, best method and how to maybe improve")
+
+### Thread breakdown (run these in parallel; lanes in `docs/ACCURACY.md` §6)
+1. **Pictures (one thread only, on Emma's PC)**. The only thread that uses the Claude desktop app's built-in browser pane: YouTube blocks cloud browsers, and two captures in one pane clash. It owns `tools/video-stills/stills.json`, `op/y*.json`, `data/stills.js`. Queue: finish batch 28 (below), then salon looks and Jason's barbers, special weapons Ch 0–2, collectibles/secrets/magazines without a picture, then cars from the catalogue thread's list.
+2. **Guns and cars catalogue (cloud)**: more vehicles in `VDB`, gun part kits (`GKIT`), custom options, prices, where to buy; queues any picture it needs in this file for thread 1.
+3. **Special-weapon variant stats (cloud)**: `WVST` against shop guns.
+4. **Secrets and content sweep (cloud)**: section 3 item 6 has the method; then the Chapters 4 and 5 sweep.
+5. **Pins (cloud, plus Emma's PC only for in-game map frames)**: the 42 rings left (section 3 item 3, `docs/PIN-CHECKS.md`). Owns `GMAN`/`GRAND`/`pins-sources.json`.
+Every thread: `git pull` before each batch, commit per batch, Log entry here, `check_accuracy.js` (0 problems at Ch 2) and `smoke.js`, then /go-live. On a merge conflict in this file keep both sides' Log entries.
+
+### Best method found so far (pictures)
+- **Long Creative Commons playthroughs beat short guides.** Guide videos are mostly How to Everything (never allowed) or have facecams/subtitles. Full no-commentary or foreign-language walkthroughs with **timestamped chapters in the description** let you jump straight to a shop, salon or gun counter. Find them by scanning descriptions: search "GTA 6 walkthrough part", "Kapitel", "capitulo", "parte", "no commentary" with the CC filter, fetch each watch page, keep those with the licence line, and grep the description for salon/Friseur/barber/Ammu/Waffen/outfit. That is how `D0F-Mam0tcs` (harryodini588, German, Pearl House, Bargain World, Gellhorn Outfitters) was found. harryodini588's other CC parts: `kQzUM6FVQBY` (#006, Bargain World at 26:38, gun locker at 1:32:16), `sSLzq8B5eI4`/`v3YoKBKFKBk` (#007/#008, Chapter 3: hidden until Emma gets there; check chapters for salons). Other CC playthrough series worth scanning: LAST RUN (Chapter 2 parts 1–6, no commentary), EvBMB (one mission per video), Alitiger (parts 1–9), EDubsGames, Zyqorix, TimorousCapp.
+- **Capture**: write the plan as `{videoId: [t…]}` by hand when segments need different spacing (2 s on menus, 5–6 s on walking), fill `capture.template.js` (replace `__PLAN__`, `__DB__`, `__OUT__`), run it on a youtube.com/watch page. About 1 frame per second when the pane is visible.
+- **Getting frames off the PC from a cloud thread** (works, used for batches 27 and 28): `device_commit_files` the plan to `Demma-GTA\.scratchN\planN.json`; `start_remote_control` on the Demma-GTA folder with a one-command brief: run `extract_blobs.py .scratchN\planN.json .scratchN\gta-cc-frames-N.json`; when it reports "wrote N", call `stop_remote_control` (folder tools come back) and `device_stage_files` the JSON; `unpack_frames.py` makes contact sheets. Emma has to press Allow on the Remote Control card each time.
+- **Facecams**: crop instead of skipping when the overlay is in a corner (batch 26: left 62–64 % of the frame); say "(cropped)" in the caption; `build_stills.py` now fits thumbnails so crops aren't squashed, and the Credits line says some stills are cropped.
+- **Verify** every look or gun against our data before attaching: name, salon and price on the menu frame. Non-English menus are fine for pictures, but don't rename data from a translation.
+
+### Lessons and ways to improve
+- **Never run `capture.js` twice in one page, and only one thread may use the browser pane at a time.** If a run seems stuck, check `__job.state` first; a second paste starts a second loop and both write. **Extract to a file the moment `__job.done` is true**: closing or restarting the desktop app wipes IndexedDB (batch 28 was lost that way once).
+- **Keep the pane visible** (Ctrl+Shift+B): hidden, timers slow to a crawl and ads stall.
+- **Rate limits**: YouTube search fetches fail silently after ~5 in a burst; wait ~2.5 s between searches, store results on `window` and poll (the javascript tool times out at 45 s).
+- **Idea**: a small `scan_playthroughs.js` next to `find_cc_videos.js` that does the description grep above and prints `videoId | timestamp | line` for every CC match, so the next thread can plan a batch from one call.
+- **Idea**: `pack_own.py` for Emma's own screenshots (PLAN Phase 1.1) is still the surest way to get the remaining salon looks.
+- **Data clash to check**: Pearl House menu prices in `D0F-Mam0tcs` are about 12 % above our NiaDB prices, and its Lucia colour page shows several colours where our data lists only Lilac Blue (Log, batch 27).
+
+### Picture batches since
+Batches 28–30 were finished by a later pictures thread (Log). Take the next free capture names from section 3 item 1, not from here.
+
 ## 1. Emma and how she wants it done
 - **Where she is**: Chapter 2, Ultimate Edition, next story mission **New Look** (Pearl House Hair Salon, Port Gellhorn). She plays passively and spares people.
 - **Strict chapter gating**: nothing from Chapter 3 or later may show at Chapter 2: no names, pins, pictures or hints. `node tools/check_accuracy.js` checks it (map pins, every view, More pages, the home screen). It must say `0 problems at Ch 2` before any go-live.
