@@ -170,6 +170,9 @@ Open, shown as unconfirmed in the app: Shark Knife spot (`g46`), Dirt Merchants 
 
 ## Log (newest first)
 
+### 5 Dec 2026, 17:25 UTC: shop Where lines for PICTURE-QUEUE section C (captions and map thread)
+- Lead's ask: sharpen Where lines and pins for the section C items with no picture source. All 24 already had pins. 13 shop rows in `data/shops.js` now name a neighbour you can see from the street (Open GTA 6 Map spots within ~40 m of our pin): n4 n7 n9 n14 n19 n23 hs6 hs7 hs9 hs11 hs14 hs16 hs18. Left as they were: n10 n11 n12 n15 n16 n20 hs12 hs13 o3 o11 o14 (no named neighbour or the line already says one). Side note: Open GTA 6 Map also has a "Couch Trap" by Ledford Motorcycle Workshop in Grayson, which supports our `e38` start (CONFLICTS row still open).
+
 ### 5 Dec 2026, 17:10 UTC: item map links and Chapter 1–2 locations (captions and map thread)
 - Emma's brief (picture push): the cloud content/map thread "improves the related item captions, map links, and missing location data without touching media-pack files".
 - **On the map from every find, secret and encounter card**: a button in the card's actions (`mapBtn` next to `acts()` in `index.html`) opens the map on that pin, with Back to where you were. It reads "On the map" for exact pins, "Rough spot on map" for rings and towns, "Area on the map" for shaded areas.
