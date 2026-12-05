@@ -2,7 +2,17 @@
 
 *Sections 2 to 4 refreshed 5 Dec 2026, 01:40 UTC, for the next team (Emma: "Get everything on main and I'll start the rest with another team to finish. Update plans for them"). First written 4 Dec 2026. This is the one file to read first. Older entries, word for word, are in `docs/HISTORY.md`: look things up there by id when you need a method or a source.*
 
-## Current work (lead picture push, 5 Dec 2026 16:35 UTC): this table wins over older plans below
+## Current work (find things, map filters, all-chapter search; Emma 5 Dec 17:49 UTC): this table wins
+Full brief: `docs/PLAN-FIND-SEARCH.md`. **Rule change**: every chapter's info is reachable, clearly chapter-labelled, with an optional Current chapter filter the player picks; never silently hide later chapters. Emma never takes screenshots. Start state: `main` = `881264f` (picture batch 35 live); 1,879 items, 293 exact pins, 74 dashed, 42 areas.
+
+| Pri | Owner (branch) | Files | Source lead | Done when | Status |
+|---|---|---|---|---|---|
+| 1 | Lane 2: map filters and search (`ux/*`) | `index.html`, `tools/smoke.js`, regression scripts | player tasks in the brief; Filters button active state (ATMs alone) | every control, marker and count agree at 360/420/1280 px; search defaults to all chapters with labels, groups, exact-first, aliases ("crazy tractor"), Current chapter filter; return location kept | started |
+| 2 | Lane 1: discovery sweep (`sweep/*`) | `data/*.js` rows, `docs/SWEEP-SEEN.md`, a sweep log doc; not `index.html` | r/GTA6, VI Extra, GTADB random events, Caleb tractor guide | each candidate logged with source, lineage, confidence; deduped; corroborated rows added with chapter labels | started |
+| 3 | Coordinator | `docs/HANDOFF.md`, `docs/PLAN*.md`, `tools/check_accuracy.js` (CRLF, chapter rule), merges | none | data inventory recorded before merges (ids, pins, areas, saved-progress keys); regression checks that nothing is dropped; accuracy Ch 1–5, smoke at 3 widths, /go-live | running |
+| 4 | PC picture thread (`pic/*`) | stills pipeline only | CC BY leads in `docs/PICTURE-QUEUE.md` | next batch `ccgta39`/`batch36` | between batches |
+
+## Earlier current work (lead picture push, 5 Dec 2026 16:35 UTC; batches 34 and 35 live)
 Emma (16:26): add substantially more useful in-game pictures that help her play, find things, recognise places and choose shops/items; Ch 1–2 first. Every picture must answer "is this the place?", "what am I looking for?", "what does it look like?" or "where do I interact?". Source order: her own screenshots, Rockstar media, CC BY YouTube stills (registered), creator permission, approved CC map sources. Workers push small commits to their own branch; the coordinator merges serially into `main`, runs the gates and /go-live.
 
 Start state: `main` = `503905b`. Coverage (`node tools/coverage.js`): finds/secrets/encounters 127 of 355 pictured (Ch 1: 57 without, Ch 2: 94 without); salon looks 35 of 414; specials 60 of 130; guns and melee 37 of 75; database cars 25 of 182; shops 68 of 170. Next free capture names: `ccgta37` / `gta-cc-frames-37.json` / `batch34-plan.json` / `.scratch37`.
