@@ -790,6 +790,30 @@
    "channel": "https://www.youtube.com/@dpjsc08",
    "title": "GTA 6 - TOP 10 FASTEST CARS In The Game & How To Get Them! (All Car Locations)",
    "licence_checked": "2026-12-05"
+  },
+  "Ojbi8P2Ir20": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - ALL HAIRSTYLES (Jason & Lucia)",
+   "licence_checked": "2026-12-05"
+  },
+  "7HPD51n7SDY": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Change Your HAIRSTYLE In GTA 6",
+   "licence_checked": "2026-12-05"
+  },
+  "9aLDDN5bRps": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL BARBER Locations - GTA 6",
+   "licence_checked": "2026-12-05"
+  },
+  "R9dCI9deeBI": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Unlock SARA'S UNISEX SALON In GTA 6 (Ultimate Edition)",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5184,6 +5208,60 @@
    "video": "h52k9A3f5y4",
    "t": 528,
    "caption": "Piccia Furia in its Big Cat livery (a standout version)"
+  },
+  {
+   "item": "hs8",
+   "video": "Ojbi8P2Ir20",
+   "t": 1,
+   "caption": "Bellissima Hair Salon: the menu (hairstyle, hair colour, facial hair)"
+  },
+  {
+   "item": "hs8",
+   "video": "Ojbi8P2Ir20",
+   "t": 29,
+   "caption": "Jason trying the Straight Quiff ($46) at Bellissima"
+  },
+  {
+   "item": "hs8",
+   "video": "9aLDDN5bRps",
+   "t": 27,
+   "caption": "Map card: a small salon for quick trims and basic cuts"
+  },
+  {
+   "item": "hs15",
+   "video": "7HPD51n7SDY",
+   "t": 15,
+   "caption": "Gabriel Wexler salon, Ocean Beach: the front"
+  },
+  {
+   "item": "hs15",
+   "video": "7HPD51n7SDY",
+   "t": 27,
+   "caption": "Inside Gabriel Wexler: the front desk"
+  },
+  {
+   "item": "hs15",
+   "video": "7HPD51n7SDY",
+   "t": 36,
+   "caption": "Gabriel Wexler menu: hairstyle, hair colour, makeup"
+  },
+  {
+   "item": "hs5",
+   "video": "R9dCI9deeBI",
+   "t": 30,
+   "caption": "Map card: Sara's Unisex Salon, Hamlet (Ultimate Edition)"
+  },
+  {
+   "item": "hs5",
+   "video": "R9dCI9deeBI",
+   "t": 63,
+   "caption": "Sara's Unisex Salon: the way in"
+  },
+  {
+   "item": "hs5",
+   "video": "R9dCI9deeBI",
+   "t": 66,
+   "caption": "Inside Sara's Unisex Salon"
   }
  ]
 }
