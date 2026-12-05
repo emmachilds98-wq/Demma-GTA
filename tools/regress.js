@@ -119,6 +119,9 @@ const srv = http.createServer((q, r) => {
       t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Meditation/i.test(document.querySelector("#pinSheet").innerText)), "search: a layer spot opens on the map with its card");
       t(JSON.stringify((await state()).done) === dn1 && (await state()).ch === ch0, "search: opening a layer spot leaves ticks and chapter alone");
       await p.evaluate(() => document.querySelector("[data-pclose]").click()); } }
+  { await p.evaluate(() => { location.hash = "now"; }); await wait(400); await p.evaluate(() => document.querySelector("[data-tipg]").click()); await wait(500);
+    t(await p.evaluate(() => location.hash === "#tips" && [...document.querySelectorAll("#tipList details[open] summary")].some(x => /Criminal Profile/.test(x.textContent))), "Ending tracker: What's this? opens Tips at Criminal Profile");
+    t((await state()).ch === ch0, "What's this? leaves the chapter alone"); }
   let r = await srch(later); t(r.later > 0, `later-chapter "${later}" is labelled as later at Chapter 2`);
   await p.evaluate(() => document.querySelector('#resList [data-ss="cur"]').click()); await wait(300);
   r = await p.evaluate(() => ({ later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText }));
