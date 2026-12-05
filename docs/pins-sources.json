@@ -1655,12 +1655,6 @@
   "err_m": 8,
   "date": "2026-12-05"
  },
- "e17": {
-  "src": "gtadb L264 \"Radio Mast, Bluegrass\"; Open GTA 6 Map (CC BY 4.0) bird nest on the mast and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) radio tower egg within 5 m",
-  "how": "landmark",
-  "err_m": 5,
-  "date": "2026-12-05"
- },
  "e64": {
   "src": "gtadb L264 \"Radio Mast, Bluegrass\"; Open GTA 6 Map (CC BY 4.0) bird nest on the mast and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) radio tower egg within 5 m",
   "how": "landmark",

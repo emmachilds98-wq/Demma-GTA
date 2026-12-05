@@ -8,9 +8,8 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 | Pin | Item | Chapter | Ring | Status | What was checked |
 |---|---|---|---|---|---|
-| `e76` | Jet ski dog | Ch 1 | 900 m | Checked, can't be exact | Roams (a dog on a jet ski): no fixed spot. |
 | `e10` | Monument code room (Evergreen Cabin) | Ch 3 | 80 m | Checked, can't be exact | No second source names the room's building (Evergreen Cabin is not on gtadb). |
-| `e42` | Mushroom obstacle course | Ch 2 | 80 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
+| `e9` | Mushroom trip (was `e42`, merged 5 Dec) | Ch 2 | 80 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `e1` | UFO abduction | Ch 2 | 300 m | Conflict | Sources disagree: Open GTA 6 Map's matching event is ~1 km south-east (CONFLICTS). |
 | `e19` | Cool Dog | Ch 1 | 250 m | Checked, can't be exact | Roams: no fixed spot. |
 | `e62` | Messages in bottles | Ch 1 | 350 m | Checked, can't be exact | Bottles are spread along the coast: no single spot. |
