@@ -37,5 +37,9 @@ const ATMS = [[-7086,317],[-6922,38],[-6915,637],[-6846,535],[-6532,-182],[-6522
 Object.assign(GMAN, {ks68:[-2419,-5891], ks69:[-6938,330], ks70:[-557,-70], ks71:[-314,118], ks72:[-310,243], ks73:[-205,2243], ks74:[1443,1290], ks75:[1466,1293], ks76:[1584,1226], ks77:[1776,634], ks78:[1632,214], ks79:[-275,3965], ks80:[-230,4038], ks81:[-6365,3891], ks82:[-1178,61], ks83:[-909,-998], ks84:[-1731,-2416]});
 Object.assign(COL_REG, {mj4:"GR", ml11:"VC", ml14:"PG", mj9:"VC", ml1:"KY", mj6:"VC", ml7:"VC", mj13:"PG", mj7:"VC", mj5:"VC", ml6:"VC"});
 Object.assign(GMAN, {mj4:[-5150,-3127,30], ml11:[1461,119,30], ml14:[-6131,4381,30], mj9:[-2620,655,30], ml1:[-5236,-7273,30], mj6:[-289,1109,30], ml7:[-970,1508,30], mj13:[-6974,3743,30], mj7:[-1222,-1443,30], mj5:[-1828,-2445,30], ml6:[-1620,455,30]});
+/* more magazine spots (pictures thread 5 Dec 2026): dashed estimates from a Reddit list of spots (r/GTA6, Pleasant_Try_609) placed by named landmarks in Open GTA 6 Map;
+   mj10 is that map's unnamed Jason magazine in Balsero, which sits where the Reddit list puts Rose Buzz Cut (south of Lumberjack's trailer). */
+Object.assign(COL_REG, {mj1:"KY", mj2:"KY", mj3:"GR", mj10:"VC", ml2:"KY", ml13:"LE", ml15:"PG"});
+Object.assign(GMAN, {mj1:[-2180,-5274,100], mj2:[-1898,-5430,100], mj3:[-5090,-3135,80], mj10:[-2647,460,30], ml2:[-2760,-6080,100], ml13:[-1430,2920,100], ml15:[-5340,3450,40]});
 /* 5 Dec 2026, Emma chose on a card: shop spots from Open GTA 6 Map (it matched all 40 gtadb-checked shops within 20 m) show as solid pins with a fan-map note */
 const GFAN = new Set("ks6 ks7 ks14 ks16 ks17 ks18 ks19 ks24 ks25 ks26 ks28 ks31 ks35 ks38 ks42 ks43 ks44 ks45 ks57 ks47 ks48 ks49 ks50 ks51 ks52 ks53 ks54 ks55 ks56 ks58 ks61 ks63 ks66 hs8 hs9 hs11 hs18 xs4 xs5 xs10 o5 ps4 ps6 ps7 ps8 ps9 ps10 ps11 ps12 ps13 ps14 ps17 ps18 ps19 ks68 ks69 ks70 ks71 ks72 ks73 ks74 ks75 ks76 ks77 ks78 ks79 ks80 ks81 ks82 ks83 ks84".split(" "));
