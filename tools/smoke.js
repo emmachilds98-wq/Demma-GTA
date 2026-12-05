@@ -115,6 +115,31 @@ const srv = http.createServer((q, r) => {
   const pins = await p.evaluate(() => document.querySelectorAll(".leaflet-marker-icon, .leaflet-interactive").length);
   if (!pins) fails.push("[map] no pins drew");
 
+  // UX-TEST P1 checks (5 Dec 2026): Back stays in the app, search finds catalogues, tabs and the map return you to where you were
+  where = "ux";
+  const hv = () => p.evaluate(() => location.hash + "|" + document.body.dataset.view);
+  await p.evaluate(() => { location.hash = "more"; }); await settle(300);
+  await p.click('#sub-home [data-sub="codes"]'); await settle(150);
+  await p.goBack(); await settle(250);
+  if (!(await hv()).startsWith("#more|more")) fails.push(`[ux] Back from Codes didn't return to More (got ${await hv()})`);
+  for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet"]) {
+    await p.fill("#q", q); await settle(150);
+    const n = await p.locator("#resList .it").count();
+    if (!n) fails.push(`[ux] searching "${q}" found nothing`);
+  }
+  await p.fill("#q", "grill"); await settle(150);
+  await p.click('#resList [data-lka="gz"]'); await settle(300);
+  await p.click('#tabs button[data-v="now"]'); await settle(150);
+  await p.click('#tabs button[data-v="more"]'); await settle(300);
+  if (!(await hv()).startsWith("#looks|more")) fails.push(`[ux] More tab didn't reopen Your look (got ${await hv()})`);
+  const mb = p.locator('#v-more .on [data-lkmap]').first();
+  if (await mb.count()) { await mb.click(); await settle(600);
+    const chip = await p.evaluate(() => { const c = document.querySelector("#mapBack"); return c && !c.hidden ? c.textContent : ""; });
+    if (!chip) fails.push("[ux] no Back chip on the map after Map from Your look");
+    else { await p.click("#mapBack"); await settle(300); if (!(await hv()).startsWith("#looks|more")) fails.push(`[ux] the map's Back chip didn't return to Your look (got ${await hv()})`); } }
+  await p.evaluate(() => { location.hash = "collect/wdb/sp"; }); await settle(300);
+  if (!(await p.evaluate(() => { const b = document.querySelector('[data-dbs="sp"]'); return b && b.classList.contains("on"); }))) fails.push("[ux] #collect/wdb/sp didn't open Shop vs special");
+
   await b.close(); srv.close();
   if (notes.length) console.log([...new Set(notes)].map(n => "note: " + n).join("\n"));
   const uniq = [...new Set(fails)];

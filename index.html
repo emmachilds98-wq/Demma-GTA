@@ -451,7 +451,7 @@ body[data-view=more][data-sub=secrets]{--bg:#062a33;--ink:#f4efe6;--card:#0b3843
 .gbb .lnk,.dbbar+.note .lnk,.gbtab .lnk{background:none;border:0;padding:0;color:var(--sea);font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer;text-align:left}.gbgo{margin-top:8px}
 .wvw{margin-top:10px}.wvr{display:flex;flex-direction:column;gap:4px;padding:6px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.wvw>.wvr:first-of-type{border-top:0}.wvr label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.wvr input{margin-top:1px;flex:none;width:22px;height:22px;accent-color:var(--sea)}.wvt{display:flex;flex-direction:column;gap:3px;min-width:0}.wvt .nm{font-weight:700}.wvt small,.wvn{color:var(--muted);font-size:13px;line-height:1.35}.wvr .jls{padding-left:28px}.wvs .gbgo{align-self:flex-start;margin-top:4px}.wvh{margin:8px 0 2px;font-size:13px;color:var(--muted)}.wvc{padding:8px 10px}.wvst{font-size:13px;line-height:1.4}.wvst i{font-style:normal;font-weight:700}.wvst .up{color:var(--sea)}.wvst .dn{color:var(--coral)}.gbvs tr.me th,.gbvs tr.me td{background:color-mix(in srgb,var(--sea) 10%,transparent)}.gbvs tbody th small{font-weight:500;color:var(--muted)}
 .dbbar{display:flex;gap:6px;align-items:center;margin:2px 0 6px}.dbbar span{color:var(--muted);font-weight:700;margin-right:4px}.dbbar button{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Archivo,sans-serif}.dbbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ph2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 4px}
+.ph2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 4px}.mapback{margin-right:auto;align-self:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font:700 13px/1.1 inherit;cursor:pointer;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mapback[hidden]{display:none}
 .mapwrap{position:relative;max-height:min(70vh,640px);overflow:auto;border-radius:18px;border:1px solid var(--line);background:#cfe7ee;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 #mapSvg{display:block;width:100%;height:auto}#mapSvg .sea{fill:#bfe0ea}#mapSvg .land2{fill:#efe4c8;stroke:#d9c79c;stroke-width:6;stroke-linejoin:round}#mapSvg .lake{fill:#9fd0dd}#mapSvg .mrg{fill:none;stroke:#b9a679;stroke-width:3;stroke-dasharray:10 10}#mapSvg .mlab{font:800 30px Archivo,sans-serif;fill:#5b4a2a;text-anchor:middle;paint-order:stroke;stroke:#f7efdb;stroke-width:8px;stroke-linejoin:round;pointer-events:none}#mapSvg .mlab.sm{font-size:18px;fill:#3e6f7c}
 
@@ -1625,7 +1625,7 @@ p.note{font-size:13px;margin:6px 0}
     <h1 id="moreH">More</h1>
     <p class="appupd"><button class="btn ghost sm" id="appUpd" type="button">Get the latest version</button> <small id="appVer"></small></p>
     <div class="chips" id="subTabs"><button data-sub="home" class="suball">All</button><button data-sub="photos">Photos</button><button data-sub="looks">Your look</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
-    <div class="sub" id="sub-home"><h2 class="mth">Playing</h2><div class="mtiles"><button type="button" class="mtile" data-sub="money"><b>Money</b><small>Savings goals and big payouts</small></button><button type="button" class="mtile" data-sub="play"><b>Activities</b><small>Hobbies, stats and pay-outs</small></button><button type="button" class="mtile" data-sub="crime"><b>Robbery</b><small>What to rob, losing the police</small></button><button type="button" class="mtile" data-sub="photos"><b>Photos</b><small>Official shots, your own</small></button></div><h2 class="mth">Your look</h2><div class="mtiles lktiles"><button type="button" class="mtile" data-sub="looks" data-lka="h"><b>Hair</b><small>Styles, colours, magazines</small></button><button type="button" class="mtile" data-sub="looks" data-lka="b"><b>Beards</b><small>Jason</small></button><button type="button" class="mtile" data-sub="looks" data-lka="m"><b>Makeup</b><small>Lucia</small></button><button type="button" class="mtile" data-sub="looks" data-lka="n"><b>Nails</b><small>Lucia</small></button><button type="button" class="mtile" data-sub="looks" data-lka="gz"><b>Grills</b><small>Gold teeth, both</small></button><button type="button" class="mtile" data-sub="looks" data-lka="pc"><b>Piercings</b><small>Brows, nose, ears</small></button><button type="button" class="mtile" data-sub="looks" data-lka="tt"><b>Tattoos</b><small>Studios by style</small></button><button type="button" class="mtile" data-sub="looks" data-lka="jw"><b>Jewellery</b><small>Chains, rings, watches</small></button><button type="button" class="mtile" data-sub="looks" data-lka="cl"><b>Clothes</b><small>Shops and brands</small></button><button type="button" class="mtile" data-sub="looks" data-lka="plan"><b>Salon trips</b><small>Your wanted looks</small></button></div><h2 class="mth">Checklists and lookups</h2><div class="mtiles"><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>80 challenges, 70 for 100%</small></button><button type="button" class="mtile" data-sub="trophies"><b>Trophies</b><small>Side trophies to tick off</small></button><button type="button" class="mtile" data-sub="radio"><b>Radio</b><small>Stations, hosts, hidden two</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Buttons and hidden moves</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="cheats"><b>Cheats</b><small>After the story</small></button><button type="button" class="mtile" data-sub="wiki"><b>Wiki</b><small>GTA 6 Wiki pictures</small></button></div><h2 class="mth">This app</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div></div>
+    <div class="sub" id="sub-home"><h2 class="mth">Playing</h2><div class="mtiles"><button type="button" class="mtile" data-sub="money"><b>Money</b><small>Savings goals and big payouts</small></button><button type="button" class="mtile" data-sub="play"><b>Activities</b><small>Hobbies, stats and pay-outs</small></button><button type="button" class="mtile" data-sub="crime"><b>Robbery</b><small>What to rob, losing the police</small></button><button type="button" class="mtile" data-sub="photos"><b>Photos</b><small>Official shots, your own</small></button></div><h2 class="mth">Your look</h2><div class="mtiles lktiles"><button type="button" class="mtile" data-sub="looks" data-lka="h"><b>Hair</b><small>Styles, colours, magazines</small></button><button type="button" class="mtile" data-sub="looks" data-lka="b"><b>Beards</b><small>Jason</small></button><button type="button" class="mtile" data-sub="looks" data-lka="m"><b>Makeup</b><small>Lucia</small></button><button type="button" class="mtile" data-sub="looks" data-lka="n"><b>Nails</b><small>Lucia</small></button><button type="button" class="mtile" data-sub="looks" data-lka="gz"><b>Grills</b><small>Gold teeth, both</small></button><button type="button" class="mtile" data-sub="looks" data-lka="pc"><b>Piercings</b><small>Brows, nose, ears</small></button><button type="button" class="mtile" data-sub="looks" data-lka="tt"><b>Tattoos</b><small>Studios by style</small></button><button type="button" class="mtile" data-sub="looks" data-lka="jw"><b>Jewellery</b><small>Chains, watches, glasses, hats</small></button><button type="button" class="mtile" data-sub="looks" data-lka="cl"><b>Clothes</b><small>Shops and brands</small></button><button type="button" class="mtile" data-sub="looks" data-lka="plan"><b>Salon trips</b><small>Your wanted looks</small></button></div><h2 class="mth">Checklists and lookups</h2><div class="mtiles"><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>80 challenges, 70 for 100%</small></button><button type="button" class="mtile" data-sub="trophies"><b>Trophies</b><small>Side trophies to tick off</small></button><button type="button" class="mtile" data-sub="radio"><b>Radio</b><small>Stations, hosts, hidden two</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Buttons and hidden moves</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="cheats"><b>Cheats</b><small>After the story</small></button><button type="button" class="mtile" data-sub="wiki"><b>Wiki</b><small>GTA 6 Wiki pictures</small></button></div><h2 class="mth">This app</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div></div>
     <div class="sub" id="sub-photos">
       <p class="lead">Official shots, plus your own.</p>
       <div class="chips" id="galTabs"></div>
@@ -1784,7 +1784,7 @@ p.note{font-size:13px;margin:6px 0}
   </section>
 
   <section class="view" id="v-map" data-name="Map">
-    <div class="ph2"><h1>Map</h1><span class="note" id="mapN"></span></div>
+    <div class="ph2"><h1>Map</h1><button type="button" class="mapback" id="mapBack" data-mapback hidden></button><span class="note" id="mapN"></span></div>
     <div class="lfwrap">
       <div id="lmap" role="application" aria-label="Map of Leonida with pins"></div>
       <div class="mtop"><input type="search" id="mapQ" class="mq" placeholder="Search the map: a place, shop or secret" aria-label="Search the map"><div class="chips mf" id="mapF"></div><div class="mtw"><button class="msc l" data-msc="-1" aria-label="Scroll the buttons left" tabindex="-1">‹</button><div class="chips mf mt" id="mapT" role="group" aria-label="Show or hide on the map"></div><button class="msc r" data-msc="1" aria-label="Scroll the buttons right" tabindex="-1">›</button></div></div>
@@ -1806,6 +1806,7 @@ p.note{font-size:13px;margin:6px 0}
     <p>Unofficial fan guide, checked 2 Dec 2026. Payouts and codes are player-reported. Ticks stay on this device.</p>
     <details><summary>Sources</summary><ul>
       <li><a href="https://howtovideogame.com/gta-6-piercings">HowToVideoGame, GTA Playbook, GameRant, Viced, getvicekeys, iplaygta6, Game8, Dexerto: grills, piercings and jewellery (facts only)</a></li>
+      <li><a href="https://gtafits.com/">GTA 6 Fits: second source for jewellery, watches, glasses, hats and piercings (prices, shops and who can wear them; facts only)</a></li>
       <li><a href="https://www.powerpyx.com/?p=367985">PowerPyx: full walkthrough, all missions</a></li>
       <li><a href="https://www.powerpyx.com/?p=374431">PowerPyx: Strangers &amp; Freaks</a></li>
       <li><a href="https://gamingpromax.com/gta-6-chapter-2-paradise-lost-walkthrough/">GamingProMax: Chapter 2 walkthrough</a></li>
@@ -2270,6 +2271,16 @@ renderTips();
 
 /* chapter-filtered renders */
 let cat = "all";
+/* UX-TEST P1 (5 Dec 2026): real history so Back stays in the app. navTo pushes a new address (replace = swap the current one);
+   scrollMem keeps where you were on each address so Back and the tabs put you back there. */
+const scrollMem = {}; let navLast = location.hash || "#now", navCur = null;
+const navHash = () => location.hash || "#now";
+function navTo(h, replace, y) { h = "#" + String(h).replace(/^#/, ""); if (h === navHash()) return; scrollMem[navHash()] = y ?? window.scrollY; try { history[replace ? "replaceState" : "pushState"]({app:1}, "", h); } catch (e) {} navCur = history.state; navLast = h; }
+/* Collect tools have their own address: #collect/wdb, #collect/wdb/sp, #collect/cb … */
+/* pictures and lazy lists can still be growing, so set the old scroll position twice */
+const scrollBack = h => { const y = scrollMem[h] || 0; window.scrollTo(0, y); [60, 250].forEach(t => setTimeout(() => { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, t)); };
+const colHash = () => "collect" + (cat === "all" ? "" : "/" + cat + ((cat === "wdb" || cat === "vdb") && typeof dbSort !== "undefined" && dbSort !== "class" ? "/" + dbSort : ""));
+const colSync = () => { if (document.body.dataset.view !== "collect") return; const h = "#" + colHash(); if (h !== navHash()) navTo(h, (navHash().split("/")[1] || "all") === cat); };
 const F = () => st.fch === "all" ? "all" : +st.fch;
 const renderMissions = () => { const f = F(); $$(".panel").forEach(p => p.classList.toggle("on", f === "all" || p.id === "ch-" + f)); };
 const CORD = ["c", "g", "v", "p", "m", "s"], CPL = {g:"Guns", v:"Vehicles", p:"Garages", m:"Mods & paint", s:"Clothes & style", c:"Collectibles"};
@@ -2278,6 +2289,7 @@ const cgrp = (dot, title, list, note) => { if (!list.length) return ""; const sp
   return `<section class="cgrp cg-${dot}"><div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div>${note ? `<p class="cgn">${note}</p>` : ""}${body}</section>`; };
 const grp = (dot, title, list) => list.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div><div class="gc">${list.map(cCard).join("")}</div>` : "";
 const renderCollect = () => {
+  colSync();
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }
   if (cat === "cb") { $("#colList").innerHTML = renderCB(); return; }
   if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); return; }
@@ -2373,7 +2385,7 @@ const wStock = w => { const k = typeof WSTOCK !== "undefined" && WSTOCK[w[0]]; i
 const wGet = w => { const g = typeof WGET !== "undefined" && WGET[w[0]]; return g ? `<p class="note">${g[0]}${g[1] < 2 ? " (one guide)" : ""}</p>` : ""; };
 const wvWays = w => { const l = wvOf(w[0]); return `<div class="cal t wvw"><b>Shop, special and custom</b><div class="wvr wvs"><span class="wvt"><span class="nm">Shop version</span><span class="bds"><span class="bd g">Shop</span></span><small>${w[9]}. ${w[0] === "w46" ? "Ultimate Edition: free from the weapon locker." : wStock(w)}</small></span>${wvCustom(w)}</div>${l.length ? `<p class="wvh">Special versions (${l.length}): their look and parts are fixed, they can't be modified, and once picked up they stay yours for good. Same damage as the shop gun; the numbers show accuracy, handling, range and rounds against the stock ${w[1]}, so a shop one with parts may still beat them.</p>${l.map(wvRow).join("")}` : ""}</div>`; };
 const wvCompare = L => { let html = `<p class="note">Each shop gun with the special versions you can get at your chapter. Tick the ones you have. Shop guns take parts (Build a custom one); special versions can't be modified.</p>`;
-  WCLS.forEach(c => { const l = L.filter(w => w[2] === c[0] && wvOf(w[0]).length); if (!l.length) return; const ids = l.flatMap(w => wvOf(w[0]).map(v => v[0])); html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct" data-gids="${ids.join(" ")}">${ids.length}</span></div><div class="gc">${l.map(w => `<div class="it wvc"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[1]}</b><small>${w[3]} · ${w[9]}</small></div></div>${wvWays(w)}</div>`).join("")}</div>`; });
+  WCLS.forEach(c => { const l = L.filter(w => w[2] === c[0] && wvOf(w[0]).length); if (!l.length) return; const ids = l.flatMap(w => wvOf(w[0]).map(v => v[0])); html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct" data-gids="${ids.join(" ")}">${ids.length}</span></div><div class="gc">${l.map(w => `<div class="it wvc" data-wv="${w[0]}"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[1]}</b><small>${w[3]} · ${w[9]}</small></div></div>${wvWays(w)}</div>`).join("")}</div>`; });
   const m = WUNQ.filter(v => !v[2] && wvOk(v)); if (m.length) html += `<div class="gh"><i class="dot t"></i><b>Special melee</b><span class="ct" data-gids="${m.map(v => v[0]).join(" ")}">${m.length}</span></div><div class="gc"><div class="it wvc"><div class="cal t wvw">${m.map(wvRow).join("")}</div></div></div>`;
   return html; };
 /* moved to data/weapons.js: VDB, VCLS */
@@ -3127,36 +3139,91 @@ const tracker = () => {
 const VIEWS = ["now","missions","map","collect","more"];
 const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","backup","look"];
 const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",backup:"Backup"};
+let moreLast = "";
 const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); const act = v === "more" && st.sub === "secrets" ? "secrets" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = st.sub === "secrets" || st.sub === "home"; };
+let mapFrom = null;
+const NAVL = {now:"Now", missions:"Missions", res:"results"};
+const navLabel = vw => vw === "collect" ? (cat === "all" ? "Collect" : (CATS.find(c => c[0] === cat) || [0, "Collect"])[1]) : vw === "more" ? (st.sub === "looks" ? ((typeof LKAREA !== "undefined" && LKAREA.find(a => a[2].includes(st.lkCat))) || [0, "Your look"])[1] : (SUBN[st.sub] || "More").split(":")[0]) : NAVL[vw] || "where you were";
+const mapBackDraw = () => { const b = $("#mapBack"); if (!b) return; b.hidden = !mapFrom; if (mapFrom) b.textContent = "\u2039 Back to " + mapFrom.label; };
 const go = (v, push) => {
   let ch = null;
+  const prev = document.body.dataset.view, prevH = navHash(), prevL = prev ? navLabel(prev) : "", y0 = window.scrollY;
+  if (/^collect\//.test(v) || (v === "collect" && !push)) { const p = v.split("/"); cat = CATS.some(c => c[0] === p[1]) ? p[1] : "all"; if (cat === "wdb" || cat === "vdb") dbSort = p[2] || "class"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); v = "collect"; renderCollect(); }
   if (/^ch[1-5]$/.test(v)) { ch = +v.slice(2); v = "missions"; st.fch = ch; save(); renderFiltered(); }
   if (v === "story") v = "missions";
   if (v === "ultimate") v = "collect";
-  if (v === "more") setSub("home");
+  if (v === "more") { setSub("home"); moreLast = "home"; }
   const sub = SUBS.includes(v) ? v : null;
-  if (sub) { setSub(v); v = "more"; }
+  if (sub) { setSub(v); moreLast = v; v = "more"; }
   if (!VIEWS.includes(v)) v = "now";
   $("#q").value = "";
+  if (v === "map" && push && prev && prev !== "map") mapFrom = {h:prevH, label:prevL};
   setView(v);
-  if (push) { try { history.replaceState(null, "", "#" + (ch ? "ch" + ch : sub && sub !== "home" ? sub : v)); } catch (e) {} window.scrollTo(0, 0); }
+  if (push) { navTo(ch ? "ch" + ch : sub && sub !== "home" ? sub : v === "collect" ? colHash() : v, false, y0); window.scrollTo(0, 0); }
+  mapBackDraw();
   if (v === "missions" && push) { const n = $(".panel.on .ms.next"); if (n) setTimeout(() => n.scrollIntoView({block:"center"}), 30); }
 };
-const fromHash = () => { const h = (location.hash || "#now").slice(1); if (h.startsWith("i=")) { jumpTo(decodeURIComponent(h.slice(2))); return; } go(h, false); };
+/* one place that turns an address into a screen: #q=... (search), #i=... (an item), #collect/..., a view or a More page */
+const route = (h, push) => {
+  if (h.startsWith("i=")) { jumpTo(decodeURIComponent(h.slice(2))); return; }
+  if (h.startsWith("q=")) { let q = ""; try { q = decodeURIComponent(h.slice(2)); } catch (e) {} if (q.trim().length >= 2) { $("#q").value = q; search(q); if (push) navTo("q=" + encodeURIComponent(q.trim())); return; } h = "now"; }
+  go(h, push);
+};
+const fromHash = () => route(navHash().slice(1), false);
+/* UX-TEST P1 item 2: the main search also finds places (shops, salons, map places), guns, cars and Your look.
+   Shops and places are never gated (they aren't story); special guns keep to your chapter through wvOk. */
+const SQSYN = [[/^(gun|guns|gun ?shops?|ammu|ammu-?nation|weapons?|weapon shops?)$/, x => x.kind === "Gun shop"], [/^(mod|mods|mod ?shops?|tuning|upgrades?)$/, x => x.kind === "Mod shop"], [/^(respray|paint|spray|pay ?n'? ?spray)$/, x => x.kind === "Pay 'n' Spray"], [/^(barbers?|salons?|hair|haircuts?|hairdressers?|beauty)$/, x => /^Hair/.test(x.kind)], [/^(grills?|grillz)$/, x => typeof GRILL_AT !== "undefined" && GRILL_AT.includes(x.id)], [/^piercings?$/, x => typeof PIERCE_AT !== "undefined" && PIERCE_AT.includes(x.id)], [/^tattoos?$/, x => /^Tattoo/.test(x.kind)], [/^(clothes|clothing|outfits?|fashion|clothes shops?)$/, x => /^Clothes/.test(x.kind)]];
+let SQSH = null;
+const sqShops = () => SQSH || (SQSH = [].concat(
+  SHOPS.map(x => ({id:x[0], n:x[1], kind:"Gun shop", where:`${x[3]}, ${x[2]} County`, r:x[4], x:`${x[5]} stock${x[6] ? ". Special gun: " + x[6] : ""}`})),
+  MODS.map(x => ({id:x[0], n:x[1], kind:"Mod shop", where:`${x[4]}, ${x[3]} County`, r:x[5], x:`${x[2]}: ${x[6]}`})),
+  PNS.map(x => ({id:x[0], n:x[1], kind:"Pay 'n' Spray", where:`${x[2]}, ${x[3]} County`, r:x[4], x:"Repairs, resprays and registering cars"})),
+  STY.map(x => ({id:x[0], n:x[1], kind:x[2], where:(x[3] ? x[3] + ", " : "") + x[4] + " County", r:x[5], x:""}))));
+const sqEsc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const sqCard = (name, badge, text, btns, pay) => `<div class="it mn sq"><div class="row1"><b>${name}</b>${pay ? `<span class="pay">${pay}</span>` : ""}</div><div class="bds">${badge}</div>${text ? `<p>${text}</p>` : ""}<div class="jls">${btns}</div></div>`;
+const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().includes(q);
+  /* places */
+  const syn = SQSYN.find(x => x[0].test(q)), sh = sqShops().filter(x => (syn && syn[1](x)) || has(x.n + " " + x.kind + " " + x.where + " " + (REGN[x.r] || "")));
+  const pl = plSearch(q), atm = /^(atms?|cash ?machines?|cash points?)$/.test(q);
+  let ph = sh.slice(0, 15).map(x => sqCard(sqEsc(x.n), `<span class="bd c">${x.kind}</span>`, sqEsc(x.where) + (x.x ? `<br><small>${sqEsc(x.x)}</small>` : ""), `<button class="jl t" data-mpin="${x.id}">On the map</button>`)).join("");
+  ph += pl.slice(0, 12).map(x => { const p = GPL[x.k]; return sqCard(sqEsc(p[0]), `<span class="bd c">${(PCM[x.c] || [0, GPLN[p[4]] || "Place"])[1]}</span>`, sqEsc(p[1] || "Leonida"), `<button class="jl t" data-mplc="${x.k}">On the map</button>`); }).join("");
+  if (atm) ph += sqCard("ATMs", `<span class="bd c">Map layer</span>`, "Pay in the cash you're carrying: it's lost if you're busted or killed.", `<button class="jl t" data-matm>Show ATMs on the map</button>`);
+  const more = Math.max(0, sh.length - 15) + Math.max(0, pl.length - 12);
+  if (more) ph += `<p class="note">${more} more. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`;
+  if (ph) g.push(["Places", ph]);
+  /* guns: shop guns (catalogue) and special versions at your chapter */
+  const gs = WDB.filter(w => (w[0] !== "w46" || st.ch >= 2) && has(w[1] + " " + w[3])), us = WUNQ.filter(v => wvOk(v) && has(v[1]));
+  const gh = gs.map(w => sqCard(sqEsc(w[1]), `<span class="bd c">${w[3]}</span>`, "", `<button class="jl t" data-jump="${w[0]}">Gun stats</button>${wvOf(w[0]).length ? `<button class="jl t" data-gosp="${w[0]}">Shop vs special (${wvOf(w[0]).length})</button>` : ""}`, w[9])).join("")
+    + us.map(v => { const b = WDB.find(w => w[0] === v[2]); return sqCard(sqEsc(v[1]), `<span class="bd ${WHOW[v[3]][1]}">Special${b ? " " + sqEsc(b[1]) : ""} · ${WHOW[v[3]][0]}</span>`, sqEsc(v[4]), (v[2] ? `<button class="jl t" data-gosp="${v[2]}">Shop vs special</button>` : `<button class="jl t" data-gosp="">Special melee</button>`) + wvLink(v[6])); }).join("");
+  if (gh) g.push(["Guns", gh]);
+  /* cars */
+  const cs = VDB.filter(v => has(v[1] + " " + v[3]));
+  const chh = cs.slice(0, 20).map(v => { const vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return sqCard(sqEsc(v[1]), `<span class="bd c">${v[3]}</span>`, "", `<button class="jl t" data-jump="${v[0]}">Car stats</button>`, vi[0] ? "$" + vi[0].toLocaleString("en-GB") : ""); }).join("") + (cs.length > 20 ? `<p class="note">${cs.length - 20} more in Collect, Car stats.</p>` : "");
+  if (chh) g.push(["Cars", chh]);
+  /* Your look: areas, grills, piercings, jewellery */
+  const lb = (k, t) => `<button class="jl t" data-sub="looks" data-lka="${k}">${t || "Open in Your look"}</button>`;
+  let lh = (typeof LKAREA !== "undefined" ? LKAREA.filter(a => a[1].length > 3 && (has(a[1]) || a[1].toLowerCase().startsWith(q.replace(/s$/, "")))) : []).map(a => sqCard("Your look: " + a[1], `<span class="bd c">Your look</span>`, "", lb(a[2][0], "Open " + a[1]))).join("");
+  if (typeof GRILLZ !== "undefined") lh += GRILLZ.filter(x => has(x[0] + " " + x[1] + " grill")).map(x => sqCard(sqEsc(x[1]), `<span class="bd c">${sqEsc(x[0])}</span>`, "", lb("gz"), "$" + x[2].toLocaleString("en-GB"))).join("");
+  if (typeof PIERCE !== "undefined") lh += PIERCE.filter(x => has(x[1] + " " + x[2] + " " + x[3] + " piercing")).slice(0, 12).map(x => sqCard(sqEsc(x[2]), `<span class="bd c">Piercing · ${x[0] === "J" ? "Jason" : "Lucia"}</span>`, sqEsc(x[3]), lb("pc"), "$" + x[4])).join("");
+  if (typeof JEWEL !== "undefined") lh += JEWEL.filter(x => has(x[1] + " " + x[2] + " " + x[3] + " " + x[5] + " jewellery")).slice(0, 12).map(x => sqCard(sqEsc(x[2]), `<span class="bd c">${sqEsc(x[1])}${x[0] ? " · " + (x[0] === "J" ? "Jason" : "Lucia") : ""}</span>`, sqEsc([x[3], x[5]].filter(Boolean).join(", ")), lb("jw"), sqEsc(x[4]))).join("");
+  if (lh) g.push(["Your look", lh]);
+  return g; };
 const search = q => {
   q = q.trim().toLowerCase();
-  if (q.length < 2) { fromHash(); return; }
+  if (q.length < 2) { const keep = $("#q").value; fromHash(); $("#q").value = keep; return; }
   /* Search keeps to Emma's chapter: later-chapter missions, finds, don'ts, secrets and activities stay out (only a count shows). */
   const cap = st.ch || 1, hid = [0], okS = (c, id) => { const ok = !(c > cap) || st.done[id]; if (!ok) hid[0]++; return ok; };
   const pool = [ALL.filter(m => okS(m.ch, m.id)).map(mCard).join(""), COL.filter(c => okS(c[4], c[0])).map(cCard).join(""), EARN.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join(""), AV.filter(a => okS(a.ch)).map(a => `<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`).join(""), TIPS.map(g => g[1].filter(tipOk).map(tipCard).join("")).join(""), CODES.map(codeRow).join(""), TROPHIES.map(trCard).join(""), SECRETS.filter(x => okS(x[2], x[0])).map(secCard).join(""), ACT.filter(a => okS(a[4], a[0])).map(actCard).join(""), ROB.map(robRow).join("") + FENCE.map(fenceRow).join(""), CHAL.map(g => g[4].map((c, i) => chalCard(g, c, i)).join("")).join(""), CHEATS.map(cheatRow).join("")];
   const names = ["Missions","Collect","Money","Don't","Tips","Codes","Trophies","Secrets","Activities","Robbery","Challenges","Cheats"];
   const box = document.createElement("div");
   const out = [];
+  const extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
   pool.forEach((html, gi) => {
     box.innerHTML = html;
     const hits = [...box.querySelectorAll(".it")].filter(el => el.textContent.toLowerCase().includes(q));
     if (hits.length) out.push(`<div class="grp">${names[gi]}</div>` + hits.map(h => { h.classList.add("open"); h.classList.remove("next"); return h.outerHTML; }).join(""));
+    if (gi === 0 && extra) out.push(extra);
   });
   $("#resH").textContent = out.length ? "Results" : "No matches";
   const later = hid[0] ? [ALL.filter(m => m.ch > cap && !st.done[m.id]), COL.filter(c => c[4] > cap && !st.done[c[0]]), SECRETS.filter(x => x[2] > cap && !st.done[x[0]]), ACT.filter(a => a[4] > cap && !st.done[a[0]])].flat().filter(x => JSON.stringify(x).toLowerCase().includes(q)).length : 0;
@@ -3189,7 +3256,7 @@ const jumpTo = id => {
   else if (/^r\d+$/.test(id)) { view = "secrets"; const e = ENC.find(x => x[0] === id); ch = e ? Math.max(e[2], st.ch) : st.ch; }
   else if (/^a\d+$/.test(id)) { view = "play"; const a = ACT.find(x => x[0] === id); ch = a ? Math.max(a[4], st.ch) : st.ch; }
   else if (/^t\d+$/.test(id)) { view = "trophies"; ch = "all"; }
-  else if (/^[wd]\d+$/.test(id)) { view = "collect"; ch = st.ch; cat = id[0] === "w" ? "wdb" : "vdb"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); }
+  else if (/^[wd]\d+$/.test(id)) { view = "collect"; ch = st.ch; cat = id[0] === "w" ? "wdb" : "vdb"; dbSort = "class"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); }
   else { view = "collect"; const c = COLN[id]; ch = c ? (c[5] || Math.max(c[4], st.ch)) : st.ch; cat = "all"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "all")); }
   st.fch = ch; openSet.add(id); save(); renderFiltered(); go(view, true);
   setTimeout(() => { const el = [...document.querySelectorAll(`.view.on .it[data-mid="${id}"]`)][0]; if (el) { el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60);
@@ -3235,6 +3302,10 @@ document.addEventListener("click", e => {
   const lk = e.target.closest("[data-lk]");
   if (lk) { st.look = st.look || {}; st.look[lk.dataset.lk] = lk.dataset.lv; st.lookTouched = 1; save(); applyLook(); return; }
   if (e.target.closest("#lookReset")) { st.look = {}; st.lookTouched = 1; save(); applyLook(); return; }
+  if (e.target.closest("[data-mapback]")) { const f = mapFrom; mapFrom = null; while (ovClose()); if (f) { route(f.h.slice(1), true); scrollBack(f.h); } mapBackDraw(); return; }
+  const mpi = e.target.closest("[data-mpin],[data-mplc],[data-matm],[data-mq]"); if (mpi) { const d = mpi.dataset; if (d.matm !== undefined) { mapATM = true; mfSave(); } if (d.mq) { mapQ = d.mq; const mi = $("#mapQ"); if (mi) mi.value = d.mq; } go("map", true);
+    setTimeout(() => { if (!LM) return; if (d.mpin) { const i = mapAll("all").find(x => x.id === d.mpin); if (i) LM.setView(g2ll(...placeOf(i).g), Math.max(LM.getZoom(), 3.5)); try { openPin(d.mpin); } catch (er) {} } else if (d.mplc) { const p = GPL[+d.mplc]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(+d.mplc); } else renderMap(); }, 250); return; }
+  const gsp = e.target.closest("[data-gosp]"); if (gsp) { const w = gsp.dataset.gosp; cat = "wdb"; dbSort = "sp"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "wdb")); renderCollect(); go("collect", true); setTimeout(() => { const el = w ? $(`.it.wvc[data-wv="${w}"]`) : [...$$(".view.on .gh")].pop(); if (el) { el.scrollIntoView({block:"start"}); window.scrollBy(0, -70); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60); return; }
   const jp = e.target.closest("[data-jump]");
   if (jp) { jumpTo(jp.dataset.jump); return; }
   const dn = e.target.closest("[data-done]");
@@ -3263,7 +3334,7 @@ document.addEventListener("click", e => {
     else if (k === "mstory") mapMS = !mapMS;
     else if (k === "atm") mapATM = !mapATM;
     else if (k === "my") { st.myHide = !st.myHide; save(); if ($("#mapFS").hidden === false) setTimeout(renderMapFS, 0); }
-    else if (k === "done") mapHideDone = !mapHideDone; else if (k === "due") mapDue = !mapDue; else if (k === "places") mapPlaces = mapPlaces ? 0 : 1; else if (k === "style") { if (LM) { LBase[mapStyle()].remove(); st.mapStyle = mapStyle() === "off" ? "det" : "off"; save(); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } } else if (k === "labels") mapLabels = mapLabels ? 0 : 1; else mapF[k] = mapF[k] ? 0 : 1; mfSave(); renderMap(); return; }
+    else if (k === "done") mapHideDone = !mapHideDone; else if (k === "due") mapDue = !mapDue; else if (k === "places") mapPlaces = mapPlaces ? 0 : 1; /* "style" is the Clothes and hair pins; the map style is sty:det / sty:off (an old toggle here swapped the map instead, 5 Dec 2026) */ else if (k === "labels") mapLabels = mapLabels ? 0 : 1; else mapF[k] = mapF[k] ? 0 : 1; mfSave(); renderMap(); return; }
   const mj = e.target.closest("[data-mj]"); if (mj && LM) { mapJ = mj.dataset.mj; $$("#mapJump .pj").forEach(b => b.classList.toggle("on", b === mj)); const j = JUMPS.find(x => x[0] === mj.dataset.mj); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); return; }
   const plc = e.target.closest("[data-plc]"); if (plc && LM) { const p = GPL[+plc.dataset.plc]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(+plc.dataset.plc); return; }
   const mvp = e.target.closest("[data-mvpin]"); if (mvp && LM) { moveId = mvp.dataset.mvpin; $("#pinSheet").hidden = true; $("#lmap").classList.add("mving"); toast("Tap the map where it really is"); return; }
@@ -3298,10 +3369,14 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkLater,#rsAsk,#rsYes,#rsNo");
   if (!b || b === document.body || b === document.documentElement) return;
-  if (b.dataset.v) go(b.dataset.v, true);
+  if (b.dataset.v) { const tab = b.closest("#tabs"), vw = document.body.dataset.view;
+    if (tab && b.dataset.v === "more" && vw !== "more" && moreLast && !["home", "secrets"].includes(moreLast)) go(moreLast, true);
+    else if (tab && b.dataset.v === "collect" && vw === "collect" && cat !== "all") { cat = "all"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "all")); renderCollect(); go("collect", true); }
+    else go(b.dataset.v, true);
+    if (tab) { mapFrom = null; mapBackDraw(); if (vw !== document.body.dataset.view && ["more", "collect"].includes(document.body.dataset.view)) scrollBack(navHash()); } }
   else if (b.dataset.go) go(b.dataset.go, true);
   else if (b.dataset.f) { st.fch = b.dataset.f === "all" ? "all" : +b.dataset.f; save(); renderFiltered(); window.scrollTo(0, 0); }
-  else if (b.dataset.sub) { if (b.dataset.lka) { st.lkCat = b.dataset.lka; if (typeof lkV !== "undefined") lkV.show = 48; } const fromHome = st.sub === "home" || b.dataset.sub === "home"; setSub(b.dataset.sub); setView("more"); save(); try { history.replaceState(null, "", "#" + (b.dataset.sub === "home" ? "more" : b.dataset.sub)); } catch (er) {} if (fromHome) window.scrollTo(0, 0); }
+  else if (b.dataset.sub) { if (b.dataset.lka) { st.lkCat = b.dataset.lka; if (typeof lkV !== "undefined") lkV.show = 48; } const fromHome = st.sub === "home" || b.dataset.sub === "home", y0 = window.scrollY; setSub(b.dataset.sub); moreLast = b.dataset.sub; $("#q").value = ""; setView("more"); save(); navTo(b.dataset.sub === "home" ? "more" : b.dataset.sub, false, y0); if (fromHome) window.scrollTo(0, 0); }
   else if (b.id === "bkMake") { st.bkAt = Date.now(); save(); $("#bkOut").value = makeCode(); $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Backup code ready. Copy it and keep it safe."; }
   else if (b.id === "bkCopy") { st.bkAt = Date.now(); save(); if (!$("#bkOut").value) $("#bkOut").value = makeCode(); const v = $("#bkOut").value; try { navigator.clipboard.writeText(v).then(() => { $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Copied."; }, () => { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; }); } catch (er) { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; } }
   else if (b.id === "bkLoad") { const r = readCode($("#bkIn").value); $("#rsMsg").className = r ? "msg" : "msg err"; $("#rsMsg").textContent = r ? "Restored. Your ticks and tracker are back." : "That code didn't work. Check it was copied in full."; }
@@ -3379,8 +3454,23 @@ $("#welcome").addEventListener("click", e => {
   }
 });
 if (st.wNeed) welcome();
-$("#q").addEventListener("input", e => search(e.target.value));
-window.addEventListener("hashchange", fromHash);
+/* search is in the address (#q=grill): the first letters add a history entry, more typing just updates it */
+let qFrom = "#now";
+$("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = navHash().startsWith("#q=");
+  if (v.length >= 2) { if (!onQ) qFrom = navHash(); navTo("q=" + encodeURIComponent(v), onQ); } else if (onQ) navTo(qFrom, true);
+  search(e.target.value); });
+/* Back closes an open picture, sheet or full-screen map first, then goes to the previous screen and its scroll position.
+   Opening one adds a history entry (watched on the hidden attribute, so every way of opening it is covered). */
+const OVS = ["#lightbox", "#lkSheet", "#pinSheet", "#mapFS"];
+const ovAny = () => OVS.some(k => { const el = $(k); return el && !el.hidden; }) || document.body.classList.contains("mapfs") || (!$("#welcome").hidden && !st.wNeed);
+const ovClose = () => { for (const k of OVS) { const el = $(k); if (el && !el.hidden) { el.hidden = true; return true; } } if (document.body.classList.contains("mapfs")) { mapFull(false); return true; } if (!$("#welcome").hidden && !st.wNeed) { wClose(); return true; } return false; };
+{ const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState({app:1, ov:1}, "", location.href); navCur = history.state; } else if (!o && s0.ov) { history.replaceState({app:1, dead:1}, "", location.href); navCur = history.state; } } catch (er) {} });
+  OVS.concat("#welcome").forEach(k => { const el = $(k); if (el) mo.observe(el, {attributes:true, attributeFilter:["hidden"]}); }); mo.observe(document.body, {attributes:true, attributeFilter:["class"]}); }
+window.addEventListener("popstate", () => { const left = navCur, h = navHash(); navCur = history.state;
+  if (ovClose()) { if (h === navLast) return; }
+  else if (h === navLast && left && (left.dead || left.ov)) { history.back(); return; }
+  if (h === navLast) return;
+  navLast = h; fromHash(); scrollBack(h); });
 /* REVIEW 7: fade the edge of a scrolling chip row only where there is more to see */
 const fadeUp = el => { const m = el.scrollWidth - el.clientWidth; el.classList.toggle("fl", el.scrollLeft > 4); el.classList.toggle("fr", m - el.scrollLeft > 4); };
 let fadeRaf = 0; const fadeAll = () => { if (fadeRaf) return; fadeRaf = requestAnimationFrame(() => { fadeRaf = 0; $$(".chips,.jumps").forEach(fadeUp); }); };
@@ -3701,9 +3791,10 @@ var exHtml = (k, w) => {
   const who = w === "J" ? "Jason" : "Lucia";
   if (k === "gz") return `<div class="card"><p class="note" style="margin:0">Both of them can wear grills. At a tattoo parlour talk to the artist, choose <b>Tattoos &amp; Piercings</b>, then press R1 to the <b>Grillz</b> tab. Buying puts them in straight away; swap or take them out at a parlour or the wardrobe at home. The Inked Mermaid in Key Lento sells them from Chapter 1.</p></div><h3 class="exh">The five sets</h3>${GRILLZ.map(g => exRow(exId("gz", [w, g[0], g[1]]), g[1], g[0], money(g[2]), g[3])).join("")}<h3 class="exh">Parlours seen with a Grillz tab</h3>${GRILL_AT.map(exShop).join("")}`;
   if (k === "pc") { const L = PIERCE.filter(x => x[0] === w), spots = [...new Set(L.map(x => x[1]))];
-    return `<div class="card"><p class="note" style="margin:0">On the <b>Piercings</b> tab in a tattoo parlour's chair (Electric Fang has none). ${who} has ${L.length}, from ${money(Math.min(...L.map(x => x[4])))} to ${money(Math.max(...L.map(x => x[4])))}. Prices below are from Freedom Tattoo in Port Gellhorn${w === "J" ? " and match The Inked Mermaid" : ""}.</p></div>` + spots.map(sp => `<h3 class="exh">${sp}</h3>` + L.filter(x => x[1] === sp).map(x => exRow(exId("pc", [w, x[2], x[3]]), x[2], x[3], money(x[4]), x[5])).join("")).join("") + `<h3 class="exh">Parlours seen with a Piercings tab</h3>${PIERCE_AT.map(exShop).join("")}`; }
-  const L = JEWEL.filter(x => !x[0] || x[0] === w);
-  return `<div class="card"><p class="note" style="margin:0">Walk up to the jewellery or watch display in a clothes shop and press Triangle, then Square to buy or Cross to buy and wear. Hats, glasses, masks and watches go on or off at the wardrobe, or hold L1 and press R1 to <b>Items</b>. A few picks for ${who}; shops have more.</p></div>` + L.map(x => exRow(exId("jw", [x[2], x[3]]), x[2], [x[1], x[3], x[0] ? "" : "fit not confirmed"].filter(Boolean).join(" · ") + `<br>${x[6] ? `<button type="button" class="exlink" data-lkmap="${x[6]}">${x[5]}</button>` : x[5]}`, x[4], x[7])).join("");
+    return `<div class="card"><p class="note" style="margin:0">On the <b>Piercings</b> tab in a tattoo parlour's chair (Electric Fang has none). ${who} has ${L.length}, from ${money(Math.min(...L.map(x => x[4])))} to ${money(Math.max(...L.map(x => x[4])))}. Prices below are from Freedom Tattoo in Port Gellhorn${w === "J" ? " and match The Inked Mermaid" : ", and Dominion Ink in Vice City charges about 10% less"}.</p></div>` + spots.map(sp => `<h3 class="exh">${sp}</h3>` + L.filter(x => x[1] === sp).map(x => exRow(exId("pc", [w, x[2], x[3]]), x[2], x[3], money(x[4]), x[5])).join("")).join("") + `<h3 class="exh">Parlours seen with a Piercings tab</h3>${PIERCE_AT.map(exShop).join("")}`; }
+  const L = JEWEL.filter(x => !x[0] || x[0] === w), JWG = [["Chains and necklaces", ["Chain","Necklace"]], ["Bracelets and bangles", ["Bracelet","Wristband"]], ["Rings", ["Ring"]], ["Earrings", ["Earrings"]], ["Watches", ["Watch"]], ["Glasses", ["Glasses"]], ["Hats and headwear", ["Hat"]]];
+  const jr = x => exRow(exId("jw", [x[2], x[3]]), x[2], [x[3], x[0] ? "" : "both"].filter(Boolean).join(" · ") + `<br>${x[6] ? `<button type="button" class="exlink" data-lkmap="${x[6]}">${x[5]}</button>` : x[5]}`, x[4], x[7]);
+  return `<div class="card"><p class="note" style="margin:0">Walk up to the jewellery, watch, glasses or hat display in a clothes shop and press Triangle, then Square to buy or Cross to buy and wear. Hats, glasses, masks and watches go on or off at the wardrobe, or hold L1 and press R1 to <b>Items</b>. A pick of ${L.length} for ${who} (both = either can wear it); shops have more, and chain stores sell the same stock at every branch. Prices are per colour where they differ.</p></div>` + JWG.map(([h, ks]) => { const R = L.filter(x => ks.includes(x[1])); return R.length ? `<h3 class="exh">${h}</h3>` + R.map(jr).join("") : ""; }).join("");
 };
 var renderLooks = () => {
   const box = $("#lkGrid"); if (!box) return;
