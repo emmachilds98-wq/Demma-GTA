@@ -77,6 +77,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 21:55 UTC: batch 41 prepared in the cloud (lane 3, pictures)
+Emma's PC was offline, so no capture. Batch 41 plan is ready (`batches/batch41-plan.json`, 111 frames, `ccgta44`): the 18 Ch 1–2 special weapons with no picture from 100% Guides `-tGxzUESkiE` (licence still to confirm on the PC; cloud can't see it) plus `e31 e90 e29 e59` from TheNeonBrief `F-nosmGwhI4`. Details and batch 42 in `docs/PICTURE-QUEUE.md`. Next free names unchanged: `ccgta44` / `gta-cc-frames-44.json` / `batch41`.
 ### 5 Dec 2026, 21:15 UTC: backup file with photos, storage on iPhone; round handover (lane 1)
 - Emma (20:59) said yes to REVIEW-2's iPhone data-safety items (5 and 6). More → Backup now leads with **Save backup file**: one `.json` with the save and her own photos (share sheet on iPhone, download elsewhere), size and photo count shown first. **Restore from a backup file** keeps a copy first, restores the save through `migrate` (old ids carried over) and only *adds* photos that aren't already there. The app asks once for persistent storage (`st.persistAsk`); the Backup page says whether the data is kept; the Home Screen tip now says why. The backup code stays text-only.
 - PR 19 (`docs/REVIEW-2.md`) merged. §2–4 rewritten as the round handover (Emma at 81% usage): every open ask is in §4.

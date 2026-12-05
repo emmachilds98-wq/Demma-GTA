@@ -10,6 +10,13 @@ How to use it:
 - Every caption should say what to notice ("Map: the trailer north of …", "Buy menu: Spangled Vatra, $…").
 - Chapter gating: everything here is Ch 0–2 unless marked; Emma is in Ch 2.
 
+## Batch 41 (prepared in the cloud, 5 Dec 2026 21:55 UTC; not captured yet)
+Plan `tools/video-stills/batches/batch41-plan.json` (111 frames; names `ccgta44` / `gta-cc-frames-44.json`):
+- `-tGxzUESkiE` 100% Guides "All 130 Legendary Weapons": the 17 stretches for the **Ch 1–2 specials with no picture** (`uv11 uv21 uv2 uv3 uv26 uv51 uv45 uv62 uv75 uv85 uv111 uv110 uv113 uv119 uv125 uv126 uv130 uv128`), 25 s each, every 5 s. Register the same frame for the matching finds too (`g5 g7 g41 g46 g47 g48 g49 g50 g51`, list below). **Licence not yet confirmed**: the cloud can't see the licence line (checked 5 Dec through Keenable: "not shown"). Confirm "Creative Commons Attribution" on the PC first; if it's Standard, drop it and use the fallbacks under the specials table.
+- `F-nosmGwhI4` TheNeonBrief (already CC BY): A5 and A6 (`e31`, `e90`, `e29`, `e59`).
+- Storyboard both before capture (HISTORY §0 step 3); the 100% Guides description times may drift.
+- Batch 42 (next): the 13 Ch 0 specials from the same video (`uv18 uv25 uv48 uv42 uv60 uv54 uv46 uv69 uv94 uv93 uv91 uv112 uv103`), then TheNeonBrief `9CbR5Kmb3EU` cars (chapters: Hypercars 0:35, Supercars 1:47, Luxury 4:02, Muscle 6:46, JDM 9:36, Sports 10:49, Monster Trucks 13:03, Novelty 14:17, Farm 17:09; licence also unconfirmed from the cloud).
+
 ## Official media: nothing new
 Rockstar's **Launch Gallery** (rockstargames.com/VI/launch-gallery, 32 unique shots: Vice City 13–27, Jason 11–19, Lucia 11–14, Jason & Lucia 14–20, Port Gellhorn 07, Grassrivers 07–08, Leonida Keys 07) is already in the app under the same numbers (`vc`, `jason`, `lucia`, `jl`, `pg`, `gr`, `keys`). No newer official screenshots found.
 
