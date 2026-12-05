@@ -1436,6 +1436,7 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 @media(max-width:600px){.lfwrap .mfold{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}.lfwrap.fold #mapT{display:none}.lfwrap .mtop{gap:5px}.lfwrap .chips button{height:32px;padding:0 10px;font-size:13px}.chips.mf.mt .mtg{height:30px;font-size:13px}.lfwrap .mq input{height:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .a2hs{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:1001;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 18px #0007;font-size:14px}.a2hs span{flex:1}.a2hs button{width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:inherit;font-size:20px;cursor:pointer}
+.wue{display:flex;align-items:center;gap:8px;margin:10px 0 0}.wue b{flex:1;font-size:15px}.wue button{min-height:38px;padding:0 16px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}.wue button.on{background:var(--coral);border-color:var(--coral);color:#1c1b2b}
 /* lean layout on phones (Dec 2026): less padding, smaller banners; html:not(#z) beats the theme rules */
 @media(max-width:600px){
 header.top{padding-top:max(6px,env(safe-area-inset-top,0px))}
@@ -1627,6 +1628,7 @@ p.note{font-size:13px;margin:6px 0}
       <p class="lead">Saved on this device.</p>
       <div id="lookBox"></div>
       <div class="row"><button class="btn ghost" id="lookReset">Back to default look</button></div>
+      <div class="row"><span>Ultimate Edition items</span><button class="btn ghost" id="ueTog" type="button">On</button></div>
       <details class="find" id="myph" open><summary>Your photos</summary>
         <p>Add your own screenshots to any item, secret, place or shop with its <b>Add photo</b> button. They're saved only in this browser on this device and never uploaded, so add them on the phone you use the guide on.</p>
         <p><b>Add lots at once:</b> name each file after the item, like <i>UFO abduction.jpg</i> or <i>Gellhorn Outfitters 2.jpg</i>, then pick them all here. Each photo goes to the item it's named after.</p>
@@ -1795,6 +1797,9 @@ let st = {done:{}, ch:2, rel:3, sav:5000, pj:"Professional", pl:"Professional", 
 let FIRST = false;
 try { const s = JSON.parse(localStorage.getItem("leonida-guide") || "null"); if (s) st = Object.assign(st, s); else FIRST = true; } catch (e) {}
 st.reveal = st.reveal || {}; st.done = st.done || {};
+/* Ultimate Edition items show by default; "No" on the home screen or in More → Look hides them (st.noUE, applied on load) */
+if (st.noUE) { for (let i = COL.length - 1; i >= 0; i--) if (COL[i][7]) COL.splice(i, 1); }
+const setUE = on => { if (!on === !!st.noUE) return; st.noUE = !on; save(); location.reload(); };
 const save = () => { try { localStorage.setItem("leonida-guide", JSON.stringify(st)); } catch (e) {} };
 const PROFILES = ["Professional","Hardened","Violent","Psycho","Irredeemable"];
 const REL = ["","Running on Empty","Partners in Crime","Crazy in Love","Hot Together"];
@@ -2612,7 +2617,7 @@ const openPin = id => { const i = mapItems().find(x => x.id === id) || null; if 
   const dn = st.done[i.id], sh = ["shop","car","style"].includes(i.t), lab = sh ? i.kind : ({sec:"Secret", enc:"Encounter", act:"Activity", col:"Item or garage", gop:"Gang operation · " + i.gang})[i.t] || tn[1];
   const dlTxt = i.dl && !dn ? (i.dl < st.ch ? `<p class="pdl late"><b>Chapter ${i.dl} has ended.</b> This was tied to Chapter ${i.dl}, so it may be gone. Check in game before you hunt for it.</p>` : `<p class="pdl"><b>Deadline:</b> do this before Chapter ${i.dl} ends${ENDS[i.dl] ? ` (${ENDS[i.dl].m})` : ""}${i.dl === st.ch ? ". That's this chapter." : "."}</p>`) : "";
   const ueTxt = i.ue && !dn ? `<p class="pue"><b>Ultimate Edition extra.</b> Only on your edition, so claim it while it's open.</p>` : "";
-  const shopTxt = i.kind === "Ammu-Nation" ? (!st.done.g25 ? `<p class="pue"><b>Ultimate reminder:</b> your free pistols (Jason's ES9, Lucia's K17, Hawk & Little Morgan revolvers) are in the weapon locker at Ammu-Nations that have one. <button class="lnk" data-jump="g25">Open it</button></p>` : "") : i.from ? `<p class="note">Unlocked by the mission ${i.from}.</p>` : "";
+  const shopTxt = i.kind === "Ammu-Nation" ? (!st.done.g25 && !st.noUE ? `<p class="pue"><b>Ultimate reminder:</b> your free pistols (Jason's ES9, Lucia's K17, Hawk & Little Morgan revolvers) are in the weapon locker at Ammu-Nations that have one. <button class="lnk" data-jump="g25">Open it</button></p>` : "") : i.from ? `<p class="note">Unlocked by the mission ${i.from}.</p>` : "";
   $("#pinSheet").innerHTML = `<div class="ps"><div class="psb${picsOf(i.id).length || RPH[i.r] || plPic(pl.pk) ? " big" : ""}">${picsOf(i.id).length ? `<img loading="lazy" class="pscov" src="${picsOf(i.id)[0].url}" alt="" data-gview="${i.id}" data-gi="0">` : plPic(pl.pk) ? ppImg(pl.pk, "pscov", `data-plc="${pl.pk}"`) : RPH[i.r] ? `<img loading="lazy" class="pscov" src="${oimg(RPH[i.r])}" alt="" data-gview="gal:${RGAL[i.r]}" data-gi="0">` : postcard(i.r, 360, 70)}<span>${PCARD[i.r] ? PCARD[i.r][0] : ""}</span></div><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${tn[2]}">${lab} · ${REGN[i.r]}</small><h3>${i.n}</h3><div class="bds" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><span class="bd c">${sh && i.kind !== "Fence" && !i.ue ? "Area opens Ch " + i.ch : "Ch " + i.ch + "+"}</span>${sh ? (i.sel ? `<span class="bd lo">${i.sel} stock</span>` : "") : wc(i.w)}${i.ue ? '<span class="bd y">Ultimate</span>' : ""}${dn ? `<span class="bd g">${sh ? "Visited" : "Done"}</span>` : ""}</div>${dlTxt}${ueTxt}<p><b>Where:</b> ${i.where}</p>${i.get ? `<p><b>${sh ? (i.t === "style" ? "Type" : i.kind === "Pay 'n' Spray" ? "Does" : "Sells") : "You get"}:</b> ${i.get}</p>` : ""}${shopTxt}${i.t === "gop" ? `<p><b>Safe:</b> ${i.code}</p>${i.tip ? `<p>${i.tip}</p>` : ""}` : ""}${noteBox(i.id)}<div class="acts"><button class="ab pri" data-pdone="${i.id}">${dn ? (sh ? "Mark not visited" : "Mark not done") : (sh ? "Mark visited" : "Mark done")}</button>${sh ? (i.kind === "Fence" ? `<button class="ab" data-go2="crime">All fences</button>` : "") : i.t === "gop" ? `<button class="ab" data-go2="crime">All gang operations</button>` : `<button class="ab" data-jump="${i.id}">Full steps</button>`}<a class="ab" href="${photoUrl(i.n)}" target="_blank" rel="noopener">See photos</a>${photoBits(i.id)}<button class="ab" data-note="${i.id}">${noteOf(i.id) ? "Edit note" : "Add note"}</button><button class="ab" data-share="${i.id}">Share</button>${LM ? `<button class="ab" data-wpset="${g2ll(...pl.g).join(",")}">Set waypoint</button>` : ""}</div>${galBox(i.id)}<p class="note">${pl.how === "spot" ? `Pin is at ${pl.near ? pl.near : "the spot"} on the community map.` : pl.how === "rand" ? `No fixed spot: it can happen anywhere in the shaded area${pl.near ? " around " + pl.near : ""}.` : pl.how === "near" ? `Pin is near ${pl.near}, not the exact spot.` : pl.how === "town" ? `Pin is in ${pl.near}, not the exact spot.` : "Pin shows the area, not the exact spot."}</p></div>`;
   $("#mapFS").hidden = true; $("#pinSheet").hidden = false; ppFill($("#pinSheet")); };
 const shareItem = async id => {
@@ -3035,6 +3040,7 @@ const wDraw = () => {
     : `<div class="wstory"><img src="${oimg(CHPH[ch] || "vc08")}" alt=""><div class="wsi"><span class="wk">Chapter ${ch} · ${CHN[ch] || ""}</span>${nx ? `<small>Next story mission</small><h2>${wEsc(nx.n)}</h2>${who ? `<p>Play as ${who}</p>` : ""}` : `<h2>Story finished</h2>`}<div class="wacts"><button class="btn" type="button" data-wnav="now">Carry on</button>${nx ? `<button class="btn ghost" type="button" data-wjump="${nx.id}">Mission details</button>` : ""}</div><span class="wprog">${done} of ${mains.length} story missions done</span></div></div>`;
   el.innerHTML = `<div class="win"><div class="wtop"><span class="kick">GTA VI guide</span>${first ? "" : `<button class="wx" type="button" data-wclose="1" aria-label="Close the home screen">×</button>`}</div><h1 id="wH">${first ? "Welcome to Leonida" : "Home"}</h1>
   ${story}
+  ${first ? `<div class="wue"><b>Have the Ultimate Edition?</b><button type="button" data-wue="1" class="${st.noUE ? "" : "on"}">Yes</button><button type="button" data-wue="0" class="${st.noUE ? "on" : ""}">No</button></div>` : ""}
   <h2>Areas</h2><p class="lead">Open and not done yet.</p>
   <div class="wareas">${regs.map(j => `<button type="button" class="wa${j[0] === base ? " base" : ""}" data-warea="${j[0]}">${RPH[j[0]] ? `<img class="pcard" src="${thumb(oimg(RPH[j[0]]))}" alt="" loading="lazy">` : postcard(j[0]).replace("<svg", '<svg preserveAspectRatio="xMidYMid slice"')}<span class="wat"><b>${j[1]}</b>${WSUB[j[0]] ? `<small>${WSUB[j[0]]}</small>` : ""}${j[0] === base ? `<span class="wbase">You're based here</span>` : ""}${cnt(rc[j[0]])}</span></button>`).join("")}<button type="button" class="wa all" data-warea="all"><span class="wat"><b>Whole map</b><small>All of Leonida</small>${cnt(rc.all)}</span></button></div>
   <h2>Go to</h2><div class="wgo2">${WGO.map(g => `<button type="button" data-wnav="${g[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${WICO[g[0]]}</svg>${g[1]}</button>`).join("")}</div>
@@ -3049,6 +3055,7 @@ const wDraw = () => {
 const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
+{ const u = $("#ueTog"); if (u) { u.textContent = st.noUE ? "Off: turn on" : "On: turn off"; u.onclick = () => setUE(!!st.noUE); } }
 /* one-time tip in iPhone/iPad Safari: add to Home Screen (never shown when already opened from the Home Screen) */
 { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
   if (ios && !standalone && !st.a2hs) { const t = document.createElement("div"); t.className = "a2hs"; t.setAttribute("role", "status");
@@ -3057,6 +3064,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidd
 $("#welcome").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.wclose) { wClose(); return; }
+  if (b.dataset.wue) { setUE(b.dataset.wue === "1"); return; }
   if (b.dataset.wscroll) { $("#wWhere").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (b.dataset.wnav) { wClose(); go(b.dataset.wnav, true); return; }
   if (b.dataset.wjump) { wClose(); jumpTo(b.dataset.wjump); return; }
