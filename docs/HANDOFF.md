@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 23:45 UTC: encounter lists closed out (lane 2)
+- gta6gps' reward list diffed: `r14` reopened (reward may differ by spot), `r71` and `r74` details. The big community lists (gtatown 644, tildrix 632, gta6-maps 628) are copies of the same GTABase/Open GTA 6 Map rows, so the encounter part of §4 lane 2 item 1 is done; next is missing pins and places. Detail in `docs/SWEEP-SEEN.md`.
+
 ### 5 Dec 2026, 23:30 UTC: slow loading traced, Ch 3+ encounter sweep (lane 2)
 - Emma (23:03) said loading is slow. Measured at 420 px with 4x CPU slowdown: `#now` 1.7 s, `#map` 9.0 s; the profile is Leaflet `_listens`/`createIcon`/DOM churn from ~4,900 default-on layer markers, not data size (~0.1 s to parse all data). Passed to lane 1 (map code); lane 2 offered to move `LAYERS` into its own `data/layers.js` if lane 1 wants it lazy.
 - Ch 3+ slice of §4 lane 2 item 1: `r78`, `r79`, secret `e104` added; `r66`, `r46` confirmed (flags off), `r44` updated. Detail in `docs/SWEEP-SEEN.md`. Next: Dexerto index N–Z, gtatown's 644, then missing pins and places.
