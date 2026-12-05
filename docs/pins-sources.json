@@ -1882,5 +1882,41 @@
   "how": "twosrc",
   "err_m": 11,
   "date": "2026-12-05"
+ },
+ "c18": {
+  "src": "Open GTA 6 Map Book Swap 7, 8 m apart",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "g41": {
+  "src": "Open GTA 6 Map Lavinia card spot vs Field Guide Redneck W-22, 28 m apart",
+  "how": "twosrc",
+  "err_m": 28,
+  "date": "2026-12-05"
+ },
+ "g43": {
+  "src": "Open GTA 6 Map Cockroach Xtreme 556 vs Field Guide grenade launcher in the same garage, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "g36": {
+  "src": "Open GTA 6 Map San4San K17 vs Field Guide Sound4Sound Studio, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "e48": {
+  "src": "Open GTA 6 Map The Voice in the Tall Grass vs Field Guide child's voice pin, 25 m apart",
+  "how": "twosrc",
+  "err_m": 25,
+  "date": "2026-12-05"
+ },
+ "r27": {
+  "src": "Open GTA 6 Map Bank Robbery (Lombank - Bayside) vs Field Guide Lombank - Bayside, 16 m apart",
+  "how": "twosrc",
+  "err_m": 16,
+  "date": "2026-12-05"
  }
 }
