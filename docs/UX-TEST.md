@@ -10,7 +10,10 @@ Emma (5 Dec): "test the site as a user looking for various things so use cases t
 - **Hairstyles**: search finds them by name ("faux hawk" lists five, with price and salon).
 - **Your look → Grills** answers "which grill, how much, where" on one page, with *Map* buttons for each parlour.
 - **Map search** finds places ("Arrow Gas" lists all five Arrow stations) and the gas-station layer shows the pumps.
-- Chapter gating held everywhere tried: later-chapter matches only show as a count.
+- (Old rule, replaced 5 Dec 18:35) Chapter gating held everywhere tried: later-chapter matches only showed as a count.
+
+## Status (5 Dec 2026, 18:50 UTC)
+P1 items 1–4 are live (Back stays in the app, search covers guns, cars, shops, salons, Your look and places, More reopens the last page, Collect tools have addresses) and P3 item 7 (`#q=` in the address). The chapter wording below dates from the old gating rule: search now covers all chapters with labels and an optional My chapter filter. Open: P2 items 5–6, P3 items 8–10, and the full filter walk in `docs/HANDOFF.md` §4 (lane 1).
 
 ## Problems, in priority order
 
@@ -43,7 +46,7 @@ Emma (5 Dec): "test the site as a user looking for various things so use cases t
 1. P1 items 1–4 together (one `index.html` change set, one go-live). Add to `tools/smoke.js`: Back from a More page stays inside the app; searching `Klose`, `Arrow Gas`, `grill`, `Barnacle` returns at least one result; More tab returns to the last More page.
 2. P2 items 5–6 (map lane, after or alongside HANDOFF §3 item 11).
 3. P3 when there's time.
-Keep every new search group chapter-gated through the same `okS` check, and re-run `check_accuracy.js` (it walks every view at Ch 2).
+Label every search group's chapter (all chapters show; the My chapter filter hides later ones only when switched on), and re-run `check_accuracy.js` and `regress.js`.
 
 ## Re-running this test
 Serve the repo (`python3 -m http.server`), Playwright 420 × 900 with `serviceWorkers: "block"` and an init script that sets `localStorage["leonida-guide"] = '{"done":{}}'` once (a state with `v2` but no ticks sits at Ch 1). App consts aren't globals, so drive it through the DOM: fill `#q` and read `#resList .grp`; tabs are `#tabs button[data-v]`; More pages are cards in `#v-more`; check `location.hash` and `document.body.dataset.view/sub` after each tap, and `page.goBack()` for Back.

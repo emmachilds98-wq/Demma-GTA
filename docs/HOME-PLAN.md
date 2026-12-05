@@ -20,7 +20,7 @@ There are **two home screens** that overlap:
 8. **Stat tiles look tappable but aren't** (Missions, Saved, Together, Profile).
 9. **Row meta icons** (📷 3, Map, Mission) are shown but only work after expanding the row.
 10. **Every row on Now says "Ch 2+"** although everything there is open now: noise.
-11. **Spoiler-light:** the overlay's chapter picker shows every later chapter's title. Show "Chapter N" only until it's reached (or a chapter is picked there).
+11. **Spoiler-light** (still fits the all-chapters rule of 5 Dec: later content is available, but the first-run picker needn't name later chapters): the overlay's chapter picker shows every later chapter's title. Show "Chapter N" only until it's reached (or a chapter is picked there).
 
 ## The plan
 

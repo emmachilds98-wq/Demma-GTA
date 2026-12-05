@@ -1,6 +1,6 @@
 # Plan: find things, trust the map filters, search every chapter (Emma, 5 Dec 2026 17:49 UTC)
 
-Emma's brief, kept so the work survives if usage runs out. Current-work table: `docs/HANDOFF.md` top.
+Emma's brief, kept for its detail. **Folded into `docs/HANDOFF.md` §1 and §3–4 on 5 Dec 18:50 UTC** (Emma's 18:35 brief): the rule change is done (`check_accuracy.js` §2 rewritten), search fixes are live; the filter walk and search work are lane 1's items 3–4 there.
 
 ## Rule change
 All chapters' information is accessible, not hidden because her save is earlier (she's in Chapter 2). Keep chapter labels clear and offer an optional **Current chapter** filter that the player chooses. Never silently hide later-chapter results. This replaces the old "nothing from a later chapter shows" rule; `check_accuracy.js`'s Ch 2 gating check must change to "later-chapter items are labelled and the current-chapter filter hides them only when on".
