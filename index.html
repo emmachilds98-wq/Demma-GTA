@@ -271,6 +271,7 @@ kbd.pf-a{background:#2e9e3f;color:#fff;border-color:#2e9e3f}kbd.pf-b{background:
 kbd.pf-a,kbd.pf-b,kbd.pf-xx,kbd.pf-y{border-radius:999px;min-width:22px;justify-content:center;padding:0}
 .note{color:var(--muted);font-size:15px}
 .grp{font-size:14px;font-weight:700;color:var(--muted);margin:18px 0 4px}
+.sch{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 3px}.sch.later{color:#d99a00}.sscope{margin:4px 0 6px}
 .empty{padding:28px 0;text-align:center;color:var(--muted)}
 .prgbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:6px 0 2px}
 .prgbar i{display:block;height:100%;background:var(--sea)}
@@ -2710,7 +2711,7 @@ const MGI = (svg, c) => `<i class="gi"><svg viewBox="0 0 24 24">${svg}</svg></i>
 const mtg = (k, on, c, ic, label, aria) => `<button class="mtg${on ? " on" : ""}" data-mf="${k}" aria-pressed="${!!on}" style="--c:${c}"${aria ? ` aria-label="${aria}"` : ""}>${ic}${label}</button>`;
 const mapAllOn = () => !mapOff && MTYPES.every(t => mapF[t[0]]) && PCAT.every(c => mapPC[c[0]]) && (!LM || mapATM) && !Object.keys(mapK).some(k => mapK[k]) && !mapDue && !mapUE;
 const mapAllOff = () => mapOff || (!MTYPES.some(t => mapF[t[0]]) && !PCAT.some(c => mapPC[c[0]]) && !mapATM && !mapMS);
-const mapAtDef = () => mfActive() === 0 && !mapATM && !mapMS && !mapOff;
+const mapAtDef = () => mfActive() === 0;
 const mapToggles = (pills) => pills.map(p => `<button data-mf="${p[0]}" class="mtg on np" style="--c:#0a9bb8" aria-label="Remove filter: ${p[1]}">${p[1]} <span aria-hidden="true">✕</span></button>`).join("") + (st.wp && LM ? `<button data-mf="wp" class="mtg on" style="--c:#c13cff"><i class="gi">${WPI}</i>Waypoint</button><button data-mf="wpx" class="mtg on np" style="--c:#c13cff" aria-label="Clear waypoint">✕</button>` : "")
   + mtg("due", mapDue, "#e5484d", MGI('<path fill-rule="evenodd" d="M12 3.5a8.5 8.5 0 110 17 8.5 8.5 0 010-17zm0 3.2a5.3 5.3 0 100 10.6 5.3 5.3 0 000-10.6z"/>'), "Deadlines only", "Show only things with a chapter deadline")
   + (LM ? `<button data-near="c" class="mtg mact" style="--c:#fff" aria-label="What's open near the middle of the map">${MGI('<path fill-rule="evenodd" d="M11 1.5h2v2.6a8 8 0 016.9 6.9h2.6v2h-2.6a8 8 0 01-6.9 6.9v2.6h-2v-2.6A8 8 0 014.1 13H1.5v-2h2.6A8 8 0 0111 4.1zm1 4.5a6 6 0 100 12 6 6 0 000-12zm0 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/>')}Near here</button>` : "")
@@ -2826,12 +2827,12 @@ document.addEventListener("click", e => { const z = e.target.closest("[data-mzoo
 const mapFull = on => { document.body.classList.toggle("mapfs", on); const w = document.querySelector(".lfwrap"); if (w) w.classList.toggle("fs", on); const b = document.querySelector(".mfull"); if (b) { b.innerHTML = FSI(on); b.setAttribute("aria-label", on ? "Close full-screen map" : "Full-screen map"); } if (LM) setTimeout(() => { LM.invalidateSize(); renderMap(); }, 60); };
 addEventListener("hashchange", () => { if (document.body.classList.contains("mapfs")) mapFull(false); });
 addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("mapfs") && $("#mapFS").hidden && $("#pinSheet").hidden) mapFull(false); });
-if (st.mapf) { Object.assign(mapF, st.mapf.t || {}); mapWho = st.mapf.who || "all"; mapReg = st.mapf.reg || "all"; mapUE = !!st.mapf.ue; mapHideDone = !!st.mapf.hd; mapDue = !!st.mapf.due; mapMS = !!st.mapf.ms; mapATM = !!st.mapf.atm; mapK = st.mapf.k || {}; if (st.mapf.pc) Object.assign(mapPC, st.mapf.pc); }
+if (st.mapf) { Object.assign(mapF, st.mapf.t || {}); mapWho = st.mapf.who || "all"; mapReg = st.mapf.reg || "all"; mapUE = !!st.mapf.ue; mapHideDone = !!st.mapf.hd; mapDue = !!st.mapf.due; mapMS = !!st.mapf.ms; mapATM = !!st.mapf.atm; mapOff = !!st.mapf.off; mapK = st.mapf.k || {}; if (st.mapf.pc) Object.assign(mapPC, st.mapf.pc); }
 const mfSave = () => { st.mapf = {t:{...mapF}, who:mapWho, reg:mapReg, ue:mapUE ? 1 : 0, hd:mapHideDone ? 1 : 0, due:mapDue ? 1 : 0, ms:mapMS ? 1 : 0, atm:mapATM ? 1 : 0, off:mapOff ? 1 : 0, k:{...mapK}, pc:{...mapPC}}; save(); };
 /* 4 Dec 2026: Emma wants every findable thing on the map by default (shops, salons, mod shops and gang hideouts were off) */
 if (!st.mf2) { Object.assign(mapF, MF_DEF); st.mf2 = 1; if (st.mapf) mfSave(); else save(); }
 const MDESC = {sec:"", enc:"", act:"", col:"", shop:"", car:"", style:"", gop:""};
-const mfActive = () => Object.keys(MF_DEF).filter(k => !!mapF[k] !== !!MF_DEF[k]).length + PCAT.filter(c => !!mapPC[c[0]] !== !!PC_DEF[c[0]]).length + Object.keys(mapK).filter(k => mapK[k]).length + (mapWho !== "all") + (mapReg !== "all") + mapUE + mapHideDone + mapDue;
+const mfActive = () => Object.keys(MF_DEF).filter(k => !!mapF[k] !== !!MF_DEF[k]).length + PCAT.filter(c => !!mapPC[c[0]] !== !!PC_DEF[c[0]]).length + Object.keys(mapK).filter(k => mapK[k]).length + (mapWho !== "all") + (mapReg !== "all") + mapUE + mapHideDone + mapDue + mapATM + mapMS + mapOff; /* 5 Dec 2026: ATMs, story pins and "pins hidden" count too, so the Filters badge shows every change from the defaults */
 /* region of each gang operation, in GOPS order (go1..go39) */
 const GOP_REG = "GR GR GR PG PG PG PG PG GR LX GR GR LE AM AM AM VC VC VC VC VC VC VC VC VC VC KY GR GR VC VC VC VC VC VC PG PG PG LX".split(" ");
 /* every map item up to a chapter (F() by default), before the map's own filters; mapItems() applies those */
@@ -2876,7 +2877,8 @@ const renderMap = () => {
   const aOn = mapAllOn(), aOff = mapAllOff(), tS = $("#mapT").scrollLeft;
   $("#mapF").innerHTML = `<div class="mseg" role="group" aria-label="All pins"><button data-mf="allon" class="${aOn ? "on" : ""}" aria-pressed="${aOn}">${EYE(1)}Show all</button><button data-mf="alloff" class="${aOff ? "on" : ""}" aria-pressed="${aOff}">${EYE(0)}Clear all</button></div><button data-mf="open" class="mfo${nA ? " on" : ""}" aria-label="Filters${nA ? `, ${nA} changed from the defaults` : ""}"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span class="t">Filters</span>${nA ? `<span class="b">${nA}</span>` : ""}</button>` + (LM && storyAt() ? `<button data-mf="story" class="stb" aria-label="Show my next story mission">${SPI}<span>Story</span></button>` : ""); $("#mapT").innerHTML = mapToggles(pills); $("#mapT").scrollLeft = tS; $(".lfwrap").classList.remove("fold");
   mapCnt = cnt; if (!$("#mapFS").hidden) renderMapFS();
-  $("#mapN").textContent = mapOff ? "Pins hidden" : items.length + (items.length === 1 ? " pin" : " pins");
+  const mq = mapQ.trim().toLowerCase(), mHid = mq ? mapAll().filter(i => (i.n + " " + i.where + " " + (i.get || "")).toLowerCase().includes(mq)).length - items.length : 0;
+  $("#mapN").innerHTML = (mapOff ? "Pins hidden" : items.length + (items.length === 1 ? " pin" : " pins")) + (mHid > 0 ? ` · <button class="lnk" data-mf="qall">${mHid} more hidden by filters: show them</button>` : "");
   const ch = st.ch; const open = [...SECRETS.filter(x => (x[6] || "").includes("x") && x[2] === ch && !st.done[x[0]]), ...COL.filter(x => !st.done[x[0]] && (x[5] === ch || (x[6] && (x[5] || x[4]) === ch)))].length;
   $("#mapDue").innerHTML = open ? `<b>Chapter ${ch} deadline:</b> ${open} thing${open > 1 ? "s" : ""} to do before ${ENDS[ch] ? ENDS[ch].m : "the chapter ends"}. Red rings mark them.${mapDue ? "" : ` <button class="lnk" data-mf="due">Show only those</button>`}` : `Nothing with a Chapter ${ch} deadline left.`;
 };
@@ -3197,7 +3199,7 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   if (more) ph += `<p class="note">${more} more. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`;
   if (ph) g.push(["Places", ph]);
   /* guns: shop guns (catalogue) and special versions at your chapter */
-  const gs = WDB.filter(w => (w[0] !== "w46" || st.ch >= 2) && has(w[1] + " " + w[3])), us = WUNQ.filter(v => wvOk(v) && has(v[1]));
+  const gs = WDB.filter(w => (w[0] !== "w46" || st.ch >= 2 || st.sScope !== "cur") && has(w[1] + " " + w[3])), us = WUNQ.filter(v => (st.sScope !== "cur" || wvOk(v)) && has(v[1]));
   const gh = gs.map(w => sqCard(sqEsc(w[1]), `<span class="bd c">${w[3]}</span>`, "", `<button class="jl t" data-jump="${w[0]}">Gun stats</button>${wvOf(w[0]).length ? `<button class="jl t" data-gosp="${w[0]}">Shop vs special (${wvOf(w[0]).length})</button>` : ""}`, w[9])).join("")
     + us.map(v => { const b = WDB.find(w => w[0] === v[2]); return sqCard(sqEsc(v[1]), `<span class="bd ${WHOW[v[3]][1]}">Special${b ? " " + sqEsc(b[1]) : ""} · ${WHOW[v[3]][0]}</span>`, sqEsc(v[4]), (v[2] ? `<button class="jl t" data-gosp="${v[2]}">Shop vs special</button>` : `<button class="jl t" data-gosp="">Special melee</button>`) + wvLink(v[6])); }).join("");
   if (gh) g.push(["Guns", gh]);
@@ -3216,23 +3218,47 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
 const search = q => {
   q = q.trim().toLowerCase();
   if (q.length < 2) { const keep = $("#q").value; fromHash(); $("#q").value = keep; return; }
-  /* Search keeps to Emma's chapter: later-chapter missions, finds, don'ts, secrets and activities stay out (only a count shows). */
-  const cap = st.ch || 1, hid = [0], okS = (c, id) => { const ok = !(c > cap) || st.done[id]; if (!ok) hid[0]++; return ok; };
-  const pool = [ALL.filter(m => okS(m.ch, m.id)).map(mCard).join(""), COL.filter(c => okS(c[4], c[0])).map(cCard).join(""), EARN.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join(""), AV.filter(a => okS(a.ch)).map(a => `<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`).join(""), TIPS.map(g => g[1].filter(tipOk).map(tipCard).join("")).join(""), CODES.map(codeRow).join(""), TROPHIES.map(trCard).join(""), SECRETS.filter(x => okS(x[2], x[0])).map(secCard).join(""), ACT.filter(a => okS(a[4], a[0])).map(actCard).join(""), ROB.map(robRow).join("") + FENCE.map(fenceRow).join(""), CHAL.map(g => g[4].map((c, i) => chalCard(g, c, i)).join("")).join(""), CHEATS.map(cheatRow).join("")];
-  const names = ["Missions","Collect","Money","Don't","Tips","Codes","Trophies","Secrets","Activities","Robbery","Challenges","Cheats"];
-  const box = document.createElement("div");
-  const out = [];
-  const extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
-  pool.forEach((html, gi) => {
-    box.innerHTML = html;
-    const hits = [...box.querySelectorAll(".it")].filter(el => el.textContent.toLowerCase().includes(q));
-    if (hits.length) out.push(`<div class="grp">${names[gi]}</div>` + hits.map(h => { h.classList.add("open"); h.classList.remove("next"); return h.outerHTML; }).join(""));
-    if (gi === 0 && extra) out.push(extra);
+  /* 5 Dec 2026 (Emma): search covers every chapter by default, each hit labelled with its chapter; "Up to my chapter" is an optional filter she picks (st.sScope = "cur"). Nothing is hidden silently: the filter says how many it hid. */
+  const cap = st.ch || 1, curOnly = st.sScope === "cur", hid = [0], AL = typeof ALIAS !== "undefined" ? ALIAS : {};
+  const okS = (c, id) => { const ok = !curOnly || !(c > cap) || st.done[id]; if (!ok) hid[0]++; return ok; };
+  const E = (h, ch, id, n) => ({h, ch, id, n});
+  const pool = [
+    ["Missions", ALL.map(m => E(mCard(m), m.ch, m.id, m.n))],
+    ["Side quests", Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => E(sideCard(s, +k, i), +k || 0, "sq" + k + "-" + i, s[0])))],
+    ["Encounters", ENC.map(e => E(encCard(e), e[2], e[0], e[1]))],
+    ["Secrets", SECRETS.map(x => E(secCard(x), x[2], x[0], x[1]))],
+    ["Collect", COL.map(c => E(cCard(c), c[4], c[0], c[2]))],
+    ["Activities", ACT.map(a => E(actCard(a), a[4], a[0], a[2]))],
+    ["People and wiki", WIKI.map(w => E(sqCard(sqEsc(w[1]), `<span class="bd c">${(WKG.find(g => g[0] === w[2]) || [0, "Wiki"])[1]}</span>`, "", `<button class="jl t" data-gview="wk:${w[0]}" data-gi="0">Pictures</button>`), w[3] || 0, w[0], w[1]))],
+    ["Money", EARN.map(e => E(`<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`, 0, "", e[2]))],
+    ["Don't", AV.map(a => E(`<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`, a.ch, "", a.d))],
+    ["Tips", TIPS.flatMap(g => g[1].filter(tipOk).map(t => E(tipCard(t), 0, "", "")))],
+    ["Codes", CODES.map((c, i) => E(codeRow(c, i), 0, "", ""))],
+    ["Trophies", TROPHIES.map((t, i) => E(trCard(t, i), 0, "", ""))],
+    ["Robbery", ROB.map((r, i) => E(robRow(r, i), 0, "", "")).concat(FENCE.map((f, i) => E(fenceRow(f, i), f[2] || 0, "", "")))],
+    ["Challenges", CHAL.flatMap(g => g[4].map((c, i) => E(chalCard(g, c, i), 0, "", "")))],
+    ["Cheats", CHEATS.map((c, i) => E(cheatRow(c, i), 0, "", ""))]];
+  /* rank: exact name, name starts with, name contains, alias / clue word, every word somewhere, text contains */
+  const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div");
+  const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
+    if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && n.includes(q)) return 2;
+    if (al.some(a => a.includes(q) || (a.length > 3 && q.includes(a)))) return 3;
+    if (txt.includes(q)) return 4; if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
+  const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
+  pool.forEach(([name, list], gi) => {
+    const hits = [];
+    list.forEach((x, k) => { box.innerHTML = x.h; [...box.children].forEach(el => { const s = score(x, el.textContent.toLowerCase()); if (s < 0 || !okS(x.ch, x.id)) return;
+      el.classList.add("open"); el.classList.remove("next");
+      if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
+      hits.push([s, k, el.outerHTML]); }); });
+    if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); out.push([Math.min(...hits.map(h => h[0])), gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + hits.map(h => h[2]).join("")]); }
   });
-  $("#resH").textContent = out.length ? "Results" : "No matches";
-  const later = hid[0] ? [ALL.filter(m => m.ch > cap && !st.done[m.id]), COL.filter(c => c[4] > cap && !st.done[c[0]]), SECRETS.filter(x => x[2] > cap && !st.done[x[0]]), ACT.filter(a => a[4] > cap && !st.done[a[0]])].flat().filter(x => JSON.stringify(x).toLowerCase().includes(q)).length : 0;
-  if (later) out.push(`<p class="empty">${later} more ${later === 1 ? "match is" : "matches are"} from a later chapter, so ${later === 1 ? "it's" : "they're"} hidden until you get there.</p>`);
-  $("#resList").innerHTML = out.join("") || `<p class="empty">Nothing matches. Try a mission, a place, a gun or a car.</p>`;
+  out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (extra) out.splice(out.length && out[0][0] === 0 ? 1 : 0, 0, [9, 99, extra]);
+  const res = out.map(o => o[2]);
+  $("#resH").textContent = res.length ? "Results" : "No matches";
+  const scope = `<div class="seg sscope" role="group" aria-label="Search chapters"><button data-ss="all" class="${curOnly ? "" : "on"}" aria-pressed="${!curOnly}">All chapters</button><button data-ss="cur" class="${curOnly ? "on" : ""}" aria-pressed="${curOnly}">Up to my chapter (${cap})</button></div>`;
+  if (hid[0]) res.push(`<p class="empty">${hid[0]} more ${hid[0] === 1 ? "match is" : "matches are"} from later chapters. <button class="lnk" data-ss="all">Show all chapters</button></p>`);
+  $("#resList").innerHTML = scope + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car.</p>`);
   setView("res");
   $$("#tabs button").forEach(b => b.classList.remove("on"));
   sync();
@@ -3307,6 +3333,7 @@ document.addEventListener("click", e => {
   if (lk) { st.look = st.look || {}; st.look[lk.dataset.lk] = lk.dataset.lv; st.lookTouched = 1; save(); applyLook(); return; }
   if (e.target.closest("#lookReset")) { st.look = {}; st.lookTouched = 1; save(); applyLook(); return; }
   if (e.target.closest("[data-mapback]")) { const f = mapFrom; mapFrom = null; while (ovClose()); if (f) { route(f.h.slice(1), true); scrollBack(f.h); } mapBackDraw(); return; }
+  const ssb = e.target.closest("[data-ss]"); if (ssb) { st.sScope = ssb.dataset.ss; save(); search($("#q").value); return; }
   const mpi = e.target.closest("[data-mpin],[data-mplc],[data-matm],[data-mq]"); if (mpi) { const d = mpi.dataset; if (d.matm !== undefined) { mapATM = true; mfSave(); } if (d.mq) { mapQ = d.mq; const mi = $("#mapQ"); if (mi) mi.value = d.mq; } go("map", true);
     setTimeout(() => { if (!LM) return; if (d.mpin) { const i = mapAll("all").find(x => x.id === d.mpin); if (i) LM.setView(g2ll(...placeOf(i).g), Math.max(LM.getZoom(), 3.5)); try { openPin(d.mpin); } catch (er) {} } else if (d.mplc) { const p = GPL[+d.mplc]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(+d.mplc); } else renderMap(); }, 250); return; }
   const gsp = e.target.closest("[data-gosp]"); if (gsp) { const w = gsp.dataset.gosp; cat = "wdb"; dbSort = "sp"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "wdb")); renderCollect(); go("collect", true); setTimeout(() => { const el = w ? $(`.it.wvc[data-wv="${w}"]`) : [...$$(".view.on .gh")].pop(); if (el) { el.scrollIntoView({block:"start"}); window.scrollBy(0, -70); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60); return; }
@@ -3330,6 +3357,7 @@ document.addEventListener("click", e => {
     else if (k.startsWith("pc:")) { const c = k.slice(3); mapPC[c] = mapPC[c] ? 0 : 1; }
     else if (k === "pcall" || k === "pcnone") PCAT.forEach(c => { mapPC[c[0]] = k === "pcall" ? 1 : 0; });
     else if (k === "allon" || k === "alloff") { const v = k === "allon" ? 1 : 0; MTYPES.forEach(t => { mapF[t[0]] = v; }); PCAT.forEach(c => { mapPC[c[0]] = v; }); mapATM = !!v; if (v) { mapK = {}; mapDue = false; mapUE = false; } else mapMS = false; }
+    else if (k === "qall") { MTYPES.forEach(t => { mapF[t[0]] = 1; }); mapK = {}; mapWho = "all"; mapReg = "all"; mapUE = false; mapHideDone = false; mapDue = false; }
     else if (k === "off") { mapOff = !mapOff; if (mapOff) $("#pinSheet").hidden = true; }
     else if (k.startsWith("k:")) { const sk = k.slice(2); mapK[sk] = mapK[sk] ? 0 : 1; if (!mapK[sk]) delete mapK[sk]; }
     else if (k.startsWith("who:")) mapWho = k.slice(4);

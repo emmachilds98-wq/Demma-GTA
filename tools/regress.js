@@ -1,0 +1,97 @@
+// Regression scenarios for map filters, all-chapter search and saved progress (5 Dec 2026).
+// Usage (repo root):  node tools/regress.js [--width 420]   (run at 360, 420 and 1280 before a go-live that touches the map or search)
+// Seeds a save at Chapter 2 with ticks, notes, a personal pin and old filters, then:
+//   - map: ATMs alone lights the Filters badge; Show all / one category / Clear all / Defaults agree with the badge;
+//     filters survive closing the sheet and a reload; pin counts in the sheet add up to the pins shown;
+//     a map search with its category off says how many matches the filters hide;
+//   - search: all chapters by default, later hits labelled, the Current chapter filter hides and counts them,
+//     the named test words all find something, "crazy tractor" finds Caleb once ALIAS has it;
+//   - progress: ticks, notes and personal pins are unchanged after all of that and a reload.
+// Changes nothing in the repo. Exit code 1 on any failure.
+const fs = require("fs"), path = require("path"), http = require("http");
+const { chromium } = require("playwright");
+const root = path.resolve(__dirname, "..");
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? +process.argv[i + 1] : d; };
+const W = arg("--width", 420);
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
+const srv = http.createServer((q, r) => {
+  let u = decodeURIComponent(q.url.split("?")[0]); if (u === "/") u = "/index.html";
+  const f = path.join(root, u);
+  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r);
+}).listen(0, async () => {
+  const base = `http://localhost:${srv.address().port}/`;
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });
+  p.setDefaultTimeout(8000);
+  const fails = [], ok = [];
+  const t = (cond, name, detail) => (cond ? ok : fails).push(name + (cond || !detail ? "" : ` (${detail})`));
+  p.on("pageerror", e => fails.push("page error: " + e.message));
+  // a consistent Chapter 2 save: every Chapter 1 mission ticked (the app moves the chapter to the next unticked main mission)
+  const vm = require("vm"), ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(root, "data/missions.js"), "utf8") + ";this.M = M;", ctx);
+  const done1 = Object.fromEntries(ctx.M[1].map((m, i) => ["m1-" + i, 1]));
+  const SEED = { done: { ...done1, c1: 1 }, ch: 2, fch: 2, v2: 1, notes: { "m2-0": "test note", my1: "pin note" }, myPins: [{ id: "my1", ll: [-200, 200], n: "My test pin" }] };
+  await p.addInitScript(s => { if (!sessionStorage.getItem("rg")) { sessionStorage.setItem("rg", 1); localStorage.setItem("leonida-guide", JSON.stringify(s)); } }, SEED);
+  const wait = (ms = 250) => p.waitForTimeout(ms);
+  const closeW = () => p.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } });
+  const state = () => p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")));
+  const badge = () => p.evaluate(() => { const b = document.querySelector('#mapF [data-mf="open"]'); return { on: b.classList.contains("on"), n: +((b.querySelector(".b") || {}).textContent || 0) }; });
+  const mf = async k => { await p.evaluate(k => { const e = document.querySelector(`#mapFS [data-mf="${k}"]`) || document.querySelector(`[data-mf="${k}"]`); e.click(); }, k); await wait(150); };
+  const pins = () => p.evaluate(() => +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0]);
+
+  await p.goto(base + "#map"); await wait(900); await closeW(); await wait(300);
+  const ch0 = (await state()).ch; // the app may move the chapter to match the seeded ticks; it must not change after that
+  // map: ATMs alone
+  await mf("open"); await mf("reset");
+  let bd = await badge(); t(!bd.on && bd.n === 0, "Defaults: no Filters badge", JSON.stringify(bd));
+  await mf("atm"); bd = await badge(); t(bd.on && bd.n === 1, "ATMs alone: Filters badge shows 1", JSON.stringify(bd));
+  t(await p.evaluate(() => !document.querySelector('#mapFS [data-mf="reset"]').classList.contains("on")), "ATMs alone: Defaults no longer looks selected");
+  // close, reopen, reload
+  await mf("close"); await mf("open");
+  t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="atm"]').getAttribute("aria-checked") === "true"), "ATMs switch still on after closing and reopening");
+  await p.reload(); await wait(900); await closeW(); await wait(300);
+  bd = await badge(); t(bd.on && bd.n === 1, "ATMs: badge survives reload", JSON.stringify(bd));
+  // Show all -> counts agree
+  await mf("open"); await mf("allon");
+  const sum = await p.evaluate(() => [...document.querySelectorAll('#mapFS .mfr[data-mf]')].filter(r => /^(sec|enc|act|col|shop|car|style|gop)$/.test(r.dataset.mf)).reduce((a, r) => a + +(r.querySelector("em") || {}).textContent || 0, 0));
+  const shown = await pins(); t(sum === shown && shown > 0, "Show all: category counts add up to the pins shown", `${sum} vs ${shown}`);
+  t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="allon"]').classList.contains("on")), "Show all: button selected");
+  // one category, Clear all, Defaults
+  await mf("alloff"); t((await pins()) === 0, "Clear all: no pins"); t((await badge()).on, "Clear all: Filters badge on");
+  await mf("shop"); const shops = await pins(); t(shops > 0, "Clear all then Gun shops: shop pins show", shops);
+  await mf("reset"); bd = await badge(); t(!bd.on && bd.n === 0, "Defaults after all that: badge clear", JSON.stringify(bd));
+  // every switch flips the badge and back
+  for (const k of ["sec", "enc", "act", "col", "shop", "car", "style", "gop", "atm", "due", "ue", "done", "who:J", "reg:VC"]) {
+    if (!(await p.evaluate(k => !!document.querySelector(`#mapFS [data-mf="${k}"]`), k))) { fails.push(`switch ${k} missing`); continue; }
+    await mf(k); const a = await badge(); await mf(k.includes(":") ? k.split(":")[0] + ":all" : k); const z = await badge();
+    t(a.n === 1 && z.n === 0, `switch ${k}: badge 1 then 0`, `${a.n} then ${z.n}`); }
+  // map search with the category off
+  await mf("reset"); await mf("shop"); await mf("close");
+  await p.fill("#mapQ", "ammu"); await p.dispatchEvent("#mapQ", "input"); await wait(400);
+  t(await p.evaluate(() => /hidden by filters/.test(document.querySelector("#mapN").textContent)), "map search with Gun shops off says matches are hidden");
+  await p.evaluate(() => document.querySelector('#mapN [data-mf="qall"]').click()); await wait(300);
+  t((await pins()) > 0, "Show them: matching pins appear");
+  await p.fill("#mapQ", ""); await p.dispatchEvent("#mapQ", "input"); await mf("open"); await mf("reset"); await mf("close");
+
+  // search
+  const later = await p.evaluate(() => M[4][0][0]);
+  const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
+    return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText })); };
+  for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
+  let r = await srch(later); t(r.later > 0, `later-chapter "${later}" is labelled as later at Chapter 2`);
+  await p.evaluate(() => document.querySelector('#resList [data-ss="cur"]').click()); await wait(300);
+  r = await p.evaluate(() => ({ later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText }));
+  t(r.later === 0 && /from later chapters/.test(r.txt), "Current chapter filter hides later hits and says how many");
+  await p.evaluate(() => document.querySelector('#resList [data-ss="all"]').click()); await wait(200);
+  if (await p.evaluate(() => typeof ALIAS !== "undefined")) { r = await srch("crazy tractor"); t(/caleb/i.test(r.txt), '"crazy tractor" finds Caleb'); }
+  else ok.push('"crazy tractor": skipped, ALIAS not merged yet');
+
+  // progress survives
+  await p.reload(); await wait(800);
+  const s = await state();
+  t(Object.keys(SEED.done).every(k => s.done[k]), "ticks kept"); t(s.notes && s.notes["m2-0"] === "test note" && s.notes.my1 === "pin note", "notes kept");
+  t((s.myPins || []).some(x => x.id === "my1" && x.n === "My test pin"), "personal pin kept"); t(s.ch === ch0, "chapter kept", `${ch0} -> ${s.ch}`);
+  await b.close(); srv.close();
+  console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
+  process.exit(fails.length ? 1 : 0);
+});
