@@ -1714,5 +1714,47 @@
   "how": "overlay",
   "err_m": 10,
   "date": "2026-12-05"
+ },
+ "c24": {
+  "src": "gtadb landmark \"Jason's House, Key Lento\" (L266), same spot as e24; the photo is inside by the front door",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-05"
+ },
+ "e97": {
+  "src": "gtadb landmark \"Jason's House, Key Lento\" (L266), same spot as e24; Open GTA 6 Map's Dolores the Snake is 11 m away",
+  "how": "landmark",
+  "err_m": 11,
+  "date": "2026-12-05"
+ },
+ "g6": {
+  "src": "gtadb landmark \"Starlet Motel\" (L304), same spot as c2/c16: the room is in the motel",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-05"
+ },
+ "e61": {
+  "src": "Same wreck as mt14: gtadb L4452 Wreck of the Meerwunder (#curiosity)",
+  "how": "landmark",
+  "err_m": 34,
+  "date": "2026-12-05"
+ },
+ "s10": {
+  "src": "Donnie's trailer, same spot as fence f2 (Open GTA 6 Map and GTA VI Field Guide agree within 6 m); Open GTA 6 Map's Donnie's Aviators 6 m away",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "g45": {
+  "src": "Donnie's trailer, same spot as fence f2 (Open GTA 6 Map and GTA VI Field Guide agree within 6 m); Open GTA 6 Map's Donnie's H&L .38 4 m away",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "e103": {
+  "src": "Donnie's trailer, same spot as fence f2 (Open GTA 6 Map and GTA VI Field Guide agree within 6 m); the mermaid is painted on the camper",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
  }
 }

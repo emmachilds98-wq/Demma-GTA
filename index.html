@@ -2111,7 +2111,10 @@ const nEsc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace
 const noteOf = id => (st.notes && st.notes[id]) || "";
 const noteHtml = id => noteOf(id) ? `<p class="mynote"><b>Your note:</b> ${nEsc(noteOf(id)).replace(/\n/g, "<br>")}</p>` : "";
 const noteBox = id => `<div class="mynw" data-nid="${id}">${noteHtml(id)}</div>`;
-const acts = (id, name, photo) => `${galBox(id)}${noteBox(id)}<div class="acts">${photo ? `<a class="ab" href="${photoUrl(name)}" target="_blank" rel="noopener">See photos</a>` : ""}${photo ? `<a class="ab" href="${vidUrl(name)}" target="_blank" rel="noopener">Watch</a>` : ""}${photo ? photoBits(id) : ""}<button class="ab" data-note="${id}">${noteOf(id) ? "Edit note" : "Add note"}</button><button class="ab" data-share="${id}">Share</button></div>`;
+/* "On the map" on find, secret and encounter cards (captions and map thread, 5 Dec 2026); the label says how sure the spot is */
+let mapIdMap = null;
+const mapBtn = id => { if (!mapIdMap) mapIdMap = new Map(mapAll("all").map(i => [i.id, i])); const i = mapIdMap.get(id); if (!i) return ""; const how = placeOf(i).how; return `<button class="ab" data-mpin="${id}">${how === "spot" ? "On the map" : how === "rand" ? "Area on the map" : "Rough spot on map"}</button>`; };
+const acts = (id, name, photo) => `${galBox(id)}${noteBox(id)}<div class="acts">${photo ? mapBtn(id) : ""}${photo ? `<a class="ab" href="${photoUrl(name)}" target="_blank" rel="noopener">See photos</a>` : ""}${photo ? `<a class="ab" href="${vidUrl(name)}" target="_blank" rel="noopener">Watch</a>` : ""}${photo ? photoBits(id) : ""}<button class="ab" data-note="${id}">${noteOf(id) ? "Edit note" : "Add note"}</button><button class="ab" data-share="${id}">Share</button></div>`;
 
 /* moved to data/shops.js: SHOPS, MODS, PNS, STY, SHOP_CH, FENCE_REG */
 /* moved to data/info.js: CHEATS */

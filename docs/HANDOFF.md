@@ -170,6 +170,14 @@ Open, shown as unconfirmed in the app: Shark Knife spot (`g46`), Dirt Merchants 
 
 ## Log (newest first)
 
+### 5 Dec 2026, 17:10 UTC: item map links and Chapter 1–2 locations (captions and map thread)
+- Emma's brief (picture push): the cloud content/map thread "improves the related item captions, map links, and missing location data without touching media-pack files".
+- **On the map from every find, secret and encounter card**: a button in the card's actions (`mapBtn` next to `acts()` in `index.html`) opens the map on that pin, with Back to where you were. It reads "On the map" for exact pins, "Rough spot on map" for rings and towns, "Area on the map" for shaded areas.
+- **Locations (Ch 1–2)**: `e64` (radio-mast Easter egg) had an exact pin but no region, so it never showed on the map; fixed. Regions for `e29 e30 e46 g9 g14 g6 c24 s12 ml3 ml5`. `e27` Carve J+L was being placed at Goliath quarry in Mariana County (the word "Goliath" in "Old Goliath"); now a ring at Old Goliath, north-west Ambrosia. 40 pins in a new block at the end of `data/map.js`: 7 exact on landmarks we already trust (Jason's house `c24 e97`, Donnie's trailer `s10 g45 e103`, Starlet Motel `g6`, the Meerwunder wreck `e61`; rows in `pins-sources.json`) and 33 rings from Open GTA 6 Map alone (one source, so dashed), each matched by name to our item. Counts now 293 exact, 74 dashed.
+- **Captions**: `e12 e22 e46` "Where" lines now say what to look for (barn loft, the B.A.M. ring, the udder sign).
+- Two clashes logged in `CONFLICTS.md` (Spaceship House map place 3.7 km off; couch trap start). Not done: `s9 s14 v1 v2 g5` are mission-only and stay off the map; no Field Guide second source (needs Emma's browser), so none of the 33 rings went exact.
+- Checks: `check_accuracy.js` 0 problems at Ch 2, `smoke.js` 0 problems; 420 px check of the Easter egg card and its map pin, no console errors.
+
 ### 5 Dec 2026, 16:30 UTC: map clean-up, poster default (map thread, row 5)
 - **Poster is now the default map style** (Emma: "make the poster the default map if we can upscale and ensure pin accuracy"). Measured first: the poster was drawn 10 to 28 m off the detailed map (mostly east, worst round Vice City). Re-aligned it to the detailed map's coastline (affine plus a smoothed local correction; about 4 m off on average now), rewrote `pt/0`–`pt/4`, then Real-ESRGAN 4x made `pt/5` and `pt/6`. `LBase.off` is `maxNativeZoom:6`, `?v=2`. Anyone who picked "Detailed" on a device keeps it (saved per device).
 - **Detailed map**: 216 more baked-in gtadb icons painted out (116 pink blanks, 100 pictogram icons: police, bars, sports, stations, shops), `mt/3`–`mt/6` patched, tile `?v=8`. List in `tools/map-icons/cleaned-icons-2.json`; scripts and method in `tools/map-icons/README.md` (second pass).
