@@ -754,6 +754,12 @@
    "channel": "",
    "title": "3 GEHEIME WAFFEN-SPOTS direkt am Anfang! | GTA VI",
    "licence_checked": "2026-12-05"
+  },
+  "wUdjqP_9b_Q": {
+   "creator": "harryodini588",
+   "channel": "https://www.youtube.com/@harryodini588",
+   "title": "Walkthrough #006: Kapitel 2 Abschluss - GTA6 Deutsch 2K LIVE PS5P",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5052,6 +5058,18 @@
    "video": "Nfe6L_5sNfo",
    "t": 58,
    "caption": "Map: the gun collector's house near Key Lento (cropped)"
+  },
+  {
+   "item": "v3",
+   "video": "wUdjqP_9b_Q",
+   "t": 5742,
+   "caption": "Watkins Auto Parts, Port Gellhorn: Moses' garage from the street"
+  },
+  {
+   "item": "v3",
+   "video": "wUdjqP_9b_Q",
+   "t": 5758,
+   "caption": "Inside Moses' garage at Watkins Auto Parts"
   }
  ]
 }
