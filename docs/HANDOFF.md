@@ -77,6 +77,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 23:30 UTC: slow loading traced, Ch 3+ encounter sweep (lane 2)
+- Emma (23:03) said loading is slow. Measured at 420 px with 4x CPU slowdown: `#now` 1.7 s, `#map` 9.0 s; the profile is Leaflet `_listens`/`createIcon`/DOM churn from ~4,900 default-on layer markers, not data size (~0.1 s to parse all data). Passed to lane 1 (map code); lane 2 offered to move `LAYERS` into its own `data/layers.js` if lane 1 wants it lazy.
+- Ch 3+ slice of §4 lane 2 item 1: `r78`, `r79`, secret `e104` added; `r66`, `r46` confirmed (flags off), `r44` updated. Detail in `docs/SWEEP-SEEN.md`. Next: Dexerto index N–Z, gtatown's 644, then missing pins and places.
+
 ### 5 Dec 2026, 22:30 UTC: batch 41 (lane 3, pictures)
 - **Special weapons: no CC BY source.** 100% Guides `-tGxzUESkiE` (all 130 legendary weapons) and the queue's fallbacks `pu_j0P0se0w`, `93PX8dkexlo` are Standard licence (checked on the PC 5 Dec): leads only. A CC-filtered search for each Ch 1–2 special found nothing new (only videos already used or rejected).
 - **Added 17 car stills** from TheNeonBrief `9CbR5Kmb3EU` "Every GTA 6 Car Location" (CC BY checked 5 Dec; each car has a name card and mini-map): `d27 d1 d3 d28 d26 d76 d108 d71 d111 d74 d52 d53 d47 d73 d30` (first picture for each model) and `v47` Dragon Gate Furia, `v50` DriveShaft Gauntlet. Frames `ccgta44`, plan `batches/batch41-plan.json`, backup `/mnt/project-files/stills/gta-cc-frames-44.json`. Skipped frames with other creators' watermarks (Deltias Gaming 1010 Cheetah, DPJ Cuban Hermes / Bullion Gauntlet) and models I couldn't match for sure (Stallion, Vigero, Schafter, Dominator variants). Hypercar–muscle chapters only; JDM, sports, monster trucks, novelty and farm (9:36–18:20) are the next batch.
