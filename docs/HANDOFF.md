@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 22:05 UTC: `kind` on activities, encounters and layers (lane 2)
+- §4 lane 2 item 2 done as plain data for lane 1's item 1: every `ACT` and `ENC` row now ends with a kind (index 9; ACT rows without flags padded with `""` at index 8), every `LAYERS` entry has `"kind"`. The kinds and their labels are `KINDS` at the end of `data/map.js` (smash, robbery, drugs, job, race, stunt, hunting, fishing, hobby, encounter, collectible, loot, weapon, vehicle, secret). Encounters stay `encounter` even when themed (drug plane, bank robbery). `SIDE` and `GOPS` carry no kind: they are jobs and robberies by type. No UI change; check_accuracy 0 at Ch 2, smoke 0, regress 78/78 at 360/420/1280.
+
 ### 5 Dec 2026, 21:15 UTC: backup file with photos, storage on iPhone; round handover (lane 1)
 - Emma (20:59) said yes to REVIEW-2's iPhone data-safety items (5 and 6). More → Backup now leads with **Save backup file**: one `.json` with the save and her own photos (share sheet on iPhone, download elsewhere), size and photo count shown first. **Restore from a backup file** keeps a copy first, restores the save through `migrate` (old ids carried over) and only *adds* photos that aren't already there. The app asks once for persistent storage (`st.persistAsk`); the Backup page says whether the data is kept; the Home Screen tip now says why. The backup code stays text-only.
 - PR 19 (`docs/REVIEW-2.md`) merged. §2–4 rewritten as the round handover (Emma at 81% usage): every open ask is in §4.
