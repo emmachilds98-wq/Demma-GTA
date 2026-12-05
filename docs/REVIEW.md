@@ -14,15 +14,15 @@
 7. **Horizontal tab rows** (More sub-pages, Collect categories) give no hint they scroll. Add a right-edge fade.
 8. **Collect group headers**: show found/total ("3 of 8") per group, and a real thumbnail in the row when the item has one (PLAN Phase 2).
 9. **Map pin popups**: show the item's picture thumb when it has one.
-10. **"Done" undo and backup**: the Backup page exists, but losing localStorage (phone clear, new phone) loses all ticks. Add a one-tap "Copy my progress" code / QR and a monthly reminder on the home screen to back up.
+10. **Done 5 Dec 2026** (home-screen reminder once a month after 5 ticks until a code is made; "Not now" snoozes it). **"Done" undo and backup**: the Backup page exists, but losing localStorage (phone clear, new phone) loses all ticks. Add a one-tap "Copy my progress" code / QR and a monthly reminder on the home screen to back up.
 
 ## Priority 3: new features worth considering
 11. **"Near me" / area view on the map**: pick a town and get everything open there at your chapter (shops, finds, encounters), sorted by distance from a chosen point. The Area buttons on the home screen are halfway there.
 12. **Session planner**: "I have 30 minutes" picks a few open, nearby, non-story jobs plus anything about to become missable.
-13. **Personal notes and pins**: let Emma add her own note to any item, and drop her own pin on the map ("stash here"), stored in localStorage and included in Backup.
-14. **Missable alerts before the chapter ends**: the home screen already counts "before the chapter ends"; add a clear warning on the last mission of a chapter ("Finish these first") with a one-tap list.
-15. **Own screenshots** (`em-` prefix, PLAN Phase 1): a simple upload-and-pack tool so Emma's console shots fill picture gaps (salon looks especially).
-16. **Dark/light and text size**: a larger-text toggle for reading on the sofa from a distance.
+13. **Notes done 5 Dec 2026** ("Add note" on every item card and map pin sheet, `st.notes`, in the backup code; own map pins not yet). **Personal notes and pins**: let Emma add her own note to any item, and drop her own pin on the map ("stash here"), stored in localStorage and included in Backup.
+14. **Already in place** (checked 5 Dec: the "Chapter N ends at …" banner on the last mission lists what you lose with a one-tap "items to grab" button, plus the home-screen end strip). **Missable alerts before the chapter ends**: the home screen already counts "before the chapter ends"; add a clear warning on the last mission of a chapter ("Finish these first") with a one-tap list.
+15. **Already in place** (checked 5 Dec: "Add photo" on every item, bulk import by file name in More → Look → Your photos). **Own screenshots** (`em-` prefix, PLAN Phase 1): a simple upload-and-pack tool so Emma's console shots fill picture gaps (salon looks especially).
+16. **Already in place** (checked 5 Dec: More → Look has Text size Large and the theme). **Dark/light and text size**: a larger-text toggle for reading on the sofa from a distance.
 
 ## Priority 4: housekeeping
 17. 142 map pins have no row in `docs/pins-sources.json` (the check lists them as info). Fill them as pins get rechecked.
