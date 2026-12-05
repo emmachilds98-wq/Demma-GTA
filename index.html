@@ -1437,6 +1437,9 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .a2hs{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:1001;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 18px #0007;font-size:14px}.a2hs span{flex:1}.a2hs button{width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:inherit;font-size:20px;cursor:pointer}
 .wue{display:flex;align-items:center;gap:8px;margin:10px 0 0}.wue b{flex:1;font-size:15px}.wue button{min-height:38px;padding:0 16px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}.wue button.on{background:var(--coral);border-color:var(--coral);color:#1c1b2b}
+/* the playthrough-style switch shares the .psb name with the map pin sheet's photo strip; keep it a plain pill row */
+.psb[role=group]{position:static;margin:0;height:auto;border-radius:999px}
+html:not(#z) .endbox .er{flex-wrap:wrap}html:not(#z) .endbox .er b{flex:1 1 10em;min-width:0}
 /* lean layout on phones (Dec 2026): less padding, smaller banners; html:not(#z) beats the theme rules */
 @media(max-width:600px){
 header.top{padding-top:max(6px,env(safe-area-inset-top,0px))}
@@ -1486,7 +1489,6 @@ p.note{font-size:13px;margin:6px 0}
     <div class="segs" id="segs"></div>
     <div id="nextBox"></div>
     <div id="waitBox"></div>
-    <div id="bkNudge"></div>
     <div id="endStrip"></div>
     <details class="find prep" id="prep" hidden><summary>Before the chapter ends</summary><div class="gc" id="prepList"></div></details>
     <div class="tiles" id="tiles"></div>
@@ -1861,7 +1863,7 @@ if (FIRST) { st.ch = 1; st.fch = 1; st.v2 = 1; st.wNeed = 1; }
 /* moved to data/missions.js: PSTYLE, CHOICES */
 const psBtns = (cls) => `<div class="psb${cls ? " " + cls : ""}" role="group" aria-label="Playthrough style">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="ps-${k}${st.style === k ? " on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}</button>`).join("")}</div>`;
 const choiceBox = n => { const c = CHOICES[n]; if (!c) return ""; const s = st.style;
-  return `<div class="chz" data-cn="${n.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"><div class="chzh"><b>Choice${c.o.length > 1 ? "s" : ""} here${c.u ? ' <span class="bd y">Unconfirmed</span>' : ""}</b>${psBtns("sm")}</div>${s ? "" : `<p class="note">Pick a playthrough style to highlight the option that fits. Every option stays listed.</p>`}<ul>${c.o.map(o => { const fit = s && o[0].includes(s); const tags = o[0].split("").map(k => `<span class="cs ps-${k}">${PSTYLE[k][0]}</span>`).join("") || '<span class="cs bad">Avoid</span>'; return `<li class="${fit ? "fit" : ""}">${tags}<b>${o[1]}</b>${o[2] ? ` <span>${o[2]}</span>` : ""}${fit ? '<em class="fitm">Fits your style</em>' : ""}</li>`; }).join("")}</ul>${c.n ? `<p class="note">${c.n}</p>` : ""}</div>`; };
+  return `<div class="chz" data-cn="${n.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"><div class="chzh"><b>Choice${c.o.length > 1 ? "s" : ""} here${c.u ? ' <span class="bd y">Unconfirmed</span>' : ""}</b>${psBtns("sm")}</div>${s ? "" : `<p class="note">Pick a style to highlight its option.</p>`}<ul>${c.o.map(o => { const fit = s && o[0].includes(s); const tags = o[0].split("").map(k => `<span class="cs ps-${k}">${PSTYLE[k][0]}</span>`).join("") || '<span class="cs bad">Avoid</span>'; return `<li class="${fit ? "fit" : ""}">${tags}<b>${o[1]}</b>${o[2] ? ` <span>${o[2]}</span>` : ""}${fit ? '<em class="fitm">Fits your style</em>' : ""}</li>`; }).join("")}</ul>${c.n ? `<p class="note">${c.n}</p>` : ""}</div>`; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-pstyle]"); if (!b) return; e.stopPropagation(); const k = b.dataset.pstyle; st.style = st.style === k ? "" : k; save();
   if (!$("#welcome").hidden) { const y = $("#welcome").scrollTop; wDraw(); $("#welcome").scrollTop = y; } document.querySelectorAll(".chz[data-cn]").forEach(x => { x.outerHTML = choiceBox(x.dataset.cn); }); }, true);
 if (!st.v2) { ALL.forEach((m, i) => { if (m.ch === 1 || (m.ch === 2 && i <= ALL.findIndex(x => x.n === "Moses"))) st.done[m.id] = true; }); st.ch = 2; st.v2 = 1; save(); }
@@ -2814,9 +2816,6 @@ const renderNow = nx => {
   $("#tiles").innerHTML = [[mainsDone, "Missions"], [st.sav >= 1e6 ? "$" + (st.sav / 1e6).toFixed(1) + "M" : "$" + Math.round(st.sav / 1000) + "k", "Saved"], [st.rel + "/4", "Together"], [st.pj === "Professional" && st.pl === "Professional" ? "Pro" : "Check", "Profile"]].map(t => `<button class="tile" data-trk="1"><b>${t[0]}</b><span>${t[1]}</span></button>`).join("");
   const waiting = Object.keys(WAITS).filter(k => { const w = WAITS[k], id = waitKeyId(k); if (!id || !st.done[id] || st.done[id + "~w"] || w.k === "timed" || w.k === "gate") return false; const n = idOfName(w.nx); return !(n && st.done[n]); });
   $("#waitBox").innerHTML = waiting.length ? `<div class="waitc"><div class="wh"><b>Waiting on</b><span class="ct">${waiting.length}</span></div>${waiting.map(k => { const w = WAITS[k], id = waitKeyId(k); return `<div class="wr"><div><b>${nameOf(id)}</b><span class="bd wt">${WAIT_LAB[w.k]}</span><p>${w.t}</p></div><button class="wok" data-wdone="${id}">It came</button></div>`; }).join("")}<button class="lnk" data-go2="tips">Nothing after a day or two? Fixes</button></div>` : "";
-  /* backup reminder (REVIEW 10): after a few ticks, once a month until a code is made or copied */
-  { const n = Object.keys(st.done).length, last = Math.max(st.bkAt || 0, st.bkSnooze || 0), due = n >= 5 && Date.now() - last > 30 * 864e5;
-    $("#bkNudge").innerHTML = due ? `<div class="bkn"><b>Back up your ticks</b><p>${n} ticks are saved only in this browser. A backup code takes a few seconds and brings them back on a new phone.</p><div class="row"><button class="btn" data-sub="backup">Make a backup code</button><button class="btn ghost" id="bkLater" type="button">Not now</button></div></div>` : ""; }
   const ch = nx ? nx.ch : 5;
   const lf = leftIn(ch); { const ni = $("#nowImg"), u = oimg(CHPH[ch] || "vc08"); if (ni && ni.getAttribute("src") !== u) ni.setAttribute("src", u); }
   $("#openH").innerHTML = `Also open in Chapter ${ch} <span class="ct">${lf.opt}</span>`;
@@ -3018,7 +3017,6 @@ document.addEventListener("click", e => {
   else if (b.dataset.go) go(b.dataset.go, true);
   else if (b.dataset.f) { st.fch = b.dataset.f === "all" ? "all" : +b.dataset.f; save(); renderFiltered(); window.scrollTo(0, 0); }
   else if (b.dataset.sub) { const fromHome = st.sub === "home" || b.dataset.sub === "home"; setSub(b.dataset.sub); setView("more"); save(); try { history.replaceState(null, "", "#" + (b.dataset.sub === "home" ? "more" : b.dataset.sub)); } catch (er) {} if (fromHome) window.scrollTo(0, 0); }
-  else if (b.id === "bkLater") { st.bkSnooze = Date.now(); save(); $("#bkNudge").innerHTML = ""; }
   else if (b.id === "bkMake") { st.bkAt = Date.now(); save(); $("#bkOut").value = makeCode(); $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Backup code ready. Copy it and keep it safe."; }
   else if (b.id === "bkCopy") { st.bkAt = Date.now(); save(); if (!$("#bkOut").value) $("#bkOut").value = makeCode(); const v = $("#bkOut").value; try { navigator.clipboard.writeText(v).then(() => { $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Copied."; }, () => { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; }); } catch (er) { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; } }
   else if (b.id === "bkLoad") { const r = readCode($("#bkIn").value); $("#rsMsg").className = r ? "msg" : "msg err"; $("#rsMsg").textContent = r ? "Restored. Your ticks and tracker are back." : "That code didn't work. Check it was copied in full."; }
