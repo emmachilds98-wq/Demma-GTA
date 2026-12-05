@@ -43,8 +43,6 @@ Run `node tools/check_accuracy.js` (needs Playwright: preinstalled in cloud sess
 - **Chapter gating**: opens the app on a fresh 420 px page set to Chapter 2 (`--ch N` for another), lists any map pin from a later chapter, then visits every view and More page with the default filters and flags any later-chapter item name in the visible text. It can't read pictures or the meaning of tips; still look at what you changed.
 - Console errors.
 
-Run `node tools/inventory.js` too (plain Node, a second): it compares every item id, `GMAN` pin, `GRAND` area, place and the ATM count with `docs/inventory-baseline.json` and fails if anything vanished. A removed or renamed id goes in that file's `"moved"` map (`"old": "new id or reason"`); only then run `--write` to take a new baseline. Both checks normalise Windows (CRLF) line endings, so they run on Emma's PC as they are.
-
 Then run `node tools/smoke.js`: it opens every tab, More page, Collect group and chapter, a search, two pictures and the map at 420 px, and fails on console errors, local files that 404 and pages wider than the screen.
 
 Fix what it flags, or say in the HANDOFF entry why it's fine.
