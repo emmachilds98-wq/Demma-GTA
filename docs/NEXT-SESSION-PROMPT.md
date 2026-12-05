@@ -16,7 +16,7 @@ Start with git pull and git status; there are no open PRs. Then work through sec
 3. Car builder stages 2 and 3 (Log entry "Car builder (stage 1 of 3)"): more vehicles in VDB, then a gun builder coverage check with Ammu-Nation map links. Videos and social media are fine for facts.
 4. Pins: the remaining dashed pins in section 3 item 3 (Hamlet shops and the Nova junkyard first, using a closer in-game map frame; method in the Log, "footage batch 3/4"), and Chapter 3 mission start spots before I get there.
 5. Sharper base map: mt/5 is AI-upscaled for now. I emailed gtadb on 5 Dec for their real tiles; only use them once they say yes (section 3 item 9 has the steps). Don't get round their 403.
-6. REVIEW.md leftovers: 11 near me, 12 session planner, 13b my own map pins.
+6. (Done 5 Dec: REVIEW.md 11 near me, 12 planner, 13b own map pins.) Nothing left there.
 7. Secrets sweep leftovers, then the Chapters 4 and 5 content sweep.
 
 For every batch: pull first, run node tools/check_accuracy.js (must say 0 problems at Ch 2) and node tools/smoke.js, check at about 420 px with no console errors, commit and push to main, add a short entry to the Log in docs/HANDOFF.md, and end with /go-live. Ask me before anything that can't be undone.
