@@ -19,7 +19,7 @@
 
 ## 2. State (5 Dec 2026, 18:50 UTC)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: there a green Pages run is the proof ("deploy succeeded, live files not checked from the cloud").
-- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 13 map layers (887 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
+- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 28 map layers (about 4,400 points, `LAYERS`; most dashed and unconfirmed) (`node tools/check_accuracy.js` prints live counts).
 - **Pictures**: finds, secrets and encounters 143 of 367 have one; salon looks 35 of 414. Guns, cars and shops: recount with `node tools/coverage.js --md docs/COVERAGE.md` (the checked-in file is older: guns 37/75, cars 25/182, shops 75/170).
 - **Already in the app** (don't rebuild): chapter bar with All and 1–5 that never touches progress; all-chapter search with chapter labels, aliases (`ALIAS`) and a My chapter filter; Back button stays in the app (`pushState`); search in the address (`#q=`); More reopens the last More page; Collect tools have their own addresses; map Filters badge counts every non-default setting; "Near here"; notes and own pins on every item; backup code; Move pin (`st.mv`).
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted from github.com (Emma said yes; cloud can't delete branches).
@@ -66,6 +66,17 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 21:10 UTC: breadth batch and bulk-finding methods (lane 2)
+- Emma (19:15): "find as much of the content as we can then we can verify"; (19:16) "research more ways we can find them more efficiently". 15 new dashed layers from every remaining Open GTA 6 Map set (3,497 points, all "one fan map; unconfirmed, chapter not known"): Cocaine Flamingos `cf`, doubloons `db`, hidden packages `hp`, collectible cards `cd` (602), stunts and jumps `sj`, Ahol street art `sa`, WAiNK curiosities and landmarks `wn`, underwater finds and wrecks `ud`, arcades `ar`, standout vehicles `sv` (590), meteorites `mt`, yellow loot boxes `yl` (712), under the bridge `ub`, races and smash 'n' grabs `rc`, clothing pickups and playlists `cp`. Leads layer `rl` now covers all regions (+21). Tested at 420 px with cards, cars and loot boxes on together: 2,042 markers, no console errors. `data/map.js` is now ~560 KB (lane 1: consider moving `LAYERS` to its own lazily loaded data file).
+- **Bulk methods, best first** (for future teams):
+  1. **Open GTA 6 Map** `public/data/locations.json` (raw.githubusercontent.com, one curl, 7,760 points in ~110 types). x = 32u − 16384, y = 16384 − 32v (exact on all ATMs). `git clone --depth 1` works from the cloud even where `gh api` is refused.
+  2. **GTA VI Field Guide map** in Claude in Chrome: `.mapdot[data-type]` (data-x/data-y percent, class `rough` = area). Fetch the Open GTA 6 Map JSON *inside that page* and compare there, returning only counts or short lines (the tool cuts output at ~1.5 KB). Two maps within 50 m = exact.
+  3. **Name-gap script**: dump app text (COL, SECRETS, ENC, ALIAS) and keep fan-map names whose words mostly don't appear: that's how `rl` was built.
+  4. **theihtishaam/GTA-6-Interactive-Map-and-Loot-Tracker** (MIT, git clone): 82 mission start spots, 50 job spots (bank jobs etc.), 75 loot/activity guides, each with its source URL (mostly PowerPyx), coordinates 0–1. Calibrated on 1,332 gtadb landmarks: x = 13670.4u − 283.5v − 9981.0, y = 202.9u − 19090.5v + 10154.4, median error 38 m, p95 200 m, so leads and area checks only, not exact. Not yet used. EmilienGriffon/leonida-map is a gtadb fork (nothing new).
+  5. GitHub repo search (`gh api search/repositories -f q='gta 6 leonida map'`) finds new fan maps weekly; most have no licence (facts only, like guide sites). Check the licence first.
+  6. Video chapter lists (method in HISTORY "Best method found so far") for pictures and missable timing.
+- Checks: `check_accuracy` 0 at Ch 2, `smoke` 0.
+
 ### 5 Dec 2026, 20:50 UTC: opening-chapter check (lane 2)
 - No source found that says when each region opens (allthings.how and games.gg have nothing usable). No Ch 1–2 mission in the data takes place in Leonard County, so the Ch 3 labels on `e48 e55 e60 e85 v34 ml13` stay. Others stay too (mission or tool-gated). Only `e57`/`e58` changed (Ch 1, two guides). `v48` text: Capri isn't in Vice City. Revisit if a guide lists region unlocks.
 
