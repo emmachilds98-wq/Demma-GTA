@@ -105,7 +105,7 @@ const srv = http.createServer((q, r) => {
       fs.writeFileSync(invf, JSON.stringify({ note: "Baseline for check_accuracy.js. Don't delete ids from here by hand: add old->new to moved with a reason.", moved: old.moved || {}, why: old.why || {}, ...now }, null, 0).replace(/\],"/g, '],\n"') + "\n"); out.push("inventory saved (info)"); }
     else if (fs.existsSync(invf)) { const base = JSON.parse(fs.readFileSync(invf, "utf8")); const mv = base.moved || {};
       for (const k of ["items", "pins", "areas", "layerpts"]) { const have = new Set(now[k]);
-        (base[k] || []).filter(id => !have.has(id) && !(mv[id] && have.has(mv[id]))).forEach(id => out.push(`inventory: ${k.slice(0, -1)} ${id} is gone (add it to "moved" in tools/inventory.json with a reason, or restore it)`)); } } }
+        const any = new Set(Object.values(now).flat()); (base[k] || []).filter(id => !have.has(id) && !(mv[id] && any.has(mv[id]))).forEach(id => out.push(`inventory: ${k.slice(0, -1)} ${id} is gone (add it to "moved" in tools/inventory.json with a reason, or restore it)`)); } } }
 
   // 2. Chapters (rule since 5 Dec 2026, 18:35 UTC): every chapter's content is reachable, but the DEFAULT view focuses on the
   //    player's chapter and stays spoiler-aware. (a) Default view (chapter bar on the current chapter): no later-chapter pin on the

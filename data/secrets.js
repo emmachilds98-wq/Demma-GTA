@@ -259,6 +259,8 @@ const ENC = [
  ["r66","Rival robbers get there first",3,"VC","Convenience, liquor and jewellery stores and banks","Another crew is already robbing the place. Help them, chase their loot, or rob them yourself.","Their loot, about $1,000 to $15,000","E","r"],
  ["r67","Influencer on the overpass",3,"VC","A freeway overpass in Tequesta or the Decor District","A streamer slips over the edge. Pull him back up (or take a photo).","Not reported","E","r"],
  ["r68","Mistaken for the valet",4,"VC","Front entrance of the Y hotel, Vice City, about halfway through Chapter 4","A guest hands you the keys. Drive off and sell the car to Randy.","A Furia supercar, over $25,000","E","r"],
+ ["r69", "Tootsie the show cow", 2, "PG", "A farm in Kelly County (chapter not confirmed: the earliest this area opens)", "A prize show cow has got loose: catch her, then choose what happens to her.", "Varies with your choice", "E", "r"],
+ ["r70", "The Festive Poodle", 1, "KY", "Behind the Christmas-decorated house, Key Lento (chapter not confirmed)", "A unique dog lives behind the house all year round; one of the rare animals.", "A rare-animal find", "E", "r"],
 ];
 const REGN = {LE:"Leonard County (Belville, Waning Sands)",PG:"Port Gellhorn & Kelly County",LX:"Lummox & Mount Kalaga",AM:"Ambrosia & Millport",GR:"Hamlet & Grassrivers",VC:"Vice City",KY:"The Keys"};
 const NEAR = {1:["KY","GR"],2:["PG","LX","AM"],3:["VC"],4:["VC"],5:["VC"]};
@@ -273,7 +275,7 @@ const ALIAS = {
  r13:["drug plane","plane drop","night plane","midlife crisis","smg"], r14:["hunter","hunting accident","gold shotgun"], r15:["tiger","motel tiger","kingfisher","sniper rifle"],
  r16:["screams","storage","hobo shotgun"], r17:["m7","recruit","beating","junkyard"], r18:["abandoned ship","shipwreck","silenced pistol","nipper"],
  r19:["smuggler","boat","shotgun"], r20:["sailor","old man","speargun"], r21:["mother and daughter","thieves","shoplifters"], r22:["trunk","boot","contraband"],
- r23:["junkies","addicts","gold pistol","sports card"], r24:["fox","fox costume","furry","mascot","no paws","furverts"], g58:["furverts","furry hideout","fox hideout","armoury","armory","body armour"], r25:["shootout","gang fight","aftermath"],
+ r23:["junkies","addicts","gold pistol","sports card"], r69:["tootsie","tutsi","show cow","cow"], r70:["poodle","christmas house","festive"], r24:["fox","fox costume","furry","mascot","no paws","furverts"], g58:["furverts","furry hideout","fox hideout","armoury","armory","body armour"], r25:["shootout","gang fight","aftermath"],
  r26:["polar bear","activists","protest","bear"], r27:["bank robbery","lombank","dyed money","dye pack"], r28:["naked man","nude","no clothes","gene","watch"],
  r29:["drummer","street drummer","busker","gold shotgun"], r30:["storage unit","coveralls","scared shit"], r32:["swat","raid","vent","apartment raid"],
  r33:["burning car","fire","pickup","zhang wu"], r34:["wounded dealer","muscle car","shot dealer"], r35:["police bust","stash bust"], r36:["paleo","foot race","running race","race on foot"],
