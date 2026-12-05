@@ -54,10 +54,10 @@
   "date": "2026-12-04"
  },
  "n16": {
-  "src": "GTA 6 Wiki gun shop maps, Vice-Dale (icon in Balsero)",
-  "how": "overlay",
-  "err_m": 11,
-  "date": "2026-12-04"
+  "src": "gtadb L2393 (gun shop building by Griffin Shooting Range); Open GTA 6 Map names it Black Eagle, 7 m away, with the Black Eagle warehouse loot next door; vice.com and GTABase: Black Eagle is next to Griffin Shooting Range",
+  "how": "landmark",
+  "err_m": 7,
+  "date": "2026-12-05"
  },
  "n17": {
   "src": "gtadb landmark \"Zenon's Pawn Shop\"; wiki icon within 10 m",
@@ -1287,6 +1287,144 @@
   "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shoe shop spot; that map matched all 40 gtadb-checked shops within 20 m, and its Podium Sports Tequesta is 19 m from our gtadb place. Solid by Emma's choice for fan-map shop spots, 5 Dec 2026",
   "how": "fanmap",
   "err_m": 20,
+  "date": "2026-12-05"
+ },
+ "n12": {
+  "src": "gtadb L2395 (enterable //pink shop building in Balsero) under the GTA 6 Wiki Vice-Dale gun-map icon (11 m); Open GTA 6 Map names it Jackson Firearms, 16 m away",
+  "how": "landmark",
+  "err_m": 11,
+  "date": "2026-12-05"
+ },
+ "a8": {
+  "src": "gtadb L629 Delights (#stripclub); Open GTA 6 Map Delights 4 m away",
+  "how": "landmark",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "go39": {
+  "src": "gtadb L1999 Carter Mining Co.; Open GTA 6 Map Carter Mining Boathouse 5 m away",
+  "how": "landmark",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "g51": {
+  "src": "gtadb L1676 Redshaw's Gas & General Store (#guns, enterable); Open GTA 6 Map Firebreak SM-69 9 m away",
+  "how": "landmark",
+  "err_m": 12,
+  "date": "2026-12-05"
+ },
+ "mt14": {
+  "src": "gtadb L4452 Wreck of the Meerwunder (#curiosity); Open GTA 6 Map Tattoo Magazine: Beached Cargo, 34 m from it",
+  "how": "landmark",
+  "err_m": 34,
+  "date": "2026-12-05"
+ },
+ "mt2": {
+  "src": "Open GTA 6 Map Tattoo Magazine: Hovercraft, 41 m from gtadb L1376 Abandoned Hovercraft",
+  "how": "landmark",
+  "err_m": 41,
+  "date": "2026-12-05"
+ },
+ "mt11": {
+  "src": "gtadb L4862 Neptune Rises (#sculpture); Open GTA 6 Map magazine behind Neptune Rises, 8 m away",
+  "how": "landmark",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "mt1": {
+  "src": "Open GTA 6 Map Tattoo Magazine: The Freedom Raft, 27 m from gtadb L5223 Beach Party Site (#curiosity)",
+  "how": "landmark",
+  "err_m": 27,
+  "date": "2026-12-05"
+ },
+ "mj4": {
+  "src": "Open GTA 6 Map Styling Magazine: Mutton Chops, 25 m from gtadb L3587 Plaza Island Motel (the place our guides name)",
+  "how": "landmark",
+  "err_m": 25,
+  "date": "2026-12-05"
+ },
+ "go14": {
+  "src": "Open GTA 6 Map Biker Hideout safe and our earlier estimate agree within 14 m; gtadb L2938 The Thirsty Wolf 14 m",
+  "how": "overlay",
+  "err_m": 14,
+  "date": "2026-12-05"
+ },
+ "go32": {
+  "src": "Open GTA 6 Map Cigar Import Front and its safe agree with our earlier estimate within 17 m",
+  "how": "overlay",
+  "err_m": 17,
+  "date": "2026-12-05"
+ },
+ "mj11": {
+  "src": "Open GTA 6 Map Styling Magazine: Van Dyke agrees with our earlier estimate within 4 m (gtadb L1505 3 m)",
+  "how": "overlay",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "ml8": {
+  "src": "Open GTA 6 Map Styling Magazine: Floral Bun with Wavy Framing agrees with our earlier estimate within 5 m (gtadb L3100 In House 5 m)",
+  "how": "overlay",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "g4": {
+  "src": "Open GTA 6 Map Couch Potato Mustang .357 agrees with our earlier estimate within 14 m (gtadb L3963/L3964 houses 14 m)",
+  "how": "overlay",
+  "err_m": 14,
+  "date": "2026-12-05"
+ },
+ "go9": {
+  "src": "Open GTA 6 Map M7: Nova Auto Junkyard (garage safe 6 m away) agrees with our earlier estimate within 40 m",
+  "how": "overlay",
+  "err_m": 40,
+  "date": "2026-12-05"
+ },
+ "ps16": {
+  "src": "Open GTA 6 Map Pay 'n' Spray - Ambrosia (fan map, shown solid with a note like the other fan-map shops); our earlier estimate 44 m away",
+  "how": "fanmap",
+  "err_m": 44,
+  "date": "2026-12-05"
+ },
+ "e23": {
+  "src": "Open GTA 6 Map Exotic Animals Front hidden stash (the parrot's generator) agrees with our earlier estimate within 19 m",
+  "how": "overlay",
+  "err_m": 19,
+  "date": "2026-12-05"
+ },
+ "v9": {
+  "src": "Open GTA 6 Map Del Rio Boulevard Garage (Vanessa's Growler) agrees with our earlier estimate within 30 m",
+  "how": "overlay",
+  "err_m": 30,
+  "date": "2026-12-05"
+ },
+ "hs12": {
+  "src": "Open GTA 6 Map Clip & Fade (fan map, solid with a note); the GTA 6 Wiki salon-map icon reading was 64 m away",
+  "how": "fanmap",
+  "err_m": 64,
+  "date": "2026-12-05"
+ },
+ "hs14": {
+  "src": "Open GTA 6 Map Oomph! (fan map, solid with a note); the GTA 6 Wiki salon-map icon reading was 80 m away",
+  "how": "fanmap",
+  "err_m": 80,
+  "date": "2026-12-05"
+ },
+ "hs15": {
+  "src": "Open GTA 6 Map Gabriel Wexler (fan map, solid with a note); the GTA 6 Wiki salon-map icon reading was 51 m away",
+  "how": "fanmap",
+  "err_m": 51,
+  "date": "2026-12-05"
+ },
+ "ps1": {
+  "src": "Open GTA 6 Map Pay 'n' Spray - Southwind (fan map, solid with a note), 5 m from gtadb L5236 Strip Mall; our earlier estimate 73 m away",
+  "how": "fanmap",
+  "err_m": 73,
+  "date": "2026-12-05"
+ },
+ "ps2": {
+  "src": "Open GTA 6 Map Pay 'n' Spray - Key Lento (fan map, solid with a note), with its office pistol 8 m away; our earlier estimate 48 m away",
+  "how": "fanmap",
+  "err_m": 48,
   "date": "2026-12-05"
  }
 }
