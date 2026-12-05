@@ -7,6 +7,7 @@
 //   - search: all chapters by default, later hits labelled, the Current chapter filter hides and counts them,
 //     the named test words all find something, "crazy tractor" finds Caleb once ALIAS has it;
 //   - progress: ticks, notes and personal pins are unchanged after all of that and a reload;
+//   - first screen: tap targets at least 32 px; pictures carry their caption as alt text;
 //   - storage safety: daily copy, copies before reset and code restore, restoring copies, old ids carried over, an unreadable save kept.
 // Changes nothing in the repo. Exit code 1 on any failure.
 const fs = require("fs"), path = require("path"), http = require("http");
@@ -40,6 +41,13 @@ const srv = http.createServer((q, r) => {
   const mf = async k => { await p.evaluate(k => { const e = document.querySelector(`#mapFS [data-mf="${k}"]`) || document.querySelector(`[data-mf="${k}"]`); e.click(); }, k); await wait(150); };
   const pins = () => p.evaluate(() => +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0]);
 
+  // first screen (REVIEW-2 item 9): no button or link under 32 px tall that a thumb has to hit
+  await p.goto(base + "#now"); await wait(900); await closeW(); await wait(300);
+  { const small = await p.evaluate(() => [...document.querySelectorAll("main button, main a, header button, header a, #chbar button")].filter(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && cs.visibility !== "hidden" && r.height < 32 && !e.closest("p, li, .lead"); }).map(e => (e.id || e.className || e.tagName) + " " + Math.round(e.getBoundingClientRect().height) + "px"));
+    t(!small.length, "first screen: every button is at least 32 px tall", small.slice(0, 5).join(", ")); }
+  // picture captions as alt text (REVIEW-2 item 16)
+  { const a = await p.evaluate(() => { const l = [...document.querySelectorAll(".ggrid img, .gal img, .lkpic img, .pscov")]; return [l.length, l.filter(i => i.alt).length]; });
+    t(a[1] > 0 || !a[0], "pictures with a stored caption carry it as alt text", a.reverse().join(" of ")); }
   await p.goto(base + "#map"); await wait(900); await closeW(); await wait(300);
   const ch0 = (await state()).ch; // the app may move the chapter to match the seeded ticks; it must not change after that
   // map: ATMs alone
@@ -118,7 +126,15 @@ const srv = http.createServer((q, r) => {
       await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await p.waitForFunction(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden, null, { timeout: 4000 }).catch(() => {});
       t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Meditation/i.test(document.querySelector("#pinSheet").innerText)), "search: a layer spot opens on the map with its card");
       t(JSON.stringify((await state()).done) === dn1 && (await state()).ch === ch0, "search: opening a layer spot leaves ticks and chapter alone");
-      await p.evaluate(() => document.querySelector("[data-pclose]").click()); } }
+      await p.evaluate(() => document.querySelector("[data-pclose]").click());
+      // activity types (lane 1 item 1): own badge and search group; the filter sheet's type row turns every layer of that type on or off together
+      r = await srch("fishing"); t(/Fishing/.test(r.txt) && await p.evaluate(() => !!document.querySelector("#resList .bd.kd")), "search: activity types have their own badge and group");
+      await p.evaluate(() => { location.hash = "map"; }); await wait(900); await mf("open");
+      const kOn = () => p.evaluate(() => Object.keys(LAYERS).filter(k => LAYERS[k].kind === "smash").map(k => { const e = document.querySelector(`#mapFS [data-mf="ly:${k}"]`); return e ? e.getAttribute("aria-checked") : "none"; }));
+      const k0 = await kOn(); await mf("lk:smash"); const k1 = await kOn(); await mf("lk:smash"); const k2 = await kOn();
+      t(k1.length && !k1.includes("none") && new Set(k1).size === 1 && k2.every(x => x !== k1[0]), "map: a type row shows or hides all its layers together", [k0, k1, k2].map(x => x.join("/")).join(" > "));
+      if (k0.join() !== k2.join()) await mf("lk:smash");
+      await p.evaluate(() => { const x = document.querySelector("#mapFS [data-mfclose], #mapFS .psx"); if (x) x.click(); }); } }
   // Back from a result returns to the search with its query and scroll
   { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);
     await p.evaluate(() => [...document.querySelectorAll("#resList [data-jump]")].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);

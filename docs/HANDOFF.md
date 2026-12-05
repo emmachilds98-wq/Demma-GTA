@@ -44,9 +44,9 @@ If lane 2 needs a new kind of display (a new layer field, a per-point link, a ne
 - Optional extra map layers lane 2 found (bus stops, EV chargers, street food): only if she wants them.
 
 **Lane 1 (UX and data safety)**
-1. **Activity types shown separately** (Emma's ask): smash-and-grabs, jobs, drug deals, robberies, hunting/fishing and so on each get their own filter chip, card badge and search type instead of one "Activities" lump. Lane 2 first gives every `ACT`/`ENC`/`LAYERS` row a `kind` (plain field); lane 1 then adds the chips (in the folding filter sheet), badges and a `regress` scenario.
+1. ~~Activity types shown separately~~ (done 22:15, see Log; follow-ups: per-kind chips on the map's top chip row if Emma wants them). Original ask: smash-and-grabs, jobs, drug deals, robberies, hunting/fishing and so on each get their own filter chip, card badge and search type instead of one "Activities" lump. Lane 2 first gives every `ACT`/`ENC`/`LAYERS` row a `kind` (plain field); lane 1 then adds the chips (in the folding filter sheet), badges and a `regress` scenario.
 2. **REVIEW-2 play features**: 2 "Looking for" list, 1 "Right / Not right" on items and pins, 3 "Playing now" (wake lock), 4 "New since your last visit" (`st.seen`).
-3. **REVIEW-2 quick ones**: 9 bigger chapter-bar tap targets, 16 picture captions as `alt`, 10 checks run in the Pages workflow before deploy, 7 draw each view when first opened, 8 "Save for offline" with a cache limit, 14 site-size warning in `check_accuracy`, 15 per-lane log files.
+3. **REVIEW-2 quick ones** (9 and 16 done 22:15): 10 checks run in the Pages workflow before deploy, 7 draw each view when first opened, 8 "Save for offline" with a cache limit, 14 site-size warning in `check_accuracy`, 15 per-lane log files.
 4. **Map filter walk** (UX-TEST and old §4 item 3): every control × Show all / one / Clear all / Defaults × search × close/reopen × reload × chapter change × Back; controls, markers and counts must agree; a `regress` scenario for each gap found. Then "Near: map centre ▾" chip.
 5. **Search**: related shop / mission / pin buttons on every row type.
 6. **Per-point links in layers**: lane 2's side-job starts and mission-start layers need per-point chapter labels and item links (`pts[6]` already links an item; add a per-point chapter field) before later-chapter names can show.
@@ -54,7 +54,7 @@ If lane 2 needs a new kind of display (a new layer field, a per-point link, a ne
 
 **Lane 2 (map and content research)**
 1. **Full re-check of every chapter for anything missing**: go through each allowed source (GTA 6 Wiki, gtadb.org, Mysteries of Leonida, Open GTA 6 Map, GTA VI Field Guide, GTA 6 Fits, commercial guides facts-only, Reddit/X marked "(one source)") chapter by chapter, Ch 1–5, for missing pins, places, encounters, special items, collectibles, side jobs and shops; search by alias, place and reward before adding (no duplicates); log what was checked in `docs/SWEEP-SEEN.md`. The community encounter lists (gtaforever 538, gtatown 644) against `ENC` are part of this, then GTADB's random-events map.
-2. **`kind` on activities** for lane 1's item 1 (smash and grabs, jobs, drugs, robberies, hunting, fishing, races…).
+2. ~~`kind` on activities~~ (done, `KINDS` in `data/map.js`; new ACT/ENC/LAYERS rows must carry one).
 3. theihtishaam's 82 mission starts and 125 job/loot spots as leads (formula in the 21:10 entry; dashed, never exact alone).
 4. Name-check the remaining `rl` leads against Field Guide find names; `wn` layer names against SECRETS/ENC (some curiosities may need their own row).
 5. A second source for `cd` cards, `sv` cars, `mt`, `hp`, `yl`, `ub` layers; the 42 dashed rings in `docs/PIN-CHECKS.md`; Car Meets (6) and Towable ATMs (121) layers.
@@ -84,6 +84,16 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - **Fix**: batch 40 never pushed `op/y37.json`, so its 9 full-size pictures (e96, e23, e89, e97) were missing on the live site. Restored from Emma's PC copy.
 - For lane 2 (not changed): the video's card puts the Y Hotel (`v47`) in "Vice Beach"; our row says Washington Beach.
 - Next free names: `ccgta45` / `gta-cc-frames-45.json` / `batch42`.
+### 5 Dec 2026, 22:15 UTC: activity types shown separately, bigger taps, alt text (lane 1, merger)
+- **Activity types** (§4 lane 1 item 1, on lane 2's `kind`/`KINDS`): the map filter sheet's Extra layers are grouped by type, each with "Show/Hide all"; activity cards (not plain hobbies), non-encounter ENC rows and layer search hits carry a type badge (`.bd.kd`); search groups activities by type (Hunting, Fishing, Races…). `tools/regress.js` checks the type row toggles all its layers together and that search shows the badge.
+- **REVIEW-2 9 and 16**: first-screen tap targets at least 32 px (chapter progress segments, brand, wiki and wait links), regress fails on any smaller; picture captions as `alt` (`picAlt`) on galleries, pin sheets, looks and shops.
+- Merged lane 2 (PR 21 so far: `kind`, encounters r71–r77) and lane 3 (PR 20, batch 41 plan). Asked Emma the four §4 questions at 21:51; no answer yet.
+### 5 Dec 2026, 22:35 UTC: Ch 1–2 encounter sweep (lane 2)
+- §4 lane 2 item 1, first slice: the Keys, Port Gellhorn, Ambrosia and Hamlet encounters from the GTABase random-events map (gtaforever and ~8 copies: one source), Dexerto's NPC wiki, gta6guides.cc and neoncoast. 7 new `ENC` rows `r71`–`r77` (2 confirmed, 5 marked unconfirmed), `r14` reward now the Laird 350 (CONFLICTS), `r9` notes the $6,000 version. Details and skip list in `docs/SWEEP-SEEN.md`. Next slice: Ch 3+ regions.
+
+### 5 Dec 2026, 22:05 UTC: `kind` on activities, encounters and layers (lane 2)
+- §4 lane 2 item 2 done as plain data for lane 1's item 1: every `ACT` and `ENC` row now ends with a kind (index 9; ACT rows without flags padded with `""` at index 8), every `LAYERS` entry has `"kind"`. The kinds and their labels are `KINDS` at the end of `data/map.js` (smash, robbery, drugs, job, race, stunt, hunting, fishing, hobby, encounter, collectible, loot, weapon, vehicle, secret). Encounters stay `encounter` even when themed (drug plane, bank robbery). `SIDE` and `GOPS` carry no kind: they are jobs and robberies by type. No UI change; check_accuracy 0 at Ch 2, smoke 0, regress 78/78 at 360/420/1280.
+
 ### 5 Dec 2026, 21:15 UTC: backup file with photos, storage on iPhone; round handover (lane 1)
 - Emma (20:59) said yes to REVIEW-2's iPhone data-safety items (5 and 6). More → Backup now leads with **Save backup file**: one `.json` with the save and her own photos (share sheet on iPhone, download elsewhere), size and photo count shown first. **Restore from a backup file** keeps a copy first, restores the save through `migrate` (old ids carried over) and only *adds* photos that aren't already there. The app asks once for persistent storage (`st.persistAsk`); the Backup page says whether the data is kept; the Home Screen tip now says why. The backup code stays text-only.
 - PR 19 (`docs/REVIEW-2.md`) merged. §2–4 rewritten as the round handover (Emma at 81% usage): every open ask is in §4.
