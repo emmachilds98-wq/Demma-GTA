@@ -10,6 +10,7 @@ The full method and its reasons are in `docs/VIDEO-STILLS.md`; the setup and pip
 ## 0. Can this session do it?
 - The built-in browser tools (`mcp__Claude_Browser__*`) must be listed. If they aren't (a cloud session, or another client), **stop** and tell Emma a stills batch needs a local session in the Claude desktop app's Code tab, opened on `C:\Users\Emma\Downloads\Demma-GTA`. YouTube blocks cloud sessions with "confirm you're not a bot". Don't use Claude in Chrome unless she asks.
 - Python: `$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"`; always `& $py -I -X utf8 …`.
+- Read "Saving usage" in section 0 of `docs/HANDOFF.md` and follow it (Emma watches her usage: one-call searches, storyboard scouting, small plans, back up frames to the project files).
 - Read `docs/HANDOFF.md` (sections 1 to 3): Emma's chapter, the next free capture names (`ccgtaN` / `gta-cc-frames-N.json`), and what still has no picture.
 - Work files (frames, chunks, contact sheets) go in the session's scratchpad, never in the repo or Emma's Downloads.
 
