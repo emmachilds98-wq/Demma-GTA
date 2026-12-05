@@ -87,7 +87,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 ### 5 Dec 2026, 22:15 UTC: activity types shown separately, bigger taps, alt text (lane 1, merger)
 - **Activity types** (§4 lane 1 item 1, on lane 2's `kind`/`KINDS`): the map filter sheet's Extra layers are grouped by type, each with "Show/Hide all"; activity cards (not plain hobbies), non-encounter ENC rows and layer search hits carry a type badge (`.bd.kd`); search groups activities by type (Hunting, Fishing, Races…). `tools/regress.js` checks the type row toggles all its layers together and that search shows the badge.
 - **REVIEW-2 9 and 16**: first-screen tap targets at least 32 px (chapter progress segments, brand, wiki and wait links), regress fails on any smaller; picture captions as `alt` (`picAlt`) on galleries, pin sheets, looks and shops.
-- Merged lane 2 (PR 21 so far: `kind`, encounters r71–r77) and lane 3 (PR 20, batch 41 plan). Asked Emma the four §4 questions at 21:51; no answer yet.
+- Merged lane 2 (PR 21: `kind`, encounters r71–r77) and lane 3 (PRs 20 and 22: batch 41 stills, restored `op/y37.json`). Live at 6e53c34: the push run and the first dispatch failed at deploy-pages with "Deployment failed, try again later" (artifact 375 MB, uploaded fine); a second dispatch 30 s later succeeded. Asked Emma the four §4 questions at 21:51; no answer yet.
+- Next for lane 1: §4 lane 1 items 2–6 (REVIEW-2 play features next).
 ### 5 Dec 2026, 22:35 UTC: Ch 1–2 encounter sweep (lane 2)
 - §4 lane 2 item 1, first slice: the Keys, Port Gellhorn, Ambrosia and Hamlet encounters from the GTABase random-events map (gtaforever and ~8 copies: one source), Dexerto's NPC wiki, gta6guides.cc and neoncoast. 7 new `ENC` rows `r71`–`r77` (2 confirmed, 5 marked unconfirmed), `r14` reward now the Laird 350 (CONFLICTS), `r9` notes the $6,000 version. Details and skip list in `docs/SWEEP-SEEN.md`. Next slice: Ch 3+ regions.
 
