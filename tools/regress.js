@@ -93,6 +93,18 @@ const srv = http.createServer((q, r) => {
     await mf("open"); await mf("alloff"); t(await p.evaluate(() => document.querySelectorAll(".lyd").length === 0), "layers: Clear all turns them off");
     await mf("reset"); await mf("close"); }
 
+  // filter sheet: folding parts, open state kept as a display setting only
+  { const dn0 = JSON.stringify((await state()).done);
+    await mf("open"); const g = await p.evaluate(() => [...document.querySelectorAll("#mapFS details.mfg")].map(d => d.dataset.mfg + (d.open ? "+" : "")));
+    t(g.length >= 6 && g[0] === "find+", "filters: parts fold, Things to find open first", g.join());
+    await p.evaluate(() => document.querySelector('#mapFS [data-mfg="nar"] summary').click()); await wait(150);
+    await mf("due"); await wait(150);
+    t(await p.evaluate(() => document.querySelector('#mapFS [data-mfg="nar"]').open && /1 set/.test(document.querySelector('#mapFS [data-mfg="nar"] summary').textContent)), "filters: a part stays open after a switch inside it, and its summary counts it");
+    await mf("close"); await mf("open");
+    t(await p.evaluate(() => document.querySelector('#mapFS [data-mfg="nar"]').open), "filters: open parts stay open after closing and reopening");
+    await mf("reset"); await mf("close"); const s4 = await state();
+    t(JSON.stringify(s4.done) === dn0 && s4.ch === ch0 && s4.mfo && s4.mfo.nar === 1, "filters: folding only touches mfo, never ticks or chapter"); }
+
   // search
   const later = await p.evaluate(() => M[4][0][0]);
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
