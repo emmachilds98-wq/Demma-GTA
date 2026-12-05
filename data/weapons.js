@@ -190,7 +190,7 @@ const WUNQ = [
  ["uv65","San4San Gorse 425","w49","g","Parlor Apartments gang operation, Rockridge.",3,"go21",""],
  ["uv66","Watcher Pro Moreland 850","w28","s","Tactical Outlet Guns, Belville: about $1,470.",0,"n20",""],
  ["uv67","Gutterball Moreland 850","w28","g","Kingpin Bowling, Port Gellhorn: gun case on the pool table.",2,"g1","x"],
- ["uv68","CPD Moreland 850","w28","e","Taken from a group of crooked police at a big house. Spot not published yet.",3,"","1"],
+ ["uv68","CPD Moreland 850","w28","e","Capri Cops (By Invitation Only): in the police car's boot at the crooked cops' house outside Capri. Grab it before you leave.",3,"","1"],
  ["uv69","Nitepower AZ1200","w51","s","Black Eagle, Balsero: about $4,830.",0,"n16",""],
  ["uv70","Bruiser Super400","w52","s","Vice City Gun & Pawn, Rockridge: about $5,930.",0,"n13",""],
  ["uv71","Hostile Super400","w52","g","Mill Station Radar Base gang operation, Grassrivers (scoped).",1,"go28",""],
