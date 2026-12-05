@@ -115,7 +115,7 @@ const srv = http.createServer((q, r) => {
     if (await p.evaluate(() => typeof LAYERS !== "undefined")) {
       r = await srch("safe codes"); t(/Map layers/.test(r.txt) && /Safe and door codes/.test(r.txt) && /Map layer · Ch \d/.test(r.txt), "search: a map layer is found by name with its chapter");
       r = await srch("meditation"); const dn1 = JSON.stringify((await state()).done);
-      await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await wait(1200);
+      await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await p.waitForFunction(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden, null, { timeout: 4000 }).catch(() => {});
       t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Meditation/i.test(document.querySelector("#pinSheet").innerText)), "search: a layer spot opens on the map with its card");
       t(JSON.stringify((await state()).done) === dn1 && (await state()).ch === ch0, "search: opening a layer spot leaves ticks and chapter alone");
       await p.evaluate(() => document.querySelector("[data-pclose]").click()); } }
