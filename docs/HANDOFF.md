@@ -18,7 +18,7 @@
 
 ## 2. State (5 Dec 2026, 18:50 UTC)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: there a green Pages run is the proof ("deploy succeeded, live files not checked from the cloud").
-- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 2 map layers (34 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
+- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 4 map layers (74 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
 - **Pictures**: finds, secrets and encounters 143 of 367 have one; salon looks 35 of 414. Guns, cars and shops: recount with `node tools/coverage.js --md docs/COVERAGE.md` (the checked-in file is older: guns 37/75, cars 25/182, shops 75/170).
 - **Already in the app** (don't rebuild): chapter bar with All and 1–5 that never touches progress; all-chapter search with chapter labels, aliases (`ALIAS`) and a My chapter filter; Back button stays in the app (`pushState`); search in the address (`#q=`); More reopens the last More page; Collect tools have their own addresses; map Filters badge counts every non-default setting; "Near here"; notes and own pins on every item; backup code; Move pin (`st.mv`).
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted from github.com (Emma said yes; cloud can't delete branches).
@@ -64,6 +64,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 19:30 UTC: unique weapon pickups and safe codes on the map (lane 2)
+- `LAYERS.uw` **Unique weapon pickups** (13 points, 8 exact): special weapons in the world with no other pin (most of the 130 are already on a find, shop or gang operation pin). A 7th point field links each point to its `WUNQ` row; `check_accuracy` checks it. Exact where Open GTA 6 Map and a same-named Field Guide weapon pin are within 11 m. Also `g9` Lyle's exact, `g52` Copperheads and `g53` Raul's 1922 dashed. Existing weapon pins agreed with Open GTA 6 Map (0–28 m) except `g10` (fan-map slip) and `r13`; Gun Nut SMS-01 left unpinned (three spots). CONFLICTS rows added.
+- `LAYERS.sc` **Safe and door codes** (27 points, 19 exact): Field Guide code pins matched to `CODES` by name; exact where Open GTA 6 Map has a safe or door within 20 m. Laundromat 62412 held (Belville vs Ambrosia).
+- **For lane 1**: same renderer as `kl`/`vp`; `uw` points carry their own chapter in the label and link (7th field) to the weapon card.
+- Checks: `check_accuracy` 0 at Ch 2, `smoke` 0.
+
 ### 5 Dec 2026, 19:00 UTC: saved-progress copies and the extra map layers (lane 1)
 - **Copies on this phone** (More → Backup): a copy of the save is kept once a day and before a reset, a code restore or a story move (newest 6, `leonida-guide-copies`); Restore takes two taps and keeps a copy of the current state first. An unreadable save is kept in `leonida-guide-unreadable` instead of being overwritten. Old merged ids (`MOVED`) now also carry over ticks and notes from restored codes. If storage is full, copies are dropped first, then the player is told.
 - **Extra layers** (lane 2's `LAYERS`): one chip per layer in Filters under "Extra layers", off by default, labelled "· Ch N", counted in the badge, cleared by Clear all and Defaults. Routes (`order` 1) get numbered markers, a dashed line, Stop done / Reset route (two taps) kept in `st.route`, never in `done`. Cards linked by `items` get "Route on the map" / "All N on the map". Tap card shows chapter, note, exact or "within about r m" with how it was placed, and the source.

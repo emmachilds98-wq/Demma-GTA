@@ -110,6 +110,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-05 | Swamp Bait Akulus spot (`g10`, `uv40`) | Our pin (Grassrivers, Pelican Valley swamp cabin) matches the Field Guide's weapon pin within 4 m and Open GTA 6 Map's Cruel Huntsman's SM-69 (same cabin) within 6 m. Open GTA 6 Map's own Swamp Bait point sits 5.6 km north (-3680, 1573), though its text also says Pelican. | **Settled** for our pin (two maps); the far point looks like a fan-map slip. |
 | 2026-12-05 | Gun Nut SMS-01 (`uv117`) | Ours: a gun collector's house near Key Lento. Open GTA 6 Map has three Gun Nut points: Key Lento (-2772, -6494), north Key Lento (-2225, -5392) and Ambrosia (-3256, 4084); the Field Guide has none within 50 m. | **Open**, no pin. |
 | 2026-12-05 | Midlife Crisis VF5 (`uv51`, `r13`) | Open GTA 6 Map: a van with rear doors at (-4399, 5560), 2.4 km from our dashed `r13` ring. `r13` is already disputed (see above). | **Open**, `r13` unchanged. |
+| 2026-12-05 | Laundromat wall safe 62412 (`CODES`) | Our Codes list: abandoned laundry, north-west Belville. GTA VI Field Guide: an abandoned laundromat area pin in Ambrosia (-3085, 4194). | **Open**, not on the codes layer. |
 
 ## Paranoid prepper's bunker (`r65`): where is it? (open, 5 Dec 2026)
 - gtascoop.com random-encounters guide: Ambrosia ("doomsday prepper's bunker").
