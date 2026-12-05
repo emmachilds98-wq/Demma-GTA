@@ -68,3 +68,20 @@ The app has one row per collectible **type** (e.g. `c10` "Cocaine Flamingos: 125
 
 ## Sources to ask Emma about
 None needed for this pass: everything read was already approved. If a later thread wants PowerPyx's or GTABase's per-item collectible maps, they stay facts-only (no images, our own words).
+
+## Map gaps ranked (lane 2, 5 Dec 2026, 19:10 UTC)
+Counts: Open GTA 6 Map (OGM) points of each type, and how many have a GTA VI Field Guide (FG) point within 50 m (a second map, so they could go exact). Conversion OGM → game metres: x = 32u − 16384, y = 16384 − 32v (all 192 ATMs within 0.6 m). FG: `docs/ACCURACY.md` §4. Player value first, then confidence.
+
+| Rank | Gap | OGM / FG within 50 m | Linked app rows | Plan | Status |
+|---|---|---|---|---|---|
+| 1 | Gang operation pins | 40 / 36 (same names) | `GOPS` (16 of 39 pinned before) | 19 exact (twosrc), 4 dashed by elimination | **done 5 Dec** |
+| 2 | Kitty Litter labs | 20 / 0 as labs (names and entry details agree with VGC) | SIDE "Tyrone: Kitty Litter labs", `r47` | `LAYERS.kl`: 1 exact (Peterson's), 19 dashed 40 m | **data done**; needs lane 1 renderer |
+| 3 | Vice City portal route | 14 / 2 (tower 0 m, Reactor 2 52 m) | `e8`, `g37` | `LAYERS.vp`: tower and stop 6 exact, rest dashed; numbered, ordered | **data done**; needs lane 1 renderer with route ticks and a Reset |
+| 4 | Unique weapon pickups | 111 / 88 (FG "weapon") | `WUNQ` (130, none on the map), `COL` g rows | Match by name to `WUNQ`/`COL`; a weapons layer or map pins for WUNQ (WUNQ isn't in `mapAll`, so lane 1 wiring) | next, high confidence |
+| 5 | Safes with codes | 314 / 13 matched FG safe codes | `CODES` (53) | Pin the coded safes first (two maps), the rest as a dashed layer | next |
+| 6 | Individual collectibles for set rows | Luxury watches 42/18, WAiNK sculptures 23/21, meditation 11/8, Kenton's treasure 59/27, Cocaine Flamingos 64/1, doubloons 80/1, hidden packages 270/58, meteorites 319/21 | `COL` c rows (one row per set today) | One `LAYERS` entry per set, linked to its c row; exact where FG agrees | after 4–5; watches, sculptures, meditation and treasure first (mostly two maps) |
+| 7 | Free weapon pickups and SCOOP containers | 178 / ~9 as weapons; SCOOP 335 / 22 | `g57` (SCOOP as one row) | Dashed layers (one map); useful at Ch 1–2 for free guns; SCOOP needs the Cut-off Tool (`v25` conflict) | lead |
+| 8 | Hunting and fishing spots | Hunting 32 / 3, fishing 36 / 0 | hunting magazines, trophies | Dashed area rings (spots are zones, not points) | lead, low confidence |
+| — | Yellow loot boxes (712), Ahol street art (114), stunt jumps (130) | mostly one map | `COL` "Stunts" | Too many for a phone map without clustering; only as off-by-default layers | parked |
+
+Rejected or held: OGM "Furry Mansion Hideout" (Rialto) and "Fox House" (Peacock Estates) for the Furverts (CONFLICTS); FG's No Paws Clause pin in Balsero (the encounter moves; `r24` stays an area).

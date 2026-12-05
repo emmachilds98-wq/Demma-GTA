@@ -1756,5 +1756,125 @@
   "how": "twosrc",
   "err_m": 6,
   "date": "2026-12-05"
+ },
+ "g37": {
+  "src": "Open GTA 6 Map Badger R&D Tower and GTA VI Field Guide Badger R&D Tower landmark agree (0 m)",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-05"
+ },
+ "go5": {
+  "src": "Open GTA 6 Map gang operation \"June Warehouse\" and GTA VI Field Guide hideout of the same name, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go11": {
+  "src": "Open GTA 6 Map gang operation \"Palmer Fishing Warehouse\" and GTA VI Field Guide hideout of the same name, 2 m apart",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2026-12-05"
+ },
+ "go12": {
+  "src": "Open GTA 6 Map gang operation \"Watson Bay Safehouse (Field Guide: its kitchen safe)\" and GTA VI Field Guide hideout of the same name, 4 m apart",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "go13": {
+  "src": "Open GTA 6 Map gang operation \"Farm Fix Meth Lab\" and GTA VI Field Guide hideout of the same name, 8 m apart",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "go16": {
+  "src": "Open GTA 6 Map gang operation \"Irons Building Supply\" and GTA VI Field Guide hideout of the same name, 8 m apart",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "go17": {
+  "src": "Open GTA 6 Map gang operation \"Sound4Sound Studio\" and GTA VI Field Guide hideout of the same name, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go18": {
+  "src": "Open GTA 6 Map gang operation \"La Perle Trap House\" and GTA VI Field Guide hideout of the same name, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go22": {
+  "src": "Open GTA 6 Map gang operation \"Southside Trap House\" and GTA VI Field Guide hideout of the same name, 4 m apart",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "go23": {
+  "src": "Open GTA 6 Map gang operation \"Kamar Devon Community Center\" and GTA VI Field Guide hideout of the same name, 4 m apart",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "go27": {
+  "src": "Open GTA 6 Map gang operation \"Exotic Animals Front\" and GTA VI Field Guide hideout of the same name, 8 m apart",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "go28": {
+  "src": "Open GTA 6 Map gang operation \"Mill Station Radar Base\" and GTA VI Field Guide hideout of the same name, 4 m apart",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "go29": {
+  "src": "Open GTA 6 Map gang operation \"Industrial Weed Grow\" and GTA VI Field Guide hideout of the same name, 3 m apart",
+  "how": "twosrc",
+  "err_m": 3,
+  "date": "2026-12-05"
+ },
+ "go30": {
+  "src": "Open GTA 6 Map gang operation \"Slator Towing Inc\" and GTA VI Field Guide hideout of the same name, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go31": {
+  "src": "Open GTA 6 Map gang operation \"Leonida Carrier Warehouse\" and GTA VI Field Guide hideout of the same name, 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go33": {
+  "src": "Open GTA 6 Map gang operation \"Chatfield Storage & Logistics\" and GTA VI Field Guide hideout of the same name, 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "go34": {
+  "src": "Open GTA 6 Map gang operation \"Ocean Beach Lab\" and GTA VI Field Guide hideout of the same name, 7 m apart",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-05"
+ },
+ "go36": {
+  "src": "Open GTA 6 Map gang operation \"Gas Station Meth Front\" and GTA VI Field Guide hideout of the same name, 7 m apart",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-05"
+ },
+ "go37": {
+  "src": "Open GTA 6 Map gang operation \"Walker Farm\" and GTA VI Field Guide hideout of the same name, 7 m apart",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-05"
+ },
+ "go38": {
+  "src": "Open GTA 6 Map gang operation \"Backroom Weed Front\" and GTA VI Field Guide hideout of the same name, 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
  }
 }
