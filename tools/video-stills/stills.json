@@ -88,7 +88,7 @@
    "creator": "TheNeonBrief",
    "channel": "https://www.youtube.com/@TheNeonBrief",
    "title": "All Easter Eggs in GTA 6 - Confirmed",
-   "licence_checked": "2026-12-03"
+   "licence_checked": "2026-12-05"
   },
   "SPdSiP_pTyw": {
    "creator": "WILIscredia",
@@ -897,6 +897,12 @@
    "creator": "Omega",
    "channel": "https://www.youtube.com/@OmegaOfficial",
    "title": "The 15 Most SECRET and SPECTACULAR Easter Eggs in GTA 6 😱",
+   "licence_checked": "2026-12-05"
+  },
+  "Prj8hz89yNg": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Get The NIPPER .38 In GTA 6",
    "licence_checked": "2026-12-05"
   }
  },
@@ -5784,6 +5790,30 @@
    "video": "zuw0rBj3ODY",
    "t": 251,
    "caption": "The dogs' island: Cool Dog in his life vest by the upturned boat"
+  },
+  {
+   "item": "e4",
+   "video": "F-nosmGwhI4",
+   "t": 782,
+   "caption": "The 'Stop! Don't Flush' poster on the men's toilet wall; WAiNK shows a nearby scan"
+  },
+  {
+   "item": "e35",
+   "video": "F-nosmGwhI4",
+   "t": 662,
+   "caption": "The crater beside the small campsite (tent and trailer)"
+  },
+  {
+   "item": "n6",
+   "video": "Prj8hz89yNg",
+   "t": 93,
+   "caption": "Big Shots at night: the red 'Wholesale weapons and ammo' sign"
+  },
+  {
+   "item": "n6",
+   "video": "Prj8hz89yNg",
+   "t": 99,
+   "caption": "Inside Big Shots: the counter and gun wall"
   }
  ]
 }
