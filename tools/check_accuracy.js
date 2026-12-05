@@ -2,8 +2,8 @@
 // Usage (repo root):  node tools/check_accuracy.js [--ch 2]
 //   1. Data: duplicate ids, map pins (GMAN/GRAND) and pictures (addTo, stills.json)
 //      pointing at items that don't exist, exact pins with no row in docs/pins-sources.json.
-//   2. Chapters: opens the app at chapter N (default 2) on a fresh phone-sized page. Default view: no later-chapter
-//      map pin, and any later-chapter name in the visible text must carry its "Ch N" label. Browsing: All on the
+//   2. Chapters: opens the app at chapter N (default 2) on a fresh phone-sized page. Default view: the map shows every
+//      chapter with a "Ch N" badge on later pins, and any later-chapter name in the visible text must carry its "Ch N" label. Browsing: All on the
 //      chapter bar shows Chapters 1-5 with labels, on the map too, and saved progress (ch, ticks, notes, pins) never changes.
 // Loads index.html (and the data/*.js files it loads) in headless Chromium with a small hook, like tools/coverage.js.
 // Also checks data/*.js: each file loaded by index.html, cached by sw.js, and plain data that runs on its own.
@@ -29,7 +29,7 @@ const hook = `window.__acc = () => ({
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
   ],
-  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS,
+  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
 html = html.slice(0, end) + "\n" + hook + html.slice(end);
@@ -111,7 +111,9 @@ const srv = http.createServer((q, r) => {
   //    player's chapter and stays spoiler-aware. (a) Default view (chapter bar on the current chapter): no later-chapter pin on the
   //    map, and a later-chapter name in the visible text needs a matching "Ch N" / "Chapter N" label next to it. (b) Browsing:
   //    the chapter bar's All and later chapters show later content with chapter labels, and never change saved progress.
-  d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows in the default view at Ch ${CH}`));
+  // the map shows every chapter by default (Emma, 5 Dec 19:00); a later-chapter pin must carry its "Ch N" badge
+  d.lateUnlabelled.forEach(m => out.push(`map: Ch ${m[1]} pin ${m[0]} shows at Ch ${CH} without a chapter badge`));
+  if (CH < 5 && !d.mapPins.some(m => m[2] > CH)) out.push(`map: no later-chapter pin in the default view (finds open any time must not be filtered out by chapter)`);
   const later = d.items.filter(x => x[3] > CH && String(x[2]).length >= 8);
   const earlier = [...new Set(d.items.filter(x => !(x[3] > CH)).map(x => String(x[2]).toLowerCase()).filter(n => n.length >= 8))].sort((a, b) => b.length - a.length);
   const earlierNames = new Set(earlier);
