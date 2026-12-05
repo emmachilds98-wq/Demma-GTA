@@ -77,6 +77,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 23:50 UTC: clearer layer pins (lane 2)
+- Emma (23:30): "Separate special items from garages. How else can you make the map pins clearer and better info for the user. Review all". Pin data side: 2,663 layer spots that had no note, or the same generic label as 5+ others ("Cocaine Flamingo", "Yellow Loot Box"), now carry Open GTA 6 Map's own description of that spot (CC BY 4.0, credited; matched within 2 m and on the name; UK spelling; capped ~220 characters). 74 names cut at 40 characters restored in full, old names recorded in `tools/inventory.json` moved/why (ticks are by index, so unaffected). `data/map.js` 593 → 716 KB; `#map` still loads in 2.3 s at 4x CPU after lane 1's canvas fix.
+- For lane 1 (UI): the split of "Items & garages" (`MTYPES` `col`) into special items and garages; COL type `p` already marks garages.
+
 ### 5 Dec 2026, 23:30 UTC: slow loading traced, Ch 3+ encounter sweep (lane 2)
 - Emma (23:03) said loading is slow. Measured at 420 px with 4x CPU slowdown: `#now` 1.7 s, `#map` 9.0 s; the profile is Leaflet `_listens`/`createIcon`/DOM churn from ~4,900 default-on layer markers, not data size (~0.1 s to parse all data). Passed to lane 1 (map code); lane 2 offered to move `LAYERS` into its own `data/layers.js` if lane 1 wants it lazy.
 - Ch 3+ slice of §4 lane 2 item 1: `r78`, `r79`, secret `e104` added; `r66`, `r46` confirmed (flags off), `r44` updated. Detail in `docs/SWEEP-SEEN.md`. Next: Dexerto index N–Z, gtatown's 644, then missing pins and places.
