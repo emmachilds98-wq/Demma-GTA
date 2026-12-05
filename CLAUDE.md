@@ -2,6 +2,8 @@
 
 **Taking over?** Read `docs/HANDOFF.md` (the only handover: Emma's rules, current state, lanes, what's left, open conflicts), then `docs/ACCURACY.md`; `docs/TAKEOVER-PLAN.md` has the Windows setup and stills pipeline. Older handovers and Log entries are in `docs/HISTORY.md`; read it only when you need a detail. Emma never takes screenshots: don't ask. The ready-made starter prompt is in `docs/NEXT-SESSION-PROMPT.md`.
 
+**Working lean** (Emma, 5 Dec 2026): every thread works lean by default on standard Opus 5.5: no subagents or parallel agents, no raised effort, targeted file reads (grep and line ranges, not whole files), batched searches, re-run only the checks that failed while fixing, short replies. Quality checks (accuracy, smoke, regress, phone-width look, /go-live) are never skipped. Ask Emma before using more power (more threads, subagents, a bigger model or higher effort).
+
 **Project commands** (in `.claude/skills/`):
 - **/stills-batch**: one batch of CC BY YouTube stills, from search to live. Local desktop-app sessions only; YouTube blocks cloud sessions.
 - **/go-live**: commit, push to `main`, and prove the Pages deploy ran and the site serves the new files (`tools/check_live.py`). Use after every change. A push alone isn't enough: batch 13's push never started a deploy.

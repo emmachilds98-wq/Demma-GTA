@@ -14,6 +14,7 @@
 - **Pictures must help play**: each one answers "Is this the place?", "What am I looking for?", "What does it look like?" or "Where do I interact?". Skip near-duplicates and frames with unhelpful overlays.
 - **Protect her data**: never delete, merge or rewrite items, pins, notes or saved progress without a recorded migration that keeps old ids working. Filters, sliders, search and the map only change what is shown. `check_accuracy.js` fails if any item, pin or area id from `tools/inventory.json` disappears.
 - **Sources**: `CLAUDE.md` "Where content may come from" (never-list included). Facts from guides, Reddit and X in our own words; single-source facts marked unconfirmed (`docs/ACCURACY.md` §3).
+- **Work lean** (Emma, 5 Dec): standard Opus 5.5, no subagents, targeted reads, batched searches, short replies, checks kept; ask Emma before using more power.
 - **Working style**: commit and push after every small change (usage can run out without warning); keep this file current; end every app change with /go-live. Quality over saving tokens, but batch searches and read files in targeted pieces. UK English, compact on a phone (check at 360/420 px), lean (no needless cards or banners). Ask before anything that can't be undone.
 
 ## 2. State (5 Dec 2026, 18:50 UTC)
