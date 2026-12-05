@@ -904,6 +904,18 @@
    "channel": "https://www.youtube.com/@HowtoEverything01",
    "title": "How To Get The NIPPER .38 In GTA 6",
    "licence_checked": "2026-12-05"
+  },
+  "9Q_KndhAwIQ": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "ALL GUN STORE Locations - GTA 6",
+   "licence_checked": "2026-12-05"
+  },
+  "47lagDlK5ZU": {
+   "creator": "OSgaming9134",
+   "channel": "https://www.youtube.com/@OSgaming9134",
+   "title": "GTA 6 How to do the Alien Eggs Dream Puzzle.",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5814,6 +5826,120 @@
    "video": "Prj8hz89yNg",
    "t": 99,
    "caption": "Inside Big Shots: the counter and gun wall"
+  },
+  {
+   "item": "n21",
+   "video": "9Q_KndhAwIQ",
+   "t": 34,
+   "caption": "Map: Pawn & Gun in Port Gellhorn, with its Ammu-Nation card"
+  },
+  {
+   "item": "n22",
+   "video": "9Q_KndhAwIQ",
+   "t": 35,
+   "caption": "Map: Gellhorn Outfitters card, Port Gellhorn"
+  },
+  {
+   "item": "n23",
+   "video": "9Q_KndhAwIQ",
+   "t": 37,
+   "caption": "Map: Biff's Gun Supply card, Ambrosia by Lake Leonida"
+  },
+  {
+   "item": "n20",
+   "video": "9Q_KndhAwIQ",
+   "t": 38,
+   "caption": "Map: Tactical Outlet Guns card, Belville"
+  },
+  {
+   "item": "n5",
+   "video": "9Q_KndhAwIQ",
+   "t": 39,
+   "caption": "Map: Woodhatch card, Capri"
+  },
+  {
+   "item": "n12",
+   "video": "9Q_KndhAwIQ",
+   "t": 41,
+   "caption": "Map: Jackson Firearms card, by the airport in Balsero"
+  },
+  {
+   "item": "n4",
+   "video": "9Q_KndhAwIQ",
+   "t": 42,
+   "caption": "Map: Richardson Hunting Supplies card, North Mariana County"
+  },
+  {
+   "item": "n13",
+   "video": "9Q_KndhAwIQ",
+   "t": 43,
+   "caption": "Map: Vice City Gun & Pawn card"
+  },
+  {
+   "item": "n11",
+   "video": "9Q_KndhAwIQ",
+   "t": 44,
+   "caption": "Map: Martez Empeños card, Little Cuba"
+  },
+  {
+   "item": "n14",
+   "video": "9Q_KndhAwIQ",
+   "t": 45,
+   "caption": "Map: Pawn & Gun (Crosstown) card"
+  },
+  {
+   "item": "n10",
+   "video": "9Q_KndhAwIQ",
+   "t": 46,
+   "caption": "Map: Vice City Firearms card"
+  },
+  {
+   "item": "n15",
+   "video": "9Q_KndhAwIQ",
+   "t": 48,
+   "caption": "Map: Quickscope card, Downtown Vice City"
+  },
+  {
+   "item": "n9",
+   "video": "9Q_KndhAwIQ",
+   "t": 49,
+   "caption": "Map: Tequesta Guns & Ammo card"
+  },
+  {
+   "item": "n3",
+   "video": "9Q_KndhAwIQ",
+   "t": 50,
+   "caption": "Map: Guns Aplenty! card, Watson Bay"
+  },
+  {
+   "item": "n8",
+   "video": "9Q_KndhAwIQ",
+   "t": 51,
+   "caption": "Map: Phil's Ammu-Nation card, Southside"
+  },
+  {
+   "item": "n7",
+   "video": "9Q_KndhAwIQ",
+   "t": 52,
+   "caption": "Map: Hamlet Traders card, Hamlet"
+  },
+  {
+   "item": "n6",
+   "video": "9Q_KndhAwIQ",
+   "t": 53,
+   "caption": "Map: Big Shots card, Hamlet"
+  },
+  {
+   "item": "e2",
+   "video": "47lagDlK5ZU",
+   "t": 22,
+   "caption": "The dream ship: glowing blue eggs in the dark chamber"
+  },
+  {
+   "item": "e2",
+   "video": "47lagDlK5ZU",
+   "t": 94,
+   "caption": "The dream ship eggs lit up gold"
   }
  ]
 }
