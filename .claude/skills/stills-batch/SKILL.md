@@ -37,7 +37,7 @@ Leave out: story scenes, bodies, later-chapter mission text, other people's dial
 - Add each video to `videos` (creator, channel, title, `licence_checked` = today) and each frame to `stills` (`item`, `video`, `t`, short caption saying what it shows) in `tools/video-stills/stills.json`. Keep its formatting (indent 1, `ensure_ascii=False`).
 - An item id must exist. If a find has no entry, add one to `COL` with the right chapter first; later-chapter items stay hidden by their chapter.
 - From the repo root: `& $py -I -X utf8 tools\video-stills\build_stills.py --frames <scratch>\frames`. Never hand-edit the `STILLS` or `STILLS-CREDITS` blocks.
-- Audit as in `docs/TAKEOVER-PLAN.md` §7: every key in a full and a thumb pack, no orphans, every key in the STILLS block, every item id real, every creator credited.
+- Audit as in `docs/TAKEOVER-PLAN.md` §7: every key in a full and a thumb pack, no orphans, every key in `data/stills.js`, every item id real, every creator credited.
 
 ## 6. Check in the app
 `preview_start` name `guide`, `resize_window` 420 × 900: open two or three of the changed items; the picture shows, the lightbox opens it with "Video still: <creator> (CC BY)"; no console errors; nothing from a later chapter at Emma's chapter. Reset with preset `desktop`.

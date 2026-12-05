@@ -5,7 +5,8 @@
 //   2. Chapter gating: opens the app at chapter N (default 2) on a fresh phone-sized page,
 //      visits every main view and More page with the default filters, and flags any
 //      later-chapter item name found in the visible text.
-// Loads index.html in headless Chromium with a small hook, like tools/coverage.js.
+// Loads index.html (and the data/*.js files it loads) in headless Chromium with a small hook, like tools/coverage.js.
+// Also checks data/*.js: each file loaded by index.html, cached by sw.js, and plain data that runs on its own.
 // Changes nothing. Exit code 1 if anything is flagged, so a human looks before going live.
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
@@ -22,6 +23,7 @@ const hook = `window.__acc = () => ({
     ...Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => ["SIDE", "sq" + k + "-" + i, s[0], +k])),
     ...ACT.map(a => ["ACT", a[0], a[2], a[4]]), ...FENCE.map((f, i) => ["FENCE", "f" + (i + 1), "Fence: " + f[0], f[2]]),
     ...WDB.map(w => ["WDB", w[0], w[1], 0]), ...VDB.map(v => ["VDB", v[0], v[1], 0]),
+    ...WUNQ.map(v => ["WUNQ", v[0], v[1], v[5]]),
     ...GOPS.map(g => ["GOPS", "go" + g[0], g[1], g[4]]),
     ...STY.map(s => ["STY", s[0], s[1], SHOP_CH[s[5]] || 0]), ...SHOPS.map(s => ["SHOPS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
@@ -53,6 +55,18 @@ const srv = http.createServer((q, r) => {
   const out = [];
 
   // 1. Data
+  // data/*.js: every file is loaded by index.html, every loaded file exists, and sw.js caches each one
+  const tags = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/<script src="data\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
+  const files = fs.readdirSync(path.join(root, "data")).filter(f => f.endsWith(".js")).map(f => f.slice(0, -3));
+  const swm = /const DATA = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"));
+  const swList = swm ? [...swm[1].matchAll(/"([\w-]+)"/g)].map(m => m[1]) : [];
+  files.filter(f => !tags.includes(f)).forEach(f => out.push(`data/${f}.js is not loaded by index.html (add a <script src> before the app script)`));
+  tags.filter(f => !files.includes(f)).forEach(f => out.push(`index.html loads data/${f}.js, which doesn't exist`));
+  tags.filter(f => !swList.includes(f)).forEach(f => out.push(`sw.js: data/${f}.js is missing from the DATA list (offline copy would lack it)`));
+  // data files must stay plain data: run them in load order on their own, with no app code, as the browser does before the app
+  const vm = require("vm"), ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
+  for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8"), { filename: f + ".js" }).runInContext(ctx); }
+    catch (e) { out.push(`data/${f}.js doesn't run on its own (it must be plain data, loaded before the app): ${e.message}`); } }
   const seen = new Map();
   for (const [arr, id] of d.items) { if (!id) continue; const k = String(id);
     if (seen.has(k) && seen.get(k) !== arr + ":" + id) out.push(`duplicate id ${k} (${seen.get(k)} and ${arr})`);

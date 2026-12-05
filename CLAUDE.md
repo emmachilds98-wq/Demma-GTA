@@ -19,7 +19,8 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 
 ## Layout
 - `index.html`: the whole app (vanilla JS inside one `{ }` block, so its consts aren't globals). State lives in localStorage (`leonida-guide`); routing is by URL hash.
-- Data arrays in `index.html`: `M` (missions by chapter), `SIDE`, `COL` (finds: `[id, type, name, where, chapter, missableChapter, missable?, ultimate?]`), `SECRETS`, `ENC`, `TIPS`, `GPL` (map places), `WIKI`, `RADIO`, …
+- **Data lives in `data/*.js`** (since 5 Dec 2026), loaded by `<script src>` before the app script, so they are plain globals: `missions.js` (M, SIDE, START, CHOICES, WAITS, ENDS), `finds.js` (COL, magazines, COL_LINK), `secrets.js` (SECRETS, ACT, CHAL, GOPS, ENC, SEC_REG), `info.js` (TIPS, money, CHEATS, RADIO, CODES, TROPHIES), `shops.js` (SHOPS, MODS, PNS, STY), `weapons.js` (WDB, WUNQ specials, VDB), `map.js` (GPL, GMAN, GRAND, COL_REG, PPI), `looks.js` (LOOKS_RAW, SALM), `wiki.js` (WIKI, WKM), `stills.js` (generated). Rules: data files must stay plain data (no app functions or `st`; `check_accuracy.js` runs them alone and fails otherwise); a new data file needs a `<script src>` in `index.html` and an entry in `DATA` in `sw.js` (the check flags both). Picture wiring (OPI/OPT, addTo, addG) and UI code stay in `index.html`; a one-line `/* moved to data/… */` comment marks where each block used to be.
+- Data arrays: `M` (missions by chapter), `SIDE`, `COL` (finds: `[id, type, name, where, chapter, missableChapter, missable?, ultimate?]`), `SECRETS`, `ENC`, `TIPS`, `GPL` (map places), `WIKI`, `RADIO`, …
 - Pictures:
   - `img/o/<key>.jpg` (+ `img/o/t/` thumbs), or packed as data URLs in `op/<pack>.json` with `OPI[key] = pack` and `OPT[key] = thumbPack`. `oimg(key)` returns the right URL; packs load on demand.
   - Key prefixes decide the credit shown in the lightbox: `gw-` GTA 6 Wiki, `gd-` gtadb.org community map, `yt-` Creative Commons video still, anything else = official Rockstar image.
@@ -50,7 +51,7 @@ Follow `docs/ACCURACY.md`: which source wins when they disagree (on-screen evide
 There's also an older Claude artifact copy ("GTA VI"). Since 3 Dec 2026 Emma has decided **not to update it**: its 512-file limit can't take more pictures. Don't sync to it or offer to, unless Emma brings it up or you find a workaround she agrees to (for example, the artifact loading its picture packs from the Pages site instead of bundling them).
 
 ## Adding video stills
-Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, the `/* STILLS:START */ … /* STILLS:END */` block and the credits paragraph. Don't hand-edit the generated parts.
+Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, `data/stills.js` and the credits paragraph. Don't hand-edit the generated parts.
 
 ## Checking a change
 Run `node tools/check_accuracy.js` (data links and chapter gating at Chapter 2) and `node tools/smoke.js` (every view at 420 px: console errors, missing files, overflow, pictures, map); both exit 1 if anything needs a look. Then serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
