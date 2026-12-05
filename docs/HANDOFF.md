@@ -66,6 +66,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 20:50 UTC: opening-chapter check (lane 2)
+- No source found that says when each region opens (allthings.how and games.gg have nothing usable). No Ch 1–2 mission in the data takes place in Leonard County, so the Ch 3 labels on `e48 e55 e60 e85 v34 ml13` stay. Others stay too (mission or tool-gated). Only `e57`/`e58` changed (Ch 1, two guides). `v48` text: Capri isn't in Vice City. Revisit if a guide lists region unlocks.
+
 ### 5 Dec 2026, 20:40 UTC: rural leads checked, Mile Zero chapter (lane 2)
 - Rural leads (`LAYERS.rl`) checked against the Field Guide's 125 find pins: two are the same thing on both maps and became encounters, `r69` Tootsie the show cow (Kelly County, 6 m) and `r70` the Festive Poodle (Key Lento, 18 m), both exact, with "chapter not confirmed" in the where-text. The Kyle lead was already the Buddy? side job. 109 leads left; the rest need a text source each. `check_accuracy` inventory now accepts a `moved` target of any kind (a layer point that became an item).
 - `e57`/`e58` Mile Zero jet and tank moved to **Ch 1** (MetaForge and GamerFuzion). The other 29 opening-chapter candidates are in the 20:20 entry.
