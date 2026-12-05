@@ -2,6 +2,23 @@
 
 *Sections 2 to 4 refreshed 5 Dec 2026, 01:40 UTC, for the next team (Emma: "Get everything on main and I'll start the rest with another team to finish. Update plans for them"). First written 4 Dec 2026. This is the one file to read first. Older entries, word for word, are in `docs/HISTORY.md`: look things up there by id when you need a method or a source.*
 
+## Current work (lead picture push, 5 Dec 2026 16:35 UTC): this table wins over older plans below
+Emma (16:26): add substantially more useful in-game pictures that help her play, find things, recognise places and choose shops/items; Ch 1–2 first. Every picture must answer "is this the place?", "what am I looking for?", "what does it look like?" or "where do I interact?". Source order: her own screenshots, Rockstar media, CC BY YouTube stills (registered), creator permission, approved CC map sources. Workers push small commits to their own branch; the coordinator merges serially into `main`, runs the gates and /go-live.
+
+Start state: `main` = `503905b`. Coverage (`node tools/coverage.js`): finds/secrets/encounters 127 of 355 pictured (Ch 1: 57 without, Ch 2: 94 without); salon looks 35 of 414; specials 60 of 130; guns and melee 37 of 75; database cars 25 of 182; shops 68 of 170. Next free capture names: `ccgta37` / `gta-cc-frames-37.json` / `batch34-plan.json` / `.scratch37`.
+
+| Pri | Owner (branch) | Files | Source lead | Done when | Status |
+|---|---|---|---|---|---|
+| 1 | PC picture thread (`pic/*`) | `tools/video-stills/`, `stills.json`, `data/stills.js`, `op/y*.json` | Ch 2 places first: Pearl House `hs17` and Bargain World `ks67` fronts/interiors and menus (harryodini588 `D0F-Mam0tcs`, `kQzUM6FVQBY` 26:38), other starter salon menus | stills on `hs17`, `ks67` and each salon a Ch 2 player can reach; captions say what to notice | queued |
+| 2 | PC picture thread | same | 30 Ch 0–2 specials and 38 gun/melee rows without a picture (§3 item 5 list); queue doc leads | each new still shows the name or stat card | queued |
+| 3 | PC picture thread | same | Ch 1–2 finds/secrets/encounters without a picture (`docs/COVERAGE.md`): collectible containers, entrances, safe doors, mission-start landmarks | one clear frame per item, no near-duplicates | queued |
+| 4 | Cloud research (`queue/*`) | `docs/PICTURE-QUEUE.md` only | CC BY search and licence check in batches; grep `stills.json` by video id first | ranked, deduped queue: video id, creator, licence-check date, timestamps, target item ids, why it helps | started |
+| 5 | Cloud content/map (`content/*`) | data rows in `data/*.js` (not `stills.js`), captions, map links | existing sources (gtadb, Open GTA 6 Map, Field Guide) | picture-target items have clear where-text and map links; no media files touched | started |
+| 6 | Coordinator | `docs/HANDOFF.md`, `docs/COVERAGE.md`, merges | none | each integrated batch passes `check_accuracy` (0 at Ch 2), `smoke`, 420 px check, /go-live with a green Pages run; final handover with totals and next queue | running |
+| — | Waiting on Emma | — | her own salon-menu screenshots during New Look (surest source for looks); merging docs PRs #12 (`GAPS.md`) and #13 (`HOME-PLAN.md`) | she answers / merges | open |
+
+The tables in §0 and §3 below are kept for detail and method; where they disagree with this table, this one wins.
+
 ## 0. Next team: start here (written 5 Dec 2026 by the first pictures thread, updated 10:55 UTC; Emma: "tie up work and leave clear instructions for next team to continue with thread breakdown, best method and how to maybe improve")
 
 ### Thread breakdown (run these in parallel; lanes in `docs/ACCURACY.md` §6)
