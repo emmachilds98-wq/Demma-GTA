@@ -66,6 +66,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 20:50 UTC: floating top bar, layer cards, places in view (lane 1)
+- Emma (20:34) on the iPhone top bar: "Kind of seems too low now, it might just be your shading. Move closer to top floating nav bar ... or make the design bigger in that space and clearer on every page". On phones the bar is now one solid floating bar from the top of the screen (no separate status strip, so no shade seam), 4 px below the status area, rounded bottom corners, 48 px search, bigger title. Checked with a 59 px inset faked in an iPhone 15 viewport; Emma's phone confirms.
+- **Layer cards** (lane 2's note on the busy magazine popup): a spot that names its own item (`pts[6]`, or a linked item whose name or "Kind: places" matches the spot) shows one button; otherwise linked items are one compact "Linked (N): …" line.
+- **In this part of the map** (UX-TEST P2 item 5): counts and lists places and extra-layer spots in view too, nearest the map centre first, with distance; later-chapter rows say "Ch N".
+- **Ch 1 labels**: Secrets boost tiles label later chapters; the Look help example no longer names a later item. Left for lane 2 (data wording): Cheats "Repair Vehicle" unlock names two Ch 2 race venues; Crime gang-ops tip names La Cascara Motel (Ch 2); the Meteorites layer is labelled Ch 1 while the Meteorite secret `e35` is Ch 2 (check whether the layer's chapter or the check is wrong).
+- Search Back already restored query and scroll: now a regress scenario. `regress.js` 73 pass at 360/420/1280; `check_accuracy` 0 at Ch 2 and Ch 5 (4 at Ch 1, above); smoke 0.
+- **Next for lane 1**: the full filter walk (§4 item 3); related shop/mission buttons on search rows; "Near: map centre ▾" chip; HOME-PLAN.
 ### 5 Dec 2026, 20:15 UTC: filter sheet folds, search finds layers and questions (lane 1)
 - **Map filters fold**: Things to find, Shops & services, Places on the map, Extra layers, Who/area/show only, Map style, My pins, Pin key each fold with an "N of M on" count; Show all / Clear all / Defaults, "Only up to my chapter" and Quick pick stay on top. Open parts are a display setting (`st.mfo`), Things to find open at first.
 - **Search**: extra map layers (`LAYERS`) found by layer name ("safe codes", "kitty litter") and by spot name or note, each labelled "Map layer · Ch N", respecting "Up to my chapter"; "On the map" opens the spot's card (`data-mlyp`). Question words are dropped ("where do I buy a grill", "how do I get the Shark Knife?") with a "Showing results for" note. More place words (restaurant, diner, repair…).
