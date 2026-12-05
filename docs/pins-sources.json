@@ -718,5 +718,23 @@
   "how": "landmark",
   "err_m": 28,
   "date": "2026-12-05"
+ },
+ "go4": {
+  "src": "YouTube still pku92f5JFMk @5 (LunarGaming, CC BY, licence checked 2026-12-05): in-game map with Kingpin Bowling marked between Route 9 and I-404; matched on both roads and the road east, about 20 m",
+  "how": "still",
+  "err_m": 20,
+  "date": "2026-12-05"
+ },
+ "g1": {
+  "src": "inside Kingpin Bowling; YouTube still pku92f5JFMk @5 (LunarGaming, CC BY, licence checked 2026-12-05): in-game map with Kingpin Bowling marked between Route 9 and I-404; matched on both roads and the road east, about 20 m",
+  "how": "still",
+  "err_m": 20,
+  "date": "2026-12-05"
+ },
+ "go7": {
+  "src": "YouTube still ibfjrQE1_F4 @5 (LunarGaming, CC BY, licence checked 2026-12-05): in-game map with Brooks Boatworks marked where the Route 9 causeway lands; overlaid on the causeway and the round tank by the beach, about 30 m; moved 36 m east",
+  "how": "still",
+  "err_m": 30,
+  "date": "2026-12-05"
  }
 }
