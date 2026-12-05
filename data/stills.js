@@ -21,7 +21,6 @@ const STILLS = {
 ["s7", ["yt-krhKsi7VkmQ-0050", "yt-krhKsi7VkmQ-0090", "yt-krhKsi7VkmQ-0503", "yt-krhKsi7VkmQ-0559", "yt-krhKsi7VkmQ-0060", "yt-krhKsi7VkmQ-0084", "yt-krhKsi7VkmQ-0100", "yt-krhKsi7VkmQ-0126", "yt-krhKsi7VkmQ-0134", "yt-krhKsi7VkmQ-0150", "yt-krhKsi7VkmQ-0166", "yt-krhKsi7VkmQ-0331", "yt-krhKsi7VkmQ-0355", "yt-krhKsi7VkmQ-0363", "yt-krhKsi7VkmQ-0400", "yt-krhKsi7VkmQ-0416", "yt-krhKsi7VkmQ-0456", "yt-krhKsi7VkmQ-0488"]],
 ["e63", ["yt-sDCywhYV3EA-0015", "yt-sDCywhYV3EA-0165", "yt-sDCywhYV3EA-0210", "yt-sDCywhYV3EA-0240", "yt-Jza3XbSmJIw-0279", "yt-Jza3XbSmJIw-0289", "yt-NUYMeHSRurQ-0230", "yt-NUYMeHSRurQ-0386", "yt-NUYMeHSRurQ-0434", "yt-kToqJQzMnzY-0007", "yt-kToqJQzMnzY-0011"]],
 ["e52", ["yt-F-nosmGwhI4-0295", "yt-SPdSiP_pTyw-0495", "yt-SPdSiP_pTyw-0165"]],
-["r31", ["yt-F-nosmGwhI4-0295", "yt-SPdSiP_pTyw-0495"]],
 ["g20", ["yt-_XKGlISG-oY-0083", "yt-_XKGlISG-oY-0107"]],
 ["e26", ["yt-F-nosmGwhI4-0677"]],
 ["e30", ["yt-F-nosmGwhI4-0654"]],
