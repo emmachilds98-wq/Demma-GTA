@@ -63,14 +63,20 @@ const VPART = {
  pba:["kit","Pro build: Advanced",2730,0,0,0,0,0,"needs a bank account"],
  pbe:["kit","Pro build: Elite",0,0.1,0.2,0.3,-0.3,1],
  pbu:["kit","Pro build: Ultimate Edition",0,0.2,0.2,0,0,1,"free with the Ultimate Edition","ue"],
- e1:["engine","Engine upgrade stage 1",900,0,0,0,0,0],
- e2:["engine","Engine upgrade stage 2",1800,0.6,0.6,0,0,1],
+ e1:["engine","Engine upgrade stage 1",900,0,0,0,0,0,"on the Sultan about 4% more top speed (gameta)"],
+ e2:["engine","Engine upgrade stage 2",1800,0.6,0.6,0,0,1,"on the Sultan about 8% more top speed (gameta)"],
+ e3:["engine","Engine upgrade stage 3",0,0,0,0,0,0,"on the Sultan about 12% more top speed (gameta); rating change not published"],
+ e4:["engine","Engine upgrade stage 4",0,0,0,0,0,0,"on the Sultan about 16% more top speed (gameta); rating change not published"],
  in1:["intake","Exposed pan filter",700,0.1,0.1,0,0,1],
  in2:["intake","Exposed air filter",750,0,0,0,0,0],
  in3:["intake","Classic square air filter",775,0,0,0,0,0],
  in4:["intake","Pill-shaped air filter",720,0,0,0,0,0,"another guide saw $800"],
  t1:["trans","Transmission level 1",600,0,0,0,0,0],
- t2:["trans","Transmission level 2",1500,0,0.2,0,0,1],
+ t2:["trans","Transmission level 2",1500,0,0.2,0,0,1,"on the Sultan: quicker gear changes and about 2% more top speed (gameta)"],
+ t3:["trans","Transmission level 3",0,0,0,0,0,0,"on the Sultan: fastest gear changes and about 4% more top speed (gameta); rating change not published"],
+ ind1:["intake","Induction option 1",0,0,0,0,0,0,"on the Sultan about 10% more torque (gameta)"],
+ ind2:["intake","Induction option 2",0,0,0,0,0,0,"on the Sultan about 15% more torque (gameta)"],
+ ind3:["intake","Induction option 3",0,0,0,0,0,0,"on the Sultan about 35% more torque (gameta)"],
  nos:["boost","Nitrous boost",5000,0.3,0.3,0,0,1,"needs a bank account; another guide reads +0.4 acceleration"],
  tur:["boost","Turbocharger",0,0,0,0,0,0,"on modern cars such as the Sultan"],
  sup:["boost","Supercharger",0,0,0,0,0,0,"on modern cars such as the Sultan"],
@@ -83,7 +89,7 @@ const VPART = {
 /* parts a guide has seen in that vehicle's own menu; other vehicles get their type's usual slots, marked as a guess */
 const VKIT = {
  d24:{kit:["pbs","pba","pbe","pbu"], engine:["e1","e2"], intake:["in1","in2","in3","in4"], trans:["t1","t2"], boost:["nos"], susp:["lo","hi"], exhaust:["ex"], spoiler:["sp1","sp2"]},
- d19:{engine:["e1","e2"], trans:["t1","t2"], boost:["nos","tur","sup"], susp:["lo","hi"]}
+ d19:{engine:["e1","e2","e3","e4"], intake:["ind1","ind2","ind3"], trans:["t1","t2","t3"], boost:["nos","tur","sup"], susp:["lo","hi"]}
 };
 const VKIT_CLS = {car:{engine:["e1","e2"], trans:["t1","t2"], boost:["nos"], susp:["lo","hi"], spoiler:["sp1","sp2"]}, bike:{engine:["e1","e2"], trans:["t1","t2"]}};
 /* where a vehicle's own numbers differ from the Ganado's: [speed, acceleration, road, off-road] */
