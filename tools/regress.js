@@ -119,6 +119,20 @@ const srv = http.createServer((q, r) => {
       t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Meditation/i.test(document.querySelector("#pinSheet").innerText)), "search: a layer spot opens on the map with its card");
       t(JSON.stringify((await state()).done) === dn1 && (await state()).ch === ch0, "search: opening a layer spot leaves ticks and chapter alone");
       await p.evaluate(() => document.querySelector("[data-pclose]").click()); } }
+  // Back from a result returns to the search with its query and scroll
+  { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);
+    await p.evaluate(() => [...document.querySelectorAll("#resList [data-jump]")].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);
+    await p.goBack(); await wait(900);
+    t(await p.evaluate(y => location.hash === "#q=gun" && document.querySelector("#q").value === "gun" && Math.abs(scrollY - y) < 60, y), "search: Back from a result restores the query and scroll", await p.evaluate(() => location.hash + " " + scrollY)); }
+  // layer card: a spot that names its item shows one button; otherwise linked items are one compact line
+  if (await p.evaluate(() => typeof LAYERS !== "undefined" && !!LAYERS.mb)) {
+    await srch("book swap"); await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await p.waitForFunction(() => !document.querySelector("#pinSheet").hidden, null, { timeout: 4000 }).catch(() => {});
+    t(await p.evaluate(() => document.querySelectorAll("#pinSheet .acts .ab").length <= 3), "layers: a magazine card has no wall of buttons", await p.evaluate(() => document.querySelectorAll("#pinSheet .acts .ab").length));
+    await p.evaluate(() => document.querySelector("[data-pclose]").click());
+    // In this part of the map: places count and list
+    await mf("open"); await mf("alloff"); await mf("pc:gas"); await mf("close"); await wait(600);
+    t(await p.evaluate(() => /\((\d+)\)/.test(document.querySelector("#ivH").textContent) && !!document.querySelector("#ivList [data-plc] em")), "map: with only gas stations on, In this part of the map counts and lists them with distance", await p.evaluate(() => document.querySelector("#ivH").textContent));
+    await mf("open"); await mf("reset"); await mf("close"); }
   { await p.evaluate(() => { location.hash = "now"; }); await wait(400); await p.evaluate(() => document.querySelector("[data-tipg]").click()); await wait(500);
     t(await p.evaluate(() => location.hash === "#tips" && [...document.querySelectorAll("#tipList details[open] summary")].some(x => /Criminal Profile/.test(x.textContent))), "Ending tracker: What's this? opens Tips at Criminal Profile");
     t((await state()).ch === ch0, "What's this? leaves the chapter alone"); }
