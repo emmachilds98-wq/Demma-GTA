@@ -66,6 +66,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 20:40 UTC: rural leads checked, Mile Zero chapter (lane 2)
+- Rural leads (`LAYERS.rl`) checked against the Field Guide's 125 find pins: two are the same thing on both maps and became encounters, `r69` Tootsie the show cow (Kelly County, 6 m) and `r70` the Festive Poodle (Key Lento, 18 m), both exact, with "chapter not confirmed" in the where-text. The Kyle lead was already the Buddy? side job. 109 leads left; the rest need a text source each. `check_accuracy` inventory now accepts a `moved` target of any kind (a layer point that became an item).
+- `e57`/`e58` Mile Zero jet and tank moved to **Ch 1** (MetaForge and GamerFuzion). The other 29 opening-chapter candidates are in the 20:20 entry.
+- For lane 1: `check_accuracy --ch 1` now shows 9 (map: `e2 e59 e97 r25` labelled with the wrong chapter or none).
+
 ### 5 Dec 2026, 20:20 UTC: every find on the map, rural leads (lane 2)
 - Emma (19:00): research rural encounters and finds, and get every find from every chapter onto the map.
 - Placed 20 region-only items (6 exact where the Field Guide agrees within 30 m, 14 dashed) and 8 that had no map place at all (`v1 v11 v15 v47 v48 g23 g54` dashed, `g53` region added), plus `e8` at the portal tower (exact). Still without a place: about 55 set or guide rows (shop lists, car lists, look rows, mods; they aren't single spots) and the story-reward rows (`g5 g15 g16 g17 v2 v18 v21`).

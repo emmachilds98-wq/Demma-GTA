@@ -112,6 +112,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-05 | Midlife Crisis VF5 (`uv51`, `r13`) | Open GTA 6 Map: a van with rear doors at (-4399, 5560), 2.4 km from our dashed `r13` ring. `r13` is already disputed (see above). | **Open**, `r13` unchanged. |
 | 2026-12-05 | Laundromat wall safe 62412 (`CODES`) | Our Codes list: abandoned laundry, north-west Belville. GTA VI Field Guide: an abandoned laundromat area pin in Ambrosia (-3085, 4194). | **Open**, not on the codes layer. |
 | 2026-12-05 | Collectible set counts (`c11`, `c12`, `c13`) | Our rows: 34 luxury watches, 41 Kenton's treasures, 18 meditations for the trophy. Open GTA 6 Map: 42 watch spots, 44 treasure spots (some look doubled), 11 meditation spots. | **Open**: layers show every fan-map spot as a dashed ring (meditation mostly exact); counts on the cards unchanged. |
+| 2026-12-05 | Mile Zero fighter jet and tank chapter (`e57`, `e58`) | App before: Ch 2. MetaForge: Chapter 1 after Gone Fishing; GamerFuzion: Chapter 1 (PlayStationInfo: from the start). | **Settled**: Ch 1. |
 
 ## Paranoid prepper's bunker (`r65`): where is it? (open, 5 Dec 2026)
 - gtascoop.com random-encounters guide: Ambrosia ("doomsday prepper's bunker").
