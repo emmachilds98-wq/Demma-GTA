@@ -137,7 +137,7 @@ const ACT = [
 /* crime */
 const ROB = [
  ["Stick ups",1,"91","From the start","Shop tills. Rob 3 in a day for a challenge.","E"],
- ["Gang operations",1,"39, across 9 gangs","As you meet each gang","Cash, valuables and drugs. They refill after a cooldown and police come slower. Fishing shacks pay about $5,800 to $10,200; La Cascara Motel about $21,600 to $47,200.","T"],
+ ["Gang operations",1,"39, across 9 gangs","As you meet each gang","Cash, valuables and drugs. They refill after a cooldown and police come slower. Fishing shacks pay about $5,800 to $10,200; La Cascara Motel (Ch 2) about $21,600 to $47,200.","T"],
  ["Pawn shops",2,"15","After Coffee Break","Display cases and the back-room safe.","E"],
  ["Jewellery stores",3,"20","After Yasmani's jewellery jobs","$10,000 to $25,000 with the safe.","T"],
  ["Payday loans",3,"7","After Credit Check","Marked bills.","T"],

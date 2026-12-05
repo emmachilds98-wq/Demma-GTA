@@ -232,7 +232,7 @@ const CHEATS = [
  ["No Fall Damage","No damage from falls","↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓","Survive a 40 ft freefall 20 times","Player"],
  ["Parachute","Adds a parachute","→ ↑ ← ↑ → ↑ ← ↑ →","50 skydives or BASE jumps from 300 ft+","Player"],
  ["Body Armor","Adds body armour","↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓","Complete 100 workouts","Player"],
- ["Repair Vehicle","Fully repairs your vehicle","→ ↓ ↓ → ↓ → → ↓","Win 10 races at Gellhorn Raceway, Thrillbilly Mud Club and Boone Speedway","Player"],
+ ["Repair Vehicle","Fully repairs your vehicle","→ ↓ ↓ → ↓ → → ↓","Win 10 races at Gellhorn Raceway (Ch 2), Thrillbilly Mud Club (Ch 2) and Boone Speedway","Player"],
  ["Unlimited Nitrous","Nitrous and fuel never run out","→ ↓ ↓ → ↓ → → ←","Complete 50 stunt jumps","Player"],
  ["Max Ammo","Fills ammo for all your guns","↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←","25 bronze or better at shooting ranges","Combat"],
  ["Infinite Ammo","Ammo never runs out","↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓","25 silver or better at shooting ranges","Combat"],
