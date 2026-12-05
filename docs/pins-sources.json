@@ -1696,5 +1696,17 @@
   "how": "landmark",
   "err_m": 24,
   "date": "2026-12-05"
+ },
+ "ml1": {
+  "src": "Map still yt-uy_1bRGPFZ0-0061 (DPJ, CC BY): destination on the island's north beach; overlay on the island's west tip and the bridge-side inlet corner puts it 10 m from the Open GTA 6 Map spot",
+  "how": "overlay",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "ml14": {
+  "src": "Map still yt-uy_1bRGPFZ0-0583 (DPJ, CC BY): player at the motel just east of the I-404 by the Route 32 junction; overlay on the highway and that junction puts it ~20 m from the Open GTA 6 Map spot",
+  "how": "overlay",
+  "err_m": 20,
+  "date": "2026-12-05"
  }
 }

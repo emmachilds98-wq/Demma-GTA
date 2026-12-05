@@ -33,9 +33,7 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 | `mt16` | Tattoo magazine: Graffiti Point | Ch 2 | 900 m | Checked, can't be exact | No source gives a spot inside the Graffiti Point area yet. |
 | `mt17` | Tattoo magazine: Even Death Can't Part Us & One Life, One Love | Ch 2 | 30 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `ml11` | Lucia's magazine: Orange-Purple Neon Cat Eye | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
-| `ml14` | Lucia's magazine: Smoky Blue | Ch 2 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `mj9` | Jason's magazine: Lumberjack | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
-| `ml1` | Lucia's magazine: Pop Star | Ch 1 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `mj6` | Jason's magazine: Rainbow Leopard Buzz Cut | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `ml7` | Lucia's magazine: Rose High Twin Buns | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `mj13` | Jason's magazine: Platinum Undercut Mullet | Ch 2 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
