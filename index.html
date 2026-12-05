@@ -3213,7 +3213,7 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   if (typeof GRILLZ !== "undefined") lh += GRILLZ.filter(x => has(x[0] + " " + x[1] + " grill")).map(x => sqCard(sqEsc(x[1]), `<span class="bd c">${sqEsc(x[0])}</span>`, "", lb("gz"), "$" + x[2].toLocaleString("en-GB"))).join("");
   if (typeof PIERCE !== "undefined") lh += PIERCE.filter(x => has(x[1] + " " + x[2] + " " + x[3] + " piercing")).slice(0, 12).map(x => sqCard(sqEsc(x[2]), `<span class="bd c">Piercing · ${x[0] === "J" ? "Jason" : "Lucia"}</span>`, sqEsc(x[3]), lb("pc"), "$" + x[4])).join("");
   if (typeof JEWEL !== "undefined") lh += JEWEL.filter(x => has(x[1] + " " + x[2] + " " + x[3] + " " + x[5] + " jewellery")).slice(0, 12).map(x => sqCard(sqEsc(x[2]), `<span class="bd c">${sqEsc(x[1])}${x[0] ? " · " + (x[0] === "J" ? "Jason" : "Lucia") : ""}</span>`, sqEsc([x[3], x[5]].filter(Boolean).join(", ")), lb("jw"), sqEsc(x[4]))).join("");
-  if (lh) g.push(["Your look", lh]);
+  if (lh) { const lk = ["Your look", lh]; /* a Your look area named like the search ("grill", "piercings") beats shops that sell it */ if (typeof LKAREA !== "undefined" && LKAREA.some(a => a[1].toLowerCase().startsWith(q.replace(/s$/, "")))) g.unshift(lk); else g.push(lk); }
   return g; };
 const search = q => {
   q = q.trim().toLowerCase();
@@ -3242,7 +3242,7 @@ const search = q => {
   const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div");
   const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
     if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && n.includes(q)) return 2;
-    if (al.some(a => a.includes(q) || (a.length > 3 && q.includes(a)))) return 3;
+    if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
     if (txt.includes(q)) return 4; if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
   pool.forEach(([name, list], gi) => {

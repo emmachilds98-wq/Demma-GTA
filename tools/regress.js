@@ -85,6 +85,10 @@ const srv = http.createServer((q, r) => {
   await p.evaluate(() => document.querySelector('#resList [data-ss="all"]').click()); await wait(200);
   if (await p.evaluate(() => typeof ALIAS !== "undefined")) { r = await srch("crazy tractor"); t(/caleb/i.test(r.txt), '"crazy tractor" finds Caleb'); }
   else ok.push('"crazy tractor": skipped, ALIAS not merged yet');
+  // lead's 18:11 review at a Chapter 2 save
+  r = await srch("crazy tractor"); t(!(await p.evaluate(() => [...document.querySelectorAll("#resList .sch.later")].some(e => /^Chapter [12]\b/.test(e.textContent)))), "Chapter 1-2 hits are not marked later at a Chapter 2 save");
+  await srch("grill"); const g1 = await p.evaluate(() => (document.querySelector("#resList .grp") || {}).textContent || ""); t(/^Your look/.test(g1), '"grill": Your look comes first', g1);
+  r = await srch("Barnacle"); t(!/tied up in a barn/i.test(r.txt), '"Barnacle" does not pull the barn encounter through the "barn" alias');
 
   // progress survives
   await p.reload(); await wait(800);
