@@ -74,6 +74,24 @@ const srv = http.createServer((q, r) => {
   t((await pins()) > 0, "Show them: matching pins appear");
   await p.fill("#mapQ", ""); await p.dispatchEvent("#mapQ", "input"); await mf("open"); await mf("reset"); await mf("close");
 
+  // extra layers (LAYERS): off by default, chapter-labelled chip, counted in the badge, route ticks kept apart from progress
+  if (await p.evaluate(() => typeof LAYERS !== "undefined" && LAYERS.vp)) {
+    const doneBefore = JSON.stringify((await state()).done);
+    await mf("open"); await mf("reset");
+    t(await p.evaluate(() => document.querySelectorAll(".lyd").length === 0), "layers: off at Defaults");
+    t(await p.evaluate(() => /Vice City portal route · Ch 3/.test(document.querySelector('#mapFS [data-mf="ly:vp"]').textContent)), "layers: portal chip says Ch 3");
+    await mf("ly:vp"); bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length);
+    t(bd.n === 1 && await p.evaluate(n => document.querySelectorAll(".lyd").length === n, nv), "layers: portal on shows every stop and the badge counts it", `${bd.n}, ${nv}`);
+    await mf("close"); await p.evaluate(() => document.querySelectorAll(".lyd")[1].click()); await wait(200);
+    t(await p.evaluate(() => /portal route/i.test(document.querySelector("#pinSheet").innerText) && !!document.querySelector("[data-lytick]")), "layers: tapping stop 2 opens its card");
+    await p.evaluate(() => document.querySelector("[data-lytick]").click()); await wait(150);
+    t((await state()).route && (await state()).route.vp.includes(1), "layers: Stop done is saved in route, not done");
+    await p.evaluate(() => { const b = document.querySelector("[data-lyreset]"); b.click(); b.click(); }); await wait(150);
+    const s3 = await state(); t(!(s3.route || {}).vp && JSON.stringify(s3.done) === doneBefore, "layers: Reset route clears the stops and leaves ticks alone");
+    await p.evaluate(() => document.querySelector("[data-pclose]").click());
+    await mf("open"); await mf("alloff"); t(await p.evaluate(() => document.querySelectorAll(".lyd").length === 0), "layers: Clear all turns them off");
+    await mf("reset"); await mf("close"); }
+
   // search
   const later = await p.evaluate(() => M[4][0][0]);
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
