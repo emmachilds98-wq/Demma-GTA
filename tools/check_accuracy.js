@@ -13,7 +13,9 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const CH = (() => { const i = process.argv.indexOf("--ch"); return i > 0 ? +process.argv[i + 1] : 2; })();
 
-let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+// Windows checkouts (core.autocrlf) give CRLF line endings: normalise so the hook and regexes still match.
+const readText = f => fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+let html = readText(path.join(root, "index.html"));
 const hook = `window.__acc = () => ({
   items: [
     ...COL.map(c => ["COL", c[0], c[1], c[4]]),
@@ -56,16 +58,16 @@ const srv = http.createServer((q, r) => {
 
   // 1. Data
   // data/*.js: every file is loaded by index.html, every loaded file exists, and sw.js caches each one
-  const tags = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/<script src="data\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
+  const tags = [...readText(path.join(root, "index.html")).matchAll(/<script src="data\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
   const files = fs.readdirSync(path.join(root, "data")).filter(f => f.endsWith(".js")).map(f => f.slice(0, -3));
-  const swm = /const DATA = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"));
+  const swm = /const DATA = \[([^\]]*)\]/.exec(readText(path.join(root, "sw.js")));
   const swList = swm ? [...swm[1].matchAll(/"([\w-]+)"/g)].map(m => m[1]) : [];
   files.filter(f => !tags.includes(f)).forEach(f => out.push(`data/${f}.js is not loaded by index.html (add a <script src> before the app script)`));
   tags.filter(f => !files.includes(f)).forEach(f => out.push(`index.html loads data/${f}.js, which doesn't exist`));
   tags.filter(f => !swList.includes(f)).forEach(f => out.push(`sw.js: data/${f}.js is missing from the DATA list (offline copy would lack it)`));
   // data files must stay plain data: run them in load order on their own, with no app code, as the browser does before the app
   const vm = require("vm"), ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
-  for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8"), { filename: f + ".js" }).runInContext(ctx); }
+  for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(readText(path.join(root, "data", f + ".js")), { filename: f + ".js" }).runInContext(ctx); }
     catch (e) { out.push(`data/${f}.js doesn't run on its own (it must be plain data, loaded before the app): ${e.message}`); } }
   const seen = new Map();
   for (const [arr, id] of d.items) { if (!id) continue; const k = String(id);
