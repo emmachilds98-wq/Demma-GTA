@@ -45,11 +45,11 @@ const srv = http.createServer((q, r) => {
   // map: ATMs alone
   await mf("open"); await mf("reset");
   let bd = await badge(); t(!bd.on && bd.n === 0, "Defaults: no Filters badge", JSON.stringify(bd));
-  await mf("atm"); bd = await badge(); t(bd.on && bd.n === 1, "ATMs alone: Filters badge shows 1", JSON.stringify(bd));
+  await mf("atm"); bd = await badge(); t(bd.on && bd.n === 1, "ATMs off: Filters badge shows 1", JSON.stringify(bd));
   t(await p.evaluate(() => !document.querySelector('#mapFS [data-mf="reset"]').classList.contains("on")), "ATMs alone: Defaults no longer looks selected");
   // close, reopen, reload
   await mf("close"); await mf("open");
-  t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="atm"]').getAttribute("aria-checked") === "true"), "ATMs switch still on after closing and reopening");
+  t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="atm"]').getAttribute("aria-checked") === "false"), "ATMs switch (on by default) still off after closing and reopening");
   await p.reload(); await wait(900); await closeW(); await wait(300);
   bd = await badge(); t(bd.on && bd.n === 1, "ATMs: badge survives reload", JSON.stringify(bd));
   // Show all -> counts agree
@@ -78,10 +78,11 @@ const srv = http.createServer((q, r) => {
   if (await p.evaluate(() => typeof LAYERS !== "undefined" && LAYERS.vp)) {
     const doneBefore = JSON.stringify((await state()).done);
     await mf("open"); await mf("reset");
-    t(await p.evaluate(() => document.querySelectorAll(".lyd").length === 0), "layers: off at Defaults");
+    t(await p.evaluate(() => LAYERS && document.querySelectorAll(".lyd").length === Object.values(LAYERS).reduce((a, l) => a + l.pts.length, 0)), "layers: all on at Defaults");
+    for (const k of await p.evaluate(() => Object.keys(LAYERS))) if (k !== "vp") await mf("ly:" + k);
     t(await p.evaluate(() => /Vice City portal route · Ch 3/.test(document.querySelector('#mapFS [data-mf="ly:vp"]').textContent)), "layers: portal chip says Ch 3");
-    await mf("ly:vp"); bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length);
-    t(bd.n === 1 && await p.evaluate(n => document.querySelectorAll(".lyd").length === n, nv), "layers: portal on shows every stop and the badge counts it", `${bd.n}, ${nv}`);
+    bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = await p.evaluate(() => Object.keys(LAYERS).length - 1);
+    t(bd.n === nl && await p.evaluate(n => document.querySelectorAll(".lyd").length === n, nv), "layers: others off, portal shows every stop, badge counts the ones off", `${bd.n}, ${nv}`);
     await mf("close"); await p.evaluate(() => document.querySelectorAll(".lyd")[1].click()); await wait(200);
     t(await p.evaluate(() => /portal route/i.test(document.querySelector("#pinSheet").innerText) && !!document.querySelector("[data-lytick]")), "layers: tapping stop 2 opens its card");
     await p.evaluate(() => document.querySelector("[data-lytick]").click()); await wait(150);
