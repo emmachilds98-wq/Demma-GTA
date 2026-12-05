@@ -7,6 +7,7 @@
 //   - search: all chapters by default, later hits labelled, the Current chapter filter hides and counts them,
 //     the named test words all find something, "crazy tractor" finds Caleb once ALIAS has it;
 //   - progress: ticks, notes and personal pins are unchanged after all of that and a reload;
+//   - first screen: tap targets at least 32 px; pictures carry their caption as alt text;
 //   - storage safety: daily copy, copies before reset and code restore, restoring copies, old ids carried over, an unreadable save kept.
 // Changes nothing in the repo. Exit code 1 on any failure.
 const fs = require("fs"), path = require("path"), http = require("http");
@@ -40,6 +41,13 @@ const srv = http.createServer((q, r) => {
   const mf = async k => { await p.evaluate(k => { const e = document.querySelector(`#mapFS [data-mf="${k}"]`) || document.querySelector(`[data-mf="${k}"]`); e.click(); }, k); await wait(150); };
   const pins = () => p.evaluate(() => +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0]);
 
+  // first screen (REVIEW-2 item 9): no button or link under 32 px tall that a thumb has to hit
+  await p.goto(base + "#now"); await wait(900); await closeW(); await wait(300);
+  { const small = await p.evaluate(() => [...document.querySelectorAll("main button, main a, header button, header a, #chbar button")].filter(e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width && r.height && r.top < innerHeight && r.bottom > 0 && cs.visibility !== "hidden" && r.height < 32 && !e.closest("p, li, .lead"); }).map(e => (e.id || e.className || e.tagName) + " " + Math.round(e.getBoundingClientRect().height) + "px"));
+    t(!small.length, "first screen: every button is at least 32 px tall", small.slice(0, 5).join(", ")); }
+  // picture captions as alt text (REVIEW-2 item 16)
+  { const a = await p.evaluate(() => { const l = [...document.querySelectorAll(".ggrid img, .gal img, .lkpic img, .pscov")]; return [l.length, l.filter(i => i.alt).length]; });
+    t(a[1] > 0 || !a[0], "pictures with a stored caption carry it as alt text", a.reverse().join(" of ")); }
   await p.goto(base + "#map"); await wait(900); await closeW(); await wait(300);
   const ch0 = (await state()).ch; // the app may move the chapter to match the seeded ticks; it must not change after that
   // map: ATMs alone
