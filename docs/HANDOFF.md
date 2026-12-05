@@ -19,7 +19,7 @@
 
 ## 2. State (5 Dec 2026, 18:50 UTC)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: there a green Pages run is the proof ("deploy succeeded, live files not checked from the cloud").
-- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 12 map layers (775 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
+- **Size**: 1,892 items; 313 exact pins, 78 dashed, 42 shaded areas, 13 map layers (887 points, `LAYERS`) (`node tools/check_accuracy.js` prints live counts).
 - **Pictures**: finds, secrets and encounters 143 of 367 have one; salon looks 35 of 414. Guns, cars and shops: recount with `node tools/coverage.js --md docs/COVERAGE.md` (the checked-in file is older: guns 37/75, cars 25/182, shops 75/170).
 - **Already in the app** (don't rebuild): chapter bar with All and 1–5 that never touches progress; all-chapter search with chapter labels, aliases (`ALIAS`) and a My chapter filter; Back button stays in the app (`pushState`); search in the address (`#q=`); More reopens the last More page; Collect tools have their own addresses; map Filters badge counts every non-default setting; "Near here"; notes and own pins on every item; backup code; Move pin (`st.mv`).
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted from github.com (Emma said yes; cloud can't delete branches).
@@ -66,6 +66,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 20:20 UTC: every find on the map, rural leads (lane 2)
+- Emma (19:00): research rural encounters and finds, and get every find from every chapter onto the map.
+- Placed 20 region-only items (6 exact where the Field Guide agrees within 30 m, 14 dashed) and 8 that had no map place at all (`v1 v11 v15 v47 v48 g23 g54` dashed, `g53` region added), plus `e8` at the portal tower (exact). Still without a place: about 55 set or guide rows (shop lists, car lists, look rows, mods; they aren't single spots) and the story-reward rows (`g5 g15 g16 g17 v2 v18 v21`).
+- `LAYERS.rl` **rural encounter leads**: 112 Open GTA 6 Map random events and easter eggs outside Vice City whose names match nothing in the app, dashed and labelled "unconfirmed, chapter not known". List and how to promote one in `docs/DISCOVERIES.md`.
+- **Opening chapters (open)**: 31 items sit in an area that opens earlier than their chapter label (list from `node -e` over `COL_REG`/`SEC_REG`/`ENC` against KY/GR = 1, PG/AM/LX/LE = 2, VC = 3). Most depend on a mission or tool (Cut-off Tool, Dubious Provenance). Worth a source check: `e57`/`e58` Mile Zero jet and tank, `e100`, `e56`, `e98`, `v34`, `ml13`, `e48`/`e55`/`e60`/`e85` (Leonard County at Ch 3). No source says when each region opens yet; don't relabel without one.
+- Checks: `check_accuracy` 0 at Ch 2, `smoke` 0.
+
 ### 5 Dec 2026, 19:15 UTC: the map shows every chapter (lane 1)
 - Emma (19:00): "ensure all finds for all chapters get into the map. I don't want just chapter two things showing ... Things I can find whenever and don't depend on story so i might not end up getting them until too late if we filter wrong".
 - The map no longer follows the chapter bar (hidden on the map view): every find, secret, encounter, activity, shop and gang op from every chapter shows by default; pins from after her chapter carry a small "Ch N" badge, and the card says "Ch N+". Filters → "Only up to my chapter" (off by default, counted in the badge, cleared by Defaults) brings back the old view. Main story pins stay on her chapter.
