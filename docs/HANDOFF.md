@@ -60,7 +60,7 @@ Batches 28–30 were finished by a later pictures thread (Log). Take the next fr
 - C. Content sweep Chapters 4 and 5: Brother To Brother tips and Scarlet Sun's start done 5 Dec (Scarlet Sun is one source, GTABase). Next pass: diff the GTABase Strangers & Freaks list against `SIDE`.
 - D. Catalogue facts (item 8b–e, g): second source for ~110 "(one guide)" register prices, spawn areas for supercars/vans/off-roaders/bikes, standout cars as finds, knife `WSTOCK`. Gun kits (8f) and car-list filters/search belong to the car builder thread.
 - E. ~~Three extra fences~~ settled 5 Dec: guides list the same seven fences as the app.
-- F. Housekeeping (low value, left): REVIEW 10's QR code (needs a QR library); delete `claude/atms-open-gta6-map` (needs Emma's OK to push to a non-main branch).
+- F. Housekeeping (low value, left): REVIEW 10's QR code (needs a QR library); delete `claude/atms-open-gta6-map`: Emma said yes (5 Dec), but cloud sessions can't delete branches (push and API both refused); delete it from github.com → Branches or from her PC.
 
 0. Done and dropped from this list: batch 24 (re-captured 5 Dec), whole-app review 11/12/13b, car builder stage 2 (catalogue thread). Batch 28 frames were lost; the pictures thread re-captures them.
 1. **Clothes and hairstyle pictures** (Emma's top priority; **pictures thread**; local desktop-app session on her PC, since YouTube blocks cloud sessions). Follow /stills-batch and `docs/PLAN.md` Phase 1. Reuse stills across look-alike items: one `stills.json` entry per item with the same `video`+`t` (done for all Pay 'n' Sprays).
