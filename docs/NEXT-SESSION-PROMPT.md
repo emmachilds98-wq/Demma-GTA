@@ -9,12 +9,14 @@ About me: I'm in Chapter 2 (Ultimate Edition), next mission New Look. Nothing fr
 
 Sources: the list in CLAUDE.md (GTA 6 Wiki, gtadb.org, Mysteries of Leonida, Open GTA 6 Map, Rockstar media, YouTube for facts with pictures only as stills from CC BY videos; guide sites for facts only, in your own words). Use more sources where needed as long as the info checks out against those. Never MeowDB, Fandom, ViMap, gta6database, How to Everything or leaked files; never fetch gta.wiki.
 
-Start with git pull and git status; there are no open PRs. Then work through section 3 of docs/HANDOFF.md in order:
+Start with git pull and git status; there are no open PRs. Then work through section 3 of docs/HANDOFF.md in order (one numbered step per thread if you run several):
 1. Clothes and hairstyle pictures (salon looks, Jason's hairstyle magazines, clothing finds, shop fronts), using /stills-batch on my PC. Ask me whether I'll take salon screenshots during New Look.
 2. Special-weapon and gun pictures (the step-by-step plan is item 5 there), Chapters 0 to 2 first.
-3. Pins that could go exact (footage method in the HANDOFF Log, "exact pins from footage"; needs my PC browser), and Chapter 3 mission start spots.
-4. REVIEW.md leftovers: 11 near me, 12 session planner, 13b my own map pins.
-5. Secrets sweep leftovers, then the Chapters 4 and 5 content sweep.
+3. Car builder stages 2 and 3 (Log entry "Car builder (stage 1 of 3)"): more vehicles in VDB, then a gun builder coverage check with Ammu-Nation map links. Videos and social media are fine for facts.
+4. Pins: the remaining dashed pins in section 3 item 3 (Hamlet shops and the Nova junkyard first, using a closer in-game map frame; method in the Log, "footage batch 3/4"), and Chapter 3 mission start spots before I get there.
+5. Sharper base map: mt/5 is AI-upscaled for now. I emailed gtadb on 5 Dec for their real tiles; only use them once they say yes (section 3 item 9 has the steps). Don't get round their 403.
+6. REVIEW.md leftovers: 11 near me, 12 session planner, 13b my own map pins.
+7. Secrets sweep leftovers, then the Chapters 4 and 5 content sweep.
 
 For every batch: pull first, run node tools/check_accuracy.js (must say 0 problems at Ch 2) and node tools/smoke.js, check at about 420 px with no console errors, commit and push to main, add a short entry to the Log in docs/HANDOFF.md, and end with /go-live. Ask me before anything that can't be undone.
 ```
