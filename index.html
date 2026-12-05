@@ -1129,7 +1129,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mp.dl{outline:4px solid #e5484d;outline-offset:1px}.mp.late{outline:3px dashed #9aa3a8}
 .mp.dn{background:#9aa3a8;opacity:.8}.zl0 .mp{width:18px;height:18px;border-width:2px;font-size:9px}.zl0 .mp.dl{outline-width:3px}
 .mp.hit{transform:scale(1.35);z-index:999}
-.mp .pg{width:14px;height:14px;fill:#fff}.blp{--c:#888;width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5);display:grid;place-items:center;box-sizing:border-box;cursor:pointer}.blp svg{width:13px;height:13px;fill:#fff}.blp.sm{width:18px;height:18px;margin:3px;border-width:1.5px}.blp.sm svg{width:10px;height:10px}.blp.hp{box-shadow:0 0 0 2px #ff8a3d,0 1px 5px rgba(0,0,0,.5)}.chips.mf.mt{gap:6px;padding:0 28px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.mp .pg{width:14px;height:14px;fill:#fff}.blp{--c:#888;width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5);display:grid;place-items:center;box-sizing:border-box;cursor:pointer}.blp svg{width:13px;height:13px;fill:#fff}.blp.sm{width:18px;height:18px;margin:3px;border-width:1.5px}.blp.sm svg{width:10px;height:10px}.blp.hp{box-shadow:0 0 0 2px #ff8a3d,0 1px 5px rgba(0,0,0,.5)}.chips.mf.mt{gap:6px}
 .chips.mf button.msb.on,.chips.mf button.msb.on:hover{background:#ffc400;border-color:#ffc400;color:#1c1b2b}
 .chips.mf button.atb.on,.chips.mf button.atb.on:hover{background:#1fa36a;border-color:#1fa36a;color:#fff}
 .atmd{width:18px;height:18px;border-radius:50%;background:#1fa36a;border:2px solid #fff;color:#fff;font:700 11px/14px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}
@@ -1481,6 +1481,58 @@ p.note{font-size:13px;margin:6px 0}
 #pinSheet .acts{gap:6px;margin:8px 0 2px}#pinSheet .acts .ab{min-height:32px;padding:0 11px;font-size:13px}
 #pinSheet .note{font-size:12.5px}
 #lmap.mving{cursor:crosshair}
+
+/* 5 Dec 2026: map buttons redesign (Show all / Clear all, one chip row, clear on/off states) */
+#mapF{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow:visible;padding:0}
+#mapF button,#mapT button{height:38px;border-radius:19px;font:700 14px/1 Archivo,sans-serif;display:inline-flex;align-items:center;gap:6px;padding:0 14px;white-space:nowrap;flex:0 0 auto;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s,transform .1s,filter .15s;-webkit-tap-highlight-color:transparent}
+#mapF button:active,#mapT button:active{transform:scale(.94)}
+#mapF button:focus-visible,#mapT button:focus-visible,.msc:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#mapF svg{width:17px;height:17px;flex:0 0 auto}
+#mapF .mseg{display:inline-flex;flex:0 0 auto;background:rgba(11,9,18,.85);border:1.5px solid rgba(255,255,255,.18);border-radius:21px;padding:2px;gap:2px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#mapF .mseg button{box-shadow:none;border:0;background:transparent;color:#ece9f4;padding:0 13px;height:34px;border-radius:17px}
+#mapF .mseg svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#mapF .mseg button:hover{background:rgba(255,255,255,.12)}
+#mapF .mseg button.on,#mapF .mseg button.on:hover{background:#fff;color:#1c1b2b}
+#mapF .mfo{border:1.5px solid rgba(255,255,255,.18);background:rgba(11,9,18,.85);color:#fff}
+#mapF .mfo:hover{background:rgba(44,40,64,.95)}
+#mapF .mfo.on{border-color:#ec4899}
+#mapF .mfo svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#mapF .mfo .b{background:#ec4899;color:#fff;border-radius:10px;padding:2px 7px;font-size:12px}
+#mapF .stb{margin-left:auto;background:#ffc400;border:1.5px solid #ffc400;color:#1c1b2b}
+#mapF .stb svg{fill:#1c1b2b}#mapF .stb:hover{background:#ffd447}
+.lfwrap .mtw{position:relative}
+#mapT{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
+#mapT::-webkit-scrollbar{display:none}
+#mapT .mtg{--c:#888;height:36px;padding:0 13px 0 5px;border:1.5px solid var(--c);background:var(--c);color:#fff}
+#mapT .mtg.np{padding:0 12px}
+#mapT .mtg .gi{width:26px;height:26px;margin:0;border-radius:50%;background:rgba(255,255,255,.26);display:grid;place-items:center;flex:0 0 26px;font-style:normal}
+#mapT .mtg .gi svg{width:15px;height:15px;fill:#fff}
+#mapT .mtg .gi b{font:800 14px/1 system-ui,sans-serif;color:#fff}
+#mapT .mtg.on{box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(255,255,255,.35)}
+#mapT .mtg.on:hover{filter:brightness(1.1)}
+#mapT .mtg:not(.on){background:rgba(11,9,18,.82);color:#a8a2b8;border-color:rgba(255,255,255,.16);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#mapT .mtg:not(.on) .gi{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c);opacity:.8}
+#mapT .mtg:not(.on) .gi svg{fill:var(--c)}#mapT .mtg:not(.on) .gi b{color:var(--c)}
+#mapT .mtg:not(.on):hover{background:rgba(44,40,64,.95);color:#fff}
+#mapT .mtg.mact,#mapT .mtg.mact:not(.on){background:rgba(11,9,18,.82);color:#fff;border-color:rgba(255,255,255,.35)}
+#mapT .mtg.mact .gi{background:rgba(255,255,255,.18);box-shadow:none;opacity:1}#mapT .mtg.mact .gi svg{fill:#fff}
+#mapT .mtg.mact:active{background:#fff;color:#1c1b2b}
+#mapT .msep{flex:0 0 2px;align-self:center;height:22px;border-radius:1px;background:rgba(255,255,255,.4);margin:0 2px;box-shadow:0 0 4px rgba(0,0,0,.5)}
+.lfwrap .msc{display:none;position:absolute;top:1px;z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(11,9,18,.92);color:#fff;font:700 22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5);place-items:center;padding:0 0 3px}
+.lfwrap .msc:hover{background:#2c2840}.lfwrap .msc.l{left:-2px}.lfwrap .msc.r{right:-2px}
+@media (hover:hover) and (pointer:fine){.mtw:has(#mapT.fl) .msc.l,.mtw:has(#mapT.fr) .msc.r{display:grid}}
+#mapJump .pj.on{outline:3px solid var(--sea);outline-offset:2px}
+.mfh{flex-wrap:wrap;row-gap:10px}
+.mfa{flex:0 0 100%;display:flex;gap:6px}
+.mfa button,.mfh2 .pb{flex:1 1 0;height:42px;border-radius:21px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:700 14px/1 Archivo,sans-serif;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,transform .1s}
+.mfa button:hover,.mfh2 .pb:hover{border-color:var(--sea)}
+.mfa button.on,.mfh2 .pb.on{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.mfa button:active,.mfh2 .pb:active,.mfk button:active,.seg button:active{transform:scale(.95)}
+.mfh2 .pb{flex:0 0 auto;height:34px;padding:0 13px;font-size:13px}
+@media(max-width:600px){#mapF button,#mapT button{font-size:13.5px}#mapF button{height:38px;padding:0 12px}#mapF .mseg button{height:34px;padding:0 11px}#mapT .mtg{height:36px}}
+@media(max-width:480px){#mapF .stb span{display:none}#mapF .stb{width:38px;padding:0;justify-content:center}#mapF .stb svg{width:19px;height:19px}}
+@media(max-width:380px){#mapF .mfo .t{display:none}#mapF .mfo{gap:4px}}
+@media(max-width:400px){#mapF .mseg svg{display:none}#mapF .mseg button{padding:0 10px;gap:4px}#mapF button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -1726,7 +1778,7 @@ p.note{font-size:13px;margin:6px 0}
     <div class="ph2"><h1>Map</h1><span class="note" id="mapN"></span></div>
     <div class="lfwrap">
       <div id="lmap" role="application" aria-label="Map of Leonida with pins"></div>
-      <div class="mtop"><input type="search" id="mapQ" class="mq" placeholder="Search the map: a place, shop or secret" aria-label="Search the map"><div class="chips mf" id="mapF"></div><div class="chips mf mt" id="mapT" aria-label="Show or hide on the map"></div></div>
+      <div class="mtop"><input type="search" id="mapQ" class="mq" placeholder="Search the map: a place, shop or secret" aria-label="Search the map"><div class="chips mf" id="mapF"></div><div class="mtw"><button class="msc l" data-msc="-1" aria-label="Scroll the buttons left" tabindex="-1">‹</button><div class="chips mf mt" id="mapT" role="group" aria-label="Show or hide on the map"></div><button class="msc r" data-msc="1" aria-label="Scroll the buttons right" tabindex="-1">›</button></div></div>
       <button class="mfull" data-mf="fs" aria-label="Full-screen map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
     </div>
     <div class="jumps" id="mapJump"></div>
@@ -2562,7 +2614,7 @@ const hsh = t => { let h = 2166136261; for (const ch of t) { h ^= ch.charCodeAt(
 const pinPos = (id, r) => { if (MANUAL[id]) return MANUAL[id]; const P = MAPR[r]; if (!P) return null; const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); let h = hsh(id); for (let k = 0; k < 40; k++) { const x = x0 + 20 + (h % 1000) / 1000 * (x1 - x0 - 40); h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; const y = y0 + 20 + (h % 1000) / 1000 * (y1 - y0 - 40); h = Math.imul(h ^ (h >>> 11), 2246822519) >>> 0; if (r === "KY" || inPoly(x, y, P)) return [Math.round(x), Math.round(y)]; } return [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)]; };
 /* moved to data/map.js: ACT_REG, COL_REG */
 const MTYPES = [["sec","Secrets","#8d73ff"],["enc","Encounters","#ff7a7d"],["act","Activities","#14a6a0"],["col","Items & garages","#e8a200"],["shop","Guns & fences","#3d6fd6"],["car","Mods & Pay 'n' Spray","#5d6475"],["style","Clothes, hair & tattoos","#c2409f"],["gop","Gang operations","#c4541a"]];
-let mapF = {sec:1, enc:1, act:1, col:1, shop:1, car:1, style:1, gop:1}, mapMS = false, mapATM = false, mapZ = 1, mapHideDone = false, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false, mapOff = false, mapK = {};
+let mapF = {sec:1, enc:1, act:1, col:1, shop:1, car:1, style:1, gop:1}, mapMS = false, mapATM = false, mapZ = 1, mapHideDone = false, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false, mapOff = false, mapK = {}, mapJ = "";
 const MF_DEF = {sec:1, enc:1, act:1, col:1, shop:1, car:1, style:1, gop:1};
 const MGL = {plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
   pistol:'<path d="M2 6h16.5l.8-1H22v4.5h-3.2L17.6 12H13l-.8 2.2h-2.4L8.5 20H4.2l1.6-6.4L4.6 12H2z"/>',
@@ -2624,7 +2676,19 @@ const renderPlaces = () => { if (!LM || !LPlaces) return; LPlaces.clearLayers();
   for (const p of hits.length ? hits : plList()) { const c = PCM[p.c]; if ((!hits.length && (!mapPC[p.c] || z < c[4])) || !b.contains(p.ll)) continue; if (++n > 450) break;
     L.marker(p.ll, {icon:L.divIcon({className:"", html:`<div class="blp${!hits.length && z < c[4] + 1 ? " sm" : ""}${hits.length ? " hit" : ""}${GPL[p.k][7] ? " hp" : ""}" style="--c:${c[2]}"><svg viewBox="0 0 24 24">${MGL[c[3]]}</svg></div>`, iconSize:[24, 24]}), keyboard:false, zIndexOffset:-1000, title:p.n}).on("click", () => openPlace(p.k)).addTo(LPlaces); } };
 const EYE = off => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${off ? "" : '<path d="M4 4l16 16"/>'}</svg>`;
-const mapToggles = () => `<button class="mtg all" data-mf="allon">Show all</button><button class="mtg all" data-mf="alloff">Hide all</button>` + (LM && storyAt() ? `<button class="mtg${mapMS ? " on" : ""}" data-mf="mstory" aria-pressed="${mapMS}" style="--c:#d99a00"><i class="gi"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></i>Main story</button>` : "") + (LM ? `<button class="mtg${mapATM ? " on" : ""}" data-mf="atm" aria-pressed="${mapATM}" style="--c:#1fa36a"><i class="gi"><b style="font:800 13px/1 system-ui;color:#fff">$</b></i>ATMs</button>` : "") + MTYPES.map(t => `<button class="mtg${mapF[t[0]] ? " on" : ""}" data-mf="${t[0]}" aria-pressed="${!!mapF[t[0]]}" style="--c:${t[2]}"><i class="gi"><svg viewBox="0 0 24 24">${PIC[t[0]]}</svg></i>${t[1]}</button>`).join("") + PCAT.map(c => `<button class="mtg${mapPC[c[0]] ? " on" : ""}" data-mf="pc:${c[0]}" aria-pressed="${!!mapPC[c[0]]}" style="--c:${c[2]}"><i class="gi"><svg viewBox="0 0 24 24">${MGL[c[3]]}</svg></i>${c[1]}</button>`).join("");
+/* 5 Dec 2026 (Emma: "a clear all and show all pins button clear on both phone and pc then refurb the selection buttons"): row 1 = Show all / Clear all / Filters / Story; row 2 = one scrolling row of on/off chips, no duplicates */
+const MGI = (svg, c) => `<i class="gi"><svg viewBox="0 0 24 24">${svg}</svg></i>`;
+const mtg = (k, on, c, ic, label, aria) => `<button class="mtg${on ? " on" : ""}" data-mf="${k}" aria-pressed="${!!on}" style="--c:${c}"${aria ? ` aria-label="${aria}"` : ""}>${ic}${label}</button>`;
+const mapAllOn = () => !mapOff && MTYPES.every(t => mapF[t[0]]) && PCAT.every(c => mapPC[c[0]]) && (!LM || mapATM) && !Object.keys(mapK).some(k => mapK[k]) && !mapDue && !mapUE;
+const mapAllOff = () => mapOff || (!MTYPES.some(t => mapF[t[0]]) && !PCAT.some(c => mapPC[c[0]]) && !mapATM && !mapMS);
+const mapAtDef = () => mfActive() === 0 && !mapATM && !mapMS && !mapOff;
+const mapToggles = (pills) => pills.map(p => `<button data-mf="${p[0]}" class="mtg on np" style="--c:#0a9bb8" aria-label="Remove filter: ${p[1]}">${p[1]} <span aria-hidden="true">✕</span></button>`).join("") + (st.wp && LM ? `<button data-mf="wp" class="mtg on" style="--c:#c13cff"><i class="gi">${WPI}</i>Waypoint</button><button data-mf="wpx" class="mtg on np" style="--c:#c13cff" aria-label="Clear waypoint">✕</button>` : "")
+  + mtg("due", mapDue, "#e5484d", MGI('<path fill-rule="evenodd" d="M12 3.5a8.5 8.5 0 110 17 8.5 8.5 0 010-17zm0 3.2a5.3 5.3 0 100 10.6 5.3 5.3 0 000-10.6z"/>'), "Deadlines only", "Show only things with a chapter deadline")
+  + (LM ? `<button data-near="c" class="mtg mact" style="--c:#fff" aria-label="What's open near the middle of the map">${MGI('<path fill-rule="evenodd" d="M11 1.5h2v2.6a8 8 0 016.9 6.9h2.6v2h-2.6a8 8 0 01-6.9 6.9v2.6h-2v-2.6A8 8 0 014.1 13H1.5v-2h2.6A8 8 0 0111 4.1zm1 4.5a6 6 0 100 12 6 6 0 000-12zm0 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/>')}Near here</button>` : "")
+  + (LM && storyAt() ? mtg("mstory", mapMS, "#d99a00", MGI('<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>'), "Main story", "Show the other main story missions up to your chapter") : "")
+  + (LM ? mtg("atm", mapATM, "#1fa36a", `<i class="gi"><b>$</b></i>`, "ATMs") : "")
+  + `<span class="msep" aria-hidden="true"></span>` + MTYPES.map(t => mtg(t[0], mapF[t[0]], t[2], MGI(PIC[t[0]]), t[1])).join("")
+  + `<span class="msep" aria-hidden="true"></span>` + PCAT.map(c => mtg("pc:" + c[0], mapPC[c[0]], c[2], MGI(MGL[c[3]]), c[1])).join("");
 const FSI = on => on ? `<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Close</span>` : `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span>`;
 const WPI = '<svg viewBox="0 0 24 28"><path d="M12 1.5a8.5 8.5 0 00-8.5 8.5c0 6.2 8.5 16 8.5 16s8.5-9.8 8.5-16A8.5 8.5 0 0012 1.5zm0 5.2a3.3 3.3 0 110 6.6 3.3 3.3 0 010-6.6z"/></svg>';
 let LWp = null;
@@ -2780,7 +2844,8 @@ const renderMap = () => {
   const mfS = mapF, mkS = mapK, moS = mapOff, cnt = {}; mapF = {sec:1, enc:1, act:1, col:1, shop:1, car:1, style:1, gop:1}; mapK = {}; mapOff = false; mapItems().forEach(i => { cnt[i.t] = (cnt[i.t] || 0) + 1; const sk = i.t + ":" + subOf(i); cnt[sk] = (cnt[sk] || 0) + 1; }); mapF = mfS; mapK = mkS; mapOff = moS;
   const nA = mfActive(), RN2 = Object.fromEntries(JUMPS.map(j => [j[0], j[1]]));
   const pills = [mapWho !== "all" ? [`who:all`, "As " + WHON[mapWho]] : 0, mapReg !== "all" ? ["reg:all", RN2[mapReg] || mapReg] : 0, mapUE ? ["ue", "Ultimate only"] : 0, mapHideDone ? ["done", "Hiding done"] : 0].filter(Boolean);
-  $("#mapF").innerHTML = `<button data-mf="alloff" class="offb">${EYE(0)}Clear pins</button><button data-mf="open" class="mfo"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>Filters${nA ? `<span class="b">${nA}</span>` : ""}</button><button data-mf="due" class="due${mapDue ? " on" : ""}"><i class="ring"></i>Deadlines</button>` + (LM ? `<button data-near="c" class="nrb" aria-label="What's open near the middle of the map">Near here</button>` : "") + (LM && storyAt() ? `<button data-mf="story" class="stb" style="background:#ffc400;border-color:#ffc400;color:#1c1b2b" aria-label="Show my next story mission">${SPI}Story</button><button data-mf="mstory" class="msb${mapMS ? " on" : ""}" aria-pressed="${mapMS}" aria-label="Show the other main story missions up to your chapter">Main story</button>` : "") + (LM ? `<button data-mf="atm" class="atb${mapATM ? " on" : ""}" aria-pressed="${mapATM}" aria-label="Show every ATM">ATMs</button>` : "") + pills.map(p => `<button data-mf="${p[0]}" class="pill">${p[1]} <span aria-hidden="true">✕</span><span class="sr">Remove</span></button>`).join("") + (st.wp && LM ? `<button data-mf="wp" class="wpb">${WPI}Waypoint</button><button data-mf="wpx" class="pill" aria-label="Clear waypoint">✕</button>` : "") + `<button data-mf="fold" class="mfold" aria-expanded="${!mapFold()}" aria-controls="mapT">${mapFold() ? `Icons <span class="b">${MTYPES.filter(t => mapF[t[0]]).length}/${MTYPES.length}</span> ▾` : "Hide icons ▴"}</button>`; $("#mapT").innerHTML = mapToggles(); $(".lfwrap").classList.toggle("fold", mapFold());
+  const aOn = mapAllOn(), aOff = mapAllOff(), tS = $("#mapT").scrollLeft;
+  $("#mapF").innerHTML = `<div class="mseg" role="group" aria-label="All pins"><button data-mf="allon" class="${aOn ? "on" : ""}" aria-pressed="${aOn}">${EYE(1)}Show all</button><button data-mf="alloff" class="${aOff ? "on" : ""}" aria-pressed="${aOff}">${EYE(0)}Clear all</button></div><button data-mf="open" class="mfo${nA ? " on" : ""}" aria-label="Filters${nA ? `, ${nA} changed from the defaults` : ""}"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg><span class="t">Filters</span>${nA ? `<span class="b">${nA}</span>` : ""}</button>` + (LM && storyAt() ? `<button data-mf="story" class="stb" aria-label="Show my next story mission">${SPI}<span>Story</span></button>` : ""); $("#mapT").innerHTML = mapToggles(pills); $("#mapT").scrollLeft = tS; $(".lfwrap").classList.remove("fold");
   mapCnt = cnt; if (!$("#mapFS").hidden) renderMapFS();
   $("#mapN").textContent = mapOff ? "Pins hidden" : items.length + (items.length === 1 ? " pin" : " pins");
   const ch = st.ch; const open = [...SECRETS.filter(x => (x[6] || "").includes("x") && x[2] === ch && !st.done[x[0]]), ...COL.filter(x => !st.done[x[0]] && (x[5] === ch || (x[6] && (x[5] || x[4]) === ch)))].length;
@@ -2791,13 +2856,13 @@ const renderMapFS = () => { const n = mapItems().length, prow = c => `<button cl
   tog = (k, on, b, sm, ic) => `<button class="mfr${on ? " on" : ""}" data-mf="${k}" role="switch" aria-checked="${!!on}">${ic || ""}<span><b>${b}</b>${sm ? `<small>${sm}</small>` : ""}</span><s class="sw"></s></button>`,
   seg = (opts, cur) => `<div class="seg">${opts.map(o => `<button data-mf="${o[0]}" class="${o[1] === cur ? "on" : ""}">${o[2]}</button>`).join("")}</div>`, f = F();
   const pre = MTYPES.every(t => !!mapF[t[0]] === !!MF_DEF[t[0]]) ? "find" : MTYPES.every(t => mapF[t[0]] === (["shop","car","style"].includes(t[0]) ? 1 : 0)) ? "shop" : MTYPES.every(t => mapF[t[0]]) ? "all" : "";
-  $("#mapFS").innerHTML = `<div class="ps mfs" role="dialog" aria-label="Map filters"><div class="mfh"><h3>Map filters</h3><button class="lnk" data-mf="alloff">Clear all</button><button class="lnk" data-mf="reset">Reset</button><button class="x" data-mf="close" aria-label="Close">✕</button></div>
+  $("#mapFS").innerHTML = `<div class="ps mfs" role="dialog" aria-label="Map filters"><div class="mfh"><h3>Map filters</h3><button class="x" data-mf="close" aria-label="Close">✕</button><div class="mfa" role="group" aria-label="All pins"><button data-mf="allon" class="${mapAllOn() ? "on" : ""}" aria-pressed="${mapAllOn()}">Show all</button><button data-mf="alloff" class="${mapAllOff() ? "on" : ""}" aria-pressed="${mapAllOff()}">Clear all</button><button data-mf="reset" class="${mapAtDef() ? "on" : ""}" aria-pressed="${mapAtDef()}">Defaults</button></div></div>
   <p class="note">Chapter ${f === "all" ? "1–5" : f === 1 ? "1" : "1–" + f}.</p>
   <h4>Quick pick</h4>${seg([["pre:find","find","Things to find"],["pre:shop","shop","Shops & services"],["pre:all","all","Everything"]], pre)}
   <h4>Things to find</h4>${MTYPES.slice(0, 4).map(row).join("")}
   <h4>Shops &amp; services</h4>${MTYPES.slice(4).map(row).join("")}${LM ? tog("atm", mapATM, "ATMs", `${typeof ATMS === "undefined" ? 0 : ATMS.length} cash machines`, `<i class="mp" style="--c:#1fa36a">$</i>`) : ""}
   ${LM && storyAt() ? `<h4>Story</h4>${tog("mstory", mapMS, "Main story missions", "Where they start", `<i class="mp" style="--c:#d99a00">★</i>`)}` : ""}
-  <div class="mfh2"><h4>Places on the map</h4><button class="lnk" data-mf="pcall">All on</button><button class="lnk" data-mf="pcnone">All off</button></div>${PCAT.map(prow).join("")}
+  <div class="mfh2"><h4>Places on the map</h4><button class="pb${PCAT.every(c => mapPC[c[0]]) ? " on" : ""}" data-mf="pcall">All on</button><button class="pb${PCAT.some(c => mapPC[c[0]]) ? "" : " on"}" data-mf="pcnone">All off</button></div>${PCAT.map(prow).join("")}
   <h4>Who are you playing?</h4>${seg([["who:all","all","Anyone"],["who:J","J","Jason"],["who:L","L","Lucia"]], mapWho)}
   <h4>Area</h4><div class="seg wrap">${[["reg:all","all","All of Leonida"], ...JUMPS.map(j => ["reg:" + j[0], j[0], j[1]])].map(o => `<button data-mf="${o[0]}" class="${o[1] === mapReg ? "on" : ""}">${o[2]}</button>`).join("")}</div>
   <h4>Show only</h4>${tog("due", mapDue, "Chapter deadlines", "Missable this chapter", `<i class="mp dl" style="--c:#e5484d"></i>`)}${tog("ue", mapUE, "Ultimate Edition extras", "", `<i class="mp" style="--c:#8b5cf6">U</i>`)}${tog("done", mapHideDone, "Hide what I've done", "", `<i class="mp dn" style="--c:#9aa3a8">✓</i>`)}
@@ -2926,7 +2991,7 @@ const initLeaflet = () => {
   LM.on("contextmenu", e => { setWp(e.latlng); openWp(); });
   LM.on("click", e => { if (!moveId) return; const g = ll2g(e.latlng).map(Math.round); st.mv = st.mv || {}; st.mv[moveId] = g; moveId = null; save(); $("#lmap").classList.remove("mving"); drawATM(); renderMap(); toast("Pin moved"); }); drawWp();
   LM.fitBounds(tb); mapHome(); zc();
-  $("#mapJump").innerHTML = `<button data-mj="all" class="pj all"><b>Whole map</b></button>` + JUMPS.map(j => `<button data-mj="${j[0]}" class="pj">${RPH[j[0]] ? `<img class="pcard" src="${thumb(oimg(RPH[j[0]]))}" alt="" loading="lazy">` : postcard(j[0])}<b>${j[1]}</b></button>`).join("");
+  $("#mapJump").innerHTML = `<button data-mj="all" class="pj all${mapJ === "all" ? " on" : ""}"><b>Whole map</b></button>` + JUMPS.map(j => `<button data-mj="${j[0]}" class="pj${mapJ === j[0] ? " on" : ""}">${RPH[j[0]] ? `<img class="pcard" src="${thumb(oimg(RPH[j[0]]))}" alt="" loading="lazy">` : postcard(j[0])}<b>${j[1]}</b></button>`).join("");
   return true; };
 const showMap = () => { if (!initLeaflet()) { $("#sketchBox").hidden = false; $("#lmap").parentElement.hidden = true; renderMap(); return; } setTimeout(() => { LM.invalidateSize(); const s = storyAt(); if (((s && s.m.id) || "") + "|" + st.ch !== mapHomeFor) mapHome(); renderMap(); }, 30); };
 const renderInView = () => { if (!LM) return; const b = LM.getBounds(), q = mapQ.trim().toLowerCase(); const items = mapItems().filter(i => q || b.contains(g2ll(...placeOf(i).g))).sort((a, b2) => ((b2.dl && !st.done[b2.id]) - (a.dl && !st.done[a.id])) || (!!st.done[a.id] - !!st.done[b2.id]) || a.n.localeCompare(b2.n));
@@ -3171,11 +3236,11 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-pclose]")) { $("#pinSheet").hidden = true; return; }
   const mf = e.target.closest("[data-mf]"); if (mf) { const k = mf.dataset.mf; if (k === "open") { $("#pinSheet").hidden = true; renderMapFS(); $("#mapFS").hidden = false; return; } if (k === "close") { $("#mapFS").hidden = true; return; } if (k === "fs") { mapFull(!document.body.classList.contains("mapfs")); return; } if (k === "wp") { $("#pinSheet").hidden = true; if (LM && st.wp) LM.flyTo(st.wp, Math.max(LM.getZoom(), 3.5), {duration:0.6}); return; } if (k === "story") { const s = storyAt(); if (LM && s) { LM.flyTo(s.ll, Math.max(LM.getZoom(), 3), {duration:0.6}); openStory(); } return; } if (k === "wpx") { $("#pinSheet").hidden = true; setWp(null); return; } if (k === "fold") { st.mapFold = !mapFold(); save(); renderMap(); return; }
     if (k !== "off" && k !== "fold") mapOff = false;
-    if (k === "reset") { mapK = {}; mapF = {...MF_DEF}; mapPC = {...PC_DEF}; mapWho = "all"; mapReg = "all"; mapUE = false; mapHideDone = false; mapDue = false; }
+    if (k === "reset") { mapK = {}; mapF = {...MF_DEF}; mapPC = {...PC_DEF}; mapWho = "all"; mapReg = "all"; mapUE = false; mapHideDone = false; mapDue = false; mapATM = false; mapMS = false; }
     else if (k.startsWith("pre:")) { const v = k.slice(4); MTYPES.forEach(t => { mapF[t[0]] = v === "all" ? 1 : v === "shop" ? (["shop","car","style"].includes(t[0]) ? 1 : 0) : MF_DEF[t[0]]; }); if (v === "all") { PCAT.forEach(c => { mapPC[c[0]] = 1; }); mapK = {}; mapATM = true; } }
     else if (k.startsWith("pc:")) { const c = k.slice(3); mapPC[c] = mapPC[c] ? 0 : 1; }
     else if (k === "pcall" || k === "pcnone") PCAT.forEach(c => { mapPC[c[0]] = k === "pcall" ? 1 : 0; });
-    else if (k === "allon" || k === "alloff") { const v = k === "allon" ? 1 : 0; MTYPES.forEach(t => { mapF[t[0]] = v; }); PCAT.forEach(c => { mapPC[c[0]] = v; }); mapATM = !!v; mapMS = !!v; if (v) mapK = {}; }
+    else if (k === "allon" || k === "alloff") { const v = k === "allon" ? 1 : 0; MTYPES.forEach(t => { mapF[t[0]] = v; }); PCAT.forEach(c => { mapPC[c[0]] = v; }); mapATM = !!v; if (v) { mapK = {}; mapDue = false; mapUE = false; } else mapMS = false; }
     else if (k === "off") { mapOff = !mapOff; if (mapOff) $("#pinSheet").hidden = true; }
     else if (k.startsWith("k:")) { const sk = k.slice(2); mapK[sk] = mapK[sk] ? 0 : 1; if (!mapK[sk]) delete mapK[sk]; }
     else if (k.startsWith("who:")) mapWho = k.slice(4);
@@ -3186,7 +3251,7 @@ document.addEventListener("click", e => {
     else if (k === "atm") mapATM = !mapATM;
     else if (k === "my") { st.myHide = !st.myHide; save(); if ($("#mapFS").hidden === false) setTimeout(renderMapFS, 0); }
     else if (k === "done") mapHideDone = !mapHideDone; else if (k === "due") mapDue = !mapDue; else if (k === "places") mapPlaces = mapPlaces ? 0 : 1; else if (k === "style") { if (LM) { LBase[mapStyle()].remove(); st.mapStyle = mapStyle() === "off" ? "det" : "off"; save(); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } } else if (k === "labels") mapLabels = mapLabels ? 0 : 1; else mapF[k] = mapF[k] ? 0 : 1; mfSave(); renderMap(); return; }
-  const mj = e.target.closest("[data-mj]"); if (mj && LM) { const j = JUMPS.find(x => x[0] === mj.dataset.mj); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); return; }
+  const mj = e.target.closest("[data-mj]"); if (mj && LM) { mapJ = mj.dataset.mj; $$("#mapJump .pj").forEach(b => b.classList.toggle("on", b === mj)); const j = JUMPS.find(x => x[0] === mj.dataset.mj); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); return; }
   const plc = e.target.closest("[data-plc]"); if (plc && LM) { const p = GPL[+plc.dataset.plc]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(+plc.dataset.plc); return; }
   const mvp = e.target.closest("[data-mvpin]"); if (mvp && LM) { moveId = mvp.dataset.mvpin; $("#pinSheet").hidden = true; $("#lmap").classList.add("mving"); toast("Tap the map where it really is"); return; }
   const mvr = e.target.closest("[data-mvreset]"); if (mvr) { if (st.mv) delete st.mv[mvr.dataset.mvreset]; save(); gPlace.delete && gPlace.delete(mvr.dataset.mvreset); $("#pinSheet").hidden = true; drawATM(); renderMap(); toast("Pin put back"); return; }
@@ -3308,6 +3373,7 @@ const fadeUp = el => { const m = el.scrollWidth - el.clientWidth; el.classList.t
 let fadeRaf = 0; const fadeAll = () => { if (fadeRaf) return; fadeRaf = requestAnimationFrame(() => { fadeRaf = 0; $$(".chips,.jumps").forEach(fadeUp); }); };
 document.addEventListener("scroll", e => { const t = e.target; if (t.classList && (t.classList.contains("chips") || t.classList.contains("jumps"))) fadeUp(t); }, true);
 addEventListener("resize", fadeAll); addEventListener("hashchange", fadeAll);
+{ const mt = $("#mapT"); if (mt) { mt.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && mt.scrollWidth > mt.clientWidth) { mt.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false}); $$(".lfwrap .msc").forEach(b => b.addEventListener("click", () => mt.scrollBy({left:+b.dataset.msc * mt.clientWidth * 0.7, behavior:"smooth"}))); } }
 new MutationObserver(fadeAll).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["data-view", "data-sub", "hidden"]}); fadeAll();
 /* moved to data/looks.js: LOOKS_RAW */
 /* ===== Look drawings: original vector portraits built from each look's name (no game assets) ===== */
