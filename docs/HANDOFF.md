@@ -151,6 +151,13 @@ Open, shown as unconfirmed in the app: Shark Knife spot (`g46`), Dirt Merchants 
 
 ## Log (newest first)
 
+### 5 Dec 2026, 16:30 UTC: links from looks to salons and from shops to their pages (row 4 follow-up)
+Emma (16:04): "I want to make sure I can look at a hairstyle and then click the salon and bring it up on the map if I want. So I don't have to look through. Links to relevant info should be present whenever we can".
+- Every look card's salon name is now a link to that salon on the map (`data-lkmap`, with the map's "‹ Back to …" chip); "N salons" opens the look's sheet, which already had a Map button per salon. Same cards show in the main search's Looks group, so links work there too.
+- Pin sheets link the other way: a hair salon has **Looks sold here** (`data-lksal` → Your look filtered to that salon), an Ammu-Nation has **Gun stats**, a mod shop **Car builder** (`data-go2="collect/wdb"` / `"collect/cb"`).
+- Batch 1 (16:20 entry) confirmed live: deploy of `4fc539d` succeeded (cloud can't fetch github.io; checked through the deployments API).
+Ideas left for more links: clothes shop pins → their clothes rows; special-gun rows → the shop that sells them already link; Car stats rows → mod shops that suit them.
+
 ### 5 Dec 2026, 16:20 UTC: usability P1 live (row 4), and the map filter glitch
 Took row 4 (UX-TEST P1, items 1 to 4), plus Emma's report "buttons in the map filter sometimes glitch, dont select or deselect and spring the menu view around".
 - **Map filter glitch**: the *Clothes and hair* chip has `data-mf="style"`, and an old branch in the `data-mf` handler also used `"style"` to swap the map between detailed and poster. So that chip never toggled its pins and the whole map changed under you. Removed the old branch (the map style is `sty:det` / `sty:off`). Every other chip toggles cleanly in a touch test at 412 px.
