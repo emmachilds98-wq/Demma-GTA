@@ -4,6 +4,8 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-05 | Jackson Firearms (`n12`) and Black Eagle (`n16`) | App: Jackson dashed at [-2582, 1374] (west VC, near the Leonard line), Black Eagle exact at [-1721, 419] (Balsero). Open GTA 6 Map: the other way round, Black Eagle at [-2563, 1376], Jackson at [-1709, 422]. | **Open**. Pins left as they are until a still or Emma's game shows the names. |
+| 2026-12-05 | Hamlet Pay 'n' Spray (`ps5`) | App exact pin [-2976, -3375] (no recorded source). Open GTA 6 Map: [-2957, -3443], 70 m south. | **Open**. Pin left as is. |
 | 2026-12-05 | Lost Mines Souvenirs (`ks43`) | cutscenewire, screenhype: Capri (roadside). totalgta: Grassrivers. gtadb has two unnamed `#clothes` spots in Capri (L1614 by the Nehrling River, L2383 by Nola). | **Open**. Area reads "Capri or Grassrivers (unconfirmed)", no pin. |
 | 2026-12-05 | Ferruccio Tucci, Capri (`ks30`) | screenhype: next to Nola in Capri. gtadb L2383 is an unnamed `#clothes` shop 100 m from Nola (L2381); L1614 is another, 1 km east. | **Open**. Dashed 80 m pin on L2383. |
 | 2026-12-05 | Salon Pérez (`hs7`) | Every salon list: Little Cuba. gtadb L2367 is the only `#hair` spot in Little Cuba, unnamed. gta-6-map.org: "500 m east of the fire station in Salton" (no Salton fire station in gtadb to check). | **Open**. Dashed 80 m pin on L2367. |

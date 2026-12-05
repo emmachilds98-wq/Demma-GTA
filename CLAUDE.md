@@ -32,7 +32,7 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 
 ## Where content may come from
 - **Rockstar's official media** (rockstargames.com/VI): fine, credited.
-- **gtadb.org** (CC BY 4.0) and **Mysteries of Leonida** (CC BY 4.0): fine with credit.
+- **gtadb.org** (CC BY 4.0), **Mysteries of Leonida** (CC BY 4.0) and **Open GTA 6 Map** (github.com/fbritoferreira/gta6, CC BY 4.0, added 5 Dec 2026 for ATMs and shop spots): fine with credit. Emma (5 Dec 2026): "use more sources wherever needed as long as they are using the right info": other open-licence sources are fine once checked against what we already trust; log each new one here and in Credits.
 - **GTA 6 Wiki** (gta6wiki.wiki): allowed; credited as "GTA 6 Wiki".
 - **GTA Wiki (gta.wiki)**: reuse with a link back is allowed, but its robots.txt blocks tools. Emma saves pages by hand and attaches them. Don't fetch it, don't drive her browser to scrape it, and don't write her a downloader.
 - **gta6database**: no copying or scraping. Emma has asked them for permission.
