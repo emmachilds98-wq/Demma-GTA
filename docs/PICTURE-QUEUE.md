@@ -30,6 +30,8 @@ Rockstar's **Launch Gallery** (rockstargames.com/VI/launch-gallery, 32 unique sh
 
 ## B. New video leads (PC: confirm CC BY on the page first)
 
+**Licence check, 5 Dec (PC thread): every section B video is Standard YouTube Licence, so leads only (facts and timestamps in our own words, no frames)**: `-tGxzUESkiE` `nuR2QdvJtFU` `pvjbP5wPoDs` `4h_15-wnzyo` `VzIIbgwlbYg` `bxjQJlDmPqQ` `QTiPfJKc2hI` `VcU_JR79yl4` `nM5t373mtNw` `6SamRZ4uyYA` `dblxxhHes6A` `i7BjBA22zdQ`. **Only `hmWLirRHM48` (LunarGaming, Emerus) is CC BY** and can be captured. The timestamps below still help: they say which item to look for, and a CC BY video of the same spot can be planned from them.
+
 ### B1. Special weapons, Ch 0–2: one video covers all 33 missing
 `-tGxzUESkiE` **100% Guides**, "GTA 6 All 130 Legendary Weapons" (2:37:03), in the game's own list order. If it's CC BY, one batch clears every Ch 0–2 special. Best frame: the buy menu or pick-up prompt with the name, else the map marker. Ch 3–5 times are in the description too (keep for later; they stay hidden until Emma gets there).
 
@@ -105,6 +107,20 @@ Backups with the same set: `caVVrR89i8g` GamingWithOva (14:14–22:05), `ChF6VvQ
 | `v35` Copperheads Gauntlet | Is this the garage? | `VcU_JR79yl4` EKW the gamer @4:51 | Description says "Not verified" sections: check it's gameplay, not a slideshow. |
 | `e41` Iguana target practice, `e94` Rita the fortune teller, `e97` Dolores the snake | Is this the place? | `nM5t373mtNw` Gaming Stories Explained @2:09, 1:35, 3:28 | Also Cool Dog `e19` (Ch 1) @0:25. |
 | `v36` Emerus on a car transporter | What am I looking for? | LunarGaming `hmWLirRHM48` (Purple Drank Emerus, Ch 1–2) | LunarGaming is usually CC BY; confirm it's the transporter one. |
+
+### B7. Round 2 candidates (5 Dec, licence NOT yet checked)
+The cloud can't read YouTube's licence line (Keenable returned no licence text even for a known CC BY video), so these need the PC's one-call check before anything else. Picked for footage type: short single-topic clips and no-commentary runs.
+
+| Video | Channel, length | Target | Why |
+|---|---|---|---|
+| `u4iB7IvBJKE` | JustBOZ, 1:14 | Ch 0 shop specials (`uv18 uv25 uv42 uv46 uv48 uv54 uv60 uv69 uv91 uv93 uv94 uv103 uv112`) | Ammu-Nation weapon locker → Variants list: names on screen. |
+| `G7j-BmK8idU` | LaazrGaming, 9:00 | Pearl House `hs17` menu, New Look | Emma's next mission; one-mission video, cheap to storyboard. |
+| `MFmVu2Vlzl0` | Linard Style, 1:55 | Fabiola's salon menu | A salon past the three starters. |
+| `5XxYHQnaufM` | GuidingLight, 2:15 | Salon and barber menus | Short; chapters at 0:36 and 1:12. |
+| `2dNyyBilo8M` | MonkeyGaming, 3:00:00 | Collectible cards `c7`, magazines | "No story gameplay", map shown a minute before each pickup. |
+| `RCpMjCbTGo0` | Maka91Productions, 19:44 | Magazines `c1 c3 c6`, book swaps | All 34 in one route. |
+| `BT_cH_TyZv8` | All you need to know about tech, 1:00 | Cocaine Flamingos `c10` | Shows the black-and-white beak to look for. |
+| `x5MyJPeynmQ` / `PONwxNK7Hss` / `pUxlD-8gp94` | Sirloin 4:05:57 / Perfect Score 2:53:56 / BeardBear 4:04:55 | Ch 2 mission starts, Port Gellhorn shop fronts | No-commentary Chapter 2 runs; `x5MyJPeynmQ` has mission chapters (Moses 39:17, Daily Driver 45:50 …). |
 
 ## C. Still no source (record, don't chase)
 - **Salon menus past the starter looks** (379 of 414 looks): every CC BY salon video so far shows only Pearl House, Barnacle and Bellissima starters. New leads to check on the PC: `6SamRZ4uyYA` (every Lucia hairstyle, names all 18 salons), `dblxxhHes6A` (Sara's Unisex, Jason), `i7BjBA22zdQ` (every salon, Lucia). Emma won't take screenshots, so CC BY footage is the only route.
