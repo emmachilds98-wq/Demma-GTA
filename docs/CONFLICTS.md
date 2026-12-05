@@ -102,3 +102,12 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-05 | Shop gun stats for snipers and the Kozlov Hind (`WDB` w23–w27, w17) | Ours (IGN family): Laird 350 8.8/3.6/8.4, SM-69 8.4/3.1/8.4, SMS-01 8.6/3.3/8.4, FF-50 7.8/2.5/8.5, FF-SR 8.3/2.9/8.4, Hind 3.5/7.1/4.5. MetaForge and tracker.gg: 8.0/4.5/7.5, 7.6/4.0/7.5, 7.8/4.6/7.5, 7.0/3.5/7.5, 7.5/3.8/7.5, Hind 4.5/6.1/4.5. | **Open, explained for the snipers**: the gap is the standard scope (see the row above). Which one the Ammu-Nation card shows needs an on-screen read; kept as is because the specials use the same basis. Hind: no explanation yet. |
 | 2026-12-05 | Spaceship House (`e26`, `mt8`) and the map place of the same name | Our text and Open GTA 6 Map (WAiNK curiosity, -3194,4074): Cedar Street, west Ambrosia. The `GPL` place "Spaceship House" (no gtadb id) sits at -5681,6858 near Grayson, about 3.7 km away. | **Open**: items now have their own ring in west Ambrosia; the `GPL` row is left for the map lane to check. |
 | 2026-12-05 | Couch trap start (`e38`) | Ours: Grayson, Lummox County. Open GTA 6 Map: "Couch Trap" in Belville (-1205,2960) and "Lady with a Couch" west of Vice City (-6264,-729). | **Open**: no pin added; it stays on the Grayson town area. |
+
+## Paranoid prepper's bunker (`r65`): where is it? (open, 5 Dec 2026)
+- gtascoop.com random-encounters guide: Ambrosia ("doomsday prepper's bunker").
+- gtatown.com random-encounters list: North Leonard County.
+- Status: open. Row says both, flagged unconfirmed, no pin.
+
+## Banana robber (`r64`): which store? (open, 5 Dec 2026)
+- Reddit clip via gta6-japan.com: a store in Port Gellhorn. GTABase (via the same page): an Ambrosia produce market. The Daily Checkpoint: a Ma Tucker's.
+- Status: open; probably more than one store. No pin.
