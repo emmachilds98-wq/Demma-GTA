@@ -12,7 +12,7 @@ Sources: the list in CLAUDE.md (GTA 6 Wiki, gtadb.org, Mysteries of Leonida, Ope
 Start with git pull and git status; there are no open PRs. Then work through section 3 of docs/HANDOFF.md in order:
 1. Clothes and hairstyle pictures (salon looks, Jason's hairstyle magazines, clothing finds, shop fronts), using /stills-batch on my PC. Ask me whether I'll take salon screenshots during New Look.
 2. Special-weapon and gun pictures (the step-by-step plan is item 5 there), Chapters 0 to 2 first.
-3. Pins that could go exact, and Chapter 3 mission start spots.
+3. Pins that could go exact (footage method in the HANDOFF Log, "exact pins from footage"; needs my PC browser), and Chapter 3 mission start spots.
 4. REVIEW.md leftovers: 11 near me, 12 session planner, 13b my own map pins.
 5. Secrets sweep leftovers, then the Chapters 4 and 5 content sweep.
 
