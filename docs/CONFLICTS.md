@@ -107,6 +107,9 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-05 | Vice City portal reset rules (`e8`) | App: no fast travel, dying, arrest, car repair or starting anything else. gta6ops (one creator's corrected tests): a 24 in-game-hour limit from the tower button; wrong control or order restarts; RydeMe rides seem fine. | **Open**, both kept and labelled as reported. |
 | 2026-12-05 | Reactor 2 spot (`LAYERS.vp` last stop) | Open GTA 6 Map and GTA VI Field Guide put the Turtle Head power station 52 m apart. | **Open**: dashed 60 m ring until a still shows the lever. |
 | 2026-12-05 | No Paws Clause start (`r24`) | GTABase, beebom, SVG: Miramar Drive, Crosstown, 9 p.m. to 4 a.m. (GTABase: also Bayside). GTA VI Field Guide pin: Balsero; Open GTA 6 Map: four spots (Balsero, Stockyard, Rockridge, Crosstown). | **Open**: `r24` stays a shaded area (it moves); card names Miramar Drive. |
+| 2026-12-05 | Swamp Bait Akulus spot (`g10`, `uv40`) | Our pin (Grassrivers, Pelican Valley swamp cabin) matches the Field Guide's weapon pin within 4 m and Open GTA 6 Map's Cruel Huntsman's SM-69 (same cabin) within 6 m. Open GTA 6 Map's own Swamp Bait point sits 5.6 km north (-3680, 1573), though its text also says Pelican. | **Settled** for our pin (two maps); the far point looks like a fan-map slip. |
+| 2026-12-05 | Gun Nut SMS-01 (`uv117`) | Ours: a gun collector's house near Key Lento. Open GTA 6 Map has three Gun Nut points: Key Lento (-2772, -6494), north Key Lento (-2225, -5392) and Ambrosia (-3256, 4084); the Field Guide has none within 50 m. | **Open**, no pin. |
+| 2026-12-05 | Midlife Crisis VF5 (`uv51`, `r13`) | Open GTA 6 Map: a van with rear doors at (-4399, 5560), 2.4 km from our dashed `r13` ring. `r13` is already disputed (see above). | **Open**, `r13` unchanged. |
 
 ## Paranoid prepper's bunker (`r65`): where is it? (open, 5 Dec 2026)
 - gtascoop.com random-encounters guide: Ambrosia ("doomsday prepper's bunker").
