@@ -2916,7 +2916,7 @@ const initLeaflet = () => {
   const tb = [[-9180 / 16, 0], [0, 6600 / 16]];
   LM = L.map("lmap", {crs:L.CRS.Simple, minZoom:-1, maxZoom:MAXZ, zoomSnap:0, zoomDelta:0.5, wheelPxPerZoomLevel:90, wheelDebounceTime:20, bounceAtZoomLimits:false, maxBounds:[[-9180 / 16 - 60, -60], [60, 6600 / 16 + 60]], attributionControl:false, zoomControl:true});
   const tlo = {tileSize:1024, minZoom:-2, maxZoom:MAXZ, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
-  LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg?v=6", {...tlo, maxNativeZoom:5}); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg", tlo); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0;
+  LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg?v=6", {...tlo, maxNativeZoom:5}); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg", tlo); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1;
     LM.zoomControl.setPosition("bottomright");
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
   LPlaces.addTo(LM);
@@ -3180,12 +3180,12 @@ document.addEventListener("click", e => {
     else if (k.startsWith("k:")) { const sk = k.slice(2); mapK[sk] = mapK[sk] ? 0 : 1; if (!mapK[sk]) delete mapK[sk]; }
     else if (k.startsWith("who:")) mapWho = k.slice(4);
     else if (k.startsWith("reg:")) { mapReg = k.slice(4); if (LM) { const j = JUMPS.find(x => x[0] === mapReg); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); } }
-    else if (k.startsWith("sty:")) { if (LM && mapStyle() !== k.slice(4)) { LBase[mapStyle()].remove(); st.mapStyle = k.slice(4); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0; } }
+    else if (k.startsWith("sty:")) { if (LM && mapStyle() !== k.slice(4)) { LBase[mapStyle()].remove(); st.mapStyle = k.slice(4); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } }
     else if (k === "ue") mapUE = !mapUE;
     else if (k === "mstory") mapMS = !mapMS;
     else if (k === "atm") mapATM = !mapATM;
     else if (k === "my") { st.myHide = !st.myHide; save(); if ($("#mapFS").hidden === false) setTimeout(renderMapFS, 0); }
-    else if (k === "done") mapHideDone = !mapHideDone; else if (k === "due") mapDue = !mapDue; else if (k === "places") mapPlaces = mapPlaces ? 0 : 1; else if (k === "style") { if (LM) { LBase[mapStyle()].remove(); st.mapStyle = mapStyle() === "off" ? "det" : "off"; save(); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 1 : 0; } } else if (k === "labels") mapLabels = mapLabels ? 0 : 1; else mapF[k] = mapF[k] ? 0 : 1; mfSave(); renderMap(); return; }
+    else if (k === "done") mapHideDone = !mapHideDone; else if (k === "due") mapDue = !mapDue; else if (k === "places") mapPlaces = mapPlaces ? 0 : 1; else if (k === "style") { if (LM) { LBase[mapStyle()].remove(); st.mapStyle = mapStyle() === "off" ? "det" : "off"; save(); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } } else if (k === "labels") mapLabels = mapLabels ? 0 : 1; else mapF[k] = mapF[k] ? 0 : 1; mfSave(); renderMap(); return; }
   const mj = e.target.closest("[data-mj]"); if (mj && LM) { const j = JUMPS.find(x => x[0] === mj.dataset.mj); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); return; }
   const plc = e.target.closest("[data-plc]"); if (plc && LM) { const p = GPL[+plc.dataset.plc]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(+plc.dataset.plc); return; }
   const mvp = e.target.closest("[data-mvpin]"); if (mvp && LM) { moveId = mvp.dataset.mvpin; $("#pinSheet").hidden = true; $("#lmap").classList.add("mving"); toast("Tap the map where it really is"); return; }
