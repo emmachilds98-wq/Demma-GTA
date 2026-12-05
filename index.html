@@ -1435,6 +1435,20 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 .mfold{display:none}.mfold .b{background:rgba(127,127,127,.25);border-radius:10px;padding:1px 7px;font-size:12px}.mcl.sm{width:30px;height:30px;border-width:3px;font-size:12px}.pgl{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:50vh;overflow-y:auto}
 @media(max-width:600px){.lfwrap .mfold{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}.lfwrap.fold #mapT{display:none}.lfwrap .mtop{gap:5px}.lfwrap .chips button{height:32px;padding:0 10px;font-size:13px}.chips.mf.mt .mtg{height:30px;font-size:13px}.lfwrap .mq input{height:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* lean layout on phones (Dec 2026): less padding, smaller banners; html:not(#z) beats the theme rules */
+@media(max-width:600px){
+html:not(#z) .nowban{height:92px}
+.nowhd{margin-bottom:6px}.segs{margin-bottom:8px}
+html:not(#z) .hero2{padding:12px;gap:5px;border-radius:16px;margin-bottom:10px}
+html:not(#z) .hero2 .ht{font-size:28px}
+html:not(#z) .hero2 .hbtn button{min-height:38px;font-size:14px}
+.tiles{gap:6px}.tile{min-height:48px;padding:6px 4px}.tile b{font-size:18px}.tile span{font-size:12px}
+.ph{height:88px;margin:4px 0 6px}.ph .ov{left:8px;right:8px;bottom:8px;padding:5px 10px}html:not(#z) .ph .ov h2{font-size:17px}
+.find{margin:8px 0}.find summary{min-height:40px;font-size:15px}
+.cgn{margin:0 0 4px;font-size:13px}
+p.note{font-size:13px;margin:6px 0}
+.empty{padding:12px 0;font-size:14px}.gc>.empty{padding:10px}.wa .pcard,.wa>svg{height:58px!important}.welc h2{margin:14px 0 6px}html:not(#z) .ph .ov small:first-child{display:none}
+}
 </style>
 </head>
 <body>
@@ -1482,8 +1496,8 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 
   <section class="view" id="v-missions" data-name="Missions">
     <h1>Missions</h1>
-    <p class="lead">In play order. Tap a row for tips; tick it when done.</p>
-    <details class="find" id="findBox"><summary>Can't find a mission or side quest?</summary>
+    <p class="lead">In play order. Tap for tips.</p>
+    <details class="find" id="findBox"><summary>Can't find a mission?</summary>
       <div class="lg">
         <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#e8414a"/><text x="15" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1b2b" font-family="Archivo,sans-serif">M</text></svg><span><b>Story mission:</b> pink icon, dark letter. The only ones that move the story.</span>
         <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#1c1b2b"/><text x="15" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#ff7a9c" font-family="Archivo,sans-serif">O</text></svg><span><b>Optional mission:</b> dark icon, pink letter.</span>
@@ -1505,7 +1519,7 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 
   <section class="view" id="v-collect" data-name="Collect">
     <h1>Collect</h1>
-    <p class="lead">Things to pick up, buy or unlock. Tap a row for where it is, pictures and steps.</p>
+    <p class="lead">Pick up, buy or unlock. Tap for where.</p>
     <div class="chips" id="colTabs" aria-label="Show"></div>
     <div class="ctools" id="colTools"><span>Tools</span></div>
     <div id="colList"></div>
@@ -1521,7 +1535,7 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
     <div class="chips" id="subTabs"><button data-sub="home" class="suball">All</button><button data-sub="photos">Photos</button><button data-sub="looks">Looks</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
     <div class="sub" id="sub-home"><h2 class="mth">Playing</h2><div class="mtiles"><button type="button" class="mtile" data-sub="money"><b>Money</b><small>Savings goals and big payouts</small></button><button type="button" class="mtile" data-sub="play"><b>Activities</b><small>Hobbies, stats and pay-outs</small></button><button type="button" class="mtile" data-sub="crime"><b>Robbery</b><small>What to rob, losing the police</small></button><button type="button" class="mtile" data-sub="looks"><b>Looks</b><small>Hair, clothes, tattoos</small></button><button type="button" class="mtile" data-sub="photos"><b>Photos</b><small>Official shots, your own</small></button></div><h2 class="mth">Checklists and lookups</h2><div class="mtiles"><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>80 challenges, 70 for 100%</small></button><button type="button" class="mtile" data-sub="trophies"><b>Trophies</b><small>Side trophies to tick off</small></button><button type="button" class="mtile" data-sub="radio"><b>Radio</b><small>Stations, hosts, hidden two</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Buttons and hidden moves</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="cheats"><b>Cheats</b><small>After the story</small></button><button type="button" class="mtile" data-sub="wiki"><b>Wiki</b><small>GTA 6 Wiki pictures</small></button></div><h2 class="mth">This app</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div></div>
     <div class="sub" id="sub-photos">
-      <p class="lead">Official Rockstar shots of every region, the cast and the edition extras, plus a checklist for your own shots of guns, cars, salons and shops.</p>
+      <p class="lead">Official shots, plus your own.</p>
       <div class="chips" id="galTabs"></div>
       <div id="galList"></div>
     </div>
@@ -1544,10 +1558,10 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
       <p class="note" style="font-size:13px">The drawings are this guide's own sketches, made from each look's name. Real in-game pictures replace them as they're added.</p>
     </div>
     <div class="sub" id="sub-money">    
-    <p class="lead">Family Savings must reach $2,000,000 for the best ending. Cars to Moses now, jewellery and supercars in Chapter 3, bank vaults at the end of Chapter 4.</p>
+    <p class="lead">In Family Savings, for the best ending.</p>
     <h2>Family Savings goals</h2>
     <div class="tiers" id="tiers"></div>
-    <p class="note">Savings can never be withdrawn, but can't be lost. Each goal raises your checking limit; Chapter 4's opening unlocks a $2,000,000 account limit.</p>
+    <p class="note">Can't be withdrawn or lost. Each goal raises your checking limit.</p>
     <h2 id="bigH">Big payouts and big bills</h2>
     <div id="bigList"></div>
     <h2 id="earnH">Best earners</h2>
@@ -1556,27 +1570,27 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
     <div id="mnRules"></div>
       </div>
     <div class="sub" id="sub-play">
-      <p class="lead">Hobbies that build stats, pay out or count for trophies. Find ones you've discovered under D-pad Right, then Activities; stunt and base jumps sit under Exploration.</p>
+      <p class="lead">In game: D-pad Right → Activities.</p>
       <div id="playList"></div>
     </div>
     <div class="sub" id="sub-wiki">
-      <p class="lead">Pictures and guides from GTA 6 Wiki. Tap a picture to see it big, or Read for the full guide on their site. Anything from chapters you haven't reached stays hidden.</p>
+      <p class="lead">Pictures and guides from GTA 6 Wiki.</p>
       <input id="wkQ" class="wkq" type="search" placeholder="Search the wiki" aria-label="Search the wiki">
       <div class="chips" id="wkF"></div>
       <div id="wkList"></div>
     </div>
     <div class="sub" id="sub-radio">
-      <p class="lead">20 music stations, 2 talk stations and 2 hidden ones. Tap a station to see who hosts it. Tick the ones you've found: the hidden two count towards 100%.</p>
-      <div class="card"><div class="ghd"><span><b id="radN"></b></span><small>Hosts' in-game DJ names in brackets</small></div></div>
+      <p class="lead">Tick what you find. The 2 hidden ones count for 100%.</p>
+      <div class="card"><div class="ghd"><span><b id="radN"></b></span></div></div>
       <div id="radList"></div>
       <p class="note" style="font-size:13px">Station list and hosts gathered from launch coverage. Rockstar hasn't published full tracklists.</p>
     </div>
     <div class="sub" id="sub-crime">
-      <p class="lead">Free-roam robberies, who buys the loot, and how to shake the police without killing anyone. "Take both" means bring your partner: they carry the second bag and can split off with the loot if police close in.</p>
+      <p class="lead">"Take both": your partner carries the second bag.</p>
       <h2>What you can rob</h2>
       <div class="gc" id="robList"></div><div id="robLater"></div>
       <h2>Gang operations <span class="ct" id="goN"></span></h2>
-      <p class="note">The 39 hideouts the map calls Illegal Operations. One counts once you take every key valuable (hover its map icon to see how many). Safe codes stay the same in every game unless noted. One from each gang earns Pest Control. Ticking these also moves the 100% counter.</p>
+      <p class="note">Illegal Operations on the map. Done once you take every key valuable; one per gang earns Pest Control.</p>
       <div id="goList"></div>
       <h2>How to do it cleanly</h2>
       <div id="howList"></div>
@@ -1589,7 +1603,7 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
       <div class="gc" id="heatList"></div>
     </div>
     <div class="sub" id="sub-chal">
-      <p class="lead">80 challenges, all open from the start (Progress, then Challenges). 50 earn One Last Thing; 70 count for 100%. Rewards are vehicle cheats that only work after the story.</p>
+      <p class="lead">All open now. 70 count for 100%.</p>
       <div class="card"><div class="ghd"><span><span class="cnt" id="chN">0</span> <b>of 70 for 100%</b></span><small>"Easy now" ones first</small></div><div class="prgbar"><i id="chBar"></i></div></div>
       <div id="chalList"></div>
       <h2>100% checklist <span class="ct" id="hcN"></span></h2>
@@ -1597,17 +1611,17 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
       <div id="hcList"></div>
     </div>
     <div class="sub" id="sub-cheats">
-      <p class="lead">61 cheats. <b>None work until you finish the story</b>, and each also has its own unlock (below). Many unlocks are challenges you can do now, so the counts here fill in from your Challenges ticks.</p>
-      <div class="card chhow"><b>How to enter one</b><p>Bring up the phone (D-pad Up), hold L1 + R1 (LB + RB on Xbox), then press the D-pad code. A code for a cheat you haven't unlocked does nothing.</p><p><b>Save first.</b> Any cheat, even a screen filter, turns off saving and trophies until you reload a save. Nothing you get in that session carries over.</p></div>
-      <div class="card"><div class="ghd"><span><b id="cheatN"></b></span><small>Tick the others as you earn them</small></div></div>
+      <p class="lead"><b>None work until you finish the story</b>, and each needs its own unlock.</p>
+      <div class="card chhow"><b>How to enter one</b><p>Bring up the phone (D-pad Up), hold L1 + R1 (LB + RB on Xbox), then press the D-pad code. </p><p><b>Save first:</b> any cheat turns off saving and trophies until you reload.</p></div>
+      <div class="card"><div class="ghd"><span><b id="cheatN"></b></span></div></div>
       <div id="cheatList"></div>
     </div>
     <div class="sub" id="sub-avoid">
-    <p class="lead">These cost you the best ending, money or your save, and most can't be undone. Each has the better path.</p>
+    <p class="lead">Mostly can't be undone.</p>
     <div id="avoidList"></div>
       </div>
     <div class="sub" id="sub-look">
-      <p class="lead">Change how the app looks. Saved on this device.</p>
+      <p class="lead">Saved on this device.</p>
       <div id="lookBox"></div>
       <div class="row"><button class="btn ghost" id="lookReset">Back to default look</button></div>
       <details class="find" id="myph" open><summary>Your photos</summary>
@@ -1631,7 +1645,7 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
       </details>
     </div>
     <div class="sub" id="sub-secrets">
-      <p class="lead">Hidden quests, bunkers, the clones trail and other mysteries.</p>
+      
       <h2 style="margin:4px 0 6px">Permanent boosts</h2>
       <div class="tiles t3b" id="boostTiles"></div>
       <div id="secList"></div>
@@ -1640,25 +1654,25 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
       <div id="encList"></div>
     </div>
     <div class="sub" id="sub-codes">
-      <p class="lead">Safe, door and computer codes, by the chapter you can first use them. Some are player-reported and may differ in your game.</p>
+      <p class="lead">Some are player-reported.</p>
       <div id="codeList"></div>
     </div>
     <div class="sub" id="sub-trophies">
-      <p class="lead">Side trophies only; story ones unlock by themselves. Tick them off as they pop.</p>
+      <p class="lead">Side trophies only.</p>
       <h2>Strangers &amp; Freaks trophy</h2>
       <div class="card"><div class="ghd"><span><span class="cnt" id="sfN">0</span> <b>of 8 strands done</b></span><small>Finish any 8 of these 10</small></div><div class="prgbar"><i id="sfBar"></i></div><div id="sfList"></div></div>
       <h2 id="trH">Other trophies</h2>
       <div id="trList"></div>
     </div>
     <div class="sub" id="sub-tips">
-      <p class="lead">Every button, plus the moves the game never explains. Default layout; pick your controller.</p>
+      <p class="lead">Default layout.</p>
       <div class="tipbar"><div class="seg2" id="padSw" role="group" aria-label="Controller"><button data-pad="ps">PlayStation</button><button data-pad="xb">Xbox</button></div><input id="tipQ" type="search" placeholder="Search: sprint, cover, radio…" aria-label="Search controls and tips"></div>
       <div class="chips tipf" id="tipF" role="group" aria-label="Show"><button data-tf="all">Everything</button><button data-tf="n">New in GTA 6</button><button data-tf="h">Hidden moves</button></div>
       <div id="tipList"></div>
     </div>
     <div class="sub" id="sub-backup">
       <p class="lead"><button class="btn ghost" id="wOpen" type="button">Change where I am in the story</button></p>
-      <p class="lead">Your ticks and tracker live only in this browser. Copy a backup code and keep it somewhere safe, such as your notes app.</p>
+      <p class="lead">Ticks live only in this browser. Keep a code somewhere safe.</p>
       <h2>Back up</h2>
       <div class="row"><button class="btn" id="bkMake">Make backup code</button><button class="btn ghost" id="bkCopy">Copy code</button></div>
       <textarea id="bkOut" readonly aria-label="Backup code"></textarea>
@@ -1693,7 +1707,7 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
   </section>
 
   <footer>
-    <p>Unofficial fan guide, checked 2 December 2026. The game launched 19 November 2026, so payouts, codes and mission order are player-reported and can vary. Ticks are saved on this device only.</p>
+    <p>Unofficial fan guide, checked 2 Dec 2026. Payouts and codes are player-reported. Ticks stay on this device.</p>
     <details><summary>Sources</summary><ul>
       <li><a href="https://www.powerpyx.com/?p=367985">PowerPyx: full walkthrough, all missions</a></li>
       <li><a href="https://www.powerpyx.com/?p=374431">PowerPyx: Strangers &amp; Freaks</a></li>
@@ -2081,7 +2095,7 @@ const goSync = () => { const n = GOPS.filter(g => st.done["go" + g[0]]).length; 
 const renderCrime = () => {
   const f = F(), ok = k => f === "all" || k <= f;
   $("#robList").innerHTML = ROB.filter(r => ok(r[1])).map(robRow).join("");
-  $("#robLater").innerHTML = f !== "all" && ROB.some(r => r[1] > f) ? `<p class="note">${ROB.filter(r => r[1] > f).length} bigger types open later. Pick a later chapter to see them.</p>` : "";
+  $("#robLater").innerHTML = f !== "all" && ROB.some(r => r[1] > f) ? `<p class="note">${ROB.filter(r => r[1] > f).length} bigger types open later.</p>` : "";
   renderGops();
   $("#fenceList").innerHTML = FENCE.filter(r => f === "all" || (r[2] <= f && !(r[2] === 1 && f > 1))).map(fenceRow).join("") + '<div class="it tip"><div class="nm">Let your partner sell</div><p>Put the bag in your personal car boot, hold D-pad Right and choose to fence it. Less money, but you keep playing. Pay \'n\' Spray buys tracked cars from Chapter 3.</p></div>';
 };
@@ -2167,11 +2181,11 @@ const renderCollect = () => {
   if (f === "all") {
     [1,2,3,4,5].forEach(k => { html += cgrp(k === st.ch ? "r" : "t", cn(k), items.filter(c => c[4] === k)); });
   } else {
-    html += cgrp("r", `Gone after ${ENDS[f] ? ENDS[f].m : "Chapter " + f}`, items.filter(c => c[5] === f && c[4] <= f), "Get these before the chapter ends, or they're lost.");
+    html += cgrp("r", `Gone after ${ENDS[f] ? ENDS[f].m : "Chapter " + f}`, items.filter(c => c[5] === f && c[4] <= f), "Lost when the chapter ends.");
     cOpt.newCh = f;
-    html += cgrp("t", `New in Chapter ${f}`, items.filter(c => c[4] === f && c[5] !== f), "Open from now on. No rush unless a row says otherwise.");
+    html += cgrp("t", `New in Chapter ${f}`, items.filter(c => c[4] === f && c[5] !== f), "");
     cOpt.newCh = 0;
-    html += cgrp("y", "Still available from earlier", items.filter(c => c[4] < f && c[5] === 0), "Opened in an earlier chapter and still there.");
+    html += cgrp("y", "Still available from earlier", items.filter(c => c[4] < f && c[5] === 0), "");
     const later = items.filter(c => c[4] > f).length;
     if (later) html += `<p class="note">${later} more unlock in later chapters. Pick a later chapter or All to see them.</p>`;
   }
@@ -2187,7 +2201,7 @@ const renderMoney = () => {
   $("#bigList").innerHTML = big.map(b => `<div class="it mn"><div class="row1"><b>${b.n}</b><span class="pay"${b.v.startsWith("-") ? ' style="color:var(--coral)"' : ""}>${b.v}</span></div><div class="bds"><span class="bd c">Ch ${b.ch}</span></div></div>`).join("") || '<p class="empty">No big one-off payouts or bills in this chapter.</p>';
   const earn = EARN.filter(e => f === "all" || e[0] <= f);
   $("#earnH").textContent = f === "all" ? "Best earners" : `Earners open in Chapter ${f}`;
-  $("#mnList").innerHTML = earn.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join("") || '<p class="empty">Nothing worth farming yet: Chapter 1 cash is wiped at its end.</p>';
+  $("#mnList").innerHTML = earn.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join("") || '<p class="empty">Nothing worth farming yet.</p>';
 };
 const renderAvoid = () => {
   const f = F();
@@ -2792,11 +2806,13 @@ const renderNow = nx => {
   $("#dueBox").innerHTML = due.map(cCard).join("") || '<p class="empty">Nothing time-sensitive left in this chapter.</p>';
   const ue = COL.filter(c => c[7] && !st.done[c[0]] && c[4] <= ch && c[5] !== ch).sort((a, b) => (a[5] || 9) - (b[5] || 9)), ueL = COL.filter(c => c[7] && !st.done[c[0]] && c[4] > ch).length, ueDue = due.filter(c => c[7]).length;
   $("#ueH").innerHTML = `Ultimate Edition extras <span class="ct">${ue.length}</span>`;
-  $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (ue.map(cCard).join("") || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more open in later chapters. They'll appear here when they unlock.</p>` : "");
+  $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (ue.map(cCard).join("") || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more in later chapters.</p>` : "");
   renderPrep(ch);
   const near = ACT.filter(a => a[5] === ch && !st.done[a[0]]);
   $("#nearH").innerHTML = `Things to do near you <span class="ct">${near.length}</span>`;
   $("#nearBox").innerHTML = capList(near.map(actCard), "near") || '<p class="empty">You\'ve done everything nearby.</p>';
+  /* hide empty sections on Now (lean layout) */
+  $$("#v-now .gc").forEach(g => { const e = g.children.length === 1 && g.firstElementChild.matches("p.empty"); g.style.display = e ? "none" : ""; const h = g.previousElementSibling; if (h && h.classList.contains("gh")) h.style.display = e ? "none" : ""; });
   $$("#v-now input[data-id]").forEach(i => { i.checked = !!st.done[i.dataset.id]; const c = i.closest(".it"); if (c) c.classList.toggle("done", i.checked); });
 };
 /* long lists on Now show the first few; the rest sit behind "Show all" (remembered until reload) */
@@ -3013,13 +3029,13 @@ const wDraw = () => {
     : `<div class="wstory"><img src="${oimg(CHPH[ch] || "vc08")}" alt=""><div class="wsi"><span class="wk">Chapter ${ch} · ${CHN[ch] || ""}</span>${nx ? `<small>Next story mission</small><h2>${wEsc(nx.n)}</h2>${who ? `<p>Play as ${who}</p>` : ""}` : `<h2>Story finished</h2>`}<div class="wacts"><button class="btn" type="button" data-wnav="now">Carry on</button>${nx ? `<button class="btn ghost" type="button" data-wjump="${nx.id}">Mission details</button>` : ""}</div><span class="wprog">${done} of ${mains.length} story missions done</span></div></div>`;
   el.innerHTML = `<div class="win"><div class="wtop"><span class="kick">GTA VI guide</span>${first ? "" : `<button class="wx" type="button" data-wclose="1" aria-label="Close the home screen">×</button>`}</div><h1 id="wH">${first ? "Welcome to Leonida" : "Home"}</h1>
   ${story}
-  <h2>Areas</h2><p class="lead">Jump to a part of the map. The count is what's open to you there that you haven't done yet.</p>
+  <h2>Areas</h2><p class="lead">Open and not done yet.</p>
   <div class="wareas">${regs.map(j => `<button type="button" class="wa${j[0] === base ? " base" : ""}" data-warea="${j[0]}">${RPH[j[0]] ? `<img class="pcard" src="${thumb(oimg(RPH[j[0]]))}" alt="" loading="lazy">` : postcard(j[0]).replace("<svg", '<svg preserveAspectRatio="xMidYMid slice"')}<span class="wat"><b>${j[1]}</b>${WSUB[j[0]] ? `<small>${WSUB[j[0]]}</small>` : ""}${j[0] === base ? `<span class="wbase">You're based here</span>` : ""}${cnt(rc[j[0]])}</span></button>`).join("")}<button type="button" class="wa all" data-warea="all"><span class="wat"><b>Whole map</b><small>All of Leonida</small>${cnt(rc.all)}</span></button></div>
   <h2>Go to</h2><div class="wgo2">${WGO.map(g => `<button type="button" data-wnav="${g[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${WICO[g[0]]}</svg>${g[1]}</button>`).join("")}</div>
-  <div class="wwhere" id="wWhere"><h2>Where are you in the story?</h2><p class="lead">Change this when you move on. Everything before the mission you pick gets ticked.</p>
+  <div class="wwhere" id="wWhere"><h2>Where are you in the story?</h2><p class="lead">Earlier missions get ticked.</p>
   <h3>Your chapter</h3><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
-  ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><p class="lead">The one you haven't done yet.</p><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
-  <h3 id="wStyle">How do you want to play?</h3><p class="lead">This only steers the guide. Nothing is hidden: mission cards with a choice list every option, and the one that fits your style is highlighted. Change it here or on any choice, any time.</p><div class="wgrid wps3">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="${st.style === k ? "on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}<small>${PSTYLE[k][1]}</small></button>`).join("")}</div>${st.style === "e" ? `<p class="wps">The best ending needs a clean Criminal Profile, so cards still say which options cost it.</p>` : ""}<p class="note">Free roam counts too: Jason and Lucia each have a Criminal Profile. Robberies where nobody gets killed keep it clean; killing civilians and police drags it down.</p>
+  ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
+  <h3 id="wStyle">How do you want to play?</h3><p class="lead">Highlights the matching choice. Nothing is hidden.</p><div class="wgrid wps3">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="${st.style === k ? "on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}<small>${PSTYLE[k][1]}</small></button>`).join("")}</div>${st.style === "e" ? `<p class="wps">The best ending needs a clean Criminal Profile, so cards still say which options cost it.</p>` : ""}<p class="note">Free roam counts too: Jason and Lucia each have a Criminal Profile. Robberies where nobody gets killed keep it clean; killing civilians and police drags it down.</p>
   ${first || wPick ? `<div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${!wSel ? "Pick where you are" : !first && nx && wSel === nx.id ? "Keep this and show what's next" : "Save and show what's next"}</button></div>` : ""}
   <h3>Your controller</h3><div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
   <details><summary>Moving from another device?</summary><p>On the old one, make a code in More → Backup, then paste it here.</p><textarea id="wCode" aria-label="Backup code"></textarea><button class="btn ghost" id="wLoad" type="button">Restore</button> <span class="msg" id="wMsg"></span></details></div></div>`;
