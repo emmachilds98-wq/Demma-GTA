@@ -62,7 +62,7 @@ const srv = http.createServer((q, r) => {
   bd = await badge(); t(bd.on && bd.n === 1, "ATMs: badge survives reload", JSON.stringify(bd));
   // Show all -> counts agree
   await mf("open"); await mf("allon");
-  const sum = await p.evaluate(() => [...document.querySelectorAll('#mapFS .mfr[data-mf]')].filter(r => /^(sec|enc|act|col|shop|car|style|gop)$/.test(r.dataset.mf)).reduce((a, r) => a + +(r.querySelector("em") || {}).textContent || 0, 0));
+  const sum = await p.evaluate(() => [...document.querySelectorAll('#mapFS .mfr[data-mf]')].filter(r => /^(sec|enc|act|col|gar|shop|car|style|gop)$/.test(r.dataset.mf)).reduce((a, r) => a + +(r.querySelector("em") || {}).textContent || 0, 0));
   const shown = await pins(); t(sum === shown && shown > 0, "Show all: category counts add up to the pins shown", `${sum} vs ${shown}`);
   t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="allon"]').classList.contains("on")), "Show all: button selected");
   // one category, Clear all, Defaults
@@ -70,7 +70,7 @@ const srv = http.createServer((q, r) => {
   await mf("shop"); const shops = await pins(); t(shops > 0, "Clear all then Gun shops: shop pins show", shops);
   await mf("reset"); bd = await badge(); t(!bd.on && bd.n === 0, "Defaults after all that: badge clear", JSON.stringify(bd));
   // every switch flips the badge and back
-  for (const k of ["sec", "enc", "act", "col", "shop", "car", "style", "gop", "atm", "due", "ue", "done", "who:J", "reg:VC"]) {
+  for (const k of ["sec", "enc", "act", "col", "gar", "shop", "car", "style", "gop", "atm", "due", "ue", "done", "who:J", "reg:VC"]) {
     if (!(await p.evaluate(k => !!document.querySelector(`#mapFS [data-mf="${k}"]`), k))) { fails.push(`switch ${k} missing`); continue; }
     await mf(k); const a = await badge(); await mf(k.includes(":") ? k.split(":")[0] + ":all" : k); const z = await badge();
     t(a.n === 1 && z.n === 0, `switch ${k}: badge 1 then 0`, `${a.n} then ${z.n}`); }
