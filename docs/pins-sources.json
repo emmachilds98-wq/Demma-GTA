@@ -688,5 +688,17 @@
   "how": "landmark",
   "err_m": 7,
   "date": "2026-12-05"
+ },
+ "ks39": {
+  "src": "gtadb landmark L335 (unnamed #clothes, Route 1, Key Lento), the only unnamed clothes shop in Key Lento; Open GTA 6 Map's Leroy's is 6 m away",
+  "how": "landmark",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "e5": {
+  "src": "gtadb landmark L3425 (Frampton Islands), 1 m",
+  "how": "landmark",
+  "err_m": 1,
+  "date": "2026-12-05"
  }
 }
