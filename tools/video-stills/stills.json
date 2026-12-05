@@ -916,6 +916,30 @@
    "channel": "https://www.youtube.com/@OSgaming9134",
    "title": "GTA 6 How to do the Alien Eggs Dream Puzzle.",
    "licence_checked": "2026-12-05"
+  },
+  "57Leb4aFKDw": {
+   "creator": "Canal Jogado",
+   "channel": "https://www.youtube.com/@CanalJogado",
+   "title": "GTA 6 | Dexter Easter Egg",
+   "licence_checked": "2026-12-05"
+  },
+  "RhsyW2WYAfI": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Find The TALKING PARROT In GTA 6 (+ FREE CASH)",
+   "licence_checked": "2026-12-05"
+  },
+  "vEIIWqY6EFw": {
+   "creator": "Igor Pereira",
+   "channel": "https://www.youtube.com/@igorpereira7365",
+   "title": "GTA 6 - Visit the Fountain of Youth in Capri in the middle of the night.",
+   "licence_checked": "2026-12-05"
+  },
+  "ENugfF3P2P4": {
+   "creator": "Nikhil Malankar",
+   "channel": "https://www.youtube.com/@nikmlnkr",
+   "title": "Jason Has a Snake? GTA 6 Terrarium Up Close",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5940,6 +5964,66 @@
    "video": "47lagDlK5ZU",
    "t": 94,
    "caption": "The dream ship eggs lit up gold"
+  },
+  {
+   "item": "e96",
+   "video": "57Leb4aFKDw",
+   "t": 21,
+   "caption": "The garage door under the stilt house, open"
+  },
+  {
+   "item": "e96",
+   "video": "57Leb4aFKDw",
+   "t": 63,
+   "caption": "Inside: the tool wall and the work table"
+  },
+  {
+   "item": "e96",
+   "video": "57Leb4aFKDw",
+   "t": 111,
+   "caption": "Map: where the house is"
+  },
+  {
+   "item": "e23",
+   "video": "RhsyW2WYAfI",
+   "t": 3,
+   "caption": "Map: where the parrot's yard is"
+  },
+  {
+   "item": "e23",
+   "video": "RhsyW2WYAfI",
+   "t": 51,
+   "caption": "The Red Snapper sign on the way in"
+  },
+  {
+   "item": "e23",
+   "video": "RhsyW2WYAfI",
+   "t": 67,
+   "caption": "The Private Property gate to the yard"
+  },
+  {
+   "item": "e89",
+   "video": "vEIIWqY6EFw",
+   "t": 12,
+   "caption": "The open lid at night, energy drinks by the pipe"
+  },
+  {
+   "item": "e89",
+   "video": "vEIIWqY6EFw",
+   "t": 15,
+   "caption": "The fountain box in Capri at night"
+  },
+  {
+   "item": "e97",
+   "video": "ENugfF3P2P4",
+   "t": 28,
+   "caption": "The terrarium in Jason's place"
+  },
+  {
+   "item": "e97",
+   "video": "ENugfF3P2P4",
+   "t": 43,
+   "caption": "Dolores up close in the terrarium"
   }
  ]
 }
