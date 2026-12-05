@@ -26,7 +26,8 @@ A count on an in-game map (one gun icon in Watson Bay) beats a list that says th
 A pin goes in `GMAN` as `[x, y]` (exact) only if one of these holds:
 - **gtadb landmark** with the same name (or the same building, checked on the tiles);
 - **Overlay of an in-game or wiki map**, calibrated on **two landmarks we're sure of**, with each landmark landing within about **50 m** of its gtadb position. If a calibration is worse (the Kelly County map came out about 1.4 km off), don't use it;
-- **A still or Emma's game** showing the spot clearly enough to place it on the tiles.
+- **A still or Emma's game** showing the spot clearly enough to place it on the tiles;
+- **Two independent maps agree within about 50 m** (added 5 Dec 2026): Open GTA 6 Map and the GTA VI Field Guide map (gtafieldguide.com, whose spots come from GTABase; facts only, nothing copied). The Field Guide's point spots matched 44 named gtadb landmarks with a median of 8 m and 90% within 26 m (its `rough` pins, drawn with a dashed ring there, only name an area: don't use them). Its map is in percent: game x = 129.58·x% − 10161.5, game y = 10016.5 − 180.22·y% (fitted on those 44).
 
 Otherwise it stays `[x, y, r]` (dashed). Areas with no fixed spot stay in `GRAND`.
 
@@ -34,7 +35,7 @@ Record each new exact pin in `docs/pins-sources.json`:
 ```json
 "n2": {"src": "GTA 6 Wiki gun shop map, Mariana", "how": "overlay", "err_m": 30, "date": "2026-12-04"}
 ```
-`how` is `landmark`, `overlay` or `still`; `err_m` is the worst landmark error for overlays. Dashed pins need no row. On 4 Dec 2026 the tidy thread filled every exact pin that sits on a same-named gtadb landmark; the 19 left have no recorded source, and `check_accuracy.js` lists them as info. Recheck them before trusting them as exact, then add a row or make them dashed.
+`how` is `landmark`, `overlay`, `still`, `twosrc` (two maps agree) or `fanmap` (Open GTA 6 Map shop spot alone, solid by Emma's choice); `err_m` is the worst landmark error for overlays. Dashed pins need no row. On 4 Dec 2026 the tidy thread filled every exact pin that sits on a same-named gtadb landmark; the 19 left have no recorded source, and `check_accuracy.js` lists them as info. Recheck them before trusting them as exact, then add a row or make them dashed.
 
 ## 5. Checks before every go-live
 Run `node tools/check_accuracy.js` (needs Playwright: preinstalled in cloud sessions, `npm i playwright` on Emma's PC). It changes nothing and exits 1 if something needs a look:

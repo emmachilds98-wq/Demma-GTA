@@ -186,10 +186,10 @@
   "date": "2026-12-04"
  },
  "p1": {
-  "src": "GTA 6 Wiki garage map (Kelly County), Mitchel Auto Center (selected marker); lined up with the Kelly gun map (land/water match 0.98)",
-  "how": "overlay",
-  "err_m": 15,
-  "date": "2026-12-04"
+  "src": "Open GTA 6 Map (CC BY 4.0) [-5446,3597] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-5451,3592] agree (7 m); the wiki-overlay pin was 63 m north",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-05"
  },
  "p2": {
   "src": "GTA 6 Wiki garage map (Kelly County), Persistence Road Garage; lined up with the Kelly gun map (land/water match 0.98)",
@@ -210,7 +210,7 @@
   "date": "2026-12-04"
  },
  "ps15": {
-  "src": "gtadb landmark \"?, Port Gellhorn\" (#pay'n'spray); the other Port Gellhorn #pay'n'spray tag (Watkins Auto Parts) sits on Moses' repair shop (f4)",
+  "src": "gtadb landmark \"?, Port Gellhorn\" (#pay'n'spray); the other Port Gellhorn #pay'n'spray tag (Watkins Auto Parts) sits on Moses' repair shop (f4); GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) within 13 m (5 Dec)",
   "how": "landmark",
   "err_m": 0,
   "date": "2026-12-04"
@@ -360,16 +360,16 @@
   "date": "2026-12-04"
  },
  "f5": {
-  "src": "gtadb landmark L910 (#fence, La Perle): the only fence gtadb tags in La Perle; Tyrone's fence is in La Perle",
+  "src": "gtadb L171 (@tyrone, La Perle); Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) Tyrone within 20 m. The old pin (L910 #fence) is La Perle Pawn Shop, another fence",
   "how": "landmark",
   "err_m": 20,
-  "date": "2026-12-04"
+  "date": "2026-12-05"
  },
  "f6": {
-  "src": "gtadb landmark L4616 (#fence, Little Cuba): the only fence gtadb tags in Little Cuba; Yasmani's fence is in Little Cuba",
+  "src": "gtadb L3131 \"Vape & Smoke Shop\" (@yasmani, Little Cuba); Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) Yasmani within 7 m. The old pin (L4616 #fence) was another fence",
   "how": "landmark",
-  "err_m": 20,
-  "date": "2026-12-04"
+  "err_m": 7,
+  "date": "2026-12-05"
  },
  "a12": {
   "src": "gtadb landmark \"Thrillbilly Mud Club, Route 32, Kelly County\" (L512); where you win the race; matched from the coordinates, 4 Dec 2026 tidy",
@@ -1008,33 +1008,33 @@
   "date": "2026-12-05"
  },
  "o5": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 4 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 4,
   "date": "2026-12-05"
  },
  "ps4": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 5 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 5,
   "date": "2026-12-05"
  },
  "ps6": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 3 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 3,
   "date": "2026-12-05"
  },
  "ps7": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 4 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 4,
   "date": "2026-12-05"
  },
  "ps8": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 5 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 5,
   "date": "2026-12-05"
  },
  "ps9": {
@@ -1044,51 +1044,51 @@
   "date": "2026-12-05"
  },
  "ps10": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 6 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 6,
   "date": "2026-12-05"
  },
  "ps11": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 5 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 5,
   "date": "2026-12-05"
  },
  "ps12": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 6 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 6,
   "date": "2026-12-05"
  },
  "ps13": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 7 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 7,
   "date": "2026-12-05"
  },
  "ps14": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 4 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 4,
   "date": "2026-12-05"
  },
  "ps17": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 6 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 6,
   "date": "2026-12-05"
  },
  "ps18": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 7 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 7,
   "date": "2026-12-05"
  },
  "ps19": {
-  "src": "Open GTA 6 Map (fbritoferreira/gta6, CC BY 4.0) shop spot; that map matched all 40 gtadb-checked shops within 20 m. Solid by Emma's choice, 5 Dec 2026",
-  "how": "fanmap",
-  "err_m": 20,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 7 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 7,
   "date": "2026-12-05"
  },
  "ps5": {
@@ -1380,9 +1380,9 @@
   "date": "2026-12-05"
  },
  "ps16": {
-  "src": "Open GTA 6 Map Pay 'n' Spray - Ambrosia (fan map, shown solid with a note like the other fan-map shops); our earlier estimate 44 m away",
-  "how": "fanmap",
-  "err_m": 44,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 7 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 7,
   "date": "2026-12-05"
  },
  "e23": {
@@ -1416,15 +1416,291 @@
   "date": "2026-12-05"
  },
  "ps1": {
-  "src": "Open GTA 6 Map Pay 'n' Spray - Southwind (fan map, solid with a note), 5 m from gtadb L5236 Strip Mall; our earlier estimate 73 m away",
-  "how": "fanmap",
-  "err_m": 73,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 7 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 7,
   "date": "2026-12-05"
  },
  "ps2": {
-  "src": "Open GTA 6 Map Pay 'n' Spray - Key Lento (fan map, solid with a note), with its office pistol 8 m away; our earlier estimate 48 m away",
-  "how": "fanmap",
-  "err_m": 48,
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only), 6 m apart (was fan map only)",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go1": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Fishing Shacks), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "go3": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Manatee Motel), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "r15": {
+  "src": "at the Manatee Motel: Open GTA 6 Map (CC BY 4.0) loose tiger event and Kingfishers Laird 350, GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) Manatee Motel, 5-13 m apart",
+  "how": "twosrc",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "p6": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Vela Rota Drive Garage), 3 m apart",
+  "how": "twosrc",
+  "err_m": 3,
+  "date": "2026-12-05"
+ },
+ "e28": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (unmarked Capri warehouse ritual), 2 m apart",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2026-12-05"
+ },
+ "r18": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (beached spy boat, Assassin Nipper .38), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "e33": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Arthur Morgan's hat), 4 m apart",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "go19": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Illegal Sneaker Trade), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "go26": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Saber Shipping Facility), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "go25": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Casa Guardia), 2 m apart",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2026-12-05"
+ },
+ "go15": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Hog Stars Garage), 9 m apart",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2026-12-05"
+ },
+ "e78": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (beached whale, Capri), 4 m apart",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "e80": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Donnie's stash, SBW hangar), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "v50": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Dom's Charger, Grayson), 9 m apart",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2026-12-05"
+ },
+ "g32": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Marabunta Grande KZ-59, Nova Auto Junkyard), 38 m apart; averaged",
+  "how": "twosrc",
+  "err_m": 38,
+  "date": "2026-12-05"
+ },
+ "g31": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Low Point Nipper .38), 13 m apart; averaged",
+  "how": "twosrc",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "g34": {
+  "src": "Open GTA 6 Map (CC BY 4.0) (the gun) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Final Chapter Shortstraw, Hog Stars Garage), 43 m apart; kept on the gun",
+  "how": "twosrc",
+  "err_m": 43,
+  "date": "2026-12-05"
+ },
+ "g19": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Black Eagle warehouse safe), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "g44": {
+  "src": "Open GTA 6 Map (CC BY 4.0) (M306 TMR) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Black Eagle Import M306 TMR), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "v14": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Chatfield Storage & Logistics), 19 m apart",
+  "how": "twosrc",
+  "err_m": 19,
+  "date": "2026-12-05"
+ },
+ "g7": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Deadringer / Money Bag), 10 m apart",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "g8": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Martha's gun, Outlaw's Cabin), 13-25 m apart",
+  "how": "twosrc",
+  "err_m": 25,
+  "date": "2026-12-05"
+ },
+ "g18": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Cargo H&L .38), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "g35": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Mercenary LMG 6), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "e18": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (giant crab outpost), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "g11": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Crabshack VF5), 5 m apart",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "g12": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (RV bunker, Conspiracist Type 9), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "e32": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Circles of Hell house), 8 m apart",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "mt3": {
+  "src": "Circles of Hell house: Open GTA 6 Map (CC BY 4.0) magazine spot and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) house, 2 m apart",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2026-12-05"
+ },
+ "g48": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Selkie Hole, Explorer's Knife), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "g49": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (The Patriarch DRX), 9 m apart",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2026-12-05"
+ },
+ "g50": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Twin's Laird 350), 10 m apart",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "g13": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-7364,-704] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-7368,-705] agree (4 m); our old pin was 620 m south",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-05"
+ },
+ "g10": {
+  "src": "GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) puts both guns at one cabin [-3570,-4077]; Open GTA 6 Map (CC BY 4.0) Cruel Huntsman's SM-69 and Skunk Ape cabin within 6 m; on gtadb L5260",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-05"
+ },
+ "g46": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-3320,9172] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-3325,9160] agree (13 m): seabed north of the Saint Attaway Islands, as gtabase and four guides say",
+  "how": "twosrc",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "e81": {
+  "src": "Open GTA 6 Map (CC BY 4.0) Belpoint Shipwreck safe and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) wreck safe code, 3 m apart; on the mt/4 tiles it is on Belpoint's lagoon shore, not offshore",
+  "how": "twosrc",
+  "err_m": 3,
+  "date": "2026-12-05"
+ },
+ "e79": {
+  "src": "Open GTA 6 Map (CC BY 4.0) Domestobot [-1733,339] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-1736,365] agree (26 m); Open GTA 6 Map (CC BY 4.0) street art \"next to Logan's Machine Shop\" 35 m away; Balsero, by Black Eagle",
+  "how": "twosrc",
+  "err_m": 26,
+  "date": "2026-12-05"
+ },
+ "g26": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-4859,5109] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-4863,5102] agree (8 m): the campsite with the carved throne in north Kelly County where the Satan fight ends",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "e17": {
+  "src": "gtadb L264 \"Radio Mast, Bluegrass\"; Open GTA 6 Map (CC BY 4.0) bird nest on the mast and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) radio tower egg within 5 m",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "e64": {
+  "src": "gtadb L264 \"Radio Mast, Bluegrass\"; Open GTA 6 Map (CC BY 4.0) bird nest on the mast and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) radio tower egg within 5 m",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "p3": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (7th Avenue Garage), 5 m apart; gtadb L1268 enterable building 16 m",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "p7": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Bonita Court Garage), 8 m apart",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "p8": {
+  "src": "Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Atlantic Court Garage), 7 m apart",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-05"
+ },
+ "f1": {
+  "src": "gtadb L4395 \"Brian's Lockup\"; Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) within 8 m",
+  "how": "landmark",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "f2": {
+  "src": "Open GTA 6 Map (CC BY 4.0) (Donnie, fence) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) (Donnie), 6 m apart",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-05"
+ },
+ "f7": {
+  "src": "gtadb L3743 (@randy, Tisha-Wocka); Open GTA 6 Map (CC BY 4.0) and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) Randy within 24 m",
+  "how": "landmark",
+  "err_m": 24,
   "date": "2026-12-05"
  }
 }
