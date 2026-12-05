@@ -18,7 +18,7 @@ Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLA
 5. "Ask me before anything that can't be undone. Otherwise just get on with it and tell me what changed at the end."
 6. GitHub only. Don't touch the artifact.
 7. Ads: "you have the same control as me to skip ads". Press YouTube's own **Skip** button when it's offered, and make sure future teams do this too. Never mute, speed up, hide or block ads.
-8. UK English. Later-chapter content stays gated by chapter.
+8. UK English. Every chapter is available and labelled; the default view focuses on her chapter (rule since 5 Dec 2026, `docs/HANDOFF.md` §1). She never takes screenshots.
 9. Sources: follow "Where content may come from" in `CLAUDE.md`. In short: CC BY videos only, never gta.wiki by tool, nothing from gta6database yet, and no images from commercial guides.
 
 ## 3. Setting up (Windows, Emma's PC)

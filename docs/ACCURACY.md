@@ -40,7 +40,8 @@ Record each new exact pin in `docs/pins-sources.json`:
 ## 5. Checks before every go-live
 Run `node tools/check_accuracy.js` (needs Playwright: preinstalled in cloud sessions, `npm i playwright` on Emma's PC). It changes nothing and exits 1 if something needs a look:
 - **Data**: duplicate ids; pins (`GMAN`, `GRAND`), pictures (`addTo`) and `stills.json` entries that point at an item that doesn't exist; exact pins with no source row (info only).
-- **Chapter gating**: opens the app on a fresh 420 px page set to Chapter 2 (`--ch N` for another), lists any map pin from a later chapter, then visits every view and More page with the default filters and flags any later-chapter item name in the visible text. It can't read pictures or the meaning of tips; still look at what you changed.
+- **Chapters** (rule since 5 Dec 2026: every chapter is available, the default view focuses on the player's chapter): opens the app on a fresh 420 px page with a save at Chapter 2 (`--ch N` for another). Default view: flags any map pin from a later chapter, and any later-chapter item name in the visible text of every view and More page that has no matching "Ch N" / "Chapter N" label next to it. Browsing: picks All on the chapter bar and checks that Missions shows Chapters 1–5, Collect, Secrets and the map show later chapters with labels, and that picking other chapters (and a reload) never changes the saved chapter, ticks, notes or own pins. It can't read pictures or the meaning of tips; still look at what you changed.
+- **Inventory**: fails if an item, pin or area id in `tools/inventory.json` disappears without a `moved` entry and a reason.
 - Console errors.
 
 Then run `node tools/smoke.js`: it opens every tab, More page, Collect group and chapter, a search, two pictures and the map at 420 px, and fails on console errors, local files that 404 and pages wider than the screen.
@@ -48,8 +49,9 @@ Then run `node tools/smoke.js`: it opens every tab, More page, Collect group and
 Fix what it flags, or say in the HANDOFF entry why it's fine.
 
 ## 6. Parallel threads
-Several threads work at once, and they all touch `index.html` and `docs/HANDOFF.md`.
+Several threads work at once; `docs/HANDOFF.md` is shared by all of them, `index.html` belongs to the UX lane.
 - `git pull --rebase` before starting each batch, not just at the start of the session. Commit small and push often, so others pull your work quickly.
-- Stay in your own lane: **Pins** own `GMAN`, `GRAND` and `pins-sources.json`; **Pictures** own `stills.json`, the `op/` packs and `data/stills.js`; **Content** owns the data rows (`M`, `SIDE`, `COL`, `SECRETS`, `ENC`, `TIPS`…). Need a change in another lane? Note it in your HANDOFF entry for that thread.
-- In `docs/HANDOFF.md`, add your own entry to the Log and only change the line in section 2 or 3 that your thread owns; never rewrite another thread's entry.
+- Stay in your own lane (`docs/HANDOFF.md` §3 has the current table): **UX and data safety** owns `index.html` and the check tools; **Map and content research** owns the data rows (`M`, `SIDE`, `COL`, `SECRETS`, `ENC`, `TIPS`…), `GMAN`, `GRAND`, `pins-sources.json` and the conflict and sweep docs; **Pictures** owns `stills.json`, the `op/` packs and `data/stills.js`. Need a change in another lane? Message that thread and note it in your Log entry.
+- Never change `M` order (mission ids are positional and hold Emma's ticks) or remove an id: old ids must keep working (`tools/inventory.json`).
+- In `docs/HANDOFF.md`, add your own entry to the Log and only change your own row of the §3 table; never rewrite another thread's entry.
 - On a rebase conflict in `index.html`, keep both sides' rows; never take a whole side blindly. Re-run `check_accuracy.js` after resolving.

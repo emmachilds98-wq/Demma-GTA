@@ -2,9 +2,9 @@
 // Usage (repo root):  node tools/check_accuracy.js [--ch 2]
 //   1. Data: duplicate ids, map pins (GMAN/GRAND) and pictures (addTo, stills.json)
 //      pointing at items that don't exist, exact pins with no row in docs/pins-sources.json.
-//   2. Chapter gating: opens the app at chapter N (default 2) on a fresh phone-sized page,
-//      visits every main view and More page with the default filters, and flags any
-//      later-chapter item name found in the visible text.
+//   2. Chapters: opens the app at chapter N (default 2) on a fresh phone-sized page. Default view: no later-chapter
+//      map pin, and any later-chapter name in the visible text must carry its "Ch N" label. Browsing: All on the
+//      chapter bar shows Chapters 1-5 with labels, on the map too, and saved progress (ch, ticks, notes, pins) never changes.
 // Loads index.html (and the data/*.js files it loads) in headless Chromium with a small hook, like tools/coverage.js.
 // Also checks data/*.js: each file loaded by index.html, cached by sw.js, and plain data that runs on its own.
 // Changes nothing. Exit code 1 if anything is flagged, so a human looks before going live.
@@ -47,8 +47,11 @@ const srv = http.createServer((q, r) => {
   const errors = [];
   p.on("pageerror", e => errors.push(String(e)));
   p.on("console", m => { if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  await p.addInitScript(ch => { if (!sessionStorage.getItem("acc")) { sessionStorage.setItem("acc", 1);
-    localStorage.setItem("leonida-guide", JSON.stringify({ done: {}, ch, fch: ch, v2: 1 })); } }, CH);
+  // a consistent save at chapter CH: every main mission before it ticked (the app sets the chapter from the next unticked main mission)
+  const mctx = require("vm").createContext({}); require("vm").runInContext(fs.readFileSync(path.join(root, "data/missions.js"), "utf8").replace(/\r\n/g, "\n") + ";this.M = M;", mctx);
+  const done0 = {}; for (let k = 1; k < CH; k++) (mctx.M[k] || []).forEach((m, i) => { done0["m" + k + "-" + i] = 1; });
+  await p.addInitScript(([ch, done]) => { if (!sessionStorage.getItem("acc")) { sessionStorage.setItem("acc", 1);
+    localStorage.setItem("leonida-guide", JSON.stringify({ done, ch, fch: ch, v2: 1 })); } }, [CH, done0]);
   await p.goto(url);
   await p.waitForFunction(() => window.__acc, null, { timeout: 15000 });
   const d = await p.evaluate(() => window.__acc());
@@ -97,21 +100,48 @@ const srv = http.createServer((q, r) => {
       for (const k of ["items", "pins", "areas"]) { const have = new Set(now[k]);
         (base[k] || []).filter(id => !have.has(id) && !(mv[id] && have.has(mv[id]))).forEach(id => out.push(`inventory: ${k.slice(0, -1)} ${id} is gone (add it to "moved" in tools/inventory.json with a reason, or restore it)`)); } } }
 
-  // 2. Chapter gating: map pins at the default filter, then visible text on every page
-  d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows at Ch ${CH}`));
+  // 2. Chapters (rule since 5 Dec 2026, 18:35 UTC): every chapter's content is reachable, but the DEFAULT view focuses on the
+  //    player's chapter and stays spoiler-aware. (a) Default view (chapter bar on the current chapter): no later-chapter pin on the
+  //    map, and a later-chapter name in the visible text needs a matching "Ch N" / "Chapter N" label next to it. (b) Browsing:
+  //    the chapter bar's All and later chapters show later content with chapter labels, and never change saved progress.
+  d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows in the default view at Ch ${CH}`));
   const later = d.items.filter(x => x[3] > CH && String(x[2]).length >= 8);
-  const earlierNames = new Set(d.items.filter(x => !(x[3] > CH)).map(x => String(x[2]).toLowerCase()));
+  const earlier = [...new Set(d.items.filter(x => !(x[3] > CH)).map(x => String(x[2]).toLowerCase()).filter(n => n.length >= 8))].sort((a, b) => b.length - a.length);
+  const earlierNames = new Set(earlier);
+  const label = (txt, i, n, ch) => { const win = txt.slice(Math.max(0, i - 90), i + n.length + 90); const m = [...win.matchAll(/\b(?:ch|chapter)\s?([1-5])\b/g)].map(x => +x[1]);
+    return m.includes(ch) ? "ok" : m.some(k => k > CH) ? "ok" : m.length ? "wrong:" + m.join("/") : "none"; };
   const pages = ["landing", "now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "look"];
   for (const pg of pages) {
     if (pg === "landing") await p.evaluate(() => { location.hash = "now"; document.querySelector("#brandBtn").click(); }); // the home screen (top bar)
     else await p.evaluate(h => { const w = document.querySelector("#welcome"); if (w && !w.hidden) w.querySelector("[data-wclose]").click(); location.hash = h; }, pg);
     await p.waitForTimeout(250);
-    const txt = (await p.evaluate(() => document.body.innerText)).toLowerCase();
+    let txt = (await p.evaluate(() => document.body.innerText)).toLowerCase();
+    for (const n of earlier) if (txt.includes(n)) txt = txt.split(n).join(" ".repeat(n.length)); // "Industrial Weed Grow" (Ch 1) isn't "Weed Grow" (Ch 2)
     for (const [arr, id, name, ch] of later) { const n = String(name).toLowerCase();
       if (earlierNames.has(n)) continue;
       const i = txt.indexOf(n); if (i < 0) continue;
-      out.push(`#${pg}: Ch ${ch} ${arr} ${id} "${name}" is visible at Ch ${CH}: …${txt.slice(Math.max(0, i - 50), i + n.length + 30).replace(/\s+/g, " ")}…`); }
+      const l = label(txt, i, n, ch); if (l === "ok") continue;
+      out.push(`#${pg}: Ch ${ch} ${arr} ${id} "${name}" shows in the default view at Ch ${CH} ${l === "none" ? "with no chapter label" : "labelled Ch " + l.slice(6)}: …${txt.slice(Math.max(0, i - 50), i + n.length + 30).replace(/\s+/g, " ")}…`); }
   }
+  // 2b. Browsing other chapters: All on the chapter bar shows every chapter, labelled, and saved progress is untouched
+  { const before = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); return JSON.stringify({ ch: s.ch, done: s.done, notes: s.notes || {}, myPins: (s.myPins || []).length ? s.myPins : [] }); });
+    const prog = () => p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); return JSON.stringify({ ch: s.ch, done: s.done, notes: s.notes || {}, myPins: (s.myPins || []).length ? s.myPins : [] }); });
+    const pick = f => p.evaluate(f => { location.hash = "missions"; const b = document.querySelector(`#chbar button[data-f="${f}"]`); if (b) b.click(); return !!b; }, f);
+    if (!(await pick("all"))) out.push("chapter bar: no All button");
+    await p.waitForTimeout(300);
+    const mt = (await p.evaluate(() => document.querySelector("#v-missions") ? document.querySelector("#v-missions").innerText : document.body.innerText)).toLowerCase();
+    for (let k = 1; k <= 5; k++) if (!new RegExp("chapter " + k + "\\b").test(mt)) out.push(`browse All: Missions has no "Chapter ${k}" heading`);
+    for (const h of ["collect", "secrets"]) { await p.evaluate(h => { location.hash = h; }, h); await p.waitForTimeout(250);
+      const t = (await p.evaluate(() => document.body.innerText)).toLowerCase();
+      if (CH < 5 && !new RegExp("\\b(?:ch|chapter)\\s?[" + (CH + 1) + "-5]\\b").test(t)) out.push(`browse All: #${h} shows no later-chapter label`); }
+    await p.evaluate(() => { location.hash = "map"; }); await p.waitForTimeout(400);
+    const all = await p.evaluate(() => window.__acc().mapPins);
+    if (CH < 5 && !all.some(m => m[2] > CH)) out.push(`browse All: the map shows no pin from after Ch ${CH}`);
+    for (const f of [5, "all"]) { await pick(f); await p.waitForTimeout(200); }
+    await p.reload(); await p.waitForFunction(() => window.__acc, null, { timeout: 15000 }); await p.waitForTimeout(300);
+    if ((await prog()) !== before) out.push(`browse: picking other chapters changed saved progress: ${before} -> ${await prog()}`);
+    if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
+    if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
   errors.forEach(e => out.push("console error: " + e));
   await b.close(); srv.close();
   const flagged = out.filter(x => !x.includes("(info)"));

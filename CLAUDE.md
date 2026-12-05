@@ -1,6 +1,6 @@
 # GTA VI guide — notes for Claude
 
-**Taking over?** Read `docs/HANDOFF.md` (the handover: Emma's rules, current state, what's left by priority, open conflicts), then `docs/TAKEOVER-PLAN.md` (setup and the stills pipeline). Older entries are in `docs/HISTORY.md`; read it only when you need a detail. The ready-made starter prompt is in `docs/NEXT-SESSION-PROMPT.md`.
+**Taking over?** Read `docs/HANDOFF.md` (the only handover: Emma's rules, current state, lanes, what's left, open conflicts), then `docs/ACCURACY.md`; `docs/TAKEOVER-PLAN.md` has the Windows setup and stills pipeline. Older handovers and Log entries are in `docs/HISTORY.md`; read it only when you need a detail. Emma never takes screenshots: don't ask. The ready-made starter prompt is in `docs/NEXT-SESSION-PROMPT.md`.
 
 **Project commands** (in `.claude/skills/`):
 - **/stills-batch**: one batch of CC BY YouTube stills, from search to live. Local desktop-app sessions only; YouTube blocks cloud sessions.
@@ -11,7 +11,7 @@ Sessions should be opened on this folder (`C:\Users\Emma\Downloads\Demma-GTA`), 
 Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (Ultimate Edition). It's a single-file web app served by GitHub Pages from this repo. Private use; not affiliated with Rockstar Games.
 
 ## What the app is for
-- Track her **chapter**; everything is gated by it, so nothing from a later chapter shows until she gets there.
+- Track her **chapter** (saved progress). Every chapter's information stays available and searchable: the default view focuses on her chapter, the chapter bar (All, 1–5) browses any other chapter without changing her progress, and anything from a later chapter carries a clear chapter label (rule since 5 Dec 2026; `docs/HANDOFF.md` §1).
 - Quests, side jobs, encounters, finds (collectibles, unique weapons and cars), secrets, codes, trophies, tips, radio.
 - Reminders for **chapter deadlines and missables**, **Ultimate Edition** items, **who to play** as, and waits.
 - Pictures that help her **find things she hasn't found yet**.
@@ -57,7 +57,7 @@ There's also an older Claude artifact copy ("GTA VI"). Since 3 Dec 2026 Emma has
 Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, `data/stills.js` and the credits paragraph. Don't hand-edit the generated parts.
 
 ## Checking a change
-Run `node tools/check_accuracy.js` (data links and chapter gating at Chapter 2) and `node tools/smoke.js` (every view at 420 px: console errors, missing files, overflow, pictures, map); both exit 1 if anything needs a look. Then serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
+Run `node tools/check_accuracy.js` (data links, inventory, and chapters: default view clean at Chapter 2, browsing other chapters labelled and never touching saved progress) and `node tools/smoke.js` (every view at 420 px: console errors, missing files, overflow, pictures, map); both exit 1 if anything needs a look. Then serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
 - no console errors;
 - the item you changed renders and its pictures open in the lightbox with the right credit;
-- nothing from a later chapter appears at Emma's current chapter.
+- in the default view at Emma's chapter, anything from a later chapter carries its chapter label; picking another chapter on the chapter bar shows it and leaves her progress alone.
