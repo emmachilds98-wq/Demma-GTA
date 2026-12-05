@@ -15,7 +15,7 @@ PC lane (the Claude desktop app on my PC; only one capture thread at a time):
 2. Special-weapon and gun pictures, Chapters 0 to 2 first (item 5 has the plan).
 3. Pins from in-game map footage, only when 1 and 2 run out of good videos.
 Cloud lanes:
-4. App usability fixes from docs/UX-TEST.md, P1 first: the Back button must stay in the app, the main search must find guns, cars, shops, salons and map places, and the More tab and the map must take me back to where I was. Add those checks to tools/smoke.js.
+4. Usability: UX-TEST P1 is live (see the "Final state" entry at the top of the HANDOFF Log). Next: links between related things wherever possible (item to its shop on the map, shop to its items), then UX-TEST P3. Merge the open docs PRs #12 and #13 first.
 5. Map clean-up (section 3 item 11: only our pins on the detailed map, upscale the poster), then UX-TEST P2 (map pin count, nearest gas station, filter chips).
 6. Special-weapon stats: settle the clashes and find second guides.
 7. Guns and cars catalogue facts (item 8), then Car stats filters and a search box in the car builder.

@@ -151,6 +151,14 @@ Open, shown as unconfirmed in the app: Shark Knife spot (`g46`), Dirt Merchants 
 
 ## Log (newest first)
 
+### Final state, 5 Dec 2026 16:15 UTC (Emma stopped all threads at 96% usage)
+- **Live**: UX-TEST P1 (Back, search, return-to-where-you-were, Collect addresses), the map filter fix (*Clothes and hair* chip swapped the map style), and salon links on look cards plus "Looks sold here" / Gun stats / Car builder on shop pins. Details in the two Log entries below.
+- **Open docs PRs to merge**: #12 (`docs/GAPS.md`, PLAN Phase 5) and #13 (`docs/HOME-PLAN.md`).
+- **Waiting on Emma**: whether she'll take salon-menu screenshots (asked, no answer yet); a weapon-wheel screenshot of the Scrapper VF5C to settle its stats.
+- **Not started**: Chapters 4 and 5 secrets sweep (row 9).
+- **Map**: make the poster map the default once it's sharp and every pin is exact (other map styles, videos and screenshots may be used to place pins).
+- **Usability left**: more links between related things wherever possible (clothes shop pins → their clothes rows, Car stats → suitable mod shops), UX-TEST P2 (map lane) and P3. If Emma reports chips still not toggling, re-run the touch test (tap each `#mapT` chip at 412 px and check its `on` class flips).
+
 ### 5 Dec 2026, 16:30 UTC: links from looks to salons and from shops to their pages (row 4 follow-up)
 Emma (16:04): "I want to make sure I can look at a hairstyle and then click the salon and bring it up on the map if I want. So I don't have to look through. Links to relevant info should be present whenever we can".
 - Every look card's salon name is now a link to that salon on the map (`data-lkmap`, with the map's "‹ Back to …" chip); "N salons" opens the look's sheet, which already had a Map button per salon. Same cards show in the main search's Looks group, so links work there too.
