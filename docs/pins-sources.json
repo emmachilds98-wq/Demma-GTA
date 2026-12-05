@@ -736,5 +736,29 @@
   "how": "still",
   "err_m": 30,
   "date": "2026-12-05"
+ },
+ "ks67": {
+  "src": "gtadb L3307 (pink enterable retail, south Port Gellhorn); YouTube still xI7twuVoVdI @45 (CC BY): the only clothes-shop icon in Port Gellhorn sits 29 m from it, registered on I-404, Route 62 and Whisler Motorsport",
+  "how": "still",
+  "err_m": 30,
+  "date": "2026-12-05"
+ },
+ "g33": {
+  "src": "gtadb L2938 The Thirsty Wolf; YouTube still eohh-4vQCOs @61 (CC BY): the bike marker registered on the Route 25 junction and the tanks, about 16 m",
+  "how": "still",
+  "err_m": 20,
+  "date": "2026-12-05"
+ },
+ "g30": {
+  "src": "gtadb L265 Sunrise RV Park; YouTube stills Jza3XbSmJIw @39 and _bM4rxLlmp8 @51 (CC BY): the icon sits on the park, registered on the airstrip, within ~10 m",
+  "how": "still",
+  "err_m": 15,
+  "date": "2026-12-05"
+ },
+ "go2": {
+  "src": "gtadb L265 Sunrise RV Park; YouTube stills Jza3XbSmJIw @39 and _bM4rxLlmp8 @51 (CC BY): the icon sits on the park, registered on the airstrip, within ~10 m",
+  "how": "still",
+  "err_m": 15,
+  "date": "2026-12-05"
  }
 }
