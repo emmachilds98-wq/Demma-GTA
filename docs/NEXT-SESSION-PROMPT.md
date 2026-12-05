@@ -1,9 +1,9 @@
 # Next-team prompt (refreshed 5 Dec 2026)
 
-Paste this into a new Claude Code session. Picture work (steps 1 and 2) needs the **Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`** on Emma's PC, because YouTube blocks cloud sessions and the stills come through the built-in browser. Steps 3 to 7 also work in a cloud session. If you split the work into parallel threads, give each thread one numbered step from section 3 of `docs/HANDOFF.md` and keep the lanes in `docs/ACCURACY.md` §6.
+Paste this into a new Claude Code session. Picture work (steps 1 and 2) needs the **Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`** on Emma's PC, because YouTube blocks cloud sessions and the stills come through the built-in browser. Steps 3 to 7 also work in a cloud session. Section 0 of `docs/HANDOFF.md` has the recommended thread breakdown (one picture-capture thread on the PC, the rest in the cloud), the picture method that works best (Creative Commons playthroughs with timestamped chapters, frames pulled off the PC with a one-command Remote Control session) and lessons. If you split the work into parallel threads, give each thread one numbered step from section 3 of `docs/HANDOFF.md` and keep the lanes in `docs/ACCURACY.md` §6.
 
 ```text
-You're taking over my GTA VI companion guide (repo emmachilds98-wq/Demma-GTA, live on GitHub Pages). Read CLAUDE.md, then docs/HANDOFF.md (rules, current state, what's left), then docs/ACCURACY.md. Use docs/HISTORY.md only to look up details.
+You're taking over my GTA VI companion guide (repo emmachilds98-wq/Demma-GTA, live on GitHub Pages). Read CLAUDE.md, then docs/HANDOFF.md (section 0 first: thread breakdown, best method, lessons; then rules, current state, what's left), then docs/ACCURACY.md. Use docs/HISTORY.md only to look up details.
 
 About me: I'm in Chapter 2 (Ultimate Edition), next mission New Look. Nothing from Chapter 3 or later may show at Chapter 2: no names, pins, pictures or hints. Shops, salons, ATMs and other non-story places always show. Quality matters more than saving tokens, but don't waste them. Spoiler-light, UK English, built for my phone.
 
