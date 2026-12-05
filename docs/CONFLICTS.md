@@ -4,6 +4,9 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-05 | '70 Vapid Ganado (`d24`) stock ratings | gta6motors and heistatlas: speed 4.7, acceleration 5.3. consolyte: 4.9 and 5.5 (road 3.6, off-road 4.5, strength 3.0 agree). | **Open**. App uses 4.7/5.3 (two sources). |
+| 2026-12-05 | Nitrous boost on the Ganado (car builder `nos`) | gta6motors: +0.3 speed, +0.3 acceleration. consolyte: +0.3 speed, +0.4 acceleration. Both: $5,000, bank account. | **Open**. App uses +0.3/+0.3, marked one guide, note gives the other reading. |
+| 2026-12-05 | Pill-shaped air filter price (`in4`) | gta6motors: $720. consolyte and heistatlas: $800. | **Open**, minor. App: $720 with a note. |
 | 2026-12-05 | Belpoint wreck safe (`e81`) code | gamerhour (with photos), a gtadb.org member (via gtaforever), tracker.gg: 731997, written behind the painting. Game Rant, TechWiser, leonidawikis: 4242. atlasgta6: GTABase gives 4242 to the Room 115 safe in Ambrosia (`g42`), not the wreck. | **Open**. Card gives both and says read the painting; Codes lists 731997. |
 | 2026-12-05 | Black Eagle warehouse codes (`g19`) | App before: safe 789987. vice.com, game8, lootmapped, gta-6-map.org, keengamer, magicgameworld, thebasedotaku, dexerto: 789987 is the office door, 031462 the safe. | **Settled** (eight sources): door 789987, safe 031462. |
 | 2026-12-05 | North Ambrosia SCOOP weapon container (`g57`) | leonidatake: orange container at the end of the small dirt track at the far north of Ambrosia. iplaygta6 (from a cuban_clapper clip): yellow container in Ambrosia's industrial yard, marked as a Robbery Opportunity. Contents roughly agree (Boomer, shotguns, revolver, rifle). | **Open**. Card gives the dirt track and mentions the yard. |

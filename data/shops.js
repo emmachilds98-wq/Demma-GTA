@@ -52,3 +52,41 @@ const STY = [["ks1","Slinger","Clothes · Casual","Southside","Vice-Dale","VC",0
 /* Shops, salons, mod shops and Pay 'n' Sprays are places, not story: Emma wants them findable at any chapter (4 Dec 2026). */
 const SHOP_CH = {KY:1, GR:1, PG:1, LX:1, AM:1, VC:1, LE:1};
 const FENCE_REG = ["KY","KY","PG","PG","VC","VC","VC"];
+/* ===== Car builder data (5 Dec 2026). Numbers were read off Jason's '70 Ganado at Coastal Auto Care by guides
+   (gta6motors.com, consolyte.gg, heistatlas.com, noobfeed.com); other cars may move differently, and prices can show 10% off.
+   VPART key: [slot, name, full price (0 = not published), speed, acceleration, road handling, off-road, sure, note]
+   sure: 2 = two guides agree, 1 = one guide, 0 = effect not published (counted as no change). ===== */
+const VSLOT = [["kit","Pro build"],["engine","Engine"],["intake","Intake"],["trans","Transmission"],["boost","Boost"],["susp","Suspension"],["exhaust","Exhaust"],["spoiler","Spoiler"]];
+const VPART = {
+ pbs:["kit","Pro build: Standard",1535,0.1,0.1,0.3,-0.3,1,"needs a bank account"],
+ pba:["kit","Pro build: Advanced",2730,0,0,0,0,0,"needs a bank account"],
+ pbe:["kit","Pro build: Elite",0,0.1,0.2,0.3,-0.3,1],
+ pbu:["kit","Pro build: Ultimate Edition",0,0.2,0.2,0,0,1,"free with the Ultimate Edition","ue"],
+ e1:["engine","Engine upgrade stage 1",900,0,0,0,0,0],
+ e2:["engine","Engine upgrade stage 2",1800,0.6,0.6,0,0,1],
+ in1:["intake","Exposed pan filter",700,0.1,0.1,0,0,1],
+ in2:["intake","Exposed air filter",750,0,0,0,0,0],
+ in3:["intake","Classic square air filter",775,0,0,0,0,0],
+ in4:["intake","Pill-shaped air filter",720,0,0,0,0,0,"another guide saw $800"],
+ t1:["trans","Transmission level 1",600,0,0,0,0,0],
+ t2:["trans","Transmission level 2",1500,0,0.2,0,0,1],
+ nos:["boost","Nitrous boost",5000,0.3,0.3,0,0,1,"needs a bank account; another guide reads +0.4 acceleration"],
+ tur:["boost","Turbocharger",0,0,0,0,0,0,"on modern cars such as the Sultan"],
+ sup:["boost","Supercharger",0,0,0,0,0,0,"on modern cars such as the Sultan"],
+ lo:["susp","Lowered suspension kit",750,0.1,0.1,0.3,-0.3,2,"best on roads"],
+ hi:["susp","Raised suspension kit",600,-0.1,-0.1,-0.4,0.2,2,"best off-road"],
+ ex:["exhaust","Side exhaust pipes",280,0.1,0.1,0,0,1],
+ sp1:["spoiler","Small spoiler",385,0,0,0,0,0,"some spoilers help handling on some cars"],
+ sp2:["spoiler","Custom wing",790,0,0,0,0,0,"some spoilers help handling on some cars"]
+};
+/* parts a guide has seen in that vehicle's own menu; other vehicles get their type's usual slots, marked as a guess */
+const VKIT = {
+ d24:{kit:["pbs","pba","pbe","pbu"], engine:["e1","e2"], intake:["in1","in2","in3","in4"], trans:["t1","t2"], boost:["nos"], susp:["lo","hi"], exhaust:["ex"], spoiler:["sp1","sp2"]},
+ d19:{engine:["e1","e2"], trans:["t1","t2"], boost:["nos","tur","sup"], susp:["lo","hi"]}
+};
+const VKIT_CLS = {car:{engine:["e1","e2"], trans:["t1","t2"], boost:["nos"], susp:["lo","hi"], spoiler:["sp1","sp2"]}, bike:{engine:["e1","e2"], trans:["t1","t2"]}};
+/* where a vehicle's own numbers differ from the Ganado's: [speed, acceleration, road, off-road] */
+const VEFF = {d19:{e2:[0.4,0.8,0,0]}};
+/* mod shops that specialise in each type (MODS ids), and per-vehicle picks where the type isn't enough */
+const VSHOPC = {super:["o4","o10","o5"], sports:["o5","o4","o10"], muscle:["o2","o9"], classic:["o1","o9","o6"], offroad:["o12","o13"], bike:["o3","o11","o14"], boat:[]};
+const VSHOPV = {d24:["o1","o13"], d19:["o5","o8"], d15:["o9","o1"], d14:["o6","o1"], d12:["o6","o2"], d13:["o6","o2"], d20:["o6","o1"], d21:["o11"], d22:["o3"]};

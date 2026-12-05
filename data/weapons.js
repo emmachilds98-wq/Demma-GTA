@@ -226,6 +226,7 @@ const VDB = [
  ["d20","Cuban Hermes","classic","Classic",0,0,0,0,0,"v8"],
  ["d21","Highwayman Sanchez","bike","Dirt bike",0,0,0,0,0,"v2"],
  ["d22","Principe Alvino V1","bike","Superbike, estimated 155 mph",0,0,0,0,0,""],
- ["d23","Shitzu Squalo","boat","Speedboat",0,0,0,0,0,"v22"]
+ ["d23","Shitzu Squalo","boat","Speedboat",0,0,0,0,0,"v22"],
+ ["d24","'70 Vapid Ganado","classic","Retro pickup, Jason's own",4.7,5.3,3.6,4.5,3.0,"v32"]
 ];
 const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"],["classic","Classics"],["offroad","Off-road"],["bike","Bikes"],["boat","Boats"]];
