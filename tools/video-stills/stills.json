@@ -814,6 +814,18 @@
    "channel": "https://www.youtube.com/@HowtoEverything01",
    "title": "How To Unlock SARA'S UNISEX SALON In GTA 6 (Ultimate Edition)",
    "licence_checked": "2026-12-05"
+  },
+  "NeV7cXP_Cgc": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Get The HAWK & LITTLE MORGAN Revolvers In GTA 6 (Ultimate Edition)",
+   "licence_checked": "2026-12-05"
+  },
+  "QuTniP3skS0": {
+   "creator": "BUDEGA GAMES",
+   "channel": "https://www.youtube.com/@budegagames",
+   "title": "What happens at the haunted lighthouse in GTA 6 — and how to spot the ghosts",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5262,6 +5274,114 @@
    "video": "R9dCI9deeBI",
    "t": 66,
    "caption": "Inside Sara's Unisex Salon"
+  },
+  {
+   "item": "uv17",
+   "video": "wUdjqP_9b_Q",
+   "t": 5614,
+   "caption": "Caminos Signature K17 in the Ammu-Nation weapon locker (German menu), Lucia's name on the grip"
+  },
+  {
+   "item": "w46",
+   "video": "wUdjqP_9b_Q",
+   "t": 5598,
+   "caption": "Hawk & Little Morgan in Jason's weapon locker (German menu; bars show his fitted parts)"
+  },
+  {
+   "item": "uv4",
+   "video": "I7Vb0yjN8IU",
+   "t": 65,
+   "caption": "The cellar under the Outlaw's Cabin: the way in"
+  },
+  {
+   "item": "uv4",
+   "video": "I7Vb0yjN8IU",
+   "t": 83,
+   "caption": "Outside the Outlaw's Cabin"
+  },
+  {
+   "item": "uv16",
+   "video": "XkcuU4m4GdY",
+   "t": 150,
+   "caption": "The weapon locker inside an Ammu-Nation, where it waits"
+  },
+  {
+   "item": "uv17",
+   "video": "XkcuU4m4GdY",
+   "t": 150,
+   "caption": "The weapon locker inside an Ammu-Nation, where it waits"
+  },
+  {
+   "item": "uv37",
+   "video": "eohh-4vQCOs",
+   "t": 61,
+   "caption": "Map: The Thirsty Wolf, where the Biker Hideout is"
+  },
+  {
+   "item": "uv39",
+   "video": "Jza3XbSmJIw",
+   "t": 39,
+   "caption": "Map: the Kingfishers' trailer, Bushwack Rd"
+  },
+  {
+   "item": "uv39",
+   "video": "Jza3XbSmJIw",
+   "t": 49,
+   "caption": "The gun case on the bed in the trailer"
+  },
+  {
+   "item": "uv67",
+   "video": "Jza3XbSmJIw",
+   "t": 199,
+   "caption": "The Gutterball on the pool table"
+  },
+  {
+   "item": "uv67",
+   "video": "O5HxL0WpN0w",
+   "t": 269,
+   "caption": "Map: the bowling alley, Port Gellhorn"
+  },
+  {
+   "item": "uv77",
+   "video": "q_QLjn74o4Q",
+   "t": 344,
+   "caption": "Hog Stars Garage, Ambrosia: the way in"
+  },
+  {
+   "item": "uv77",
+   "video": "O5HxL0WpN0w",
+   "t": 338,
+   "caption": "The Shortstraw stand, under the framed club vest"
+  },
+  {
+   "item": "uv96",
+   "video": "_bM4rxLlmp8",
+   "t": 27,
+   "caption": "Map: where the Palmer Fishing Warehouse operation is"
+  },
+  {
+   "item": "uv129",
+   "video": "bqJ1qr2PKnQ",
+   "t": 235,
+   "caption": "Follow the green light out to sea"
+  },
+  {
+   "item": "uv129",
+   "video": "bqJ1qr2PKnQ",
+   "t": 315,
+   "caption": "Dive to the wreck on the seabed"
+  },
+  {
+   "item": "uv16",
+   "video": "NeV7cXP_Cgc",
+   "t": 71,
+   "caption": "Duval Signature ES9 in Jason's Ammu-Nation weapon locker, with its stats"
+  },
+  {
+   "item": "uv129",
+   "video": "QuTniP3skS0",
+   "t": 234,
+   "caption": "The Cursed Knife in the weapons list once you have it"
   }
  ]
 }
