@@ -13,7 +13,7 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const CH = (() => { const i = process.argv.indexOf("--ch"); return i > 0 ? +process.argv[i + 1] : 2; })();
 
-let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+let html = fs.readFileSync(path.join(root, "index.html"), "utf8").replace(/\r\n/g, "\n"); // Windows checkouts use CRLF
 const hook = `window.__acc = () => ({
   items: [
     ...COL.map(c => ["COL", c[0], c[1], c[4]]),
@@ -86,6 +86,16 @@ const srv = http.createServer((q, r) => {
     const miss = d.gexact.filter(k => !ps[k]); // dashed [x, y, r] pins are estimates and need no row
     if (miss.length) out.push(`${miss.length} exact pins have no row in docs/pins-sources.json (info): ${miss.join(" ")}`);
     Object.keys(ps).filter(k => !d.gman.includes(k)).forEach(k => out.push(`pins-sources.json row ${k}: no pin with that id (info)`)); }
+
+  // 1b. Inventory: no item, pin or area may disappear without a migration (Emma, 5 Dec 17:49: "do not remove or merge items, pins, notes or user progress without documenting the reason and preserving old IDs").
+  // tools/inventory.json holds the baseline ids; "moved" maps an old id to its new id (with the reason in "why"). Refresh with --save-inventory after a documented change.
+  { const invf = path.join(root, "tools/inventory.json");
+    const now = { items: [...new Set(d.items.map(x => x[0] + ":" + x[1]))].sort(), pins: [...d.gman].sort(), areas: [...d.grand].sort() };
+    if (process.argv.includes("--save-inventory")) { const old = fs.existsSync(invf) ? JSON.parse(fs.readFileSync(invf, "utf8")) : {};
+      fs.writeFileSync(invf, JSON.stringify({ note: "Baseline for check_accuracy.js. Don't delete ids from here by hand: add old->new to moved with a reason.", moved: old.moved || {}, why: old.why || {}, ...now }, null, 0).replace(/\],"/g, '],\n"') + "\n"); out.push("inventory saved (info)"); }
+    else if (fs.existsSync(invf)) { const base = JSON.parse(fs.readFileSync(invf, "utf8")); const mv = base.moved || {};
+      for (const k of ["items", "pins", "areas"]) { const have = new Set(now[k]);
+        (base[k] || []).filter(id => !have.has(id) && !(mv[id] && have.has(mv[id]))).forEach(id => out.push(`inventory: ${k.slice(0, -1)} ${id} is gone (add it to "moved" in tools/inventory.json with a reason, or restore it)`)); } } }
 
   // 2. Chapter gating: map pins at the default filter, then visible text on every page
   d.mapPins.filter(m => m[2] > CH).forEach(m => out.push(`map: Ch ${m[2]} pin ${m[0]} "${m[1]}" shows at Ch ${CH}`));
