@@ -89,5 +89,7 @@ const VKIT_CLS = {car:{engine:["e1","e2"], trans:["t1","t2"], boost:["nos"], sus
 /* where a vehicle's own numbers differ from the Ganado's: [speed, acceleration, road, off-road] */
 const VEFF = {d19:{e2:[0.4,0.8,0,0]}};
 /* mod shops that specialise in each type (MODS ids), and per-vehicle picks where the type isn't enough */
-const VSHOPC = {super:["o4","o10","o5"], sports:["o5","o4","o10"], muscle:["o2","o9"], classic:["o1","o9","o6"], offroad:["o12","o13"], bike:["o3","o11","o14"], boat:[]};
+const VSHOPC = {super:["o4","o10","o5"], sports:["o5","o4","o10"], muscle:["o2","o9"], coupe:["o5","o4"], sedan:["o5","o6"], suv:["o12","o4"], offroad:["o12","o13"], pickup:["o12","o13"], van:["o1"], classic:["o1","o9","o6"], bike:["o3","o11","o14"], boat:[]};
+/* the game names a specialist mod shop type for each vehicle (VINFO in weapons.js, from Rock Paper Shotgun's class guides); these are the shops of that type */
+const VSPEC = {"Tuner":["o5"], "Luxury":["o4"], "Muscle":["o2","o9"], "Off-road":["o12","o13"], "Donk":["o7"], "Lowrider":["o6"], "Hot rod":["o9"], "Sports bike":["o3"], "Dirt bike":["o11"], "Chopper":["o14"]};
 const VSHOPV = {d24:["o1","o13"], d19:["o5","o8"], d15:["o9","o1"], d14:["o6","o1"], d12:["o6","o2"], d13:["o6","o2"], d20:["o6","o1"], d21:["o11"], d22:["o3"]};
