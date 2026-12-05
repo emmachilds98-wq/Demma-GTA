@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 6 Dec 2026, 00:00 UTC: more background for thin collectible sets (lane 2)
+- Batch 2 of Emma's 23:33 ask: `c7` collectible cards (the 18 sets, trophies, selling, cheats), `c8` 1010 murals (SnapMatic start that one guide says is missable, the 1010 keypad, Cheetah and garage), `c13` meditation (how it starts and works, Focus, trophy). Sources: IGN, Game Rant, PadCodes, gta6wikidb, GameSpot, Eurogamer, GamesRadar, the-gta6-world, Keengamer, VICE, GTABase. Book swaps (`c17`–`c19`) already had their books and places. Next: thin side quests.
+
 ### 5 Dec 2026, 23:55 UTC: garages split from special items, clearer layer spots (lane 1)
 - Emma (23:30): "Separate special items from garages. How else can you make the map pins clearer and better info for the user. Review all".
 - Done: garages (COL type `p`) are their own map type `gar` ("Garages", brown, garage icon, own switch and count); "Items & garages" is now "Special items". An old save's `col` switch carries over to `gar` (migration in the `st.mapf` load). Layer spots take their type's colour (`KCOL` by `kind`) and are smaller (radius 6, wider tap tolerance), so item pins with icons stand out.
