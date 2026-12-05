@@ -940,6 +940,12 @@
    "channel": "https://www.youtube.com/@nikmlnkr",
    "title": "Jason Has a Snake? GTA 6 Terrarium Up Close",
    "licence_checked": "2026-12-05"
+  },
+  "9CbR5Kmb3EU": {
+   "creator": "TheNeonBrief",
+   "channel": "https://www.youtube.com/@TheNeonBrief",
+   "title": "Every GTA 6 Car Location",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -6024,6 +6030,108 @@
    "video": "ENugfF3P2P4",
    "t": 43,
    "caption": "Dolores up close in the terrarium"
+  },
+  {
+   "item": "d27",
+   "video": "9CbR5Kmb3EU",
+   "t": 58,
+   "caption": "Andrew Node's Thrax, a dark blue Thrax, with the video's card and map"
+  },
+  {
+   "item": "d1",
+   "video": "9CbR5Kmb3EU",
+   "t": 78,
+   "caption": "Seaspray Emerus, a silver Emerus, on a street in Capri"
+  },
+  {
+   "item": "d3",
+   "video": "9CbR5Kmb3EU",
+   "t": 233,
+   "caption": "A yellow Pegassi Tempesta"
+  },
+  {
+   "item": "d28",
+   "video": "9CbR5Kmb3EU",
+   "t": 158,
+   "caption": "Pegassi Vitello in lime green"
+  },
+  {
+   "item": "v47",
+   "video": "9CbR5Kmb3EU",
+   "t": 163,
+   "caption": "Pulling away from the Y Hotel"
+  },
+  {
+   "item": "d26",
+   "video": "9CbR5Kmb3EU",
+   "t": 193,
+   "caption": "Gold Rope Infernus, a black '96 Infernus with gold print, under the porch roof on Reservoir St"
+  },
+  {
+   "item": "d76",
+   "video": "9CbR5Kmb3EU",
+   "t": 263,
+   "caption": "Buckingham Windsor Drop in a Starfish Island mansion garage"
+  },
+  {
+   "item": "d108",
+   "video": "9CbR5Kmb3EU",
+   "t": 268,
+   "caption": "Gallivanter Baller ST-D in the same Starfish Island mansion"
+  },
+  {
+   "item": "d71",
+   "video": "9CbR5Kmb3EU",
+   "t": 288,
+   "caption": "Queen Bee Paragon, a gold-wrapped Paragon, outside a big house in Waning Sands"
+  },
+  {
+   "item": "d111",
+   "video": "9CbR5Kmb3EU",
+   "t": 298,
+   "caption": "Fatstaks Dubsta, a gold Dubsta, at a Starfish Island house"
+  },
+  {
+   "item": "d74",
+   "video": "9CbR5Kmb3EU",
+   "t": 363,
+   "caption": "DWNPLY's Schutzen, a graffiti-tagged pink Schutzen, behind the Stockyard Pay 'n' Spray"
+  },
+  {
+   "item": "v50",
+   "video": "9CbR5Kmb3EU",
+   "t": 448,
+   "caption": "Driving it away from Sid Thompson's place in Grayson"
+  },
+  {
+   "item": "d52",
+   "video": "9CbR5Kmb3EU",
+   "t": 488,
+   "caption": "Bloodbath Phoenix, a striped '77 Phoenix"
+  },
+  {
+   "item": "d53",
+   "video": "9CbR5Kmb3EU",
+   "t": 493,
+   "caption": "Caliente Picador inside a yellow container"
+  },
+  {
+   "item": "d47",
+   "video": "9CbR5Kmb3EU",
+   "t": 503,
+   "caption": "DriveShaft DeVanity, a red-and-white '59 DeVanity, in a barn"
+  },
+  {
+   "item": "d73",
+   "video": "9CbR5Kmb3EU",
+   "t": 513,
+   "caption": "Turbo Ruiner with flame decals in a Key Lento driveway"
+  },
+  {
+   "item": "d30",
+   "video": "9CbR5Kmb3EU",
+   "t": 528,
+   "caption": "Bravado Banshee in blue with white stripes, Southside"
   }
  ]
 }
