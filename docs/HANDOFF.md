@@ -77,6 +77,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 5 Dec 2026, 23:55 UTC: garages split from special items, clearer layer spots (lane 1)
+- Emma (23:30): "Separate special items from garages. How else can you make the map pins clearer and better info for the user. Review all".
+- Done: garages (COL type `p`) are their own map type `gar` ("Garages", brown, garage icon, own switch and count); "Items & garages" is now "Special items". An old save's `col` switch carries over to `gar` (migration in the `st.mapf` load). Layer spots take their type's colour (`KCOL` by `kind`) and are smaller (radius 6, wider tap tolerance), so item pins with icons stand out.
+- Review, still to do (best first): a colour key for layer types in the filter sheet; pin sheets for layer spots to show "how sure" (exact / two maps / one map) as a badge, not only in the note; cluster circles to say what they hold in words ("3 secrets, 1 garage") on tap; a "Hide done" default for ticked pins; per-point chapter labels for side-job starts (§4 lane 1 item 6).
+- Merged lane 2 PR 26 (layer spot descriptions, 75 renames recorded in `tools/inventory.json`, longer Cocaine Flamingo / find texts).
 ### 5 Dec 2026, 23:55 UTC: background and how-to for thin collectible sets (lane 2)
 - Emma (23:33): "Add more info for quests like cocaine flamingo and other things we don't have much in the guide for in the way of background and walkthrough". First five rewritten from two or more guides each (PowerPyx/GTABase via completegta6, Lootmapped, gtavitips, gta6guides.cc, IGN, GameSpot, gta6bugs, Eurogamer, consolyte, totalgta, gta6wikidb, iplaygta6, bo3): `c9` WAiNK scans (108 in five sets, extras), `c10` Cocaine Flamingos (which beaks count, 50 = cheat, 100 for 100%), `c11` Kenton's treasures (how diving and selling work), `c12` luxury watches, `c14` arcade machines. Next: the other thin rows (cards, murals, stunts, meditation, book swaps) and thin side quests.
 
