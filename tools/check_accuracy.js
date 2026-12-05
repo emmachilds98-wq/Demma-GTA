@@ -29,7 +29,7 @@ const hook = `window.__acc = () => ({
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
   ],
-  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF),
+  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS,
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
 html = html.slice(0, end) + "\n" + hook + html.slice(end);
@@ -73,6 +73,13 @@ const srv = http.createServer((q, r) => {
     else if (seen.has(k)) out.push(`duplicate id ${k} in ${arr}`); else seen.set(k, arr + ":" + id); }
   const ids = new Set(d.items.map(x => String(x[1])));
   d.gman.filter(k => !ids.has(k)).forEach(k => out.push(`GMAN pin ${k}: no item with that id`));
+  // map layers (LAYERS in data/map.js): each point keeps a position, an exact/dashed radius, a label and its provenance; linked items exist
+  Object.entries(d.layers).forEach(([k, l]) => {
+    if (!l.name || !(l.ch >= 0) || !l.src || !Array.isArray(l.pts) || !l.pts.length) out.push(`LAYERS ${k}: needs name, ch, src and points`);
+    (l.items || []).filter(i => !ids.has(i)).forEach(i => out.push(`LAYERS ${k}: linked item ${i} doesn't exist`));
+    l.pts.forEach((q, n) => { if (q.length !== 6 || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !(q[2] >= 0) || !q[3] || !["landmark", "twosrc", "still", "overlay", "fanmap"].includes(q[5])) out.push(`LAYERS ${k} point ${n + 1}: needs [x, y, r, label, note, how]`);
+      else if (q[2] === 0 && q[5] === "fanmap") out.push(`LAYERS ${k} point ${n + 1}: one fan map alone can't be exact (ACCURACY §4)`); });
+  });
   d.grand.filter(k => !ids.has(k)).forEach(k => out.push(`GRAND area ${k}: no item with that id`));
   d.pics.filter(k => !/^(gal|wk):/.test(k) && !ids.has(k)).forEach(k => out.push(`pictures attached to ${k}: no item with that id (check it's a gallery or a row id)`));
   try {
@@ -90,11 +97,11 @@ const srv = http.createServer((q, r) => {
   // 1b. Inventory: no item, pin or area may disappear without a migration (Emma, 5 Dec 17:49: "do not remove or merge items, pins, notes or user progress without documenting the reason and preserving old IDs").
   // tools/inventory.json holds the baseline ids; "moved" maps an old id to its new id (with the reason in "why"). Refresh with --save-inventory after a documented change.
   { const invf = path.join(root, "tools/inventory.json");
-    const now = { items: [...new Set(d.items.map(x => x[0] + ":" + x[1]))].sort(), pins: [...d.gman].sort(), areas: [...d.grand].sort() };
+    const now = { items: [...new Set(d.items.map(x => x[0] + ":" + x[1]))].sort(), pins: [...d.gman].sort(), areas: [...d.grand].sort(), layerpts: Object.entries(d.layers).flatMap(([k, l]) => l.pts.map(q => k + ":" + q[3])).sort() };
     if (process.argv.includes("--save-inventory")) { const old = fs.existsSync(invf) ? JSON.parse(fs.readFileSync(invf, "utf8")) : {};
       fs.writeFileSync(invf, JSON.stringify({ note: "Baseline for check_accuracy.js. Don't delete ids from here by hand: add old->new to moved with a reason.", moved: old.moved || {}, why: old.why || {}, ...now }, null, 0).replace(/\],"/g, '],\n"') + "\n"); out.push("inventory saved (info)"); }
     else if (fs.existsSync(invf)) { const base = JSON.parse(fs.readFileSync(invf, "utf8")); const mv = base.moved || {};
-      for (const k of ["items", "pins", "areas"]) { const have = new Set(now[k]);
+      for (const k of ["items", "pins", "areas", "layerpts"]) { const have = new Set(now[k]);
         (base[k] || []).filter(id => !have.has(id) && !(mv[id] && have.has(mv[id]))).forEach(id => out.push(`inventory: ${k.slice(0, -1)} ${id} is gone (add it to "moved" in tools/inventory.json with a reason, or restore it)`)); } } }
 
   // 2. Chapter gating: map pins at the default filter, then visible text on every page

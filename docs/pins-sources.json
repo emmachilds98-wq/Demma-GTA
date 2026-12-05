@@ -1756,5 +1756,11 @@
   "how": "twosrc",
   "err_m": 6,
   "date": "2026-12-05"
+ },
+ "g37": {
+  "src": "Open GTA 6 Map Badger R&D Tower and GTA VI Field Guide Badger R&D Tower landmark agree (0 m)",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-05"
  }
 }
