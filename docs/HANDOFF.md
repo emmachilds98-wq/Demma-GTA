@@ -77,7 +77,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
-### 5 Dec 2026, 00:05 UTC (6 Dec): background and how-to for thin collectible sets (lane 2)
+### 5 Dec 2026, 23:55 UTC: background and how-to for thin collectible sets (lane 2)
 - Emma (23:33): "Add more info for quests like cocaine flamingo and other things we don't have much in the guide for in the way of background and walkthrough". First five rewritten from two or more guides each (PowerPyx/GTABase via completegta6, Lootmapped, gtavitips, gta6guides.cc, IGN, GameSpot, gta6bugs, Eurogamer, consolyte, totalgta, gta6wikidb, iplaygta6, bo3): `c9` WAiNK scans (108 in five sets, extras), `c10` Cocaine Flamingos (which beaks count, 50 = cheat, 100 for 100%), `c11` Kenton's treasures (how diving and selling work), `c12` luxury watches, `c14` arcade machines. Next: the other thin rows (cards, murals, stunts, meditation, book swaps) and thin side quests.
 
 ### 5 Dec 2026, 23:50 UTC: clearer layer pins (lane 2)
