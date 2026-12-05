@@ -892,6 +892,12 @@
    "channel": "https://www.youtube.com/@MaxVianna",
    "title": "I FOUND A \"MERMAN\" IN GTA 6",
    "licence_checked": "2026-12-05"
+  },
+  "zuw0rBj3ODY": {
+   "creator": "Omega",
+   "channel": "https://www.youtube.com/@OmegaOfficial",
+   "title": "The 15 Most SECRET and SPECTACULAR Easter Eggs in GTA 6 😱",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5766,6 +5772,18 @@
    "video": "SajU-r501wk",
    "t": 235,
    "caption": "The merman lying on the island beach, with his tripod and cooler (cropped)"
+  },
+  {
+   "item": "e19",
+   "video": "zuw0rBj3ODY",
+   "t": 209,
+   "caption": "Cool Dog in goggles on his jet ski, coming to pick you up while you tread water"
+  },
+  {
+   "item": "e19",
+   "video": "zuw0rBj3ODY",
+   "t": 251,
+   "caption": "The dogs' island: Cool Dog in his life vest by the upturned boat"
   }
  ]
 }
