@@ -640,5 +640,47 @@
   "how": "overlay",
   "err_m": null,
   "date": "2026-12-04"
+ },
+ "hs13": {
+  "src": "gtadb L2867 \"?, Vice Decor District\" (#hair), the only salon landmark there; every salon list (keengamer, gamerant, theclick, vice.com, MapGenie) puts Onyx Salon alone in the Decor District; gta-6-map.org pins Onyx on the same landmark",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "xs9": {
+  "src": "gtadb L2871 \"?, Ocean Beach\" (#tattoos), the only tattoo-tagged landmark in Ocean Beach; Black Spot is the only Ocean Beach parlour in every list; 359 m NW of Ocean View Hotel (L36), one guide says 350 m NW",
+  "how": "landmark",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "xs6": {
+  "src": "gtadb L2832 \"Hookah Lounge-Cell Center-Tattoo-Money Shift, Rockridge\": the building has a tattoo shop; Inkomplete is the only Rockridge parlour in the lists; 345 m NW of Rideout Customs (L2375), one guide says 350 m NW",
+  "how": "landmark",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "xs7": {
+  "src": "gtadb L2398 \"Oma Ponya Tattoo-Matheo's Jewelry-Variety Store, La Perle\" (same shop; gtadb reads the sign as Oma); Twa Ponya is in La Perle in every list",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "ks21": {
+  "src": "gtadb L1227 \"Alpha Sports, Ocean Beach\" (#clothes); which of the four Ocean Beach branches is \"first\" is our own label",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "ks23": {
+  "src": "gtadb L2872 \"Alpha Sports, Thompson Ave, Ocean Beach\"",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
+ },
+ "ks22": {
+  "src": "gtadb L4929 \"Endzone, Thompson Ave, Ocean Beach\" (ks27 is the Washington Beach Endzone, L4860)",
+  "how": "landmark",
+  "err_m": 5,
+  "date": "2026-12-05"
  }
 }
