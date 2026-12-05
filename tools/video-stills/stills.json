@@ -760,6 +760,36 @@
    "channel": "https://www.youtube.com/@harryodini588",
    "title": "Walkthrough #006: Kapitel 2 Abschluss - GTA6 Deutsch 2K LIVE PS5P",
    "licence_checked": "2026-12-05"
+  },
+  "zw4UIwTzvFM": {
+   "creator": "EverythingGaming",
+   "channel": "https://www.youtube.com/@EverythingGaming",
+   "title": "GTA 6 - Bravado Gauntlet Custom (1969 Dodge Challenger) Customization & 2F2F Build",
+   "licence_checked": "2026-12-05"
+  },
+  "eRsQngKv7_o": {
+   "creator": "EverythingGaming",
+   "channel": "https://www.youtube.com/@EverythingGaming",
+   "title": "GTA 6 - BF Greta (VW Jetta) Customization - STANCE Build",
+   "licence_checked": "2026-12-05"
+  },
+  "It1-apdJ6A0": {
+   "creator": "EverythingGaming",
+   "channel": "https://www.youtube.com/@EverythingGaming",
+   "title": "GTA 6 - Vapid Shifter (Ford Transit) Customization & SLEEPER Build",
+   "licence_checked": "2026-12-05"
+  },
+  "ws27xw-iLfo": {
+   "creator": "Nippton Games",
+   "channel": "https://www.youtube.com/@NipptonGames",
+   "title": "GTA 6: Obey Tailgater S (Audi RS3 Sedan) Gameplay Review",
+   "licence_checked": "2026-12-05"
+  },
+  "h52k9A3f5y4": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - TOP 10 FASTEST CARS In The Game & How To Get Them! (All Car Locations)",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -5070,6 +5100,90 @@
    "video": "wUdjqP_9b_Q",
    "t": 5758,
    "caption": "Inside Moses' garage at Watkins Auto Parts"
+  },
+  {
+   "item": "d49",
+   "video": "zw4UIwTzvFM",
+   "t": 3,
+   "caption": "'69 Bravado Gauntlet Custom, stock"
+  },
+  {
+   "item": "d49",
+   "video": "zw4UIwTzvFM",
+   "t": 18,
+   "caption": "'69 Gauntlet Custom from the front"
+  },
+  {
+   "item": "d85",
+   "video": "eRsQngKv7_o",
+   "t": 19,
+   "caption": "BF Greta, stock"
+  },
+  {
+   "item": "d85",
+   "video": "eRsQngKv7_o",
+   "t": 55,
+   "caption": "BF Greta from the front"
+  },
+  {
+   "item": "d85",
+   "video": "eRsQngKv7_o",
+   "t": 927,
+   "caption": "BF Greta with a custom stance build"
+  },
+  {
+   "item": "d155",
+   "video": "It1-apdJ6A0",
+   "t": 19,
+   "caption": "Vapid Shifter in Café Caballo colours"
+  },
+  {
+   "item": "d155",
+   "video": "It1-apdJ6A0",
+   "t": 931,
+   "caption": "A plain white Vapid Shifter"
+  },
+  {
+   "item": "d80",
+   "video": "21ncAzuCNX0",
+   "t": 23,
+   "caption": "'07 Bravado Buffalo, stock"
+  },
+  {
+   "item": "d80",
+   "video": "21ncAzuCNX0",
+   "t": 31,
+   "caption": "'07 Buffalo from the front"
+  },
+  {
+   "item": "d80",
+   "video": "21ncAzuCNX0",
+   "t": 51,
+   "caption": "Mod shop Pro Builds for the '07 Buffalo: Muscle Build Standard, $2,525"
+  },
+  {
+   "item": "d80",
+   "video": "21ncAzuCNX0",
+   "t": 59,
+   "caption": "Pro Builds: Muscle Build Elite, $8,875"
+  },
+  {
+   "item": "d100",
+   "video": "ws27xw-iLfo",
+   "t": 3,
+   "caption": "Obey Tailgater S"
+  },
+  {
+   "item": "d100",
+   "video": "ws27xw-iLfo",
+   "t": 9,
+   "caption": "Tailgater S from the front"
+  },
+  {
+   "item": "d25",
+   "video": "h52k9A3f5y4",
+   "t": 528,
+   "caption": "Piccia Furia in its Big Cat livery (a standout version)"
   }
  ]
 }
