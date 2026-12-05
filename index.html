@@ -2356,7 +2356,7 @@ const renderDB = k => {
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
    Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
-const GSLOT = [["optic","Optic"],["muzzle","Muzzle"],["mag","Magazine"],["barrel","Barrel"],["hguard","Handguard"],["fgrip","Foregrip"],["light","Light"],["grip","Grip"],["stock","Stock"],["trig","Trigger"]];
+const GSLOT = [["optic","Optic"],["muzzle","Muzzle"],["mag","Magazine"],["barrel","Barrel"],["bolt","Bolt"],["hguard","Handguard"],["fgrip","Foregrip"],["light","Light"],["grip","Grip"],["stock","Stock"],["trig","Trigger"]];
 /* parts: key: [slot, name, usual price, accuracy, handling, range, sure (2 = two guides agree, 1 = one guide, 0 = effect not published, counted as no change), note] */
 const GPART = {
  ir:["optic","Folding iron sights",110,0,0,0,0],
@@ -2379,8 +2379,8 @@ const GPART = {
  lab:["muzzle","Lab compensator",205,0.4,-0.3,0,1],
  dts:["muzzle","Deever Tech suppressor",720,0.2,-0.3,-0.3,2,"quiet"],
  ams:["muzzle","Aftermath suppressor",730,0.4,-0.4,-0.5,2,"quiet"],
- b14:["barrel","14-inch carbine barrel",320,0,0.4,-0.4,1],
- b7:["barrel","7-inch pistol barrel",800,0,0,0,0],
+ b14:["barrel","14-inch carbine barrel",320,0,0.4,-0.4,2],
+ b7:["barrel","7-inch pistol barrel",800,0,0.8,-0.8,1],
  b16:["barrel","16-inch barrel",877,0,0,0,0,"one guide says it adds range"],
  hg:["hguard","Tactical handguard",130,0,0,0,0,"opens the foregrip and light slots"],
  hgm:["hguard","Tactical Midlength handguard",250,0,0,0,0,"opens the foregrip and light slots"],
@@ -2396,25 +2396,34 @@ const GPART = {
  sl:["stock","Light stock",265,-0.7,0.7,0,2],
  sh:["stock","Heavy stock",310,0,0,0,0,"one guide says it adds accuracy"],
  ct:["trig","Competition trigger",150,0,0.1,0,1],
- b26:["barrel","26-inch barrel",470,0,0,0,0,"seen on the SM-69"]
+ b26:["barrel","26-inch barrel",470,0,0,0,0,"seen on the SM-69"],
+ b10:["barrel","10.5-inch short barrel",375,0,0.6,-0.6,1],
+ b18:["barrel","18-inch long barrel",750,0,-0.4,0.4,1],
+ b165:["barrel","16.5-inch short barrel",320,0,0.4,-0.4,1],
+ tb:["bolt","Tactical bolt",125,0,0.1,0,1],
+ adc:["fgrip","Alpha Defense Compact foregrip",125,0,0,0,0],
+ c412:["optic","Convert 4-12x Variable Zoom",1020,0,-0.1,0.1,1],
+ spl:["stock","Standard polymer stock",170,-0.3,0.3,0,1]
 };
-const GALL = s => Object.keys(GPART).filter(k => GPART[k][0] === s && k !== "ai" && k !== "b26");
+/* parts only seen on one gun's menu so far: kept out of the class guesses */
+const GOWN = ["b26","b10","b18","b165","tb","adc","c412","spl"];
+const GALL = s => Object.keys(GPART).filter(k => GPART[k][0] === s && k !== "ai" && !GOWN.includes(k));
 /* magazines per gun: [rounds, price]; 0 rounds = size not published */
 const GMAG = {w21:[[24,110],[33,130]], w14:[[20,110],[30,180],[40,235]], w28:[[8,55]], w9:[[40,175]], w19:[[30,234]]};
 /* parts named in that gun's own Modify menu by a guide; other guns get their class's usual slots, marked as a guess */
 const GKIT = {
  w21:{optic:GALL("optic").filter(k => k !== "ir"), muzzle:GALL("muzzle"), mag:1, barrel:["b14"], hguard:["hg"], fgrip:["tbc","aft"], light:GALL("light"), grip:["pg"], stock:["sm","sl"], trig:["ct"]},
- w14:{optic:GALL("optic"), muzzle:["lab","ams","dts"], mag:1, barrel:["b7"], hguard:["hgm","hgp"], fgrip:["tbc"], light:["bht"], grip:["pg"]},
+ w14:{optic:GALL("optic"), muzzle:["dtb","amb","lab","ams","dts"], mag:1, barrel:["b7","b10","b14","b18"], bolt:["tb"], hguard:["hgm","hgp"], fgrip:["tbc","adc","aft"], light:["bht"], grip:["pg"], trig:["ct"]},
  w9:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, barrel:["b16"], fgrip:["aft"]},
  w19:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, stock:["sh"]},
  w28:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, light:GALL("light"), fgrip:["tbc","aft"]},
  w2:{optic:["ai", ...GALL("optic")], muzzle:["dts","ams"], mag:1, light:GALL("light"), grip:["pg"]},
- w27:{optic:GALL("optic"), muzzle:["dts","ams"]},
+ w27:{optic:[...GALL("optic"), "c412"], muzzle:["dts","ams"], barrel:["b165"], stock:["spl"]},
  w26:{optic:GALL("optic"), muzzle:["dtb","dts","ams"], barrel:["b26"]}
 };
 const GKIT_CLS = {pistol:["optic","muzzle","mag","light"], smg:["optic","muzzle","mag","light","fgrip","stock"], rifle:["optic","muzzle","mag","barrel","hguard","fgrip","light","grip","stock","trig"], sniper:["optic","muzzle"], shotgun:["optic","muzzle","mag","light","fgrip"]};
 /* prices seen on a particular gun, where they differ from the usual one */
-const GPRICE = {w14:{ams:900, dts:1050, lab:240, tbc:100, bht:130, pg:100}, w2:{dts:765}, w26:{dtb:240}};
+const GPRICE = {w14:{ams:900, dts:1050, lab:240, tbc:100, bht:130, pg:100, b14:450, aft:175, dtb:205, amb:230, ct:175}, w27:{ams:765, dts:895}, w2:{dts:765}, w26:{dtb:240}};
 /* guides that disagree about a gun's own numbers (logged in docs/CONFLICTS.md) */
 const GNOTE = {
  w3:"IGN spells it Duke 1992. Its price is disputed.",

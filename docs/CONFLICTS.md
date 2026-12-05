@@ -4,6 +4,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-05 | Suppressor effects on the Laird 350 (`w27`) | allthings.how (Laird Modify screen): Aftermath +0.2 acc −0.3 hand −0.3 range, Deever Tech +0.4/−0.4/−0.5. Retrobroker and heistatlas (Mediator): the other way round. | **Open**. Gun builder keeps one effect per part (the Mediator's, two guides); Laird prices from allthings. |
 | 2026-12-05 | Sultan's maker (`d19`) | App before: Karin Sultan. Rock Paper Shotgun, GTA Master, HTH Gaming and Lootmapped: Emperor Sultan. | **Settled** (four sources): renamed Emperor Sultan. Moses' gift (`v7`) unchanged. |
 | 2026-12-05 | Zorrusso maker spelling (`d5`) | App before: Grandforma. Rock Paper Shotgun, GTA Master, HTH Gaming: Granforma. | **Settled**: Granforma. |
 | 2026-12-05 | Car stats fixed in the vehicles batch | '95 Impaler SZ (`d13`) speed: app 3.5, Rock Paper Shotgun and Lootmapped 4.5. Penumbra (`d11`) speed: app 5.2, four guides 5.3. '88 Comet (`d8`) strength: Rock Paper Shotgun 3.9, GTA Master and HTH Gaming 3.7. | **Settled**: 4.5, 5.3, 3.7 (most sources). |
