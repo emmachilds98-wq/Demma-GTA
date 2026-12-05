@@ -1829,6 +1829,8 @@ let st = {done:{}, ch:2, rel:3, sav:5000, pj:"Professional", pl:"Professional", 
 let FIRST = false;
 try { const s = JSON.parse(localStorage.getItem("leonida-guide") || "null"); if (s) st = Object.assign(st, s); else FIRST = true; } catch (e) {}
 st.reveal = st.reveal || {}; st.done = st.done || {};
+/* merged duplicate rows (5 Dec 2026): carry a tick on the old id over to the one kept */
+[["g55","g45"],["g56","g31"],["e76","e19"],["e42","e9"],["e17","e64"],["e87","e26"]].forEach(([o, n]) => { if (st.done[o]) { st.done[n] = true; delete st.done[o]; } });
 /* Ultimate Edition items show by default; "No" on the home screen or in More → Look hides them (st.noUE, applied on load) */
 if (st.noUE) { for (let i = COL.length - 1; i >= 0; i--) if (COL[i][7]) COL.splice(i, 1); }
 const setUE = on => { if (!on === !!st.noUE) return; st.noUE = !on; save(); location.reload(); };
