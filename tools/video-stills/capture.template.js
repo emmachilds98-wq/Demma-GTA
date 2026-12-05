@@ -16,9 +16,9 @@ for(const [id,pts0] of Object.entries(PLAN)){ const pts=pts0.filter(t=>!have.has
  const p=P(), v=V(); v.muted=true; try{p.setPlaybackQualityRange('hd1080','hd1080')}catch(e){}; p.playVideo(); await sl(3000); p.pauseVideo();
  for(const t of pts){ J.state=id+' @'+t; p.seekTo(t,true); await new Promise(r=>{const f=()=>{v.removeEventListener('seeked',f);r()}; v.addEventListener('seeked',f); setTimeout(r,6000)}); for(let k=0;k<40&&v.readyState<2;k++) await sl(250); await sl(700);
   if(p.classList.contains('ad-showing')){ await waitMain(id,0); p.pauseVideo(); p.seekTo(t,true); await sl(2500);}
-  const W=Math.min(1280,v.videoWidth), H=Math.round(v.videoHeight*W/v.videoWidth); const c=document.createElement('canvas'); c.width=W; c.height=H; c.getContext('2d').drawImage(v,0,0,W,H); await put(id+'-'+String(t).padStart(4,'0'), c.toDataURL('image/jpeg',0.82)); J.log.push(id+'@'+t); }
+  const W=Math.min(1280,v.videoWidth), H=Math.round(v.videoHeight*W/v.videoWidth); const c=document.createElement('canvas'); c.width=W; c.height=H; c.getContext('2d').drawImage(v,0,0,W,H); const key=id+'-'+String(t).padStart(4,'0'); await put(key, await new Promise(r=>c.toBlob(r,'image/jpeg',0.85))); localStorage['ccorder_'+DBN]=(localStorage['ccorder_'+DBN]||'')+key+' '; J.log.push(id+'@'+t); }
 }
-J.state='saving'; const all=await new Promise(r=>{const out={}; const q=db.transaction('f').objectStore('f').openCursor(); q.onsuccess=()=>{const c=q.result; if(c){out[c.key]=c.value; c.continue()} else r(out)}});
-const blob=new Blob([JSON.stringify(all)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=OUTF; a.click(); J.n=Object.keys(all).length; J.skips=window.__skips; J.done=true; J.state='saved'; clearInterval(window.__skipT);
+// Frames are Blobs, so Chromium writes each one as its own file in the IndexedDB blob folder; pull them out with extract_blobs.py (no download step).
+J.n=(localStorage['ccorder_'+DBN]||'').trim().split(' ').length; J.skips=window.__skips; J.done=true; J.state='saved'; clearInterval(window.__skipT);
 })().catch(e=>{window.__job.state='ERR '+e.message; clearInterval(window.__skipT);});
 'started have='+have.size

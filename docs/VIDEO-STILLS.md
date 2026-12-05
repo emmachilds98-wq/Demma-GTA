@@ -17,16 +17,17 @@ The point of these pictures is to help Emma **find things she hasn't found yet**
 
 ```
 YouTube (built-in browser pane in the Claude desktop app)
-  └─ capture.js: seek → draw the <video> frame on a canvas → store as JPEG in IndexedDB
-       └─ ONE download at the end: gta-cc-frames-N.json  →  Emma's Downloads folder
-            └─ Claude reads it from the connected Downloads folder (device_stage_files)
+  └─ capture.js: seek → draw the <video> frame on a canvas → store as a JPEG Blob in IndexedDB
+       └─ extract_blobs.py on Emma's PC (Desktop Commander) reads the browser's IndexedDB blob files
+          → gta-cc-frames-N.json in the repo's git-excluded scratch folder
+            └─ Claude copies it to the cloud with device_stage_files
                  └─ unpack_frames.py → frames/*.jpg + contact sheets
                       └─ look at the sheets, pick frames → stills.json
                            └─ build_stills.py → op/y*.json packs + data/stills.js + credits in index.html
 ```
 
 Why this shape:
-- Frames come back as files only through a download, and the browser asks about **every** download. Storing frames in IndexedDB and saving one JSON at the end means **one** save prompt per batch.
+- Downloads from the built-in browser stopped landing, and a localhost receiver can't be reached from it. Since batch 24 (5 Dec 2026) frames are stored as Blobs: Chromium writes each Blob as its own JPEG file under `%LOCALAPPDATA%\Claude-Data\<id>\Partitions\launch-preview-cowork-shared\IndexedDB\https_www.youtube.com_0.indexeddb.blob\<db#>\`, which a script can read directly. **Extract straight after the capture**: restarting the desktop app wipes that folder.
 - YouTube ads have to finish before the main video's frames are available, and ads stall while the Browser pane is hidden. Ask Emma to keep the pane open (**Ctrl+Shift+B** in the Claude desktop app) during a capture.
 - Embedded players (`/embed/`, youtube-nocookie) refuse to play in the pane (error 153), so capture on normal `youtube.com/watch` pages.
 - The capture script plays a few seconds, pauses, then seeks. When YouTube shows its own **Skip ad** button, the script presses it, as a viewer would (Emma asked for this; keep it). It never mutes, speeds up, hides or blocks ads: unskippable ones play out and the script waits for them. Seeking past mid-video ad breaks triggers most ads, so long videos (over about 8 minutes) cost the most waiting: sample them more sparsely.
@@ -60,13 +61,14 @@ Use a **new** `--db` and `--out` name each batch. It writes `capture.js` (don't 
 - Ask Emma to keep the Browser pane showing.
 - Run `capture.js` with the javascript tool. It returns at once and works in the background.
 - Poll progress: `JSON.stringify({state: __job.state, n: __job.log.length})`. Roughly one frame per second while the pane is visible.
-- When it finishes it downloads `gta-cc-frames-N.json`. Emma clicks Save **once**.
-- **No Save click (batch 6 onwards):** if Emma is away (on her phone), run `tools/video-stills/receiver.py` in the background and swap the download for the form POST described at the top of that file. The frames land straight in the scratch folder.
+- When it finishes `__job.state` is `saved`. There's no download: write the plan as `{videoId: [t, ...]}` in capture order to the scratch folder and run `python -I -X utf8 tools\video-stills\extract_blobs.py plan.json gta-cc-frames-N.json` on Emma's PC (Python 3.12 is at `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`). It finds the blob folder whose JPEG count matches the plan.
+- **Ads**: the script's own click on Skip is often ignored; press Skip with a real click (`computer` tool) when it shows.
+- (Old routes, kept for reference: one JSON download at the end, or `receiver.py` with a form POST.)
 - If the page reloads mid-run, run the same script again: frames already in IndexedDB are skipped.
 
 ### 4. Bring the frames over and look at them
 ```
-# Claude: device_stage_files ["<Downloads>\\gta-cc-frames-N.json"]  → /mnt/user-data/uploads/Downloads/
+# Claude: device_stage_files ["C:\\Users\\Emma\\Downloads\\Demma-GTA\\.scratchN\\gta-cc-frames-N.json"]  → /mnt/user-data/uploads/...
 python3 -I tools/video-stills/unpack_frames.py /path/gta-cc-frames-N.json /tmp/cc/frames
 ```
 This writes `frames/<videoId>-<ssss>.jpg` and contact sheets (`sheet-<videoId>-<n>.jpg`, 12 labelled thumbnails each) next to the frames folder. Open the sheets and pick frames that show the location. Map screens with a marker, building entrances and the exact container/door are the most useful.

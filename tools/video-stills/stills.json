@@ -136,7 +136,7 @@
    "creator": "LunarGaming",
    "channel": "https://www.youtube.com/@xLunarGaming",
    "title": "GTA 6 - How To Get The Secret Hellspawn Comshot 12 Shotgun (Hidden Boss Fight)",
-   "licence_checked": "2026-12-03"
+   "licence_checked": "2026-12-05"
   },
   "lH41IxkBYNc": {
    "creator": "LunarGaming",
@@ -345,7 +345,7 @@
    "creator": "Hermano Gamer BR",
    "channel": "https://www.youtube.com/@HermanoGamerBR",
    "title": "GTA 6: 12 LEGENDARY WEAPONS you will NEVER LOSE AGAIN (all locations)",
-   "licence_checked": "2026-12-03"
+   "licence_checked": "2026-12-05"
   },
   "_5fJk75NFSo": {
    "creator": "MoneyGlitchGod",
@@ -471,7 +471,7 @@
    "creator": "GAMERLLIL Games",
    "channel": "https://www.youtube.com/@GAMERLLILGames",
    "title": "THE BEST FREE SECRET and LEGENDARY GTA 6 Weapons EARLIER and MUCH MORE!!!",
-   "licence_checked": "2026-12-04"
+   "licence_checked": "2026-12-05"
   },
   "eIYVCeCUjRA": {
    "creator": "HadesPlays",
@@ -495,7 +495,7 @@
    "creator": "Soiscool Mec",
    "channel": "https://www.youtube.com/@soiscoolmec",
    "title": "GTA 6 : Emplacements des ARMES LÉGENDAIRES GRATUITES dès le début",
-   "licence_checked": "2026-12-04"
+   "licence_checked": "2026-12-05"
   },
   "y_HlexmUeDs": {
    "creator": "DPJ",
@@ -706,6 +706,12 @@
    "channel": "https://www.youtube.com/@borningame",
    "title": "GTA 6 DLSS 5 PC 4K - Jason Buys Gold and Roses with a Fresh New Haircut",
    "licence_checked": "2026-12-04"
+  },
+  "sVyi5WXLXAQ": {
+   "creator": "GRAVE GAMING",
+   "channel": "https://www.youtube.com/@GRAVEGAMING",
+   "title": "GTA 6's Strangest Secret Gives a Permanent Boost",
+   "licence_checked": "2026-12-05"
   }
  },
  "stills": [
@@ -4488,6 +4494,330 @@
    "video": "O5HxL0WpN0w",
    "t": 381,
    "caption": "Watcher Pro Moreland 850: only sold at Tactical Outlet Guns"
+  },
+  {
+   "item": "uv117",
+   "video": "o8tYMSip_mc",
+   "t": 102,
+   "caption": "The Gun Nut SMS-01 sniper rifle"
+  },
+  {
+   "item": "uv43",
+   "video": "_rjyx_IyWAY",
+   "t": 187,
+   "caption": "The Chronic Vatra SMG"
+  },
+  {
+   "item": "uv61",
+   "video": "y_HlexmUeDs",
+   "t": 6,
+   "caption": "The Conspiracist Type 9, with its stats"
+  },
+  {
+   "item": "uv61",
+   "video": "XXCSNMLzO9U",
+   "t": 300,
+   "caption": "The Conspiracist Type 9 in its case in the bunker"
+  },
+  {
+   "item": "uv1",
+   "video": "UPFvLA2StJ4",
+   "t": 682,
+   "caption": "The Silver 1922 in the Big Shots Ammu-Nation menu"
+  },
+  {
+   "item": "uv100",
+   "video": "eIYVCeCUjRA",
+   "t": 205,
+   "caption": "The La Polilla Negra VF-G1 in the weapon locker"
+  },
+  {
+   "item": "uv97",
+   "video": "eIYVCeCUjRA",
+   "t": 105,
+   "caption": "The Marabunta Grande KZ-59 in the weapon locker"
+  },
+  {
+   "item": "uv33",
+   "video": "XXCSNMLzO9U",
+   "t": 543,
+   "caption": "Couch Potato Mustang .357: you get it by sitting on the sofa (French game text)"
+  },
+  {
+   "item": "uv44",
+   "video": "XXCSNMLzO9U",
+   "t": 621,
+   "caption": "The Double Cross Vatra on the weapon wheel, with its stats (French game text)"
+  },
+  {
+   "item": "uv72",
+   "video": "Jza3XbSmJIw",
+   "t": 152,
+   "caption": "The Throttler Verro"
+  },
+  {
+   "item": "uv105",
+   "video": "rSIqsSFPrQA",
+   "t": 372,
+   "caption": "The Island Poacher FF-50 at the boathouse"
+  },
+  {
+   "item": "e9",
+   "video": "sVyi5WXLXAQ",
+   "t": 43,
+   "caption": "Inside the container by Lake Tallaloko, at the workbench"
+  },
+  {
+   "item": "e9",
+   "video": "sVyi5WXLXAQ",
+   "t": 78,
+   "caption": "After the jump: the endless container corridors"
+  },
+  {
+   "item": "uv50",
+   "video": "XXCSNMLzO9U",
+   "t": 113,
+   "caption": "The boathouse at the Pelican Valley research outpost"
+  },
+  {
+   "item": "uv50",
+   "video": "XXCSNMLzO9U",
+   "t": 119,
+   "caption": "The boathouse door keypad (code 0212)"
+  },
+  {
+   "item": "uv50",
+   "video": "XXCSNMLzO9U",
+   "t": 128,
+   "caption": "Pick-up prompt for the Crabshack VF5 inside (French game text)"
+  },
+  {
+   "item": "uv123",
+   "video": "XXCSNMLzO9U",
+   "t": 430,
+   "caption": "Map: Dino Golf in Frogswater, west of Ambrosia"
+  },
+  {
+   "item": "uv123",
+   "video": "XXCSNMLzO9U",
+   "t": 439,
+   "caption": "The batting cages at Dino Golf"
+  },
+  {
+   "item": "uv123",
+   "video": "XXCSNMLzO9U",
+   "t": 448,
+   "caption": "Pick-up prompt for the Buntosaurus Bat in a cage (French game text)"
+  },
+  {
+   "item": "uv33",
+   "video": "XXCSNMLzO9U",
+   "t": 534,
+   "caption": "Sit on the sofa off Tanglewood Ln to get it"
+  },
+  {
+   "item": "uv23",
+   "video": "XXCSNMLzO9U",
+   "t": 558,
+   "caption": "The Big Day Motel off US-35, north of Ambrosia"
+  },
+  {
+   "item": "uv23",
+   "video": "XXCSNMLzO9U",
+   "t": 573,
+   "caption": "Room 115: the pistol on the nightstand"
+  },
+  {
+   "item": "uv23",
+   "video": "XXCSNMLzO9U",
+   "t": 576,
+   "caption": "Picked up: the Stoner K17 MCD (French game text)"
+  },
+  {
+   "item": "uv44",
+   "video": "XXCSNMLzO9U",
+   "t": 615,
+   "caption": "On the seabed off Bobcat Key: the pick-up prompt (French game text)"
+  },
+  {
+   "item": "uv29",
+   "video": "XXCSNMLzO9U",
+   "t": 627,
+   "caption": "Map: the north tip of Bobcat Bight"
+  },
+  {
+   "item": "uv29",
+   "video": "XXCSNMLzO9U",
+   "t": 636,
+   "caption": "The crashed paratrike in a tree: shoot it down"
+  },
+  {
+   "item": "uv29",
+   "video": "s0Pz2UxTcL4",
+   "t": 257,
+   "caption": "The paratrike on the ground, with the pick-up prompt (Portuguese game text)"
+  },
+  {
+   "item": "uv127",
+   "video": "XXCSNMLzO9U",
+   "t": 654,
+   "caption": "Map: the shore between Bobcat Bight and Bobcat Key"
+  },
+  {
+   "item": "uv127",
+   "video": "XXCSNMLzO9U",
+   "t": 660,
+   "caption": "The hatch of the half-sunken tank"
+  },
+  {
+   "item": "uv127",
+   "video": "XXCSNMLzO9U",
+   "t": 672,
+   "caption": "Pick-up prompt for the Soldier's Combat Knife (French game text)"
+  },
+  {
+   "item": "uv118",
+   "video": "s0Pz2UxTcL4",
+   "t": 282,
+   "caption": "Map: the fishing shacks islet, Wetman Bay"
+  },
+  {
+   "item": "uv118",
+   "video": "s0Pz2UxTcL4",
+   "t": 317,
+   "caption": "Climb into the shack through the window"
+  },
+  {
+   "item": "uv118",
+   "video": "s0Pz2UxTcL4",
+   "t": 332,
+   "caption": "Pick-up prompt for the Kingfishers W-22 (Portuguese game text)"
+  },
+  {
+   "item": "uv109",
+   "video": "s0Pz2UxTcL4",
+   "t": 347,
+   "caption": "Map: the Manatee Motel, Grassrivers"
+  },
+  {
+   "item": "uv109",
+   "video": "s0Pz2UxTcL4",
+   "t": 367,
+   "caption": "The Manatee Motel"
+  },
+  {
+   "item": "uv61",
+   "video": "s0Pz2UxTcL4",
+   "t": 976,
+   "caption": "The hatch in the mobile home floor"
+  },
+  {
+   "item": "uv61",
+   "video": "s0Pz2UxTcL4",
+   "t": 996,
+   "caption": "The Conspiracist Type 9 in its case down in the bunker"
+  },
+  {
+   "item": "uv100",
+   "video": "s0Pz2UxTcL4",
+   "t": 1086,
+   "caption": "Pick-up prompt for the La Polilla Negra VF-G1 at the Watson Bay safehouse (Portuguese game text)"
+  },
+  {
+   "item": "uv100",
+   "video": "s0Pz2UxTcL4",
+   "t": 1096,
+   "caption": "The La Polilla Negra VF-G1"
+  },
+  {
+   "item": "uv97",
+   "video": "UPFvLA2StJ4",
+   "t": 253,
+   "caption": "The Nova Auto junkyard gate, Hamlet (M7 Compound)"
+  },
+  {
+   "item": "uv97",
+   "video": "UPFvLA2StJ4",
+   "t": 281,
+   "caption": "Pick-up prompt for the Marabunta Grande KZ-59 (Portuguese game text)"
+  },
+  {
+   "item": "n21",
+   "video": "UPFvLA2StJ4",
+   "t": 565,
+   "caption": "Pawn & Gun, Port Gellhorn: the shopfront"
+  },
+  {
+   "item": "uv63",
+   "video": "UPFvLA2StJ4",
+   "t": 581,
+   "caption": "The Basher Gorse 425 in the Pawn & Gun menu ($1,790)"
+  },
+  {
+   "item": "n3",
+   "video": "UPFvLA2StJ4",
+   "t": 609,
+   "caption": "Inside Guns Aplenty!, Watson Bay"
+  },
+  {
+   "item": "uv107",
+   "video": "UPFvLA2StJ4",
+   "t": 617,
+   "caption": "The Fincredible Laird 350 in the Guns Aplenty! menu ($2,000)"
+  },
+  {
+   "item": "uv32",
+   "video": "UPFvLA2StJ4",
+   "t": 641,
+   "caption": "The Honky Tonk Mustang .357 in Phil's menu ($3,780)"
+  },
+  {
+   "item": "n8",
+   "video": "UPFvLA2StJ4",
+   "t": 649,
+   "caption": "Inside Phil's Ammu-Nation, Southside"
+  },
+  {
+   "item": "uv83",
+   "video": "UPFvLA2StJ4",
+   "t": 653,
+   "caption": "The Star Spangled 556 in Phil's menu ($3,050)"
+  },
+  {
+   "item": "n6",
+   "video": "UPFvLA2StJ4",
+   "t": 673,
+   "caption": "Big Shots, Hamlet: the entrance"
+  },
+  {
+   "item": "n6",
+   "video": "UPFvLA2StJ4",
+   "t": 689,
+   "caption": "Inside Big Shots"
+  },
+  {
+   "item": "uv14",
+   "video": "UPFvLA2StJ4",
+   "t": 697,
+   "caption": "The Sand Storm ES9 in the Big Shots menu ($1,470)"
+  },
+  {
+   "item": "uv27",
+   "video": "UPFvLA2StJ4",
+   "t": 717,
+   "caption": "The Mahi Nipper .38 in Chuck's menu ($1,160)"
+  },
+  {
+   "item": "uv73",
+   "video": "66_pjLjTsyI",
+   "t": 193,
+   "caption": "The throne camp in north Kelly County at night: look into the fire"
+  },
+  {
+   "item": "uv73",
+   "video": "66_pjLjTsyI",
+   "t": 393,
+   "caption": "Pick-up prompt for the Hellspawn Comshot 12 afterwards"
   }
  ]
 }
