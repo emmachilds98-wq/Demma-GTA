@@ -15,7 +15,9 @@ Start state: `main` = `503905b`. Coverage (`node tools/coverage.js`): finds/secr
 | 4 | Cloud research (`queue/*`) | `docs/PICTURE-QUEUE.md` only | CC BY search and licence check in batches; grep `stills.json` by video id first | ranked, deduped queue: video id, creator, licence-check date, timestamps, target item ids, why it helps | started |
 | 5 | Cloud content/map (`content/*`) | data rows in `data/*.js` (not `stills.js`), captions, map links | existing sources (gtadb, Open GTA 6 Map, Field Guide) | picture-target items have clear where-text and map links; no media files touched | started |
 | 6 | Coordinator | `docs/HANDOFF.md`, `docs/COVERAGE.md`, merges | none | each integrated batch passes `check_accuracy` (0 at Ch 2), `smoke`, 420 px check, /go-live with a green Pages run; final handover with totals and next queue | running |
-| — | Waiting on Emma | — | her own salon-menu screenshots during New Look (surest source for looks); merging docs PRs #12 (`GAPS.md`) and #13 (`HOME-PLAN.md`) | she answers / merges | open |
+| — | Waiting on Emma | — | merging docs PRs #12 (`GAPS.md`) and #13 (`HOME-PLAN.md`) | she merges | open |
+
+**Emma, 5 Dec 16:29: "I will not take screenshots. Remember this."** Don't ask her for screenshots or plan around them (PLAN Phase 1.1 and `pack_own.py` are dropped). Find pictures from videos, web search, social media and databases: reuse an image only where its licence allows (CC BY video stills, Rockstar media, approved CC sources, or written creator permission); anything else is a lead for facts or for finding a usable video.
 
 The tables in §0 and §3 below are kept for detail and method; where they disagree with this table, this one wins.
 
