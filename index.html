@@ -2982,16 +2982,16 @@ const ppLoad = n => PPL[n] || (PPL[n] = fetch("pp/" + n + ".json").then(r => r.j
 const ppFill = root => (root || document).querySelectorAll("img[data-pp]").forEach(im => { const id = im.dataset.pp; if (PPC[id]) { im.src = PPC[id]; im.removeAttribute("data-pp"); return; } ppLoad(PPI[id]).then(() => { if (PPC[id]) { im.src = PPC[id]; im.removeAttribute("data-pp"); } }); });
 const ppImg = (k, cls, extra) => `<img class="${cls}" data-pp="${plPic(k)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" ${extra || ""}>`;
 const PIC = {gop:'<path fill-rule="evenodd" d="M3 4h18v15h-2v2h-3v-2H8v2H5v-2H3zm9 3.5a4 4 0 100 8 4 4 0 000-8zm0 2.3a1.7 1.7 0 110 3.4 1.7 1.7 0 010-3.4z"/>', sec:'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/>', enc:'<path d="M10.5 3h3l-.6 11h-1.8zM12 16.5a2 2 0 110 4 2 2 0 010-4z"/>', act:'<path d="M7 4l13 8-13 8z"/>', col:'<path d="M3 8h18v4H3zM5 12h14v9H5zM11 8h2v13h-2zM12 8C9 8 7 6.5 8 4.5S12 5 12 8c0-3 3-5.5 4-3.5S15 8 12 8z"/>', shop:'<path d="M3 9h11l1-2h6v4h-5l-1 3h-3l-1 6H7l1-6H3z"/>', car:'<path d="M14.7 6.3a4 4 0 00-5.4 5L3 17.6 6.4 21l6.3-6.3a4 4 0 005-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>', style:'<path d="M6 3a3 3 0 110 6 3 3 0 010-6zm0 12a3 3 0 110 6 3 3 0 010-6zm2.6-7.4L21 20h-3l-7.6-7.6zM21 4L13 12l-1.5-1.5L18 4z"/>'};
-const mapStyle = () => st.mapStyle || "det";
+const mapStyle = () => st.mapStyle || "off";
 const pinHtml = i => { const d = st.done[i.id], late = i.dl && !d && i.dl < st.ch; const col = (MTYPES.find(t => t[0] === i.t) || [0, 0, "#888"])[2]; const gl = KGL[i.kind] || (i.t === "act" && AGL[i.ak]) || PIC[i.t]; const tx = d ? "✓" : i.ue ? "U" : i.kind === "Fence" ? "$" : gl ? `<svg viewBox="0 0 24 24" class="pg">${gl}</svg>` : ""; return `<div class="mp${placeOf(i).how === "rand" ? " ap rnd" : placeOf(i).how !== "spot" ? " ap" : ""}${d ? " dn" : ""}${i.dl && !d ? (late ? " late" : " dl") : ""}${mapSel === i.id ? " hit" : ""}" style="--c:${col}">${tx}</div>`; };
-/* Deepest zoom: the detailed tiles are real down to zoom 5 (1 px per metre); zoom 6 is an AI 2x upscale of 5 (5 Dec 2026). The poster stays native at 4. */
+/* Deepest zoom: the detailed tiles are real down to zoom 5 (1 px per metre); zoom 6 is an AI 2x upscale of 5 (5 Dec 2026). The poster (default style since 5 Dec 2026) was re-aligned to the detailed map (about 4 m off on average, was 10 to 28 m) and AI-upscaled 4x from its zoom 4, so it is real to 4 and upscaled at 5 and 6. */
 const MAXZ = 6;
 const initLeaflet = () => {
   if (LM || typeof L === "undefined") return !!LM;
   const tb = [[-9180 / 16, 0], [0, 6600 / 16]];
   LM = L.map("lmap", {crs:L.CRS.Simple, minZoom:-1, maxZoom:MAXZ, zoomSnap:0, zoomDelta:0.5, wheelPxPerZoomLevel:90, wheelDebounceTime:20, bounceAtZoomLimits:false, maxBounds:[[-9180 / 16 - 60, -60], [60, 6600 / 16 + 60]], attributionControl:false, zoomControl:true});
   const tlo = {tileSize:1024, minZoom:-2, maxZoom:MAXZ, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
-  LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg?v=7", {...tlo, maxNativeZoom:6}); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg", tlo); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1;
+  LBase.det = L.tileLayer("mt/{z}/{x}_{y}.jpg?v=8", {...tlo, maxNativeZoom:6}); LBase.off = L.tileLayer("pt/{z}/{x}_{y}.jpg?v=2", {...tlo, maxNativeZoom:6}); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1;
     LM.zoomControl.setPosition("bottomright");
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
   LPlaces.addTo(LM);
