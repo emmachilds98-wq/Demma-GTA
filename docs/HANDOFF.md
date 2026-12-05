@@ -27,6 +27,14 @@ Every thread: `git pull` before each batch, commit per batch, Log entry here, `c
 - **Idea**: `pack_own.py` for Emma's own screenshots (PLAN Phase 1.1) is still the surest way to get the remaining salon looks.
 - **Data clash to check**: Pearl House menu prices in `D0F-Mam0tcs` are about 12 % above our NiaDB prices, and its Lucia colour page shows several colours where our data lists only Lilac Blue (Log, batch 27).
 
+### Best method found so far (map tiles, 5 Dec 2026)
+- **Work on the tiles in the cloud, not on Emma's PC.** Stitch `mt/5` into one numpy canvas (z5 px = game x + 9984, 10368 − game y), so every check is a cheap array crop instead of a browser screenshot. Scripts and notes: `tools/map-icons/README.md`.
+- **Find baked-in icons by template matching, then check each hit by eye** on one contact sheet (dozens of icons in one image read, not one call each). Paint out with OpenCV inpaint and snap to the local flat colours so it stays crisp. Patch lower zooms from the clean z5 (downsample and paste) rather than redoing each level.
+- **Never remove information**: every cleaned icon gets one of our pins unless one is within 60 m; name it from a second source (Open GTA 6 Map within 40 m) or mark it unconfirmed.
+- **AI upscaling without heavy setup**: `pip install torch` from PyPI works (download.pytorch.org and huggingface.co are blocked); load the Real-ESRGAN `.pth` only with `torch.load(weights_only=True)`. 204 tiles took about 45 minutes on 2 processes; start it early and do the data work meanwhile.
+- **Visual check**: Playwright at 420 px; get the Leaflet map with `L.Map.addInitHook(function(){window.__LM=this})` in an init script, then `__LM.setView()` to each spot (`/tmp`-style script in the Log entry). No need for Emma's browser pane.
+- **Deploys**: if the Pages deploy step fails, do not "re-run failed jobs" (it fails again with two `github-pages` artifacts); start a fresh run with `gh api -X POST repos/emmachilds98-wq/Demma-GTA/actions/workflows/pages.yml/dispatches -f ref=main`. A 270 MB site deployed fine that way.
+
 ### Picture batches since
 Batches 28–30 were finished by a later pictures thread (Log). Take the next free capture names from section 3 item 1, not from here.
 
