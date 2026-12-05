@@ -39,7 +39,8 @@ button.brand:focus:not(:focus-visible){outline:none}
 .q{flex:1;position:relative}
 .q input{width:100%;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Archivo,sans-serif;padding:0 16px 0 40px}
 .q input:focus{outline:3px solid color-mix(in srgb,var(--sea) 45%,transparent);border-color:var(--sea)}
-.q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted)}
+.q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted);pointer-events:none}
+header.top,header.top *{-webkit-tap-highlight-color:transparent}
 .prog{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
 .prog b{display:block;color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
 h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
@@ -1464,7 +1465,10 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 html:not(#z) .endbox .er{flex-wrap:wrap}html:not(#z) .endbox .er b{flex:1 1 10em;min-width:0}
 /* lean layout on phones (Dec 2026): less padding, smaller banners; html:not(#z) beats the theme rules */
 @media(max-width:600px){
-header.top{padding-top:max(6px,env(safe-area-inset-top,0px))}
+header.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+/* Emma, 5 Dec 19:16: the bar sat partly under the phone's status area and the search's left side gave a dark tap shade.
+   A solid strip behind the status area; the magnifier lets taps through to the box; no grey tap flash anywhere in the bar */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;pointer-events:none}
 
 html:not(#z) .nowban{height:92px}
 .nowhd{margin-bottom:6px}.segs{margin-bottom:8px}
