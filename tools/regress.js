@@ -126,7 +126,15 @@ const srv = http.createServer((q, r) => {
       await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await p.waitForFunction(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden, null, { timeout: 4000 }).catch(() => {});
       t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Meditation/i.test(document.querySelector("#pinSheet").innerText)), "search: a layer spot opens on the map with its card");
       t(JSON.stringify((await state()).done) === dn1 && (await state()).ch === ch0, "search: opening a layer spot leaves ticks and chapter alone");
-      await p.evaluate(() => document.querySelector("[data-pclose]").click()); } }
+      await p.evaluate(() => document.querySelector("[data-pclose]").click());
+      // activity types (lane 1 item 1): own badge and search group; the filter sheet's type row turns every layer of that type on or off together
+      r = await srch("fishing"); t(/Fishing/.test(r.txt) && await p.evaluate(() => !!document.querySelector("#resList .bd.kd")), "search: activity types have their own badge and group");
+      await p.evaluate(() => { location.hash = "map"; }); await wait(900); await mf("open");
+      const kOn = () => p.evaluate(() => Object.keys(LAYERS).filter(k => LAYERS[k].kind === "smash").map(k => { const e = document.querySelector(`#mapFS [data-mf="ly:${k}"]`); return e ? e.getAttribute("aria-checked") : "none"; }));
+      const k0 = await kOn(); await mf("lk:smash"); const k1 = await kOn(); await mf("lk:smash"); const k2 = await kOn();
+      t(k1.length && !k1.includes("none") && new Set(k1).size === 1 && k2.every(x => x !== k1[0]), "map: a type row shows or hides all its layers together", [k0, k1, k2].map(x => x.join("/")).join(" > "));
+      if (k0.join() !== k2.join()) await mf("lk:smash");
+      await p.evaluate(() => { const x = document.querySelector("#mapFS [data-mfclose], #mapFS .psx"); if (x) x.click(); }); } }
   // Back from a result returns to the search with its query and scroll
   { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);
     await p.evaluate(() => [...document.querySelectorAll("#resList [data-jump]")].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);
