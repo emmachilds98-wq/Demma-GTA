@@ -1,5 +1,7 @@
 # Plan: design and pictures (written 3 Dec 2026)
 
+**Home page and first arrival (5 Dec 2026):** see `docs/HOME-PLAN.md` (merge the Home overlay into Now, a three-step first run, a shorter Now, links out of every row).
+
 **Status on 5 Dec 2026**: Phase 0 done (MeowDB/NiaDB looks data is used with permission). Phase 2 done apart from the pictures themselves (coverage report is `tools/coverage.js` → `docs/COVERAGE.md`; Collect rows and map pins show real thumbs). Phase 3 done (Looks header, grid, edge fades, "N of M" headers, Then button). Emma can already add her own photos to any item with "Add photo" (More → Look → Your photos imports many at once by file name), so the `em-` pack tool in Phase 1.1 is only needed to make her shots part of the app for everyone. **Phase 1 (real hair pictures) is still the top picture job**, now with clothes too: see `docs/HANDOFF.md` section 3, step 1.
 
 Review done at 420 px with Playwright: no console errors on Now, Collect, More → Looks and Map. Emma is in Chapter 2; her next mission is **New Look** (Pearl House Hair Salon). Read `docs/TAKEOVER-PLAN.md` first (rules, Windows setup, stills pipeline); this file only covers design and new picture work. Work through the phases in order. Each phase ends with the check in `CLAUDE.md`, a commit to `main` and a line in `docs/HANDOFF.md`.
@@ -60,3 +62,12 @@ Observed at 420 px:
 1. Ask Emma the Phase 0 MeowDB question, and whether she'll take salon screenshots during New Look.
 2. If she's in a cloud session: do Phase 0 copy fix, Phase 3 Looks header and grid, `tools/coverage.py`, and `pack_own.py` (it can be tested with any sample JPG). None of these need her browser.
 3. If she's in a local session: the hair video search (Phase 1.2), then wiring the looks to pictures (Phase 1.3).
+
+## Phase 5: fill the gaps found against the database sites (added 5 Dec 2026, detail in `docs/GAPS.md`)
+Cloud is fine for all of it except pictures. Open GTA 6 Map's raw data is at `https://raw.githubusercontent.com/fbritoferreira/gta6/main/public/data/locations.json` (CC BY 4.0; its screenshots are not CC BY, don't use them).
+1. **Per-item collectibles**: import flamingos, cards (by set), WAiNK (by kind), magazines/comics/book swaps, meditation spots, underwater discoveries and treasure, stunt jumps, under-the-bridge, knife flights, BASE jumps, hoops, drone trials, races, watches, Ahol street art, meteorites as a "Collectibles" map layer with a tick per item and "N of M (needed for 100%: K)" per type. Mark `confidence: "community"` points dashed until a second source (Field Guide map) agrees. Check each type's region against the chapter it opens; keep mission-tied ones gated.
+2. **Map services**: add the missing place types (bus stops, EV chargers, towable ATMs, street food, bars, cafés, convenience and liquor stores, helipads, parking garages, car washes, rentals, car meets) to `GPL`/`PCAT` after deduping against our 1,778 places.
+3. **Free stuff layers**: weapon pickups, SCOOP containers, safes with cash, standout vehicles (feeds HANDOFF item 8(d)), Wyman's cars (Ultimate).
+4. **Secrets diff**: name-by-name diff of the Field Guide's 130 discoveries against `SECRETS`/`ENC`/`GOPS`/`COL` (lead list in GAPS.md); rejects go in `docs/SWEEP-SEEN.md`.
+5. **Rewards and extras**: collectible rewards from the Field Guide table checked against `CHEATS`; an Animals page (255 by group, legendary animals) and 35 fish species.
+6. **Features**: "Next nearby" on collectibles, district filter with found counts, "In view" list on the map, share-progress link, Confirmed/one-source badge, "needed for 100%" beside counts, map-icon and phone-app tip cards, address line from gtadb's geocoding API.

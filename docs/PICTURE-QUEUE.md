@@ -108,7 +108,9 @@ Backups with the same set: `caVVrR89i8g` GamingWithOva (14:14–22:05), `ChF6VvQ
 | `e41` Iguana target practice, `e94` Rita the fortune teller, `e97` Dolores the snake | Is this the place? | `nM5t373mtNw` Gaming Stories Explained @2:09, 1:35, 3:28 | Also Cool Dog `e19` (Ch 1) @0:25. |
 | `v36` Emerus on a car transporter | What am I looking for? | LunarGaming `hmWLirRHM48` (Purple Drank Emerus, Ch 1–2) | LunarGaming is usually CC BY; confirm it's the transporter one. |
 
-### B7. Round 2 candidates (5 Dec, licence NOT yet checked)
+### B7. Round 2 candidates (5 Dec): all 10 are Standard YouTube Licence, leads only
+Checked on the watch pages by the PC thread, 5 Dec 16:50: `u4iB7IvBJKE G7j-BmK8idU MFmVu2Vlzl0 5XxYHQnaufM 2dNyyBilo8M RCpMjCbTGo0 BT_cH_TyZv8 x5MyJPeynmQ PONwxNK7Hss pUxlD-8gp94` are all Standard YouTube Licence. Use them for facts and timestamps only; no stills.
+
 The cloud can't read YouTube's licence line (Keenable returned no licence text even for a known CC BY video), so these need the PC's one-call check before anything else. Picked for footage type: short single-topic clips and no-commentary runs.
 
 | Video | Channel, length | Target | Why |

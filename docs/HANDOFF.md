@@ -12,10 +12,10 @@ Start state: `main` = `503905b`. Coverage (`node tools/coverage.js`): finds/secr
 | 1 | PC picture thread (`pic/*`) | `tools/video-stills/`, `stills.json`, `data/stills.js`, `op/y*.json` | Ch 2 places first: Pearl House `hs17` and Bargain World `ks67` fronts/interiors and menus (harryodini588 `D0F-Mam0tcs`, `kQzUM6FVQBY` 26:38), other starter salon menus | stills on `hs17`, `ks67` and each salon a Ch 2 player can reach; captions say what to notice | queued |
 | 2 | PC picture thread | same | 30 Ch 0–2 specials and 38 gun/melee rows without a picture (§3 item 5 list); queue doc leads | each new still shows the name or stat card | queued |
 | 3 | PC picture thread | same | Ch 1–2 finds/secrets/encounters without a picture (`docs/COVERAGE.md`): collectible containers, entrances, safe doors, mission-start landmarks | one clear frame per item, no near-duplicates | queued |
-| 4 | Cloud research (`queue/*`) | `docs/PICTURE-QUEUE.md` only | CC BY search and licence check in batches; grep `stills.json` by video id first | ranked, deduped queue: video id, creator, licence-check date, timestamps, target item ids, why it helps | started |
-| 5 | Cloud content/map (`content/*`) | data rows in `data/*.js` (not `stills.js`), captions, map links | existing sources (gtadb, Open GTA 6 Map, Field Guide) | picture-target items have clear where-text and map links; no media files touched | started |
+| 4 | Cloud research (`queue/*`) | `docs/PICTURE-QUEUE.md` only | CC BY search and licence check in batches; grep `stills.json` by video id first | ranked, deduped queue: video id, creator, licence-check date, timestamps, target item ids, why it helps | done: `docs/PICTURE-QUEUE.md` (rounds 1 and 2 on main); B7 needs the PC's licence check |
+| 5 | Cloud content/map (`content/*`) | data rows in `data/*.js` (not `stills.js`), captions, map links | existing sources (gtadb, Open GTA 6 Map, Field Guide) | picture-target items have clear where-text and map links; no media files touched | done: map buttons on every find/secret/encounter, 40 Ch 1–2 pins, 13 shop Where lines (live 16:45) |
 | 6 | Coordinator | `docs/HANDOFF.md`, `docs/COVERAGE.md`, merges | none | each integrated batch passes `check_accuracy` (0 at Ch 2), `smoke`, 420 px check, /go-live with a green Pages run; final handover with totals and next queue | running |
-| — | Waiting on Emma | — | merging docs PRs #12 (`GAPS.md`) and #13 (`HOME-PLAN.md`) | she merges | open |
+| — | Waiting on Emma | — | docs PRs #12 and #13 | merged into main 16:52 (Emma: "put current complete work on GitHub") | done |
 
 **Emma, 5 Dec 16:29: "I will not take screenshots. Remember this."** Don't ask her for screenshots or plan around them (PLAN Phase 1.1 and `pack_own.py` are dropped). Find pictures from videos, web search, social media and databases: reuse an image only where its licence allows (CC BY video stills, Rockstar media, approved CC sources, or written creator permission); anything else is a lead for facts or for finding a usable video.
 
@@ -107,6 +107,7 @@ Run the two lanes side by side: one thread on Emma's PC (only it can capture You
 | 7 | Cloud | **Catalogue facts**: second source for ~110 "(one guide)" car prices, spawn areas, standout cars as finds, gun kits, knife `WSTOCK`; then Car stats filters ("no tracker", "keepable now") and a search box in the car builder | item 8 | Lots of rows marked one source; the filters help at Ch 2. |
 | 8 | Cloud | **Your look extras**: more jewellery, hats and glasses rows; second source for Lucia's one-source piercings (pictures for grills/piercings/jewellery go to the PC lane's queue) | Log 5 Dec 15:40 | Page is new; content is thin. |
 | 9 | Cloud | **Secrets leftovers, then the Chapters 4 and 5 content sweep** (diff GTABase's Strangers & Freaks list against `SIDE`) | items 6 and 7 | Ch 4–5 is far from where Emma is; the leftovers need a second source that may not exist yet. |
+| 10a | Cloud | **Cleaner home page** (merge the Home overlay into Now, three-step first run, shorter Now with one deadline block and a "More to do" switch, links out of every row) | `docs/HOME-PLAN.md` | Every visit starts there; `index.html` only. Do its step D after row 4's cross-links are live. |
 | 10 | Any | **Usability P3** (search in the address, a "Quick" row on More, desktop layout) | `docs/UX-TEST.md` | Polish once rows 4 and 5 are live. |
 | 11 | Any | **Housekeeping**: REVIEW 10's QR code (needs a QR library); delete `claude/atms-open-gta6-map` (Emma said yes; cloud can't delete branches, so do it from github.com → Branches or her PC) | — | Low value. |
 | — | Waiting | Emma's hand-saved GTA Wiki pages, gta6database's reply, gtadb's tiles (item 10), her Pearl House check during New Look | items 9 and 10 | Don't chase. |
@@ -169,6 +170,11 @@ Open, shown as unconfirmed in the app: Shark Knife spot (`g46`), Dirt Merchants 
 - Rules, Windows setup and the stills pipeline: `docs/TAKEOVER-PLAN.md`, `docs/VIDEO-STILLS.md`. Design plan: `docs/PLAN.md`.
 
 ## Log (newest first)
+
+### 5 Dec 2026, 16:55 UTC: lead picture push, coordinator (merges 1 to 3)
+- Merged and live (deploys green, byte check can't run from the cloud): picture queue (`docs/PICTURE-QUEUE.md`), GTA 6 Wiki in-game map frames on the book swaps `c17`/`c18` (queue A10, no capture), map buttons on every find/secret/encounter card plus 40 Ch 1–2 pins (content thread), 13 clearer shop Where lines, docs PRs #12 and #13.
+- Checked and skipped: GTA 6 Wiki Peewees billboard frames for `c20`/`c21` (zoomed-out maps full of icons; they don't show which marker is the billboard).
+- PC thread: batch 34 capturing (queue section A plus CC BY How to Everything shorts). Section B leads are mostly Standard YouTube Licence (leads only); only `hmWLirRHM48` is CC BY.
 
 ### 5 Dec 2026, 17:25 UTC: shop Where lines for PICTURE-QUEUE section C (captions and map thread)
 - Lead's ask: sharpen Where lines and pins for the section C items with no picture source. All 24 already had pins. 13 shop rows in `data/shops.js` now name a neighbour you can see from the street (Open GTA 6 Map spots within ~40 m of our pin): n4 n7 n9 n14 n19 n23 hs6 hs7 hs9 hs11 hs14 hs16 hs18. Left as they were: n10 n11 n12 n15 n16 n20 hs12 hs13 o3 o11 o14 (no named neighbour or the line already says one). Side note: Open GTA 6 Map also has a "Couch Trap" by Ledford Motorcycle Workshop in Grayson, which supports our `e38` start (CONFLICTS row still open).
