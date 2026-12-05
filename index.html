@@ -1435,8 +1435,11 @@ body[data-view=more]:not([data-sub=home]):not([data-sub=look]) .appupd{display:n
 .mfold{display:none}.mfold .b{background:rgba(127,127,127,.25);border-radius:10px;padding:1px 7px;font-size:12px}.mcl.sm{width:30px;height:30px;border-width:3px;font-size:12px}.pgl{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:50vh;overflow-y:auto}
 @media(max-width:600px){.lfwrap .mfold{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}.lfwrap.fold #mapT{display:none}.lfwrap .mtop{gap:5px}.lfwrap .chips button{height:32px;padding:0 10px;font-size:13px}.chips.mf.mt .mtg{height:30px;font-size:13px}.lfwrap .mq input{height:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.a2hs{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:1001;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 18px #0007;font-size:14px}.a2hs span{flex:1}.a2hs button{width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:inherit;font-size:20px;cursor:pointer}
 /* lean layout on phones (Dec 2026): less padding, smaller banners; html:not(#z) beats the theme rules */
 @media(max-width:600px){
+header.top{padding-top:max(6px,env(safe-area-inset-top,0px))}
+
 html:not(#z) .nowban{height:92px}
 .nowhd{margin-bottom:6px}.segs{margin-bottom:8px}
 html:not(#z) .hero2{padding:12px;gap:5px;border-radius:16px;margin-bottom:10px}
@@ -1447,7 +1450,7 @@ html:not(#z) .hero2 .hbtn button{min-height:38px;font-size:14px}
 .find{margin:8px 0}.find summary{min-height:40px;font-size:15px}
 .cgn{margin:0 0 4px;font-size:13px}
 p.note{font-size:13px;margin:6px 0}
-.empty{padding:12px 0;font-size:14px}.gc>.empty{padding:10px}.wa .pcard,.wa>svg{height:58px!important}.welc h2{margin:14px 0 6px}html:not(#z) .ph .ov small:first-child{display:none}
+.empty{padding:12px 0;font-size:14px}.gc>.empty{padding:10px}.wa .pcard,.wa>svg{height:58px!important}.welc h2{margin:14px 0 6px}.mtiles{gap:6px}.mtile{min-height:50px;padding:8px 12px;gap:1px}.mtile small{font-size:12px}.mth{margin:14px 0 6px}html:not(#z) .ph .ov small:first-child{display:none}
 }
 </style>
 </head>
@@ -3025,7 +3028,7 @@ const wDraw = () => {
   const rc = wRegs(), regs = JUMPS.slice().sort((x, y) => (y[0] === base) - (x[0] === base));
   const cnt = o => !o || !o.n ? `<em class="z">Nothing to do here yet</em>` : `<em>${o.n} to do${o.due ? `<span class="wdue">${o.due} before the chapter ends</span>` : ""}</em>`;
   const story = first
-    ? `<div class="wstory"><img src="${oimg(CHPH[1])}" alt=""><div class="wsi"><span class="wk">New here?</span><h2>Tell the guide where you are</h2><p>It only shows what's open to you, so nothing from later in the story slips through.</p><div class="wacts"><button class="btn" type="button" data-wscroll="1">Set where I am</button></div></div></div>`
+    ? `<div class="wstory"><img src="${oimg(CHPH[1])}" alt=""><div class="wsi"><span class="wk">New here?</span><h2>Tell the guide where you are</h2><p>Nothing from later in the story shows.</p><div class="wacts"><button class="btn" type="button" data-wscroll="1">Set where I am</button></div></div></div>`
     : `<div class="wstory"><img src="${oimg(CHPH[ch] || "vc08")}" alt=""><div class="wsi"><span class="wk">Chapter ${ch} · ${CHN[ch] || ""}</span>${nx ? `<small>Next story mission</small><h2>${wEsc(nx.n)}</h2>${who ? `<p>Play as ${who}</p>` : ""}` : `<h2>Story finished</h2>`}<div class="wacts"><button class="btn" type="button" data-wnav="now">Carry on</button>${nx ? `<button class="btn ghost" type="button" data-wjump="${nx.id}">Mission details</button>` : ""}</div><span class="wprog">${done} of ${mains.length} story missions done</span></div></div>`;
   el.innerHTML = `<div class="win"><div class="wtop"><span class="kick">GTA VI guide</span>${first ? "" : `<button class="wx" type="button" data-wclose="1" aria-label="Close the home screen">×</button>`}</div><h1 id="wH">${first ? "Welcome to Leonida" : "Home"}</h1>
   ${story}
@@ -3043,6 +3046,11 @@ const wDraw = () => {
 const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
+/* one-time tip in iPhone/iPad Safari: add to Home Screen (never shown when already opened from the Home Screen) */
+{ const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  if (ios && !standalone && !st.a2hs) { const t = document.createElement("div"); t.className = "a2hs"; t.setAttribute("role", "status");
+    t.innerHTML = '<span>Install: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><button type="button" aria-label="Dismiss">×</button>';
+    t.querySelector("button").onclick = () => { st.a2hs = 1; save(); t.remove(); }; document.body.appendChild(t); } }
 $("#welcome").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.wclose) { wClose(); return; }
