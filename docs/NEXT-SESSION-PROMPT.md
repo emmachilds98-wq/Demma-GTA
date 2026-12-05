@@ -1,30 +1,15 @@
-# Next-team prompt (refreshed 5 Dec 2026, 16:00 UTC)
+# Next-team prompt (refreshed 5 Dec 2026, 18:10 UTC)
 
 Paste this into a new Claude Code session. Picture work (steps 1 to 3) needs the **Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`** on Emma's PC, because YouTube blocks cloud sessions and the stills come through the built-in browser. Steps 4 to 10 work in a cloud session. Section 0 of `docs/HANDOFF.md` has the recommended thread breakdown (one picture-capture thread on the PC, the rest in the cloud), the picture method that works best (Creative Commons playthroughs with timestamped chapters, frames pulled off the PC with a one-command Remote Control session) and lessons. If you split the work into parallel threads, give each thread one row of the to-do table at the top of section 3 of `docs/HANDOFF.md` and keep the lanes in `docs/ACCURACY.md` §6.
 
 ```text
-You're taking over my GTA VI companion guide (repo emmachilds98-wq/Demma-GTA, live on GitHub Pages). Read CLAUDE.md, then docs/HANDOFF.md (section 0 first: thread breakdown, best method, "Saving usage" (follow it: I watch my usage), lessons; then rules, current state, what's left), then docs/ACCURACY.md. Use docs/HISTORY.md only to look up details.
+You're taking over my GTA VI companion guide (repo emmachilds98-wq/Demma-GTA, live on GitHub Pages). Read CLAUDE.md, then the top table of docs/HANDOFF.md ("Current work (find things, map filters, all-chapter search)") and docs/PLAN-FIND-SEARCH.md, then docs/ACCURACY.md. Older sections of HANDOFF are detail and method only.
 
-About me: I'm in Chapter 2 (Ultimate Edition), next mission New Look. Nothing from Chapter 3 or later may show at Chapter 2: no names, pins, pictures or hints. Shops, salons, ATMs and other non-story places always show. Quality matters, but I watch my usage: follow "Saving usage" in HANDOFF section 0 (scout with storyboards, small plans, one-call searches, stop when a batch is live). Spoiler-light, UK English, built for my phone.
+About me: I'm in Chapter 2 (Ultimate Edition), next mission New Look. Rule since 5 Dec: information from ALL chapters must be reachable, clearly chapter-labelled, with an optional Current chapter filter I choose; never silently hide later chapters. I will never take screenshots: find pictures yourselves (CC BY video stills, Rockstar media, approved CC sources; other images are leads only).
 
-Sources: the list in CLAUDE.md (GTA 6 Wiki, gtadb.org, Mysteries of Leonida, Open GTA 6 Map, Rockstar media, YouTube for facts with pictures only as stills from CC BY videos; guide sites for facts only, in your own words). Use more sources where needed as long as the info checks out against those. Reddit and X are OK for facts and locations only (never their pictures), marked "(one source)" until a second source agrees. Never MeowDB, Fandom, ViMap, gta6database or leaked files; never fetch gta.wiki. How to Everything videos are fine when they show real gameplay.
+Start with git pull and git status. Everything was merged and live at 28e5fb1. Then work the table's rows in order, one thread per row: search fixes, all-chapter viewing beyond search, the full map-filter walk, the community encounter-list diff, pictures (PC only, one capture thread), map clean-up item 11. Workers push small commits to their own branch; one coordinator merges serially, runs the checks and /go-live.
 
-Start with git pull and git status; there are no open PRs. Then work through the table "The to-do list in order" at the top of section 3 of docs/HANDOFF.md, one row per thread if you run several, and say in your first Log line which row you took:
-PC lane (the Claude desktop app on my PC; only one capture thread at a time):
-1. Clothes and hairstyle pictures (salon looks, Jason's hairstyle magazines, clothing finds, Bargain World and Pearl House) with /stills-batch. Ask me first whether I'll take salon screenshots during New Look.
-2. Special-weapon and gun pictures, Chapters 0 to 2 first (item 5 has the plan).
-3. Pins from in-game map footage, only when 1 and 2 run out of good videos.
-Cloud lanes:
-4. Usability: UX-TEST P1 is live (see the "Final state" entry at the top of the HANDOFF Log). Next: links between related things wherever possible (item to its shop on the map, shop to its items), then UX-TEST P3. Merge the open docs PRs #12 and #13 first.
-5. Map clean-up (section 3 item 11: only our pins on the detailed map, upscale the poster), then UX-TEST P2 (map pin count, nearest gas station, filter chips).
-6. Special-weapon stats: settle the clashes and find second guides.
-7. Guns and cars catalogue facts (item 8), then Car stats filters and a search box in the car builder.
-8. Your look extras (more jewellery, hats and glasses; second sources).
-9. Secrets leftovers, then the Chapters 4 and 5 content sweep.
-10. Usability polish (UX-TEST P3) and housekeeping.
-Waiting on me or others, don't chase: my saved GTA Wiki pages, gta6database's reply, gtadb's map tiles (only use them once they say yes; don't get round their 403).
-
-For every batch: pull first, run node tools/check_accuracy.js (must say 0 problems at Ch 2) and node tools/smoke.js, check at about 420 px with no console errors, commit and push to main, add a short entry to the Log in docs/HANDOFF.md, and end with /go-live. Ask me before anything that can't be undone.
+Every merge: node tools/check_accuracy.js (also checks no item, pin or area id disappears; see tools/inventory.json), node tools/smoke.js, node tools/regress.js, a look at 360/420/1280 px with no console errors, then /go-live. Never delete or merge items, pins, notes or my saved progress without a recorded migration. I watch usage closely: batch searches, keep commits small, stop and hand over when a batch is live.
 ```
 
 ## Car builder: stages left (Emma agreed "build it in stages", 5 Dec 2026)
