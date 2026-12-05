@@ -2393,9 +2393,10 @@ const GPART = {
  sm:["stock","Modular stock",220,-0.5,0.5,0,1],
  sl:["stock","Light stock",265,-0.7,0.7,0,2],
  sh:["stock","Heavy stock",310,0,0,0,0,"one guide says it adds accuracy"],
- ct:["trig","Competition trigger",150,0,0.1,0,1]
+ ct:["trig","Competition trigger",150,0,0.1,0,1],
+ b26:["barrel","26-inch barrel",470,0,0,0,0,"seen on the SM-69"]
 };
-const GALL = s => Object.keys(GPART).filter(k => GPART[k][0] === s && k !== "ai");
+const GALL = s => Object.keys(GPART).filter(k => GPART[k][0] === s && k !== "ai" && k !== "b26");
 /* magazines per gun: [rounds, price]; 0 rounds = size not published */
 const GMAG = {w21:[[24,110],[33,130]], w14:[[20,110],[30,180],[40,235]], w28:[[8,55]], w9:[[40,175]], w19:[[30,234]]};
 /* parts named in that gun's own Modify menu by a guide; other guns get their class's usual slots, marked as a guess */
@@ -2406,11 +2407,12 @@ const GKIT = {
  w19:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, stock:["sh"]},
  w28:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, light:GALL("light"), fgrip:["tbc","aft"]},
  w2:{optic:["ai", ...GALL("optic")], muzzle:["dts","ams"], mag:1, light:GALL("light"), grip:["pg"]},
- w27:{optic:GALL("optic"), muzzle:["dts","ams"]}
+ w27:{optic:GALL("optic"), muzzle:["dts","ams"]},
+ w26:{optic:GALL("optic"), muzzle:["dtb","dts","ams"], barrel:["b26"]}
 };
 const GKIT_CLS = {pistol:["optic","muzzle","mag","light"], smg:["optic","muzzle","mag","light","fgrip","stock"], rifle:["optic","muzzle","mag","barrel","hguard","fgrip","light","grip","stock","trig"], sniper:["optic","muzzle"], shotgun:["optic","muzzle","mag","light","fgrip"]};
 /* prices seen on a particular gun, where they differ from the usual one */
-const GPRICE = {w14:{ams:900, dts:1050, lab:240, tbc:100, bht:130, pg:100}, w2:{dts:765}};
+const GPRICE = {w14:{ams:900, dts:1050, lab:240, tbc:100, bht:130, pg:100}, w2:{dts:765}, w26:{dtb:240}};
 /* guides that disagree about a gun's own numbers (logged in docs/CONFLICTS.md) */
 const GNOTE = {
  w3:"IGN spells it Duke 1992. Its price is disputed.",
@@ -2474,6 +2476,7 @@ const gbPick = (b, i) => { const c = gbCalc(b), w = c.w, kg = gbKit(w), kit = kg
   <p class="gbm"><b>${c.mag ? c.mag : "–"}${c.magQ ? (c.w[12] ? "?" : "+") : ""}</b> rounds${c.quiet ? ' · <span class="bd g">Suppressed</span>' : ""} · <b>${w[12] ? (c.cost ? "about $" + c.cost.toLocaleString("en-GB") : "free once found") : "about $" + c.cost.toLocaleString("en-GB") + "</b> with parts<b>"}</b></p>
   ${w[12] ? `<p class="note">The small marks on the bars show the stock ${bw[1]}. ${vs[4] === 2 ? "Two guides agree on these numbers." : vs[4] === 1 ? "Only one guide lists these numbers so far." : "Guides disagree on these numbers."}${vs[5] ? " " + vs[5] : ""}</p>` : ""}
   ${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}
+  ${/\$/.test(w[9]) ? `<p class="note">${wStock(w)}</p>` : ""}
   ${slots.length ? `<div class="dbbar gbx"><span>Quick build</span><button data-gbx="acc">Most accurate</button><button data-gbx="hand">Best handling</button><button data-gbx="range">Longest range</button>${kit.muzzle && kit.muzzle.some(k => GPART[k][7] === "quiet") ? '<button data-gbx="quiet">Quiet</button>' : ""}<button data-gbx="clear">No parts</button></div>
   <div class="gbps">${rows}</div>${kg.sure ? "" : `<p class="note">No guide has listed this gun's own parts yet, so these are the usual ones for its class. Check the Modify menu before you go.</p>`}` : `<p class="note">${w[12] ? "Special versions come with their parts already fitted and can't be modified, so these numbers are final. Damage is always the same as the shop gun." : w[0] === "w46" ? "This one can't take parts." : /revolver/.test(w[2]) ? "Revolvers take few parts, and no guide has listed them yet." : "No parts for this gun have been listed yet."}</p>`}
   </div>`; };
@@ -2527,8 +2530,8 @@ const cbPick = b => { const c = cbCalc(b), v = c.v, kg = cbKit(v), kit = kg.kit,
   ${slots.length ? `<p class="gbm"><b>about $${c.cost.toLocaleString("en-GB")}${c.costQ ? "+" : ""}</b> in upgrades${c.guess && c.parts.length ? ' · <span class="bd">some numbers unconfirmed</span>' : ""}</p>${notes.length ? `<p class="note">${notes.join(" ")}</p>` : ""}
   <div class="dbbar gbx"><span>Quick build</span><button data-cbx="speed">Fastest</button><button data-cbx="road">Best on roads</button><button data-cbx="off">Best off-road</button><button data-cbx="clear">Stock</button></div>
   <div class="gbps">${rows}</div>${kg.sure ? (v[0] === "d24" ? "" : `<p class="note">Parts seen on this car by a guide. Stat changes are the Ganado's unless marked, so they may differ a little.</p>`) : `<p class="note">No guide has listed this ${v[2] === "bike" ? "bike" : "car"}'s own upgrades yet, so these are the usual ones, with the changes measured on Jason's Ganado. Check the shop menu: options vary by car and some only open later in the story.</p>`}` : `<p class="note">Boats can't be kept, registered or modded, so use one while you have it.</p>`}
-  ${v[9] || shops.length ? `<div class="cal t"><b>Where to get and mod one</b><div class="jls">${v[9] ? jl(v[9], "t") : ""}${shops.map(m => `<button class="jl t" data-pin="${m[0]}">${m[1]} · map</button>`).join("")}</div></div>` : ""}
-  ${v[2] !== "boat" ? `<p class="note">You can't buy cars in story mode: take one, then register it to keep it. No tracker: Moses or any Pay 'n' Spray. Standard tracker: Pay 'n' Spray from Chapter 3. Advanced tracker: later in the story.${pns.length ? ` Near the shop: ${pns.map(p => `<button class="lnk" data-pin="${p[0]}">${p[1]}</button>`).join(", ")}.` : ""}</p>` : ""}
+  ${typeof VINFO !== "undefined" && VINFO[v[0]] ? (v[9] ? `<div class="jls">${jl(v[9], "t")}</div>` : "") + vKeep(v) : `${v[9] || shops.length ? `<div class="cal t"><b>${v[2] === "boat" ? "Where to find one" : "Where to get and mod one"}</b><div class="jls">${v[9] ? jl(v[9], "t") : ""}${shops.map(m => `<button class="jl t" data-pin="${m[0]}">${m[1]} · map</button>`).join("")}</div></div>` : ""}
+  ${v[2] !== "boat" ? `<p class="note">You can't buy cars in story mode: take one, then register it to keep it. No tracker: Moses or any Pay 'n' Spray. Standard tracker: Pay 'n' Spray from Chapter 3. Advanced tracker: later in the story.${pns.length ? ` Near the shop: ${pns.map(p => `<button class="lnk" data-pin="${p[0]}">${p[1]}</button>`).join(", ")}.` : ""}</p>` : ""}`}
   </div>`; };
 const renderCB = () => { const g = cbState(), cs = g.b.map(cbCalc);
   let h = `<p class="note">Pick a vehicle and its mod-shop upgrades to see how the garage ratings change, then compare up to three builds. Most numbers were read on Jason's '70 Ganado by guides; ones marked "one guide" come from a single source.</p>`;
