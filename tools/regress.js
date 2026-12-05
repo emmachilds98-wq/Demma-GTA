@@ -6,7 +6,8 @@
 //     a map search with its category off says how many matches the filters hide;
 //   - search: all chapters by default, later hits labelled, the Current chapter filter hides and counts them,
 //     the named test words all find something, "crazy tractor" finds Caleb once ALIAS has it;
-//   - progress: ticks, notes and personal pins are unchanged after all of that and a reload.
+//   - progress: ticks, notes and personal pins are unchanged after all of that and a reload;
+//   - storage safety: daily copy, copies before reset and code restore, restoring copies, old ids carried over, an unreadable save kept.
 // Changes nothing in the repo. Exit code 1 on any failure.
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
@@ -95,6 +96,28 @@ const srv = http.createServer((q, r) => {
   const s = await state();
   t(Object.keys(SEED.done).every(k => s.done[k]), "ticks kept"); t(s.notes && s.notes["m2-0"] === "test note" && s.notes.my1 === "pin note", "notes kept");
   t((s.myPins || []).some(x => x.id === "my1" && x.n === "My test pin"), "personal pin kept"); t(s.ch === ch0, "chapter kept", `${ch0} -> ${s.ch}`);
+  // storage safety (5 Dec 2026, 18:35 brief): copies kept before bulk rewrites, old ids carried over, an unreadable save kept
+  const tickN = o => Object.keys(o.done || {}).filter(k => o.done[k]).length, seedN = tickN(await state());
+  const copies = () => p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide-copies") || "[]"));
+  t((await copies()).some(c => c.why === "daily copy"), "a daily copy is kept on load");
+  const restoreBest = async () => { await p.evaluate(() => { location.hash = "backup"; }); await wait(300);
+    const i = await p.evaluate(() => { const a = JSON.parse(localStorage.getItem("leonida-guide-copies") || "[]"); let bi = 0, bn = -1;
+      a.forEach((c, i) => { try { const n = Object.keys(JSON.parse(c.s).done || {}).length; if (n > bn) { bn = n; bi = i; } } catch (e) {} }); return bi; });
+    for (let k = 0; k < 2; k++) { await p.evaluate(i => document.querySelector(`[data-bkcopy="${i}"]`).click(), i); await wait(150); } };
+  await p.evaluate(() => { location.hash = "backup"; }); await wait(300);
+  await p.evaluate(() => { document.querySelector("#rsAsk").click(); document.querySelector("#rsYes").click(); }); await wait(300);
+  t(tickN(await state()) === 0, "reset clears ticks");
+  t((await copies()).some(c => c.why === "before reset" && tickN(JSON.parse(c.s)) === seedN), "reset keeps a copy first");
+  await restoreBest(); let s2 = await state();
+  t(tickN(s2) === seedN && s2.notes && s2.notes["m2-0"] === "test note" && (s2.myPins || []).some(x => x.id === "my1"), "restoring that copy brings ticks, notes and pins back", tickN(s2));
+  const code = "LFG1." + Buffer.from(JSON.stringify({ done: { r31: 1, "m1-0": 1 }, ch: 1, notes: { r31: "old note" } })).toString("base64");
+  await p.fill("#bkIn", code); await p.evaluate(() => document.querySelector("#bkLoad").click()); await wait(300); s2 = await state();
+  t(s2.done.e52 && !s2.done.r31 && s2.notes && s2.notes.e52 === "old note", "an old backup code's merged id (r31) lands on the kept id (e52), note too");
+  t((await copies()).some(c => c.why === "before restoring a code" && tickN(JSON.parse(c.s)) === seedN), "restoring a code keeps a copy first");
+  await restoreBest(); t(tickN(await state()) === seedN, "and that copy restores");
+  await p.evaluate(() => localStorage.setItem("leonida-guide", "{not json")); await p.reload(); await wait(800);
+  t(await p.evaluate(() => localStorage.getItem("leonida-guide-unreadable") === "{not json"), "an unreadable save is kept untouched");
+  await closeW(); await restoreBest(); s2 = await state(); t(tickN(s2) === seedN, "and progress comes back from Copies on this phone", tickN(s2));
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

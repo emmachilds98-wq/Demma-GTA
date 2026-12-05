@@ -246,6 +246,7 @@ body.welc-on{overflow:hidden}
 .welc textarea{width:100%;min-height:80px;margin:8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace}
 .panel.on,.sub.on{display:block}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bkc{justify-content:space-between;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.bkc small{color:var(--muted)}
 .btn{height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--coral);color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer}
 .btn.ghost{background:var(--soft);color:var(--ink)}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
@@ -1778,8 +1779,11 @@ p.note{font-size:13px;margin:6px 0}
       <textarea id="bkIn" aria-label="Paste a backup code" placeholder="Paste a backup code here"></textarea>
       <div class="row"><button class="btn" id="bkLoad">Restore from code</button></div>
       <div class="msg" id="rsMsg"></div>
+      <h2>Copies on this phone</h2>
+      <p class="note">Kept automatically once a day and before a restore, a reset or a story move. Restoring keeps a copy of what you have now.</p>
+      <div id="bkCopies"></div>
       <h2>Start again</h2>
-      <p class="note">Clears every tick and the tracker on this device.</p>
+      <p class="note">Clears every tick and the tracker on this device (a copy is kept above).</p>
       <div class="row"><button class="btn ghost" id="rsAsk">Reset everything</button><button class="btn" id="rsYes" hidden>Yes, reset</button><button class="btn ghost" id="rsNo" hidden>Cancel</button></div>
     </div>
   </section>
@@ -1894,14 +1898,28 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let st = {done:{}, ch:2, rel:3, sav:5000, pj:"Professional", pl:"Professional", reveal:{}, shield:true};
 let FIRST = false;
-try { const s = JSON.parse(localStorage.getItem("leonida-guide") || "null"); if (s) st = Object.assign(st, s); else FIRST = true; } catch (e) {}
-st.reveal = st.reveal || {}; st.done = st.done || {};
-/* merged duplicate rows (5 Dec 2026): carry a tick on the old id over to the one kept */
-[["r31","e52"],["g55","g45"],["g56","g31"],["e76","e19"],["e42","e9"],["e17","e64"],["e87","e26"]].forEach(([o, n]) => { if (st.done[o]) { st.done[n] = true; delete st.done[o]; } });
+/* Data safety (5 Dec 2026). Saved progress is localStorage["leonida-guide"]. Before anything rewrites it in bulk (restore from a code,
+   reset, changing where you are in the story, a migration) and once a day, a copy goes into localStorage["leonida-guide-copies"]
+   (newest 6, More → Backup → Copies on this phone). A save that can't be read is kept untouched in "leonida-guide-unreadable". */
+const SNAPK = "leonida-guide-copies";
+const snaps = () => { try { const a = JSON.parse(localStorage.getItem(SNAPK) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const snap = (why, raw) => { try { raw = raw || localStorage.getItem("leonida-guide"); if (!raw || raw === "null") return; const a = snaps().filter(x => x.s !== raw); a.unshift({at:Date.now(), why, s:raw});
+  for (const n of [6, 3, 1]) { try { localStorage.setItem(SNAPK, JSON.stringify(a.slice(0, n))); return; } catch (e) {} } } catch (e) {} };
+let RAW = null; try { RAW = localStorage.getItem("leonida-guide"); } catch (e) {}
+try { const s = JSON.parse(RAW || "null"); if (s && typeof s === "object") st = Object.assign(st, s); else FIRST = true; }
+catch (e) { try { if (!localStorage.getItem("leonida-guide-unreadable")) localStorage.setItem("leonida-guide-unreadable", RAW); } catch (e2) {} }
+/* old ids → kept ids, applied on load and to restored codes. Never drop a tick: carry it over. Add new pairs here (and in tools/inventory.json "moved"). */
+const MOVED = [["r31","e52"],["g55","g45"],["g56","g31"],["e76","e19"],["e42","e9"],["e17","e64"],["e87","e26"]];
+const migrate = o => { o.reveal = o.reveal || {}; o.done = o.done && typeof o.done === "object" ? o.done : {};
+  MOVED.forEach(([a, b]) => { if (o.done[a]) { o.done[b] = true; delete o.done[a]; } if (o.notes && o.notes[a] && !o.notes[b]) { o.notes[b] = o.notes[a]; delete o.notes[a]; } }); return o; };
+if (RAW && MOVED.some(([a]) => st.done && st.done[a] || st.notes && st.notes[a])) snap("before an update");
+migrate(st);
+if (RAW && Object.keys(st.done).length) { const l = snaps()[0]; if (!l || Date.now() - l.at > 20 * 3600e3) snap("daily copy", RAW); }
 /* Ultimate Edition items show by default; "No" on the home screen or in More → Look hides them (st.noUE, applied on load) */
 if (st.noUE) { for (let i = COL.length - 1; i >= 0; i--) if (COL[i][7]) COL.splice(i, 1); }
 const setUE = on => { if (!on === !!st.noUE) return; st.noUE = !on; save(); location.reload(); };
-const save = () => { try { localStorage.setItem("leonida-guide", JSON.stringify(st)); } catch (e) {} };
+const save = () => { const v = JSON.stringify(st); try { localStorage.setItem("leonida-guide", v); } catch (e) {
+  try { localStorage.removeItem(SNAPK); localStorage.setItem("leonida-guide", v); } catch (e2) { try { toast("This phone's storage is full: your last change wasn't saved. Make a backup code."); } catch (e3) {} } } };
 const PROFILES = ["Professional","Hardened","Violent","Psycho","Irredeemable"];
 const REL = ["","Running on Empty","Partners in Crime","Crazy in Love","Hot Together"];
 const money = n => "$" + Math.round(n).toLocaleString("en-GB");
@@ -3146,7 +3164,10 @@ const VIEWS = ["now","missions","map","collect","more"];
 const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","backup","look"];
 const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",backup:"Backup"};
 let moreLast = "";
-const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
+const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = snaps();
+  el.innerHTML = a.length ? a.map((c, i) => { let n = 0, ch = ""; try { const o = JSON.parse(c.s); n = Object.keys(o.done || {}).filter(k => o.done[k]).length; ch = o.ch ? ` · Ch ${o.ch}` : ""; } catch (e) {}
+    return `<div class="row bkc"><span><b>${new Date(c.at).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}</b><br><small>${c.why} · ${n} ticks${ch}</small></span><button type="button" class="btn ghost" data-bkcopy="${i}">Restore</button></div>`; }).join("") : `<p class="note">None yet.</p>`; };
+const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "backup") bkCopies(); if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); const act = v === "more" && st.sub === "secrets" ? "secrets" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = st.sub === "secrets" || st.sub === "home"; };
 let mapFrom = null;
 const NAVL = {now:"Now", missions:"Missions", res:"results"};
@@ -3292,7 +3313,7 @@ const jumpTo = id => {
   setTimeout(() => { const el = [...document.querySelectorAll(`.view.on .it[data-mid="${id}"]`)][0]; if (el) { el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60);
 };
 const makeCode = () => "LFG1." + btoa(unescape(encodeURIComponent(JSON.stringify(st))));
-const readCode = s => { try { s = (s || "").trim(); if (!s.startsWith("LFG1.")) return false; const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))); if (!o || typeof o !== "object" || typeof o.done !== "object") return false; st = Object.assign({done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional"}, o); st.v2 = 1; save(); tracker(); renderFiltered(); return true; } catch (e) { return false; } };
+const readCode = s => { try { s = (s || "").trim(); if (!s.startsWith("LFG1.")) return false; const o = JSON.parse(decodeURIComponent(escape(atob(s.slice(5))))); if (!o || typeof o !== "object" || typeof o.done !== "object") return false; snap("before restoring a code"); st = migrate(Object.assign({done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional"}, o)); st.v2 = 1; save(); tracker(); renderFiltered(); return true; } catch (e) { return false; } };
 phLoad();
 /* events */
 document.addEventListener("input", e => { if (e.target.id === "mapQ") { mapQ = e.target.value; renderMap(); } });
@@ -3400,7 +3421,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#appUpd")) { appUpdate(); return; }
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
-  const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkLater,#rsAsk,#rsYes,#rsNo");
+  const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkLater,#rsAsk,#rsYes,#rsNo");
   if (!b || b === document.body || b === document.documentElement) return;
   if (b.dataset.v) { const tab = b.closest("#tabs"), vw = document.body.dataset.view;
     if (tab && b.dataset.v === "more" && vw !== "more" && moreLast && !["home", "secrets"].includes(moreLast)) go(moreLast, true);
@@ -3412,10 +3433,14 @@ document.addEventListener("click", e => {
   else if (b.dataset.sub) { if (b.dataset.lka) { st.lkCat = b.dataset.lka; if (typeof lkV !== "undefined") lkV.show = 48; } const fromHome = st.sub === "home" || b.dataset.sub === "home", y0 = window.scrollY; setSub(b.dataset.sub); moreLast = b.dataset.sub; $("#q").value = ""; setView("more"); save(); navTo(b.dataset.sub === "home" ? "more" : b.dataset.sub, false, y0); if (fromHome) window.scrollTo(0, 0); }
   else if (b.id === "bkMake") { st.bkAt = Date.now(); save(); $("#bkOut").value = makeCode(); $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Backup code ready. Copy it and keep it safe."; }
   else if (b.id === "bkCopy") { st.bkAt = Date.now(); save(); if (!$("#bkOut").value) $("#bkOut").value = makeCode(); const v = $("#bkOut").value; try { navigator.clipboard.writeText(v).then(() => { $("#bkMsg").className = "msg"; $("#bkMsg").textContent = "Copied."; }, () => { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; }); } catch (er) { $("#bkOut").select(); $("#bkMsg").className = "msg err"; $("#bkMsg").textContent = "Couldn't copy automatically: the code is selected, copy it by hand."; } }
-  else if (b.id === "bkLoad") { const r = readCode($("#bkIn").value); $("#rsMsg").className = r ? "msg" : "msg err"; $("#rsMsg").textContent = r ? "Restored. Your ticks and tracker are back." : "That code didn't work. Check it was copied in full."; }
+  else if (b.dataset.bkcopy !== undefined) { const i = +b.dataset.bkcopy, c = snaps()[i]; if (!c) return;
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to restore"; return; }
+    let o = null; try { o = JSON.parse(c.s); } catch (e) {} if (!o || typeof o.done !== "object") { toast("That copy can't be read."); return; }
+    snap("before restoring a copy"); st = migrate(o); st.sub = "backup"; save(); tracker(); renderFiltered(); bkCopies(); toast("Restored the copy from " + new Date(c.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})); }
+  else if (b.id === "bkLoad") { const r = readCode($("#bkIn").value); bkCopies(); $("#rsMsg").className = r ? "msg" : "msg err"; $("#rsMsg").textContent = r ? "Restored. Your ticks and tracker are back." : "That code didn't work. Check it was copied in full."; }
   else if (b.id === "rsAsk") { $("#rsYes").hidden = false; $("#rsNo").hidden = false; $("#rsAsk").hidden = true; }
   else if (b.id === "rsNo") { $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; }
-  else if (b.id === "rsYes") { st = {done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional", v2:1, fch:2, sub:"backup"}; save(); tracker(); renderFiltered(); $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; $("#rsMsg").className = "msg"; $("#rsMsg").textContent = "Everything cleared."; }
+  else if (b.id === "rsYes") { snap("before reset"); st = {done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional", v2:1, fch:2, sub:"backup"}; save(); bkCopies(); tracker(); renderFiltered(); $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; $("#rsMsg").className = "msg"; $("#rsMsg").textContent = "Everything cleared."; }
   else if (b.id === "expBtn") { expAll = !expAll; $$(".panel.on .ms").forEach(x => { if (expAll) openSet.add(x.dataset.mid); else openSet.delete(x.dataset.mid); }); sync(); }
   else if (b.dataset.cf) { cat = b.dataset.cf; $$("[data-cf]").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
   else if (b.dataset.tp && $("#tipTabs")) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
@@ -3482,6 +3507,7 @@ $("#welcome").addEventListener("click", e => {
   if (b.id === "wLoad") { const ok = readCode($("#wCode").value); if (ok) { wClose(); go("now", true); } else { $("#wMsg").className = "msg err"; $("#wMsg").textContent = "That code didn't work. Check it was copied in full."; } return; }
   if (b.id === "wGo" && wSel) {
     const idx = ALL.findIndex(m => m.id === wSel); if (idx < 0) return;
+    if (Object.keys(st.done).length) snap("before changing where you are in the story");
     ALL.forEach((m, i) => { if (m.t === "m") { if (i < idx) st.done[m.id] = true; else delete st.done[m.id]; } });
     st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
   }
