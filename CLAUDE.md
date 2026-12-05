@@ -39,6 +39,7 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 - **igrandtheftauto, State of Leonida**: reference and link only.
 - **MeowDB, Fandom, ViMap**: they block tools. Don't work around that. (MeowDB/NiaDB gave Emma permission for the salon looks data already in the app; still no tool access to the site.)
 - **Commercial guide sites** (PowerPyx, Dexerto, GTABase…): facts only, in our own words, no images.
+- **Reddit, X and other social media** (Emma, 5 Dec 2026: "try social medias like reddit, x and more if you need to"): facts and locations only, in our own words, marked "(one source)" until a second source agrees; never their images. Reddit pages can be read through Firecrawl's Alexandria `scrapecreators` reddit provider.
 - **YouTube**: only videos under the **Creative Commons Attribution** licence, as single frames grabbed while watching, never by downloading the video. See `docs/VIDEO-STILLS.md`.
 - **Never** leaked or extracted game files.
 

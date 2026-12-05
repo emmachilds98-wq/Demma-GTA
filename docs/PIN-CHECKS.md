@@ -4,7 +4,7 @@ Emma: "make sure every pin remaining has location checked". Every dashed (ring) 
 
 Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), GTA 6 Wiki text, our own guide text. Rule (docs/ACCURACY.md §4): solid needs a landmark, two sources within ~50 m, or a still. Fan-map shop spots are solid by Emma's choice (`GFAN`).
 
-Summary: 238 solid, 74 rings, 42 shaded areas. Of the rings: 54 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
+Summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
 | Pin | Item | Chapter | Ring | Status | What was checked |
 |---|---|---|---|---|---|
@@ -82,3 +82,10 @@ Summary: 238 solid, 74 rings, 42 shaded areas. Of the rings: 54 one-source spots
 | `mj5` | Jason's magazine: Green & Red Shards Buzz Cut | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `ml6` | Lucia's magazine: 80s Pop Shimmer | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `g44` | Black Eagle semi-auto sniper rifle | Ch 3 | 30 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
+| `mj1` | Jason's magazine: Square Goatee | Ch 1 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `mj2` | Jason's magazine: Red Braided Cornrows Top Knot | Ch 1 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `mj3` | Jason's magazine: Cowboy Horseshoe Mustache | Ch 1 | 80 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `mj10` | Jason's magazine: Rose Buzz Cut | Ch 3 | 30 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `ml2` | Lucia's magazine: Sunset Blush | Ch 1 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `ml13` | Lucia's magazine: Diamond Adorned Pink Cat Eye | Ch 3 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `ml15` | Lucia's magazine: Lilac-Brown 90s Beachy Waves | Ch 2 | 40 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
