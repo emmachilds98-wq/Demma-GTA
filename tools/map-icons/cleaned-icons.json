@@ -1,0 +1,1267 @@
+[
+{
+"type": "atm",
+"z5px": [
+11486,
+8550
+],
+"box": [
+11477,
+8542,
+11494,
+8559
+],
+"game": [
+1502,
+1818
+],
+"nearest_pin_m": 18,
+"open_gta6_map": [
+18,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "atm",
+"z5px": [
+11638,
+9558
+],
+"box": [
+11629,
+9550,
+11646,
+9567
+],
+"game": [
+1654,
+810
+],
+"nearest_pin_m": 221,
+"open_gta6_map": [
+221,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "atm",
+"z5px": [
+11744,
+9058
+],
+"box": [
+11735,
+9050,
+11752,
+9067
+],
+"game": [
+1760,
+1310
+],
+"nearest_pin_m": 14,
+"open_gta6_map": [
+14,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "atm",
+"z5px": [
+9138,
+11562
+],
+"box": [
+9128,
+11553,
+9148,
+11572
+],
+"game": [
+-846,
+-1194
+],
+"nearest_pin_m": 51,
+"open_gta6_map": [
+51,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "atm",
+"z5px": [
+11682,
+10312
+],
+"box": [
+11673,
+10304,
+11690,
+10321
+],
+"game": [
+1698,
+56
+],
+"nearest_pin_m": 5,
+"open_gta6_map": [
+5,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "atm",
+"z5px": [
+11637,
+10348
+],
+"box": [
+11628,
+10340,
+11645,
+10357
+],
+"game": [
+1653,
+20
+],
+"nearest_pin_m": 18,
+"open_gta6_map": [
+18,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "atm",
+"z5px": [
+11444,
+8602
+],
+"box": [
+11435,
+8592,
+11452,
+8610
+],
+"game": [
+1460,
+1766
+],
+"nearest_pin_m": 84,
+"open_gta6_map": [
+84,
+"ATM",
+"ATM"
+]
+},
+{
+"type": "food",
+"z5px": [
+8016,
+12375
+],
+"box": [
+8006,
+12366,
+8025,
+12385
+],
+"game": [
+-1968,
+-2007
+],
+"nearest_pin_m": 141,
+"open_gta6_map": [
+8,
+"Reggie's Family Soul Food",
+"Café and takeout"
+]
+},
+{
+"type": "food",
+"z5px": [
+9738,
+8582
+],
+"box": [
+9728,
+8574,
+9747,
+8591
+],
+"game": [
+-246,
+1786
+],
+"nearest_pin_m": 52,
+"open_gta6_map": [
+4,
+"Chido! - Stockyard",
+"Café and takeout"
+]
+},
+{
+"type": "food",
+"z5px": [
+9722,
+8550
+],
+"box": [
+9714,
+8542,
+9731,
+8559
+],
+"game": [
+-262,
+1818
+],
+"nearest_pin_m": 16,
+"open_gta6_map": [
+5,
+"Soy Boy Gelato",
+"Street food"
+]
+},
+{
+"type": "food",
+"z5px": [
+3802,
+5822
+],
+"box": [
+3793,
+5814,
+3811,
+5832
+],
+"game": [
+-6182,
+4546
+],
+"nearest_pin_m": 21,
+"open_gta6_map": [
+25,
+"Hank's Waffles",
+"Food and drink"
+]
+},
+{
+"type": "food",
+"z5px": [
+9468,
+10822
+],
+"box": [
+9460,
+10813,
+9477,
+10830
+],
+"game": [
+-516,
+-454
+],
+"nearest_pin_m": 16,
+"open_gta6_map": [
+14,
+"Mamma Cita's Cafe - Downtown",
+"Café and takeout"
+]
+},
+{
+"type": "food",
+"z5px": [
+8218,
+12836
+],
+"box": [
+8209,
+12827,
+8227,
+12845
+],
+"game": [
+-1766,
+-2468
+],
+"nearest_pin_m": 46,
+"open_gta6_map": [
+28,
+"Chacey’s - Southside",
+"Food and drink"
+]
+},
+{
+"type": "food",
+"z5px": [
+9402,
+9688
+],
+"box": [
+9394,
+9680,
+9411,
+9697
+],
+"game": [
+-582,
+680
+],
+"nearest_pin_m": 358,
+"open_gta6_map": [
+13,
+"Pizza Pete",
+"Café and takeout"
+]
+},
+{
+"type": "gas",
+"z5px": [
+7974,
+15682
+],
+"box": [
+7965,
+15673,
+7982,
+15690
+],
+"game": [
+-2010,
+-5314
+],
+"nearest_pin_m": 147,
+"open_gta6_map": [
+37,
+"247 Gas - Key Lento",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+7280,
+6176
+],
+"box": [
+7271,
+6168,
+7288,
+6185
+],
+"game": [
+-2704,
+4192
+],
+"nearest_pin_m": 14,
+"open_gta6_map": [
+54,
+"Xero Gas Station",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+8314,
+12552
+],
+"box": [
+8305,
+12543,
+8322,
+12560
+],
+"game": [
+-1670,
+-2184
+],
+"nearest_pin_m": 5,
+"open_gta6_map": [
+6,
+"Southside Gas Station (South)",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+3454,
+10580
+],
+"box": [
+3444,
+10570,
+3462,
+10588
+],
+"game": [
+-6530,
+-212
+],
+"nearest_pin_m": 2,
+"open_gta6_map": [
+14,
+"Xero Gas Station (Capri North)",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+3656,
+6850
+],
+"box": [
+3648,
+6841,
+3665,
+6858
+],
+"game": [
+-6328,
+3518
+],
+"nearest_pin_m": 12,
+"open_gta6_map": [
+18,
+"Port Gellhorn Gas Station",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+7413,
+13967
+],
+"box": [
+7405,
+13958,
+7421,
+13975
+],
+"game": [
+-2571,
+-3599
+],
+"nearest_pin_m": 18,
+"open_gta6_map": [
+253,
+"Arrow Gas - Hamlet",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+8291,
+12120
+],
+"box": [
+8283,
+12111,
+8300,
+12128
+],
+"game": [
+-1693,
+-1752
+],
+"nearest_pin_m": 419,
+"open_gta6_map": [
+8,
+"Southside Gas Station (North)",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+3437,
+7242
+],
+"box": [
+3428,
+7233,
+3445,
+7250
+],
+"game": [
+-6547,
+3126
+],
+"nearest_pin_m": 442,
+"open_gta6_map": [
+3,
+"Oyster Point Gas Stop",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+3651,
+7590
+],
+"box": [
+3643,
+7581,
+3660,
+7598
+],
+"game": [
+-6333,
+2778
+],
+"nearest_pin_m": 738,
+"open_gta6_map": [
+4,
+"Eager Beaver Gas",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+8383,
+11026
+],
+"box": [
+8373,
+11016,
+8392,
+11034
+],
+"game": [
+-1601,
+-658
+],
+"nearest_pin_m": 25,
+"open_gta6_map": [
+15,
+"Arrow Gas - VCIA",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+7837,
+15592
+],
+"box": [
+7828,
+15583,
+7845,
+15600
+],
+"game": [
+-2147,
+-5224
+],
+"nearest_pin_m": 6,
+"open_gta6_map": [
+184,
+"247 Gas - Key Lento",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+9212,
+7523
+],
+"box": [
+9202,
+7513,
+9221,
+7531
+],
+"game": [
+-772,
+2845
+],
+"nearest_pin_m": 4,
+"open_gta6_map": [
+14,
+"Arrow Gas Station",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+4691,
+6820
+],
+"box": [
+4682,
+6811,
+4699,
+6828
+],
+"game": [
+-5293,
+3548
+],
+"nearest_pin_m": 1047,
+"open_gta6_map": [
+20,
+"Alpha Gas Station",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+7182,
+13804
+],
+"box": [
+7174,
+13795,
+7191,
+13812
+],
+"game": [
+-2802,
+-3436
+],
+"nearest_pin_m": 296,
+"open_gta6_map": [
+9,
+"Globe Oil Gas - Hamlet",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+5919,
+12746
+],
+"box": [
+5911,
+12737,
+5928,
+12754
+],
+"game": [
+-4065,
+-2378
+],
+"nearest_pin_m": 18,
+"open_gta6_map": [
+19,
+"Mariana County Gas Station",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+10154,
+6338
+],
+"box": [
+10146,
+6329,
+10163,
+6346
+],
+"game": [
+170,
+4030
+],
+"nearest_pin_m": 9,
+"open_gta6_map": [
+4,
+"Xero Gas Station (Waning Sands)",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+9679,
+6163
+],
+"box": [
+9671,
+6154,
+9688,
+6171
+],
+"game": [
+-305,
+4205
+],
+"nearest_pin_m": 3,
+"open_gta6_map": [
+15,
+"Waning Sands Gas Station",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+3755,
+11115
+],
+"box": [
+3745,
+11107,
+3763,
+11125
+],
+"game": [
+-6229,
+-747
+],
+"nearest_pin_m": 17,
+"open_gta6_map": [
+15,
+"Xero Gas Station (Capri South)",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+9884,
+8442
+],
+"box": [
+9876,
+8434,
+9893,
+8451
+],
+"game": [
+-100,
+1926
+],
+"nearest_pin_m": 284,
+"open_gta6_map": [
+14,
+"Ron Gas",
+"Gas station"
+]
+},
+{
+"type": "gas",
+"z5px": [
+9280,
+9224
+],
+"box": [
+9272,
+9214,
+9290,
+9232
+],
+"game": [
+-704,
+1144
+],
+"nearest_pin_m": 5,
+"open_gta6_map": [
+2,
+"Xero Gas Station (Crosstown)",
+"Gas station"
+]
+},
+{
+"type": "store",
+"z5px": [
+3436,
+10557
+],
+"box": [
+3428,
+10548,
+3445,
+10565
+],
+"game": [
+-6548,
+-189
+],
+"nearest_pin_m": 536,
+"open_gta6_map": [
+14,
+"Xero Food Mart - Capri",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+7435,
+13993
+],
+"box": [
+7426,
+13984,
+7444,
+14003
+],
+"game": [
+-2549,
+-3625
+],
+"nearest_pin_m": 73,
+"open_gta6_map": [
+176,
+"Valentín's Cuban Cuisine",
+"Café and takeout"
+]
+},
+{
+"type": "store",
+"z5px": [
+7239,
+13733
+],
+"box": [
+7231,
+13723,
+7248,
+13742
+],
+"game": [
+-2745,
+-3365
+],
+"nearest_pin_m": 143,
+"open_gta6_map": [
+18,
+"Hamlet Convenience Store",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+3624,
+6850
+],
+"box": [
+3615,
+6841,
+3632,
+6858
+],
+"game": [
+-6360,
+3518
+],
+"nearest_pin_m": 151,
+"open_gta6_map": [
+15,
+"247 - Port Gellhorn",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+7165,
+13782
+],
+"box": [
+7156,
+13773,
+7173,
+13790
+],
+"game": [
+-2819,
+-3414
+],
+"nearest_pin_m": 221,
+"open_gta6_map": [
+12,
+"Globe Oil Food Center - Hamlet",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+9907,
+8435
+],
+"box": [
+9899,
+8426,
+9916,
+8444
+],
+"game": [
+-77,
+1933
+],
+"nearest_pin_m": 165,
+"open_gta6_map": [
+10,
+"RON Stop'N'Snack - Bayside",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+3634,
+7622
+],
+"box": [
+3625,
+7612,
+3644,
+7632
+],
+"game": [
+-6350,
+2746
+],
+"nearest_pin_m": 413,
+"open_gta6_map": [
+17,
+"Eager Beaver Express",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+3744,
+11138
+],
+"box": [
+3736,
+11129,
+3753,
+11147
+],
+"game": [
+-6240,
+-770
+],
+"nearest_pin_m": 1176,
+"open_gta6_map": [
+13,
+"Xero Food Mart - Grassrivers",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+8259,
+12142
+],
+"box": [
+8249,
+12132,
+8267,
+12150
+],
+"game": [
+-1725,
+-1774
+],
+"nearest_pin_m": 17,
+"open_gta6_map": [
+23,
+"RON Stop'N'Snack - Southside",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+7992,
+15713
+],
+"box": [
+7982,
+15703,
+8001,
+15723
+],
+"game": [
+-1992,
+-5345
+],
+"nearest_pin_m": 1,
+"open_gta6_map": [
+8,
+"247 - Key Lento",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+3426,
+7273
+],
+"box": [
+3417,
+7265,
+3434,
+7282
+],
+"game": [
+-6558,
+3095
+],
+"nearest_pin_m": 92,
+"open_gta6_map": [
+309,
+"Asian Fusion",
+"Café and takeout"
+]
+},
+{
+"type": "store",
+"z5px": [
+7748,
+13557
+],
+"box": [
+7739,
+13548,
+7756,
+13565
+],
+"game": [
+-2236,
+-3189
+],
+"nearest_pin_m": 12,
+"open_gta6_map": [
+10,
+"247 - Hamlet",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+9171,
+7536
+],
+"box": [
+9162,
+7528,
+9180,
+7545
+],
+"game": [
+-813,
+2832
+],
+"nearest_pin_m": 428,
+"open_gta6_map": [
+109,
+"Alpha Convenience Store - Belville",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+10147,
+6318
+],
+"box": [
+10139,
+6309,
+10156,
+6326
+],
+"game": [
+163,
+4050
+],
+"nearest_pin_m": 116,
+"open_gta6_map": [
+16,
+"Xero Food Mart - Waning Sands",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+9292,
+9211
+],
+"box": [
+9282,
+9201,
+9302,
+9221
+],
+"game": [
+-692,
+1157
+],
+"nearest_pin_m": 133,
+"open_gta6_map": [
+10,
+"Xero Food Mart - Crosstown",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+5886,
+12726
+],
+"box": [
+5878,
+12717,
+5895,
+12734
+],
+"game": [
+-4098,
+-2358
+],
+"nearest_pin_m": 1532,
+"open_gta6_map": [
+13,
+"Xero Food Mart - Grassrivers",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+4712,
+6789
+],
+"box": [
+4702,
+6779,
+4720,
+6799
+],
+"game": [
+-5272,
+3579
+],
+"nearest_pin_m": 61,
+"open_gta6_map": [
+8,
+"Alpha Convenience Store - Gellhorn",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+7146,
+16709
+],
+"box": [
+7136,
+16699,
+7156,
+16717
+],
+"game": [
+-2838,
+-6341
+],
+"nearest_pin_m": 51,
+"open_gta6_map": [
+34,
+"Shrimp & Save",
+"Café and takeout"
+]
+},
+{
+"type": "store",
+"z5px": [
+7302,
+6166
+],
+"box": [
+7293,
+6157,
+7310,
+6174
+],
+"game": [
+-2682,
+4202
+],
+"nearest_pin_m": 1898,
+"open_gta6_map": [
+52,
+"Xero Food Mart - Ambrosia",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+8293,
+12460
+],
+"box": [
+8285,
+12450,
+8303,
+12468
+],
+"game": [
+-1691,
+-2092
+],
+"nearest_pin_m": 10,
+"open_gta6_map": [
+103,
+"Xero Food Mart - Southside",
+"Convenience store"
+]
+},
+{
+"type": "store",
+"z5px": [
+9681,
+6123
+],
+"box": [
+9671,
+6113,
+9689,
+6132
+],
+"game": [
+-303,
+4245
+],
+"nearest_pin_m": 195,
+"open_gta6_map": [
+10,
+"247 - Waning Sands",
+"Convenience store"
+]
+}
+]
