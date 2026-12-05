@@ -1090,5 +1090,101 @@
   "how": "fanmap",
   "err_m": 20,
   "date": "2026-12-05"
+ },
+ "ps5": {
+  "src": "JustBOZ, \"How To Find The HAMLET Pay 'n' Spray In GTA 6\" (YouTube w54ZwDPoWfw @44, in-game map, facts only) overlaid on gtadb Sara's Unisex Salon L360, Kurt's Barber L370, Hamlet fence L1117 and Boone Speedway L1570 (worst landmark 13 m); Open GTA 6 Map puts it 40 m away",
+  "how": "overlay",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "xs2": {
+  "src": "JustBOZ, \"How To Find The HAMLET Pay 'n' Spray In GTA 6\" (YouTube w54ZwDPoWfw @44, in-game map, facts only) overlaid on gtadb Sara's Unisex Salon L360, Kurt's Barber L370, Hamlet fence L1117 and Boone Speedway L1570 (worst landmark 13 m) (tattoo heart icon); Open GTA 6 Map 15 m away",
+  "how": "overlay",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "ks64": {
+  "src": "JustBOZ, \"How To Find The HAMLET Pay 'n' Spray In GTA 6\" (YouTube w54ZwDPoWfw @44, in-game map, facts only) overlaid on gtadb Sara's Unisex Salon L360, Kurt's Barber L370, Hamlet fence L1117 and Boone Speedway L1570 (worst landmark 13 m) (clothes icon); Open GTA 6 Map 4 m away",
+  "how": "overlay",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "n6": {
+  "src": "JustBOZ, \"How To Find The HAMLET Pay 'n' Spray In GTA 6\" (YouTube w54ZwDPoWfw @44, in-game map, facts only) overlaid on gtadb Sara's Unisex Salon L360, Kurt's Barber L370, Hamlet fence L1117 and Boone Speedway L1570 (worst landmark 13 m) (gun icon east of the highway), averaged with Open GTA 6 Map's Big Shots 54 m away",
+  "how": "overlay",
+  "err_m": 30,
+  "date": "2026-12-05"
+ },
+ "n4": {
+  "src": "GTA 6 Wiki Mariana gun map icon (the only gun icon in north Mariana); Open GTA 6 Map names this spot Richardson Hunting Supplies, 10 m away",
+  "how": "overlay",
+  "err_m": 10,
+  "date": "2026-12-05"
+ },
+ "ks2": {
+  "src": "GTA 6 Wiki clothing map casual icon in Peacock Bay; Open GTA 6 Map names it Slinger - Peacock Bay, 13 m away",
+  "how": "overlay",
+  "err_m": 13,
+  "date": "2026-12-05"
+ },
+ "ks4": {
+  "src": "GTA 6 Wiki clothing map casual icon in Downtown; Open GTA 6 Map names it Slinger - Downtown, 12 m away",
+  "how": "overlay",
+  "err_m": 12,
+  "date": "2026-12-05"
+ },
+ "ks30": {
+  "src": "gtadb L2383 (unnamed #clothes by Nola, Capri); Open GTA 6 Map names it Ferruccio Tucci - Capri, 17 m away",
+  "how": "landmark",
+  "err_m": 17,
+  "date": "2026-12-05"
+ },
+ "hs7": {
+  "src": "gtadb L2367 (the only #hair spot in Little Cuba); Open GTA 6 Map names it Salon Perez, 2 m away",
+  "how": "landmark",
+  "err_m": 2,
+  "date": "2026-12-05"
+ },
+ "o3": {
+  "src": "gtadb \"Motorcycle Customs Shop?\"; Open GTA 6 Map names it Two Wheel Fury Motorsports, 8 m away",
+  "how": "landmark",
+  "err_m": 8,
+  "date": "2026-12-05"
+ },
+ "ps3": {
+  "src": "GTA 6 Wiki Pay 'n' Spray map icon, Watson Bay; Open GTA 6 Map 29 m away",
+  "how": "overlay",
+  "err_m": 29,
+  "date": "2026-12-05"
+ },
+ "n7": {
+  "src": "gtadb L1486 (unnamed enterable shop building, //pink); Open GTA 6 Map names the spot Hamlet Traders, 14 m away",
+  "how": "landmark",
+  "err_m": 14,
+  "date": "2026-12-05"
+ },
+ "ks20": {
+  "src": "gtadb L2866 (unnamed enterable shop building, //pink); Open GTA 6 Map names the spot Eris, 30 m away",
+  "how": "landmark",
+  "err_m": 30,
+  "date": "2026-12-05"
+ },
+ "xs3": {
+  "src": "gtadb L3209 (unnamed enterable shop building, //pink); Open GTA 6 Map names the spot Dominion Ink, 18 m away",
+  "how": "landmark",
+  "err_m": 18,
+  "date": "2026-12-05"
+ },
+ "o11": {
+  "src": "gtadb L3308 (unnamed enterable shop building, //pink); Open GTA 6 Map names the spot Dirt Merchants, 9 m away",
+  "how": "landmark",
+  "err_m": 9,
+  "date": "2026-12-05"
+ },
+ "o14": {
+  "src": "gtadb L1602 (unnamed enterable shop building, //pink); Open GTA 6 Map names the spot Ledford Motorcycle Workshop, 3 m away",
+  "how": "landmark",
+  "err_m": 3,
+  "date": "2026-12-05"
  }
 }

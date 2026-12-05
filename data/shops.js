@@ -6,7 +6,7 @@ const SHOPS = [
  ["n1","Barrage Gun Supply","Mariana","Southwind, near Mile Zero Air Station","KY","Standard","Mossy Mediator"],
  ["n2","Chuck's Tackle & Shot","Mariana","Key Lento","KY","Limited","Mahi Nipper .38"],
  ["n3","Guns Aplenty!","Mariana","Watson Bay","GR","Hunting","Fincredible Laird 350"],
- ["n4","Richardson Hunting Supplies","Mariana","North Mariana County (exact shop unconfirmed)","GR","Standard","Shack Attack W-14"],
+ ["n4","Richardson Hunting Supplies","Mariana","North Mariana County","GR","Standard","Shack Attack W-14"],
  ["n5","Woodhatch","Mariana","Capri","GR","Expanded","Woodhatch Longshot"],
  ["n6","Big Shots","Vice-Dale","Hamlet","GR","Expanded","The Silver 1922, Sand Storm ES9"],
  ["n7","Hamlet Traders","Vice-Dale","Hamlet","GR","Standard",""],
