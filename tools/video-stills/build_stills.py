@@ -21,7 +21,7 @@ Frame files are named <videoId>-<seconds as 4 digits>.jpg, which is what
 unpack_frames.py produces from the browser capture's JSON.
 """
 import argparse, base64, glob, html, io, json, os, re, sys
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ap = argparse.ArgumentParser()
@@ -57,7 +57,7 @@ for s in S:
     if fp and os.path.exists(fp):
         im = Image.open(fp).convert("RGB")
         if im.width > 1280: im = im.resize((1280, round(im.height * 1280 / im.width)))
-        full[k] = enc(im, 74); thumbs[k] = enc(im.resize((400, 225)), 68)
+        full[k] = enc(im, 74); thumbs[k] = enc(ImageOps.fit(im, (400, 225)), 68)  # fit: cropped (non-16:9) frames are not squashed
     elif k in cache and "t:" + k in cache:
         full[k] = cache[k]; thumbs[k] = cache["t:" + k]
     else:
@@ -96,7 +96,7 @@ links = ", ".join('<a href="https://www.youtube.com/watch?v=%s" target="_blank" 
                   % (vid, html.escape(v["title"]), html.escape(v["creator"])) for vid, v in V.items())
 cred = ('<!-- STILLS-CREDITS:START -->\n              <p>Video stills: single frames from YouTube videos by %s, '
         'each published under the <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">'
-        'Creative Commons Attribution licence</a>: %s. Each is one frame, resized; the footage is GTA VI © Rockstar Games.</p>\n'
+        'Creative Commons Attribution licence</a>: %s. Each is one frame, resized (a few also cropped to leave out a facecam); the footage is GTA VI © Rockstar Games.</p>\n'
         '              <!-- STILLS-CREDITS:END -->' % (", ".join(creators[:-1]) + " and " + creators[-1] if len(creators) > 1 else creators[0], links))
 
 open(a.data, "w", encoding="utf-8").write(js)
