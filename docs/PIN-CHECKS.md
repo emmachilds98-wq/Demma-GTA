@@ -1,4 +1,4 @@
-# Pin checks (5 Dec 2026)
+# Pin checks (5–6 Dec 2026)
 
 Emma: "make sure every pin remaining has location checked". Every dashed (ring) pin on the map, what was checked, and why it isn't solid yet. Solid pins have their source in `docs/pins-sources.json`; shaded areas (`GRAND`) are random encounters by design.
 
@@ -6,17 +6,67 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 6 Dec 2026 audit (map accuracy lane)
+Every pin and layer point accounted for: **335 exact pins, 91 dashed pins, 42 shaded areas, 34 layers with 5,106 points.** Method: scripts over `data/map.js` and Open GTA 6 Map `locations.json` (commit b281536, 6 Dec 17:13 UTC, 8,073 points), inspecting only mismatches.
+
+- **Exact pins (335)**: every one has a row in `pins-sources.json` (landmark 129, overlay 32, twosrc 104, still 9, fanmap 61); none has an overlay error over 80 m (`hs14` 80, `hs12` 64, `hs15` 51 are fan-map shops, solid by Emma's choice). Each was also compared with Open GTA 6 Map by name: no exact pin has a same-named spot more than 50 m away except big sites (`a19` Leaf Links 230 m, `a12` Thrillbilly Mud Club 59 m, `ks1` Slinger 58 m, all inside the venue) and `ml12` (Annabelle Hotel rooftop magazine: Open GTA 6 Map's spot is 98 m from our gtadb hotel landmark; logged in CONFLICTS). gtadb itself can't be reached from the cloud, so landmark rows were checked against the 1,540 landmarks in `GPL` where present; the rest keep their 4–5 Dec record.
+- **Open GTA 6 Map changes**: no point moved or was renamed since 5 Dec; 313 points were added. 202 of them belong to sets already on the map and were appended to their layers as dashed one-map points (yl 74, sv 46, hp 24, wp 22, hu 11, mb 8, sp 6, cp 5, cf 3, sj 2, fi 1). The 76 new random events and easter eggs went to the content lane as leads, not onto the map.
+- **New layers (Emma said yes, 6 Dec)**: `ev` EV chargers (124, kind vehicle) and `sf` Street food (166, new kind `food`), all dashed one-map points from Open GTA 6 Map; no gtadb place of the same name within 50 m, so none is exact yet. Bus stops left out, as Emma asked.
+- **Promoted**: `ml15` (Starlet Motel magazine) is exact: 40 m from the gtadb Starlet Motel landmark that its text names.
+- **Dashed pins**: the 91 below (13 checked, can't be exact, 74 one source, 4 conflict). None has a second map within 50 m that can be read from the cloud; the GTA VI Field Guide map needs Emma's PC.
+- **Shaded areas (42)**: random roadside encounters and spread-out activities, kept as areas on purpose (no exact point chased): `r1` `r2` `r5` `r6` `r8` `r10` `r11` `r12` `r14` `r20` `r21` `r22` `r23` `r33` `r34` `r35` `r36` `r37` `r38` `r39` `r40` `e19` `e37` `e44` `e62` `a14` `a16` `a20` `a22` `r24` `r26` `r28` `r32` `r43` `r44` `r45` `r49` `r51` `a15` `e15` `e16` `e30`. `e19`, `e62`, `a16` also have a ring pin.
+- **Layers**: exact points all carry `landmark` or `twosrc`; no dashed point claims two sources; no point is out of bounds. Same-spot pairs in `yl` come from Open GTA 6 Map's own stacked boxes (kept). `mb` (Ch 1) links set items `c1 c2 c3 c18` (Ch 2) and `c5` (Ch 3), and `vp` (Ch 3) links `g37` (Ch 1): the layer chapter is the earliest a point can be visited, so these wait on per-point chapters (lane 1 item 6). `sc` point 11 (park shed code) is an area ring from the Field Guide, not a fan-map spot.
+
+| Layer | Name | Ch | Points | Exact | Dashed |
+|---|---|---|---|---|---|
+| `kl` | Kitty Litter labs | Ch 3 | 20 | 1 | 19 |
+| `vp` | Vice City portal route | Ch 3 | 14 | 2 | 12 |
+| `uw` | Unique weapon pickups | Ch 1 | 13 | 8 | 5 |
+| `sc` | Safe and door codes | Ch 1 | 27 | 20 | 7 |
+| `ws` | WAiNK sculptures | Ch 1 | 23 | 22 | 1 |
+| `md` | Meditation spots | Ch 1 | 11 | 8 | 3 |
+| `lw` | Luxury watches | Ch 1 | 42 | 0 | 42 |
+| `kt` | Kenton's treasures | Ch 1 | 44 | 0 | 44 |
+| `wp` | Free weapon pickups | Ch 1 | 200 | 29 | 171 |
+| `sp` | SCOOP containers | Ch 3 | 341 | 0 | 341 |
+| `hu` | Hunting spots | Ch 1 | 43 | 0 | 43 |
+| `fi` | Fishing hotspots | Ch 1 | 37 | 0 | 37 |
+| `rl` | Encounter and easter-egg leads (unconfirmed) | Ch 1 | 130 | 0 | 130 |
+| `cf` | Cocaine Flamingos | Ch 1 | 67 | 0 | 67 |
+| `db` | Gold doubloons | Ch 1 | 80 | 0 | 80 |
+| `hp` | Hidden packages | Ch 1 | 294 | 0 | 294 |
+| `cd` | Collectible cards | Ch 1 | 602 | 0 | 602 |
+| `sj` | Stunts and jumps | Ch 1 | 220 | 0 | 220 |
+| `sa` | Ahol street art | Ch 1 | 114 | 0 | 114 |
+| `wn` | WAiNK curiosities and landmarks | Ch 1 | 108 | 66 | 42 |
+| `ud` | Underwater finds and shipwrecks | Ch 1 | 38 | 7 | 31 |
+| `ar` | Arcade machines | Ch 1 | 31 | 0 | 31 |
+| `sv` | Standout vehicles | Ch 1 | 636 | 0 | 636 |
+| `mt` | Meteorite fragments | Ch 1 | 319 | 0 | 319 |
+| `yl` | Yellow loot boxes | Ch 1 | 786 | 0 | 786 |
+| `ub` | Under the bridge | Ch 1 | 202 | 0 | 202 |
+| `rc` | Races and drone races | Ch 1 | 96 | 0 | 96 |
+| `sg` | Smash 'n' grabs | Ch 1 | 35 | 0 | 35 |
+| `cp` | Clothing pickups and playlists | Ch 1 | 23 | 0 | 23 |
+| `mb` | Magazines and books | Ch 1 | 165 | 29 | 136 |
+| `bk` | Banks and payday loans | Ch 1 | 29 | 29 | 0 |
+| `ss` | Side job and stranger starts | Ch 1 | 26 | 3 | 23 |
+| `ev` | EV chargers | Ch 1 | 124 | 0 | 124 |
+| `sf` | Street food | Ch 1 | 166 | 0 | 166 |
+
+## Dashed pins
+
 | Pin | Item | Chapter | Ring | Status | What was checked |
 |---|---|---|---|---|---|
 | `e10` | Monument code room (Evergreen Cabin) | Ch 3 | 80 m | Checked, can't be exact | No second source names the room's building (Evergreen Cabin is not on gtadb). |
-| `e9` | Mushroom trip (was `e42`, merged 5 Dec) | Ch 2 | 80 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
+| `e9` | Mushroom trip (the backrooms) | Ch 2 | 80 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `e1` | UFO abduction | Ch 2 | 300 m | Conflict | Sources disagree: Open GTA 6 Map's matching event is ~1 km south-east (CONFLICTS). |
-| `e19` | Cool Dog | Ch 1 | 250 m | Checked, can't be exact | Roams: no fixed spot. |
-| `e62` | Messages in bottles | Ch 1 | 350 m | Checked, can't be exact | Bottles are spread along the coast: no single spot. |
+| `e19` | Cool Dog (jet ski dog) | Ch 1 | 250 m | Checked, can't be exact | Roams: no fixed spot. Also drawn as a shaded area (GRAND). |
+| `e62` | Messages in bottles | Ch 1 | 350 m | Checked, can't be exact | Bottles are spread along the coast: no single spot. Also drawn as a shaded area (GRAND). |
 | `e39` | La Llorona | Ch 2 | 120 m | Checked, can't be exact | Checked: on the road just north of gtadb L4780 Killtelligence Provisions, as the guides say; it's a stretch of road, so it stays a ring. |
-| `e20` | Underwater lab | Ch 1 | 150 m | Conflict | Sources disagree: Open GTA 6 Map's only underwater lab is far south-west (CONFLICTS). |
+| `e20` | BURG underwater labs | Ch 1 | 150 m | Conflict | Sources disagree: Open GTA 6 Map's only underwater lab is far south-west (CONFLICTS). |
 | `r13` | Night drug plane | Ch 2 | 150 m | Conflict | Sources disagree: Open GTA 6 Map's night plane is west of Port Gellhorn (CONFLICTS). |
-| `a16` | Top Fun drone time trials | Ch 2 | 250 m | Checked, can't be exact | Many drone courses (Open GTA 6 Map lists 42): pin marks the Top Fun base. |
+| `a16` | Top Fun drone time trials | Ch 2 | 250 m | Checked, can't be exact | Many drone courses (Open GTA 6 Map lists 42): pin marks the Top Fun base. Also drawn as a shaded area (GRAND). |
 | `r17` | M7 recruit beating | Ch 1 | 60 m | Checked, can't be exact | Random roadside event (Open GTA 6 Map shows it at three places around Hamlet). |
 | `r16` | Screams at the storage building | Ch 1 | 80 m | Checked, can't be exact | Encounter by the M7 storage building; no second source gives the exact building. |
 | `e75` | Flag aviators in a sea hut | Ch 1 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
@@ -26,23 +76,76 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 | `e25` | Karen of Lake Bonner | Ch 1 | 300 m | Checked, can't be exact | Roaming encounter around Lake Bonner; no fixed spot in any source. |
 | `v6` | Drift Elegy | Ch 2 | 30 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `v8` | Cuban Hermes | Ch 3 | 250 m | Conflict | Sources disagree: Open GTA 6 Map's container is 830 m west (CONFLICTS). |
-| `v13` | Royal Ruby Emerus | Ch 3 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
-| `v16` | Class Act Comet | Ch 3 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
+| `v13` | Royal Ruby Emerus | Ch 1 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
+| `v16` | Class Act Comet | Ch 1 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `v10` | 1010 Cheetah | Ch 3 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `g47` | Convict Kalinga .50 (prison escape tunnel) | Ch 2 | 40 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `mt16` | Tattoo magazine: Graffiti Point | Ch 2 | 900 m | Checked, can't be exact | No source gives a spot inside the Graffiti Point area yet. |
 | `mt17` | Tattoo magazine: Even Death Can't Part Us & One Life, One Love | Ch 2 | 30 m | One source | Moved 5 Dec to the Open GTA 6 Map spot that matches our guide text; one source, so a ring until a landmark or still confirms it. |
 | `ml11` | Lucia's magazine: Orange-Purple Neon Cat Eye | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
-| `mj9` | Jason's magazine: Lumberjack | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
-| `mj6` | Jason's magazine: Rainbow Leopard Buzz Cut | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
+| `mj9` | Jason's magazine: Lumberjack | Ch 1 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
+| `mj6` | Jason's magazine: Rainbow Leopard Buzz Cut | Ch 1 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `ml7` | Lucia's magazine: Rose High Twin Buns | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `mj13` | Jason's magazine: Platinum Undercut Mullet | Ch 2 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
-| `mj7` | Jason's magazine: Hipster Mustache | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
-| `mj5` | Jason's magazine: Green & Red Shards Buzz Cut | Ch 3 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
+| `mj7` | Jason's magazine: Hipster Mustache | Ch 1 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
+| `mj5` | Jason's magazine: Green & Red Shards Buzz Cut | Ch 1 | 30 m | One source | Spot from Open GTA 6 Map's magazine layer (other thread, 5 Dec); that layer matched our sourced magazine pins within 10-24 m. |
 | `mj1` | Jason's magazine: Square Goatee | Ch 1 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
 | `mj2` | Jason's magazine: Red Braided Cornrows Top Knot | Ch 1 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
-| `mj3` | Jason's magazine: Cowboy Horseshoe Mustache | Ch 1 | 80 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
-| `mj10` | Jason's magazine: Rose Buzz Cut | Ch 3 | 30 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `mj3` | Jason's magazine: Cowboy Horseshoe Mustache | Ch 1 | 80 m | One source | From a Reddit spot list; 61 m from the exact Mutton Chops magazine (mj4, Plaza Island Motel) and no Open GTA 6 Map spot of this name. Rechecked 6 Dec. |
+| `mj10` | Jason's magazine: Rose Buzz Cut | Ch 1 | 30 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
 | `ml2` | Lucia's magazine: Sunset Blush | Ch 1 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
 | `ml13` | Lucia's magazine: Diamond Adorned Pink Cat Eye | Ch 3 | 100 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
-| `ml15` | Lucia's magazine: Lilac-Brown 90s Beachy Waves | Ch 2 | 40 m | One source | Placed 5 Dec by another thread from a Reddit list of magazine spots (r/GTA6) and a named place in Open GTA 6 Map; one source for the exact spot. |
+| `e68` | The man who stares back | Ch 1 | 200 m | Checked, can't be exact | "The man who stares back" has no named spot in any source; the ring covers the Key Lento street our text describes. Rechecked 6 Dec. |
+| `g14` | Kingfishers W-22 | Ch 1 | 80 m | One source | Sits on the Open GTA 6 Map spot "Kingfishers W-22 (Legendary)" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e27` | Carve J+L | Ch 1 | 80 m | One source | Placed on Old Goliath (Open GTA 6 Map, 0 m), which our text names; the carving itself has no second source. Rechecked 6 Dec. |
+| `mt8` | Tattoo magazine: Men Are From Mars & Women Are From Venus | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Men From Mars / Women From Venus" (19 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v35` | Bravado Copperheads Gauntlet (snake wrap) | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Bravado Copperheads Gauntlet" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v39` | Emancipator Stallion (code from the tunnel card) | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Classique Emancipator Stallion" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v40` | Karin Busted Cheater Rebel | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Karin Busted Cheater Rebel" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v41` | Midsummer Erode (bike in the Bonanza Giant's hand) | Ch 2 | 60 m | One source | Sits on the Open GTA 6 Map spot "Bonanza Giant" (2 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `mt4` | Tattoo magazine: Home Street Home | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Home Street Home" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `mt5` | Tattoo magazine: The Bridge to Enlightenment | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: The Bridge to Enlightenment" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `mt6` | Tattoo magazine: Tee'd Off Dino | Ch 2 | 60 m | One source | Sits on the Open GTA 6 Map spot "Tee'd Off Dino" (8 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e41` | Iguana target practice | Ch 2 | 200 m | One source | Sits on the Open GTA 6 Map spot "Iguana Target Practice" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e95` | We Came Together | Ch 2 | 60 m | One source | Placed from our guide text; Open GTA 6 Map has no spot of that name nearby (nearest point "Game Horde", 0 m). Rechecked 6 Dec. |
+| `e12` | Orchard barn garage | Ch 2 | 300 m | Checked, can't be exact | Pin is on the orchard itself: gtadb Red Apple Orchard and Open GTA 6 Map's Farmer Scrumpy's Apple Orchard agree within 1 m, but the item is one barn on the farm, so the 300 m ring stays until a still shows the barn. Rechecked 6 Dec. |
+| `mt9` | Tattoo magazine: Backyard Wrestler Belt & Luchadora | Ch 1 | 60 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Backyard Wrestling Belt & Luchadora" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e22` | Backyard wrestling | Ch 1 | 150 m | One source | Sits on the Open GTA 6 Map spot "Backyard Wrestling card: Chico Bonez" (7 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e43` | Mill Station Radar Base drug | Ch 1 | 200 m | One source | Sits on the Open GTA 6 Map spot "Criminals: Mill Station Radar Base" (3 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `ml5` | Lucia's magazine: Black Ear Web Buzz Cut | Ch 1 | 300 m | Checked, can't be exact | Area pin (300 m): our text names a place, not a spot. Nearest Open GTA 6 Map point is "Palmetto Ave - B" 7 m away. Rechecked 6 Dec. |
+| `e88` | Gary the Gator | Ch 1 | 100 m | One source | Sits on the Open GTA 6 Map spot "Yard Sale (Gary the alligator)" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e102` | Fatal Incursion memorial | Ch 1 | 120 m | One source | Sits on the Open GTA 6 Map spot "Fatal Incursion Plaque" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `r55` | Alan's missing wife | Ch 1 | 120 m | One source | Sits on the Open GTA 6 Map spot "Missing Wife" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e100` | Birds Aren't Real shack | Ch 2 | 150 m | Checked, can't be exact | Area pin (150 m): our text names a place, not a spot. Nearest Open GTA 6 Map point is "Riquezas Keys Radome" 1 m away. Rechecked 6 Dec. |
+| `e35` | Meteorite | Ch 2 | 150 m | One source | Sits on the Open GTA 6 Map spot "Meteorite Fragment" (1 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e65` | Pet cemetery | Ch 2 | 120 m | One source | Sits on the Open GTA 6 Map spot "Pet Cemetery" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `mt12` | Tattoo magazine: Fairyland Forest Gnome | Ch 2 | 150 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Fairyland Forest Gnome" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `mt13` | Tattoo magazine: Zombie Deer | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Zombie Deer" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `mt15` | Tattoo magazine: Wandering Cowboy & Wandering Cowgirl | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Wandering Cowboy & Cowgirl" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `g58` | Furverts' hideout armoury (after No Paws Clause) | Ch 3 | 60 m | One source | Placed from our guide text; Open GTA 6 Map has no spot of that name nearby (nearest point "Furry DW-9", 0 m). Rechecked 6 Dec. |
+| `go8` | Gang operation: Stash House | Ch 2 | 40 m | One source | Sits on Open GTA 6 Map's "Robbery Opportunity - Kolts & Associates" (0 m). No second map recorded for it (the GTA VI Field Guide map needs Emma's PC), so it stays a ring. Rechecked 6 Dec. |
+| `go10` | Gang operation: Weed Grow | Ch 2 | 60 m | One source | Sits on Open GTA 6 Map's "Robbery Opportunity - M7" (0 m). No second map recorded for it (the GTA VI Field Guide map needs Emma's PC), so it stays a ring. Rechecked 6 Dec. |
+| `go24` | Gang operation: Saber Shipping Yard | Ch 3 | 40 m | One source | Sits on Open GTA 6 Map's "Robbery Opportunity - The Guardia Brothers" (0 m). No second map recorded for it (the GTA VI Field Guide map needs Emma's PC), so it stays a ring. Rechecked 6 Dec. |
+| `go35` | Gang operation: Vespucci Mansion | Ch 3 | 40 m | One source | Sits on Open GTA 6 Map's "Criminals: Vespucci Mansion" (0 m). No second map recorded for it (the GTA VI Field Guide map needs Emma's PC), so it stays a ring. Rechecked 6 Dec. |
+| `g52` | Copperheads W-14 | Ch 3 | 40 m | One source | Sits on the Open GTA 6 Map spot "Copperheads W-14" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `g53` | Raul's 1922 | Ch 5 | 40 m | One source | Sits on the Open GTA 6 Map spot "Raul's 1922" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v12` | Black Moth Kamacho | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Camus Black Moth Kamacho" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v24` | Maibatsu '97 Penumbra FF | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Maibatsu Penumbra FF (Paul Walker tribute)" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `ml9` | Lucia's magazine: Tiger Eyes | Ch 3 | 40 m | One source | Sits on the Open GTA 6 Map spot "Pout: Tiger Eyes Makeup" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e29` | Abducted camper van | Ch 2 | 40 m | One source | Placed from our guide text; Open GTA 6 Map has no spot of that name nearby (nearest point "UFO Van Abduction", 0 m). Rechecked 6 Dec. |
+| `e50` | Bigfoot sighting | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Skunk Ape Sighting" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e55` | San Andreas photo house | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Easter Egg: GTA San Andreas Definitive Edition House" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e60` | The HOA killer of Waning Sands | Ch 3 | 40 m | One source | Sits on the Open GTA 6 Map spot "Serial Killer Victim 1 (Waning Sands)" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e84` | The python and the phone | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Easter Egg: Fisherwoman Swallowed by a Python" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `e96` | Dexter's kill room | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Dexter's Garage" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `r42` | Crashed Sahara truck | Ch 3 | 40 m | One source | Sits on the Open GTA 6 Map spot "Sahara Truck Crash" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `r58` | Grandma on a mobility scooter | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Mobility Scooter Robber" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `r62` | Kolts highway ambush | Ch 2 | 40 m | One source | Sits on the Open GTA 6 Map spot "Kolt & Associates Highway Ambush" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `r65` | Paranoid prepper's bunker | Ch 2 | 40 m | One source | Sits on the Open GTA 6 Map spot "Paranoid Prepper's Bunker" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `r67` | Influencer on the overpass | Ch 3 | 40 m | One source | Sits on the Open GTA 6 Map spot "Influencer Falls from Overpass" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `g54` | DWNPLY's K17 | Ch 4 | 40 m | One source | Sits on the Open GTA 6 Map spot "DWNPLY's K17" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `g23` | Francisco's LMG | Ch 4 | 40 m | One source | Sits on the Open GTA 6 Map spot "Francisco's LMG 6" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v47` | Dragon Gate Furia at the Y Hotel | Ch 4 | 40 m | One source | Sits on the Open GTA 6 Map spot "Piccia Dragon Gate Furia" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v15` | Anarchist Dominator | Ch 1 | 40 m | One source | Sits on the Open GTA 6 Map spot "Vapid Anarchist Dominator" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v11` | '32 Hustler | Ch 3 | 40 m | One source | Sits on the Open GTA 6 Map spot "Vapid Hustler" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
+| `v1` | '82 Canis Crawler | Ch 2 | 40 m | One source | Sits on the Open GTA 6 Map spot "Canis '82 Crawler (Moses' request)" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |

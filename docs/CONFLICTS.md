@@ -117,11 +117,12 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-05 | Laundromat wall safe 62412 (`CODES`) | Our Codes list: abandoned laundry, north-west Belville. GTA VI Field Guide: an abandoned laundromat area pin in Ambrosia (-3085, 4194). | **Open**, not on the codes layer. |
 | 2026-12-05 | Collectible set counts (`c11`, `c12`, `c13`) | Our rows: 34 luxury watches, 41 Kenton's treasures, 18 meditations for the trophy. Open GTA 6 Map: 42 watch spots, 44 treasure spots (some look doubled), 11 meditation spots. | **Open**: layers show every fan-map spot as a dashed ring (meditation mostly exact); counts on the cards unchanged. |
 | 2026-12-05 | Mile Zero fighter jet and tank chapter (`e57`, `e58`) | App before: Ch 2. MetaForge: Chapter 1 after Gone Fishing; GamerFuzion: Chapter 1 (PlayStationInfo: from the start). | **Settled**: Ch 1. |
+| 2026-12-06 | Annabelle Hotel rooftop magazine (`ml12`) | Our exact pin: gtadb landmark L123 Annabelle Hotel, Ocean Beach (app text: rooftop jacuzzi counter). Open GTA 6 Map's Styling Magazine: Spiky Bun & Framing is 98 m away. | **Open**: pin stays on the hotel landmark; a still of the rooftop or a second map settles which building. |
 
 ## Paranoid prepper's bunker (`r65`): where is it? (open, 5 Dec 2026)
 - gtascoop.com random-encounters guide: Ambrosia ("doomsday prepper's bunker").
 - gtatown.com random-encounters list: North Leonard County.
-- Status: open. Row says both, flagged unconfirmed, no pin.
+- Status: open. Row says both, flagged unconfirmed. Map (6 Dec audit): a dashed 40 m ring on Open GTA 6 Map's Paranoid Prepper's Bunker spot, one map only.
 
 ## Banana robber (`r64`): which store? (open, 5 Dec 2026)
 - Reddit clip via gta6-japan.com: a store in Port Gellhorn. GTABase (via the same page): an Ambrosia produce market. The Daily Checkpoint: a Ma Tucker's.
