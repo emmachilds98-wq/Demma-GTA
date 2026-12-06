@@ -72,6 +72,14 @@ Some layer rows say **"Map layer · Ch 1"** while their own text says "chapter n
 - **HOME-PLAN** (one home, deadline once, one mission count, Got some time? higher). Now is still 4,200 px at Chapter 2. Do it after items 2 and 10, which change the same badges.
 - **UX-TEST P3 9, desktop**: at 1280 px the map is still 540 px tall with the phone tab bar; a side nav and full-height map would make the PC a real second screen.
 
+## Done: batch 1, clearer cards and pins (6 Dec 2026, branch `claude/project-thread-fpmp8z`)
+- **#2** shared badges (`chB`, `goneB`, `easyB`, `dlOf`, `easyOf` in `index.html`): red "Gone after Ch N" is the only deadline (Now count, Collect "Gone after" group, map red rings, "Deadlines only"); amber "Easiest in Ch N" has its own Collect group and a line under Now's deadline list (Emma, Q1 yes, 17:31).
+- **#10** no "Ch N+" anywhere; a chapter badge only when it's later than hers (cards, pin sheets, layer sheets, Map index layer rows).
+- **#4** pin sheet: the item's own picture (or place photo) is the hero, region is the small line; Mark done, Waypoint, Full steps (or the shop's own button), then More (Looking for, Add photo, Add note, Share, Move pin); Guides line for Photos and Video; the map scrolls and pans so the pin sits above the sheet; layer spots lose "spot N of M".
+- **#6** cards: map/start button, then More; outside links on one Guides line (wiki, video walkthrough, photos); mission rows show one Choice badge.
+- Walkthrough cards from `WALK` (content lane) on side jobs: start, when, bring, parts with steps and their own chapter/who labels, choices, failure, finish, reward, follow-ups, "Not confirmed", folded sources; "any chapter" side jobs sit in the chapter `WALK[id].ch` gives.
+- `regress.js` scenarios for #2, #4, #6, #7, #10 and the walkthroughs.
+
 ## Suggested plan (for the next lane 1 thread)
 1. Re-check items 2, 9 and 10 against the new chapter labels (live 6 Dec). Emma picked batch 1 first; questions 1–3 are still open, so ask them once if she hasn't answered.
 2. **Batch 1, "clear cards"**: items 2, 4, 6, 10 together (one shared actions/badges helper), plus the regress check from item 7.
