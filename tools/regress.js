@@ -416,6 +416,11 @@ const srv = http.createServer((q, r) => {
       if (z.pins !== base.pins || z.ly !== base.ly || z.n !== base.n || z.mk !== base.mk) bad.push(k + `: not restored (${JSON.stringify(z)} vs ${JSON.stringify(base)})`); }
     t(keys.length > 40 && !bad.length, `filter walk: all ${keys.length} switches change the map and switch back cleanly`, bad.join("; "));
     await mf("reset"); await mf("close"); }
+  // search finds cars and guns by name (with Full page), and a name match at a word start comes before map spots
+  { await p.evaluate(() => { location.hash = "q=klose"; }); await wait(800);
+    t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] [data-ipg="w1"]')), "search: klose finds the Klose K17 with its Full page button");
+    await p.evaluate(() => { location.hash = "q=dunk"; }); await wait(800);
+    t(await p.evaluate(() => (document.querySelector("#resList .grp") || {}).textContent.startsWith("Side quests")), "search: dunk lists Dunk's side job before map spots"); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

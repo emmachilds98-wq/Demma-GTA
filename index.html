@@ -3737,6 +3737,9 @@ const search = q => {
     ["Encounters", ENC.map(e => E(encCard(e), e[2], e[0], e[1]))],
     ["Secrets (in Collect)", SECRETS.map(x => E(secCard(x), x[2], x[0], x[1]))],
     ["Collect", COL.map(c => E(cCard(c), c[4], c[0], c[2]))],
+    /* cars and guns (Car and Gun stats) with their Full page and Compare buttons: "emerus" or "klose" finds the car or gun itself, not only map spots */
+    ["Cars", VDB.map(v => E(vCard(v), 0, v[0], v[1]))],
+    ["Guns", WDB.filter(w => w[0] !== "w46" || st.ch >= 2).map(w => E(wCard(w), 0, w[0], w[1]))],
     ...[...KINDS.map(x => x[0]), ""].map(kk => [kk ? (KLAB[kk] === "Hobbies and pastimes" ? "Activities" : KLAB[kk]) : "Activities", ACT.filter(a => (KLAB[a[9]] ? a[9] : "") === kk).map(a => E(actCard(a), a[4], a[0], a[2]))]).filter(g => g[1].length),
     ["People and wiki", WIKI.map(w => E(sqCard(sqEsc(w[1]), `<span class="bd c">${(WKG.find(g => g[0] === w[2]) || [0, "Wiki"])[1]}</span>`, "", `<button class="jl t" data-gview="wk:${w[0]}" data-gi="0">Pictures</button>`), w[3] || 0, w[0], w[1]))],
     ["Money", EARN.map(e => E(`<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`, 0, "", e[2]))],
@@ -3748,9 +3751,9 @@ const search = q => {
     ["Challenges", CHAL.flatMap(g => g[4].map((c, i) => E(chalCard(g, c, i), 0, "", "")))],
     ["Cheats", CHEATS.map((c, i) => E(cheatRow(c, i), 0, "", ""))]];
   /* rank: exact name, name starts with, name contains, alias / clue word, every word somewhere, text contains */
-  const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div");
+  const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div"), wre = new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), wordAt = n => wre.test(n);
   const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
-    if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && n.includes(q)) return 2;
+    if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && wordAt(n)) return 1.5; if (n && n.includes(q)) return 2;
     if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
     if (txt.includes(q)) return 4; if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
@@ -3762,7 +3765,7 @@ const search = q => {
       hits.push([s, k, el.outerHTML]); }); });
     if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); out.push([Math.min(...hits.map(h => h[0])), gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + hits.map(h => h[2]).join("")]); }
   });
-  out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (extra) out.splice(out.length && out[0][0] === 0 ? 1 : 0, 0, [9, 99, extra]);
+  out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (extra) out.splice(out.filter(o => o[0] < 2).length, 0, [9, 99, extra]); /* map spots come after groups whose names match the search at a word start */
   const res = out.map(o => o[2]);
   $("#resH").textContent = res.length ? "Results" : "No matches";
   if (q !== q0.trim()) res.unshift(`<p class="note sint">Showing results for <b>${sqEsc(q)}</b>.</p>`);
