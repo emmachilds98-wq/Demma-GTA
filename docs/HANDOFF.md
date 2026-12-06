@@ -82,6 +82,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ### 6 Dec 2026, 20:35 UTC: PRs 41 and 42 merged and live (coordinator/merge thread)
 - Lane 1 PR 41: Exploration filters split into headed runs, filter-walk regress, search finds cars and guns by name. Lane 3 PR 42: basketball hoops (100, kind hobby → Activities) and 1010 murals (5, collectible → Exploration › Collectibles), checked against PR 41's grouping.
+- Then PR 42's follow-up 274d78a: dashed pins for 40 secrets and encounters, e52, e89, r92 exact (350 exact, 129 dashed); checks 0/0, regress 184/184; inventory saved.
 - check_accuracy 0 at Ch 2, smoke 0 (6,156 pins), regress 184/184 at 360/420/1280; phone look at a "klose" search, no console errors.
 
 ### 6 Dec 2026, 20:30 UTC: basketball hoops and 1010 murals layers (lane 3, breadth first)
