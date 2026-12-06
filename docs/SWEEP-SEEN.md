@@ -1,5 +1,19 @@
 # Secrets sweep: names already checked
 
+## Coverage matrix (lane 2, started 6 Dec 2026, 17:45 UTC)
+Chapter by category: what the app holds (rows; **thin** = no steps or a one-line note, counted by `node` over `data/*.js`), which source lists have been diffed against it, and what is next. Update a cell when a batch closes; the batch sections below hold the detail. Pins and layers are lane 3's section.
+
+| Category | Ch 1 | Ch 2 | Ch 3 | Ch 4 | Ch 5 | Source lists diffed | Next |
+|---|---|---|---|---|---|---|---|
+| Main and optional missions (`M`) | 31 (30 name only) | 27 | 38 | 40 (1 thin) | 10 | GTA 6 Wiki ~150 names (5 Dec); GTABase Strangers & Freaks; four missables lists (Ch 2–3) | Ch 1 objectives and tips (spoiler-light, short); Ch 4–5 missables list diff |
+| Side jobs (`SIDE`) | 3 (1 thin) | 5 (2 thin) | 8 (6 thin) | 1 (thin) | — (5 any-chapter, 4 thin) | Strangers & Freaks lists; GTA Boom side-missions hub (6 Dec) | `WALK` cards: done `sq1-0` Kirk, `sq2-1` Moses, `sq0-2` Dodos Rising (6 Dec); next `sq2-0` Alvan, `sq0-1` Freddie, `sq3-*`, `sq4-0` |
+| Encounters (`ENC`) | 26 (7 thin) | 30 (16 thin) | 24 (10 thin) | 1 | — | gtascoop, gtatown, openleonida, GTABase copy (gtaforever 538), Dexerto A–N, gta6guides.cc, neoncoast, gta6gps 144, Reddit (5–6 Dec): **closed** | Steps for thin rows only; Dexerto N–Z if it ever serves |
+| Secrets (`SECRETS`) | 56 (11 thin) | 37 (6 thin) | 6 | — | — | vicecitydb easter eggs 90 (5 Dec); Reddit weirdest-thing (6 Dec) | GTA VI Field Guide's 130 discoveries, name by name (GAPS lead list) |
+| Finds (`COL`) | 76 | 77 | 41 | 9 | 3 | Field Guide find names, Open GTA 6 Map types, 50 vehicles, watches, arcades, socks, magazines (5–6 Dec) | Second sources for "(one guide)" car prices |
+| Activities (`ACT`) | 8 (1 thin) | 15 (4 thin) | 2 | — | — | GTA 6 Wiki mechanics (5 Dec) | Ch 3+ activities (Vice City venues) |
+| Shops and services | region-based (`SHOP_CH`) | | | | | Open GTA 6 Map types, Field Guide dots (5 Dec) | Services Emma hasn't asked for stay out (HANDOFF §4) |
+| Walkthrough completion (`WALK`) | 1 | 1 | 1 | 0 | 0 | Checklist: start, timing, gear, ordered steps, choices, fail/recover, done, reward, follow-up, unconfirmed, sources | One side job chain per batch, Ch 2 first |
+
 So the next sweep doesn't redo them. Before adding a row, grep `data/secrets.js`, `finds.js`, `missions.js` and `weapons.js` by place and reward, not only by name (see HANDOFF Log, duplicate audit).
 
 | Name | Checked | Result |
@@ -51,3 +65,11 @@ Not added: hungover man in your car wanting food (one Reddit comment; same as th
 
 ## New-finds check (6 Dec, lane 2)
 Checked Dexerto's NPC encounter pages and news from 3–5 Dec against `ENC`. Jason and Lucia lookalikes (carjackers who look like the 2022 leaked models; Dexerto, Leonida Interactive, TheGamer via others) and Mandy's dancing neighbour (Ch 1, after Buck Me; Dexerto, Eurogamer says gone after Lucia's release) are confirmed but have no reward, so not added under the rule above; add if Emma wants scene-only encounters. Trunk streamer now has four sources (gta6land, Game Rant, Power Up Gaming, Indiatimes), still no reward. SIDE: Kenton and Papa Audacity rows given full walkthroughs (GTABase, howtovideogame, leonidaplayers; Push Square, VICE).
+
+## Side-job walkthroughs, batch 1, lane 2 (6 Dec, 17:45 UTC)
+Compared three thin `SIDE` rows against the walkthrough guides below and wrote `WALK` cards (`data/missions.js`) for `sq1-0` Kirk, `sq2-1` Moses, `sq0-2` Dodos Rising; refreshed their `SIDE` summaries, `WAITS["sq1-0"]` and `uv111`.
+- **Kirk** (IGN 19 Nov, Eurogamer 24 Nov, GamesRadar 20 Nov, VGC 22 Nov, Lootmapped 24 Nov, GTA Boom 20 Nov, Game8 20 Nov, GTABase, Fextralife, gtascoop, gta6bugs, cheatpad, consolyte): matched the three parts, $1,000 part 1 (VGC, Lootmapped), 3 of 9 effigies, $10,000 ending. New: Thorpe Adventures turn-off, effigy spots, frog/fly steps, three endings, Eurogamer's dialogue order. Corrected: "two parts are night only" (the effigy search isn't). Unresolved: part 3 character (CONFLICTS).
+- **Moses** (GTA VI Field Guide 19 Nov, gta6walk, MetaForge, atlasgta6, allgtaworld citing PowerPyx and Push Square, grandtheftautowiki, PadCodes, Eurogamer 1 Dec): matched `v1`, `v7`, code 2727 (`CODES`). New: six cars, places, payouts, condition bonus, garage cooldown. Unresolved: Bandito vs Banjo (CONFLICTS); whether the jobs count for Strangers & Freaks (PadCodes says no, one source; left as is).
+- **Dodos Rising** (IGN wiki 22–23 Nov, Field Guide, gta6ops, gta.guide, gta6versity citing PowerPyx and GTABase, GTA Boom 6 Dec): new four-job walkthrough, $5,000, Steve choice. Chapter: it opens in Vice City, so Ch 3 (`WALK.ch`), but the row lives in `SIDE[0]`, which the Ch 2 tab lists: its text now opens with "Chapter 3"; lane 1 asked to show `WALK.ch` as the label. Rejected: nothing. Unresolved: Twin Flames character.
+- Not changed: `map.js` `GMAN` "Dodos Rising" place text (lane 3).
+
