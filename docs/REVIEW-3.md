@@ -6,7 +6,7 @@
 
 **Not repeated here** (already written down, still open): `docs/HOME-PLAN.md` (one home page, the deadline said three times, different mission counts, "Ch 2+" on every Now row, stat tiles that look tappable), `docs/UX-TEST.md` P3 (Quick row on More, desktop layout), HANDOFF §4 lane 1 items 4–6 (map filter walk, related buttons on search rows, per-point layer links). They're folded into the plan below where they belong.
 
-**In flight in another thread**: chapter labels for open-world finds (things you can pick up any time showing the right chapter). Findings 2 and 10 below touch the same labels: build them after that thread merges.
+**Chapter labels for open-world finds**: done and live on 6 Dec (62 entries moved, a Hide spoilers switch, `docs/chapter-moves.json`). Findings 2, 9 and 10 build on those labels: re-check them against the new labels first.
 
 **Fixed in this PR**: a new search started at the old page's scroll position, so typing "pearl" after scrolling the Now page opened the results half-way down (or past the end). Results now start at the top (`#q` input handler in `index.html`); Back still restores the scroll you had.
 
@@ -63,17 +63,17 @@ Clothes and special hairstyles are what Emma hunts most, but Your look is More �
 - Either way, More's sub-tab row shows only that section's pages.
 
 ### 9. Labels that disagree with the text (lane 2, S)
-Some layer rows say **"Map layer · Ch 1"** while their own text says "chapter not known" (Cocaine Flamingos, Vice City Narcos cards). A pin sheet's "Where:" line sometimes holds how-to text ("Where: Daily Driver: deliver it to Moses undamaged"). Lane 2: set the chapter or show "Chapter not known" as the badge; move how-to text into steps. (Check after the in-flight chapter-labels thread merges; it may fix some.)
+Some layer rows say **"Map layer · Ch 1"** while their own text says "chapter not known" (Cocaine Flamingos, Vice City Narcos cards). A pin sheet's "Where:" line sometimes holds how-to text ("Where: Daily Driver: deliver it to Moses undamaged"). Lane 2: set the chapter or show "Chapter not known" as the badge; move how-to text into steps. (The chapter-labels work, live 6 Dec, may have fixed some: re-check.)
 
 ### 10. Chapter labels only where they help (S, with HOME-PLAN)
-"Ch 2+", "From Ch 2" and "Ch 2" appear on rows that are simply open now (Now, Collect, pin sheets). Show nothing for open-now items and a clear "Ch 3" only for later ones; keep "Gone after Ch 2" (item 2). Builds on the in-flight chapter-labels thread; same rule as HOME-PLAN problem 10.
+"Ch 2+", "From Ch 2" and "Ch 2" appear on rows that are simply open now (Now, Collect, pin sheets). Show nothing for open-now items and a clear "Ch 3" only for later ones; keep "Gone after Ch 2" (item 2). Builds on the chapter labels that went live on 6 Dec; same rule as HOME-PLAN problem 10.
 
 ## C. Already planned, still among the biggest wins
 - **HOME-PLAN** (one home, deadline once, one mission count, Got some time? higher). Now is still 4,200 px at Chapter 2. Do it after items 2 and 10, which change the same badges.
 - **UX-TEST P3 9, desktop**: at 1280 px the map is still 540 px tall with the phone tab bar; a side nav and full-height map would make the PC a real second screen.
 
 ## Suggested plan (for the next lane 1 thread)
-1. **Wait** for the chapter-labels thread to merge; ask Emma questions 1–3 (below) once.
+1. Re-check items 2, 9 and 10 against the new chapter labels (live 6 Dec). Emma picked batch 1 first; questions 1–3 are still open, so ask them once if she hasn't answered.
 2. **Batch 1, "clear cards"**: items 2, 4, 6, 10 together (one shared actions/badges helper), plus the regress check from item 7.
 3. **Batch 2, "game-style map"**: items 3 and 5, then HANDOFF §4 lane 1 item 4 (filter walk) on the new controls.
 4. **Batch 3, "tap a name, go there"**: item 1 (lane 2 adds aliases from the check's list; item 9 at the same time).

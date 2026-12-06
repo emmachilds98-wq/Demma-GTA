@@ -4,7 +4,7 @@ Paste the block below into a new Claude Code session. The picture lane needs the
 
 **For the coordinator**: start one thread per lane in §3 (lane 3 only on Emma's PC). Give each thread its lane name and its first items from §4, and put the "Waiting on Emma" questions from §4 to her once, as decision cards. If lane 2 is split, split it by file as §3 says.
 
-**The REVIEW-3 upgrade** (UI and flow clean-up, `docs/REVIEW-3.md`) is lane 1's next job (§4 lane 1 item 0). Give it to one lane 1 thread after the chapter-labels thread for open-world finds has merged, one batch at a time in the order at the end of REVIEW-3, starting with whatever Emma picked in the REVIEW-3 questions. Lane 2 picks up REVIEW-3 item 9 and the alias list from batch 3.
+**The REVIEW-3 upgrade** (UI and flow clean-up, `docs/REVIEW-3.md`) is lane 1's next job (§4 lane 1 item 0). Give it to one lane 1 thread now, one batch at a time in the order at the end of REVIEW-3, starting with whatever Emma picked in the REVIEW-3 questions. Lane 2 picks up REVIEW-3 item 9 and the alias list from batch 3.
 
 ```text
 You're taking over my GTA VI companion guide (repo emmachilds98-wq/Demma-GTA, live on GitHub Pages). Start with git pull and git status. Read CLAUDE.md, then docs/HANDOFF.md (the only handover: my rules, state, lanes, what's left), then docs/ACCURACY.md. docs/HISTORY.md is the archive: read it only for a past method or source.
