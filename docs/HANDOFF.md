@@ -80,6 +80,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 18:30 UTC: names in card text become links; wave 1 stops here (coordinator, lane 1 batch 3)
+- Merged lane 1 (b161b36), REVIEW-3 #1: shop, salon, place and story-mission names in card text become link chips (first mention, whole names, never in buttons/headings or to the card itself; chain names open the map search). 1,062 names, 301 mentions linked. `check_accuracy` prints an info line of 15 unmatched shop-like names; lane 2 adds them as places/shops or maps them in an optional plain-data `NAMEAL = {"name": "indexed name or item id"}`.
+- Deploys: push-triggered runs keep failing at `deploy-pages` while dispatched runs succeed; dispatch a fresh run after each push until that's looked at.
+- Checks: check_accuracy 0 at Ch 2, smoke 0, regress 155/155 at 360/420/1280.
+- Next wave (not started): lane 1 REVIEW-3 batch 4 (HOME-PLAN, heavy Now changes) then the filter walk; lane 2 the 15 unmatched names and Field Guide discoveries vs SECRETS; lane 3 the open items in the 18:20 entry; lane 4 pictures when Emma's PC is free.
+
 ### 6 Dec 2026, 18:20 UTC: game-style map buttons (coordinator, lane 1 batch 2)
 - Merged lane 1 `claude/project-thread-fpmp8z` (ec23c87), Emma's "optimise all map buttons" ask: Filters is one icon on the map search row (badge when changed; still holds Hide spoilers); chip row Clear all pins / Show all pins, My next mission, Deadlines only, Near here; the index column keeps only the ten tabs; header "N pins · N of M layers"; the list under the map is one list grouped by tab, nearest first, 5 per group with Show more. `sqCh` lets `WALK.ch` win for every side job (Dunk `sq3-7` in Ch 2; check_accuracy agrees).
 - Previous batch (55673a2) live: first app-only Pages run succeeded (byte check blocked from the cloud, as usual).
