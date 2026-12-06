@@ -62,20 +62,20 @@ const srv = http.createServer((q, r) => {
   bd = await badge(); t(bd.on && bd.n === 1, "ATMs: badge survives reload", JSON.stringify(bd));
   // Show all -> counts agree
   await mf("open"); await mf("allon");
-  const sum = await p.evaluate(() => [...document.querySelectorAll('#mapFS .mfr[data-mf]')].filter(r => /^(sec|enc|act|col|gar|shop|car|style|gop)$/.test(r.dataset.mf)).reduce((a, r) => a + +(r.querySelector("em") || {}).textContent || 0, 0));
+  const sum = await p.evaluate(() => [...document.querySelectorAll('#mapFS .mfr[data-mf]')].filter(r => /^(sec|enc|act|col|gar|shop|car|style|gop)$|^k:(shop|col):/.test(r.dataset.mf)).reduce((a, r) => a + +(r.querySelector("em") || {}).textContent || 0, 0));
   const shown = await pins(); t(sum === shown && shown > 0, "Show all: category counts add up to the pins shown", `${sum} vs ${shown}`);
   t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="allon"]').classList.contains("on")), "Show all: button selected");
   // one category, Clear all, Defaults
   await mf("alloff"); t((await pins()) === 0, "Clear all: no pins"); t((await badge()).on, "Clear all: Filters badge on");
-  await mf("shop"); const shops = await pins(); t(shops > 0, "Clear all then Gun shops: shop pins show", shops);
+  await mf("k:shop:Ammu-Nation"); const shops = await pins(); t(shops > 0, "Clear all then Gun shops: shop pins show", shops);
   await mf("reset"); bd = await badge(); t(!bd.on && bd.n === 0, "Defaults after all that: badge clear", JSON.stringify(bd));
   // every switch flips the badge and back
-  for (const k of ["sec", "enc", "act", "col", "gar", "shop", "car", "style", "gop", "atm", "due", "ue", "done", "who:J", "reg:VC"]) {
+  for (const k of ["sec", "enc", "act", "k:col:g", "k:col:s", "gar", "k:shop:Ammu-Nation", "k:shop:Fence", "car", "style", "gop", "atm", "due", "ue", "done", "who:J", "reg:VC"]) {
     if (!(await p.evaluate(k => !!document.querySelector(`#mapFS [data-mf="${k}"]`), k))) { fails.push(`switch ${k} missing`); continue; }
-    await mf(k); const a = await badge(); await mf(k.includes(":") ? k.split(":")[0] + ":all" : k); const z = await badge();
+    await mf(k); const a = await badge(); await mf(k.includes(":") && !k.startsWith("k:") ? k.split(":")[0] + ":all" : k); const z = await badge();
     t(a.n === 1 && z.n === 0, `switch ${k}: badge 1 then 0`, `${a.n} then ${z.n}`); }
   // map search with the category off
-  await mf("reset"); await mf("shop"); await mf("close");
+  await mf("reset"); await mf("k:shop:Ammu-Nation"); await mf("close");
   await p.fill("#mapQ", "ammu"); await p.dispatchEvent("#mapQ", "input"); await wait(400);
   t(await p.evaluate(() => /hidden by filters/.test(document.querySelector("#mapN").textContent)), "map search with Gun shops off says matches are hidden");
   await p.evaluate(() => document.querySelector('#mapN [data-mf="qall"]').click()); await wait(300);
@@ -104,7 +104,7 @@ const srv = http.createServer((q, r) => {
   // filter sheet: folding parts, open state kept as a display setting only
   { const dn0 = JSON.stringify((await state()).done);
     await mf("open"); const g = await p.evaluate(() => [...document.querySelectorAll("#mapFS details.mfg")].map(d => d.dataset.mfg + (d.open ? "+" : "")));
-    t(g.length >= 6 && g[0] === "find+", "filters: parts fold, Things to find open first", g.join());
+    t(g.length >= 6 && g.includes("ix:sto+") && g.filter(x => x.startsWith("ix:")).length >= 9, "filters: parts are the Map index tabs and fold, Story open first", g.join());
     await p.evaluate(() => document.querySelector('#mapFS [data-mfg="nar"] summary').click()); await wait(150);
     await mf("due"); await wait(150);
     t(await p.evaluate(() => document.querySelector('#mapFS [data-mfg="nar"]').open && /1 set/.test(document.querySelector('#mapFS [data-mfg="nar"] summary').textContent)), "filters: a part stays open after a switch inside it, and its summary counts it");
@@ -131,10 +131,26 @@ const srv = http.createServer((q, r) => {
       r = await srch("fishing"); t(/Fishing/.test(r.txt) && await p.evaluate(() => !!document.querySelector("#resList .bd.kd")), "search: activity types have their own badge and group");
       await p.evaluate(() => { location.hash = "map"; }); await wait(900); await mf("open");
       const kOn = () => p.evaluate(() => Object.keys(LAYERS).filter(k => LAYERS[k].kind === "smash").map(k => { const e = document.querySelector(`#mapFS [data-mf="ly:${k}"]`); return e ? e.getAttribute("aria-checked") : "none"; }));
-      const k0 = await kOn(); await mf("lk:smash"); const k1 = await kOn(); await mf("lk:smash"); const k2 = await kOn();
-      t(k1.length && !k1.includes("none") && new Set(k1).size === 1 && k2.every(x => x !== k1[0]), "map: a type row shows or hides all its layers together", [k0, k1, k2].map(x => x.join("/")).join(" > "));
-      if (k0.join() !== k2.join()) await mf("lk:smash");
+      const k0 = await kOn(); await mf("ix0:rob"); const k1 = await kOn(); await mf("ix1:rob"); const k2 = await kOn();
+      t(k1.length && k1.every(x => x === "false") && k2.every(x => x === "true"), "map: a Map index tab's All off / All on turns all its layers off and on together", [k0, k1, k2].map(x => x.join("/")).join(" > "));
+      await mf("reset");
       await p.evaluate(() => { const x = document.querySelector("#mapFS [data-mfclose], #mapFS .psx"); if (x) x.click(); }); } }
+  // Map index column (6 Dec 2026): the game's tabs as icons; a tab opens its panel, Only these shows just that tab, nothing touches progress
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(900); const s0 = await state();
+    const rail = await p.evaluate(() => [...document.querySelectorAll("#mapIx [data-ix]")].map(b => b.dataset.ix));
+    t(rail.slice(0, 9).join() === "per,sto,rob,act,exp,veh,wea,sty,food", "map index: nine tabs in the game's order", rail.join());
+    const rb = await p.evaluate(() => { const r = document.querySelector("#mapIx").getBoundingClientRect(), m = document.querySelector("#lmap").getBoundingClientRect(), last = [...document.querySelectorAll("#mapIx button")].pop().getBoundingClientRect(); return r.left >= m.left && r.top >= m.top && r.bottom <= m.bottom && last.height > 0; });
+    t(rb, "map index: the column sits inside the map");
+    await p.evaluate(() => document.querySelector('#mapIx [data-ix="wea"]').click()); await wait(300);
+    t(await p.evaluate(() => !document.querySelector("#pinSheet").hidden && /Weapons/.test(document.querySelector("#pinSheet h3").textContent) && document.querySelectorAll("#pinSheet .ixl .mfr").length >= 3), "map index: Weapons opens its panel with its parts");
+    await p.evaluate(() => document.querySelector('#pinSheet [data-mf="ixo:wea"]').click()); await wait(400);
+    const only = await p.evaluate(() => ({ pins: +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0], rail: [...document.querySelectorAll("#mapIx [data-ix]")].filter(b => b.classList.contains("on") || b.classList.contains("pt")).map(b => b.dataset.ix) }));
+    t(only.pins > 0 && only.rail.filter(x => x !== "per").join() === "wea", "map index: Only these leaves just Weapons lit (own pins stay, like Clear all) and its pins showing", JSON.stringify(only));
+    await p.evaluate(() => document.querySelector('#pinSheet [data-ix="sty"]').click()); await wait(300);
+    t(await p.evaluate(() => /Style/.test(document.querySelector("#pinSheet h3").textContent)), "map index: the tab row inside the panel switches tab");
+    await p.evaluate(() => document.querySelector("[data-pclose]").click());
+    await mf("open"); await mf("reset"); await mf("close"); const s1 = await state();
+    t(JSON.stringify(s1.done) === JSON.stringify(s0.done) && s1.ch === s0.ch && JSON.stringify(s1.want || {}) === JSON.stringify(s0.want || {}), "map index: tabs only change what's shown, never ticks, chapter or stars"); }
   // Back from a result returns to the search with its query and scroll
   { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);
     await p.evaluate(() => [...document.querySelectorAll("#resList [data-jump]")].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);
