@@ -78,6 +78,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 03:45 UTC: Kenton and Papa Audacity walkthroughs (lane 2)
+- SIDE rows for Kenton (dive sites, Check in, Maritime Dispute step by step, trophy) and Papa Audacity (all six parts, where each starts, when to sell Dacity Coin) rewritten with context. New-finds check logged in `docs/SWEEP-SEEN.md`: lookalike carjackers and Mandy's neighbour confirmed but scene-only, so not added.
+
 ### 6 Dec 2026, 03:30 UTC: Looking for, Right / Not right, Playing now (lane 1)
 - REVIEW-2 #2: "☆ Looking for" on every find, secret, encounter, activity, gun and car card and on item pins (`st.want[id] = time`, display-only, in the backup code and file). Now shows "On your list" (open first, got ones with "Take off list", wanted looks link to Salon trips). Map: starred pins (and salons of wanted looks) get a ★ ring and never cluster; "★ My list" chip and Filters → Show only → My list (`mapWant`, saved in `st.mapf.want`, counted in the Filters badge) hide everything else, layers, places and ATMs included.
 - REVIEW-2 #1: "Seen it in your game? ✓ Right / ✗ Not right (+ optional note)" under every card and item pin (`st.fb[id] = {ok, n, at, ch}`). More → Backup → Your reports → "Send my reports" shares or copies an `LFR1.` code (reports plus her moved pins, `st.mv`). A thread runs `node tools/read_reports.js LFR1...` to print each report next to our text, pin type and her moved spot; fix per `docs/ACCURACY.md` §3 and log "Emma, in game" in `docs/CONFLICTS.md`.
