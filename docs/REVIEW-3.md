@@ -79,6 +79,8 @@ Some layer rows say **"Map layer · Ch 1"** while their own text says "chapter n
 - **#6** cards: map/start button, then More; outside links on one Guides line (wiki, video walkthrough, photos); mission rows show one Choice badge.
 - Walkthrough cards from `WALK` (content lane) on side jobs: start, when, bring, parts with steps and their own chapter/who labels, choices, failure, finish, reward, follow-ups, "Not confirmed", folded sources; "any chapter" side jobs sit in the chapter `WALK[id].ch` gives.
 - `regress.js` scenarios for #2, #4, #6, #7, #10 and the walkthroughs.
+- **#8 option A** (Emma, 17:31): Your look is a bottom tab in Secrets' place; Secrets opens under Collect (a "Secrets ›" chip second in Collect's row, a "‹ Collect" crumb on the page, a "Secrets moved" note on Collect until she first opens it, search group "Secrets (in Collect)"). Old `#secrets` links still work. Your look and Secrets hide More's sub-tab row.
+- Also from Emma's answers: the top bar's shadow is a hairline and the browser strip takes the bar's colour; Pages publishes only the app files (REVIEW-2 #11).
 
 ## Suggested plan (for the next lane 1 thread)
 1. Re-check items 2, 9 and 10 against the new chapter labels (live 6 Dec). Emma picked batch 1 first; questions 1–3 are still open, so ask them once if she hasn't answered.

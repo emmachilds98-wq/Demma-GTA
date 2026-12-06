@@ -130,8 +130,8 @@ const srv = http.createServer((q, r) => {
   await p.fill("#q", "grill"); await settle(150);
   await p.click('#resList [data-lka="gz"]'); await settle(300);
   await p.click('#tabs button[data-v="now"]'); await settle(150);
-  await p.click('#tabs button[data-v="more"]'); await settle(300);
-  if (!(await hv()).startsWith("#looks|more")) fails.push(`[ux] More tab didn't reopen Your look (got ${await hv()})`);
+  await p.click('#tabs button[data-v="looks"]'); await settle(300); /* REVIEW-3 #8: Your look has its own tab now */
+  if (!(await hv()).startsWith("#looks|more")) fails.push(`[ux] Your look tab didn't reopen Your look (got ${await hv()})`);
   const mb = p.locator('#v-more .on [data-lkmap]').first();
   if (await mb.count()) { await mb.click(); await settle(600);
     const chip = await p.evaluate(() => { const c = document.querySelector("#mapBack"); return c && !c.hidden ? c.textContent : ""; });
