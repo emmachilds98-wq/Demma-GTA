@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 6 Dec 2026, 00:15 UTC: walkthroughs for thin side jobs (lane 2)
+- Batch 3 of Emma's 23:33 ask: the three `SIDE` rows with almost no text and no wiki page now carry a walkthrough: Cal's Catch a Bigger Fish (Ch 1), Bret's Target Decks and Wyman's Find Cars (Ch 2, Ultimate). Sources: gtafieldguide, Game8, Game Rant, gta6wiki, PadCodes; gta6land, Game Rant, gta6guides.cc, GTABase, gta6playertracker; gta6ops, IGN, gta-6-map, PowerPyx, gamer.org. Optional `M` rows with empty text (Get Shirley's Rum, Steal the Scooter, Find the Lost Drugs, Clock Out) already link their GTA 6 Wiki walkthroughs.
+
 ### 6 Dec 2026, 00:00 UTC: more background for thin collectible sets (lane 2)
 - Batch 2 of Emma's 23:33 ask: `c7` collectible cards (the 18 sets, trophies, selling, cheats), `c8` 1010 murals (SnapMatic start that one guide says is missable, the 1010 keypad, Cheetah and garage), `c13` meditation (how it starts and works, Focus, trophy). Sources: IGN, Game Rant, PadCodes, gta6wikidb, GameSpot, Eurogamer, GamesRadar, the-gta6-world, Keengamer, VICE, GTABase. Book swaps (`c17`–`c19`) already had their books and places. Next: thin side quests.
 
