@@ -42,12 +42,7 @@ Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-li
 **Branches**: `sweep/discoveries` and `pic/batch35` are 24 h old, from before `main` was rewritten (no common history): never merge. Nor `claude/project-thread-z072ke*` (frame data only). The overnight commits pushed straight to `main` (map pin highlight `7a45f51`, vehicles, REVIEW-2 items) are kept; build on them.
 
 ## 4. Everything still to do (best first; nothing here is done)
-**Waiting on Emma** (ask once, in the project chat, with a decision card)
-- **iPhone top bar**: confirm the floating bar (live 20:50) looks right on her phone.
-- **REVIEW-2 item 11**: publish only the app files to Pages, not the notes (yes/no).
-- **REVIEW-2 item 12**: a weekly "new leads" job (yes/no).
-- Optional extra map layers lane 2 found (bus stops, EV chargers, street food): only if she wants them.
-- **REVIEW-3 questions** (6 Dec, `docs/REVIEW-3.md` end): 1 stop counting "easiest now, comes back later" finds as deadlines; 2 Your look as its own bottom tab (Secrets into Collect) or a shorter way in; 3 move Show all / Clear all / Filters into the map's side column; 4 which batch first. Asked in the review thread on 6 Dec; record her answers here. **Answered 6 Dec 16:30: Q4 = batch 1 "Clearer cards and pins" first.** Q1–3 still open.
+**Emma's answers (6 Dec 17:31, all steering questions now asked once)**: iPhone top bar position good, but its shading darkens the very top and slightly covers text (lane 1: fix). Keep notes/docs off the live site (lane 1, REVIEW-2 #11). No weekly automatic check (she runs checks herself). Add EV charger and street food layers, not bus stops, fitting the current map layout (lane 3 data, lane 1 styling). REVIEW-3 Q1 yes ("Easiest in Ch N" tip, not a deadline); Q2 Your look gets its own tab with Secrets in Collect, made clear where Secrets are; Q3 broadened: optimise all map buttons on the game's map scheme, keeping clear-all-pins and Hide spoilers; Q4 batch 1 first. Scene-only encounters with no reward: not answered, don't add them yet.
 
 **Lane 1 (UX and data safety)**
 0. **REVIEW-3 upgrade** (6 Dec, `docs/REVIEW-3.md`, plan at its end): ready to start now (the chapter labels for open-world finds went live on 6 Dec, `docs/chapter-moves.json`); Emma picked batch 1 first. Batch 1 clear cards (items 2, 4, 6, 10: one shared badges/actions helper), batch 2 game-style map (3, 5, then item 4 below on the new controls), batch 3 place and mission names in text become links (1; lane 2 does aliases and item 9), batch 4 HOME-PLAN with REVIEW-3 item 8 and the desktop layout. A `regress` scenario per item. Item 7 (search starts at the top) is live.
@@ -84,6 +79,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 6 Dec 2026, 17:45 UTC: wave 1 set up; lane 2 batch 1 walkthrough cards (coordinator)
+- Lanes per Emma's TEAM SETUP brief written into §3; her steering answers recorded in §4 and routed (lane 1: top bar shading, notes off site, easiest-in tip, Your look tab, game-style map buttons; lane 3: EV charger and street food layers).
+- Merged lane 2 `claude/project-thread-0b2144` (8bbbd49): `WALK` walkthrough data in `data/missions.js` for `sq1-0` Kirk, `sq2-1` Moses, `sq0-2` Dodos Rising (fields: ch, who, start, when, need, parts, choice, fail, done, reward, next, u, src); SIDE summaries rewritten; `WAITS["sq1-0"]` corrected; `uv111` text; coverage matrix in `SWEEP-SEEN.md`; 2 conflict rows. Unconfirmed: Kirk part 3 character, Moses 4th car (Bandito vs Banjo), Twin Flames character. Not shown in the UI yet (lane 1 wires it in batch 1). Passed on: SIDE[0] Ch 2 tab vs `sq0-2` opening in Ch 3 (lane 1); GMAN Dodos Rising "polar bear in a truck" text unsourced (lane 3).
+- Checks: check_accuracy 0 at Ch 2, smoke 0, regress 105/105 at 360/420/1280.
 
 ### 6 Dec 2026, 16:30 UTC: whole-app review 3 and upgrade plan (lane 1)
 - Emma asked for a full user review (UI, design, flows) plus a plan, steering questions and a handover. Findings, plan and questions in `docs/REVIEW-3.md`; queued as lane 1 item 0 in §4, questions under "Waiting on Emma".
