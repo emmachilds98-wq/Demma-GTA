@@ -1,4 +1,4 @@
-// Regression scenarios for map filters, all-chapter search and saved progress (5 Dec 2026).
+// Regression scenarios for map filters, all-chapter search, saved progress (5 Dec 2026) and REVIEW-3 batch 1 cards and pins (6 Dec 2026).
 // Usage (repo root):  node tools/regress.js [--width 420]   (run at 360, 420 and 1280 before a go-live that touches the map or search)
 // Seeds a save at Chapter 2 with ticks, notes, a personal pin and old filters, then:
 //   - map: ATMs alone lights the Filters badge; Show all / one category / Clear all / Defaults agree with the badge;
@@ -253,6 +253,36 @@ const srv = http.createServer((q, r) => {
     if (onMap) { await p.evaluate(() => document.querySelector('#wantBox [data-mf2="want"]').click()); await wait(1500);
       t(await p.evaluate(() => document.querySelectorAll(".mp.wnt").length >= 1 && /My list only/.test(document.querySelector("#mapT").textContent)), "My list on the map: starred pins only, with a removable chip");
       await p.evaluate(() => document.querySelector('#mapT [data-mf="want"]').click()); await wait(300); t(await p.evaluate(() => !/My list only/.test(document.querySelector("#mapT").textContent)), "My list chip clears"); } }
+  // REVIEW-3 batch 1, clearer cards and pins (6 Dec 2026)
+  { // #7: a new search starts at the top, even after scrolling the Now page
+    await p.evaluate(() => { location.hash = "now"; }); await wait(400); await closeW(); await p.evaluate(() => window.scrollTo(0, 2500)); await wait(150);
+    await p.fill("#q", "pearl"); await p.dispatchEvent("#q", "input"); await wait(600);
+    t(await p.evaluate(() => { const h = document.querySelector("#resH"); if (!h) return false; const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), "search after scrolling Now: the results heading is on screen");
+    await p.fill("#q", ""); await p.dispatchEvent("#q", "input");
+    // #2: red "Gone after Ch 2" counts as a deadline; amber "Easiest in Ch 2" is a tip, not counted
+    await p.evaluate(() => { location.hash = "now"; }); await wait(500);
+    const dl = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); const red = COL.filter(c => c[6] && (c[5] || c[4]) === 2 && c[4] <= 2 && !s.done[c[0]]).length, amb = COL.filter(c => !c[6] && c[5] === 2 && c[4] <= 2 && !s.done[c[0]]); return { red, amb: amb.map(c => c[0]), ct: +(document.querySelector("#dueH .ct") || {}).textContent }; });
+    t(dl.ct === dl.red, "Now: the deadline count holds only the red Gone-after items", `${dl.ct} vs ${dl.red}`);
+    await p.evaluate(() => { location.hash = "collect"; }); await wait(600);
+    const cg = await p.evaluate(a => { const its = [...document.querySelectorAll("#v-collect .it[data-mid]")], bd = id => { const e = its.find(x => x.dataset.mid === id); return e ? e.querySelector(".bds").textContent : ""; }; return { v1: bd("v1"), amb: a.map(bd), plus: /\bCh \d\+/.test(document.querySelector("#v-collect").innerText + document.querySelector("#v-now").innerText) }; }, dl.amb);
+    t(/Gone after Ch 2/.test(cg.v1), "Collect: a missable find says Gone after Ch 2", cg.v1);
+    t(cg.amb.every(x => /Easiest in Ch 2/.test(x) && !/Gone after/.test(x)), "Collect: easiest-now finds say Easiest in Ch 2, not gone", cg.amb.join(" | "));
+    // #10: no "Ch N+" anywhere, and no chapter badge on things open now
+    t(!cg.plus, "no Ch N+ badges on Now or Collect");
+    t(await p.evaluate(() => [...document.querySelectorAll("#v-now .bd.c, #v-collect .bd.c")].every(b => { const m = b.textContent.match(/Ch (\d)/); return m && +m[1] > 2; })), "chapter badges only on later chapters");
+    // #6: the same action order on cards: place first, then More (Looking for, note, share inside), outside links on a Guides line
+    const ac = await p.evaluate(() => { const rows = [...document.querySelectorAll("#v-collect .acts, #v-now .acts")]; return { n: rows.length, loose: rows.filter(r => [...r.children].some(c => c.matches("[data-share],[data-note],[data-want],a"))).length, more: rows.filter(r => r.querySelector(":scope > details.amore [data-share]")).length, out: document.querySelectorAll("#v-collect .acts a.ab").length }; });
+    t(ac.n > 5 && ac.loose === 0 && ac.more === ac.n && ac.out === 0, "cards: Share, note and Looking for sit behind More; outside links on the Guides line", JSON.stringify(ac));
+    // #4: pin sheet shows the item's own picture, three main buttons and More, and the pin stays visible above the sheet
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "v1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
+    const ps = await p.evaluate(() => { const s = document.querySelector("#pinSheet"), a = s.querySelector(".acts"), hit = document.querySelector(".mp.hit"), sh = s.querySelector(".ps").getBoundingClientRect(), f = document.querySelector("#mapF").getBoundingClientRect(), h = hit && hit.getBoundingClientRect();
+      return { hero: (s.querySelector(".psb .pscov") || {}).dataset?.gview || "", main: [...a.children].filter(c => c.matches("button,a")).map(c => c.textContent.trim()), more: !!a.querySelector(":scope > details.amore"), txt: s.innerText, vis: !!h && h.top >= f.bottom - 4 && h.bottom <= sh.top + 4 }; });
+    t(ps.hero === "v1", "pin sheet: the hero is the item's own picture", ps.hero);
+    t(ps.main.length <= 3 && /Mark done/.test(ps.main[0]) && ps.more, "pin sheet: Mark done, two more main buttons, then More", ps.main.join(", "));
+    t(!/\bCh \d\+/.test(ps.txt) && /Gone after Ch 2/.test(ps.txt), "pin sheet: Gone after Ch 2, no Ch N+");
+    t(ps.vis, "pin sheet: the tapped pin sits in the visible part of the map above the sheet");
+    await p.evaluate(() => document.querySelector("[data-pclose]").click()); await wait(200); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
