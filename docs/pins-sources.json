@@ -2008,5 +2008,83 @@
   "how": "landmark",
   "err_m": 40,
   "date": "2026-12-06"
+ },
+ "g14": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Kingfishers W-22\" pin (spots from GTABase; facts only) agree within 17 m",
+  "how": "twosrc",
+  "err_m": 17,
+  "date": "2026-12-06"
+ },
+ "v41": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Bonanza Giant\" pin (spots from GTABase; facts only) agree within 10 m",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-06"
+ },
+ "e102": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Fatal Incursion Plaque\" pin (spots from GTABase; facts only) agree within 7 m",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-06"
+ },
+ "e65": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Pet Cemetery\" pin (spots from GTABase; facts only) agree within 10 m",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-06"
+ },
+ "go8": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Robbery Opportunity - Kolts & Associates\" pin (spots from GTABase; facts only) agree within 5 m",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-06"
+ },
+ "go10": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Robbery Opportunity - M7\" pin (spots from GTABase; facts only) agree within 9 m",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2026-12-06"
+ },
+ "go24": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Robbery Opportunity - The Guardia Brothers\" pin (spots from GTABase; facts only) agree within 6 m",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-06"
+ },
+ "go35": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Criminals: Vespucci Mansion\" pin (spots from GTABase; facts only) agree within 5 m",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-06"
+ },
+ "v13": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Criminals: Vespucci Mansion\" pin (spots from GTABase; facts only) agree within 18 m",
+  "how": "twosrc",
+  "err_m": 18,
+  "date": "2026-12-06"
+ },
+ "mt6": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Dino Golf\" pin (spots from GTABase; facts only) agree within 16 m",
+  "how": "twosrc",
+  "err_m": 16,
+  "date": "2026-12-06"
+ },
+ "mt8": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Spaceship House\" pin (spots from GTABase; facts only) agree within 7 m",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-06"
+ },
+ "e27": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Old Goliath\" pin (spots from GTABase; facts only) agree within 7 m",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-06"
+ },
+ "v12": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"La Polilla Negra: Watson Bay Safehouse\" pin (spots from GTABase; facts only) agree within 8 m",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-06"
  }
 }
