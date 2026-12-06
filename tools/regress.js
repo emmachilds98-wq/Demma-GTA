@@ -324,6 +324,16 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Pearl House Hair Salon/.test(document.querySelector("#pinSheet h3").textContent)), "tapping the salon opens its pin on the map");
     await p.evaluate(() => document.querySelector("[data-pclose]").click()); await wait(200);
     t(await p.evaluate(() => { const c = [...document.querySelectorAll('.it[data-mid="m2-7"]')][0]; if (!c) return false; c.querySelector(".tg").click(); const r = !c.querySelector('.nlk[data-jump="m2-7"]'); c.querySelector(".tg").click(); return r; }), "a card never links to itself"); }
+  // REVIEW-3 batch 4, HOME-PLAN C4/C7/C8: one deadline block, More to do one list at a time, stat tiles as links
+  { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW();
+    const nw = await p.evaluate(() => { const blk = document.querySelector("#endBlk"), vis = el => !!el && !!el.offsetParent; return { inBlk: !!blk && blk.contains(document.querySelector("#dueBox")) && blk.contains(document.querySelector("#endStrip")), due: [...document.querySelectorAll("#dueBox > .it")].filter(vis).length, tabs: [...document.querySelectorAll("#m2s [data-m2]")].map(b => b.dataset.m2).join(","), shown: ["open", "near", "sec", "ue"].filter(k => vis(document.querySelector(`#more2 .m2p[data-p="${k}"]`))) }; });
+    t(nw.inBlk && nw.due <= 5, "Now: the deadline strip and the finds to grab are one block, a few rows first", JSON.stringify(nw));
+    t(/^open,near,sec/.test(nw.tabs) && nw.shown.length === 1, "Now: More to do shows one list at a time", JSON.stringify(nw));
+    await p.evaluate(() => document.querySelector('#m2s [data-m2="sec"]').click()); await wait(150);
+    t(await p.evaluate(() => !!document.querySelector('#more2 .m2p[data-p="sec"]').offsetParent && JSON.parse(localStorage.getItem("leonida-guide")).nowTab === "sec"), "Now: picking Secrets shows that list and is remembered");
+    await p.evaluate(() => document.querySelector('#m2s [data-m2="open"]').click()); await wait(100);
+    await p.evaluate(() => document.querySelector('#tiles [data-go="missions"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash.startsWith("#ch") || location.hash === "#missions"), "Now: the Missions tile opens Missions"); }
   // walkthrough cards (WALK, content lane): parts in order with steps; an "any chapter" side job sits in the chapter it opens in, labelled
   if (await p.evaluate(() => typeof WALK !== "undefined")) {
     const wk = await p.evaluate(() => { const ids = Object.keys(WALK), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });

@@ -451,6 +451,8 @@ body[data-view=more][data-sub=secrets]{--bg:#062a33;--ink:#f4efe6;--card:#0b3843
 /* REVIEW-3 #4, #6 (6 Dec 2026): More folds the less-used actions; Guides holds outside links */
 .amore{display:contents}.amore>summary{list-style:none;user-select:none}.amore>summary::-webkit-details-marker{display:none}.amore[open]>summary{background:var(--soft)}.amore>summary span{display:inline-block;margin-left:5px}.amore[open]>summary span{transform:rotate(180deg)}
 .amr{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.endblk{margin:10px 0 4px}.more2{margin:14px 0 8px}.m2h{margin:0 0 6px}.m2s{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.m2s button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}.m2s button.on{background:var(--coral);border-color:var(--coral);color:#fff}.m2s button small{opacity:.8;font-weight:700;font-size:12px}.easyn{margin:8px 0 0}
+.more2 .m2p{display:none}.more2[data-t="open"] .m2p[data-p="open"],.more2[data-t="near"] .m2p[data-p="near"],.more2[data-t="sec"] .m2p[data-p="sec"],.more2[data-t="ue"] .m2p[data-p="ue"]{display:block}
 .nlk{display:inline;border:0;padding:0 2px;margin:0;background:color-mix(in srgb,var(--sea) 14%,transparent);border-radius:5px;color:var(--sea);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.nlk::after{content:" ›";text-decoration:none}
 .ivg{margin:0 0 10px}.ivgh{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}.ivgh .ct{color:var(--muted);font-weight:700}.ivgh .ixi{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center}.ivgh .ixi svg{width:15px;height:15px;fill:currentColor}.ivm{min-height:34px;font-weight:800}
 #colTabs .cfsec{border-style:dashed}.crumb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:14px;color:var(--muted)}.crumb .lnk{font-weight:800;min-height:32px}
@@ -1619,21 +1621,30 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <div class="row pnrow"><button class="btn ghost" id="pnGo" type="button">Playing now: big text, screen stays on</button></div>
     <div id="waitBox"></div>
     <div id="newBox"></div>
+    <!-- HOME-PLAN C4 (REVIEW-3 batch 4, 6 Dec 2026): one "Before the chapter ends" block: when it ends, the in-order list, then the 3 most urgent finds -->
+    <section class="endblk" id="endBlk">
     <div id="endStrip"></div>
     <details class="find prep" id="prep" hidden><summary>Before the chapter ends</summary><div class="gc" id="prepList"></div></details>
-    <div class="tiles" id="tiles"></div>
-    <div id="planBox"></div>
-    <div id="wantBox"></div>
     <div class="gh"><i class="dot r"></i><b id="dueH">Grab before this chapter ends</b><button class="lnk" data-go2="collect">See all</button></div>
     <div class="gc" id="dueBox"></div>
-    <div class="gh"><i class="dot y"></i><b id="ueH">Ultimate Edition extras</b><button class="lnk" data-go2="collect">See all</button></div>
-    <div class="gc" id="ueBox"></div>
-    <div class="gh"><i class="dot t"></i><b id="openH">Also open</b></div>
-    <div class="gc" id="openBox"></div>
-    <div class="gh"><i class="dot g"></i><b id="nearH">Things to do near you</b><button class="lnk" data-go2="play">All activities</button></div>
-    <div class="gc" id="nearBox"></div>
-    <div class="gh"><i class="dot y"></i><b id="secNowH">Secrets</b><button class="lnk" data-go2="secrets">All secrets</button></div>
-    <div class="gc" id="secNow"></div>
+    </section>
+    <div id="planBox"></div>
+    <div id="wantBox"></div>
+    <!-- HOME-PLAN C7: More to do, one list at a time (st.nowTab) -->
+    <section class="more2" id="more2" data-t="open">
+    <h2 class="m2h">More to do</h2>
+    <div class="m2s" id="m2s" role="tablist" aria-label="More to do"></div>
+    <div class="m2p" data-p="open"><div class="gh"><i class="dot t"></i><b id="openH">Also open</b></div>
+    <div class="gc" id="openBox"></div></div>
+    <div class="m2p" data-p="near"><div class="gh"><i class="dot g"></i><b id="nearH">Things to do near you</b><button class="lnk" data-go2="play">All activities</button></div>
+    <div class="gc" id="nearBox"></div></div>
+    <div class="m2p" data-p="sec"><div class="gh"><i class="dot y"></i><b id="secNowH">Secrets</b><button class="lnk" data-go2="secrets">All secrets</button></div>
+    <div class="gc" id="secNow"></div></div>
+    <div class="m2p" data-p="ue"><div class="gh"><i class="dot y"></i><b id="ueH">Ultimate Edition extras</b><button class="lnk" data-go2="collect/u">See all</button></div>
+    <div class="gc" id="ueBox"></div></div>
+    </section>
+    <!-- HOME-PLAN C8: the stat tiles are links, at the bottom as a summary -->
+    <div class="tiles" id="tiles"></div>
     <details class="find" id="trk"><summary>Ending tracker: update your numbers</summary>
       <div id="meters"></div>
       <div class="ctl">
@@ -3436,7 +3447,7 @@ const renderNow = nx => {
   $("#nowH").textContent = nx ? `Chapter ${nx.ch} · ${CHN[nx.ch]}` : "Story complete";
   $("#segs").innerHTML = [1,2,3,4,5].map(k => `<button data-go="ch${k}" aria-label="Open Chapter ${k}" class="${k < (nx ? nx.ch : 6) ? "d" : k === (nx ? nx.ch : 0) ? "h" : ""}"><i></i></button>`).join("");
   const mainsDone = ALL.filter(m => m.t === "m" && st.done[m.id]).length;
-  $("#tiles").innerHTML = [[mainsDone, "Missions"], [st.sav >= 1e6 ? "$" + (st.sav / 1e6).toFixed(1) + "M" : "$" + Math.round(st.sav / 1000) + "k", "Saved"], [st.rel + "/4", "Together"], [st.pj === "Professional" && st.pl === "Professional" ? "Pro" : "Check", "Profile"]].map(t => `<button class="tile" data-trk="1"><b>${t[0]}</b><span>${t[1]}</span></button>`).join("");
+  $("#tiles").innerHTML = [[mainsDone, "Missions done", 'data-go="missions"'], [st.sav >= 1e6 ? "$" + (st.sav / 1e6).toFixed(1) + "M" : "$" + Math.round(st.sav / 1000) + "k", "Saved", 'data-go="money"'], [st.rel + "/4", "Together", 'data-trk="1"'], [st.pj === "Professional" && st.pl === "Professional" ? "Pro" : "Check", "Profile", 'data-trk="1"']].map(t => `<button class="tile" type="button" ${t[2]}><b>${t[0]}</b><span>${t[1]} ›</span></button>`).join("");
   const waiting = Object.keys(WAITS).filter(k => { const w = WAITS[k], id = waitKeyId(k); if (!id || !st.done[id] || st.done[id + "~w"] || w.k === "timed" || w.k === "gate") return false; const n = idOfName(w.nx); return !(n && st.done[n]); });
   $("#waitBox").innerHTML = waiting.length ? `<div class="waitc"><div class="wh"><b>Waiting on</b><span class="ct">${waiting.length}</span></div>${waiting.map(k => { const w = WAITS[k], id = waitKeyId(k); return `<div class="wr"><div><b>${nameOf(id)}</b><span class="bd wt">${WAIT_LAB[w.k]}</span><p>${w.t}</p></div><button class="wok" data-wdone="${id}">It came</button></div>`; }).join("")}<button class="lnk" data-go2="tips">Nothing after a day or two? Fixes</button></div>` : "";
   const ch = nx ? nx.ch : 5;
@@ -3445,25 +3456,31 @@ const renderNow = nx => {
   $("#dueH").innerHTML = `Grab before ${ENDS[ch] ? ENDS[ch].m : "the end"} <span class="ct">${lf.items}</span>`;
   const open = ALL.filter(m => m.ch === ch && m.t !== "m" && !st.done[m.id]);
   const sides = sidesIn(ch).filter(x => !st.done["sq" + x[0] + "-" + x[1]]);
-  $("#openBox").innerHTML = capList([...open.map(mCard), ...sides.map(x => sideCard(x[2], x[0], x[1]))], "open") || '<p class="empty">Nothing else open. Nice.</p>';
+  $("#openBox").innerHTML = capList([...open.map(mCard), ...sides.map(x => sideCard(x[2], x[0], x[1]))], "open", 5) || '<p class="empty">Nothing else open. Nice.</p>';
   const due = COL.filter(c => !st.done[c[0]] && c[4] <= ch && dlOf(c) === ch), easyNow = COL.filter(c => !st.done[c[0]] && c[4] <= ch && easyOf(c) === ch);
   const secNow = SECRETS.filter(s => s[2] === ch && !st.done[s[0]]);
-  $("#secNow").innerHTML = capList(secNow.map(secCard), "sec") || '<p class="empty">No new secrets this chapter.</p>';
+  $("#secNow").innerHTML = capList(secNow.map(secCard), "sec", 5) || '<p class="empty">No new secrets this chapter.</p>';
   $("#secNowH").innerHTML = `New secrets in Chapter ${ch} <span class="ct">${secNow.length}</span>`;
-  $("#dueBox").innerHTML = (due.map(cCard).join("") || '<p class="empty">Nothing time-sensitive left in this chapter.</p>') + (easyNow.length ? `<p class="note bdkey"><b>Easiest in Ch ${ch}</b>: best grabbed now, but they turn up again later.</p>` + easyNow.map(cCard).join("") : "");
+  $("#dueBox").innerHTML = (capList(due.map(cCard), "due", 3) || '<p class="empty">Nothing time-sensitive left in this chapter.</p>') + (easyNow.length ? `<details class="find easyn"><summary>Easiest in Ch ${ch} (${easyNow.length}): best grabbed now, but they turn up again later</summary><div class="gc">${easyNow.map(cCard).join("")}</div></details>` : "");
   const ue = COL.filter(c => c[7] && !st.done[c[0]] && c[4] <= ch && c[5] !== ch).sort((a, b) => (a[5] || 9) - (b[5] || 9)), ueL = COL.filter(c => c[7] && !st.done[c[0]] && c[4] > ch).length, ueDue = due.filter(c => c[7]).length;
   $("#ueH").innerHTML = `Ultimate Edition extras <span class="ct">${ue.length}</span>`;
-  $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (ue.map(cCard).join("") || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more in later chapters.</p>` : "");
+  $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (capList(ue.map(cCard), "ue", 5) || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more in later chapters.</p>` : "");
   renderPrep(ch); renderPlan(); renderWant(); renderPN(); renderNew();
   const near = ACT.filter(a => a[5] === ch && !st.done[a[0]]);
   $("#nearH").innerHTML = `Things to do near you <span class="ct">${near.length}</span>`;
-  $("#nearBox").innerHTML = capList(near.map(actCard), "near") || '<p class="empty">You\'ve done everything nearby.</p>';
+  $("#nearBox").innerHTML = capList(near.map(actCard), "near", 5) || '<p class="empty">You\'ve done everything nearby.</p>';
+  m2Draw({open:open.length + sides.length, near:near.length, sec:secNow.length, ue:ue.length});
   /* hide empty sections on Now (lean layout) */
   $$("#v-now .gc").forEach(g => { const e = g.children.length === 1 && g.firstElementChild.matches("p.empty"); g.style.display = e ? "none" : ""; const h = g.previousElementSibling; if (h && h.classList.contains("gh")) h.style.display = e ? "none" : ""; });
   $$("#v-now input[data-id]").forEach(i => { i.checked = !!st.done[i.dataset.id]; const c = i.closest(".it"); if (c) c.classList.toggle("done", i.checked); });
 };
 /* long lists on Now show the first few; the rest sit behind "Show all" (remembered until reload) */
 const NOWX = new Set();
+/* HOME-PLAN C7: More to do shows one list at a time; the last one picked is kept (st.nowTab, a display setting) */
+const M2T = [["open", "Side jobs"], ["near", "Near you"], ["sec", "Secrets"], ["ue", "Ultimate"]];
+const m2Draw = n => { const box = $("#more2"); if (!box) return; const cur = M2T.some(x => x[0] === st.nowTab) ? st.nowTab : "open"; box.dataset.t = cur;
+  $("#m2s").innerHTML = M2T.filter(x => x[0] !== "ue" || !st.noUE).map(x => `<button type="button" role="tab" data-m2="${x[0]}" aria-selected="${x[0] === cur}" class="${x[0] === cur ? "on" : ""}">${x[1]}${n[x[0]] ? ` <small>${n[x[0]]}</small>` : ""}</button>`).join(""); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-m2]"); if (!b) return; st.nowTab = b.dataset.m2; save(); $("#more2").dataset.t = st.nowTab; document.querySelectorAll("#m2s button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); });
 const capList = (cards, key, n = 6) => cards.length <= n + 2 || NOWX.has(key) ? cards.join("") : cards.slice(0, n).join("") + `<div class="capm" hidden>${cards.slice(n).join("")}</div><button class="capb" type="button" data-capk="${key}">Show all ${cards.length}</button>`;
 document.addEventListener("click", e => { const b = e.target.closest(".capb"); if (!b) return; NOWX.add(b.dataset.capk); const m = b.previousElementSibling; if (m) m.hidden = false; b.remove(); });
 const tracker = () => {
