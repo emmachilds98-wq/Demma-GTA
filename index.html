@@ -194,6 +194,20 @@ h2 .ct{font-size:.7em;color:var(--muted);font-weight:700;margin-left:4px}
 .welc{position:fixed;inset:0;z-index:1000;background:var(--bg);overflow-y:auto;padding:max(22px,env(safe-area-inset-top,0px)) max(16px,4%) calc(40px + env(safe-area-inset-bottom,0px))}
 .welc[hidden]{display:none}
 body.welc-on{overflow:hidden}
+/* item page (REVIEW-3 F1): one car or gun on its own screen */
+body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) #lightbox{z-index:1005}
+.ipg .iptop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.ipg .ipback{background:none;border:0;color:var(--accent,inherit);font:inherit;font-weight:700;padding:8px 0;cursor:pointer}
+.ipg .iptk{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.ipg h2{margin:2px 0;font-size:24px;line-height:1.15}.ipg .ipsub{margin:0 0 10px;color:var(--muted)}
+.ipg .iphero{display:grid;place-items:center;background:var(--soft);border-radius:12px;padding:10px;margin:0 0 12px}.ipg .iphero .dbpic,.ipg .iphero .sil{width:min(100%,360px);height:auto}.ipg .iphero img{width:100%;height:auto;border-radius:8px}
+.ipg .ipf{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:var(--card)}
+.ipg .ipr{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid var(--line)}.ipg .ipr:first-child{border-top:0}.ipg .ipr span{color:var(--muted)}.ipg .ipr b{text-align:right}
+.ipg h3{margin:16px 0 6px;font-size:16px}
+.ipg .ipcl{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.ipg .ipcl button{display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}.ipg .ipcl button:first-child{border-top:0}
+.ipg .ipcl button[aria-current]{background:var(--soft);font-weight:700}.ipg .ipcl em{font-style:normal;color:var(--muted);white-space:nowrap}.ipg .ipcl .got{color:#2e9d5b;font-weight:700}
+.ab.ipgo{margin:0 0 8px}
 .welc .win{max-width:600px;margin:0 auto}
 .welc .kick{display:block;margin-bottom:6px}
 .welc h2{font-size:22px;margin:26px 0 8px}
@@ -1615,6 +1629,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 
 <main class="app">
   <div class="welc" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wH"></div>
+  <div class="welc ipg" id="itemPg" hidden role="dialog" aria-modal="true" aria-labelledby="ipH"></div>
   <section class="view" id="v-now" data-name="Now">
     <div class="nowban" aria-hidden="true"><img id="nowImg" alt=""></div>
     <div class="nowhd"><span class="kick">You are in</span><h1><button type="button" class="nowhb" id="nowHB" aria-label="Where you are in the story: change it"><span id="nowH">Chapter 2 · Paradise Lost</span><span class="nowhc" aria-hidden="true"> ▾</span></button></h1></div>
@@ -2652,7 +2667,7 @@ const silo = (k, ...ids) => { const u = typeof iconPic === "function" ? iconPic(
 const bar = (lab, v, max) => v ? `<div class="sb"><span>${lab}</span><i><b style="width:${Math.min(100, v * 10)}%"></b></i><em>${v.toFixed(1)}${max ? ` <small>#${max}</small>` : ""}</em></div>` : "";
 const rankIn = (arr, idx, v) => v ? 1 + arr.filter(x => x[idx] > v).length : 0;
 const DBK = {top:[4,"Damage"], a:[5,"Accuracy"], h:[6,"Handling"], r:[7,"Range"]};
-const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div>${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
+const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div>${ipBtn(w[0])}${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
 /* keeping, selling and modding a vehicle (VINFO in data/weapons.js) */
 const VTRK = {n:"No tracker: Moses buys it, and any Pay 'n' Spray registers it.", s:"Standard tracker: register it at a Pay 'n' Spray (from Chapter 3) before you can mod it.", a:"Advanced tracker: the police can follow it while you drive slowly. Keeping or selling one opens later in the story."};
 const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (!i) return ""; const f = i[5], shops = cbShops(v);
@@ -2660,7 +2675,7 @@ const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (
   return `<div class="cal t"><b>Find, keep and mod</b><p>${bits}.</p>${i[4] ? `<p>Often seen around ${i[4]}.</p>` : ""}${typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<p>Guides found one ${VSPOT[v[0]]}.</p>` : ""}${/u/.test(f) && !st.noUE ? "<p>Ultimate Edition: one comes from Wyman's classic car jobs.</p>" : ""}${/k/.test(f) ? "<p>Some are keyless, so you need the Key Cloner (Chapter 3).</p>" : ""}<p class="note">${VTRK[i[2]] || ""}${/s/.test(f) ? " Stats from one guide so far." : ""}${/x/.test(f) ? " Guides differ on its stats; these are the ones most of them give." : ""}</p>${shops.length ? `<div class="jls">${i[3] ? `<small>${i[3]} specialist:</small> ` : ""}${shops.map(m => `<button class="jl t" data-pin="${m[0]}">${m[1]} · map</button>`).join("")}</div>` : ""}</div>`; };
 /* boats, planes and helicopters, and bicycles can't be registered or modded, so they get no builder button */
 const vNoMod = v => v[2] === "boat" || v[2] === "air" || /^Bicycle/.test(v[3]);
-const vCard = v => { const has = v[4], vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return `<div class="it ms db" data-mid="${v[0]}">${head(v[0], v[1], `<span class="bd">${v[3]}</span>${dbSort === "cheap" && vi[0] ? `<span class="bd g">$${vi[0].toLocaleString("en-GB")}</span>` : dbSort === "sell" && vi[1] ? `<span class="bd g">$${vi[1].toLocaleString("en-GB")}</span>` : dbSort === "off" && v[7] ? `<span class="bd g">Off-road ${v[7].toFixed(1)}</span>` : has ? `<span class="bd lo">Speed ${v[4].toFixed(1)}</span>` : ""}`, 1)}<div class="bdy"><div class="dbtop">${silo(v[2], v[0], v[9])}<div><b>${v[1]}</b><small>${v[3]}</small></div></div>${has ? `<div class="sbs">${bar("Speed", v[4], rankIn(VDB, 4, v[4]))}${bar("Acceleration", v[5])}${bar("Road handling", v[6])}${bar("Off-road", v[7])}${bar("Strength", v[8])}</div>` : vNoMod(v) ? "" : '<p class="note">Stats not published yet.</p>'}${vKeep(v)}${!VINFO[v[0]] && typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[v[0]]}.</p></div>` : ""}${v[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(v[9], "t")}</div></div>` : ""}${vNoMod(v) ? "" : `<button class="ab gbgo" data-cbw="${v[0]}">Build a custom one</button>`}${acts(v[0], v[1], 1)}</div></div>`; };
+const vCard = v => { const has = v[4], vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return `<div class="it ms db" data-mid="${v[0]}">${head(v[0], v[1], `<span class="bd">${v[3]}</span>${dbSort === "cheap" && vi[0] ? `<span class="bd g">$${vi[0].toLocaleString("en-GB")}</span>` : dbSort === "sell" && vi[1] ? `<span class="bd g">$${vi[1].toLocaleString("en-GB")}</span>` : dbSort === "off" && v[7] ? `<span class="bd g">Off-road ${v[7].toFixed(1)}</span>` : has ? `<span class="bd lo">Speed ${v[4].toFixed(1)}</span>` : ""}`, 1)}<div class="bdy"><div class="dbtop">${silo(v[2], v[0], v[9])}<div><b>${v[1]}</b><small>${v[3]}</small></div></div>${ipBtn(v[0])}${has ? `<div class="sbs">${bar("Speed", v[4], rankIn(VDB, 4, v[4]))}${bar("Acceleration", v[5])}${bar("Road handling", v[6])}${bar("Off-road", v[7])}${bar("Strength", v[8])}</div>` : vNoMod(v) ? "" : '<p class="note">Stats not published yet.</p>'}${vKeep(v)}${!VINFO[v[0]] && typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[v[0]]}.</p></div>` : ""}${v[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(v[9], "t")}</div></div>` : ""}${vNoMod(v) ? "" : `<button class="ab gbgo" data-cbw="${v[0]}">Build a custom one</button>`}${acts(v[0], v[1], 1)}</div></div>`; };
 let dbSort = "class";
 const renderDB = k => {
   const isW = k === "wdb", L = isW ? WDB.filter(w => w[0] !== "w46" || st.ch >= 2) : VDB, C = isW ? WCLS : VCLS, card = isW ? wCard : vCard, SK = isW ? [["class","By type"],["sp","Shop vs special"],["top","Damage"],["a","Accuracy"],["h","Handling"],["r","Range"]] : [["class","By type"],["top","Fastest"],["off","Off-road"],["cheap","Cheapest to keep"],["sell","Best for Moses"]], ds = SK.some(x => x[0] === dbSort) ? dbSort : "class", si = {top:4, a:5, h:6, r:7, off:7}[ds];
@@ -2671,6 +2686,42 @@ const renderDB = k => {
   else C.forEach(c => { const l = L.filter(x => x[2] === c[0]); if (l.length) html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(card).join("")}</div>`; });
   return html;
 };
+
+/* ===== Item page (REVIEW-3 F1, from how other guide sites lay out one thing per page): picture, a facts box, stat bars with the rank in its class,
+   the card's own guidance, then the rest of its class. Opens from "Full page" on a car or gun card and from #i=<id> links. Ticks are the same st.done as the card. ===== */
+const ipBtn = id => `<button class="ab ipgo" type="button" data-ipg="${id}">Full page ›</button>`;
+const ipRow = (k, v) => v || v === 0 ? `<div class="ipr"><span>${k}</span><b>${v}</b></div>` : "";
+const ipBar = (lab, L, i, x) => { if (!x[i]) return ""; const l = L.filter(y => y[i]); return bar(lab, x[i], l.length > 1 ? rankIn(l, i, x[i]) + " of " + l.length : 0); };
+let ipCur = "";
+const ipHtml = id => {
+  const isW = id[0] === "w", L = isW ? WDB.filter(w => w[0] !== "w46" || st.ch >= 2) : VDB, x = L.find(r => r[0] === id); if (!x) return "";
+  const cl = ((isW ? WCLS : VCLS).find(c => c[0] === x[2]) || [0, x[3]])[1], same = L.filter(r => r[2] === x[2]), vi = (!isW && typeof VINFO !== "undefined" && VINFO[id]) || [];
+  const money = n => "$" + n.toLocaleString("en-GB");
+  const facts = isW ? ipRow("Type", x[3]) + ipRow("Price", x[9]) + ipRow("Magazine", x[8] ? x[8] + " rounds" : "") + ipRow("Firing", x[11]) + ipRow("Special versions", wvOf(id).length || "")
+    : ipRow("Class", x[3]) + ipRow("Register to keep", vi[0] ? money(vi[0]) : "") + ipRow("Moses pays", vi[1] && vi[2] === "n" ? "about " + money(vi[1]) : "") + ipRow("Tracker", {n:"None", s:"Standard", a:"Advanced"}[vi[2]] || "") + ipRow("Mod specialist", vi[3] || "");
+  const bars = isW ? ipBar("Damage", same, 4, x) + ipBar("Accuracy", same, 5, x) + ipBar("Handling", same, 6, x) + ipBar("Range", same, 7, x)
+    : ipBar("Speed", same, 4, x) + ipBar("Acceleration", same, 5, x) + ipBar("Road handling", same, 6, x) + ipBar("Off-road", same, 7, x) + ipBar("Strength", same, 8, x);
+  const extra = isW ? `${/bank/.test(x[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[id] ? `<p class="note">${GNOTE[id]}</p>` : ""}${wGet(x)}${wvWays(x)}`
+    : `${vKeep(x)}${!vi.length && typeof VSPOT !== "undefined" && VSPOT[id] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[id]}.</p></div>` : ""}${x[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(x[9], "t")}</div></div>` : ""}${vNoMod(x) ? "" : `<button class="ab gbgo" data-cbw="${id}">Build a custom one</button>`}`;
+  const sk = isW ? "Damage" : "Speed", rest = same.slice().sort((a, b) => (b[4] || 0) - (a[4] || 0) || a[1].localeCompare(b[1]));
+  const got = same.filter(r => st.done[r[0]]).length;
+  return `<div class="win"><div class="iptop"><button class="ipback" type="button" data-ipx>‹ ${isW ? "Gun stats" : "Car stats"}</button><label class="iptk"><input type="checkbox" data-id="${id}"${st.done[id] ? " checked" : ""}> Got it</label></div>
+  <h2 id="ipH">${x[1]}</h2><p class="ipsub">${cl}${x[3] && x[3] !== cl ? " · " + x[3] : ""}</p>
+  <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
+  ${facts ? `<div class="ipf">${facts}</div>` : ""}
+  ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. "#2 of 14" is its place among the ${cl.toLowerCase()} with that stat.</p>` : `<p class="note">Stats not published yet.</p>`}
+  ${extra}${acts(id, x[1], 1)}
+  ${rest.length > 1 ? `<h3>All ${cl.toLowerCase()} <small class="ct">${got} of ${rest.length} ticked</small></h3><div class="ipcl">${rest.map(r => `<button type="button" data-ipg="${r[0]}"${r[0] === id ? ' aria-current="true"' : ""}><span>${st.done[r[0]] ? '<span class="got" aria-label="Got it">✓</span> ' : ""}${r[1]}</span><em>${r[4] ? sk + " " + r[4].toFixed(1) : ""}</em></button>`).join("")}</div>` : ""}</div>`;
+};
+const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; const el = $("#itemPg"); el.innerHTML = h; el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
+const ipClose = () => { const el = $("#itemPg"); if (el.hidden) return; el.hidden = true; ipCur = ""; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-ipg]"); if (!b) return; e.preventDefault(); const was = !$("#itemPg").hidden; ipOpen(b.dataset.ipg); if (was) $("#itemPg").scrollTop = 0; });
+document.addEventListener("click", e => { const el = $("#itemPg"); if (el.hidden || !el.contains(e.target)) return;
+  if (e.target.closest("[data-ipx]")) { if (history.state && history.state.ov) history.back(); else ipClose(); return; }
+  /* anything that leads elsewhere in the app closes the page first */
+  if (e.target.closest("[data-jump],[data-pin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc]")) ipClose(); }, true);
+document.addEventListener("change", e => { if (ipCur && e.target.matches("#itemPg input[data-id]")) setTimeout(() => { if (ipCur) { const y = $("#itemPg").scrollTop; ipOpen(ipCur); $("#itemPg").scrollTop = y; } }, 0); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#itemPg").hidden && $("#lightbox").hidden) ipClose(); });
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
    Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
@@ -3536,7 +3587,7 @@ const go = (v, push) => {
 };
 /* one place that turns an address into a screen: #q=... (search), #i=... (an item), #collect/..., a view or a More page */
 const route = (h, push) => {
-  if (h.startsWith("i=")) { jumpTo(decodeURIComponent(h.slice(2))); return; }
+  if (h.startsWith("i=")) { const id = decodeURIComponent(h.slice(2)); jumpTo(id); if (/^[wd]\d+$/.test(id)) ipOpen(id); return; }
   if (h.startsWith("q=")) { let q = ""; try { q = decodeURIComponent(h.slice(2)); } catch (e) {} if (q.trim().length >= 2) { $("#q").value = q; search(q); if (push) navTo("q=" + encodeURIComponent(q.trim())); return; } h = "now"; }
   go(h, push);
 };
@@ -3932,7 +3983,7 @@ $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = 
   search(e.target.value); if (v.length >= 2) scrollTo(0, 0); /* REVIEW-3: new results start at the top, not at the old page's scroll */ });
 /* Back closes an open picture, sheet or full-screen map first, then goes to the previous screen and its scroll position.
    Opening one adds a history entry (watched on the hidden attribute, so every way of opening it is covered). */
-const OVS = ["#lightbox", "#lkSheet", "#pinSheet", "#mapFS"];
+const OVS = ["#lightbox", "#itemPg", "#lkSheet", "#pinSheet", "#mapFS"];
 const ovAny = () => OVS.some(k => { const el = $(k); return el && !el.hidden; }) || document.body.classList.contains("mapfs") || (!$("#welcome").hidden && !st.wNeed);
 const ovClose = () => { for (const k of OVS) { const el = $(k); if (el && !el.hidden) { el.hidden = true; return true; } } if (document.body.classList.contains("mapfs")) { mapFull(false); return true; } if (!$("#welcome").hidden && !st.wNeed) { wClose(); return true; } return false; };
 { const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState({app:1, ov:1}, "", location.href); navCur = history.state; } else if (!o && s0.ov) { history.replaceState({app:1, dead:1}, "", location.href); navCur = history.state; } } catch (er) {} });
