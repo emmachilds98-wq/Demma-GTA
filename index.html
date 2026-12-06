@@ -427,7 +427,7 @@ body[data-view=more][data-sub=secrets]{--bg:#062a33;--ink:#f4efe6;--card:#0b3843
 .hwait{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:rgba(141,115,255,.18);border:1px dashed #a993ff;font-size:14px;line-height:1.35}.hwait b{color:#cbbdff}
 .fbw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;font-size:13px}.fbq{color:var(--muted,#667)}.fbb{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--line,#ccd);background:var(--card);color:inherit;font:700 13px Archivo,sans-serif;cursor:pointer}.fbin{flex:1 1 180px;min-height:36px;padding:6px 10px;border-radius:10px;border:1px solid var(--line,#ccd);background:var(--card);color:inherit;font:14px Archivo,sans-serif}.fbs.ok{color:#1a8a4a;font-weight:700}.fbs.no{color:#c4372f;font-weight:700}.fbw .lnk,.wantl .lnk{background:none;border:0;padding:4px;color:var(--sea);font:700 13px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
 .ab.wb.on{background:#ffd54a;color:#1b1b1b;border-color:#e0a800}.mp.wnt{position:relative;box-shadow:0 0 0 3px #ffd54a,0 2px 6px rgba(0,0,0,.35)}.mp.wnt::before{content:"★";position:absolute;top:-10px;left:-10px;width:16px;height:16px;border-radius:50%;background:#ffd54a;color:#1b1b1b;font-size:11px;line-height:16px;text-align:center;box-shadow:0 0 0 1.5px #fff}
-.wrw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card);margin:0 0 6px;flex-wrap:wrap}.wrw b{display:block}.wrw small{color:var(--muted,#667)}.wrw.dn b{text-decoration:line-through;opacity:.7}.wra{display:flex;gap:6px;flex-wrap:wrap}.pnrow{margin:8px 0 4px}
+.wrw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card);margin:0 0 6px;flex-wrap:wrap}.wrw b{display:block}.wrw small{color:var(--muted,#667)}.wrw.dn b{text-decoration:line-through;opacity:.7}.wra{display:flex;gap:6px;flex-wrap:wrap}.pnrow{margin:8px 0 4px}.nwbox{margin:8px 0}.nwbox summary{font-size:14px}.nwbox h4{margin:10px 0 2px;font-size:14px}.nwl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:2px 0}.nwl .exlink{text-align:left;padding:4px 0;min-height:32px}
 .pnow{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3000;overflow-y:auto;background:var(--bg,#fff);color:inherit;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px)}.pnh{display:flex;justify-content:space-between;align-items:center;font-size:22px}.pnx{width:48px;height:48px;border-radius:24px;border:0;background:var(--card);color:inherit;font-size:30px;line-height:1;cursor:pointer}.pnws{margin:2px 0 8px;font-size:14px;color:var(--muted,#667)}
 .pnow section{margin:0 0 18px}.pnow h3{margin:0 0 6px;font-size:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted,#667)}.pnbig{font-size:30px;font-weight:800;line-height:1.15;margin:0}.pnwho{font-size:20px;margin:6px 0 10px}.pnl{font-size:18px;margin:4px 0}.pnd{width:100%;min-height:60px;border-radius:16px;border:0;background:#1a8a4a;color:#fff;font:800 22px Archivo,sans-serif;cursor:pointer}
 .pnr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line,#dde)}.pnr b{font-size:20px;display:block}.pnr small{font-size:15px;color:var(--muted,#667)}.pnt{flex:0 0 56px;height:56px;border-radius:28px;border:2px solid #1a8a4a;background:none;color:#1a8a4a;font-size:28px;font-weight:800;cursor:pointer}body.pnon{overflow:hidden}
@@ -1583,6 +1583,7 @@ p.note{font-size:13px;margin:6px 0}
     <div id="nextBox"></div>
     <div class="row pnrow"><button class="btn ghost" id="pnGo" type="button">Playing now: big text, screen stays on</button></div>
     <div id="waitBox"></div>
+    <div id="newBox"></div>
     <div id="endStrip"></div>
     <details class="find prep" id="prep" hidden><summary>Before the chapter ends</summary><div class="gc" id="prepList"></div></details>
     <div class="tiles" id="tiles"></div>
@@ -2212,6 +2213,27 @@ const renderPN = () => { const el = $("#pnBody"); if (!el || $("#playNow").hidde
 };
 const pnOpen = on => { $("#playNow").hidden = !on; document.body.classList.toggle("pnon", on); if (on) { renderPN(); pnWake(); } else if (pnLock) { try { pnLock.release(); } catch (e) {} pnLock = null; } };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("#playNow").hidden && !pnLock) pnWake(); });
+/* REVIEW-2 #4 (6 Dec 2026): "New since your last visit". localStorage["leonida-guide-seen"] = {at, i:[item ids], p:{id: picture count}, x:[exact pin ids]}, built on first run so
+   nothing floods in. Display-only and kept out of st (so not in backups or copies). "Got it" moves the baseline to now. Later chapters are counted, never named. */
+const SEENK = "leonida-guide-seen";
+const seenNow = () => { const i = [...COL.map(c => c[0]), ...SECRETS.map(s => s[0]), ...ENC.map(e => e[0]), ...ACT.map(a => a[0]), ...ALL.map(m => m.id), ...Object.keys(SIDE).flatMap(k => SIDE[k].map((x, j) => "sq" + k + "-" + j)), ...GOPS.map(g => "go" + g[0]), ...WDB.map(w => w[0]), ...VDB.map(v => v[0]), ...(typeof WUNQ !== "undefined" ? WUNQ.map(u => u[0]) : []), ...SHOPS.map(s => s[0]), ...STY.map(s => s[0]), ...MODS.map(s => s[0]), ...PNS.map(s => s[0]), ...(typeof LOOKS !== "undefined" ? LOOKS.map(l => l.id) : [])];
+  const p = {}; Object.keys(OFF).forEach(k => { if (OFF[k] && OFF[k].length) p[k] = OFF[k].length; }); const x = Object.keys(GMAN).filter(k => GMAN[k].length === 2); return {at:Date.now(), i, p, x}; };
+const seenGet = () => { try { const o = JSON.parse(localStorage.getItem(SEENK) || "null"); return o && Array.isArray(o.i) ? o : null; } catch (e) { return null; } };
+const seenSet = o => { try { localStorage.setItem(SEENK, JSON.stringify(o)); } catch (e) {} };
+const seenDiff = () => { const o = seenGet(), n = seenNow(); if (!o) { seenSet(n); return null; } const oi = new Set(o.i), ox = new Set(o.x || []), op = o.p || {};
+  const items = n.i.filter(id => !oi.has(id)), pics = Object.keys(n.p).filter(k => n.p[k] > (op[k] || 0)).map(k => [k, n.p[k] - (op[k] || 0)]), exact = n.x.filter(k => !ox.has(k) && oi.has(k));
+  return {at:o.at, items, pics, exact}; };
+const newCh = id => { const c = chOfId(id); if (c) return c; const u = typeof WUNQ !== "undefined" && WUNQ.find(x => x[0] === id); return u ? u[5] || 0 : 0; };
+const newLink = id => { if (typeof LKBY !== "undefined" && LKBY[id]) return `<button class="exlink" data-lkopen="${id}" type="button">${nameOf(id)}</button>`; const m = mapAll("all").find(i => i.id === id); return m && ["shop", "car", "style", "gop"].includes(m.t) ? `<button class="exlink" data-mpin="${id}" type="button">${nameOf(id)}${REGN[m.r] ? ` · ${REGN[m.r].split(" (")[0]}` : ""}</button>` : `<button class="exlink" data-jump="${id}" type="button">${nameOf(id)}</button>`; };
+const newList = (ids, extra) => { const mine = ids.filter(id => newCh(id) <= st.ch), late = ids.length - mine.length; return (mine.length ? `<p class="nwl">${mine.slice(0, 30).map(id => newLink(id) + (extra ? extra(id) : "")).join("")}${mine.length > 30 ? `<span>and ${mine.length - 30} more</span>` : ""}</p>` : "") + (late ? `<p class="note">${mine.length ? "And " : ""}${late} in later chapters (open the chapter bar to browse them).</p>` : ""); };
+let NEWD = undefined;
+const renderNew = () => { const el = $("#newBox"); if (!el) return; if (NEWD === undefined) NEWD = seenDiff(); const d = NEWD;
+  if (!d || !(d.items.length + d.pics.length + d.exact.length)) { el.innerHTML = ""; return; }
+  const np = d.pics.reduce((t, x) => t + x[1], 0), when = new Date(d.at).toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"short"});
+  const bits = [np ? `${np} picture${np > 1 ? "s" : ""}` : "", d.exact.length ? `${d.exact.length} pin${d.exact.length > 1 ? "s" : ""} made exact` : "", d.items.length ? `${d.items.length} new entr${d.items.length > 1 ? "ies" : "y"}` : ""].filter(Boolean);
+  const pm = Object.fromEntries(d.pics);
+  el.innerHTML = `<details class="find nwbox"><summary><b>New since ${when}:</b> ${bits.join(", ")}</summary>${np ? `<h4>New pictures</h4>${newList(d.pics.map(x => x[0]).filter(id => !id.startsWith("gal:")), id => pm[id] > 1 ? `<small>+${pm[id]}</small>` : "")}` : ""}${d.exact.length ? `<h4>Pins now exact</h4>${newList(d.exact)}` : ""}${d.items.length ? `<h4>New entries</h4>${newList(d.items)}` : ""}<div class="row"><button class="btn ghost" id="newOk" type="button">Got it: clear this</button></div></details>`; };
+document.addEventListener("click", e => { if (e.target.closest("#newOk")) { seenSet(seenNow()); NEWD = null; renderNew(); toast("Cleared"); } });
 
 /* moved to data/shops.js: SHOPS, MODS, PNS, STY, SHOP_CH, FENCE_REG */
 /* moved to data/info.js: CHEATS */
@@ -3262,7 +3284,7 @@ const renderNow = nx => {
   const ue = COL.filter(c => c[7] && !st.done[c[0]] && c[4] <= ch && c[5] !== ch).sort((a, b) => (a[5] || 9) - (b[5] || 9)), ueL = COL.filter(c => c[7] && !st.done[c[0]] && c[4] > ch).length, ueDue = due.filter(c => c[7]).length;
   $("#ueH").innerHTML = `Ultimate Edition extras <span class="ct">${ue.length}</span>`;
   $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (ue.map(cCard).join("") || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more in later chapters.</p>` : "");
-  renderPrep(ch); renderPlan(); renderWant(); renderPN();
+  renderPrep(ch); renderPlan(); renderWant(); renderPN(); renderNew();
   const near = ACT.filter(a => a[5] === ch && !st.done[a[0]]);
   $("#nearH").innerHTML = `Things to do near you <span class="ct">${near.length}</span>`;
   $("#nearBox").innerHTML = capList(near.map(actCard), "near") || '<p class="empty">You\'ve done everything nearby.</p>';

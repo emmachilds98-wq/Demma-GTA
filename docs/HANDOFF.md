@@ -45,7 +45,7 @@ If lane 2 needs a new kind of display (a new layer field, a per-point link, a ne
 
 **Lane 1 (UX and data safety)**
 1. ~~Activity types shown separately~~ (done 22:15, see Log; follow-ups: per-kind chips on the map's top chip row if Emma wants them). Original ask: smash-and-grabs, jobs, drug deals, robberies, hunting/fishing and so on each get their own filter chip, card badge and search type instead of one "Activities" lump. Lane 2 first gives every `ACT`/`ENC`/`LAYERS` row a `kind` (plain field); lane 1 then adds the chips (in the folding filter sheet), badges and a `regress` scenario.
-2. **REVIEW-2 play features**: ~~2 Looking for, 1 Right / Not right, 3 Playing now~~ (done 6 Dec 03:30, see Log). Left: 4 "New since your last visit" (`st.seen`); follow-ups for 2: "Near here" and "Got some time?" mention starred things first; looks wanted from Your look already count.
+2. **REVIEW-2 play features**: ~~2 Looking for, 1 Right / Not right, 3 Playing now~~ (done 6 Dec 03:30, see Log). 4 "New since" done 6 Dec 04:00. Follow-ups for 2: "Near here" and "Got some time?" mention starred things first; looks wanted from Your look already count.
 3. **REVIEW-2 quick ones** (9 and 16 done 22:15; 7 done for More pages 23:20): 10 checks run in the Pages workflow before deploy, 7 draw each view when first opened, 8 "Save for offline" with a cache limit, 14 site-size warning in `check_accuracy`, 15 per-lane log files.
 4. **Map filter walk** (UX-TEST and old §4 item 3): every control × Show all / one / Clear all / Defaults × search × close/reopen × reload × chapter change × Back; controls, markers and counts must agree; a `regress` scenario for each gap found. Then "Near: map centre ▾" chip.
 5. **Search**: related shop / mission / pin buttons on every row type.
@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 6 Dec 2026, 04:00 UTC: New since your last visit (lane 1)
+- REVIEW-2 #4: one folding line on Now, "New since <day>: N pictures, N pins made exact, N new entries", listing her chapter and earlier by name (tap opens the card, pin or look) and counting later chapters only. Baseline in `localStorage["leonida-guide-seen"]` (item ids, picture counts per item, exact pin ids; ~34 KB), built on first run so nothing floods in, kept out of `st` (not in backups or copies). "Got it: clear this" moves the baseline. regress +1 (92).
 
 ### 6 Dec 2026, 03:45 UTC: Kenton and Papa Audacity walkthroughs (lane 2)
 - SIDE rows for Kenton (dive sites, Check in, Maritime Dispute step by step, trophy) and Papa Audacity (all six parts, where each starts, when to sell Dacity Coin) rewritten with context. New-finds check logged in `docs/SWEEP-SEEN.md`: lookalike carjackers and Mandy's neighbour confirmed but scene-only, so not added.

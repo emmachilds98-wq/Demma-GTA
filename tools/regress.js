@@ -206,6 +206,8 @@ const srv = http.createServer((q, r) => {
       t(tickN(s5) === seedN && s5.notes && s5.notes["m2-0"] === "test note" && (await idb("count")) === 1, "restoring the file brings ticks, notes and the photo back", `${tickN(s5)} ticks, ${await idb("count")} photos`);
       t((await copies()).some(c => c.why === "before restoring a file"), "restoring a file keeps a copy first");
       await p.setInputFiles("#bkFileIn", fp); await wait(1000); t((await idb("count")) === 1, "restoring the same file twice doesn't duplicate photos"); } }
+  // New since your last visit (REVIEW-2 #4): a baseline exists after the first run, so nothing floods in
+  t(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("leonida-guide-seen") || "null"); return o && o.i.length > 1000 && !document.querySelector("#newBox .nwbox"); }), "New since: baseline kept and no flood of new things");
   // Looking for, Right / Not right, Playing now (REVIEW-2 #1-#3): display-only, never change ticks
   { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW(); const n0 = tickN(await state());
     const id = await p.evaluate(() => { const c = [...document.querySelectorAll("#v-now .it")].find(x => x.querySelector("[data-want]")); if (!c) return ""; c.classList.add("open"); c.querySelector("[data-want]").click(); return c.dataset.mid; });
