@@ -85,7 +85,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - Emma OK'd her Chrome (Browser 1) for the Field Guide map: 687 pins now. 13 one-source rings went solid (`twosrc`, list in `docs/PIN-CHECKS.md`); the other 74 rings (incl. `e105`–`e117`) have no Field Guide pin of the same thing within 80 m. Method: fetch `/map/` in the page, parse `.mapdot`, compare in-page with the percent formula (ACCURACY §4).
 - `ml12` settled: Annabelle Hotel (gtadb L123). Open GTA 6 Map's spot is on the neighbouring Annabelle Tower (L122); PowerPyx, KeenGamer and Gfinity all name the hotel.
 - Lead for lane 2: Open GTA 6 Map puts Monty's 1922 (`g15`, CONFLICTS 4 Dec) in a Rialto Islands back yard by the pool stairs and says it can be picked up there after The Missing Link if missed, which fits MetaForge; `g15`'s "missable" may be wrong (one source on that point).
-- Checks: check_accuracy 0 at Ch 2 (348 exact, 91 dashed), smoke 0, regress 162/162 at 360, 420, 1280.
+- Also pinned (dashed, one map): `g15` Monty's 1922 (Rialto Islands back yard) and `uv99` Pete's KZ-59 in `LAYERS.uw` (Sundown Private Airfield, 150 m).
+- Checks: check_accuracy 0 at Ch 2 (348 exact, 92 dashed), smoke 0, regress 162/162 at 360, 420, 1280.
 
 ### 6 Dec 2026, 18:55 UTC: lane merges checked, guns how-to-get live (coordinator/merge thread)
 - Emma: pull main, merge the three lanes one at a time, check main has every commit, then go live. Lane 1's home screen and site ideas and all of lane 3 (`y8iqaz`: pin audit, dashed points, EV chargers, street food, e105–e117 pins) were already on main. Merged lane 2's last commit (`0b2144`): how to get 42 more guns (`WGET`) and a calibre per gun (`WCAL`, data only, no UI yet: lane 1 can show it on the gun page).
