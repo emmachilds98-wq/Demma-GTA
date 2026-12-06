@@ -94,6 +94,19 @@ Some layer rows say **"Map layer · Ch 1"** while their own text says "chapter n
 
 Each batch: `check_accuracy.js` (0 at Ch 2; `--ch 1` and `--ch 5` for batches 1 and 4), `smoke.js`, `regress.js` at 360/420/1280 with a new scenario per item, a phone-width look, then /go-live.
 
+## F. Ideas from other GTA 6 guide sites (6 Dec 2026, for Emma's "learn from them and make it ours")
+*Studied for structure only: no text, numbers or pictures copied. Sites read (6 Dec, through search and page summaries): gtamaster.com (vehicle list and 100% checklist), gta6.bz/vehicles, gtabites.com (vehicle list and a vehicle page), gta6mapwiki.com/vehicles, gtadb.io (vehicle page), rockpapershotgun.com (cars list), gamemapa.com (vehicle database guide), gta6wikis.com/vehicles. **MeowDB was not read**: it blocks tools and CLAUDE.md says not to work around that (a hand-saved copy from Emma, or MeowDB's permission, would let us study it). Facts from these sites still need our usual second source before they go in.*
+
+Best first:
+1. **One page per thing** (M; lane 1, with lane 2 fields). Every site gives each car, gun or find its own page: a facts box at the top (class, maker, real-life model, price to register, sell value, tracker, seats and drive), the game's stat bars, "How to get it" with a map link, then "compared with the rest of its class" (its rank for speed, price, handling) and a link back to the whole class. We have `#i=<id>`, which opens a card in a list; make it a full-screen item sheet built from the same data, with Back. Lane 2 fields that are missing for cars: register price, sell value, tracker, seats, drive, real-life model (VDB has class and four stats only).
+2. **Found ticks and "Hide found" on catalogues** (S; lane 1). Car stats and Gun stats are reference tables today; the better sites let you tick what you own and hide it, with a count ("41 of 277"). Same safe-data rules as other ticks.
+3. **A 100% checklist** (M; lane 2 targets, lane 1 page). One page of the game's completion requirements, each with "needed" and how many she has from her ticks (missions, side jobs, collectibles, vehicles, money targets), split into Story, Exploration, Discovery. We have Challenges and 100% as text; make it count.
+4. **Category chips with counts, and sort by any stat** (S; lane 1). Car and gun lists: class chips that show how many are in each and toggle off on a second tap; sort by speed, acceleration, handling, price or name; filters for tracker and "can register". Standout sets (24) as their own chip group (lane 2 data).
+5. **Compare two or three** (S–M; lane 1). Pick cars or guns and see their stats side by side as bars. The sites show a fixed "similar in its class" table; ours can use her picks.
+6. **Source per row** (S; lane 2 adds, lane 1 shows). The tidiest sites name the source on every row and when it was checked. We do this for walkthroughs (`WALK.src`); extend it to cars, guns and finds as a small "Source" fold.
+7. **Answer the common questions on the item page** (S; lane 2 text). A short "Good to know" list per item (is it missable, does it count for 100%, can you keep it), in our own words; it replaces hunting through notes.
+8. **Map deep links from every list row** (S; lane 1). Several sites put "View on map" straight on the list row, not only inside the item. Our Collect rows show a Map icon that only works once opened (HOME-PLAN problem 9): make the icon itself the link.
+
 ## Questions for Emma
 1. Items that are **easiest now but come back later**: stop counting them as deadlines (amber "Easiest in Ch 2" tip only)? Recommended: yes.
 2. **Your look**: its own bottom tab with Secrets moving into Collect (A), or keep the tabs and shorten the way in (B)? Recommended: A.
