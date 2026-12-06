@@ -334,6 +334,13 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector('#m2s [data-m2="open"]').click()); await wait(100);
     await p.evaluate(() => document.querySelector('#tiles [data-go="missions"]').click()); await wait(400);
     t(await p.evaluate(() => location.hash.startsWith("#ch") || location.hash === "#missions"), "Now: the Missions tile opens Missions"); }
+  // HOME-PLAN A and B: Now is the one home (Areas row), the brand goes to Now, the chapter title opens the three-step "Where you are" sheet
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(300); await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "brand button goes to Now, which has the Areas row");
+    await p.evaluate(() => document.querySelector("#nowHB").click()); await wait(300);
+    t(await p.evaluate(() => { const w = document.querySelector("#welcome"); return !w.hidden && w.querySelectorAll(".wn").length === 3 && !w.querySelector("[data-warea]") && !/Chapter 3\s*Vice City/.test(w.innerText); }), "chapter title opens Where you are: three steps, no areas, later chapter titles hidden");
+    await p.evaluate(() => document.querySelector("#welcome [data-wclose]").click()); await wait(200);
+    t(await p.evaluate(() => document.querySelector("#welcome").hidden), "Where you are closes"); }
   // walkthrough cards (WALK, content lane): parts in order with steps; an "any chapter" side job sits in the chapter it opens in, labelled
   if (await p.evaluate(() => typeof WALK !== "undefined")) {
     const wk = await p.evaluate(() => { const ids = Object.keys(WALK), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });
