@@ -45,6 +45,7 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 - **Commercial guide sites** (PowerPyx, Dexerto, GTABase…): facts only, in our own words, no images.
 - **Reddit, X and other social media** (Emma, 5 Dec 2026: "try social medias like reddit, x and more if you need to"): facts and locations only, in our own words, marked "(one source)" until a second source agrees; never their images. Reddit pages can be read through Firecrawl's Alexandria `scrapecreators` reddit provider.
 - **YouTube**: only videos under the **Creative Commons Attribution** licence, as single frames grabbed while watching, never by downloading the video. See `docs/VIDEO-STILLS.md`.
+- **Learn, then build it our way** (Emma, 6 Dec 2026: "learn from what others have and then build that info in in a transformed way that is better than theirs"): any GTA 6 site, MeowDB and gta6database included, may be studied for ideas, page structure, data fields and facts, which we then build into the app in our own form, better than theirs. No scraping or bulk extraction, no copied text, images or layouts; facts still need cross-checking under `docs/ACCURACY.md`. Sites that block tools (MeowDB, Fandom, ViMap, GTA Wiki) stay blocked: study them only through pages Emma opens or saves herself, never by working around the block.
 - **Never** leaked or extracted game files.
 
 ## Getting it right
