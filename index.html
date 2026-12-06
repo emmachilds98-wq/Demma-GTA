@@ -212,6 +212,9 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .hca{margin:-2px 8px 8px 40px}.hca .prgbar{margin:2px 0 4px}.hca .note,p.hca{margin:0 0 4px}[data-mid^="hc"] .jls{margin:0 8px 10px 40px}
 .shab{margin:4px 0 8px;line-height:1.45}.lksr+.shab{margin:-2px 0 10px}
 .dbbar.dbcls{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.dbbar.dbcls::-webkit-scrollbar{display:none}.dbbar.dbcls span,.dbbar.dbcls button{flex:none;white-space:nowrap}.dbbar.dbcls em{font-style:normal;opacity:.65;margin-left:2px}
+.ipbs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.ipbs .ab{margin:0}.cmpb.on{background:var(--soft);border-color:var(--ink)}
+.cmpbar{position:fixed;z-index:1001;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px 6px 6px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.cmpbar[hidden]{display:none}.cmpbar .cmpgo{background:none;border:0;color:inherit;font:inherit;padding:8px 4px;cursor:pointer}.cmpbar .cmpx{width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font-size:18px;cursor:pointer}
+.cmpt td.best{color:#2e9d5b;font-weight:800}.cmpt thead th .lnk{font-weight:800;text-align:left}
 .hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
 .ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
@@ -2561,7 +2564,7 @@ const cgrp = (dot, title, list, note) => { if (!list.length) return ""; const sp
 const grp = (dot, title, list) => list.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div><div class="gc">${list.map(cCard).join("")}</div>` : "";
 /* Found ticks on every Collect list, cars and guns included (REVIEW-3 F2): "N of M found" for what's on screen and a Hide found switch (st.colHide).
    The count uses data-gids, so sync() keeps it right as she ticks; ticked cards hide with .done like done missions. */
-const hfBar = () => { const el = $("#colList"), ins = [...el.querySelectorAll(".it input[data-id]")], ids = [...new Set(ins.map(i => i.dataset.id))]; el.classList.toggle("hidefound", !!st.colHide);
+const hfBar = () => { if (typeof cmpBar === "function") setTimeout(cmpBar, 0); const el = $("#colList"), ins = [...el.querySelectorAll(".it input[data-id]")], ids = [...new Set(ins.map(i => i.dataset.id))]; el.classList.toggle("hidefound", !!st.colHide);
   /* ticks right away, even when the list is re-drawn by an address change that doesn't run sync() */
   ins.forEach(i => { i.checked = !!st.done[i.dataset.id]; i.closest(".it").classList.toggle("done", i.checked); });
   if (!ids.length) return; const d = ids.filter(i => st.done[i]).length;
@@ -2693,7 +2696,7 @@ const silo = (k, ...ids) => { const u = typeof iconPic === "function" ? iconPic(
 const bar = (lab, v, max) => v ? `<div class="sb"><span>${lab}</span><i><b style="width:${Math.min(100, v * 10)}%"></b></i><em>${v.toFixed(1)}${max ? ` <small>#${max}</small>` : ""}</em></div>` : "";
 const rankIn = (arr, idx, v) => v ? 1 + arr.filter(x => x[idx] > v).length : 0;
 const DBK = {top:[4,"Damage"], a:[5,"Accuracy"], h:[6,"Handling"], r:[7,"Range"]};
-const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div>${ipBtn(w[0])}${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
+const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div><div class="ipbs">${ipBtn(w[0])}${cmpBtn(w[0])}</div>${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
 /* keeping, selling and modding a vehicle (VINFO in data/weapons.js) */
 const VTRK = {n:"No tracker: Moses buys it, and any Pay 'n' Spray registers it.", s:"Standard tracker: register it at a Pay 'n' Spray (from Chapter 3) before you can mod it.", a:"Advanced tracker: the police can follow it while you drive slowly. Keeping or selling one opens later in the story."};
 const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (!i) return ""; const f = i[5], shops = cbShops(v);
@@ -2701,7 +2704,7 @@ const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (
   return `<div class="cal t"><b>Find, keep and mod</b><p>${bits}.</p>${i[4] ? `<p>Often seen around ${i[4]}.</p>` : ""}${typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<p>Guides found one ${VSPOT[v[0]]}.</p>` : ""}${/u/.test(f) && !st.noUE ? "<p>Ultimate Edition: one comes from Wyman's classic car jobs.</p>" : ""}${/k/.test(f) ? "<p>Some are keyless, so you need the Key Cloner (Chapter 3).</p>" : ""}<p class="note">${VTRK[i[2]] || ""}${/s/.test(f) ? " Stats from one guide so far." : ""}${/x/.test(f) ? " Guides differ on its stats; these are the ones most of them give." : ""}</p>${shops.length ? `<div class="jls">${i[3] ? `<small>${i[3]} specialist:</small> ` : ""}${shops.map(m => `<button class="jl t" data-pin="${m[0]}">${m[1]} · map</button>`).join("")}</div>` : ""}</div>`; };
 /* boats, planes and helicopters, and bicycles can't be registered or modded, so they get no builder button */
 const vNoMod = v => v[2] === "boat" || v[2] === "air" || /^Bicycle/.test(v[3]);
-const vCard = v => { const has = v[4], vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return `<div class="it ms db" data-mid="${v[0]}">${head(v[0], v[1], `<span class="bd">${v[3]}</span>${dbSort === "cheap" && vi[0] ? `<span class="bd g">$${vi[0].toLocaleString("en-GB")}</span>` : dbSort === "sell" && vi[1] ? `<span class="bd g">$${vi[1].toLocaleString("en-GB")}</span>` : dbSort === "off" && v[7] ? `<span class="bd g">Off-road ${v[7].toFixed(1)}</span>` : has ? `<span class="bd lo">Speed ${v[4].toFixed(1)}</span>` : ""}`, 1)}<div class="bdy"><div class="dbtop">${silo(v[2], v[0], v[9])}<div><b>${v[1]}</b><small>${v[3]}</small></div></div>${ipBtn(v[0])}${has ? `<div class="sbs">${bar("Speed", v[4], rankIn(VDB, 4, v[4]))}${bar("Acceleration", v[5])}${bar("Road handling", v[6])}${bar("Off-road", v[7])}${bar("Strength", v[8])}</div>` : vNoMod(v) ? "" : '<p class="note">Stats not published yet.</p>'}${vKeep(v)}${!VINFO[v[0]] && typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[v[0]]}.</p></div>` : ""}${v[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(v[9], "t")}</div></div>` : ""}${vNoMod(v) ? "" : `<button class="ab gbgo" data-cbw="${v[0]}">Build a custom one</button>`}${acts(v[0], v[1], 1)}</div></div>`; };
+const vCard = v => { const has = v[4], vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return `<div class="it ms db" data-mid="${v[0]}">${head(v[0], v[1], `<span class="bd">${v[3]}</span>${dbSort === "cheap" && vi[0] ? `<span class="bd g">$${vi[0].toLocaleString("en-GB")}</span>` : dbSort === "sell" && vi[1] ? `<span class="bd g">$${vi[1].toLocaleString("en-GB")}</span>` : dbSort === "off" && v[7] ? `<span class="bd g">Off-road ${v[7].toFixed(1)}</span>` : has ? `<span class="bd lo">Speed ${v[4].toFixed(1)}</span>` : ""}`, 1)}<div class="bdy"><div class="dbtop">${silo(v[2], v[0], v[9])}<div><b>${v[1]}</b><small>${v[3]}</small></div></div><div class="ipbs">${ipBtn(v[0])}${cmpBtn(v[0])}</div>${has ? `<div class="sbs">${bar("Speed", v[4], rankIn(VDB, 4, v[4]))}${bar("Acceleration", v[5])}${bar("Road handling", v[6])}${bar("Off-road", v[7])}${bar("Strength", v[8])}</div>` : vNoMod(v) ? "" : '<p class="note">Stats not published yet.</p>'}${vKeep(v)}${!VINFO[v[0]] && typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[v[0]]}.</p></div>` : ""}${v[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(v[9], "t")}</div></div>` : ""}${vNoMod(v) ? "" : `<button class="ab gbgo" data-cbw="${v[0]}">Build a custom one</button>`}${acts(v[0], v[1], 1)}</div></div>`; };
 let dbSort = "class";
 const dbCls = {wdb:"", vdb:""};
 const renderDB = k => {
@@ -2740,10 +2743,10 @@ const ipHtml = id => {
   <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
   ${facts ? `<div class="ipf">${facts}</div>` : ""}
   ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. The "# of" number is its place among the ${cl.toLowerCase()} with that stat.</p>` : `<p class="note">Stats not published yet.</p>`}
-  ${extra}${acts(id, x[1], 1)}
+  <div class="ipbs">${cmpBtn(id)}</div>${extra}${acts(id, x[1], 1)}
   ${rest.length > 1 ? `<h3>All ${cl.toLowerCase()} <small class="ct">${got} of ${rest.length} ticked</small></h3><div class="ipcl">${rest.map(r => `<button type="button" data-ipg="${r[0]}"${r[0] === id ? ' aria-current="true"' : ""}><span>${st.done[r[0]] ? '<span class="got" aria-label="Got it">✓</span> ' : ""}${r[1]}</span><em>${r[4] ? sk + " " + r[4].toFixed(1) : ""}</em></button>`).join("")}</div>` : ""}</div>`;
 };
-const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; const el = $("#itemPg"); el.innerHTML = h; el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
+const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; ipCmp = ""; const el = $("#itemPg"); el.innerHTML = h; el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
 const ipClose = () => { const el = $("#itemPg"); if (el.hidden) return; el.hidden = true; ipCur = ""; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ipg]"); if (!b) return; e.preventDefault(); const was = !$("#itemPg").hidden; ipOpen(b.dataset.ipg); if (was) $("#itemPg").scrollTop = 0; });
 document.addEventListener("click", e => { const el = $("#itemPg"); if (el.hidden || !el.contains(e.target)) return;
@@ -2752,6 +2755,45 @@ document.addEventListener("click", e => { const el = $("#itemPg"); if (el.hidden
   if (e.target.closest("[data-jump],[data-pin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc]")) ipClose(); }, true);
 document.addEventListener("change", e => { if (ipCur && e.target.matches("#itemPg input[data-id]")) setTimeout(() => { if (ipCur) { const y = $("#itemPg").scrollTop; ipOpen(ipCur); $("#itemPg").scrollTop = y; } }, 0); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#itemPg").hidden && $("#lightbox").hidden) ipClose(); });
+
+/* ===== Compare (REVIEW-3 F5): pick up to three cars or guns (st.cmp.d / st.cmp.w) and see their stock stats side by side, best in each row marked.
+   "+ Compare" sits on every Car and Gun stats card and item page; a small bar above the tabs opens the table. Builds with parts stay in the Car and Gun builders. ===== */
+let ipCmp = "";
+const cmpSrc = t => t === "w" ? WDB : VDB;
+const cmpL = t => ((st.cmp || {})[t] || []).filter(id => cmpSrc(t).some(x => x[0] === id));
+const cmpBtn = id => { const on = cmpL(id[0]).includes(id); return `<button class="ab cmpb${on ? " on" : ""}" type="button" data-cmp="${id}" aria-pressed="${on}">${on ? "✓ In compare" : "+ Compare"}</button>`; };
+const cmpNow = () => !$("#itemPg").hidden ? (ipCmp || (ipCur ? ipCur[0] : "")) : document.body.dataset.view === "collect" && (cat === "wdb" || cat === "vdb") ? (cat === "wdb" ? "w" : "d") : "";
+const cmpBar = () => { let el = $("#cmpBar"); if (!el) { document.body.insertAdjacentHTML("beforeend", '<div id="cmpBar" class="cmpbar" role="region" aria-label="Compare" hidden></div>'); el = $("#cmpBar"); }
+  const t = cmpNow(), l = t ? cmpL(t) : [], nm = t === "w" ? ["gun", "guns"] : ["car", "cars"];
+  if (!l.length || ipCmp) { el.hidden = true; return; }
+  el.innerHTML = l.length < 2 ? `<span>1 ${nm[0]} picked: add another to compare</span><button type="button" class="cmpx" data-cmpx="${t}" aria-label="Clear compare">×</button>`
+    : `<button type="button" class="cmpgo" data-cmpgo="${t}">Compare ${l.length} ${nm[1]} ›</button><button type="button" class="cmpx" data-cmpx="${t}" aria-label="Clear compare">×</button>`;
+  el.hidden = false; };
+const cmpHtml = t => { const isW = t === "w", L = cmpL(t).map(id => cmpSrc(t).find(x => x[0] === id)), C = isW ? WCLS : VCLS;
+  const money = n => n ? "$" + n.toLocaleString("en-GB") : "–";
+  const R = isW ? [["Damage", 4], ["Accuracy", 5], ["Handling", 6], ["Range", 7], ["Magazine", 8, " rounds"]] : [["Speed", 4], ["Acceleration", 5], ["Road handling", 6], ["Off-road", 7], ["Strength", 8]];
+  const row = (lab, vals, txt) => { if (vals.every(v => v === null || v === "–")) return ""; const nums = vals.map(v => typeof v === "number" ? v : null), have = nums.filter(v => v !== null), top = Math.max(...have), many = have.length > 1 && have.some(v => v !== top);
+    return `<tr><th>${lab}</th>${vals.map((v, i) => `<td class="${many && nums[i] === top ? "best" : ""}">${txt ? txt(v, i) : v === null || v === undefined || v === 0 ? "–" : v}</td>`).join("")}</tr>`; };
+  const cls = x => ((C.find(c => c[0] === x[2]) || [0, x[3]])[1]);
+  let rows = row("Type", L.map(x => x[3]));
+  R.forEach(r => { rows += row(r[0], L.map(x => x[r[1]] || null), v => v ? (r[2] ? v + r[2] : v.toFixed(1)) : "–"); });
+  if (isW) rows += row("Price", L.map(x => x[9] || "–")) + (typeof WCAL !== "undefined" ? row("Calibre", L.map(x => WCAL[x[0]] || "–")) : "");
+  else { const vi = x => (typeof VINFO !== "undefined" && VINFO[x[0]]) || []; rows += row("Register to keep", L.map(x => vi(x)[0] ? -vi(x)[0] : null), v => v ? money(-v) : "–") + row("Moses pays", L.map(x => vi(x)[1] && vi(x)[2] === "n" ? vi(x)[1] : null), v => v ? "about " + money(v) : "–") + row("Tracker", L.map(x => ({n:"None", s:"Standard", a:"Advanced"})[vi(x)[2]] || "–")); }
+  return `<div class="win"><div class="iptop"><button class="ipback" type="button" data-ipx>‹ ${isW ? "Gun stats" : "Car stats"}</button></div>
+  <h2 id="ipH">Compare ${isW ? "guns" : "cars"}</h2><p class="ipsub">Stock stats out of 10. The best in each row is highlighted.${isW ? "" : " Cheapest to register counts as best."}</p>
+  <div class="gbtw"><table class="gbtab cmpt"><thead><tr><th></th>${L.map(x => `<th><button class="lnk" type="button" data-ipg="${x[0]}">${x[1]}</button><small>${cls(x)}</small></th>`).join("")}</tr></thead><tbody>${rows}
+  <tr><th></th>${L.map(x => `<td><button class="ab sm" type="button" data-cmp="${x[0]}">Remove</button></td>`).join("")}</tr></tbody></table></div>
+  ${L.length < 3 ? `<p class="note">You can add one more from ${isW ? "Gun" : "Car"} stats.</p>` : ""}${isW ? "" : '<p class="note">To compare with upgrades fitted, use <button class="lnk" type="button" data-cbw="">Car builder</button>.</p>'}</div>`; };
+const cmpOpen = t => { if (cmpL(t).length < 2) return; ipCur = ""; ipCmp = t; const el = $("#itemPg"); el.innerHTML = cmpHtml(t); el.hidden = false; el.scrollTop = 0; cmpBar(); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-cmp],[data-cmpgo],[data-cmpx]"); if (!b) return; e.preventDefault(); const d = b.dataset; st.cmp = st.cmp || {};
+  if (d.cmpgo) { cmpOpen(d.cmpgo); return; }
+  if (d.cmpx) { st.cmp[d.cmpx] = []; save(); $$("[data-cmp]").forEach(x => { if (x.dataset.cmp[0] === d.cmpx) x.outerHTML = cmpBtn(x.dataset.cmp); }); cmpBar(); return; }
+  const id = d.cmp, t = id[0]; let l = cmpL(t);
+  if (l.includes(id)) l = l.filter(x => x !== id); else { l.push(id); if (l.length > 3) { const gone = cmpSrc(t).find(x => x[0] === l[0]); l.shift(); toast(`Compare holds three: ${gone ? gone[1] : "the first"} taken off`); } }
+  st.cmp[t] = l; save();
+  if (ipCmp && !$("#itemPg").hidden) { if (l.length < 2) { ipCmp = ""; ipClose(); } else $("#itemPg").innerHTML = cmpHtml(t); }
+  $$("[data-cmp]").forEach(x => { if (x.dataset.cmp[0] === t && !x.closest(".cmpt")) x.outerHTML = cmpBtn(x.dataset.cmp); }); cmpBar(); });
+{ const mo = new MutationObserver(() => { if ($("#itemPg").hidden) ipCmp = ""; cmpBar(); }); mo.observe($("#itemPg"), {attributes:true, attributeFilter:["hidden"]}); mo.observe(document.body, {attributes:true, attributeFilter:["data-view"]}); }
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
    Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */

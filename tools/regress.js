@@ -382,6 +382,23 @@ const srv = http.createServer((q, r) => {
     t(/^100% checklist/.test(hc.first), "100%: the checklist comes first on its page", hc.first);
     t(/\d+ of \d+ from your ticks/.test(hc.story) && /[1-9]/.test(hc.story.match(/(\d+) of/)[1]), "100%: Finish the story counts ticked story missions", hc.story.slice(0, 120));
     t(/ticked \d+ in Car stats/.test(hc.car) && hc.fl, "100%: cars hint from Car stats; flamingos link their map layer", JSON.stringify(hc).slice(0, 200)); }
+  // REVIEW-3 F4 and F5: class chips filter Car stats with counts; "+ Compare" on cards gathers up to three; the compare table marks the best
+  { await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600);
+    const ch = await p.evaluate(() => { const b = document.querySelector('[data-dbc="muscle"]'), n = +b.querySelector("em").textContent; b.click(); return n; }); await wait(300);
+    const shown = await p.evaluate(() => [...document.querySelectorAll("#colList .it[data-mid]")].filter(x => x.offsetParent).length);
+    t(ch > 0 && shown === ch, "Car stats: the Muscle chip shows just its cars, count matches", ch + " vs " + shown);
+    await p.evaluate(() => document.querySelector('[data-dbc="muscle"]').click()); await wait(300);
+    t(await p.evaluate(() => document.querySelector('[data-dbc=""]').classList.contains("on")), "Car stats: a second tap shows all again");
+    await p.evaluate(() => ["d1", "d2", "d5"].forEach(id => document.querySelector(`#colList .it[data-mid="${id}"] [data-cmp]`).click())); await wait(300);
+    t(await p.evaluate(() => !document.querySelector("#cmpBar").hidden && /Compare 3 cars/.test(document.querySelector("#cmpBar").textContent)), "Compare: the bar offers three cars");
+    await p.evaluate(() => document.querySelector("[data-cmpgo]").click()); await wait(400);
+    const cm = await p.evaluate(() => { const el = document.querySelector("#itemPg"); return { open: !el.hidden, cols: el.querySelectorAll(".cmpt thead th").length - 1, best: el.querySelectorAll(".cmpt td.best").length, wide: el.scrollWidth > el.clientWidth + 1 }; });
+    t(cm.open && cm.cols === 3 && cm.best >= 4 && !cm.wide, "Compare: three columns, best marked, fits the screen", JSON.stringify(cm));
+    await p.evaluate(() => document.querySelector('.cmpt [data-cmp="d5"]').click()); await wait(300);
+    t(await p.evaluate(() => document.querySelectorAll("#itemPg .cmpt thead th").length === 3), "Compare: Remove takes a column off");
+    await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300);
+    await p.evaluate(() => document.querySelector("[data-cmpx]").click()); await wait(200);
+    t(await p.evaluate(() => document.querySelector("#cmpBar").hidden && !JSON.parse(localStorage.getItem("leonida-guide")).cmp.d.length), "Compare: × clears the picks"); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
