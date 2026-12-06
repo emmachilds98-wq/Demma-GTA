@@ -2545,7 +2545,9 @@ const cgrp = (dot, title, list, note) => { if (!list.length) return ""; const sp
 const grp = (dot, title, list) => list.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div><div class="gc">${list.map(cCard).join("")}</div>` : "";
 /* Found ticks on every Collect list, cars and guns included (REVIEW-3 F2): "N of M found" for what's on screen and a Hide found switch (st.colHide).
    The count uses data-gids, so sync() keeps it right as she ticks; ticked cards hide with .done like done missions. */
-const hfBar = () => { const el = $("#colList"), ids = [...new Set([...el.querySelectorAll(".it input[data-id]")].map(i => i.dataset.id))]; el.classList.toggle("hidefound", !!st.colHide);
+const hfBar = () => { const el = $("#colList"), ins = [...el.querySelectorAll(".it input[data-id]")], ids = [...new Set(ins.map(i => i.dataset.id))]; el.classList.toggle("hidefound", !!st.colHide);
+  /* ticks right away, even when the list is re-drawn by an address change that doesn't run sync() */
+  ins.forEach(i => { i.checked = !!st.done[i.dataset.id]; i.closest(".it").classList.toggle("done", i.checked); });
   if (!ids.length) return; const d = ids.filter(i => st.done[i]).length;
   el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button></div>`); };
 const renderCollect = () => { LZ.delete("collect");
