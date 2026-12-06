@@ -347,6 +347,41 @@ const srv = http.createServer((q, r) => {
     for (const id in wk.want) { const g = wk.r[id], w = wk.want[id];
       t(g && g.parts === w.parts && g.steps >= w.parts, `walkthrough ${id}: ${w.parts} parts with their steps`, JSON.stringify(g));
       if (/^sq\d-/.test(id)) t(g && g.panel === "ch-" + w.ch && (w.ch <= 2 || new RegExp("Ch " + w.ch).test(g.bd)), `walkthrough ${id}: listed in Chapter ${w.ch} with its label`, JSON.stringify(g)); } }
+  // REVIEW-3 F1: a car or gun opens on its own page from "Full page" and from #i=<id>; Got it ticks the same save; Back closes it
+  { await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600); await closeW();
+    await p.evaluate(() => { const c = document.querySelector('#v-collect .it[data-mid="d1"]'); if (!c.classList.contains("open")) c.querySelector(".tg").click(); c.querySelector("[data-ipg]").click(); }); await wait(400);
+    const ip = await p.evaluate(() => { const el = document.querySelector("#itemPg"); return { open: !el.hidden, h: (el.querySelector("h2") || {}).textContent, facts: el.querySelectorAll(".ipr").length, bars: el.querySelectorAll(".sb").length, cls: el.querySelectorAll(".ipcl button").length, wide: [...el.querySelectorAll("*")].some(x => x.getBoundingClientRect().right > innerWidth + 1), wrap: [...el.querySelectorAll(".sb em")].some(x => x.getBoundingClientRect().height > 30) }; });
+    t(ip.open && ip.h === "Progen Emerus" && ip.facts >= 2 && ip.bars >= 4 && ip.cls > 1, "item page: Full page opens the car with facts, stats and its class", JSON.stringify(ip));
+    t(!ip.wide && !ip.wrap, "item page: nothing runs off the screen; ranks stay on one line", JSON.stringify(ip));
+    await p.evaluate(() => document.querySelector("#itemPg .iptk input").click()); await wait(300);
+    t((await state()).done.d1 && await p.evaluate(() => document.querySelector('#v-collect .it[data-mid="d1"] input[data-id]').checked), "item page: Got it ticks the same save as the card");
+    await p.evaluate(() => document.querySelector("#itemPg .iptk input").click()); await wait(200);
+    await p.goBack(); await wait(400);
+    t(await p.evaluate(() => document.querySelector("#itemPg").hidden && location.hash === "#collect/vdb"), "item page: Back closes it and stays on Car stats");
+    await p.evaluate(() => { location.hash = "i=w1"; }); await wait(800);
+    t(await p.evaluate(() => !document.querySelector("#itemPg").hidden && /Klose/.test(document.querySelector("#itemPg h2").textContent)), "item page: #i=w1 opens the gun's page");
+    await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300);
+    t((await state()).ch === ch0, "item page: progress untouched"); }
+  // REVIEW-3 F2: Found count and Hide found on Collect lists, cars and guns included
+  { await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600);
+    const before = await p.evaluate(() => (document.querySelector("#colList .hfbar .ct") || {}).textContent);
+    await p.evaluate(() => document.querySelector('#colList .it[data-mid="d1"] input[data-id]').click()); await wait(300);
+    const after = await p.evaluate(() => document.querySelector("#colList .hfbar .ct").textContent);
+    t(/^\d+ of \d+$/.test(before || "") && +after.split(" ")[0] === +before.split(" ")[0] + 1, "Car stats: the found count moves with a tick", before + " -> " + after);
+    await p.evaluate(() => document.querySelector("[data-colhide]").click()); await wait(300);
+    t(await p.evaluate(() => !document.querySelector('#colList .it[data-mid="d1"]').offsetParent && !!document.querySelector('#colList .it[data-mid="d2"]').offsetParent), "Hide found hides the ticked car only");
+    await p.evaluate(() => { location.hash = "collect/c"; }); await wait(500);
+    t(await p.evaluate(() => document.querySelector("#colList").classList.contains("hidefound") && /Show found/.test(document.querySelector("[data-colhide]").textContent)), "Hide found carries over to Collectibles");
+    await p.evaluate(() => document.querySelector("[data-colhide]").click()); await wait(200);
+    await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(500);
+    await p.evaluate(() => document.querySelector('#colList .it[data-mid="d1"] input[data-id]').click()); await wait(300);
+    { const s9 = await state(); t(!s9.done.d1 && !s9.colHide, "Found tick and Hide found switch back off", JSON.stringify([s9.done.d1, s9.colHide])); } }
+  // REVIEW-3 F3: the 100% checklist counts from her ticks where the guide tracks the thing, hints for cars and guns, links rows to their map layer
+  { await p.evaluate(() => { location.hash = "chal"; }); await wait(600);
+    const hc = await p.evaluate(() => { const tx = id => (document.querySelector(`#hcList [data-mid=${id}]`) || {}).innerText || ""; return { first: document.querySelector("#sub-chal h2").textContent, story: tx("hc0"), car: tx("hc28"), fl: !!document.querySelector('#hcList [data-mid=hc14] [data-mly="cf"]') }; });
+    t(/^100% checklist/.test(hc.first), "100%: the checklist comes first on its page", hc.first);
+    t(/\d+ of \d+ from your ticks/.test(hc.story) && /[1-9]/.test(hc.story.match(/(\d+) of/)[1]), "100%: Finish the story counts ticked story missions", hc.story.slice(0, 120));
+    t(/ticked \d+ in Car stats/.test(hc.car) && hc.fl, "100%: cars hint from Car stats; flamingos link their map layer", JSON.stringify(hc).slice(0, 200)); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

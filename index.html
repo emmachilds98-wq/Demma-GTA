@@ -194,6 +194,24 @@ h2 .ct{font-size:.7em;color:var(--muted);font-weight:700;margin-left:4px}
 .welc{position:fixed;inset:0;z-index:1000;background:var(--bg);overflow-y:auto;padding:max(22px,env(safe-area-inset-top,0px)) max(16px,4%) calc(40px + env(safe-area-inset-bottom,0px))}
 .welc[hidden]{display:none}
 body.welc-on{overflow:hidden}
+/* item page (REVIEW-3 F1): one car or gun on its own screen */
+body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) #lightbox{z-index:1005}
+.ipg .iptop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.ipg .ipback{background:none;border:0;color:var(--accent,inherit);font:inherit;font-weight:700;padding:8px 0;cursor:pointer}
+.ipg .iptk{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.ipg h2{margin:2px 0;font-size:24px;line-height:1.15}.ipg .ipsub{margin:0 0 10px;color:var(--muted)}
+.ipg .iphero{display:grid;place-items:center;background:var(--soft);border-radius:12px;padding:10px;margin:0 0 12px}.ipg .iphero .dbpic,.ipg .iphero .sil{width:min(100%,360px);height:auto}.ipg .iphero img{width:100%;height:auto;border-radius:8px}
+.ipg .ipf{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:var(--card)}
+.ipg .ipr{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-top:1px solid var(--line)}.ipg .ipr:first-child{border-top:0}.ipg .ipr span{color:var(--muted)}.ipg .ipr b{text-align:right}
+.ipg h3{margin:16px 0 6px;font-size:16px}
+.ipg .ipcl{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.ipg .ipcl button{display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}.ipg .ipcl button:first-child{border-top:0}
+.ipg .ipcl button[aria-current]{background:var(--soft);font-weight:700}.ipg .ipcl em{font-style:normal;color:var(--muted);white-space:nowrap}.ipg .ipcl .got{color:#2e9d5b;font-weight:700}
+.ab.ipgo{margin:0 0 8px}
+#colList.hidefound .it.done{display:none}
+.hca{margin:-2px 8px 8px 40px}.hca .prgbar{margin:2px 0 4px}.hca .note,p.hca{margin:0 0 4px}[data-mid^="hc"] .jls{margin:0 8px 10px 40px}
+.hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
+.ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
 .welc .kick{display:block;margin-bottom:6px}
 .welc h2{font-size:22px;margin:26px 0 8px}
@@ -1158,7 +1176,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .chips.mf button.msb.on,.chips.mf button.msb.on:hover{background:#ffc400;border-color:#ffc400;color:#1c1b2b}
 .chips.mf button.atb.on,.chips.mf button.atb.on:hover{background:#1fa36a;border-color:#1fa36a;color:#fff}
 .atmd{width:18px;height:18px;border-radius:50%;background:#1fa36a;border:2px solid #fff;color:#fff;font:700 11px/14px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-.lyd{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid #fff;color:#fff;font:800 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}.lyd.dn{opacity:.6}
+.lyd{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid #fff;color:#fff;font:800 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}.lyd.dn{opacity:.6}.lyd.lyg{width:20px;height:20px;display:grid;place-items:center;border-width:1.5px}.lyd.lyg svg{width:12px;height:12px;fill:#fff}
 .stm.ms2 b{background:#fff3c4;gap:3px;display:flex;align-items:center;border-width:2px;font-size:13px}.stm.ms2 b svg{width:13px;height:13px}.stm.ms2.dn b{background:#c9ced2}
 .stm{position:relative;width:40px;height:40px;display:grid;place-items:center}.stm b{position:relative;min-width:32px;height:32px;padding:0 5px;display:grid;place-items:center;background:#ffc400;color:#1c1b2b;font:900 15px/1 Archivo,sans-serif;letter-spacing:-.5px;border:3px solid #1c1b2b;border-radius:16px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.55);white-space:nowrap}.stm i{position:absolute;inset:0;border-radius:50%;background:#ffc400;opacity:.45;animation:stp 2s ease-out infinite}@keyframes stp{0%{transform:scale(.6);opacity:.55}100%{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){.stm i{animation:none;opacity:.25}}.chips.mf .stb{display:inline-flex;align-items:center;gap:4px;background:#ffc400;color:#1c1b2b;border-color:#ffc400}.chips.mf .stb svg,#mapF .stb svg{width:14px;height:14px;fill:#1c1b2b}
 .mhi{position:relative;width:100%;height:100%;display:grid;place-items:center;pointer-events:auto}.mhi i{position:absolute;inset:0;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #1c1b2b,inset 0 0 0 2px #1c1b2b,0 0 18px 6px rgba(255,255,255,.55)}.mhi i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--c);animation:mhp 1.6s ease-out infinite}.mhi s{width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #1c1b2b}.mhi b{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);max-width:230px;padding:4px 9px;border-radius:12px;background:#1c1b2b;color:#fff;border:2px solid #fff;font:800 13px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}.mhi.sm i{border-width:3px;box-shadow:0 0 0 2px #1c1b2b,0 0 10px 3px rgba(255,255,255,.5)}.mhi.sm i::after{border-width:3px;animation-iteration-count:3}.mhi.sm s{width:12px;height:12px;border-width:2px}.mhi.xs i{border-width:2px;box-shadow:0 0 0 2px #1c1b2b}.mhi.xs i::after{border-width:2px}.mhi.xs s{width:9px;height:9px}@keyframes mhp{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}@media(prefers-reduced-motion:reduce){.mhi i::after{animation:none;opacity:0}}#mapSvg .pin.hi>circle:last-of-type{stroke:#fff;stroke-width:5;paint-order:stroke}
@@ -1615,6 +1633,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 
 <main class="app">
   <div class="welc" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wH"></div>
+  <div class="welc ipg" id="itemPg" hidden role="dialog" aria-modal="true" aria-labelledby="ipH"></div>
   <section class="view" id="v-now" data-name="Now">
     <div class="nowban" aria-hidden="true"><img id="nowImg" alt=""></div>
     <div class="nowhd"><span class="kick">You are in</span><h1><button type="button" class="nowhb" id="nowHB" aria-label="Where you are in the story: change it"><span id="nowH">Chapter 2 · Paradise Lost</span><span class="nowhc" aria-hidden="true"> ▾</span></button></h1></div>
@@ -1773,12 +1792,14 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <div class="gc" id="heatList"></div>
     </div>
     <div class="sub" id="sub-chal">
-      <p class="lead">All open now. 70 count for 100%.</p>
-      <div class="card"><div class="ghd"><span><span class="cnt" id="chN">0</span> <b>of 70 for 100%</b></span><small>"Easy now" ones first</small></div><div class="prgbar"><i id="chBar"></i></div></div>
-      <div id="chalList"></div>
+      <p class="lead">Everything the game counts for 100%, with what you've done so far. Rows the guide already tracks count from your ticks; the rest have a counter.</p>
       <h2>100% checklist <span class="ct" id="hcN"></span></h2>
       <p class="note" style="margin:0 0 6px">Guides say nothing here is permanently missable: free roam continues after the story.</p>
       <div id="hcList"></div>
+      <h2 id="chalH">Challenges</h2>
+      <p class="note" style="margin:0 0 6px">All open now. 70 count for 100%.</p>
+      <div class="card"><div class="ghd"><span><span class="cnt" id="chN">0</span> <b>of 70 for 100%</b></span><small>"Easy now" ones first</small></div><div class="prgbar"><i id="chBar"></i></div></div>
+      <div id="chalList"></div>
     </div>
     <div class="sub" id="sub-cheats">
       <p class="lead"><b>None work until you finish the story</b>, and each needs its own unlock.</p>
@@ -2446,6 +2467,17 @@ const renderCrime = () => {
 };
 const hcGoal = h => { let m = h[1].match(/(\d+) of (\d+)/); if (m) return [+m[1], +m[2]]; m = h[1].match(/^All (\d+)/) || h[1].match(/^(\d+) /); return m ? [+m[1], +m[1]] : null; };
 const hcSet = (i, v) => { const g = hcGoal(HUNDRED[i]); if (!g) return; st.hcn = st.hcn || {}; v = Math.max(0, Math.min(g[1], Math.round(+v || 0))); st.hcn[i] = v; st.done["hc" + i] = v >= g[0]; save(); renderChal(); sync(); };
+/* 100% checklist (REVIEW-3 F3): rows the app already tracks count from her ticks (ex = exact: the ticks are the thing itself);
+   cars and guns only hint, because a tick in Car or Gun stats isn't the same as a scan or holding the gun. HC_LY links a row to its map layer. */
+const HC_LY = {3:"bk", 4:"bk", 5:"sg", 8:"kt", 9:"cd", 10:"wn", 11:"ud", 12:"mb", 13:"md", 14:"cf", 17:"rc", 18:"rc", 24:"rc", 25:"sj"};
+const hcAuto = i => { const h = HUNDRED[i]; if (!h) return null; const t = h[1];
+  if (/^Finish the main story/.test(t)) { const L = ALL.filter(m => m.t === "m"); return {ex:1, n:L.filter(m => st.done[m.id]).length, of:L.length, lab:"story missions", go:"#missions"}; }
+  if (/gang operations/.test(t) && typeof GOPS !== "undefined") return {ex:1, n:GOPS.filter(g => st.done["go" + g[0]]).length, of:GOPS.length, lab:"gang operations", go:"#crime"};
+  if (/challenges$/.test(t) && typeof CHAL !== "undefined") return {ex:1, n:CHAL.reduce((n, g) => n + g[4].filter((c, j) => st.done["cl-" + g[0] + j]).length, 0), lab:"the challenges below", go:""};
+  if (/base vehicles/.test(t)) return {n:VDB.filter(v => st.done[v[0]]).length, lab:"Car stats", go:"#collect/vdb"};
+  if (/standard weapons/.test(t)) return {n:WDB.filter(w => st.done[w[0]]).length, lab:"Gun stats", go:"#collect/wdb"};
+  return null; };
+const hcAutoRow = (A, g) => { const goal = g ? g[0] : A.of || A.n, of = A.of || (g ? g[1] : 0); return `<div class="hca"><div class="prgbar"><i style="width:${Math.min(100, goal ? A.n / goal * 100 : 0)}%"></i></div><p class="note">${A.n} of ${goal}${of && of > goal ? ` (${of} in the game)` : ""} from your ticks in ${A.go ? `<a class="lnk" href="${A.go}">${A.lab}</a>` : A.lab}.</p></div>`; };
 const renderChal = () => {
   const done = CHAL.reduce((n, g) => n + g[4].filter((c, i) => st.done["cl-" + g[0] + i]).length, 0);
   $("#chN").textContent = done; $("#chBar").style.width = Math.min(100, done / 70 * 100) + "%";
@@ -2453,7 +2485,7 @@ const renderChal = () => {
   const hd = HUNDRED.filter((h, i) => st.done["hc" + i]).length;
   $("#hcN").textContent = hd + " of " + HUNDRED.length;
   let last = "";
-  $("#hcList").innerHTML = HUNDRED.map((h, i) => { const s = h[0] !== last ? `${last ? "</div>" : ""}<div class="gh"><i class="dot y"></i><b>${h[0]}</b></div><div class="gc">` : ""; last = h[0]; const g = hcGoal(h), v = (st.hcn || {})[i] || 0; return s + `<div class="it ms" data-mid="hc${i}">${head("hc" + i, h[1], "", 0)}${g ? `<div class="hcs"><button type="button" data-hcs="${i}" data-d="-1" aria-label="One fewer">−</button><input type="number" inputmode="numeric" min="0" max="${g[1]}" value="${v}" data-hcn="${i}" aria-label="How many so far"><button type="button" data-hcs="${i}" data-d="1" aria-label="One more">+</button><span>of ${g[0]}${g[1] > g[0] ? ` (${g[1]} in the game)` : ""}</span></div>` : ""}</div>`; }).join("") + "</div>";
+  $("#hcList").innerHTML = HUNDRED.map((h, i) => { const s = h[0] !== last ? `${last ? "</div>" : ""}<div class="gh"><i class="dot y"></i><b>${h[0]}</b></div><div class="gc">` : ""; last = h[0]; const g = hcGoal(h), v = (st.hcn || {})[i] || 0; const A = hcAuto(i); return s + `<div class="it ms" data-mid="hc${i}">${head("hc" + i, h[1], A && A.ex && g && A.n >= g[0] ? '<span class="bd g">Goal reached</span>' : "", 0)}${A && A.ex ? hcAutoRow(A, g) : g ? `<div class="hcs"><button type="button" data-hcs="${i}" data-d="-1" aria-label="One fewer">−</button><input type="number" inputmode="numeric" min="0" max="${g[1]}" value="${v}" data-hcn="${i}" aria-label="How many so far"><button type="button" data-hcs="${i}" data-d="1" aria-label="One more">+</button><span>of ${g[0]}${g[1] > g[0] ? ` (${g[1]} in the game)` : ""}</span></div>` : ""}${A && !A.ex ? `<p class="note hca">You've ticked ${A.n} in ${A.lab}. <a class="lnk" href="${A.go}">Open ${A.lab}</a></p>` : ""}${HC_LY[i] && typeof LAYERS !== "undefined" && LAYERS[HC_LY[i]] ? `<div class="jls"><button class="jl t" type="button" data-mly="${HC_LY[i]}">${LAYERS[HC_LY[i]].name} · map</button></div>` : ""}</div>`; }).join("") + "</div>";
 };
 const renderPrep = k => {
   const P = PREP[k], box = $("#prep");
@@ -2525,11 +2557,18 @@ const cgrp = (dot, title, list, note) => { if (!list.length) return ""; const sp
   const body = split ? CORD.map(k => { const l = list.filter(c => c[1] === k); return l.length ? `<div class="csh"><b>${CPL[k]}</b><span>${l.length}</span></div><div class="gc">${l.map(cCard).join("")}</div>` : ""; }).join("") : `<div class="gc">${list.map(cCard).join("")}</div>`;
   return `<section class="cgrp cg-${dot}"><div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div>${note ? `<p class="cgn">${note}</p>` : ""}${body}</section>`; };
 const grp = (dot, title, list) => list.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div><div class="gc">${list.map(cCard).join("")}</div>` : "";
+/* Found ticks on every Collect list, cars and guns included (REVIEW-3 F2): "N of M found" for what's on screen and a Hide found switch (st.colHide).
+   The count uses data-gids, so sync() keeps it right as she ticks; ticked cards hide with .done like done missions. */
+const hfBar = () => { const el = $("#colList"), ins = [...el.querySelectorAll(".it input[data-id]")], ids = [...new Set(ins.map(i => i.dataset.id))]; el.classList.toggle("hidefound", !!st.colHide);
+  /* ticks right away, even when the list is re-drawn by an address change that doesn't run sync() */
+  ins.forEach(i => { i.checked = !!st.done[i.dataset.id]; i.closest(".it").classList.toggle("done", i.checked); });
+  if (!ids.length) return; const d = ids.filter(i => st.done[i]).length;
+  el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button></div>`); };
 const renderCollect = () => { LZ.delete("collect");
   colSync();
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }
   if (cat === "cb") { $("#colList").innerHTML = renderCB(); return; }
-  if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); return; }
+  if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); hfBar(); return; }
   const f = F();
   const okCat = c => cat === "all" || (cat === "u" ? c[7] : c[1] === cat);
   const items = COL.filter(okCat);
@@ -2550,7 +2589,7 @@ const renderCollect = () => { LZ.delete("collect");
   if (cat === "g") html = `<p class="note">Shop guns next to their special versions and custom builds: <button class="lnk" data-dbsp>Shop vs special</button>.</p><details class="find"><summary>Gun buying guide</summary>${GEAR.map(g => `<p><b>${g[0]}:</b> ${g[1]}</p>`).join("")}</details>` + html;
   if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each holds one car. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
   $("#colList").innerHTML = html || '<p class="empty">Nothing in this group.</p>';
-  cOpt = {};
+  hfBar(); cOpt = {};
 };
 const renderMoney = () => {
   const f = F();
@@ -2652,7 +2691,7 @@ const silo = (k, ...ids) => { const u = typeof iconPic === "function" ? iconPic(
 const bar = (lab, v, max) => v ? `<div class="sb"><span>${lab}</span><i><b style="width:${Math.min(100, v * 10)}%"></b></i><em>${v.toFixed(1)}${max ? ` <small>#${max}</small>` : ""}</em></div>` : "";
 const rankIn = (arr, idx, v) => v ? 1 + arr.filter(x => x[idx] > v).length : 0;
 const DBK = {top:[4,"Damage"], a:[5,"Accuracy"], h:[6,"Handling"], r:[7,"Range"]};
-const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div>${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
+const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div>${ipBtn(w[0])}${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
 /* keeping, selling and modding a vehicle (VINFO in data/weapons.js) */
 const VTRK = {n:"No tracker: Moses buys it, and any Pay 'n' Spray registers it.", s:"Standard tracker: register it at a Pay 'n' Spray (from Chapter 3) before you can mod it.", a:"Advanced tracker: the police can follow it while you drive slowly. Keeping or selling one opens later in the story."};
 const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (!i) return ""; const f = i[5], shops = cbShops(v);
@@ -2660,7 +2699,7 @@ const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (
   return `<div class="cal t"><b>Find, keep and mod</b><p>${bits}.</p>${i[4] ? `<p>Often seen around ${i[4]}.</p>` : ""}${typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<p>Guides found one ${VSPOT[v[0]]}.</p>` : ""}${/u/.test(f) && !st.noUE ? "<p>Ultimate Edition: one comes from Wyman's classic car jobs.</p>" : ""}${/k/.test(f) ? "<p>Some are keyless, so you need the Key Cloner (Chapter 3).</p>" : ""}<p class="note">${VTRK[i[2]] || ""}${/s/.test(f) ? " Stats from one guide so far." : ""}${/x/.test(f) ? " Guides differ on its stats; these are the ones most of them give." : ""}</p>${shops.length ? `<div class="jls">${i[3] ? `<small>${i[3]} specialist:</small> ` : ""}${shops.map(m => `<button class="jl t" data-pin="${m[0]}">${m[1]} · map</button>`).join("")}</div>` : ""}</div>`; };
 /* boats, planes and helicopters, and bicycles can't be registered or modded, so they get no builder button */
 const vNoMod = v => v[2] === "boat" || v[2] === "air" || /^Bicycle/.test(v[3]);
-const vCard = v => { const has = v[4], vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return `<div class="it ms db" data-mid="${v[0]}">${head(v[0], v[1], `<span class="bd">${v[3]}</span>${dbSort === "cheap" && vi[0] ? `<span class="bd g">$${vi[0].toLocaleString("en-GB")}</span>` : dbSort === "sell" && vi[1] ? `<span class="bd g">$${vi[1].toLocaleString("en-GB")}</span>` : dbSort === "off" && v[7] ? `<span class="bd g">Off-road ${v[7].toFixed(1)}</span>` : has ? `<span class="bd lo">Speed ${v[4].toFixed(1)}</span>` : ""}`, 1)}<div class="bdy"><div class="dbtop">${silo(v[2], v[0], v[9])}<div><b>${v[1]}</b><small>${v[3]}</small></div></div>${has ? `<div class="sbs">${bar("Speed", v[4], rankIn(VDB, 4, v[4]))}${bar("Acceleration", v[5])}${bar("Road handling", v[6])}${bar("Off-road", v[7])}${bar("Strength", v[8])}</div>` : vNoMod(v) ? "" : '<p class="note">Stats not published yet.</p>'}${vKeep(v)}${!VINFO[v[0]] && typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[v[0]]}.</p></div>` : ""}${v[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(v[9], "t")}</div></div>` : ""}${vNoMod(v) ? "" : `<button class="ab gbgo" data-cbw="${v[0]}">Build a custom one</button>`}${acts(v[0], v[1], 1)}</div></div>`; };
+const vCard = v => { const has = v[4], vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return `<div class="it ms db" data-mid="${v[0]}">${head(v[0], v[1], `<span class="bd">${v[3]}</span>${dbSort === "cheap" && vi[0] ? `<span class="bd g">$${vi[0].toLocaleString("en-GB")}</span>` : dbSort === "sell" && vi[1] ? `<span class="bd g">$${vi[1].toLocaleString("en-GB")}</span>` : dbSort === "off" && v[7] ? `<span class="bd g">Off-road ${v[7].toFixed(1)}</span>` : has ? `<span class="bd lo">Speed ${v[4].toFixed(1)}</span>` : ""}`, 1)}<div class="bdy"><div class="dbtop">${silo(v[2], v[0], v[9])}<div><b>${v[1]}</b><small>${v[3]}</small></div></div>${ipBtn(v[0])}${has ? `<div class="sbs">${bar("Speed", v[4], rankIn(VDB, 4, v[4]))}${bar("Acceleration", v[5])}${bar("Road handling", v[6])}${bar("Off-road", v[7])}${bar("Strength", v[8])}</div>` : vNoMod(v) ? "" : '<p class="note">Stats not published yet.</p>'}${vKeep(v)}${!VINFO[v[0]] && typeof VSPOT !== "undefined" && VSPOT[v[0]] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[v[0]]}.</p></div>` : ""}${v[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(v[9], "t")}</div></div>` : ""}${vNoMod(v) ? "" : `<button class="ab gbgo" data-cbw="${v[0]}">Build a custom one</button>`}${acts(v[0], v[1], 1)}</div></div>`; };
 let dbSort = "class";
 const renderDB = k => {
   const isW = k === "wdb", L = isW ? WDB.filter(w => w[0] !== "w46" || st.ch >= 2) : VDB, C = isW ? WCLS : VCLS, card = isW ? wCard : vCard, SK = isW ? [["class","By type"],["sp","Shop vs special"],["top","Damage"],["a","Accuracy"],["h","Handling"],["r","Range"]] : [["class","By type"],["top","Fastest"],["off","Off-road"],["cheap","Cheapest to keep"],["sell","Best for Moses"]], ds = SK.some(x => x[0] === dbSort) ? dbSort : "class", si = {top:4, a:5, h:6, r:7, off:7}[ds];
@@ -2668,9 +2707,45 @@ const renderDB = k => {
   if (isW && ds === "sp") return html.slice(0, html.indexOf('<p class="note">')) + wvCompare(L);
   if (!isW && (ds === "cheap" || ds === "sell")) { const vi = x => VINFO[x[0]] || [], L2 = L.filter(x => ds === "cheap" ? vi(x)[0] : vi(x)[1] && vi(x)[2] === "n"); html += `<p class="note">${ds === "cheap" ? "Cheapest to register first. Prices are what guides saw; the scan in the WAiNK app shows the real one." : "Cars with no tracker only, best price first: Moses only takes those (his garage is on the map: Fences, Moses)."}</p><div class="gc">${L2.sort((a, b) => ds === "cheap" ? vi(a)[0] - vi(b)[0] : vi(b)[1] - vi(a)[1]).map(card).join("")}</div>`; }
   else if (si) html += `<div class="gc">${L.filter(x => x[si]).sort((a, b) => b[si] - a[si]).map(card).join("")}</div>`;
-  else C.forEach(c => { const l = L.filter(x => x[2] === c[0]); if (l.length) html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(card).join("")}</div>`; });
+  else C.forEach(c => { const l = L.filter(x => x[2] === c[0]); if (l.length) html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct" data-gids="${l.map(x => x[0]).join(" ")}">${l.length}</span></div><div class="gc">${l.map(card).join("")}</div>`; });
   return html;
 };
+
+/* ===== Item page (REVIEW-3 F1, from how other guide sites lay out one thing per page): picture, a facts box, stat bars with the rank in its class,
+   the card's own guidance, then the rest of its class. Opens from "Full page" on a car or gun card and from #i=<id> links. Ticks are the same st.done as the card. ===== */
+const ipBtn = id => `<button class="ab ipgo" type="button" data-ipg="${id}">Full page ›</button>`;
+const ipRow = (k, v) => v || v === 0 ? `<div class="ipr"><span>${k}</span><b>${v}</b></div>` : "";
+const ipBar = (lab, L, i, x) => { if (!x[i]) return ""; const l = L.filter(y => y[i]); return bar(lab, x[i], l.length > 1 ? rankIn(l, i, x[i]) + " of " + l.length : 0); };
+let ipCur = "";
+const ipHtml = id => {
+  const isW = id[0] === "w", L = isW ? WDB.filter(w => w[0] !== "w46" || st.ch >= 2) : VDB, x = L.find(r => r[0] === id); if (!x) return "";
+  const cl = ((isW ? WCLS : VCLS).find(c => c[0] === x[2]) || [0, x[3]])[1], same = L.filter(r => r[2] === x[2]), vi = (!isW && typeof VINFO !== "undefined" && VINFO[id]) || [];
+  const money = n => "$" + n.toLocaleString("en-GB");
+  const facts = isW ? ipRow("Type", x[3]) + ipRow("Price", x[9]) + ipRow("Magazine", x[8] ? x[8] + " rounds" : "") + ipRow("Calibre", typeof WCAL !== "undefined" && WCAL[id] || "") + ipRow("Firing", x[11]) + ipRow("Special versions", wvOf(id).length || "")
+    : ipRow("Class", x[3]) + ipRow("Register to keep", vi[0] ? money(vi[0]) : "") + ipRow("Moses pays", vi[1] && vi[2] === "n" ? "about " + money(vi[1]) : "") + ipRow("Tracker", {n:"None", s:"Standard", a:"Advanced"}[vi[2]] || "") + ipRow("Mod specialist", vi[3] || "");
+  const bars = isW ? ipBar("Damage", same, 4, x) + ipBar("Accuracy", same, 5, x) + ipBar("Handling", same, 6, x) + ipBar("Range", same, 7, x)
+    : ipBar("Speed", same, 4, x) + ipBar("Acceleration", same, 5, x) + ipBar("Road handling", same, 6, x) + ipBar("Off-road", same, 7, x) + ipBar("Strength", same, 8, x);
+  const extra = isW ? `${/bank/.test(x[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[id] ? `<p class="note">${GNOTE[id]}</p>` : ""}${wGet(x)}${wvWays(x)}`
+    : `${vKeep(x)}${!vi.length && typeof VSPOT !== "undefined" && VSPOT[id] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[id]}.</p></div>` : ""}${x[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(x[9], "t")}</div></div>` : ""}${vNoMod(x) ? "" : `<button class="ab gbgo" data-cbw="${id}">Build a custom one</button>`}`;
+  const sk = isW ? "Damage" : "Speed", rest = same.slice().sort((a, b) => (b[4] || 0) - (a[4] || 0) || a[1].localeCompare(b[1]));
+  const got = same.filter(r => st.done[r[0]]).length;
+  return `<div class="win"><div class="iptop"><button class="ipback" type="button" data-ipx>‹ ${isW ? "Gun stats" : "Car stats"}</button><label class="iptk"><input type="checkbox" data-id="${id}"${st.done[id] ? " checked" : ""}> Got it</label></div>
+  <h2 id="ipH">${x[1]}</h2><p class="ipsub">${cl}${x[3] && x[3] !== cl ? " · " + x[3] : ""}</p>
+  <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
+  ${facts ? `<div class="ipf">${facts}</div>` : ""}
+  ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. "#2 of 14" is its place among the ${cl.toLowerCase()} with that stat.</p>` : `<p class="note">Stats not published yet.</p>`}
+  ${extra}${acts(id, x[1], 1)}
+  ${rest.length > 1 ? `<h3>All ${cl.toLowerCase()} <small class="ct">${got} of ${rest.length} ticked</small></h3><div class="ipcl">${rest.map(r => `<button type="button" data-ipg="${r[0]}"${r[0] === id ? ' aria-current="true"' : ""}><span>${st.done[r[0]] ? '<span class="got" aria-label="Got it">✓</span> ' : ""}${r[1]}</span><em>${r[4] ? sk + " " + r[4].toFixed(1) : ""}</em></button>`).join("")}</div>` : ""}</div>`;
+};
+const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; const el = $("#itemPg"); el.innerHTML = h; el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
+const ipClose = () => { const el = $("#itemPg"); if (el.hidden) return; el.hidden = true; ipCur = ""; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-ipg]"); if (!b) return; e.preventDefault(); const was = !$("#itemPg").hidden; ipOpen(b.dataset.ipg); if (was) $("#itemPg").scrollTop = 0; });
+document.addEventListener("click", e => { const el = $("#itemPg"); if (el.hidden || !el.contains(e.target)) return;
+  if (e.target.closest("[data-ipx]")) { if (history.state && history.state.ov) history.back(); else ipClose(); return; }
+  /* anything that leads elsewhere in the app closes the page first */
+  if (e.target.closest("[data-jump],[data-pin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc]")) ipClose(); }, true);
+document.addEventListener("change", e => { if (ipCur && e.target.matches("#itemPg input[data-id]")) setTimeout(() => { if (ipCur) { const y = $("#itemPg").scrollTop; ipOpen(ipCur); $("#itemPg").scrollTop = y; } }, 0); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#itemPg").hidden && $("#lightbox").hidden) ipClose(); });
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
    Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
@@ -3039,12 +3114,15 @@ const LYHOW = {landmark:"gtadb landmark", twosrc:"two maps agree", still:"seen i
 const lyNum = (l, i) => { const t = l.pts[i][3], m = /^(\d+)/.exec(t); return m ? m[1] : t[0]; };
 const lyRt = k => (st.route || {})[k] || [];
 const lySp = k => mapNoSp && LAYERS[k].ch > (st.ch || 1), lyPtSp = q => { if (!mapNoSp) return false; const m = /^Ch (\d)/.exec(q[3] || ""); return !!m && +m[1] > (st.ch || 1); };
+/* map pins for the newer layers carry their glyph like the game's map: EV chargers a bolt, street food a fork (other spot layers stay plain dots) */
+const lyPinG = k => k === "sf" ? IXG.fork : LYGL[k] || "";
 const drawLY = () => { if (LLY) { LLY.remove(); LLY = null; } document.body.dataset.lyn = 0; if (!LM || mapOff || mapWant) return; const on = LYS().filter(k => mapL[k] && !lySp(k)); if (!on.length) return; LLY = L.layerGroup().addTo(LM); if (!LYR) LYR = L.canvas({padding:.3, tolerance:7}); let n = 0;
   on.forEach(k => { const l = LAYERS[k], c = LYC[k] || "#7a5cff", rt = lyRt(k);
     if (l.order) L.polyline(l.pts.map(q => g2ll(q[0], q[1])), {color:c, weight:2, opacity:.5, dashArray:"6 6", interactive:false}).addTo(LLY);
     l.pts.forEach((q, i) => { if (lyPtSp(q)) return; const ll = g2ll(q[0], q[1]), dn = l.order && rt.includes(i);
       if (q[2]) L.circle(ll, {radius:q[2] / 16, weight:1, dashArray:"4 4", color:c, fillOpacity:.12, interactive:false, renderer:LYR}).addTo(LLY);
-      n++; if (!l.order) { L.circleMarker(ll, {renderer:LYR, radius:6, weight:1.5, color:"#fff", fillColor:c, fillOpacity:.95}).on("click", () => openLY(k, i)).addTo(LLY); return; }
+      n++; if (!l.order && lyPinG(k)) { L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd lyg" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${lyPinG(k)}</svg></div>`, iconSize:[20, 20]}), keyboard:false, title:q[3]}).on("click", () => openLY(k, i)).addTo(LLY); return; }
+      if (!l.order) { L.circleMarker(ll, {renderer:LYR, radius:6, weight:1.5, color:"#fff", fillColor:c, fillOpacity:.95}).on("click", () => openLY(k, i)).addTo(LLY); return; }
       L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd${dn ? " dn" : ""}" style="--c:${c}">${dn ? "✓" : lyNum(l, i)}</div>`, iconSize:[22, 22]}), keyboard:false, title:q[3], riseOnHover:true}).on("click", () => openLY(k, i)).addTo(LLY); }); }); document.body.dataset.lyn = n; };
 const openLY = (k, i) => { hiOther("l:" + k + ":" + i); const l = LAYERS[k], q = l.pts[i], its = l.items || [], lyOwn = q[6] ? [q[6]] : its.filter(id => { const n = String(nameOf(id) || "").replace(/<[^>]*>/g, "").toLowerCase(); if (n.length > 3 && String(q[3]).toLowerCase().includes(n)) return true; const m = n.match(/^([^:]+?)s?: (.+)$/), tx = (q[3] + " " + q[4]).toLowerCase(); if (!m) return false; /* "Magazines: Port Gellhorn" / "Book swaps: Keys and Capri": same kind of spot, and one of its places named in the spot */ const sw = /^book swap/.test(m[1]); return sw === /^book swap/i.test(q[3]) && m[2].split(/,| and /).map(x => x.trim()).some(x => x.length > 3 && tx.includes(x)); }), /* 5 Dec 2026: a spot names its own item; otherwise a long list of linked items is one compact line, not a wall of buttons */ c = LYC[k] || "#7a5cff", rt = lyRt(k), nx = l.order ? l.pts.findIndex((_, j) => !rt.includes(j)) : -1, ll = g2ll(q[0], q[1]);
   $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${c}">${l.name}${l.ch > (st.ch || 1) ? ` · Ch ${l.ch}` : ""}</small><h3>${q[3]}</h3><p>${q[4]}</p>`
@@ -3536,7 +3614,7 @@ const go = (v, push) => {
 };
 /* one place that turns an address into a screen: #q=... (search), #i=... (an item), #collect/..., a view or a More page */
 const route = (h, push) => {
-  if (h.startsWith("i=")) { jumpTo(decodeURIComponent(h.slice(2))); return; }
+  if (h.startsWith("i=")) { const id = decodeURIComponent(h.slice(2)); jumpTo(id); if (/^[wd]\d+$/.test(id)) ipOpen(id); return; }
   if (h.startsWith("q=")) { let q = ""; try { q = decodeURIComponent(h.slice(2)); } catch (e) {} if (q.trim().length >= 2) { $("#q").value = q; search(q); if (push) navTo("q=" + encodeURIComponent(q.trim())); return; } h = "now"; }
   go(h, push);
 };
@@ -3832,6 +3910,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#brandBtn")) { if (st.wNeed) { welcome(); return; } go("now", true); window.scrollTo(0, 0); return; }
   if (e.target.closest("#appUpd")) { appUpdate(); return; }
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
+  if (e.target.closest("[data-colhide]")) { st.colHide = !st.colHide; save(); renderCollect(); sync(); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkFile,#bkLater,#rsAsk,#rsYes,#rsNo");
   if (!b || b === document.body || b === document.documentElement) return;
@@ -3932,7 +4011,7 @@ $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = 
   search(e.target.value); if (v.length >= 2) scrollTo(0, 0); /* REVIEW-3: new results start at the top, not at the old page's scroll */ });
 /* Back closes an open picture, sheet or full-screen map first, then goes to the previous screen and its scroll position.
    Opening one adds a history entry (watched on the hidden attribute, so every way of opening it is covered). */
-const OVS = ["#lightbox", "#lkSheet", "#pinSheet", "#mapFS"];
+const OVS = ["#lightbox", "#itemPg", "#lkSheet", "#pinSheet", "#mapFS"];
 const ovAny = () => OVS.some(k => { const el = $(k); return el && !el.hidden; }) || document.body.classList.contains("mapfs") || (!$("#welcome").hidden && !st.wNeed);
 const ovClose = () => { for (const k of OVS) { const el = $(k); if (el && !el.hidden) { el.hidden = true; return true; } } if (document.body.classList.contains("mapfs")) { mapFull(false); return true; } if (!$("#welcome").hidden && !st.wNeed) { wClose(); return true; } return false; };
 { const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState({app:1, ov:1}, "", location.href); navCur = history.state; } else if (!o && s0.ov) { history.replaceState({app:1, dead:1}, "", location.href); navCur = history.state; } } catch (er) {} });
