@@ -7,10 +7,11 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
 ## 6 Dec 2026 audit (map accuracy lane)
-Every pin and layer point accounted for: **335 exact pins, 91 dashed pins, 42 shaded areas, 32 layers with 4816 points.** Method: scripts over `data/map.js` and Open GTA 6 Map `locations.json` (commit b281536, 6 Dec 17:13 UTC, 8,073 points), inspecting only mismatches.
+Every pin and layer point accounted for: **335 exact pins, 91 dashed pins, 42 shaded areas, 34 layers with 5,106 points.** Method: scripts over `data/map.js` and Open GTA 6 Map `locations.json` (commit b281536, 6 Dec 17:13 UTC, 8,073 points), inspecting only mismatches.
 
 - **Exact pins (335)**: every one has a row in `pins-sources.json` (landmark 129, overlay 32, twosrc 104, still 9, fanmap 61); none has an overlay error over 80 m (`hs14` 80, `hs12` 64, `hs15` 51 are fan-map shops, solid by Emma's choice). Each was also compared with Open GTA 6 Map by name: no exact pin has a same-named spot more than 50 m away except big sites (`a19` Leaf Links 230 m, `a12` Thrillbilly Mud Club 59 m, `ks1` Slinger 58 m, all inside the venue) and `ml12` (Annabelle Hotel rooftop magazine: Open GTA 6 Map's spot is 98 m from our gtadb hotel landmark; logged in CONFLICTS). gtadb itself can't be reached from the cloud, so landmark rows were checked against the 1,540 landmarks in `GPL` where present; the rest keep their 4–5 Dec record.
 - **Open GTA 6 Map changes**: no point moved or was renamed since 5 Dec; 313 points were added. 202 of them belong to sets already on the map and were appended to their layers as dashed one-map points (yl 74, sv 46, hp 24, wp 22, hu 11, mb 8, sp 6, cp 5, cf 3, sj 2, fi 1). The 76 new random events and easter eggs went to the content lane as leads, not onto the map.
+- **New layers (Emma said yes, 6 Dec)**: `ev` EV chargers (124, kind vehicle) and `sf` Street food (166, new kind `food`), all dashed one-map points from Open GTA 6 Map; no gtadb place of the same name within 50 m, so none is exact yet. Bus stops left out, as Emma asked.
 - **Promoted**: `ml15` (Starlet Motel magazine) is exact: 40 m from the gtadb Starlet Motel landmark that its text names.
 - **Dashed pins**: the 91 below (13 checked, can't be exact, 74 one source, 4 conflict). None has a second map within 50 m that can be read from the cloud; the GTA VI Field Guide map needs Emma's PC.
 - **Shaded areas (42)**: random roadside encounters and spread-out activities, kept as areas on purpose (no exact point chased): `r1` `r2` `r5` `r6` `r8` `r10` `r11` `r12` `r14` `r20` `r21` `r22` `r23` `r33` `r34` `r35` `r36` `r37` `r38` `r39` `r40` `e19` `e37` `e44` `e62` `a14` `a16` `a20` `a22` `r24` `r26` `r28` `r32` `r43` `r44` `r45` `r49` `r51` `a15` `e15` `e16` `e30`. `e19`, `e62`, `a16` also have a ring pin.
@@ -50,6 +51,8 @@ Every pin and layer point accounted for: **335 exact pins, 91 dashed pins, 42 sh
 | `mb` | Magazines and books | Ch 1 | 165 | 29 | 136 |
 | `bk` | Banks and payday loans | Ch 1 | 29 | 29 | 0 |
 | `ss` | Side job and stranger starts | Ch 1 | 26 | 3 | 23 |
+| `ev` | EV chargers | Ch 1 | 124 | 0 | 124 |
+| `sf` | Street food | Ch 1 | 166 | 0 | 166 |
 
 ## Dashed pins
 
