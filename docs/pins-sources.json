@@ -2002,5 +2002,11 @@
   "how": "twosrc",
   "err_m": 10,
   "date": "2026-12-05"
+ },
+ "ml15": {
+  "src": "gtadb landmark L304 \"Starlet Motel, Historic Route 628, Kelly County\" (same spot as c2/g6), 40 m; app text and a Reddit spot list (r/GTA6) put the magazine by the drained pool of that motel",
+  "how": "landmark",
+  "err_m": 40,
+  "date": "2026-12-06"
  }
 }
