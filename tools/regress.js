@@ -206,6 +206,11 @@ const srv = http.createServer((q, r) => {
       t(tickN(s5) === seedN && s5.notes && s5.notes["m2-0"] === "test note" && (await idb("count")) === 1, "restoring the file brings ticks, notes and the photo back", `${tickN(s5)} ticks, ${await idb("count")} photos`);
       t((await copies()).some(c => c.why === "before restoring a file"), "restoring a file keeps a copy first");
       await p.setInputFiles("#bkFileIn", fp); await wait(1000); t((await idb("count")) === 1, "restoring the same file twice doesn't duplicate photos"); } }
+  // lazy views (REVIEW-2 #7): Collect and Secrets are built on first visit, and a chapter change while away still shows up there
+  { await p.evaluate(() => { location.hash = "now"; }); await wait(300);
+    await p.evaluate(() => { location.hash = "collect"; }); await wait(500); t(await p.evaluate(() => document.querySelectorAll("#v-collect .it").length > 20), "Collect list drawn when opened");
+    await p.evaluate(() => { location.hash = "secrets"; }); await wait(500); t(await p.evaluate(() => document.querySelectorAll("#sub-secrets .it").length > 5), "Secrets list drawn when opened");
+    await p.evaluate(() => { location.hash = "backup"; }); await wait(400); t(await p.evaluate(() => !!document.querySelector("#offGo") && /offline|can't keep/i.test(document.querySelector("#offN").textContent)), "Offline section shows its status"); }
   // New since your last visit (REVIEW-2 #4): a baseline exists after the first run, so nothing floods in
   t(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("leonida-guide-seen") || "null"); return o && o.i.length > 1000 && !document.querySelector("#newBox .nwbox"); }), "New since: baseline kept and no flood of new things");
   // Looking for, Right / Not right, Playing now (REVIEW-2 #1-#3): display-only, never change ticks

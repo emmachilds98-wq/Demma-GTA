@@ -46,7 +46,7 @@ If lane 2 needs a new kind of display (a new layer field, a per-point link, a ne
 **Lane 1 (UX and data safety)**
 1. ~~Activity types shown separately~~ (done 22:15, see Log; follow-ups: per-kind chips on the map's top chip row if Emma wants them). Original ask: smash-and-grabs, jobs, drug deals, robberies, hunting/fishing and so on each get their own filter chip, card badge and search type instead of one "Activities" lump. Lane 2 first gives every `ACT`/`ENC`/`LAYERS` row a `kind` (plain field); lane 1 then adds the chips (in the folding filter sheet), badges and a `regress` scenario.
 2. **REVIEW-2 play features**: ~~2 Looking for, 1 Right / Not right, 3 Playing now~~ (done 6 Dec 03:30, see Log). 4 "New since" done 6 Dec 04:00. Follow-up done: Near here and Got some time? put starred things first.
-3. **REVIEW-2 quick ones** (9 and 16 done 22:15; 7 done for More pages 23:20; 10 and 14 done 6 Dec 03:50): 7 draw Missions and Collect when first opened, 8 "Save for offline" with a cache limit, 15 per-lane log files.
+3. **REVIEW-2 quick ones** (9 and 16 done 22:15; 7 done for More pages 23:20; 10 and 14 done 6 Dec 03:50; 7 and 8 done 6 Dec 04:30): 15 per-lane log files; Missions panels are still built at start-up (5,600 elements) if more speed is wanted.
 4. **Map filter walk** (UX-TEST and old §4 item 3): every control × Show all / one / Clear all / Defaults × search × close/reopen × reload × chapter change × Back; controls, markers and counts must agree; a `regress` scenario for each gap found. Then "Near: map centre ▾" chip.
 5. **Search**: related shop / mission / pin buttons on every row type.
 6. **Per-point links in layers**: lane 2's side-job starts and mission-start layers need per-point chapter labels and item links (`pts[6]` already links an item; add a per-point chapter field) before later-chapter names can show.
@@ -77,6 +77,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 6 Dec 2026, 04:30 UTC: Save for offline, cache limit, faster start (lane 1)
+- REVIEW-2 #8: More → Backup → Offline: Pictures (packs and thumbs for every item up to her chapter, plus chapter-less guns, cars, shops, looks), Map (current style's tiles, zoom 0–5) and optional Place photos; "Work out the size" HEADs every file first (about 180 MB for pictures and map today, since packs mix chapters), then downloads into cache `leonida-keep`, which `sw.js` reads first, never trims, and "Check for update" keeps. Browsing cache now trimmed to ~300 MB, oldest pictures and tiles first (every 40 puts). Tested offline in Playwright: page and saved tiles load with no network.
+- REVIEW-2 #7: Collect and Secrets lists build when first shown (`LZ`/`lzRun` in index.html, run from setView/setSub; a chapter change while away re-renders on the next visit); Your look builds on first open. Start-up DOM 22,700 → 11,900 elements; DOMContentLoaded at 4× CPU throttle ~800 → ~540 ms.
+- regress +3 (95).
 
 ### 6 Dec 2026, 03:50 UTC: checks before every deploy, site size, list first (lane 1)
 - REVIEW-2 #10: `.github/workflows/pages.yml` has a `checks` job (Node 22, Playwright Chromium, `check_accuracy.js` then `smoke.js`, ~1½ min) and `deploy` only runs when it passes. Emergency bypass: dispatch with `inputs[skip_checks]=true`. go-live skill and §5 updated.
