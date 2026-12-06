@@ -146,10 +146,18 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector('#pinSheet [data-mf="ixo:wea"]').click()); await wait(400);
     const only = await p.evaluate(() => ({ pins: +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0], rail: [...document.querySelectorAll("#mapIx [data-ix]")].filter(b => b.classList.contains("on") || b.classList.contains("pt")).map(b => b.dataset.ix) }));
     t(only.pins > 0 && only.rail.filter(x => x !== "per").join() === "wea", "map index: Only these leaves just Weapons lit (own pins stay, like Clear all) and its pins showing", JSON.stringify(only));
+    // switches in the tab panel and the filter sheet keep the scroll where it was (Emma, 6 Dec 2026)
+    const keeps = async box => { const r = await p.evaluate(box => { const el = document.querySelector(box); el.scrollTop = Math.floor((el.scrollHeight - el.clientHeight) / 2); const top = el.scrollTop, br = el.getBoundingClientRect(); const b = [...el.querySelectorAll(".mfr")].find(x => { const q = x.getBoundingClientRect(); return q.top > br.top + 40 && q.bottom < br.bottom - 10; }); return { top, k: b && b.dataset.mf }; }, box);
+      if (!r.k || r.top < 50) return null; for (let i = 0; i < 2; i++) { await p.evaluate(([box, k]) => document.querySelector(`${box} [data-mf="${k}"]`).click(), [box, r.k]); await wait(250); }
+      const t2 = await p.evaluate(box => document.querySelector(box).scrollTop, box); return Math.abs(t2 - r.top) < 4; };
+    await p.evaluate(() => document.querySelector('#pinSheet [data-ix="exp"]').click()); await wait(300);
+    t(await keeps("#pinSheet .ixp"), "map index: a switch in a tab panel keeps the panel's scroll");
     await p.evaluate(() => document.querySelector('#pinSheet [data-ix="sty"]').click()); await wait(300);
     t(await p.evaluate(() => /Style/.test(document.querySelector("#pinSheet h3").textContent)), "map index: the tab row inside the panel switches tab");
     await p.evaluate(() => document.querySelector("[data-pclose]").click());
-    await mf("open"); await mf("reset"); await mf("close"); const s1 = await state();
+    await mf("open"); await mf("reset"); await p.evaluate(() => document.querySelectorAll("#mapFS details.mfg").forEach(d => { d.open = true; })); await wait(200);
+    t(await keeps("#mapFS .mfs"), "map filters: a switch keeps the sheet's scroll");
+    await mf("reset"); await mf("close"); const s1 = await state();
     t(JSON.stringify(s1.done) === JSON.stringify(s0.done) && s1.ch === s0.ch && JSON.stringify(s1.want || {}) === JSON.stringify(s0.want || {}), "map index: tabs only change what's shown, never ticks, chapter or stars"); }
   // Back from a result returns to the search with its query and scroll
   { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);

@@ -78,6 +78,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 15:30 UTC: filter menus keep their place, tab column fits (lanes 1+2, one thread)
+- Emma: "stop the filter menus from pinging back to the top when using buttons". The filter sheet and the Map index tab panel now keep their scroll and the tapped button's focus when a switch re-renders them (`keepScroll` in `index.html`; `renderMapFS` wraps `renderMapFS0`, `openIx` wraps `openIx0`).
+- Layout: the tab column sizes its buttons (30–40 px, `--ixs`) so all ten tabs fit the map's height at 360, 420 and 1280 px; it runs to the bottom of the map and the Full screen button sits beside it.
+- Checks: check_accuracy 0 at Ch 2, smoke 0, regress 105/105 at 360/420/1280 (two new scroll checks).
+
 ### 6 Dec 2026, 15:20 UTC: Map index, pins grouped like the game's map (lanes 1+2, one thread)
 - Emma asked for the game's own map labels and grouping. The game's pause map has an **Index** column of nine icon tabs: Personal, Story, Robberies, Activities, Exploration, Vehicles, Weapons, Style, Food (gta6-life.com, theclick.gg, gizmotimes.com, gtabites.com agree on order; tab-name clash logged in `docs/CONFLICTS.md`).
 - New: an icon column down the left of the map (`#mapIx`, `MIDX` in `index.html`; our own glyphs, white on dark tiles, lit in the tab colour, dot when partly on). A tab opens a panel with Only these / All on / All off, a tab row and its switches. The filter sheet's Things to find / Shops / Places / Extra layers parts are now the same ten tabs; the long chip row under Filters keeps only My list, Deadlines only, Near here and the waypoint.

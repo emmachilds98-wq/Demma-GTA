@@ -1560,10 +1560,11 @@ p.note{font-size:13px;margin:6px 0}
 .mfa button:active,.mfh2 .pb:active,.mfk button:active,.seg button:active{transform:scale(.95)}
 .mfh2 .pb{flex:0 0 auto;height:34px;padding:0 13px;font-size:13px}
 /* Map index column (6 Dec 2026): the game's Index tabs as a column of icons down the left of the map */
-#mapIx{position:absolute;z-index:500;left:8px;top:150px;bottom:64px;display:flex;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:none;pointer-events:none}
+#mapIx{position:absolute;z-index:500;left:8px;top:150px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:none;pointer-events:none}
 #mapIx::-webkit-scrollbar{display:none}
-#mapIx button{pointer-events:auto;position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:11px;border:1.5px solid rgba(255,255,255,.14);background:rgba(11,9,18,.82);color:rgba(255,255,255,.55);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:background-color .15s,color .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
-#mapIx button svg,.ixt button svg,.ixi svg{width:22px;height:22px;fill:currentColor}
+#mapIx button{pointer-events:auto;position:relative;flex:0 0 auto;width:var(--ixs,40px);height:var(--ixs,40px);border-radius:calc(var(--ixs,40px) * .28);border:1.5px solid rgba(255,255,255,.14);background:rgba(11,9,18,.82);color:rgba(255,255,255,.55);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:background-color .15s,color .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+#mapIx button svg,.ixt button svg,.ixi svg{width:22px;height:22px;fill:currentColor}#mapIx button svg{width:calc(var(--ixs,40px) * .55);height:calc(var(--ixs,40px) * .55)}
+.lfwrap .mfull{left:62px}
 #mapIx button.on{color:#fff;background:var(--c);border-color:rgba(255,255,255,.3)}
 #mapIx button.pt{color:#fff;border-color:var(--c)}
 #mapIx button.pt::after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(11,9,18,.9)}
@@ -1578,7 +1579,7 @@ p.note{font-size:13px;margin:6px 0}
 .ixi{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;vertical-align:middle;margin-right:9px}
 .ixi svg{width:17px;height:17px}
 .mfg>summary b{display:flex;align-items:center}
-@media(max-width:400px){#mapIx button{width:36px;height:36px;border-radius:10px}#mapIx button svg{width:20px;height:20px}}
+
 @media(max-width:600px){#mapF button,#mapT button{font-size:13.5px}#mapF button{height:38px;padding:0 12px}#mapF .mseg button{height:34px;padding:0 11px}#mapT .mtg{height:36px}}
 @media(max-width:480px){#mapF .stb span{display:none}#mapF .stb{width:38px;padding:0;justify-content:center}#mapF .stb svg{width:19px;height:19px}}
 @media(max-width:380px){#mapF .mfo .t{display:none}#mapF .mfo{gap:4px}}
@@ -2964,12 +2965,15 @@ const ixRow = m => { const on = ixOn(m); let lab = "", sm = "", ic = "";
   return `<button class="mfr${on ? " on" : ""}" data-mf="${m}" role="switch" aria-checked="${on}">${ic}<span><b>${lab}</b>${sm ? `<small>${sm}</small>` : ""}</span><em>${ixCount(m)}</em><s class="sw"></s></button>` + (SUBK[m] && !m.includes(":") && mapF[m] ? `<div class="mfk">${SUBK[m].filter(k => mapCnt[m + ":" + k[0]]).map(k => `<button data-mf="k:${m}:${k[0]}" class="${mapK[m + ":" + k[0]] ? "" : "on"}" aria-pressed="${!mapK[m + ":" + k[0]]}">${k[1]} <em>${mapCnt[m + ":" + k[0]]}</em></button>`).join("")}</div>` : ""); };
 /* the icon column on the map, like the game's Index */
 const renderIxRail = () => { const r = $("#mapIx"); if (!r) return; r.innerHTML = MIDX.map(g => { const s = ixState(g); if (!s.ms.length) return ""; return `<button type="button" data-ix="${g[0]}" class="${s.all ? "on" : s.n ? "pt" : ""}${ixCur === g[0] && !$("#pinSheet").hidden && $("#pinSheet .ixp") ? " cur" : ""}" style="--c:${g[2]}" aria-label="${g[1]}: ${s.n} of ${s.ms.length} shown" title="${g[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${g[3]}</svg></button>`; }).join("");
-  const mt = $(".mtop"), lw = $(".lfwrap"); if (mt && lw) r.style.top = Math.round(mt.getBoundingClientRect().bottom - lw.getBoundingClientRect().top - 6) + "px"; };
+  const mt = $(".mtop"), lw = $(".lfwrap"); if (mt && lw) r.style.top = Math.round(mt.getBoundingClientRect().bottom - lw.getBoundingClientRect().top - 6) + "px";
+  const nb = r.children.length, h = r.clientHeight; if (nb && h) r.style.setProperty("--ixs", Math.max(30, Math.min(40, Math.floor((h - 3 * (nb - 1)) / nb))) + "px"); };
+addEventListener("resize", () => { if (typeof renderIxRail === "function") renderIxRail(); });
 let ixCur = "";
 /* the panel a tab opens: its parts as switches, Only these, and the other tabs along the top */
-const openIx = id => { const sc = $("#pinSheet .ixp") && ixCur === id ? $("#pinSheet .ixp").scrollTop : 0; ixCur = id; const g = MIDX.find(x => x[0] === id); if (!g) return; const s = ixState(g);
+const openIx = id => { if (ixCur === id && $("#pinSheet .ixp")) return keepScroll("#pinSheet", ".ixp", () => openIx0(id)); openIx0(id); };
+const openIx0 = id => { ixCur = id; const g = MIDX.find(x => x[0] === id); if (!g) return; const s = ixState(g);
   $("#pinSheet").innerHTML = `<div class="ps ixp" role="dialog" aria-label="Map index: ${g[1]}"><button class="psx" data-pclose aria-label="Close">×</button><div class="ixt" role="tablist">${MIDX.filter(x => ixMem(x).length).map(x => `<button type="button" role="tab" data-ix="${x[0]}" aria-selected="${x[0] === id}" class="${x[0] === id ? "on" : ""}" style="--c:${x[2]}" aria-label="${x[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${x[3]}</svg></button>`).join("")}</div><small>Map index · ${s.n} of ${s.ms.length} shown</small><h3>${g[1]}</h3><p class="note">${g[4]}</p><div class="mfa" role="group" aria-label="${g[1]}"><button data-mf="ixo:${id}">Only these</button><button data-mf="ix1:${id}" class="${s.all ? "on" : ""}" aria-pressed="${s.all}">All on</button><button data-mf="ix0:${id}" class="${s.n ? "" : "on"}" aria-pressed="${!s.n}">All off</button></div><div class="ixl">${s.ms.map(ixRow).join("")}</div></div>`;
-  $("#mapFS").hidden = true; $("#pinSheet").hidden = false; $("#pinSheet .ixp").scrollTop = sc; renderIxRail(); };
+  $("#mapFS").hidden = true; $("#pinSheet").hidden = false; renderIxRail(); };
 const LYHOW = {landmark:"gtadb landmark", twosrc:"two maps agree", still:"seen in a video still", overlay:"in-game map overlay", fanmap:"one fan map, not checked in the game"};
 const lyNum = (l, i) => { const t = l.pts[i][3], m = /^(\d+)/.exec(t); return m ? m[1] : t[0]; };
 const lyRt = k => (st.route || {})[k] || [];
@@ -3142,7 +3146,10 @@ const renderMap = () => {
   $("#mapDue").innerHTML = open ? `<b>Chapter ${ch} deadline:</b> ${open} thing${open > 1 ? "s" : ""} to do before ${ENDS[ch] ? ENDS[ch].m : "the chapter ends"}. Red rings mark them.${mapDue ? "" : ` <button class="lnk" data-mf="due">Show only those</button>`}` : `Nothing with a Chapter ${ch} deadline left.`;
 };
 let mapCnt = {}; const mfOpen = Object.assign({"ix:sto":1}, st.mfo || {}); /* 6 Dec 2026: parts are the Map index tabs now; old open-part keys (find, shop, pl, ly) are display settings only and simply go unused */
-const renderMapFS = () => { const n = mapItems().length, prow = c => `<button class="mfr${mapPC[c[0]] ? " on" : ""}" data-mf="pc:${c[0]}" role="switch" aria-checked="${!!mapPC[c[0]]}"><i class="mp" style="--c:${c[2]}"><svg viewBox="0 0 24 24" class="pg">${MGL[c[3]]}</svg></i><span><b>${c[1]}</b>${c[4] > 0 ? "<small>Shows as you zoom in</small>" : ""}</span><em>${plCount(c[0])}</em><s class="sw"></s></button>`, row = t => `<button class="mfr${mapF[t[0]] ? " on" : ""}" data-mf="${t[0]}" role="switch" aria-checked="${!!mapF[t[0]]}"><i class="mp" style="--c:${t[2]}">${PIC[t[0]] ? `<svg viewBox="0 0 24 24" class="pg">${PIC[t[0]]}</svg>` : ({shop:"A", car:"M", style:"C"})[t[0]]}</i><span><b>${t[1]}</b></span><em>${mapCnt[t[0]] || 0}</em><s class="sw"></s></button>` + (SUBK[t[0]] && mapF[t[0]] ? `<div class="mfk">${SUBK[t[0]].filter(k => mapCnt[t[0] + ":" + k[0]]).map(k => `<button data-mf="k:${t[0]}:${k[0]}" class="${mapK[t[0] + ":" + k[0]] ? "" : "on"}" aria-pressed="${!mapK[t[0] + ":" + k[0]]}">${k[1]} <em>${mapCnt[t[0] + ":" + k[0]]}</em></button>`).join("")}</div>` : ""),
+/* 6 Dec 2026 (Emma: "stop the filter menus from pinging back to the top when using buttons"): a re-render keeps the sheet's scroll and the tapped button's focus */
+const keepScroll = (box, sel, build) => { const el = $(box + " " + sel), sc = el && !$(box).hidden ? el.scrollTop : 0, a = document.activeElement, fk = a && a.closest && a.closest(box) && a.dataset ? (a.dataset.mf || a.dataset.ix || "") : ""; build(); const nw = $(box + " " + sel); if (nw && sc) nw.scrollTop = sc; if (fk) { const f = [...document.querySelectorAll(box + " [data-mf], " + box + " [data-ix]")].find(x => (x.dataset.mf || x.dataset.ix) === fk); if (f) f.focus({preventScroll:true}); } };
+const renderMapFS = () => keepScroll("#mapFS", ".mfs", renderMapFS0);
+const renderMapFS0 = () => { const n = mapItems().length, prow = c => `<button class="mfr${mapPC[c[0]] ? " on" : ""}" data-mf="pc:${c[0]}" role="switch" aria-checked="${!!mapPC[c[0]]}"><i class="mp" style="--c:${c[2]}"><svg viewBox="0 0 24 24" class="pg">${MGL[c[3]]}</svg></i><span><b>${c[1]}</b>${c[4] > 0 ? "<small>Shows as you zoom in</small>" : ""}</span><em>${plCount(c[0])}</em><s class="sw"></s></button>`, row = t => `<button class="mfr${mapF[t[0]] ? " on" : ""}" data-mf="${t[0]}" role="switch" aria-checked="${!!mapF[t[0]]}"><i class="mp" style="--c:${t[2]}">${PIC[t[0]] ? `<svg viewBox="0 0 24 24" class="pg">${PIC[t[0]]}</svg>` : ({shop:"A", car:"M", style:"C"})[t[0]]}</i><span><b>${t[1]}</b></span><em>${mapCnt[t[0]] || 0}</em><s class="sw"></s></button>` + (SUBK[t[0]] && mapF[t[0]] ? `<div class="mfk">${SUBK[t[0]].filter(k => mapCnt[t[0] + ":" + k[0]]).map(k => `<button data-mf="k:${t[0]}:${k[0]}" class="${mapK[t[0] + ":" + k[0]] ? "" : "on"}" aria-pressed="${!mapK[t[0] + ":" + k[0]]}">${k[1]} <em>${mapCnt[t[0] + ":" + k[0]]}</em></button>`).join("")}</div>` : ""),
   tog = (k, on, b, sm, ic) => `<button class="mfr${on ? " on" : ""}" data-mf="${k}" role="switch" aria-checked="${!!on}">${ic || ""}<span><b>${b}</b>${sm ? `<small>${sm}</small>` : ""}</span><s class="sw"></s></button>`,
   seg = (opts, cur) => `<div class="seg">${opts.map(o => `<button data-mf="${o[0]}" class="${o[1] === cur ? "on" : ""}">${o[2]}</button>`).join("")}</div>`, f = F();
   const pre = MTYPES.every(t => !!mapF[t[0]] === !!MF_DEF[t[0]]) ? "find" : MTYPES.every(t => mapF[t[0]] === (["shop","car","style"].includes(t[0]) ? 1 : 0)) ? "shop" : MTYPES.every(t => mapF[t[0]]) ? "all" : "";
