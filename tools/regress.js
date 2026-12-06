@@ -399,6 +399,23 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300);
     await p.evaluate(() => document.querySelector("[data-cmpx]").click()); await wait(200);
     t(await p.evaluate(() => document.querySelector("#cmpBar").hidden && !JSON.parse(localStorage.getItem("leonida-guide")).cmp.d.length), "Compare: × clears the picks"); }
+  // every switch in the filter sheet (Emma's filter walk, 6 Dec 2026): flipping it changes the pins or layer points shown and the badge; flipping it back restores both
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(900); await closeW(); await mf("open"); await mf("reset");
+    await p.evaluate(() => document.querySelectorAll("#mapFS details.mfg").forEach(d => { d.open = true; })); await wait(200);
+    const keys = await p.evaluate(() => [...new Set([...document.querySelectorAll('#mapFS .mfr[role="switch"][data-mf]')].map(b => b.dataset.mf))].filter(k => !/^(mine|my|labels|nsp|want|due|ue|done)$/.test(k)));
+    const look = () => p.evaluate(() => ({ pins: +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0], ly: +document.body.dataset.lyn || 0, mk: document.querySelectorAll("#lmap .leaflet-marker-icon, .leaflet-container .leaflet-marker-icon").length, n: +((document.querySelector('#mapIx [data-mf="open"] .b, #mapF [data-mf="open"] .b') || {}).textContent || 0) }));
+    const bad = []; const base = await look();
+    for (const k of keys) { const sel = `#mapFS [data-mf="${k.replace(/"/g, '\\"')}"]`;
+      if (!(await p.evaluate(s => !!document.querySelector(s), sel))) { bad.push(k + ": gone after a re-draw"); continue; }
+      const ab = await p.evaluate(s => document.querySelector(s).getAttribute("aria-checked"), sel); await p.evaluate(s => document.querySelector(s).click(), sel); await wait(k.startsWith("pc:") ? 300 : 120); const a = await look(), ar = await p.evaluate(s => (document.querySelector(s) || {}).getAttribute && document.querySelector(s).getAttribute("aria-checked"), sel);
+      await p.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); }, sel); await wait(k.startsWith("pc:") ? 300 : 120); const z = await look();
+      /* place pins draw only inside the current view (and some only when zoomed in), so for them the switch itself must flip */
+      const zoomed = k.startsWith("pc:") && ar !== ab;
+      if (a.pins === base.pins && a.ly === base.ly && a.mk === base.mk && !zoomed) bad.push(k + ": nothing changed");
+      if (a.n === base.n) bad.push(k + ": badge didn't move");
+      if (z.pins !== base.pins || z.ly !== base.ly || z.n !== base.n || z.mk !== base.mk) bad.push(k + `: not restored (${JSON.stringify(z)} vs ${JSON.stringify(base)})`); }
+    t(keys.length > 40 && !bad.length, `filter walk: all ${keys.length} switches change the map and switch back cleanly`, bad.join("; "));
+    await mf("reset"); await mf("close"); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
