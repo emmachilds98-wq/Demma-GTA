@@ -206,6 +206,22 @@ const srv = http.createServer((q, r) => {
       t(tickN(s5) === seedN && s5.notes && s5.notes["m2-0"] === "test note" && (await idb("count")) === 1, "restoring the file brings ticks, notes and the photo back", `${tickN(s5)} ticks, ${await idb("count")} photos`);
       t((await copies()).some(c => c.why === "before restoring a file"), "restoring a file keeps a copy first");
       await p.setInputFiles("#bkFileIn", fp); await wait(1000); t((await idb("count")) === 1, "restoring the same file twice doesn't duplicate photos"); } }
+  // Looking for, Right / Not right, Playing now (REVIEW-2 #1-#3): display-only, never change ticks
+  { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW(); const n0 = tickN(await state());
+    const id = await p.evaluate(() => { const c = [...document.querySelectorAll("#v-now .it")].find(x => x.querySelector("[data-want]")); if (!c) return ""; c.classList.add("open"); c.querySelector("[data-want]").click(); return c.dataset.mid; });
+    await wait(200); let s6 = await state();
+    t(id && s6.want && s6.want[id] && /On your list/.test(await p.evaluate(() => document.querySelector("#wantBox").textContent)), "star: item lands on Now's On your list", id);
+    await p.evaluate(i => { document.querySelector(`#v-now .it[data-mid="${i}"] [data-fb][data-ok="0"]`).click(); }, id); await p.fill("#v-now .fbin", "wrong spot"); await p.evaluate(() => document.querySelector("#v-now [data-fbs]").click()); await wait(200); s6 = await state();
+    t(s6.fb && s6.fb[id] && s6.fb[id].ok === 0 && s6.fb[id].n === "wrong spot", "Not right: report and note saved");
+    t(tickN(s6) === n0, "starring and reporting leave ticks alone", tickN(s6));
+    await p.evaluate(() => document.querySelector("#pnGo").click()); await wait(300);
+    t(await p.evaluate(() => !document.querySelector("#playNow").hidden && /Next story mission/i.test(document.querySelector("#pnBody").textContent) && /On your list/i.test(document.querySelector("#pnBody").textContent)), "Playing now opens with next mission and the list");
+    t(await p.evaluate(() => { const r = document.querySelector("#playNow").getBoundingClientRect(); return document.querySelector("#playNow").scrollWidth <= r.width + 1; }), "Playing now: no sideways overflow");
+    await p.evaluate(() => document.querySelector("#pnX").click()); await wait(200); t(await p.evaluate(() => document.querySelector("#playNow").hidden), "Playing now closes");
+    const onMap = await p.evaluate(() => !!document.querySelector('#wantBox [data-mf2="want"]'));
+    if (onMap) { await p.evaluate(() => document.querySelector('#wantBox [data-mf2="want"]').click()); await wait(1500);
+      t(await p.evaluate(() => document.querySelectorAll(".mp.wnt").length >= 1 && /My list only/.test(document.querySelector("#mapT").textContent)), "My list on the map: starred pins only, with a removable chip");
+      await p.evaluate(() => document.querySelector('#mapT [data-mf="want"]').click()); await wait(300); t(await p.evaluate(() => !/My list only/.test(document.querySelector("#mapT").textContent)), "My list chip clears"); } }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
