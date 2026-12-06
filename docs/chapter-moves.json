@@ -1,0 +1,325 @@
+{
+ "note": "Recorded chapter migration, 6 Dec 2026 (thread 'Show open-world finds at their real chapter'). Only the chapter number changed; ids, ticks, notes and pins are untouched. To undo one, set the chapter back to 'from'.",
+ "rule": "An entry's chapter is when it can first be done. Open-world finds with no mission, tool or character lock: Ch 1 (Jason roams the whole map after the opening). Lucia-only finds outside Port Gellhorn: Ch 3 (her ankle monitor keeps her in Port Gellhorn in Ch 2). Needs the Cut-off Tool, Key Cloner, a mission, a contact or a home: the chapter that unlocks it.",
+ "kept": {
+  "why": "Left at their chapter on purpose",
+  "Cut-off Tool (Meet the Heders, Ch 3)": "v8 v25 g18 g35 g52 g57 e60 sp layer",
+  "Key Cloner or advanced trackers (Ch 3)": "v17 v45; group car rows v27 v29 v31 v38 (most have trackers; one video)",
+  "Mission, reward or contact": "g15 g16 g17 g23 g24 g53 g54 v9 v10 v11 v18 v20 v21 v22 v23 v46 v47 s13 m4 m5 m6 c8 g58 all SIDE rows, kl layer",
+  "Lucia only (Ch 2 ankle monitor)": "ml4 ml6-ml13, s7, g44/uv102 (only Lucia fits the gap)",
+  "Explicit chapter in sources or open conflict": "s4 s5 v19 v48 v14 e8 e10 c5 e104",
+  "Encounters and gang operations in Vice City": "No source says whether they appear before Ch 3 (one Reddit worry that scripted events may wait for the story). They already show on the map from every chapter with a Ch 3 badge."
+ },
+ "moves": {
+  "COL:g19": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:g20": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:g31": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:g43": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:v12": {
+   "from": 3,
+   "to": 1,
+   "why": "La Polilla Negra Watson Bay safehouse is a Ch 1 gang operation (GOPS 12); the car was mislabelled."
+  },
+  "COL:v13": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:v15": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:v16": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:v24": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:v34": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:c4": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:c19": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:c22": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:c23": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:s8": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:m2": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:m3": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj5": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj6": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj7": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj8": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj9": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj10": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj11": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mj12": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mt10": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "COL:mt11": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e15": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e16": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e40": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e45": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e48": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e49": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e52": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e53": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e54": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e55": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e63": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e70": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e71": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e72": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e77": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e79": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "SECRETS:e85": {
+   "from": 3,
+   "to": 1,
+   "why": "Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "ENC:r25": {
+   "from": 3,
+   "to": 1,
+   "why": "'Always there' static scene; Open world, nothing story-gated: the whole map is reachable from Chapter 1 once free roam starts (BGR 20 Nov 2026, SVG 18 Nov 2026, r/GTAVI 'Free roaming the map early'). Guides had listed it by the chapter the story reaches the area."
+  },
+  "ACT:a6": {
+   "from": 3,
+   "to": 1,
+   "why": "A place (range, golf course): places are never chapter-gated (Emma, 4 Dec)."
+  },
+  "ACT:a19": {
+   "from": 3,
+   "to": 1,
+   "why": "A place (range, golf course): places are never chapter-gated (Emma, 4 Dec)."
+  },
+  "WUNQ:uv12": {
+   "from": 3,
+   "to": 1,
+   "why": "Same find as its COL row, moved with it."
+  },
+  "WUNQ:uv30": {
+   "from": 3,
+   "to": 1,
+   "why": "Same find as its COL row, moved with it."
+  },
+  "WUNQ:uv55": {
+   "from": 3,
+   "to": 1,
+   "why": "Same find as its COL row, moved with it."
+  },
+  "WUNQ:uv86": {
+   "from": 3,
+   "to": 1,
+   "why": "Same find as its COL row, moved with it."
+  },
+  "CODES:Palmer Fishing Warehouse safe 1886": {
+   "from": 3,
+   "to": 1,
+   "why": "GOPS 11 is Ch 1"
+  },
+  "CODES:Watson Bay safehouse safe 1819": {
+   "from": 3,
+   "to": 1,
+   "why": "GOPS 12 is Ch 1"
+  },
+  "CODES:Nova Auto Junkyard safe 7777": {
+   "from": 3,
+   "to": 1,
+   "why": "GOPS 9 is Ch 1"
+  },
+  "CODES:Biker Hideout safe 1982": {
+   "from": 3,
+   "to": 2,
+   "why": "GOPS 14 is Ch 2"
+  },
+  "CODES:Farm Fix Meth Lab safe 2121": {
+   "from": 3,
+   "to": 2,
+   "why": "GOPS 13 is Ch 2"
+  },
+  "CODES:South Point Airfield door 2341": {
+   "from": 3,
+   "to": 2,
+   "why": "its secret e59 is Ch 2"
+  },
+  "CODES:Black Eagle warehouse office door 789987": {
+   "from": 3,
+   "to": 1,
+   "why": "with g19"
+  },
+  "CODES:Black Eagle warehouse safe 031462": {
+   "from": 3,
+   "to": 1,
+   "why": "with g19"
+  },
+  "CODES:Mount Hailes Country Club safe 1818": {
+   "from": 3,
+   "to": 1,
+   "why": "with e85"
+  },
+  "CODES:Marbelle Hotel 955214": {
+   "from": 3,
+   "to": 1,
+   "why": "with e54"
+  },
+  "CODES:Starfish Island Thrax garage 8554013": {
+   "from": 3,
+   "to": 1,
+   "why": "with e15"
+  }
+ }
+}

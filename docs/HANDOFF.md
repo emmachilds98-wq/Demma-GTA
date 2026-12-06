@@ -9,6 +9,7 @@
   - The **default view focuses on her chapter** and stays spoiler-aware: Now, the home screen and the default map show her chapter. Anything from a later chapter that does show must carry a clear "Ch N" / "Chapter N" label. No blur, no tap-to-reveal.
   - **Search covers all chapters** by default, labels each result's chapter, and has an optional "My chapter" filter she can switch on.
   - Map and data chapter labels must be accurate (the label is the chapter it opens in).
+  - **Open world counts from Chapter 1** (6 Dec 2026): Jason can roam the whole map once free roam starts, so a find with no mission, tool or character lock is Ch 1; Lucia-only finds outside Port Gellhorn are Ch 3 (ankle monitor in Ch 2). Rules and every change: `docs/chapter-moves.json`. Map Filters has an optional **Hide spoilers** switch (off by default) that hides pins and layer spots from chapters after hers.
   - Checked by `node tools/check_accuracy.js` §2 (default view clean at Ch N; browsing All shows Chapters 1–5 with labels on Missions, Collect, Secrets and the map; saved progress unchanged) and `tools/regress.js` (search).
 - **No screenshots, ever.** Emma will not take screenshots (5 Dec: "I will not take screenshots. Remember this."). Don't ask, don't plan around them. Pictures come from CC BY video stills, Rockstar media, approved CC map sources or written creator permission.
 - **Pictures must help play**: each one answers "Is this the place?", "What am I looking for?", "What does it look like?" or "Where do I interact?". Skip near-duplicates and frames with unhelpful overlays.
@@ -84,6 +85,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - Emma asked for a full user review (UI, design, flows) plus a plan, steering questions and a handover. Findings, plan and questions in `docs/REVIEW-3.md`; queued as lane 1 item 0 in §4, questions under "Waiting on Emma".
 - Quick fix shipped: a new search opened at the old page's scroll position (half-way down the results); results now start at the top.
 - Checks: see the PR.
+
+### 6 Dec 2026, 16:40 UTC: open-world finds at their real chapter, Hide spoilers switch (lanes 1+2, one thread)
+- Emma: find anything open-world when she gets there, not too late because a guide filed it under Ch 3. Sources: BGR and SVG (Nov 2026) and r/GTAVI say the whole map is reachable from Chapter 1; Reddit and gtaforums say Lucia's ankle monitor keeps her in Port Gellhorn in Ch 2.
+- Audited every Ch 3+ row (COL, SECRETS, ENC, ACT, WUNQ, GOPS, SIDE, CODES, LAYERS). **62 chapter changes**, all recorded in `docs/chapter-moves.json` (old/new/why; ids untouched): 27 finds, 17 secrets, 1 encounter, 2 activities (places), 4 special weapons, 11 safe codes (6 were plain mismatches with their gang operation or secret). Kept on purpose, with reasons in the same file: Cut-off Tool and Key Cloner finds, mission/contact rewards, Lucia-only magazines, open conflicts, and Vice City encounters/gang operations (no source either way; they already show on the map with a Ch 3 badge).
+- Emma (15:52): a spoiler button for later chapters or new players. Map → Filters → Show only → **Hide spoilers** (`mapNoSp`, saved as `st.mapf.nsp`, off by default, counts in the Filters badge, pill "Spoilers hidden"): hides item pins with chapter > saved chapter, layers with `ch` > saved chapter, and layer spots named "Ch N · …" for later chapters (e.g. later side job and story starts in `ss`). At Ch 2 it hides 34 pins and 390 layer spots; survives reload.
+- Missions area review: `check_accuracy` default view at Ch 2 is clean (no unlabelled later names). The `ss` layer does name later-chapter story starts when tapped (labelled "Ch N"); Hide spoilers now covers that.
+- Checks: `check_accuracy` 0 at Ch 2 (`--ch 1`: 1, the known Meteorites item in §4 lane 2 #6), `smoke` 0, `regress` 105/105 at 360/420/1280, Playwright at 420 px: switch renders, hides, persists, no console errors.
 
 ### 6 Dec 2026, 15:30 UTC: filter menus keep their place, tab column fits (lanes 1+2, one thread)
 - Emma: "stop the filter menus from pinging back to the top when using buttons". The filter sheet and the Map index tab panel now keep their scroll and the tapped button's focus when a switch re-renders them (`keepScroll` in `index.html`; `renderMapFS` wraps `renderMapFS0`, `openIx` wraps `openIx0`).
