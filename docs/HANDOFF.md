@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 19:45 UTC: PRs 36 and 37 merged and live (coordinator/merge thread)
+- Lane 3 PR 36: dashed layers for towable ATMs (121), car meets (6), safes (300) from Open GTA 6 Map; 94 race, drone race, stunt, bridge, meteorite and SCOOP spots from GTAVIMap (via GTA6Help, CC BY; credited by lane 3). Lane 1 PR 37: class chips with counts on Car and Gun stats; compare up to three cars or guns.
+- check_accuracy 0 at Ch 2, smoke 0 (5,964 pins), regress 181/181 at 360/420/1280; phone look at the compare table (3 cars), no console errors, no overflow.
+
 ### 6 Dec 2026, 19:40 UTC: three more dashed layers (lane 3, breadth first)
 - New `LAYERS` from Open GTA 6 Map, all dashed, "one fan map; unconfirmed, chapter not known": `ta` Towable ATMs (121, kind robbery), `cm` Car meets (6, vehicle), `fs` Safes (300, robbery; the 17 within 15 m of a `sc` code point left out). Notes are that map's own descriptions, shortened, UK spelling.
 - Still unused from that map (services, ask Emma first): bus stops, bars, cafés, gas stations, police/fire/hospital, helipads, parking, marinas, hoops (67), four 1010 murals, Easter eggs with no app row.
