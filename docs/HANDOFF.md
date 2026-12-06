@@ -42,8 +42,10 @@ If lane 2 needs a new kind of display (a new layer field, a per-point link, a ne
 - **REVIEW-2 item 11**: publish only the app files to Pages, not the notes (yes/no).
 - **REVIEW-2 item 12**: a weekly "new leads" job (yes/no).
 - Optional extra map layers lane 2 found (bus stops, EV chargers, street food): only if she wants them.
+- **REVIEW-3 questions** (6 Dec, `docs/REVIEW-3.md` end): 1 stop counting "easiest now, comes back later" finds as deadlines; 2 Your look as its own bottom tab (Secrets into Collect) or a shorter way in; 3 move Show all / Clear all / Filters into the map's side column; 4 which batch first. Asked in the review thread on 6 Dec; record her answers here.
 
 **Lane 1 (UX and data safety)**
+0. **REVIEW-3 upgrade** (6 Dec, `docs/REVIEW-3.md`, plan at its end): start after the chapter-labels thread for open-world finds has merged and Emma has answered the REVIEW-3 questions. Batch 1 clear cards (items 2, 4, 6, 10: one shared badges/actions helper), batch 2 game-style map (3, 5, then item 4 below on the new controls), batch 3 place and mission names in text become links (1; lane 2 does aliases and item 9), batch 4 HOME-PLAN with REVIEW-3 item 8 and the desktop layout. A `regress` scenario per item. Item 7 (search starts at the top) is live.
 1. ~~Activity types shown separately~~ (done 22:15, see Log; follow-ups: per-kind chips on the map's top chip row if Emma wants them). Original ask: smash-and-grabs, jobs, drug deals, robberies, hunting/fishing and so on each get their own filter chip, card badge and search type instead of one "Activities" lump. Lane 2 first gives every `ACT`/`ENC`/`LAYERS` row a `kind` (plain field); lane 1 then adds the chips (in the folding filter sheet), badges and a `regress` scenario.
 2. **REVIEW-2 play features**: ~~2 Looking for, 1 Right / Not right, 3 Playing now~~ (done 6 Dec 03:30, see Log). 4 "New since" done 6 Dec 04:00. Follow-up done: Near here and Got some time? put starred things first.
 3. **REVIEW-2 quick ones** (9 and 16 done 22:15; 7 done for More pages 23:20; 10 and 14 done 6 Dec 03:50; 7 and 8 done 6 Dec 04:30): 15 per-lane log files; Missions panels are still built at start-up (5,600 elements) if more speed is wanted.
@@ -77,6 +79,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 6 Dec 2026, 16:30 UTC: whole-app review 3 and upgrade plan (lane 1)
+- Emma asked for a full user review (UI, design, flows) plus a plan, steering questions and a handover. Findings, plan and questions in `docs/REVIEW-3.md`; queued as lane 1 item 0 in §4, questions under "Waiting on Emma".
+- Quick fix shipped: a new search opened at the old page's scroll position (half-way down the results); results now start at the top.
+- Checks: see the PR.
 
 ### 6 Dec 2026, 15:30 UTC: filter menus keep their place, tab column fits (lanes 1+2, one thread)
 - Emma: "stop the filter menus from pinging back to the top when using buttons". The filter sheet and the Map index tab panel now keep their scroll and the tapped button's focus when a switch re-renders them (`keepScroll` in `index.html`; `renderMapFS` wraps `renderMapFS0`, `openIx` wraps `openIx0`).

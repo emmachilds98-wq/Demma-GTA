@@ -3814,7 +3814,7 @@ if (st.wNeed) welcome();
 let qFrom = "#now";
 $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = navHash().startsWith("#q=");
   if (v.length >= 2) { if (!onQ) qFrom = navHash(); navTo("q=" + encodeURIComponent(v), onQ); } else if (onQ) navTo(qFrom, true);
-  search(e.target.value); });
+  search(e.target.value); if (v.length >= 2) scrollTo(0, 0); /* REVIEW-3: new results start at the top, not at the old page's scroll */ });
 /* Back closes an open picture, sheet or full-screen map first, then goes to the previous screen and its scroll position.
    Opening one adds a history entry (watched on the hidden attribute, so every way of opening it is covered). */
 const OVS = ["#lightbox", "#lkSheet", "#pinSheet", "#mapFS"];
