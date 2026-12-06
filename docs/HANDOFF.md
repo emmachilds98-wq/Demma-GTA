@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 20:05 UTC: random event spots layer (lane 3, breadth first)
+- `LAYERS.re` Random event spots (kind encounter): GTAVIMap's 86 random-event spots that are >50 m from anything we have, dashed, "unconfirmed, chapter not known". 71 link to their card by clear name match (`r103 r126 r62 r12 r26 e19 e1 e50 r94 e38 r64 r33 r58 r127 r53 e44`) and carry that card's chapter in the label. Unlinked: Informal Target Practice, Bud the Alien Hunter, Drive-By Shooting, Haunted Road, Gang Execution, Roadside Arrest, Street Ambush (no matching card: leads for lane 2).
+- Checks: check_accuracy 0 at Ch 2, smoke 0, regress 175/175 at 360, 420, 1280.
+
 ### 6 Dec 2026, 19:40 UTC: three more dashed layers (lane 3, breadth first)
 - New `LAYERS` from Open GTA 6 Map, all dashed, "one fan map; unconfirmed, chapter not known": `ta` Towable ATMs (121, kind robbery), `cm` Car meets (6, vehicle), `fs` Safes (300, robbery; the 17 within 15 m of a `sc` code point left out). Notes are that map's own descriptions, shortened, UK spelling.
 - Still unused from that map (services, ask Emma first): bus stops, bars, cafés, gas stations, police/fire/hospital, helipads, parking, marinas, hoops (67), four 1010 murals, Easter eggs with no app row.
