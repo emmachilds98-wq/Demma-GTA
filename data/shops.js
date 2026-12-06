@@ -148,3 +148,6 @@ const VSHOPC = {super:["o4","o10","o5"], sports:["o5","o4","o10"], muscle:["o2",
 /* the game names a specialist mod shop type for each vehicle (VINFO in weapons.js, from Rock Paper Shotgun's class guides); these are the shops of that type */
 const VSPEC = {"Tuner":["o5"], "Luxury":["o4"], "Muscle":["o2","o9"], "Off-road":["o12","o13"], "Donk":["o7"], "Lowrider":["o6"], "Hot rod":["o9"], "Sports bike":["o3"], "Dirt bike":["o11"], "Chopper":["o14"]};
 const VSHOPV = {d24:["o1","o13"], d19:["o5","o8"], d15:["o9","o1"], d14:["o6","o1"], d12:["o6","o2"], d13:["o6","o2"], d20:["o6","o1"], d21:["o11"], d22:["o3"]};
+/* NAMEAL: other spellings in card text → an indexed name or an item id, so they link (REVIEW-3 #1; lane 2, 6 Dec 2026).
+   Left out on purpose: Anthony's Auto Repair (a card you pick up, not a place), Snap Gun (a tool), Mega Mart, Leonida Auto World, McClane Garage and Watkins Auto Parts (no pin or linkable item yet), "Supply & Demand" (a trophy). */
+const NAMEAL = {"TWA Ponya Tattoo":"Twa Ponya Tattoo", "Zenon's Pawn":"Zenon's Pawn Shop", "Starlet Motel":"Starlet Motel Sign", "Big Day Motel":"g21", "Sunlite Motel":"g20", "Hog Stars Garage":"g34", "Nova Auto Junkyard":"g32", "Bonita Court Garage":"p7"};
