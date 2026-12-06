@@ -82,6 +82,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ### 6 Dec 2026, 20:05 UTC: random event spots layer (lane 3, breadth first)
 - `LAYERS.re` Random event spots (kind encounter): GTAVIMap's 86 random-event spots that are >50 m from anything we have, dashed, "unconfirmed, chapter not known". 71 link to their card by clear name match (`r103 r126 r62 r12 r26 e19 e1 e50 r94 e38 r64 r33 r58 r127 r53 e44`) and carry that card's chapter in the label. Unlinked: Informal Target Practice, Bud the Alien Hunter, Drive-By Shooting, Haunted Road, Gang Execution, Roadside Arrest, Street Ambush (no matching card: leads for lane 2).
+- theihtishaam guide spots (50: bank jobs, vaults, audio shops, loans) checked: every one is already near an app pin (`bk` and shops, 90–170 m apart at that repo's ~40 m median error), so nothing new. Its 82 mission starts would go in `MSPOT` (index.html, lane 1): a lead for missions that still fall back to `MBASE`.
 - Checks: check_accuracy 0 at Ch 2, smoke 0, regress 175/175 at 360, 420, 1280.
 
 ### 6 Dec 2026, 19:40 UTC: three more dashed layers (lane 3, breadth first)
