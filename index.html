@@ -209,6 +209,7 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .ipg .ipcl button[aria-current]{background:var(--soft);font-weight:700}.ipg .ipcl em{font-style:normal;color:var(--muted);white-space:nowrap}.ipg .ipcl .got{color:#2e9d5b;font-weight:700}
 .ab.ipgo{margin:0 0 8px}
 #colList.hidefound .it.done{display:none}
+.hca{margin:-2px 8px 8px 40px}.hca .prgbar{margin:2px 0 4px}.hca .note,p.hca{margin:0 0 4px}[data-mid^="hc"] .jls{margin:0 8px 10px 40px}
 .hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
 .ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
@@ -1791,12 +1792,14 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <div class="gc" id="heatList"></div>
     </div>
     <div class="sub" id="sub-chal">
-      <p class="lead">All open now. 70 count for 100%.</p>
-      <div class="card"><div class="ghd"><span><span class="cnt" id="chN">0</span> <b>of 70 for 100%</b></span><small>"Easy now" ones first</small></div><div class="prgbar"><i id="chBar"></i></div></div>
-      <div id="chalList"></div>
+      <p class="lead">Everything the game counts for 100%, with what you've done so far. Rows the guide already tracks count from your ticks; the rest have a counter.</p>
       <h2>100% checklist <span class="ct" id="hcN"></span></h2>
       <p class="note" style="margin:0 0 6px">Guides say nothing here is permanently missable: free roam continues after the story.</p>
       <div id="hcList"></div>
+      <h2 id="chalH">Challenges</h2>
+      <p class="note" style="margin:0 0 6px">All open now. 70 count for 100%.</p>
+      <div class="card"><div class="ghd"><span><span class="cnt" id="chN">0</span> <b>of 70 for 100%</b></span><small>"Easy now" ones first</small></div><div class="prgbar"><i id="chBar"></i></div></div>
+      <div id="chalList"></div>
     </div>
     <div class="sub" id="sub-cheats">
       <p class="lead"><b>None work until you finish the story</b>, and each needs its own unlock.</p>
@@ -2464,6 +2467,17 @@ const renderCrime = () => {
 };
 const hcGoal = h => { let m = h[1].match(/(\d+) of (\d+)/); if (m) return [+m[1], +m[2]]; m = h[1].match(/^All (\d+)/) || h[1].match(/^(\d+) /); return m ? [+m[1], +m[1]] : null; };
 const hcSet = (i, v) => { const g = hcGoal(HUNDRED[i]); if (!g) return; st.hcn = st.hcn || {}; v = Math.max(0, Math.min(g[1], Math.round(+v || 0))); st.hcn[i] = v; st.done["hc" + i] = v >= g[0]; save(); renderChal(); sync(); };
+/* 100% checklist (REVIEW-3 F3): rows the app already tracks count from her ticks (ex = exact: the ticks are the thing itself);
+   cars and guns only hint, because a tick in Car or Gun stats isn't the same as a scan or holding the gun. HC_LY links a row to its map layer. */
+const HC_LY = {3:"bk", 4:"bk", 5:"sg", 8:"kt", 9:"cd", 10:"wn", 11:"ud", 12:"mb", 13:"md", 14:"cf", 17:"rc", 18:"rc", 24:"rc", 25:"sj"};
+const hcAuto = i => { const h = HUNDRED[i]; if (!h) return null; const t = h[1];
+  if (/^Finish the main story/.test(t)) { const L = ALL.filter(m => m.t === "m"); return {ex:1, n:L.filter(m => st.done[m.id]).length, of:L.length, lab:"story missions", go:"#missions"}; }
+  if (/gang operations/.test(t) && typeof GOPS !== "undefined") return {ex:1, n:GOPS.filter(g => st.done["go" + g[0]]).length, of:GOPS.length, lab:"gang operations", go:"#crime"};
+  if (/challenges$/.test(t) && typeof CHAL !== "undefined") return {ex:1, n:CHAL.reduce((n, g) => n + g[4].filter((c, j) => st.done["cl-" + g[0] + j]).length, 0), lab:"the challenges below", go:""};
+  if (/base vehicles/.test(t)) return {n:VDB.filter(v => st.done[v[0]]).length, lab:"Car stats", go:"#collect/vdb"};
+  if (/standard weapons/.test(t)) return {n:WDB.filter(w => st.done[w[0]]).length, lab:"Gun stats", go:"#collect/wdb"};
+  return null; };
+const hcAutoRow = (A, g) => { const goal = g ? g[0] : A.of || A.n, of = A.of || (g ? g[1] : 0); return `<div class="hca"><div class="prgbar"><i style="width:${Math.min(100, goal ? A.n / goal * 100 : 0)}%"></i></div><p class="note">${A.n} of ${goal}${of && of > goal ? ` (${of} in the game)` : ""} from your ticks in ${A.go ? `<a class="lnk" href="${A.go}">${A.lab}</a>` : A.lab}.</p></div>`; };
 const renderChal = () => {
   const done = CHAL.reduce((n, g) => n + g[4].filter((c, i) => st.done["cl-" + g[0] + i]).length, 0);
   $("#chN").textContent = done; $("#chBar").style.width = Math.min(100, done / 70 * 100) + "%";
@@ -2471,7 +2485,7 @@ const renderChal = () => {
   const hd = HUNDRED.filter((h, i) => st.done["hc" + i]).length;
   $("#hcN").textContent = hd + " of " + HUNDRED.length;
   let last = "";
-  $("#hcList").innerHTML = HUNDRED.map((h, i) => { const s = h[0] !== last ? `${last ? "</div>" : ""}<div class="gh"><i class="dot y"></i><b>${h[0]}</b></div><div class="gc">` : ""; last = h[0]; const g = hcGoal(h), v = (st.hcn || {})[i] || 0; return s + `<div class="it ms" data-mid="hc${i}">${head("hc" + i, h[1], "", 0)}${g ? `<div class="hcs"><button type="button" data-hcs="${i}" data-d="-1" aria-label="One fewer">−</button><input type="number" inputmode="numeric" min="0" max="${g[1]}" value="${v}" data-hcn="${i}" aria-label="How many so far"><button type="button" data-hcs="${i}" data-d="1" aria-label="One more">+</button><span>of ${g[0]}${g[1] > g[0] ? ` (${g[1]} in the game)` : ""}</span></div>` : ""}</div>`; }).join("") + "</div>";
+  $("#hcList").innerHTML = HUNDRED.map((h, i) => { const s = h[0] !== last ? `${last ? "</div>" : ""}<div class="gh"><i class="dot y"></i><b>${h[0]}</b></div><div class="gc">` : ""; last = h[0]; const g = hcGoal(h), v = (st.hcn || {})[i] || 0; const A = hcAuto(i); return s + `<div class="it ms" data-mid="hc${i}">${head("hc" + i, h[1], A && A.ex && g && A.n >= g[0] ? '<span class="bd g">Goal reached</span>' : "", 0)}${A && A.ex ? hcAutoRow(A, g) : g ? `<div class="hcs"><button type="button" data-hcs="${i}" data-d="-1" aria-label="One fewer">−</button><input type="number" inputmode="numeric" min="0" max="${g[1]}" value="${v}" data-hcn="${i}" aria-label="How many so far"><button type="button" data-hcs="${i}" data-d="1" aria-label="One more">+</button><span>of ${g[0]}${g[1] > g[0] ? ` (${g[1]} in the game)` : ""}</span></div>` : ""}${A && !A.ex ? `<p class="note hca">You've ticked ${A.n} in ${A.lab}. <a class="lnk" href="${A.go}">Open ${A.lab}</a></p>` : ""}${HC_LY[i] && typeof LAYERS !== "undefined" && LAYERS[HC_LY[i]] ? `<div class="jls"><button class="jl t" type="button" data-mly="${HC_LY[i]}">${LAYERS[HC_LY[i]].name} · map</button></div>` : ""}</div>`; }).join("") + "</div>";
 };
 const renderPrep = k => {
   const P = PREP[k], box = $("#prep");

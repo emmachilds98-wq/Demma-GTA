@@ -376,6 +376,12 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(500);
     await p.evaluate(() => document.querySelector('#colList .it[data-mid="d1"] input[data-id]').click()); await wait(300);
     { const s9 = await state(); t(!s9.done.d1 && !s9.colHide, "Found tick and Hide found switch back off", JSON.stringify([s9.done.d1, s9.colHide])); } }
+  // REVIEW-3 F3: the 100% checklist counts from her ticks where the guide tracks the thing, hints for cars and guns, links rows to their map layer
+  { await p.evaluate(() => { location.hash = "chal"; }); await wait(600);
+    const hc = await p.evaluate(() => { const tx = id => (document.querySelector(`#hcList [data-mid=${id}]`) || {}).innerText || ""; return { first: document.querySelector("#sub-chal h2").textContent, story: tx("hc0"), car: tx("hc28"), fl: !!document.querySelector('#hcList [data-mid=hc14] [data-mly="cf"]') }; });
+    t(/^100% checklist/.test(hc.first), "100%: the checklist comes first on its page", hc.first);
+    t(/\d+ of \d+ from your ticks/.test(hc.story) && /[1-9]/.test(hc.story.match(/(\d+) of/)[1]), "100%: Finish the story counts ticked story missions", hc.story.slice(0, 120));
+    t(/ticked \d+ in Car stats/.test(hc.car) && hc.fl, "100%: cars hint from Car stats; flamingos link their map layer", JSON.stringify(hc).slice(0, 200)); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
