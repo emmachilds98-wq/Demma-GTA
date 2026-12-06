@@ -233,7 +233,7 @@ const WUNQ = [
  ["uv108","Hunter's Laird 350","w27","e","Drive the injured hunter to hospital (random event, can be missed).",1,"e44",""],
  ["uv109","Kingfishers Laird 350","w27","g","Manatee Motel gang operation, Grassrivers (the motel with the tiger).",1,"r15",""],
  ["uv110","Twin's Laird 350","w27","f","Under a small hunting stand in the woods east of Kalaga Reservoir.",2,"g50",""],
- ["uv111","Mister Mangrove Laird 350","w27","e","Kirk hands it over in the last part of his Mr. Mangrove hunt (Lucia).",1,"",""],
+ ["uv111","Mister Mangrove Laird 350","w27","e","Kirk hands it over in the last part of his Mr. Mangrove hunt (Chapter 2, at night; most guides say Lucia). You keep it whatever you choose at the end.",1,"",""],
  ["uv112","Firebreak SM-69","w26","s","Rusty Willis Jr. Hunting Supplies, Lummox County: about $3,890.",0,"n24",""],
  ["uv113","Killtelligence SM-69","w26","e","Bret gives it to you when his hunting jobs start (Jason).",2,"g5",""],
  ["uv114","Cruel Huntsman's SM-69","w26","f","Boardwalk of the wrecked hunter's cabin in the Pelican Valley swamp.",1,"g10",""],
