@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 20:35 UTC: PRs 41 and 42 merged and live (coordinator/merge thread)
+- Lane 1 PR 41: Exploration filters split into headed runs, filter-walk regress, search finds cars and guns by name. Lane 3 PR 42: basketball hoops (100, kind hobby → Activities) and 1010 murals (5, collectible → Exploration › Collectibles), checked against PR 41's grouping.
+- check_accuracy 0 at Ch 2, smoke 0 (6,156 pins), regress 184/184 at 360/420/1280; phone look at a "klose" search, no console errors.
+
 ### 6 Dec 2026, 20:30 UTC: basketball hoops and 1010 murals layers (lane 3, breadth first)
 - `LAYERS.bh` Basketball hoops: all 100 Open GTA 6 Map hoops (kind hobby, dashed), for the Basketball Rookie/Tour/Pro challenges. `LAYERS.mu` 1010 murals: the five murals (Ch 3, linked to `c8`); GTAVIMap has the same five within ~10 m (not independent).
 - Remaining leads: Open GTA 6 Map's ~8 unmapped treasure spots (mostly doubloons), the "IN-APP?" easter eggs with no pin (name-match list from 6 Dec 18:55), per-point chapters for `mb`/`vp`, the 74 rings (recheck Field Guide). Services (bus stops, bars, cafés, fuel, police, fire, hospitals) still wait on Emma.
