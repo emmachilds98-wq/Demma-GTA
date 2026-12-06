@@ -77,6 +77,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 6 Dec 2026, 00:20 UTC: socks and changing clothes (lane 2)
+- Emma (23:58): "I want to know if I can change socks and where to get more". New Collect rows `s15` Socks (two Plain Sports Socks pairs in the Footwear slot, owned from Ch 1; GTA 6 Fits, Game8, thebestmods) and `s16` Changing clothes (where to change, the five slots, buying, shop types; bo3, Polygon, gtadb.io, theclick, bloxodes), with search aliases. Next: the clothing-category audit and missing cars and guns.
+
 ### 6 Dec 2026, 00:15 UTC: walkthroughs for thin side jobs (lane 2)
 - Batch 3 of Emma's 23:33 ask: the three `SIDE` rows with almost no text and no wiki page now carry a walkthrough: Cal's Catch a Bigger Fish (Ch 1), Bret's Target Decks and Wyman's Find Cars (Ch 2, Ultimate). Sources: gtafieldguide, Game8, Game Rant, gta6wiki, PadCodes; gta6land, Game Rant, gta6guides.cc, GTABase, gta6playertracker; gta6ops, IGN, gta-6-map, PowerPyx, gamer.org. Optional `M` rows with empty text (Get Shirley's Rum, Steal the Scooter, Find the Lost Drugs, Clock Out) already link their GTA 6 Wiki walkthroughs.
 
