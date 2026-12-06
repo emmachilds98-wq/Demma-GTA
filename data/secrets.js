@@ -3,7 +3,7 @@
    Keep it plain data: no references to the app's functions or state (st), or the page breaks. See CLAUDE.md. */
 /* side quest <-> secret */
 const SQ_SEC = {"sq0-0":"e4", "sq0-1":"e13", "sq2-0":"e3", "sq2-4":"e32"};
-const SEC_WHO = {e41:"A",e46:"A",e1:"A",e3:"T",e11:"J",e19:"A",e24:"L",e27:"T",e32:"A",e37:"L",e39:"A"};
+const SEC_WHO = {e41:"A",e1:"A",e3:"T",e11:"J",e19:"A",e24:"L",e27:"T",e32:"A",e37:"L",e39:"A"};
 /* secrets: [id, name, chapter, where, steps[], reward, flags b=boost n=night x=missable q=unsolved r=rumour] */
 const SECRETS = [
  ["e1","UFO abduction",2,"Rural road east of Port Gellhorn, near the Starlet Motel",["Go alone at night, best after 2 a.m.","Find an abandoned car with flashing lights and follow the trail into the woods with a torch.","Help the floating woman and agree to fetch her car. A UFO takes you on the way back.","If the car isn't there, try another night."],"Hidden trophy The Truth Is Out There. You wake three days later.","n"],
