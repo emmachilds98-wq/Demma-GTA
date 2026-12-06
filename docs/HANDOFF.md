@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 18:55 UTC: lane merges checked, guns how-to-get live (coordinator/merge thread)
+- Emma: pull main, merge the three lanes one at a time, check main has every commit, then go live. Lane 1's home screen and site ideas and all of lane 3 (`y8iqaz`: pin audit, dashed points, EV chargers, street food, e105–e117 pins) were already on main. Merged lane 2's last commit (`0b2144`): how to get 42 more guns (`WGET`) and a calibre per gun (`WCAL`, data only, no UI yet: lane 1 can show it on the gun page).
+- **Not merged**: lane 1's WIP car/gun item page (`fpmp8z` eb9859a, "Full page" button, `#i=`). It stays off main until lane 1 finishes it and runs smoke/regress.
+- `check_accuracy --save-inventory`: 0 problems at Ch 2, inventory unchanged. smoke 0; regress 162/162 at 360, 420 and 1280 px.
+
 ### 6 Dec 2026, 18:50 UTC: wave 1 handover (coordinator; Emma at 98% usage)
 - **Start here next time**: lanes and file ownership in §3 (coordinator merges, lanes push to their own branches and hand off: files/ids, sources and dates, new/matched/rejected/unresolved, checks, what's left). Coverage matrix and "Depth by site" table: top of `docs/SWEEP-SEEN.md`. Source rules: `CLAUDE.md` incl. the new **Learn, then build it our way** rule (study any site, MeowDB too, transform, no scraping or copying, no working around tool blocks). Merge = `git merge --no-ff origin/<branch>`, check `main` contains every commit, then check_accuracy (0 at Ch 2; `--ch 5` for UI), smoke, regress 360/420/1280, a Playwright look (seed `leonida-guide` state or the first-run screen covers the tabs), `check_accuracy --save-inventory` after new rows, push, `python3 tools/check_live.py --wait`. If a push deploy fails at deploy-pages, dispatch a fresh run (§5); it has succeeded every time.
 - **On main now**: lane 1 home A/B/#11 (e144387: brand goes to Now, Areas row on Now, three-step Where you are sheet), shorter Now (2e4c542), REVIEW-3 F ideas from other sites (6a7c212); lane 2 depth-by-site table (81468e4), legendary animals `c25`–`c33` and fish checklist `c34` + `FISH` (f2d738a). Checks: check_accuracy 0 at Ch 2 (2,028 items; `--ch 1` the known Meteorites item), smoke 0, regress 162/162 at 360/420/1280, phone look no console errors.
