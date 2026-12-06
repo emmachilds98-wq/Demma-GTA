@@ -1486,7 +1486,7 @@ header.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
    A solid strip behind the status area; the magnifier lets taps through to the box; no grey tap flash anywhere in the bar */
 /* Emma, 5 Dec 20:34: then it sat too low, with a shade between the status strip and the bar. Now one solid floating bar from the very top:
    it starts under the status area, sits 4 px below it, rounded bottom corners, bigger search and title so it fills the space; same on every page */
-html:not(#z) header.top{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:10px;background:light-dark(#ffffff,#15111f);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;border-radius:0 0 20px 20px;box-shadow:0 6px 18px light-dark(#0002,#0008)}
+html:not(#z) header.top{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:10px;background:light-dark(#ffffff,#15111f);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;border-radius:0 0 20px 20px;box-shadow:0 1px 0 light-dark(#0000001a,#ffffff14),0 2px 6px light-dark(#00000014,#0000004d)} /* Emma, 6 Dec: the big shade darkened text under the bar; now a hairline and a short soft edge */
 html:not(#z) header.top .q input{height:48px;border-radius:24px;font-size:17px;padding-left:44px}
 html:not(#z) header.top .q svg{top:15px;left:16px;width:19px;height:19px}
 html:not(#z) header.top .brand{font-size:26px}
@@ -4290,6 +4290,10 @@ if (st.fch === undefined) st.fch = st.ch;
 $("#colTabs button").classList.add("on");
 setSub(SUBS.includes(st.sub) ? st.sub : "money");
 applyLook(); tracker(); renderFiltered(); fromHash();
+/* Emma, 6 Dec 2026 (iPhone): the browser's top strip took a fixed near-black colour, which darkened the very top above a light bar.
+   It now takes the top bar's own colour, and follows theme and style changes */
+{ const syncTop = () => { const h = document.querySelector("header.top"), m = document.querySelector('meta[name="theme-color"]'); if (!h || !m) return; const c = getComputedStyle(h).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") m.setAttribute("content", c); };
+  syncTop(); new MutationObserver(syncTop).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "data-style", "class"]}); try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTop); } catch (e) {} }
 }
 </script>
 </body>
