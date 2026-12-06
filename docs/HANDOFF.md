@@ -80,6 +80,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 19:40 UTC: three more dashed layers (lane 3, breadth first)
+- New `LAYERS` from Open GTA 6 Map, all dashed, "one fan map; unconfirmed, chapter not known": `ta` Towable ATMs (121, kind robbery), `cm` Car meets (6, vehicle), `fs` Safes (300, robbery; the 17 within 15 m of a `sc` code point left out). Notes are that map's own descriptions, shortened, UK spelling.
+- Still unused from that map (services, ask Emma first): bus stops, bars, cafés, gas stations, police/fire/hospital, helipads, parking, marinas, hoops (67), four 1010 murals, Easter eggs with no app row.
+- New source **GTAVIMap** (jeanropke) via GTA6Help's CC BY 4.0 dataset `clientswebynite-blip/gta6-leonida-data` (`data/map/places.csv`, game metres, no conversion; 5,112 GTAVIMap rows). It shares most points with Open GTA 6 Map (safes 166/342 and doubloons 70/99 within 1 m), so it is **not** a second map for `twosrc`. Added only its 94 spots >50 m from anything we have: `rc` +35 (15 races, 20 drone races), `sj` +16, `ub` +28, `mt` +6, `sp` +9. Credits and CLAUDE.md updated. UFO `e1`: GTAVIMap gives a third spot (CONFLICTS). Its 86 unmatched random-event spawns (carjackings, breakdowns, hunting accidents, bear encounters) are not added yet.
+- Other open repos seen (6 Dec GitHub search): `ruchira-edirisinghe/leonida-secrets` (24 curated secrets with status, CC BY 4.0 text, built on Open GTA 6 Map + gtadb: a lead list for lane 2), `GUZZLER13/leonida-companion` (MIT, French), `theihtishaam` (MIT, already known). The rest have no licence.
+- Checks: check_accuracy 0 at Ch 2, smoke 0, regress 175/175 at 360, 420, 1280; phone look at #map fine (37 layers).
+
 ### 6 Dec 2026, 19:20 UTC: four lane PRs merged and live (coordinator/merge thread)
 - Merged in order: lane 3 PR 32 (13 rings exact via the Field Guide map, g15 and uv99 dashed gun pins, ml12 settled as Annabelle Hotel), lane 1 PR 33 (car and gun pages on `#i=`, Found ticks and Hide found, 100% checklist, EV bolt and street food fork icons, calibre row from `WCAL`), lane 2 PR 34 (batch 6: clothes brands and tattoo studios, 11 safe codes, e118, v51, Tootsie folded into e46), lane 3 PR 35 (The Tab noted as second source on 18 standout-car spots).
 - `tools/inventory.json` clashed (generated): took lane 2's side (it records r11/r69 → e46 in moved) and re-saved, so main's new rows (c25–c34, g15, uv99 point) are kept. Exact pins 348 → 347 and areas 42 → 41 are that fold.
