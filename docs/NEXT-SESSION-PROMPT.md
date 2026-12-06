@@ -1,3 +1,5 @@
+> **Latest (6 Dec 2026, 18:50 UTC)**: read `docs/HANDOFF.md` §3 (lanes, ownership, handoff format) and the newest Log entry ("wave 1 handover": what's on main, the two unmerged branch commits, next steps per lane). Source rules incl. "Learn, then build it our way" are in `CLAUDE.md`. Work lean: standard Opus 5.5, no subagents, one coordinator merges and goes live.
+
 # Kickoff prompt for a new team (refreshed 6 Dec 2026, 16:30 UTC)
 
 Paste the block below into a new Claude Code session. The picture lane needs the **Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`** on Emma's PC (YouTube blocks cloud sessions); everything else works in a cloud session. Lanes, file ownership and the full to-do list are in `docs/HANDOFF.md` §3–4.
