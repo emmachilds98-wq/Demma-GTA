@@ -78,6 +78,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 01:10 UTC: card-to-map highlight (lane 1)
+Emma: "when opening something's card to the map can you highlight so it doesn't blend with other icons or pins". New `mapHi(id, pts)` / `mapHiX()` in `index.html` (by `openMy`): its own Leaflet layer above every pin (zIndexOffset 3000) with a white, dark-edged ring, a pulsing ring in the item's colour, a centre dot and a name label; independent of the tiles, so it looks the same on the poster and detailed maps, and the sketch fallback gets a white outline (`.pin.hi`). Wired to card buttons `data-mpin`, `data-mplc`, `data-mlyp`, `data-myopen` (single, labelled) and `data-mly` / `lyShow` (rings every spot of the layer, smaller past 60 spots, pulse 3 times). Tapping a ring opens the item. Clears on a tap on empty map, opening a different pin/place/layer spot, a new highlight, or leaving the map. Checks: accuracy 0 at Ch2, smoke 0, regress 83/83 at 360/420/1280.
+
 ### 6 Dec 2026, 01:00 UTC: vehicles live, new-finds sweep (lanes 1+2, one thread)
 - Emma (00:22): finish the previous team's update (50 vehicles; socks, changing clothes and three walkthroughs were already live) and carry on the sweep for newly found encounters and side missions. Vehicles merged from `claude/project-thread-lllpja` with the card fixes (entry below) and live at 2fe1fd7.
 - Sweep: `r80` Swamp Witch, `r81` Hammer Lady, `r82` Wendy and Ronny added; `r40` ghost (Lummox spots, haunted car), Scarlet Sun (second reading, two sources) and Dr. Merle (second poster, one player) updated; search aliases for all four. Detail in `docs/SWEEP-SEEN.md`. No pins: the three new rows sit in their region until a map gives a spot (Dexerto's Swamp Witch pin and GTA Boom's Wendy map are the next leads).
