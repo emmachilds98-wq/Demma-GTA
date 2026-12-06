@@ -4,6 +4,8 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-06 | Freddie's reward (`sq0-1`, `e13`) | Cash: $6,250 (VGC via heistatlas, Beebom, cheatpad), $10,000 (PowerPyx), $5,000 (one walkthrough per the Field Guide). Dubsta: only if you stay (VGC); either way, take it from his garage (Screen Rant, Beebom, KeenGamer). | **Open**: app gives the range and says you can take the Dubsta either way. |
+| 2026-12-06 | Dunk's Robbery Tips chapter (`sq3-7`) | Chapter 2 after Slam Dunk: theclick, gta6ops, GameTrek. Chapter 3: gta6bugs. | **Open** (3 to 1): `WALK.ch` = 2; row stays in `SIDE[3]` to keep its id. |
 | 2026-12-06 | Kirk part 3 character (`sq1-0`, `uv111`) | Lucia only: gtascoop, gta6bugs, cheatpad, consolyte, GTA Boom, Lootmapped, completegta6 (reading GTABase). Either character: GTABase body text, Fextralife. Played as Jason: IGN wiki, Game8. All agree: Chapter 2 or later, at night, Cottonmouth Lake. | **Open**: app says "most guides say Lucia"; `WALK` tells her to try Lucia, then Jason. |
 | 2026-12-06 | Moses' fourth car (`sq2-1`) | BF Bandito, Buckskin Swamp: PowerPyx (via allgtaworld), GTA VI Field Guide, gta6walk, atlasgta6, PadCodes, MetaForge. Dinka Banjo, Buskin Swamp: Eurogamer (1 Dec). | **Open** (5 to 1): app says Bandito, notes Banjo. |
 | 2026-12-06 | Map Index tab names (map Index column, `MIDX` in `index.html`) | gta6-life.com, theclick.gg and gizmotimes.com: Personal, Story, Robberies, Activities, Exploration, Vehicles, Weapons, Style, Food. gtabites.com: same order, but "Ammu-Nations" for Weapons and "Food & Drink" for Food. | **Open**, minor: app uses the three that agree. On-screen evidence settles it. |
