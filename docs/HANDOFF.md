@@ -77,6 +77,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+- 6 Dec 2026 (lane 2): VDB d185–d234: 27 boats, 16 planes and helicopters (new class `air`, "Planes and helicopters") and 7 bicycles, from Rock Paper Shotgun's full list checked against gta6info, Vice Legend, DamnModz and Open GTA 6 Map; where-to-find spots in VSPOT. Lane 1 asks: treat `air` and bicycles like boats (no builder button or register note) and show VSPOT on cards without VINFO.
 ### 6 Dec 2026, 00:20 UTC: socks and changing clothes (lane 2)
 - Emma (23:58): "I want to know if I can change socks and where to get more ... all other clothes variations and where to find them". New Collect rows `s17` Clothes shops: what each brand sells (cutscenewire from the map cards, gtavl, Polygon, Game8), `s15` Socks (two Plain Sports Socks pairs in the Footwear slot, owned from Ch 1; GTA 6 Fits, Game8, thebestmods) and `s16` Changing clothes (where to change, the five slots, buying, shop types; bo3, Polygon, gtadb.io, theclick, bloxodes), with search aliases. Next: the clothing-category audit and missing cars and guns.
 
