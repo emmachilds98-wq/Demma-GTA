@@ -2733,7 +2733,7 @@ const ipHtml = id => {
   <h2 id="ipH">${x[1]}</h2><p class="ipsub">${cl}${x[3] && x[3] !== cl ? " · " + x[3] : ""}</p>
   <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
   ${facts ? `<div class="ipf">${facts}</div>` : ""}
-  ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. "#2 of 14" is its place among the ${cl.toLowerCase()} with that stat.</p>` : `<p class="note">Stats not published yet.</p>`}
+  ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. The "# of" number is its place among the ${cl.toLowerCase()} with that stat.</p>` : `<p class="note">Stats not published yet.</p>`}
   ${extra}${acts(id, x[1], 1)}
   ${rest.length > 1 ? `<h3>All ${cl.toLowerCase()} <small class="ct">${got} of ${rest.length} ticked</small></h3><div class="ipcl">${rest.map(r => `<button type="button" data-ipg="${r[0]}"${r[0] === id ? ' aria-current="true"' : ""}><span>${st.done[r[0]] ? '<span class="got" aria-label="Got it">✓</span> ' : ""}${r[1]}</span><em>${r[4] ? sk + " " + r[4].toFixed(1) : ""}</em></button>`).join("")}</div>` : ""}</div>`;
 };

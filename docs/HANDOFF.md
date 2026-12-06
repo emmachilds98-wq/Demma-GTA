@@ -80,6 +80,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 19:20 UTC: four lane PRs merged and live (coordinator/merge thread)
+- Merged in order: lane 3 PR 32 (13 rings exact via the Field Guide map, g15 and uv99 dashed gun pins, ml12 settled as Annabelle Hotel), lane 1 PR 33 (car and gun pages on `#i=`, Found ticks and Hide found, 100% checklist, EV bolt and street food fork icons, calibre row from `WCAL`), lane 2 PR 34 (batch 6: clothes brands and tattoo studios, 11 safe codes, e118, v51, Tootsie folded into e46), lane 3 PR 35 (The Tab noted as second source on 18 standout-car spots).
+- `tools/inventory.json` clashed (generated): took lane 2's side (it records r11/r69 → e46 in moved) and re-saved, so main's new rows (c25–c34, g15, uv99 point) are kept. Exact pins 348 → 347 and areas 42 → 41 are that fold.
+- Item page note said "#2 of 14" next to ranks "of 8": now "The "# of" number is its place…".
+- check_accuracy 0 at Ch 2, smoke 0, regress 175/175 at 360/420/1280; phone look at `#i=w1` and `#i=d1`, no console errors.
+
 ### 6 Dec 2026, 19:15 UTC: second map for rings, ml12 settled (lane 3, branch `claude/project-thread-si15jy`)
 - `e105`–`e117` were already pinned (dashed 40 m rings, lane 3's previous batch); nothing to add until a second map shows them.
 - Emma OK'd her Chrome (Browser 1) for the Field Guide map: 687 pins now. 13 one-source rings went solid (`twosrc`, list in `docs/PIN-CHECKS.md`); the other 74 rings (incl. `e105`–`e117`) have no Field Guide pin of the same thing within 80 m. Method: fetch `/map/` in the page, parse `.mapdot`, compare in-page with the percent formula (ACCURACY §4).
