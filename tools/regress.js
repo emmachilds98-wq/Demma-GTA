@@ -283,6 +283,17 @@ const srv = http.createServer((q, r) => {
     t(!/\bCh \d\+/.test(ps.txt) && /Gone after Ch 2/.test(ps.txt), "pin sheet: Gone after Ch 2, no Ch N+");
     t(ps.vis, "pin sheet: the tapped pin sits in the visible part of the map above the sheet");
     await p.evaluate(() => document.querySelector("[data-pclose]").click()); await wait(200); }
+  // REVIEW-3 #8 (Emma, 6 Dec 2026, option A): Your look has its own bottom tab; Secrets lives in Collect, with a chip and a crumb back
+  { const on = () => p.evaluate(() => (document.querySelector("#tabs button.on") || {}).dataset?.v);
+    await p.evaluate(() => { location.hash = "collect"; }); await wait(400);
+    t(await p.evaluate(() => { const c = document.querySelector("#colTabs .cfsec"); return !!c && c.getBoundingClientRect().right <= innerWidth && !document.querySelector('#tabs [data-v="secrets"]'); }), "Collect: a Secrets chip on screen, no Secrets tab in the bottom bar");
+    await p.click("#colTabs .cfsec"); await wait(400);
+    t(await on() === "collect" && await p.evaluate(() => location.hash === "#secrets" && document.querySelectorAll("#sub-secrets .it").length > 5 && !!document.querySelector('#sub-secrets .crumb [data-v="collect"]')), "Secrets opens under the Collect tab with a way back", await on());
+    await p.click('#tabs [data-v="looks"]'); await wait(600);
+    t(await on() === "looks" && await p.evaluate(() => location.hash === "#looks" && document.querySelector("#subTabs").hidden && document.querySelectorAll("#sub-looks .lkcard, #sub-looks .it, #sub-looks [data-lkopen]").length > 5), "Your look tab opens Your look, no More sub-tab row", await on());
+    await p.click('#tabs [data-v="more"]'); await wait(400); t(await p.evaluate(() => location.hash === "#more"), "More tab from Your look goes to More");
+    t(await p.evaluate(() => getComputedStyle(document.querySelector("#secMv")).display === "none"), "Collect's 'Secrets moved' note goes once Secrets has been opened");
+    await p.evaluate(() => { location.hash = "q=" + encodeURIComponent("ufo"); }); await wait(500); t(await p.evaluate(() => /Secrets \(in Collect\)/.test(document.querySelector("#resList").innerText)), "search labels secrets as in Collect"); }
   // walkthrough cards (WALK, content lane): parts in order with steps; an "any chapter" side job sits in the chapter it opens in, labelled
   if (await p.evaluate(() => typeof WALK !== "undefined")) {
     const wk = await p.evaluate(() => { const ids = Object.keys(WALK), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });

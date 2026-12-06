@@ -451,6 +451,8 @@ body[data-view=more][data-sub=secrets]{--bg:#062a33;--ink:#f4efe6;--card:#0b3843
 /* REVIEW-3 #4, #6 (6 Dec 2026): More folds the less-used actions; Guides holds outside links */
 .amore{display:contents}.amore>summary{list-style:none;user-select:none}.amore>summary::-webkit-details-marker{display:none}.amore[open]>summary{background:var(--soft)}.amore>summary span{display:inline-block;margin-left:5px}.amore[open]>summary span{transform:rotate(180deg)}
 .amr{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+#colTabs .cfsec{border-style:dashed}.crumb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:14px;color:var(--muted)}.crumb .lnk{font-weight:800;min-height:32px}
+body[data-secseen="1"] #secMv{display:none}
 .walk h4{margin:12px 0 4px;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.walk h4 .bds{display:inline-flex;gap:6px;margin:0}.walk ol{margin:4px 0 6px;padding-left:22px}.walk li{margin:4px 0}
 .wpt{border-left:3px solid var(--line);padding-left:10px;margin:8px 0}.wun{border-left:3px solid var(--sun);padding-left:8px}.wsrc summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;padding:6px 0}
 .gds{margin:6px 0 2px;font-size:14px;color:var(--muted)}.gds .lnk{font-weight:700}.gds i{font-style:normal}
@@ -1668,6 +1670,7 @@ p.note{font-size:13px;margin:6px 0}
     <p class="lead">Pick up, buy or unlock. Tap for where.</p>
     <div class="chips" id="colTabs" aria-label="Show"></div>
     <div class="ctools" id="colTools"><span>Tools</span></div>
+    <p class="note secmv" id="secMv">Secrets moved here from the bottom bar: it's the <button class="lnk" data-go="secrets" type="button">Secrets ›</button> chip above. Your look took its place.</p>
     <div id="colList"></div>
   </section>
 
@@ -1795,6 +1798,7 @@ p.note{font-size:13px;margin:6px 0}
       </details>
     </div>
     <div class="sub" id="sub-secrets">
+      <p class="crumb"><button class="lnk" data-v="collect" type="button">‹ Collect</button><span>Secrets are part of Collect now: things to find, like collectibles.</span></p>
       
       <h2 style="margin:4px 0 6px">Permanent boosts</h2>
       <div class="tiles t3b" id="boostTiles"></div>
@@ -1948,7 +1952,7 @@ p.note{font-size:13px;margin:6px 0}
   <button data-v="missions"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M11 6h9M11 12h9M11 18h9"/></svg>Missions</button>
   <button data-v="collect"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 11h-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Collect</button>
   <button data-v="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
-  <button data-v="secrets"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.2 5.8L12 16.1 7.1 19l1.2-5.8L4 9.3l5.6-.7Z"/></svg>Secrets</button>
+  <button data-v="looks"><svg viewBox="0 0 24 24"><path d="M8.3 3L2.5 6.2l2.3 4.6 2.4-1.1V21h9.6V9.7l2.4 1.1 2.3-4.6L15.7 3a3.7 3.7 0 01-7.4 0z"/></svg>Your look</button>
   <button data-v="more"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>More</button>
 </div></nav>
 
@@ -2449,7 +2453,7 @@ $("#chPanels").innerHTML = [1,2,3,4,5].map(k => {
   return `<div class="panel" id="ch-${k}">${scene(k)}<div class="prgbar"><i id="pb${k}"></i></div><div class="hdnote" id="hdn${k}"></div><div class="tl">${list.map(m => (ENDS[k] && m.n === ENDS[k].m ? endBanner(k) : "") + mCard(m)).join("")}</div>${sides ? `<div class="gh"><i class="dot t"></i><b>Side quests opening in Chapter ${k}</b></div><div class="tl">${sides}</div>` : ""}</div>`;
 }).join("");
 const CTOOLS = ["wdb", "wb", "vdb", "cb"];
-$("#colTabs").innerHTML = CATS.filter(c => !CTOOLS.includes(c[0])).map(c => `<button data-cf="${c[0]}">${c[1]}</button>`).join("");
+$("#colTabs").innerHTML = CATS.filter(c => !CTOOLS.includes(c[0])).map(c => `<button data-cf="${c[0]}">${c[1]}</button>` + (c[0] === "all" ? `<button data-go="secrets" class="cfsec">Secrets ›</button>` : "")).join("");
 $("#colTools").insertAdjacentHTML("beforeend", CATS.filter(c => CTOOLS.includes(c[0])).map(c => `<button type="button" data-cf="${c[0]}">${c[1]}</button>`).join(""));
 $("#mnRules").innerHTML = RULES.map(t => `<div class="it">${t}</div>`).join("");
 $("#howList").innerHTML = CRIME.map((c, i) => `<details class="find"${i === 0 ? " open" : ""}><summary>${c[0]}</summary><ol>${c[1].map(x => `<li>${x}</li>`).join("")}</ol></details>`).join("");
@@ -3460,8 +3464,9 @@ const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = s
 /* REVIEW-2 item 7 (Emma, 5 Dec 2026: loading got slow): More pages are drawn when first opened, not all at start; a chapter change marks them to draw again */
 const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats()}, SUBD = new Set();
 const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset.view === "more" && st.sub === k) SUBR[k](); else SUBD.add(k); });
-const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "secrets") setTimeout(lzRun, 0); if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
-const setView = v => { document.body.dataset.view = v; lzRun(); if (v !== "map") mapHiX(); if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); const act = v === "more" && st.sub === "secrets" ? "secrets" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = st.sub === "secrets" || st.sub === "home"; };
+const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "secrets") { setTimeout(lzRun, 0); if (!st.secSeen) { st.secSeen = 1; save(); } } document.body.dataset.secseen = st.secSeen ? 1 : ""; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
+const setView = v => { document.body.dataset.view = v; lzRun(); if (v !== "map") mapHiX(); if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); /* REVIEW-3 #8 (Emma, 6 Dec 2026: option A): Your look has its own bottom tab; Secrets lives in Collect (its page and address stay) */
+  const act = v === "more" && st.sub === "looks" ? "looks" : v === "more" && st.sub === "secrets" ? "collect" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = ["secrets", "home", "looks"].includes(st.sub); };
 let mapFrom = null;
 const NAVL = {now:"Now", missions:"Missions", res:"results"};
 const navLabel = vw => vw === "collect" ? (cat === "all" ? "Collect" : (CATS.find(c => c[0] === cat) || [0, "Collect"])[1]) : vw === "more" ? (st.sub === "looks" ? ((typeof LKAREA !== "undefined" && LKAREA.find(a => a[2].includes(st.lkCat))) || [0, "Your look"])[1] : (SUBN[st.sub] || "More").split(":")[0]) : NAVL[vw] || "where you were";
@@ -3549,7 +3554,7 @@ const search = q => {
     ["Missions", ALL.map(m => E(mCard(m), m.ch, m.id, m.n))],
     ["Side quests", Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => E(sideCard(s, +k, i), sqCh("sq" + k + "-" + i), "sq" + k + "-" + i, s[0])))],
     ["Encounters", ENC.map(e => E(encCard(e), e[2], e[0], e[1]))],
-    ["Secrets", SECRETS.map(x => E(secCard(x), x[2], x[0], x[1]))],
+    ["Secrets (in Collect)", SECRETS.map(x => E(secCard(x), x[2], x[0], x[1]))],
     ["Collect", COL.map(c => E(cCard(c), c[4], c[0], c[2]))],
     ...[...KINDS.map(x => x[0]), ""].map(kk => [kk ? (KLAB[kk] === "Hobbies and pastimes" ? "Activities" : KLAB[kk]) : "Activities", ACT.filter(a => (KLAB[a[9]] ? a[9] : "") === kk).map(a => E(actCard(a), a[4], a[0], a[2]))]).filter(g => g[1].length),
     ["People and wiki", WIKI.map(w => E(sqCard(sqEsc(w[1]), `<span class="bd c">${(WKG.find(g => g[0] === w[2]) || [0, "Wiki"])[1]}</span>`, "", `<button class="jl t" data-gview="wk:${w[0]}" data-gi="0">Pictures</button>`), w[3] || 0, w[0], w[1]))],
@@ -3762,7 +3767,8 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkFile,#bkLater,#rsAsk,#rsYes,#rsNo");
   if (!b || b === document.body || b === document.documentElement) return;
   if (b.dataset.v) { const tab = b.closest("#tabs"), vw = document.body.dataset.view;
-    if (tab && b.dataset.v === "more" && vw !== "more" && moreLast && !["home", "secrets"].includes(moreLast)) go(moreLast, true);
+    if (tab && b.dataset.v === "more" && (vw !== "more" || ["looks", "secrets"].includes(st.sub)) && moreLast && !["home", "secrets", "looks"].includes(moreLast)) go(moreLast, true);
+    else if (tab && b.dataset.v === "more" && ["looks", "secrets"].includes(st.sub)) go("more", true);
     else if (tab && b.dataset.v === "collect" && vw === "collect" && cat !== "all") { cat = "all"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "all")); renderCollect(); go("collect", true); }
     else go(b.dataset.v, true);
     if (tab) { mapFrom = null; mapBackDraw(); if (vw !== document.body.dataset.view && ["more", "collect"].includes(document.body.dataset.view)) scrollBack(navHash()); } }
