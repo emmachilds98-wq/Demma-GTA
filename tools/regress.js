@@ -315,6 +315,15 @@ const srv = http.createServer((q, r) => {
     t(iv.every(g => g.d.every((x, i) => !i || x >= g.d[i - 1])), "under the map: nearest first in each group");
     const big = iv.find(g => g.more); if (big) { await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelector("[data-ivm]").click(), big.h); await wait(300);
       t(await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelectorAll(".ivr").length > 5, big.h), "under the map: Show more opens the group"); } }
+  // REVIEW-3 #1, batch 3: place, shop and mission names in card text open that place or mission
+  { await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
+    const nl = await p.evaluate(() => { const c = [...document.querySelectorAll('#v-collect .it[data-mid="s1"]')].find(x => x.offsetParent); if (!c) return null; if (!c.classList.contains("open")) c.querySelector(".tg").click();
+      const L = [...c.querySelectorAll(".bdy .nlk")]; return { L: L.map(b => b.textContent + ">" + (b.dataset.mpin || b.dataset.jump || b.dataset.mplc || b.dataset.mq)), nested: !!c.querySelector("button .nlk, a .nlk, h3 .nlk") }; });
+    t(nl && nl.L.includes("Pearl House Hair Salon>hs17") && nl.L.includes("New Look>m2-7") && !nl.nested, "Story looks card: the salon and the mission are links", JSON.stringify(nl));
+    await p.evaluate(() => [...document.querySelectorAll('#v-collect .it[data-mid="s1"] .nlk[data-mpin="hs17"]')].find(x => x.offsetParent).click()); await wait(1300);
+    t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && /Pearl House Hair Salon/.test(document.querySelector("#pinSheet h3").textContent)), "tapping the salon opens its pin on the map");
+    await p.evaluate(() => document.querySelector("[data-pclose]").click()); await wait(200);
+    t(await p.evaluate(() => { const c = [...document.querySelectorAll('.it[data-mid="m2-7"]')][0]; if (!c) return false; c.querySelector(".tg").click(); const r = !c.querySelector('.nlk[data-jump="m2-7"]'); c.querySelector(".tg").click(); return r; }), "a card never links to itself"); }
   // walkthrough cards (WALK, content lane): parts in order with steps; an "any chapter" side job sits in the chapter it opens in, labelled
   if (await p.evaluate(() => typeof WALK !== "undefined")) {
     const wk = await p.evaluate(() => { const ids = Object.keys(WALK), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });

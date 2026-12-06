@@ -29,6 +29,12 @@ const hook = `window.__acc = () => ({
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
   ],
+  /* REVIEW-3 #1: how many place, shop and mission names in card text become links, and shop-like names that match nothing (lane 2: fix the spelling or add the shop) */
+  names: (() => { const ix = nameIx(), tx = [...COL.map(c => c[3]), ...ENC.flatMap(e => [e[4], e[5]]), ...SECRETS.flatMap(x => [x[3], ...(x[4] || [])]), ...ALL.flatMap(m => [m.o, m.tip, m.hs, m.get]), ...Object.values(SIDE).flatMap(l => l.map(x => x[1])),
+      ...(typeof WALK === "undefined" ? [] : Object.values(WALK).flatMap(w => [w.start, w.need, w.fail, w.done, ...(w.parts || []).flatMap(p => p[3] || [])]))].filter(Boolean).map(String);
+    let n = 0; const miss = new Set(), shopRe = /\\b((?:[A-Z][\\w'&.-]*\\s){1,4}(?:Salon|Barbers?|Hair|Clothing|Outfitters|Boutique|Apparel|Tattoos?|Ink|Customs|Auto\\s\\w+|Garage|Gun\\s\\w+|Supply|Firearms|Pawn|Diner|Mart|Market|Liquor|Motel))\\b/g;
+    tx.forEach(t => { const m = t.match(ix.re); n += m ? m.length : 0; (t.match(shopRe) || []).forEach(x => { const y = x.trim(); if (![...ix.m.keys()].some(k => y.endsWith(k) || k.endsWith(y))) miss.add(y); }); });
+    return {n, names:ix.m.size, miss:[...miss].sort()}; })(),
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
@@ -151,6 +157,7 @@ const srv = http.createServer((q, r) => {
     if ((await prog()) !== before) out.push(`browse: picking other chapters changed saved progress: ${before} -> ${await prog()}`);
     if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
     if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
+  if (d.names) out.push(`names (info): ${d.names.n} mentions of ${d.names.names} place, shop and mission names link in card text` + (d.names.miss.length ? `; shop-like names with no match (${d.names.miss.length}): ${d.names.miss.join("; ")}` : ""));
   errors.forEach(e => out.push("console error: " + e));
   // site size (REVIEW-2 #14): GitHub Pages sites are limited to 1 GB; warn past 800 MB so pictures can move out before it bites
   const du = dir => fs.readdirSync(dir, { withFileTypes: true }).reduce((t, e) => { if ([".git", "node_modules"].includes(e.name)) return t; const f = path.join(dir, e.name); return t + (e.isDirectory() ? du(f) : e.isFile() ? fs.statSync(f).size : 0); }, 0);

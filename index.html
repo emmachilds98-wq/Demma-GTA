@@ -451,6 +451,7 @@ body[data-view=more][data-sub=secrets]{--bg:#062a33;--ink:#f4efe6;--card:#0b3843
 /* REVIEW-3 #4, #6 (6 Dec 2026): More folds the less-used actions; Guides holds outside links */
 .amore{display:contents}.amore>summary{list-style:none;user-select:none}.amore>summary::-webkit-details-marker{display:none}.amore[open]>summary{background:var(--soft)}.amore>summary span{display:inline-block;margin-left:5px}.amore[open]>summary span{transform:rotate(180deg)}
 .amr{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.nlk{display:inline;border:0;padding:0 2px;margin:0;background:color-mix(in srgb,var(--sea) 14%,transparent);border-radius:5px;color:var(--sea);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.nlk::after{content:" ›";text-decoration:none}
 .ivg{margin:0 0 10px}.ivgh{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}.ivgh .ct{color:var(--muted);font-weight:700}.ivgh .ixi{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center}.ivgh .ixi svg{width:15px;height:15px;fill:currentColor}.ivm{min-height:34px;font-weight:800}
 #colTabs .cfsec{border-style:dashed}.crumb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:14px;color:var(--muted)}.crumb .lnk{font-weight:800;min-height:32px}
 body[data-secseen="1"] #secMv{display:none}
@@ -3488,7 +3489,7 @@ const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = s
 const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats()}, SUBD = new Set();
 const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset.view === "more" && st.sub === k) SUBR[k](); else SUBD.add(k); });
 const setSub = s => { st.sub = s; document.body.dataset.sub = s; if (s === "secrets") { setTimeout(lzRun, 0); if (!st.secSeen) { st.secSeen = 1; save(); } } document.body.dataset.secseen = st.secSeen ? 1 : ""; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
-const setView = v => { document.body.dataset.view = v; lzRun(); if (v !== "map") mapHiX(); if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); /* REVIEW-3 #8 (Emma, 6 Dec 2026: option A): Your look has its own bottom tab; Secrets lives in Collect (its page and address stay) */
+const setView = v => { document.body.dataset.view = v; lzRun(); setTimeout(() => nlinkOpen($("#v-" + v)), 0); if (v !== "map") mapHiX(); if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); /* REVIEW-3 #8 (Emma, 6 Dec 2026: option A): Your look has its own bottom tab; Secrets lives in Collect (its page and address stay) */
   const act = v === "more" && st.sub === "looks" ? "looks" : v === "more" && st.sub === "secrets" ? "collect" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = ["secrets", "home", "looks"].includes(st.sub); };
 let mapFrom = null;
 const NAVL = {now:"Now", missions:"Missions", res:"results"};
@@ -3641,8 +3642,31 @@ const jumpTo = id => {
   else if (/^[wd]\d+$/.test(id)) { view = "collect"; ch = st.ch; cat = id[0] === "w" ? "wdb" : "vdb"; dbSort = "class"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); }
   else { view = "collect"; const c = COLN[id]; ch = c ? (c[5] || Math.max(c[4], st.ch)) : st.ch; cat = "all"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "all")); }
   st.fch = ch; openSet.add(id); save(); renderFiltered(); go(view, true);
-  setTimeout(() => { const el = [...document.querySelectorAll(`.view.on .it[data-mid="${id}"]`)][0]; if (el) { el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60);
+  setTimeout(() => { nlinkOpen($(".view.on")); const el = [...document.querySelectorAll(`.view.on .it[data-mid="${id}"]`)][0]; if (el) { el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60);
 };
+/* REVIEW-3 #1 (6 Dec 2026): shop, salon, place and story-mission names in a card's text open that place or mission. The name index is built once;
+   a card's text is linked the first time it opens (text only, never inside links, buttons or headings; whole names, case as written;
+   the first mention of each name; never a link to the card itself). Chain names (several shops of one name) open the map search for them. */
+let NIX = null;
+const nameIx = () => { if (NIX) return NIX; const m = new Map(), add = (n, a) => { n = String(n || "").trim(); if (n.length < 5 || !/[A-Z]/.test(n) || m.has(n)) return; m.set(n, a); };
+  const byName = {}; [SHOPS, MODS, PNS, STY].forEach(L => L.forEach(x => (byName[x[1]] = byName[x[1]] || []).push(x[0])));
+  Object.keys(byName).forEach(n => add(n, byName[n].length > 1 ? {mq:n} : {mpin:byName[n][0]})); add("Ammu-Nation", {mq:"Ammu-Nation"}); add("Pay 'n' Spray", {mq:"Pay 'n' Spray"});
+  if (typeof SALM !== "undefined") SALM.forEach(x => add(x[0], {mpin:x[1]}));
+  ALL.forEach(x => { if (x.t === "m" && /\s/.test(x.n)) add(x.n, {jump:x.id}); });
+  GPL.forEach((p, k) => { if (/\s/.test(p[0]) || p[0].length >= 8) add(p[0], {mplc:k}); });
+  /* other spellings in card text (content lane, optional NAMEAL in data: {"Starlet Motel": "The Starlet Motel" or an item id}) */
+  if (typeof NAMEAL !== "undefined") Object.keys(NAMEAL).forEach(n => { const t = NAMEAL[n], a = m.get(t) || (mapAll("all").some(i => i.id === t) ? {mpin:t} : ALL.some(x => x.id === t) ? {jump:t} : null); if (a) add(n, a); });
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  NIX = {m, re:new RegExp("(?<![\\w'’-])(" + [...m.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\w’-])", "g")}; return NIX; };
+const nlinkify = el => { if (!el || el.dataset.nl) return 0; el.dataset.nl = 1; const ix = nameIx(), it = el.closest(".it"), self = it ? it.dataset.mid : "", used = new Set(); let n = 0;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode:t => t.parentElement.closest("a,button,h3,h4,summary,label,textarea,.nlk,.hd") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}), nodes = [];
+  while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(t => { const tx = t.nodeValue; ix.re.lastIndex = 0; let mm, last = 0; const frag = document.createDocumentFragment();
+    while ((mm = ix.re.exec(tx))) { const nm = mm[1], a = ix.m.get(nm); if (used.has(nm) || !a || Object.values(a)[0] === self || (a.mplc !== undefined && String(a.mplc) === self)) continue; used.add(nm);
+      frag.append(tx.slice(last, mm.index)); const b = document.createElement("button"); b.type = "button"; b.className = "nlk"; const k = Object.keys(a)[0]; b.dataset[k] = a[k]; b.textContent = nm; b.setAttribute("aria-label", (k === "jump" ? "Open the mission " : "On the map: ") + nm); frag.append(b); last = mm.index + nm.length; n++; }
+    if (last) { frag.append(tx.slice(last)); t.replaceWith(frag); } });
+  return n; };
+const nlinkOpen = root => (root || document).querySelectorAll(".it.open > .bdy:not([data-nl])").forEach(nlinkify);
 const makeCode = () => "LFG1." + btoa(unescape(encodeURIComponent(JSON.stringify(st))));
 /* REVIEW-2 items 5 and 6 (Emma, 5 Dec 20:59): a backup FILE with the save and her own photos; restoring keeps a copy first and only ADDS photos (never deletes) */
 const b64 = blob => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => res(""); r.readAsDataURL(blob); });
@@ -3704,7 +3728,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-lbx]") || e.target.id === "lightbox") { $("#lightbox").hidden = true; return; }
   if (e.target.id === "phClr") { const b = e.target; if (b.dataset.sure) { phClear(); b.textContent = "Delete all my photos"; delete b.dataset.sure; toast("Photos deleted"); } else { b.dataset.sure = 1; b.textContent = "Tap again: this deletes every photo"; } return; }
   const tg = e.target.closest(".tg");
-  if (tg) { const it = tg.closest(".it"); const id = it.dataset.mid; const op = !it.classList.contains("open"); it.classList.toggle("open", op); tg.setAttribute("aria-expanded", op); if (!it.closest("#v-res")) { if (op) openSet.add(id); else openSet.delete(id); $$(`.it[data-mid="${id}"]`).forEach(x => { if (x !== it && !x.closest("#v-res")) x.classList.toggle("open", op); }); } return; }
+  if (tg) { const it = tg.closest(".it"); const id = it.dataset.mid; const op = !it.classList.contains("open"); it.classList.toggle("open", op); tg.setAttribute("aria-expanded", op); if (op) nlinkify(it.querySelector(":scope > .bdy")); if (!it.closest("#v-res")) { if (op) openSet.add(id); else openSet.delete(id); $$(`.it[data-mid="${id}"]`).forEach(x => { if (x !== it && !x.closest("#v-res")) x.classList.toggle("open", op); }); } return; }
   const lk = e.target.closest("[data-lk]");
   if (lk) { st.look = st.look || {}; st.look[lk.dataset.lk] = lk.dataset.lv; st.lookTouched = 1; save(); applyLook(); return; }
   if (e.target.closest("#lookReset")) { st.look = {}; st.lookTouched = 1; save(); applyLook(); return; }
