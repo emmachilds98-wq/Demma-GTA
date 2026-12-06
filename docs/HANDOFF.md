@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 20:30 UTC: basketball hoops and 1010 murals layers (lane 3, breadth first)
+- `LAYERS.bh` Basketball hoops: all 100 Open GTA 6 Map hoops (kind hobby, dashed), for the Basketball Rookie/Tour/Pro challenges. `LAYERS.mu` 1010 murals: the five murals (Ch 3, linked to `c8`); GTAVIMap has the same five within ~10 m (not independent).
+- Remaining leads: Open GTA 6 Map's ~8 unmapped treasure spots (mostly doubloons), the "IN-APP?" easter eggs with no pin (name-match list from 6 Dec 18:55), per-point chapters for `mb`/`vp`, the 74 rings (recheck Field Guide). Services (bus stops, bars, cafés, fuel, police, fire, hospitals) still wait on Emma.
+- Checks: check_accuracy 0 at Ch 2, smoke 0, regress 181/181 at 360, 420, 1280.
+
 ### 6 Dec 2026, 20:05 UTC: random event spots layer (lane 3, breadth first)
 - `LAYERS.re` Random event spots (kind encounter): GTAVIMap's 86 random-event spots that are >50 m from anything we have, dashed, "unconfirmed, chapter not known". 71 link to their card by clear name match (`r103 r126 r62 r12 r26 e19 e1 e50 r94 e38 r64 r33 r58 r127 r53 e44`) and carry that card's chapter in the label. Unlinked: Informal Target Practice, Bud the Alien Hunter, Drive-By Shooting, Haunted Road, Gang Execution, Roadside Arrest, Street Ambush (no matching card: leads for lane 2).
 - theihtishaam guide spots (50: bank jobs, vaults, audio shops, loans) checked: every one is already near an app pin (`bk` and shops, 90–170 m apart at that repo's ~40 m median error), so nothing new. Its 82 mission starts would go in `MSPOT` (index.html, lane 1): a lead for missions that still fall back to `MBASE`.
