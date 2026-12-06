@@ -37,7 +37,7 @@ const srv = http.createServer((q, r) => {
   const wait = (ms = 250) => p.waitForTimeout(ms);
   const closeW = () => p.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } });
   const state = () => p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")));
-  const badge = () => p.evaluate(() => { const b = document.querySelector('#mapF [data-mf="open"]'); return { on: b.classList.contains("on"), n: +((b.querySelector(".b") || {}).textContent || 0) }; });
+  const badge = () => p.evaluate(() => { const b = document.querySelector('#mapIx [data-mf="open"]') || document.querySelector('#mapF [data-mf="open"]'); return { on: b.classList.contains("on"), n: +((b.querySelector(".b") || {}).textContent || 0) }; });
   const mf = async k => { await p.evaluate(k => { const e = document.querySelector(`#mapFS [data-mf="${k}"]`) || document.querySelector(`[data-mf="${k}"]`); e.click(); }, k); await wait(150); };
   const pins = () => p.evaluate(() => +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0]);
 
@@ -294,12 +294,33 @@ const srv = http.createServer((q, r) => {
     await p.click('#tabs [data-v="more"]'); await wait(400); t(await p.evaluate(() => location.hash === "#more"), "More tab from Your look goes to More");
     t(await p.evaluate(() => getComputedStyle(document.querySelector("#secMv")).display === "none"), "Collect's 'Secrets moved' note goes once Secrets has been opened");
     await p.evaluate(() => { location.hash = "q=" + encodeURIComponent("ufo"); }); await wait(500); t(await p.evaluate(() => /Secrets \(in Collect\)/.test(document.querySelector("#resList").innerText)), "search labels secrets as in Collect"); }
+  // REVIEW-3 batch 2 (Emma, 6 Dec 2026: "optimise all map buttons on the game's map scheme", keep clear-all and Hide spoilers)
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(900); await closeW();
+    const top = await p.evaluate(() => { const q = document.querySelector("#mapQ").getBoundingClientRect(), f = [...document.querySelectorAll("#mapF button")], fb = f[0] && f[0].getBoundingClientRect(), t = document.querySelector("#mapT button");
+      return { f: f.map(b => b.dataset.mf).join(","), row: !!fb && fb.top >= q.top - 2 && fb.bottom <= q.bottom + 2, first: t && t.dataset.mf, story: !!document.querySelector('#mapT [data-mf="story"]') && /Next mission/.test(document.querySelector('#mapT [data-mf="story"]').textContent) }; });
+    t(top.f === "open" && top.row, "map top: one Filters button, on the search row", JSON.stringify(top));
+    t(top.first === "alloff" && top.story, "map top: Clear all pins leads the chip row; My next mission is labelled", JSON.stringify(top));
+    await p.evaluate(() => document.querySelector('#mapT [data-mf="alloff"]').click()); await wait(300);
+    t(await pins() === 0 && await p.evaluate(() => !!document.querySelector('#mapT [data-mf="allon"]')), "Clear all pins hides every pin and offers Show all pins");
+    await p.evaluate(() => document.querySelector('#mapT [data-mf="allon"]').click()); await wait(300); t(await pins() > 100, "Show all pins brings them back");
+    await mf("open"); t(await p.evaluate(() => !!document.querySelector('#mapFS [data-mf="nsp"]') || /Hide spoilers/i.test(document.querySelector("#mapFS").innerText)), "Filters still holds Hide spoilers"); await mf("reset"); await mf("close");
+    const rail = await p.evaluate(() => { const r = document.querySelector("#mapIx"), w = document.querySelector(".lfwrap").getBoundingClientRect(), l = r.lastElementChild.getBoundingClientRect(), fs = document.querySelector(".mfull").getBoundingClientRect(); return { fits: l.bottom <= w.bottom + 1, clear: l.right <= fs.left || l.bottom <= fs.top }; });
+    t(rail.fits && rail.clear, "index column: the last tab is on the map and clear of Full screen", JSON.stringify(rail));
+    await p.evaluate(() => document.querySelector("#mapIx button").click()); await wait(300);
+    t(await p.evaluate(() => { const x = document.querySelector("#pinSheet .ixt"); return !!x && x.scrollWidth <= x.clientWidth + 1 && [...x.children].every(b => b.getBoundingClientRect().right <= x.getBoundingClientRect().right + 1); }), "index panel: every tab visible, none hidden off the edge");
+    await p.evaluate(() => document.querySelector("[data-pclose]").click()); await wait(200);
+    // #5: the list under the map is one list grouped like the tabs, nearest first, 5 a group with Show more
+    const iv = await p.evaluate(() => [...document.querySelectorAll("#ivList .ivg")].map(g => ({ h: g.querySelector(".ivgh b").textContent, n: +g.querySelector(".ivgh .ct").textContent, rows: g.querySelectorAll(".ivr").length, d: [...g.querySelectorAll(".ivr em")].map(e => { const m = e.textContent.match(/([\d.]+)\s*(k?m)/); return m ? +m[1] * (m[2] === "km" ? 1000 : 1) : 0; }), more: !!g.querySelector("[data-ivm]") })));
+    t(iv.length >= 2 && iv.every(g => g.rows === Math.min(5, g.n) && (g.n <= 5 || g.more)), "under the map: groups by tab, 5 rows each with Show more", JSON.stringify(iv.map(g => g.h + ":" + g.rows + "/" + g.n)));
+    t(iv.every(g => g.d.every((x, i) => !i || x >= g.d[i - 1])), "under the map: nearest first in each group");
+    const big = iv.find(g => g.more); if (big) { await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelector("[data-ivm]").click(), big.h); await wait(300);
+      t(await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelectorAll(".ivr").length > 5, big.h), "under the map: Show more opens the group"); } }
   // walkthrough cards (WALK, content lane): parts in order with steps; an "any chapter" side job sits in the chapter it opens in, labelled
   if (await p.evaluate(() => typeof WALK !== "undefined")) {
     const wk = await p.evaluate(() => { const ids = Object.keys(WALK), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });
     for (const id in wk.want) { const g = wk.r[id], w = wk.want[id];
       t(g && g.parts === w.parts && g.steps >= w.parts, `walkthrough ${id}: ${w.parts} parts with their steps`, JSON.stringify(g));
-      if (/^sq0-/.test(id)) t(g && g.panel === "ch-" + w.ch && (w.ch <= 2 || new RegExp("Ch " + w.ch).test(g.bd)), `walkthrough ${id}: listed in Chapter ${w.ch} with its label`, JSON.stringify(g)); } }
+      if (/^sq\d-/.test(id)) t(g && g.panel === "ch-" + w.ch && (w.ch <= 2 || new RegExp("Ch " + w.ch).test(g.bd)), `walkthrough ${id}: listed in Chapter ${w.ch} with its label`, JSON.stringify(g)); } }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

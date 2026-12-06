@@ -80,6 +80,7 @@ Some layer rows say **"Map layer · Ch 1"** while their own text says "chapter n
 - Walkthrough cards from `WALK` (content lane) on side jobs: start, when, bring, parts with steps and their own chapter/who labels, choices, failure, finish, reward, follow-ups, "Not confirmed", folded sources; "any chapter" side jobs sit in the chapter `WALK[id].ch` gives.
 - `regress.js` scenarios for #2, #4, #6, #7, #10 and the walkthroughs.
 - **#8 option A** (Emma, 17:31): Your look is a bottom tab in Secrets' place; Secrets opens under Collect (a "Secrets ›" chip second in Collect's row, a "‹ Collect" crumb on the page, a "Secrets moved" note on Collect until she first opens it, search group "Secrets (in Collect)"). Old `#secrets` links still work. Your look and Secrets hide More's sub-tab row.
+- **Batch 2, game-style map** (#3, #5; Emma, 17:31: optimise all map buttons, keep clear-all and Hide spoilers): Filters is one icon at the end of the map search; the chip row is Clear all pins / Show all pins, My next mission (labelled at every width), Deadlines only, Near here; the index panel's tab row wraps so all ten show; the header says "N pins · N of M layers"; the list under the map is one list grouped by index tab, nearest first, 5 a group with Show more. Side jobs sit in the chapter `WALK[id].ch` gives (Dunk in Ch 2), in the app and in `check_accuracy.js`.
 - Also from Emma's answers: the top bar's shadow is a hairline and the browser strip takes the bar's colour; Pages publishes only the app files (REVIEW-2 #11).
 
 ## Suggested plan (for the next lane 1 thread)
