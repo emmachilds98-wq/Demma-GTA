@@ -87,6 +87,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ### 6 Dec 2026, 19:45 UTC: PRs 36 and 37 merged and live (coordinator/merge thread)
 - Lane 3 PR 36: dashed layers for towable ATMs (121), car meets (6), safes (300) from Open GTA 6 Map; 94 race, drone race, stunt, bridge, meteorite and SCOOP spots from GTAVIMap (via GTA6Help, CC BY; credited by lane 3). Lane 1 PR 37: class chips with counts on Car and Gun stats; compare up to three cars or guns.
+- Lane 3 PR 40 merged after: the last 15 random event spots linked to their cards with chapter labels; checks 0/0, regress 181/181.
 - Then lane 3 PR 38 (random event spots, HANDOFF conflict: both entries kept) and lane 2 PR 39 (r128–r131, r119/r123 fuller; inventory saved). Final: 2,032 items, 6,051 pins.
 - check_accuracy 0 at Ch 2, smoke 0 (5,964 pins), regress 181/181 at 360/420/1280; phone look at the compare table (3 cars), no console errors, no overflow.
 
