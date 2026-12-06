@@ -152,9 +152,13 @@ const srv = http.createServer((q, r) => {
     if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
     if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
   errors.forEach(e => out.push("console error: " + e));
+  // site size (REVIEW-2 #14): GitHub Pages sites are limited to 1 GB; warn past 800 MB so pictures can move out before it bites
+  const du = dir => fs.readdirSync(dir, { withFileTypes: true }).reduce((t, e) => { if ([".git", "node_modules"].includes(e.name)) return t; const f = path.join(dir, e.name); return t + (e.isDirectory() ? du(f) : e.isFile() ? fs.statSync(f).size : 0); }, 0);
+  const siteMB = Math.round(du(root) / 1048576);
+  if (siteMB > 800) out.push(`site is ${siteMB} MB: GitHub Pages stops at 1 GB, move picture packs to a second site (docs/REVIEW-2.md #14)`);
   await b.close(); srv.close();
   const flagged = out.filter(x => !x.includes("(info)"));
   console.log(out.length ? out.join("\n") : "OK");
-  console.log(`\n${d.items.length} items, ${d.gexact.length} exact pins, ${d.gman.length - d.gexact.length} dashed, ${d.grand.length} areas; ${flagged.length} problems at Ch ${CH}.`);
+  console.log(`\n${d.items.length} items, ${d.gexact.length} exact pins, ${d.gman.length - d.gexact.length} dashed, ${d.grand.length} areas, site ${siteMB} MB; ${flagged.length} problems at Ch ${CH}.`);
   process.exit(flagged.length ? 1 : 0);
 });

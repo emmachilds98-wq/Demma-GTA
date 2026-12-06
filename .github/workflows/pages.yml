@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_checks:
+        description: "Emergency only: deploy without running the checks"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,7 +20,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # REVIEW-2 #10 (6 Dec 2026): the same two checks /go-live asks for run here first, so a slip by any thread can't reach Emma's phone.
+  checks:
+    if: ${{ !inputs.skip_checks }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Accuracy (data, inventory, chapters at Ch 2)
+        run: node tools/check_accuracy.js
+      - name: Smoke (every view at 420 px)
+        run: node tools/smoke.js
+
   deploy:
+    needs: checks
+    if: ${{ always() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && inputs.skip_checks)) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

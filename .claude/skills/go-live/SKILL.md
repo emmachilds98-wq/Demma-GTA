@@ -33,7 +33,7 @@ Run it in the background if it may take over two minutes (a deploy took 3½ minu
 | 0 | Live and matching | Tell Emma it's live. |
 | 2 | Not pushed | Push (step 2). |
 | 3 | No deploy run | Re-run with `--dispatch`; if a dispatched run still doesn't show, tell Emma. |
-| 4 | Deploy failed | Open the run (`gh run view <id> --log-failed`), fix, push again. |
+| 4 | Deploy failed | Open the run. If the **checks** job failed (since 6 Dec 2026 the workflow runs `check_accuracy.js` and `smoke.js` before deploying), read its log (`gh api repos/emmachilds98-wq/Demma-GTA/actions/runs/<id>/jobs`), fix what it lists and push again; re-dispatching won't help. If only the **deploy** step failed, dispatch a fresh run (HANDOFF §5). Emergency only: dispatch with `-f inputs[skip_checks]=true` to deploy without checks. |
 | 5 | Live doesn't match | Usually Pages lag: re-run once. If it still differs, say which files. |
 
 ## 4. Tell Emma
