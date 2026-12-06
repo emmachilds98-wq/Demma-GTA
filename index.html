@@ -208,6 +208,9 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .ipg .ipcl button{display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;font:inherit;color:inherit;cursor:pointer;min-height:44px}.ipg .ipcl button:first-child{border-top:0}
 .ipg .ipcl button[aria-current]{background:var(--soft);font-weight:700}.ipg .ipcl em{font-style:normal;color:var(--muted);white-space:nowrap}.ipg .ipcl .got{color:#2e9d5b;font-weight:700}
 .ab.ipgo{margin:0 0 8px}
+#colList.hidefound .it.done{display:none}
+.hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
+.ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
 .welc .kick{display:block;margin-bottom:6px}
 .welc h2{font-size:22px;margin:26px 0 8px}
@@ -2540,11 +2543,16 @@ const cgrp = (dot, title, list, note) => { if (!list.length) return ""; const sp
   const body = split ? CORD.map(k => { const l = list.filter(c => c[1] === k); return l.length ? `<div class="csh"><b>${CPL[k]}</b><span>${l.length}</span></div><div class="gc">${l.map(cCard).join("")}</div>` : ""; }).join("") : `<div class="gc">${list.map(cCard).join("")}</div>`;
   return `<section class="cgrp cg-${dot}"><div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div>${note ? `<p class="cgn">${note}</p>` : ""}${body}</section>`; };
 const grp = (dot, title, list) => list.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${title}</b><span class="ct" data-gids="${list.map(c => c[0]).join(" ")}">${list.length}</span></div><div class="gc">${list.map(cCard).join("")}</div>` : "";
+/* Found ticks on every Collect list, cars and guns included (REVIEW-3 F2): "N of M found" for what's on screen and a Hide found switch (st.colHide).
+   The count uses data-gids, so sync() keeps it right as she ticks; ticked cards hide with .done like done missions. */
+const hfBar = () => { const el = $("#colList"), ids = [...new Set([...el.querySelectorAll(".it input[data-id]")].map(i => i.dataset.id))]; el.classList.toggle("hidefound", !!st.colHide);
+  if (!ids.length) return; const d = ids.filter(i => st.done[i]).length;
+  el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button></div>`); };
 const renderCollect = () => { LZ.delete("collect");
   colSync();
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }
   if (cat === "cb") { $("#colList").innerHTML = renderCB(); return; }
-  if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); return; }
+  if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); hfBar(); return; }
   const f = F();
   const okCat = c => cat === "all" || (cat === "u" ? c[7] : c[1] === cat);
   const items = COL.filter(okCat);
@@ -2565,7 +2573,7 @@ const renderCollect = () => { LZ.delete("collect");
   if (cat === "g") html = `<p class="note">Shop guns next to their special versions and custom builds: <button class="lnk" data-dbsp>Shop vs special</button>.</p><details class="find"><summary>Gun buying guide</summary>${GEAR.map(g => `<p><b>${g[0]}:</b> ${g[1]}</p>`).join("")}</details>` + html;
   if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each holds one car. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
   $("#colList").innerHTML = html || '<p class="empty">Nothing in this group.</p>';
-  cOpt = {};
+  hfBar(); cOpt = {};
 };
 const renderMoney = () => {
   const f = F();
@@ -2683,7 +2691,7 @@ const renderDB = k => {
   if (isW && ds === "sp") return html.slice(0, html.indexOf('<p class="note">')) + wvCompare(L);
   if (!isW && (ds === "cheap" || ds === "sell")) { const vi = x => VINFO[x[0]] || [], L2 = L.filter(x => ds === "cheap" ? vi(x)[0] : vi(x)[1] && vi(x)[2] === "n"); html += `<p class="note">${ds === "cheap" ? "Cheapest to register first. Prices are what guides saw; the scan in the WAiNK app shows the real one." : "Cars with no tracker only, best price first: Moses only takes those (his garage is on the map: Fences, Moses)."}</p><div class="gc">${L2.sort((a, b) => ds === "cheap" ? vi(a)[0] - vi(b)[0] : vi(b)[1] - vi(a)[1]).map(card).join("")}</div>`; }
   else if (si) html += `<div class="gc">${L.filter(x => x[si]).sort((a, b) => b[si] - a[si]).map(card).join("")}</div>`;
-  else C.forEach(c => { const l = L.filter(x => x[2] === c[0]); if (l.length) html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(card).join("")}</div>`; });
+  else C.forEach(c => { const l = L.filter(x => x[2] === c[0]); if (l.length) html += `<div class="gh"><i class="dot t"></i><b>${c[1]}</b><span class="ct" data-gids="${l.map(x => x[0]).join(" ")}">${l.length}</span></div><div class="gc">${l.map(card).join("")}</div>`; });
   return html;
 };
 
@@ -3883,6 +3891,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#brandBtn")) { if (st.wNeed) { welcome(); return; } go("now", true); window.scrollTo(0, 0); return; }
   if (e.target.closest("#appUpd")) { appUpdate(); return; }
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
+  if (e.target.closest("[data-colhide]")) { st.colHide = !st.colHide; save(); renderCollect(); sync(); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkFile,#bkLater,#rsAsk,#rsYes,#rsNo");
   if (!b || b === document.body || b === document.documentElement) return;
