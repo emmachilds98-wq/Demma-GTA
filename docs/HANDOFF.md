@@ -82,6 +82,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ### 6 Dec 2026, 20:30 UTC: basketball hoops and 1010 murals layers (lane 3, breadth first)
 - `LAYERS.bh` Basketball hoops: all 100 Open GTA 6 Map hoops (kind hobby, dashed), for the Basketball Rookie/Tour/Pro challenges. `LAYERS.mu` 1010 murals: the five murals (Ch 3, linked to `c8`); GTAVIMap has the same five within ~10 m (not independent).
+- 40 secrets/encounters that had no pin now sit on the Open GTA 6 Map spot of the same name where it fits our where-text (`GMAN`, dashed 40/60 m, rows in PIN-CHECKS); `e52`, `e89`, `r92` exact (Field Guide within 12 m). Left unpinned on purpose: roaming or "any" events (`r44`, `r93`, `e104`), and names whose fan-map spot contradicts our text (`e94`, `r39`, `r98`, `r99`, `r120`, `r80`): candidates for CONFLICTS.
 - Remaining leads: Open GTA 6 Map's ~8 unmapped treasure spots (mostly doubloons), the "IN-APP?" easter eggs with no pin (name-match list from 6 Dec 18:55), per-point chapters for `mb`/`vp`, the 74 rings (recheck Field Guide). Services (bus stops, bars, cafés, fuel, police, fire, hospitals) still wait on Emma.
 - Checks: check_accuracy 0 at Ch 2, smoke 0, regress 181/181 at 360, 420, 1280.
 

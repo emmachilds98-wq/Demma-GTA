@@ -2080,5 +2080,23 @@
   "how": "twosrc",
   "err_m": 8,
   "date": "2026-12-06"
+ },
+ "e52": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Find Dexter's kill kit\" pin (facts only) agree within 7 m",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-06"
+ },
+ "e89": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"Drink from the Fountain of Youth\" pin (facts only) agree within 4 m",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-06"
+ },
+ "r92": {
+  "src": "Open GTA 6 Map spot (CC BY 4.0) and the GTA VI Field Guide map's \"The Wonder Whale\" pin (facts only) agree within 12 m",
+  "how": "twosrc",
+  "err_m": 12,
+  "date": "2026-12-06"
  }
 }
