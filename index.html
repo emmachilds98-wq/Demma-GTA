@@ -2721,7 +2721,7 @@ const ipHtml = id => {
   const isW = id[0] === "w", L = isW ? WDB.filter(w => w[0] !== "w46" || st.ch >= 2) : VDB, x = L.find(r => r[0] === id); if (!x) return "";
   const cl = ((isW ? WCLS : VCLS).find(c => c[0] === x[2]) || [0, x[3]])[1], same = L.filter(r => r[2] === x[2]), vi = (!isW && typeof VINFO !== "undefined" && VINFO[id]) || [];
   const money = n => "$" + n.toLocaleString("en-GB");
-  const facts = isW ? ipRow("Type", x[3]) + ipRow("Price", x[9]) + ipRow("Magazine", x[8] ? x[8] + " rounds" : "") + ipRow("Firing", x[11]) + ipRow("Special versions", wvOf(id).length || "")
+  const facts = isW ? ipRow("Type", x[3]) + ipRow("Price", x[9]) + ipRow("Magazine", x[8] ? x[8] + " rounds" : "") + ipRow("Calibre", typeof WCAL !== "undefined" && WCAL[id] || "") + ipRow("Firing", x[11]) + ipRow("Special versions", wvOf(id).length || "")
     : ipRow("Class", x[3]) + ipRow("Register to keep", vi[0] ? money(vi[0]) : "") + ipRow("Moses pays", vi[1] && vi[2] === "n" ? "about " + money(vi[1]) : "") + ipRow("Tracker", {n:"None", s:"Standard", a:"Advanced"}[vi[2]] || "") + ipRow("Mod specialist", vi[3] || "");
   const bars = isW ? ipBar("Damage", same, 4, x) + ipBar("Accuracy", same, 5, x) + ipBar("Handling", same, 6, x) + ipBar("Range", same, 7, x)
     : ipBar("Speed", same, 4, x) + ipBar("Acceleration", same, 5, x) + ipBar("Road handling", same, 6, x) + ipBar("Off-road", same, 7, x) + ipBar("Strength", same, 8, x);
