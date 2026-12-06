@@ -6,13 +6,13 @@ Chapter by category: what the app holds (rows; **thin** = no steps or a one-line
 | Category | Ch 1 | Ch 2 | Ch 3 | Ch 4 | Ch 5 | Source lists diffed | Next |
 |---|---|---|---|---|---|---|---|
 | Main and optional missions (`M`) | 31 (30 name only) | 27 | 38 | 40 (1 thin) | 10 | GTA 6 Wiki ~150 names (5 Dec); GTABase Strangers & Freaks; four missables lists (Ch 2–3) | Ch 1 objectives and tips (spoiler-light, short); Ch 4–5 missables list diff |
-| Side jobs (`SIDE`) | 3 (1 thin) | 5 (2 thin) | 8 (6 thin) | 1 (thin) | — (5 any-chapter, 4 thin) | Strangers & Freaks lists; GTA Boom side-missions hub (6 Dec) | `WALK` cards: done `sq1-0` Kirk, `sq2-1` Moses, `sq0-2` Dodos Rising (6 Dec); next `sq2-0` Alvan, `sq0-1` Freddie, `sq3-*`, `sq4-0` |
+| Side jobs (`SIDE`) | 3 | 5 (1 thin) | 8 (1 thin) | 1 | — (5 any-chapter, 2 thin) | Strangers & Freaks lists; GTA Boom side-missions hub (6 Dec); walkthrough guides per chain (6 Dec) | `WALK` done: `sq1-0`, `sq2-1`, `sq0-1`, `sq0-2`, `sq3-0`, `sq3-2`, `sq3-4`, `sq3-5`, `sq3-7`, `sq4-0` |
 | Encounters (`ENC`) | 42 (9 thin) | 46 (18 thin) | 37 (12 thin) | 1 | — | gtascoop, gtatown, openleonida, GTABase copy (gtaforever 538), Dexerto A–N, gta6guides.cc, neoncoast, gta6gps 144, Reddit (5–6 Dec); scene-only pass, Open GTA 6 Map 92 new leads (6 Dec) | Steps for thin rows only; Dexerto N–Z if it ever serves; scene-only leads with no place (below) |
 | Secrets (`SECRETS`) | 59 (14 thin) | 44 (10 thin) | 9 (1 thin) | — | — | vicecitydb easter eggs 90 (5 Dec); Reddit weirdest-thing (6 Dec) | GTA VI Field Guide's 130 discoveries, name by name (GAPS lead list) |
 | Finds (`COL`) | 76 | 77 | 41 | 9 | 3 | Field Guide find names, Open GTA 6 Map types, 50 vehicles, watches, arcades, socks, magazines (5–6 Dec) | Second sources for "(one guide)" car prices |
 | Activities (`ACT`) | 8 (1 thin) | 15 (4 thin) | 2 | — | — | GTA 6 Wiki mechanics (5 Dec) | Ch 3+ activities (Vice City venues) |
 | Shops and services | region-based (`SHOP_CH`) | | | | | Open GTA 6 Map types, Field Guide dots (5 Dec) | Services Emma hasn't asked for stay out (HANDOFF §4) |
-| Walkthrough completion (`WALK`) | 1 | 1 | 1 | 0 | 0 | Checklist: start, timing, gear, ordered steps, choices, fail/recover, done, reward, follow-up, unconfirmed, sources | One side job chain per batch, Ch 2 first |
+| Walkthrough completion (`WALK`) | 2 | 2 | 5 | 1 | 0 | Checklist: start, timing, gear, ordered steps, choices, fail/recover, done, reward, follow-up, unconfirmed, sources | Every thin `SIDE` chain now has a card; next: cards for `sq2-0` Alvan, `sq2-2` Bret, `sq2-3` Wyman, `sq1-1` Kenton, `sq1-2` Cal from their existing text, then story-mission tips Ch 1 |
 
 So the next sweep doesn't redo them. Before adding a row, grep `data/secrets.js`, `finds.js`, `missions.js` and `weapons.js` by place and reward, not only by name (see HANDOFF Log, duplicate audit).
 
@@ -95,3 +95,13 @@ Source: the map lane's list `/mnt/project-files/map-audit/ogm-new-leads-2026-12-
 - **matched (Washington Beach den added)**: Dog's Hidden Den (ee179 → `r50`).
 - **matched (variant added)**: Flirty Breathalyzer Test (re734 → `r94`).
 - Pins: none added here (encounters stay region areas; the map lane can place `e105`–`e117` from the coordinates in the list).
+
+## Side-job walkthroughs, batch 4, lane 2 (6 Dec, 19:10 UTC)
+`WALK` cards for `sq3-0` Andy (GTA VI Field Guide, completegta6 citing PowerPyx and GTABase, Lootmapped, Game8, sixstash, KeenGamer), `sq0-1` Freddie (Field Guide, heistatlas citing VGC and PowerPyx, KeenGamer, Beebom, Screen Rant, cheatpad) and `sq3-7` Dunk's Robbery Tips (GTA Boom, gta6bugs citing HowToVideoGame and GamerHour, theclick, gta6ops, GTABase, GameTrek); their `SIDE` summaries and secret `e13` rewritten.
+- **Corrected**: Andy started "when you buy the Bellville house" (no: Andy calls Lucia after Mami Knows Best and Car Service); `e13` said a bulldozer lifts a trailer (guides: a loader pushes a container to a tunnel; the water tower is the second way in); Dunk's tips said "one source" (now six).
+- **Chapter**: Dunk's Robbery Tips opens in Chapter 2 after Slam Dunk (three guides; gta6bugs says 3). The row sits in `SIDE[3]`, so lane 1 should label it from `WALK["sq3-7"].ch` = 2. Moving the row would change its id `sq3-7`, so it stays put.
+- **Unresolved** (CONFLICTS): Freddie's cash and whether leaving keeps the Dubsta; Dunk's chapter; a fourth Dunk tip at the Starlet Motel Room 08 (gta6ops only); whether `sq0-4` Retrieve the Cellerica Van is Andy's Read the Label ($1,800 in both).
+
+## Side-job walkthroughs, batch 5, lane 2 (6 Dec, 19:40 UTC)
+`WALK` cards for `sq3-2` Randy (gta-zone citing GTABase and PowerPyx, KeenGamer, VGC, game-checklists, GTABase, a full-chain video), `sq3-4` Yasmani (Output Lag, heistatlas, gta6wikidb, gta.guide, PadCodes, gta6walk), `sq3-5` Billy (Field Guide, gtascoop, heistatlas, gta6heists, Game8, howtovideogame, gta6walk, GTABase), `sq4-0` Pilot Pete (gta.guide, Game8, gta6heists, thegta6map citing PowerPyx, PadCodes); `SIDE` summaries for Billy and Pete refreshed. Matched: Randy's Tempesta tow-truck row `r41`, hangar code 3718 (`CODES`), Credit Check's Dye Pack Jammer, Mega Mart ATM. Unresolved, in each card's `u`: Randy's car count (15 vs 22), the van tip's Chapter 4 condition, The Impaler's chapter (3 vs 4), where Pete's first two runs start, Gold Blammer pay. No new CONFLICTS rows (all are gaps, not clashes with app text).
+
