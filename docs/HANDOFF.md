@@ -43,7 +43,7 @@ If lane 2 needs a new kind of display (a new layer field, a per-point link, a ne
 - **REVIEW-2 item 11**: publish only the app files to Pages, not the notes (yes/no).
 - **REVIEW-2 item 12**: a weekly "new leads" job (yes/no).
 - Optional extra map layers lane 2 found (bus stops, EV chargers, street food): only if she wants them.
-- **REVIEW-3 questions** (6 Dec, `docs/REVIEW-3.md` end): 1 stop counting "easiest now, comes back later" finds as deadlines; 2 Your look as its own bottom tab (Secrets into Collect) or a shorter way in; 3 move Show all / Clear all / Filters into the map's side column; 4 which batch first. Asked in the review thread on 6 Dec; record her answers here.
+- **REVIEW-3 questions** (6 Dec, `docs/REVIEW-3.md` end): 1 stop counting "easiest now, comes back later" finds as deadlines; 2 Your look as its own bottom tab (Secrets into Collect) or a shorter way in; 3 move Show all / Clear all / Filters into the map's side column; 4 which batch first. Asked in the review thread on 6 Dec; record her answers here. **Answered 6 Dec 16:30: Q4 = batch 1 "Clearer cards and pins" first.** Q1–3 still open.
 
 **Lane 1 (UX and data safety)**
 0. **REVIEW-3 upgrade** (6 Dec, `docs/REVIEW-3.md`, plan at its end): start after the chapter-labels thread for open-world finds has merged and Emma has answered the REVIEW-3 questions. Batch 1 clear cards (items 2, 4, 6, 10: one shared badges/actions helper), batch 2 game-style map (3, 5, then item 4 below on the new controls), batch 3 place and mission names in text become links (1; lane 2 does aliases and item 9), batch 4 HOME-PLAN with REVIEW-3 item 8 and the desktop layout. A `regress` scenario per item. Item 7 (search starts at the top) is live.
