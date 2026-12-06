@@ -78,6 +78,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 6 Dec 2026, 01:00 UTC: vehicles live, new-finds sweep (lanes 1+2, one thread)
+- Emma (00:22): finish the previous team's update (50 vehicles; socks, changing clothes and three walkthroughs were already live) and carry on the sweep for newly found encounters and side missions. Vehicles merged from `claude/project-thread-lllpja` with the card fixes (entry below) and live at 2fe1fd7.
+- Sweep: `r80` Swamp Witch, `r81` Hammer Lady, `r82` Wendy and Ronny added; `r40` ghost (Lummox spots, haunted car), Scarlet Sun (second reading, two sources) and Dr. Merle (second poster, one player) updated; search aliases for all four. Detail in `docs/SWEEP-SEEN.md`. No pins: the three new rows sit in their region until a map gives a spot (Dexerto's Swamp Witch pin and GTA Boom's Wendy map are the next leads).
+- Next: §4 lane 2 items 3–5, the remaining GTA Boom/Dexerto pages for spots, Ch 4–5 sweep.
+
 - 6 Dec 2026 (lane 2): VDB d185–d234: 27 boats, 16 planes and helicopters (new class `air`, "Planes and helicopters") and 7 bicycles, from Rock Paper Shotgun's full list checked against gta6info, Vice Legend, DamnModz and Open GTA 6 Map; where-to-find spots in VSPOT. Cards (6 Dec, 00:45 UTC): `vNoMod` hides the builder button for boats, `air` and bicycles, the Car builder list leaves out `air` and bicycles, a plane silhouette `SIL.air`, and cards without VINFO now show VSPOT as "Where to find one". Checks: accuracy 0 at Ch 2, smoke 0, regress 83/83 at 360/420/1280.
 ### 6 Dec 2026, 00:20 UTC: socks and changing clothes (lane 2)
 - Emma (23:58): "I want to know if I can change socks and where to get more ... all other clothes variations and where to find them". New Collect rows `s17` Clothes shops: what each brand sells (cutscenewire from the map cards, gtavl, Polygon, Game8), `s15` Socks (two Plain Sports Socks pairs in the Footwear slot, owned from Ch 1; GTA 6 Fits, Game8, thebestmods) and `s16` Changing clothes (where to change, the five slots, buying, shop types; bo3, Polygon, gtadb.io, theclick, bloxodes), with search aliases. Next: the clothing-category audit and missing cars and guns.
