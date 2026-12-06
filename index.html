@@ -2353,8 +2353,9 @@ const waitCal = w => w ? `<div class="cal w"><b>${WAIT_HEAD[w.k]}</b><p>${w.t}</
 const idOfName = n => { if (!n) return ""; if (/^(sq|e|v|g|c|m)\d/.test(n) && !ALL.some(m => m.n === n)) return n; const m = ALL.find(x => x.n === n); return m ? m.id : ""; };
 const waitKeyId = k => /^(sq|e)\d/.test(k) ? k : idOfName(k);
 const mCard = m => { const lk = missionLinks(m.id); const wk = wkStrip(WKM[m.n], m.ch, m.id, 1); const has = m.o||m.pk||m.tip||m.get||m.hs||lk||wk||CHOICES[m.n]; const gc = grabCount(m.id); return `<div class="it ms${isOpen(m.id) ? " open" : ""}" data-mid="${m.id}">${head(m.id, `<span class="no">${mNo(m)}</span>` + m.n, (gc ? `<span class="bd r">${gc} to grab</span>` : "") + badges(m) + (CHOICES[m.n] && !m.pk ? '<span class="bd ch">Choice</span>' : "") + waitBd(waitOf(m.id, m.n)), has || waitOf(m.id, m.n))}${has || waitOf(m.id, m.n) ? `<div class="bdy">${m.hs ? `<p><span class="hs">How to start:</span> ${m.hs}</p>` : ""}${m.o ? `<p>${m.o}</p>` : ""}${m.pk ? `<div class="pk">Pick: ${m.pk}</div>` : ""}${choiceBox(m.n)}${m.tip ? `<p><span class="lab tp">Tip:</span> ${m.tip}</p>` : ""}${lk}${m.get ? `<p><span class="lab gt">You get:</span> ${m.get}</p>` : ""}${waitCal(waitOf(m.id, m.n))}${wk}${acts(m.id, m.n, 0, [["GTA 6 Wiki", wkUrl(WKM[m.n], m.ch, m.id)], ["Video walkthrough", vidUrl(m.n, " walkthrough")]])}</div>` : ""}</div>`; };
-/* "Any chapter" side quests (SIDE[0]) open in the chapter the walkthrough data gives (WALK[id].ch, content lane, 6 Dec 2026), else Ch 2 */
-const sqCh = id => { const m = /^sq(\d)-/.exec(id), k = m ? +m[1] : 0; return k || (typeof WALK !== "undefined" && WALK[id] && WALK[id].ch) || 2; };
+/* A side job sits in the chapter its walkthrough gives (WALK[id].ch, content lane, 6 Dec 2026), else its SIDE bucket; "any chapter" ones (SIDE[0]) default to Ch 2 */
+const sqCh = id => { const w = typeof WALK !== "undefined" && WALK[id] && WALK[id].ch; if (w) return w; const m = /^sq(\d)-/.exec(id), k = m ? +m[1] : 0; return k || 2; };
+const sidesIn = ch => Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => [+k, i, s])).filter(x => sqCh("sq" + x[0] + "-" + x[1]) === ch);
 /* Walkthrough cards (WALK in data/missions.js, content lane, 6 Dec 2026): start to finish in play order. Every part keeps its own
    chapter and who-to-play label; disputed or single-source details show under "Not confirmed"; sources fold away at the end. */
 const walkHtml = id => { const w = typeof WALK !== "undefined" && WALK[id]; if (!w) return "";
@@ -2386,7 +2387,7 @@ const cCard = c => `<div class="it ms co${isOpen(c[0]) ? " open" : ""}" data-mid
 const endIdx = k => ALL.findIndex(m => m.ch === k && m.n === ENDS[k].m);
 const leftIn = k => {
   const items = COL.filter(c => !st.done[c[0]] && dlOf(c) === k).length;
-  const opt = ALL.filter(m => m.ch === k && m.t !== "m" && !st.done[m.id]).length + (SIDE[k] || []).filter((s, i) => !st.done["sq" + k + "-" + i]).length;
+  const opt = ALL.filter(m => m.ch === k && m.t !== "m" && !st.done[m.id]).length + sidesIn(k).filter(x => !st.done["sq" + x[0] + "-" + x[1]]).length;
   const secs = SECRETS.filter(s => s[2] === k && !st.done[s[0]]).length;
   return {items, opt, secs};
 };
@@ -2453,7 +2454,7 @@ $("#chbar").innerHTML = `<span class="lb">Ch</span><button data-f="all" role="ta
 if ($("#route")) $("#route").innerHTML = STOPS.map(s => `<button class="stn" data-go="ch${s[0]}" aria-label="Chapter ${s[0]}, ${s[1]}"><div class="dot">${s[0]}</div><span>${s[1]}</span></button>`).join("");
 $("#chPanels").innerHTML = [1,2,3,4,5].map(k => {
   const list = ALL.filter(m => m.ch === k);
-  const sides = (SIDE[k] || []).map((s, i) => sideCard(s, k, i)).join("") + SIDE[0].map((s, i) => sqCh("sq0-" + i) === k ? sideCard(s, 0, i) : "").join("");
+  const sides = sidesIn(k).map(x => sideCard(x[2], x[0], x[1])).join("");
   return `<div class="panel" id="ch-${k}">${scene(k)}<div class="prgbar"><i id="pb${k}"></i></div><div class="hdnote" id="hdn${k}"></div><div class="tl">${list.map(m => (ENDS[k] && m.n === ENDS[k].m ? endBanner(k) : "") + mCard(m)).join("")}</div>${sides ? `<div class="gh"><i class="dot t"></i><b>Side quests opening in Chapter ${k}</b></div><div class="tl">${sides}</div>` : ""}</div>`;
 }).join("");
 const CTOOLS = ["wdb", "wb", "vdb", "cb"];
@@ -3442,8 +3443,8 @@ const renderNow = nx => {
   $("#openH").innerHTML = `Also open in Chapter ${ch} <span class="ct">${lf.opt}</span>`;
   $("#dueH").innerHTML = `Grab before ${ENDS[ch] ? ENDS[ch].m : "the end"} <span class="ct">${lf.items}</span>`;
   const open = ALL.filter(m => m.ch === ch && m.t !== "m" && !st.done[m.id]);
-  const sides = (SIDE[ch] || []).map((s, i) => [i, s]).filter(x => !st.done["sq" + ch + "-" + x[0]]);
-  $("#openBox").innerHTML = capList([...open.map(mCard), ...sides.map(x => sideCard(x[1], ch, x[0]))], "open") || '<p class="empty">Nothing else open. Nice.</p>';
+  const sides = sidesIn(ch).filter(x => !st.done["sq" + x[0] + "-" + x[1]]);
+  $("#openBox").innerHTML = capList([...open.map(mCard), ...sides.map(x => sideCard(x[2], x[0], x[1]))], "open") || '<p class="empty">Nothing else open. Nice.</p>';
   const due = COL.filter(c => !st.done[c[0]] && c[4] <= ch && dlOf(c) === ch), easyNow = COL.filter(c => !st.done[c[0]] && c[4] <= ch && easyOf(c) === ch);
   const secNow = SECRETS.filter(s => s[2] === ch && !st.done[s[0]]);
   $("#secNow").innerHTML = capList(secNow.map(secCard), "sec") || '<p class="empty">No new secrets this chapter.</p>';

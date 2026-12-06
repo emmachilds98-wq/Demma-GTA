@@ -20,7 +20,7 @@ const hook = `window.__acc = () => ({
     ...SECRETS.map(s => ["SECRETS", s[0], s[1], s[2]]),
     ...ENC.map(e => ["ENC", e[0], e[1], e[2]]),
     ...ALL.map(m => ["M", m.id, m.n, m.ch]),
-    ...Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => ["SIDE", "sq" + k + "-" + i, s[0], +k])),
+    ...Object.keys(SIDE).flatMap(k => SIDE[k].map((s, i) => ["SIDE", "sq" + k + "-" + i, s[0], (typeof WALK !== "undefined" && WALK["sq" + k + "-" + i] && WALK["sq" + k + "-" + i].ch) || +k])), /* a walkthrough's chapter wins (6 Dec 2026) */
     ...ACT.map(a => ["ACT", a[0], a[2], a[4]]), ...FENCE.map((f, i) => ["FENCE", "f" + (i + 1), "Fence: " + f[0], f[2]]),
     ...WDB.map(w => ["WDB", w[0], w[1], 0]), ...VDB.map(v => ["VDB", v[0], v[1], 0]),
     ...WUNQ.map(v => ["WUNQ", v[0], v[1], v[5]]),
