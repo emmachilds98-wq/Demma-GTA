@@ -127,7 +127,7 @@ const srv = http.createServer((q, r) => {
     return m.includes(ch) ? "ok" : m.some(k => k > CH) ? "ok" : m.length ? "wrong:" + m.join("/") : "none"; };
   const pages = ["landing", "now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "look"];
   for (const pg of pages) {
-    if (pg === "landing") await p.evaluate(() => { location.hash = "now"; document.querySelector("#brandBtn").click(); }); // the home screen (top bar)
+    if (pg === "landing") await p.evaluate(() => { location.hash = "now"; document.querySelector("#nowHB").click(); }); // the "Where you are" sheet (tap the chapter title on Now; the brand button now goes to Now)
     else await p.evaluate(h => { const w = document.querySelector("#welcome"); if (w && !w.hidden) w.querySelector("[data-wclose]").click(); location.hash = h; }, pg);
     await p.waitForTimeout(250);
     let txt = (await p.evaluate(() => document.body.innerText)).toLowerCase();
