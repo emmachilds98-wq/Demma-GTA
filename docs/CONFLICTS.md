@@ -123,3 +123,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 ## Banana robber (`r64`): which store? (open, 5 Dec 2026)
 - Reddit clip via gta6-japan.com: a store in Port Gellhorn. GTABase (via the same page): an Ambrosia produce market. The Daily Checkpoint: a Ma Tucker's.
 - Status: open; probably more than one store. No pin.
+
+## Missing persons trailer body (`e3`): what colour is the trailer? (open, 6 Dec 2026)
+- App's older text (several guides): green trailer behind the north water tower. VGC: pale blue trailer, loose floorboard on the right. Same spot either way.
+- Status: open; the row names both colours.
