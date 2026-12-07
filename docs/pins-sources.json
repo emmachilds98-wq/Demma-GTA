@@ -2098,5 +2098,11 @@
   "how": "twosrc",
   "err_m": 12,
   "date": "2026-12-06"
+ },
+ "v47": {
+  "src": "Open GTA 6 Map spot \"Piccia Dragon Gate Furia\" (0 m) at the Y Hotel valet stand; GTA VI Field Guide \"Y Hotel\" landmark 28 m, gtadb landmark L16 \"Y Vice City\" (the Y Hotel) 67 m: same building",
+  "how": "landmark",
+  "err_m": 28,
+  "date": "2026-12-07"
  }
 }
