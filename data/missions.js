@@ -413,6 +413,14 @@ const CHOICES = {
 };
 /* waits: key = mission name, side quest id or secret id. k: call | pay | later | gate | timed. t: what happens. nx: the thing it unlocks (mission name or id). */
 const WAITS = {
+ "Lab Fees": {"k": "pay", "t": "Brian's rent money turns up later in Jason's mailbox, not on the spot.", "nx": ""},
+ "Clean Up After Donnie": {"k": "pay", "t": "The money arrives later in Jason's mailbox.", "nx": ""},
+ "Dealer's Choice": {"k": "call", "t": "Encrypted Hard Drive shows up a while later: if there's no marker, do another job and check back.", "nx": "Encrypted Hard Drive"},
+ "Ride Or Die": {"k": "call", "t": "Dre'Quan calls for Cooties a couple of in-game days later.", "nx": "Cooties"},
+ "Photo/Shoot": {"k": "later", "t": "Dre'Quan's Gift arrives a few in-game days later.", "nx": "Dre'Quan's Gift"},
+ "Call Valentina Back": {"k": "call", "t": "Calling her brings the next step within minutes; waiting gets the same call after about three real hours (one guide).", "nx": "Sunset"},
+ "sq0-3": {"k": "later", "t": "Scarlet texts a few in-game days after the first reading. Sleep or play on if she hasn't.", "nx": ""},
+ "sq3-0": {"k": "later", "t": "Andy's parts arrive by call or text over time, and Cecilia's van job (Read the Label) can take a while: keep playing as Lucia.", "nx": ""},
  "How Do I Look?":{k:"call",t:"Painkiller Supplier starts with Dunk's call. It's a timed wait, not a bug. Do other jobs meanwhile rather than sleeping; once everything else is done, phone Dunk yourself.",nx:"Painkiller Supplier"},
  "Slam Dunk":{k:"call",t:"Jason calls to start Breakfast Run about half an in-game day later. Your $1,700 cut lands the next day.",nx:"Breakfast Run"},
  "Afternoon Delight":{k:"call",t:"The $10,000 is paid the next day. Checking Out then starts in order: Cal's article, a call to Lucia, then the Starlet Motel marker.",nx:"Checking Out"},
