@@ -34,14 +34,19 @@ const BIG = [
  ["Ch 2","Afternoon Delight","+$10,000"],["Ch 2","Checking Out needs in hand","$15,000"],["Ch 3","Clonin' Keys, Makin' GS","+$21,250 (+$10,000 undamaged)"],["Ch 3","Mall Rats (optional)","+$12,000"],["Ch 3","The Cartel Heist","+$120,000"],["Ch 4","Pay Abe's Fee","-$75,000"],["Ch 4","Eddie Acosta's party (optional)","-$50,000"],["Ch 4","Hey Arnold! payback (if spared)","+$10,000"],["Ch 4","VCIA Takedown","+$250,000"],["Ch 4","Garages (8 to own)","$4,000 to $40,000 each"]
 ];
 const EARN = [
+ [1,"Ch 1","Stick-ups and muggings","low hundreds each","Shop tills: threaten the clerk (Square / X) for the register. Muggings: aim at someone and press Triangle / Y for their valuables. Quick, but hurts your Criminal Profile if anyone gets hurt."],
+ [1,"Ch 1","Kenton's treasure dives","about $1,400 from the early wrecks","After Island Dreams gives you scuba gear. Use the metal detector at the wrecks and sell the finds to Kenton."],
+ [1,"Ch 1","Smugglers' plane crash and boat wrecks","about $1,500–$2,000 in packages","Random events in the Keys and Grassrivers; sell the packages to a fence (one guide)."],
  [2,"Ch 2","Sell cars to Moses","$1,000+ a car","Port Gellhorn garage. Tracker-free cars only. Scan first; steal on the main road, not beside his garage. About 2 minutes between sales."],
  [2,"Ch 2+","Hunting for Bret (Jason)","up to $2,500","Lummox County. A big boar reportedly paid $2,500."],
  [2,"Ch 2+","Gang hideouts (yellow icons)","varies, often high","Start with low-security ones and sell the goods to a fence straight after."],
  [2,"Any time","Ambrosia Raceway derby","$3,800–$6,300 a win","Legal and repeatable. The figure-eight pays about double the oval."],
  [2,"Any time","Intercept other criminals","$1,000–$15,000","Hijack someone else's robbery mid-job. Their heat becomes yours."],
+ [2,"Mid Ch 2","Pawn shops","about $1,000–$12,000","Display cases and the back-room safe. Pawn shops also buy collectible cards, doubloons and meteorites."],
  [3,"Ch 3","Pay 'n' Spray tracked cars","~$4,000 a car","Sells the cars Moses won't take."],
  [3,"Ch 3","Jewellery stores (Yasmani)","$10,000–$25,000","Open the back-room safe too, and hit several fast."],
  [3,"Ch 3","Back-door robberies (Snap Gun)","$6,000–$15,000","Kill alarms and cameras, find the safe code."],
+ [3,"Mid Ch 3","Small banks and payday loans","about $5,000–$45,000","Open after Credit Check. Take the Dye Pack Jammer or the marked bills explode and fences won't take them."],
  [3,"Mid Ch 3","Randy's Wish List supercars","$30,000+ each","Deliver undamaged. More locations arrive in your phone's Reminders."],
  [4,"Ch 4","Pilot Pete air drops (Jason)","$10,000–$20,000 a run","Timed flights."],
  [4,"End of Ch 4","Bank vaults","up to ~$205,000","Follow an armoured van and slip into the vault while the guard carries cash in. Instant 4 stars: escape on a fast bike, then swap vehicles."]
@@ -51,6 +56,7 @@ const RULES = [
  "<b>Pocket cash is at risk</b> if you're busted or killed. Deposit at an ATM after every big job.",
  "<b>Family Savings</b> only counts if moved in from the BuckMe app (Checking Account, then Buck Yourself). It can never be withdrawn.",
  "<b>Loot is worth nothing until sold</b> to a fence that takes that kind of goods, or phone Lucia to sell the bag.",
+ "<b>Shop around for a fence.</b> The map Index, Robberies section, shows which fences take which goods and what they pay: compare before you sell.",
  "<b>Spread jobs around.</b> Repeat crimes raise an area's heat.",
  "<b>Keep it clean.</b> No needless kills keeps your profile on Professional."
 ];

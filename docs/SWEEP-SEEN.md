@@ -331,3 +331,7 @@ Still one source: eat buttons, melee in the boot, landing gear, aim-help names, 
 ## Mechanics batch 11: driving and mod shops (7 Dec 2026, 22:25 UTC, mechanics lane)
 Read: GTABase driving tips, Technerdiness driving physics, KeenGamer 14 mod shops. Not read: games.gg driving (site fails), gfinity mod shops, gamertagmythras customisation, GTA Boss customisation (next pass for second sources).
 Added to `TIPS`: Driving +6 (handbrake turns, stop before getting out, car HUD, slow a chase `u`, how cars handle `u`, damage you can feel `u`); Cars +2 (mod shop basics, pick the right shop). Matched: Pro Build prices (car builder `VPART`), Serious Modder challenge, push/flip, door hit, leave engine running.
+
+## Mechanics batch 12: money-making (7 Dec 2026, 22:40 UTC, mechanics lane)
+Read: GTA Boom early money guide, gfinity easy money guide. Failed: dotesports early money.
+Added to `EARN`: Ch 1 stick-ups and muggings, Kenton's treasure dives, smugglers' plane crash and boat wrecks (one guide); mid Ch 2 pawn shops; mid Ch 3 small banks and payday loans. `RULES` +1 (compare fences in the map Index). Matched: gang hideouts (`GOPS`), Moses, Randy, jewellery, Pay 'n' Spray, bank vaults, Three Sheets stash (`e23`/`go27`).
