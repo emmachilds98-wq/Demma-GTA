@@ -289,13 +289,13 @@ const srv = http.createServer((q, r) => {
     // #4: pin sheet shows the item's own picture, three main buttons and More, and the pin stays visible above the sheet
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "v1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
-    await p.waitForFunction(() => { const h = document.querySelector(".mp.hit"), s = document.querySelector("#pinSheet .ps"); const f = document.querySelector("#mapF"); if (!h || !s || !f) return false; const r = h.getBoundingClientRect(); return r.top >= f.getBoundingClientRect().bottom - 4 && r.bottom <= s.getBoundingClientRect().top + 4; }, null, { timeout: 4000 }).catch(() => {}); /* the map pans after the sheet opens; slower at 1280 px */
+    await p.waitForFunction(() => { const h = document.querySelector(".mp.hit"), s = document.querySelector("#pinSheet .ps"); const f = document.querySelector("#mapF"); if (!h || !s || !f) return false; const r = h.getBoundingClientRect(); return r.top >= f.getBoundingClientRect().bottom - 4 && r.bottom <= s.getBoundingClientRect().top + 4; }, null, { timeout: 7000, polling: 100 }).catch(() => {}); /* the map pans after the sheet opens; slower at 1280 px */
     const ps = await p.evaluate(() => { const s = document.querySelector("#pinSheet"), a = s.querySelector(".acts"), hit = document.querySelector(".mp.hit"), sh = s.querySelector(".ps").getBoundingClientRect(), f = document.querySelector("#mapF").getBoundingClientRect(), h = hit && hit.getBoundingClientRect();
-      return { hero: (s.querySelector(".psb .pscov") || {}).dataset?.gview || "", main: [...a.children].filter(c => c.matches("button,a")).map(c => c.textContent.trim()), more: !!a.querySelector(":scope > details.amore"), txt: s.innerText, vis: !!h && h.top >= f.bottom - 4 && h.bottom <= sh.top + 4 }; });
+      return { hero: (s.querySelector(".psb .pscov") || {}).dataset?.gview || "", main: [...a.children].filter(c => c.matches("button,a")).map(c => c.textContent.trim()), more: !!a.querySelector(":scope > details.amore"), txt: s.innerText, vis: !!h && h.top >= f.bottom - 4 && h.bottom <= sh.top + 4, pos: h ? [f.bottom, h.top, h.bottom, sh.top].map(Math.round).join("/") : "no hit marker" }; });
     t(ps.hero === "v1", "pin sheet: the hero is the item's own picture", ps.hero);
     t(ps.main.length <= 3 && /Mark done/.test(ps.main[0]) && ps.more, "pin sheet: Mark done, two more main buttons, then More", ps.main.join(", "));
     t(!/\bCh \d\+/.test(ps.txt) && /Gone after Ch 2/.test(ps.txt), "pin sheet: Gone after Ch 2, no Ch N+");
-    t(ps.vis, "pin sheet: the tapped pin sits in the visible part of the map above the sheet");
+    t(ps.vis, "pin sheet: the tapped pin sits in the visible part of the map above the sheet", "bar bottom/pin top/pin bottom/sheet top " + ps.pos);
     await p.evaluate(() => document.querySelector("[data-pclose]").click()); await wait(200); }
   // REVIEW-3 #8 (Emma, 6 Dec 2026, option A): Your look has its own bottom tab; Secrets lives in Collect, with a chip and a crumb back
   { const on = () => p.evaluate(() => (document.querySelector("#tabs button.on") || {}).dataset?.v);
