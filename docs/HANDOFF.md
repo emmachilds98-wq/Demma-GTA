@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 02:45 UTC: UX lane PR 48 merged (coordinator)
+- Lane 1 `75yply` 4ba82a0: broad searches no longer scroll sideways at phone width. Cause: long nowrap reward badges (`.bds .bd.lo`, e.g. `r66 r71 r55`) pushed the page to 598–679 px; they now wrap (`max-width:100%`, `.tx` `min-width:0`). Also rows holding a `.rel` (batch 2's Related buttons) wrap so code rows aren't squeezed. Regress: "bank", "safe", "shop" keep scrollWidth at window width. Lane 1 next: HOME-PLAN.
+- check_accuracy 0 at Ch 2, smoke 0, regress 195/195 at 360/420/1280; 420 px look at bank/safe/shop: scrollWidth 420, no console errors.
+
 ### 7 Dec 2026, 02:35 UTC: UX lane PR 47 merged (coordinator)
 - Lane 1 `75yply` 6a2b7bd: "In this part of the map" gets a "Nearest to" select (`#ivFrom`/`#ivSel`, reusing `ptOpts`): middle of the map (default), next story mission, waypoint, own pins, towns; saved as `st.ivFrom`, falls back to the middle if the point goes; hidden while a map search is typed. 3 regress scenarios. Lane 1's three wave 2 items are done; item 6 waits on a per-point chapter field from lane 2; open: the "bank" search sideways scroll (02:25 entry).
 - check_accuracy 0 at Ch 2, smoke 0, regress 192/192 at 360/420/1280; 420 px look at `#map`, no console errors.
