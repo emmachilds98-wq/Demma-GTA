@@ -296,3 +296,4 @@ Added to `TIPS`: new group Fishing (6 rows). Matched: `a24` Fishing, Baited My T
 ## Mechanics batch 7: fishing extras and hunting how-to (7 Dec 2026, 22:05 UTC, mechanics lane)
 Read: Red Bull fishing guide (reeling setting confirmed, fish spots, Off the Hook magazine), GameTyrant and MetaForge hunting guides. Not read: KeenGamer 61 animals list, mobalytics, skycoach, xboxplay hunting (left for an animals batch).
 Added to `TIPS`: Fishing +1 row and reeling row confirmed; new group Hunting (5 rows, opener `ch:2`). Matched: `a22`, `sq2-2` Bret walkthrough (decks, rewards), Fair Game trophy. Clash noted, not added: Focus per catch about 10% (Red Bull) vs 5% (Of Zen).
+- Batch 13 (same thread): every optional/side row in `M` now has a `START` ("how it starts") line: the five Ch 1 optional jobs added from the batch 1 sources (Beebom, finalboss).

@@ -345,6 +345,11 @@ const WALK = {
 };
 /* how optional jobs start, keyed by mission name */
 const START = {
+ "Get Shirley's Rum": "Opens after Pipework: Shirley, Jason's neighbour in Key Lento, asks for it. Buy the rum at Three Sheets Liquor.",
+ "Steal the Scooter": "Shirley's second favour, after the rum. Peggy's scooter is in the driveway across the water.",
+ "Groceries, flowers, necklace, the chop, Lucia's clothes": "Show up after Feng Shui as errands before Lucia's release; they vanish once the release call comes.",
+ "Find the Lost Drugs": "Opens after Buck Me. Search the marked swamp areas by boat.",
+ "Clock Out": "Opens after Day Release: pick Lucia up from the Key Lento Community Center before 4 p.m. in-game (one guide).",
  "Pick Up A Gun":"Any Ammu-Nation; it's in the story list.",
  "Check Out McKittrick Farm (Kyle 1)":"Read the flyer at the motel reception, or watch the crop plane go down. The farm is in northern Kelly County.",
  "Collect Chemicals for Kyle (Kyle 2)":"Kyle phones after the farm job.",
