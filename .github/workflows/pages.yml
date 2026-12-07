@@ -32,10 +32,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install Playwright and Chromium
+      # 7 Dec 2026: Chromium is cached by Playwright version, so a deploy doesn't spend minutes downloading it each time.
+      - name: Install Playwright
+        id: pw
         run: |
           npm i --no-save --no-package-lock playwright@1
-          npx playwright install --with-deps chromium
+          echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Chromium
+        id: pwcache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - name: Download Chromium (cache miss only)
+        if: steps.pwcache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - name: Chromium's system libraries
+        run: npx playwright install-deps chromium
       - name: Accuracy (data, inventory, chapters at Ch 2)
         run: node tools/check_accuracy.js
       - name: Smoke (every view at 420 px)
