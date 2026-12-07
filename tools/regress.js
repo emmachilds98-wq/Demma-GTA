@@ -167,7 +167,7 @@ const srv = http.createServer((q, r) => {
   // layer card: a spot that names its item shows one button; otherwise linked items are one compact line
   if (await p.evaluate(() => typeof LAYERS !== "undefined" && !!LAYERS.mb)) {
     await srch("book swap"); await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await p.waitForFunction(() => !document.querySelector("#pinSheet").hidden, null, { timeout: 4000 }).catch(() => {});
-    t(await p.evaluate(() => document.querySelectorAll("#pinSheet .acts .ab").length <= 3), "layers: a magazine card has no wall of buttons", await p.evaluate(() => document.querySelectorAll("#pinSheet .acts .ab").length));
+    t(await p.evaluate(() => document.querySelectorAll("#pinSheet .acts .ab:not(.hub)").length <= 3), "layers: a magazine card has no wall of buttons (Found it and Next nearby aside)", await p.evaluate(() => document.querySelectorAll("#pinSheet .acts .ab:not(.hub)").length));
     await p.evaluate(() => document.querySelector("[data-pclose]").click());
     // In this part of the map: places count and list
     await mf("open"); await mf("alloff"); await mf("pc:gas"); await mf("close"); await wait(600);
@@ -498,6 +498,31 @@ const srv = http.createServer((q, r) => {
     if (nx) { await p.click("#pinSheet .nxn [data-mpin]"); await wait(1300); }
     t(nx && nx.ck === "g" && nx.id !== "g1" && await p.evaluate(n => !document.querySelector("#pinSheet").hidden && document.querySelector("#pinSheet h3").textContent.toLowerCase() === n.toLowerCase(), nx.n), "map: Next nearby on a gun pin names another gun and opens it", JSON.stringify(nx));
     await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
+  // collectible hunt (wave 3 UX lane, 7 Dec 2026): Hunt list with Needed for 100%, area filter with found counts, a Found tick,
+  // Next nearby, ticks saved on their own, other progress untouched
+  { const before = await state();
+    await p.evaluate(() => { location.hash = "collect/hunt"; }); await wait(700); await closeW();
+    t(await p.evaluate(() => document.querySelectorAll("#colList [data-huk]").length >= 10 && /Cocaine Flamingos/.test(document.querySelector("#colList").innerText) && /Needed for 100%/.test(document.querySelector("#colList").innerText)), "hunt: the list shows every collectible set with found counts and Needed for 100%");
+    await p.evaluate(() => document.querySelector('#colList [data-huk="cf"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#collect/hunt/cf" && /^0 of \d+/.test(document.querySelector("#colList .hfbar").textContent) && /for 100%/i.test(document.querySelector("#colList .cset").textContent)), "hunt: a set opens at its own address with 0 found and what 100% needs");
+    const a = await p.evaluate(() => { const c = [...document.querySelectorAll("#colList .hua [data-hua]")].find(b => b.dataset.hua); c.click(); return c.dataset.hua; }); await wait(300);
+    const ar = await p.evaluate(a => { const rows = [...document.querySelectorAll("#colList .hur")]; return { rows: rows.length, all: rows.every(r => r.querySelector("small").textContent.includes(a)), chip: document.querySelector("#colList .hua .on").textContent }; }, a);
+    t(ar.rows > 0 && ar.all && new RegExp("0/" + ar.rows + "$").test(ar.chip), "hunt: an area chip shows only that area's spots, and its count matches", JSON.stringify(ar));
+    await p.evaluate(() => document.querySelector("#colList .hur [data-huf]").click()); await wait(300);
+    const af = await p.evaluate(() => ({ chip: document.querySelector("#colList .hua .on").textContent, bar: document.querySelector("#colList .hfbar").textContent, nx: (document.querySelector("#colList .acts .ab.pri[data-mlyp]") || {}).textContent || "" }));
+    t(/1\/\d+$/.test(af.chip) && /^1 of/.test(af.bar) && (/^Next nearby/.test(af.nx) || /^0\/0/.test(af.chip)), "hunt: ticking a spot counts it in its area and offers Next nearby", JSON.stringify(af));
+    let s1 = await state(); t(s1.lyf && s1.lyf.cf && s1.lyf.cf.length === 1 && JSON.stringify(s1.done) === JSON.stringify(before.done) && JSON.stringify(s1.notes) === JSON.stringify(before.notes) && JSON.stringify(s1.myPins) === JSON.stringify(before.myPins), "hunt: the tick is saved on its own; ticks, notes and pins unchanged");
+    await p.evaluate(() => { document.querySelector('#colList [data-hua=""]').click(); }); await wait(300);
+    await p.evaluate(() => document.querySelector("#colList .acts .ab.pri[data-mlyp]").click()); await wait(1300);
+    t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && !!document.querySelector("#pinSheet [data-huf]") && /Next nearby/.test(document.querySelector("#pinSheet").innerText)), "hunt: Next nearby opens the spot's card on the map with Found it and Next nearby");
+    await p.evaluate(() => document.querySelector("#pinSheet [data-huf]").click()); await wait(300);
+    t(await p.evaluate(() => /2 of \d+ found/.test(document.querySelector("#pinSheet").innerText)), "hunt: Found it on the map card counts a second spot");
+    await p.reload(); await wait(1500); await closeW();
+    s1 = await state(); t(s1.lyf.cf.length === 2, "hunt: ticks survive a reload");
+    // the Flamingos card in Collect shows the set's 100% line (and its rewards once COL_SET is on main); unconfirmed rows use the same One source label
+    await p.evaluate(() => { location.hash = "collect/c"; }); await wait(700);
+    t(await p.evaluate(() => { const c = document.querySelector('#colList .it[data-mid="c10"]'); return !!c && /Hunt list · 2 of/.test(c.textContent) && /for 100%/.test(c.textContent); }), "hunt: the Flamingos card links its Hunt list with the found count");
+  }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
