@@ -327,3 +327,7 @@ Read: Red Bull daily routine guide, Neon Lights Media gym guide (full gym price 
 Now confirmed (u dropped or narrowed): Free food at home, Hunger, How a gym session counts (only the punchbag 90 left), Partner workouts, Auto-drive speed, Busted "Your car" (batch 9).
 Added: Health coming back (white line, heart colours), Zombix wears off (u), Don't over-train (u), Auto-drive won't start?, Towing (u); Gym cost now a price range; Boat trailers rewritten.
 Still one source: eat buttons, melee in the boot, landing gear, aim-help names, more helpers list, station finder, most gun-shop rows, Hot Together reward, start an outing.
+
+## Mechanics batch 11: driving and mod shops (7 Dec 2026, 22:25 UTC, mechanics lane)
+Read: GTABase driving tips, Technerdiness driving physics, KeenGamer 14 mod shops. Not read: games.gg driving (site fails), gfinity mod shops, gamertagmythras customisation, GTA Boss customisation (next pass for second sources).
+Added to `TIPS`: Driving +6 (handbrake turns, stop before getting out, car HUD, slow a chase `u`, how cars handle `u`, damage you can feel `u`); Cars +2 (mod shop basics, pick the right shop). Matched: Pro Build prices (car builder `VPART`), Serious Modder challenge, push/flip, door hit, leave engine running.
