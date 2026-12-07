@@ -27,6 +27,8 @@ How to use it:
   - Tattoo: How to Everything `ON58vWCCYqs` Electric Fang.
 - New-video signal: re-uploaders now cite CC BY originals in their descriptions (e.g. Casas Plays `W1vfkaDFhuI`, Mateo Roblox `EiOLJsi0_iU`, Ftug `iv3weU3gUA8`). Use the originals, never the re-uploads.
 
+**Requests from other lanes**: Looks lane (7 Dec 23:09): the five grill sets (Gold Canine Panels, Gold Window Frame, Gold Panels, Gold & Pink Bejewelled, Gold & Diamond Bejewelled), ideally at a parlour's Grillz menu, and worn jewellery (Classic Cuban Chain, Rope Chain, Fishbone Choker, Bejewelled Body Chains). Attach with `addTo` on the item ids (grill rows use `exId("gz", [who, set, finish])`) and tell the looks lane so it drops its "no picture of our own yet" line.
+
 **Order of batches**: 43 cars and bikes (DPJ, Lunar), 44 encounters and secrets (Ch 1–2 first), 45 clothes items and shops, 46 safes and robbery spots, then re-scout weekly (`find_cc_videos.js`, CC filter) as uploads grow.
 
 ## Batch 41 (done 5 Dec 2026) and next
