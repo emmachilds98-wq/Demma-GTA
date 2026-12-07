@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 06:00 UTC: one style for single-source details (lane C, this thread)
+- GAPS #5: "(one guide …)", "(one source)", "(unconfirmed)" and "One guide only" in secret, encounter and Collect card text get one amber italic style (`unc()` in `index.html`, class `.unc.um`). No card-wide "One source" badge: in the data these markers cover one detail (a price, who can loot), not the whole card; the card-wide "Unconfirmed" badge stays for rows flagged `r`.
+- regress: scenario (e3, mj1). check_accuracy 0 at Ch 2, smoke 0, regress 211/211 at 360/420/1280; 420 px look at `e3`, no console errors.
+- Lane C left: district filter with found count; "Needed for 100%" next to Collect counts.
+
 ### 7 Dec 2026, 05:35 UTC: "Next nearby" on special-item pins (lane C, this thread)
 - A gun, car, collectible, mod, style or garage pin sheet ends with "Next nearby <kind> you haven't got: <name> · <distance>", the closest unticked pinned item of the same COL type up to her chapter (`nextNear` in `index.html`); tapping opens that pin. GAPS feature 1.
 - regress: scenario for it; the pin-sheet visibility check now waits for the full condition (flaky at 420 and 1280 px before).
@@ -90,7 +95,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - Layer spots now use their own chapter: `lyPtCh(k, q)` = `pts[7]`, else the "Ch N · " name prefix, else the layer's `ch`. Used by Hide spoilers (`lyPtSp`, and a layer hides only when every spot is later), the pin sheet label, "In this part of the map" rows, search spot cards and the "My chapter" search filter (`lyPtL` adds " · Ch N" only for later spots).
 - regress: 2 scenarios (cards set, a layer spot labelled by `pts[7]`); the 1280 px pin-sheet check now waits for the map pan (was flaky).
 - check_accuracy 0 at Ch 2, smoke 0, regress 208/208 at 360/420/1280; 420 px look at `c7` and a `uw` spot, no console errors.
-- Lane C left: district filter with found count, "Needed for 100%" next to counts, one Confirmed / One source badge.
+- Lane C left: district filter with found count, "Needed for 100%" next to counts.
 
 ### 7 Dec 2026, 04:30 UTC: wave 3 lane A and lane B batches merged (coordinator, new thread after usage limits)
 - Emma (04:07): "pick up where the last team hit usage limits". One lean thread now runs coordinator + lanes in sequence.

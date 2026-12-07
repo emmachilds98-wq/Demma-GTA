@@ -468,6 +468,10 @@ const srv = http.createServer((q, r) => {
       const sm = await p.evaluate(() => document.querySelector("#pinSheet small").innerText);
       t(z[2] > 2 ? sm.includes("Ch " + z[2]) : !/Ch \d/.test(sm), `map: layer spot ${z[0]}:${z[1]} is labelled by its own chapter (${z[2]}), not the layer's (${z[3]})`, sm);
       await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
+    // GAPS #5: single-source details in card text share one style
+    for (const id of ["e3", "mj1"]) { await p.evaluate(id => { const x = document.createElement("button"); x.dataset.jump = id; document.body.appendChild(x); x.click(); x.remove(); }, id); await wait(900);
+      t(await p.evaluate(id => !!document.querySelector(`.view.on .it[data-mid="${id}"] .unc.um`), id), `card ${id}: its one-source detail is marked`); }
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     // GAPS #1: a special item's pin offers the next nearby unfound one of the same kind, and tapping it opens that pin
     await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "g1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
     const nx = await p.evaluate(() => { const b = document.querySelector("#pinSheet .nxn [data-mpin]"); const c = b && COL.find(x => x[0] === b.dataset.mpin); return b ? { id: b.dataset.mpin, ck: c && c[1], n: c && c[2] } : null; });
