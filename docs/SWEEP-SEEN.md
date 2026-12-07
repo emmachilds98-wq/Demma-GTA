@@ -345,3 +345,9 @@ No new reading: the leads the story lane logged for other owners (batch 19 roonb
 - Clash logged in CONFLICTS: Vicki's Starlet card after Ch 2 (`c16`).
 - Left as leads: Ammu-Nation trunk supplies (too vague to place), Chico Bones card (not on our card lists yet; needs a place), unread Ch 3–4 videos (`KkLudDvU1jQ`, `jV02vGr-BII`, `vvLeO1JnwN4`, `zd2dON2zcQs`; desktop-app browser only).
 
+
+## Car registration costs, batch 15 (7 Dec 2026, 23:10 UTC, content lane "Research new content from other sites")
+The 10 `p` rows batch 14 left unchecked. Read: GTA Boss manufacturer pages (Albany, Reynolds, Sirius, Mer-Can, HVY, Brute, Osprey, Nagasaki, Shift-E, Principe), and search snippets from GTABase (Cuban Hermes, Fan-E), gta6info (cites GTABase for the Transgressor), IGN Standout Vehicles, gta6autos, tracker.gg (7 Dec).
+- **Agree, `p` lifted (5)**: d20 Cuban Hermes $21,650 (GTABase), d61 '67 Transgressor $21,500 (GTABase), d168 Carbon RS $8,750 and d173 Esskey $4,250 (GTA Boss), d171 Fan-E $250 (GTABase).
+- **Clash (CONFLICTS)**: d127 Mer-Can Blast: RPS's $4,650 equals IGN's BF Sludge Wraith Injection figure; sell $1,430 vs $825.
+- **Still one guide (RPS)**: d132 Wastelander $21,250 (wikily.gg agrees, lineage unknown), d150 Boxville $7,400, d152 Journey $4,250 (leonidanotebook's scan card shows no price), d38 Kit Car (no price anywhere).

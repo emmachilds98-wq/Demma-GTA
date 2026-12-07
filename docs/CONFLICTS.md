@@ -4,6 +4,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 | Date | Item | What each source says | Status |
 |---|---|---|---|
+| 2026-12-07 | Mer-Can Blast (`d127`) register cost and sell value | Register: $4,650 (Rock Paper Shotgun only; the same figure IGN gives the BF Sludge Wraith Injection, so it may be a copy slip). Sell: $1,430 (IGN, RPS, MetaForge) or $825 (GTA Boss, gta6autos, tracker.gg); sell values change with condition. | Open: `p` kept; a WAiNK scan settles it. |
 | 2026-12-07 | Donnie's fence in Chapter 1 (`M[1]` Clear Skies) | Closes after Clear Skies (Beebom Ch 1 walkthrough) or after Swamped (KeenGamer Ch 1 missables). | **Open**: tip says sell before Clear Skies to be safe. |
 | 2026-12-07 | Hey Arnold! spare reward (`M[1]`, CHOICES) | Spare him: he sends $10,000 later in Chapter 4 (app, earlier sweep) or he never comes back (conquestcapped choices guide, 7 Dec). Techwiser (7 Dec): he doesn't come back in person but sends $10,000 in Chapter 4. Beebom's choices guide: he may turn up again later, no amount. Beebom and finalboss Ch 1 walkthroughs say nothing. | **Open**: card keeps "reported"; Emma's game settles it in Chapter 4. |
 | 2026-12-07 | Registration cost: Swamp Blaster (`d131`), '83 Willard Moocher (`d153`), '95 Willard Trotter (`d160`), Boomazoom (`d165`) | App (Rock Paper Shotgun): $5,000, $10,750, $30,900, $300. GTA Boss manufacturer pages: "Can't register" for all four. | Open: `p` flag kept; a WAiNK scan in game settles it. |
