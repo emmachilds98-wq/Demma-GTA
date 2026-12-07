@@ -99,7 +99,7 @@ const M = {
  ["Rafa's Kidnapping", "J", "m", "Bad news by phone.", "", "Just a story step. The rescue itself is Child's Play, after Fresh Evidence and a call from Andrés."],
  ["Fresh Evidence","J","m","Sneak through a mansion.","","Throw a bottle to distract guards. Raw meat from the kitchen fridge lures the big cat away."],
  ["Child's Play", "", "m", "A rescue.", "Either: same outcome", "Mark guards through the binoculars first. Go up the centre stairs and ladder, and wait if two guards are on the stairs. At the bottom, tap the button shown to break free, then stay behind the loader."],
- ["This is a Free Call From...","L","s","Pick someone up.","","Go the moment the call arrives. It expires.","","xt"],
+ ["This is a Free Call From...","L","s","Pick someone up.","","Go the moment the call arrives. It expires. It shows as an hourglass once you switch to Lucia, after Lawyer Up (Beebom) or Child's Play (finalboss); drive towards Hamlet if it hasn't come, and do it before taking another main job.","","xt"],
  ["Power Play", "L", "m", "Help a crew.", "", "Ends Bad Driver! for good. Lucia: stay in cover behind Kordell and behind the concrete barriers until the car comes. Jason: go in quietly (if staff call the police, lose them and come back) and flip the whiteboard to photograph the back."],
  ["Close Surveillance", "J", "m", "Tail two of the crew with a drone.", "", "Fly lower and closer to keep the car in range. In apartment 405 back into a corner when someone comes near, and hide the drone when told."],
  ["Delivery Method", "J", "m", "Plug a device into an airport office computer.", "", "Say you have a delivery. When the reception computer fails, pull the fire alarm. Upstairs, go straight for the manager's or IT computer to beat the 90-second timer. Leave by the roof."],
@@ -111,7 +111,7 @@ const M = {
  ["Tie Up Loose Ends", "", "m", "Let the job wind down.", "", "A story step after the airport job. Yasmani's cafe tip (That's Where The Money Is...) can be done as soon as it shows."],
  ["That's Where The Money Is...","","o","Wait at the cafe for Yasmani's tip.","","Unlocks bank vaults: farm them now for Family Savings.","Vaults up to ~$205,000 each"],
  ["Call Valentina Back", "", "m", "Phone Valentina.", "", "Either character, from anywhere. Calling brings the next step sooner. Next is Stop by the Front Desk (Sunset), the point of no return."],
- ["Sunset","","m","Stop by the hotel front desk.","Either","Point of no return. Clear everything in this chapter first.","","p"],
+ ["Sunset","","m","Stop by the hotel front desk.","Either","Point of no return: picking up the note at the front desk is the lock. Before you touch it: Shayna's pickup, Pilot Pete's flights, Randy's last wish-list cars, Bad Driver!, restock ammo and armour, move cash into Family Savings (Checking is reported frozen in Chapter 5) and make a manual save.","","p"],
  ["Starting From Zero","J","m","Recover a bag and get to a rooftop meeting.","Shoot neither","The bag is near the Aqua Stadium; the meeting is at the Açai Dreams rooftop bar and closes the chapter.","Restrained profile points"]],
 5:[
  ["Bird in the Hand", "B", "m", "A helicopter job.", "", "When scouting, pan slowly over everything so the talk moves on, and note the dog. Keep it quiet on the way in (reaching the roof hatch unseen is reported to give Professional points). When jets chase you, use the heavier weapons in the back and lead your shots."],
