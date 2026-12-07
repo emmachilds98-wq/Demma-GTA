@@ -375,7 +375,7 @@ const WHO_FIX = {"Thrillbillies (Billy 1)":"E","Twist Wrist, Smash, Grab (Billy 
 const PSTYLE = {g:["Good", "Spare people, talk things down, keep the Criminal Profile clean."], n:["Neutral", "No lean either way: whatever pays or plays best."], e:["Evil", "Ruthless: take the violent options."]};
 const CHOICES = {
  "Hey Arnold!": {o:[["gn", "Spare him", "Counts towards a clean Criminal Profile for Jason. He's reported to send $10,000 later in the story as thanks."], ["e", "Shoot him", "Pushes Jason's Criminal Profile the harder way. No reward."]]},
- "Clean Up After Donnie": {u:1, o:[["gn", "Reason", "Talk only."], ["en", "Threaten", "Talk only."]], n:"It turns into a fight either way. How you finish the fight still counts towards the Criminal Profile."},
+ "Clean Up After Donnie": {o:[["gn", "Reason", "Talk only."], ["en", "Threaten", "Talk only."]], n:"It turns into a fight either way. How you finish the fight still counts towards the Criminal Profile."},
  "Day Release": {o:[["gn", "Ride the jet ski together, hold hands at the club and the hotel", "Each one raises the relationship."], ["e", "Ride alone, don't hold hands", "No relationship boost."]]},
  "Swamped": {o:[["gn", "Back home, tell Lucia that Brian is retiring", "Raises the relationship."], ["e", "Keep it to yourself", "No boost."]]},
  "Girl's Trip": {o:[["gn", "Defuse, both times", "No fight, and Lucia gets Professional points."], ["e", "Provoke", "Starts a fight. The mission carries on the same."]]},
@@ -393,15 +393,17 @@ const CHOICES = {
  "Starting From Zero": {o:[["gn", "Shoot neither: let the timer run out", "Restrained profile points."], ["e", "Pull the trigger", "The story carries on the same way."]]},
  "VC Baby": {o:[["gn", "Help", "Better Criminal Profile."]]},
  "Protective Custody": {o:[["gne", "Wait until Family Savings is $2,000,000, then take the shoot option", "Needed for the best ending."], ["", "Accept the offer", "Leads to a bad ending, whatever your style."]]},
- "Buck Me": {"u": 1, "o": [["gn", "Tell Lucia you saved the cash", "Raises the relationship."], ["e", "Say nothing", "No boost."]], "n": "Putting $5,000 into Family Savings and texting Lucia is reported to add two more hearts (one guide)."},
- "Coming Home": {"u": 1, "o": [["gn", "Have the beer, dance and stand up for Lucia", "Each raises the relationship."], ["e", "Forget her drink or take the cocaine with Donnie", "Costs a heart."]]},
+ "Buck Me": {"u": 1, "o": [["gn", "Mention the saved cash", "One guide says it raises the relationship; another says the bank answers the same either way, with a dig at Jason's credit."], ["e", "Say nothing", "No boost."]], "n": "Putting $5,000 into Family Savings and texting Lucia is reported to add two more hearts (one guide)."},
+ "Coming Home": {"o": [["gn", "Turn down Donnie's offer in the bathroom", "Raises the relationship (two guides)."], ["e", "Accept it", "Costs a heart."], ["gne", "Have the beer, dance and stand up for Lucia", "Each raises the relationship (one guide)."]], "n": "Helping Cal on the dating app is only an extra scene. The errands before her release all raise the relationship."},
  "Tourist Trap": {"u": 1, "o": [["gn", "Hold hands and carry Jason when asked", "Each raises the relationship."]], "n": "Skipping them changes nothing else."},
- "Steal the Scooter": {"u": 1, "o": [["gne", "Take Peggy's scooter to Shirley", "Shirley's Penumbra with paw-print decals becomes yours."]], "n": "Missable: only before Tourist Trap."},
+ "Steal the Scooter": {"o": [["gne", "Take Peggy's scooter to Shirley", "Shirley's Penumbra with paw-print decals becomes yours. Getting seen can bring a wanted level."], ["", "Leave it", "No Penumbra; the story is the same."]], "n": "Missable: only before Tourist Trap."},
  "Mami Knows Best": {"u": 1, "o": [["gn", "Give Lorena $5,000", "Raises the relationship."], ["e", "Refuse", "No boost."]]},
  "Meet the Heders": {"o": [["gne", "Order Surf and Turf", "Raises the relationship."]], "n": "The cigar choice is only for looks."},
  "Pool Day": {"o": [["gne", "Bring Lucia the Tequila Sunrise", "Raises the relationship."]], "n": "One guide says talking to the bartender is what opens Eddie Acosta's party later; others say the party opens either way."},
  "Watch It": {"o": [["gne", "Pick either outfit", "Jason keeps the one you choose; wait too long and he gets the Refined one (one guide)."]]},
  "Headliners": {"u": 1, "o": [["g", "Drop the brass knuckles", "Restrained."], ["e", "Keep punching", "Violent."], ["gne", "Stay after the show", "Raises the relationship and gives a K17 pistol."]], "n": "VIP choices change the night's takings and followers, not the story."},
+ "Pipework": {"o": [["gne", "Interrupt, provoke or calm Mandy", "Only the talk changes; she still asks Jason to leave."]]},
+ "Welcome to Vice City": {"o": [["gne", "Take Dre'Quan's money", "You must spend all of it at the Jack of Hearts before the mission moves on."], ["", "Turn it down", "Skips that step."]]},
  "Buddy? (Kyle 3)": {"u": 1, "o": [["n", "Finish it before the police arrive", "$5,000, and Kyle is gone."], ["g", "Wait", "Kyle lives and turns up again later; no pay."]]}
 };
 /* waits: key = mission name, side quest id or secret id. k: call | pay | later | gate | timed. t: what happens. nx: the thing it unlocks (mission name or id). */
