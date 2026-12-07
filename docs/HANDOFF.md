@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 14:25 UTC: walkthroughs Dr. Merle and Capri Cops, batch 8 (continue thread)
+- `WALK` gains `sq0-0` The Final Flush (two guides; poster spots, code, night meeting, plant steps, reward goes to the finishing character) and `sq3-6` By Invitation Only (GTA Boom plus the earlier sources). Detail in SWEEP-SEEN batch 8.
+- check_accuracy 0 at Ch 2 (Ch 1 still the known 2), smoke 0, regress 231/231 at 360/420/1280.
+- Next: nightclub entry (gamesfuze), then Ch 1 story-mission tips.
+
 ### 7 Dec 2026, 13:45 UTC: walkthroughs Tyrone and Papa Audacity, batch 7 (continue thread)
 - `WALK` gains `sq3-3` (Kitty Litter labs and Spin On This, two guides) and `sq3-1` (Papa Audacity's six jobs, stunt spots, when to sell DacityCoin). Detail in SWEEP-SEEN batch 7.
 - check_accuracy 0 at Ch 2, smoke 0, regress 227/227 at 360/420/1280; 420 px look at both cards, no overflow, no console errors.

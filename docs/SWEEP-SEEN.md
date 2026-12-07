@@ -12,7 +12,7 @@ Chapter by category: what the app holds (rows; **thin** = no steps or a one-line
 | Finds (`COL`) | 76 | 77 | 41 | 9 | 3 | Field Guide find names, Open GTA 6 Map types, 50 vehicles, watches, arcades, socks, magazines (5–6 Dec) | Second sources for "(one guide)" car prices |
 | Activities (`ACT`) | 8 (1 thin) | 15 (4 thin) | 2 | — | — | GTA 6 Wiki mechanics (5 Dec) | Ch 3+ activities (Vice City venues) |
 | Shops and services | region-based (`SHOP_CH`) | | | | | Open GTA 6 Map types, Field Guide dots (5 Dec) | Services Emma hasn't asked for stay out (HANDOFF §4) |
-| Walkthrough completion (`WALK`) | 2 | 2 | 5 | 1 | 0 | Checklist: start, timing, gear, ordered steps, choices, fail/recover, done, reward, follow-up, unconfirmed, sources | 7 Dec: `sq2-0` Alvan, `sq2-2` Bret, `sq2-3` Wyman, `sq1-1` Kenton, `sq1-2` Cal added (batch 10). 7 Dec: `sq3-3` Tyrone and `sq3-1` Papa Audacity added (batch 7). Next: `sq0-0` Dr. Merle, `sq0-3` Scarlet, `sq3-6` Capri Cops, story-mission tips Ch 1 |
+| Walkthrough completion (`WALK`) | 2 | 2 | 5 | 1 | 0 | Checklist: start, timing, gear, ordered steps, choices, fail/recover, done, reward, follow-up, unconfirmed, sources | 7 Dec: `sq2-0` Alvan, `sq2-2` Bret, `sq2-3` Wyman, `sq1-1` Kenton, `sq1-2` Cal added (batch 10). 7 Dec: `sq3-3` Tyrone and `sq3-1` Papa Audacity added (batch 7). `sq0-0` Dr. Merle and `sq3-6` Capri Cops added (batch 8). Next: `sq0-3` Scarlet (SIDE text is already step by step), `sq2-1`-style tips for Ch 1 story missions |
 
 So the next sweep doesn't redo them. Before adding a row, grep `data/secrets.js`, `finds.js`, `missions.js` and `weapons.js` by place and reward, not only by name (see HANDOFF Log, duplicate audit).
 
@@ -223,3 +223,7 @@ Single-source Ch 3 rows (`r48 r49 r50 r51 r67 r97 r104 r105 r112 r113 r121 r122 
 ## Walkthroughs `sq3-3` and `sq3-1`, batch 7 (7 Dec 2026, 13:40 UTC, continue thread)
 - `sq3-3` Tyrone's Kitty Litter labs and Spin On This: finalboss.io and KeenGamer (separate guides) agree on start (Here, Kitty Kitty, Jason), 20 labs at $2,000–2,500, Spin On This after about 15 labs, W-10 SMG and better narcotics rates after. One-source: the three clues needed for the diner marker (finalboss).
 - `sq3-1` Papa Audacity, six parts: KeenGamer (full chain), holdtoreset (AudaCity Stunts). New facts: AudaCity Sandking from Quit Your Job, Sell Your House; seven stunt spots; coin $4.47 in the lift, $5.05 before the last jump. The old SIDE figures ($22,500, about $25,000) kept in `u`.
+
+## Walkthroughs `sq0-0` and `sq3-6`, batch 8 (7 Dec 2026, 14:20 UTC, continue thread)
+- `sq0-0` The Final Flush: KeenGamer and VGC agree step by step (WAiNK scan, TRUTH, code 00-00-02, Frank's Waffles at night, van to the Gloriana Key sewage plant, Defuse, Lie, panel lights, red button, step into the chamber). New: poster spots at the Watson Bay campground and Nine1Nine (KeenGamer, VGC names Watson Bay too); the stamina boost goes only to the character who finishes it (VGC).
+- `sq3-6` By Invitation Only: GTA Boom step by step (second trigger route: offence in Capri, then surrender; hide the first guard; spare the last officer). Same facts as the SIDE row's earlier sources.
