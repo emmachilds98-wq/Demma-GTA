@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 06:40 UTC: UX lane C PR 51 merged: Hunt list (coordinator, wave 2 thread)
+- Lane C `3ggk89` d5cd7da (its thread was cut off 03:57–06:14; it rebuilt only what the six lane C items didn't cover): Hunt list (Collect › Tools, `#collect/hunt/<layer>`) with a Found tick on every collectible, hobby and stunt map spot, district chips with found/total, Next nearby between spots, Found it and Next nearby on the layer spot card, found spots drawn grey, 100% checklist auto-counts for flamingos and hoops. Reuses `colSet`, `lyPtCh`/`lyPtL`, the unc style. New additive save keys: `st.lyf[layer] = [[x, y, name]]`, `st.lyl`, `st.huHide` (nothing else in the save changes). 9 regress scenarios.
+- Also merged: map lane 2fdc56b (PIN-CHECKS: per-point chapter count is 357, not 440).
+- check_accuracy 0 at Ch 2, smoke 0 (6,169 pins), regress 223/223 at 360/420/1280; 420 px look at `#collect/hunt/cf`, no overflow, no console errors.
+
 ### 7 Dec 2026, 09:00 UTC: thin Ch 2 encounters, batch 3 (this thread)
 - `r39` Kitty Litter garage raid now two-source (giga.de + thegameswiki), `r` flag dropped; steps added to `r35`, `r38`, `r129` (still one source). Two giga-only leads logged (Final Chapter interrogation, bridge jumpers). Detail in SWEEP-SEEN "Thin Ch 2 encounters, batch 3".
 - check_accuracy 0 at Ch 2, smoke 0 (data text only).
