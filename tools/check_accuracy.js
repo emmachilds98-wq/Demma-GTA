@@ -35,6 +35,8 @@ const hook = `window.__acc = () => ({
     let n = 0; const miss = new Set(), shopRe = /\\b((?:[A-Z][\\w'&.-]*\\s){1,4}(?:Salon|Barbers?|Hair|Clothing|Outfitters|Boutique|Apparel|Tattoos?|Ink|Customs|Auto\\s\\w+|Garage|Gun\\s\\w+|Supply|Firearms|Pawn|Diner|Mart|Market|Liquor|Motel))\\b/g;
     tx.forEach(t => { const m = t.match(ix.re); n += m ? m.length : 0; (t.match(shopRe) || []).forEach(x => { const y = x.trim(); if (![...ix.m.keys()].some(k => y.endsWith(k) || k.endsWith(y))) miss.add(y); }); });
     return {n, names:ix.m.size, miss:[...miss].sort()}; })(),
+  /* map place and layer names are open-world labels (shown from Ch 1): text matching them isn't a later item's name (7 Dec 2026) */
+  openNames: [...GPL.map(g => g[0]), ...TOWNS.map(t => t[0]), ...Object.values(typeof LAYERS === "undefined" ? {} : LAYERS).flatMap(l => [l.name, ...(l.ch > 1 ? [] : (l.pts || []).map(q => q[3]))])],
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
@@ -121,7 +123,7 @@ const srv = http.createServer((q, r) => {
   d.lateUnlabelled.forEach(m => out.push(`map: Ch ${m[1]} pin ${m[0]} shows at Ch ${CH} without a chapter badge`));
   if (CH < 5 && !d.mapPins.some(m => m[2] > CH)) out.push(`map: no later-chapter pin in the default view (finds open any time must not be filtered out by chapter)`);
   const later = d.items.filter(x => x[3] > CH && String(x[2]).length >= 8);
-  const earlier = [...new Set(d.items.filter(x => !(x[3] > CH)).map(x => String(x[2]).toLowerCase()).filter(n => n.length >= 8))].sort((a, b) => b.length - a.length);
+  const earlier = [...new Set([...d.items.filter(x => !(x[3] > CH)).map(x => String(x[2])), ...(d.openNames || []).filter(n => !d.items.some(x => x[3] > CH && String(x[2]).toLowerCase() === String(n).toLowerCase()))].map(n => String(n).toLowerCase()).filter(n => n.length >= 8))].sort((a, b) => b.length - a.length);
   const earlierNames = new Set(earlier);
   const label = (txt, i, n, ch) => { const win = txt.slice(Math.max(0, i - 90), i + n.length + 90); const m = [...win.matchAll(/\b(?:ch|chapter)\s?([1-5])\b/g)].map(x => +x[1]);
     return m.includes(ch) ? "ok" : m.some(k => k > CH) ? "ok" : m.length ? "wrong:" + m.join("/") : "none"; };

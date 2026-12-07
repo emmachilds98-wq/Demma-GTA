@@ -80,6 +80,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 20:45 UTC: Ch 1 labels, batches 11–12 (continue thread, Emma: "continue")
+- Batch 11: no second sources for the remaining one-source Vice City encounters (mapmaster.io copies Open GTA 6 Map; timesaver lists none). Three mapmaster-only leads logged in SWEEP-SEEN.
+- Batch 12: `a11` Gellhorn Raceway, `a13` Boone/Ambrosia, `a14` Animal Crackers moved Ch 2 → Ch 1 (no unlock needed; recorded in `docs/chapter-moves.json`). `check_accuracy.js`: map place, town and Ch 1 layer names are open-world labels and no longer count as a later item's name unless they equal one (fixes the `e35` meteorite false alarm). HANDOFF §4 lane 2 item 6 is now done: 0 problems at Ch 1, 2 and 5.
+- smoke 0, regress 231/231 at 360/420/1280.
+- Emma (20:24): keep learning from other sites and videos (new mechanics, story, side content) for a fuller guide. Next: that research, breadth first; then car price second sources.
+
 ### 7 Dec 2026, 15:20 UTC: Ch 1 mission objectives, batch 10 (continue thread)
 - 16 Ch 1 main missions in `M[1]` gain a one-line objective (PowerPyx task names; no outcomes). Detail in SWEEP-SEEN batch 10.
 - check_accuracy 0 at Ch 2; at Ch 1 the 2 known map flags (`e35` meteorite, `a11` raceway; lane 2 item 6), smoke 0. (Batch 9's entry said Ch 1 was 2: it read 1 then, 2 now; both are the same old map flags.)

@@ -320,6 +320,21 @@
    "from": 3,
    "to": 1,
    "why": "with e15"
+  },
+  "ACT:a11": {
+   "from": 2,
+   "to": 1,
+   "why": "Open world: no mission, character or tool unlocks it (thedroidguy unique races guide, 7 Dec 2026: Gellhorn needs only its own Introduction and the Keep it PG amateur series; Boone, Ambrosia and Animal Crackers are found at the venue). Jason can drive there from Chapter 1. Thrillbilly (a12, Ch 2 mission) and Hit 'n' Run (a15, Ch 3) stay."
+  },
+  "ACT:a13": {
+   "from": 2,
+   "to": 1,
+   "why": "Open world: no mission, character or tool unlocks it (thedroidguy unique races guide, 7 Dec 2026: Gellhorn needs only its own Introduction and the Keep it PG amateur series; Boone, Ambrosia and Animal Crackers are found at the venue). Jason can drive there from Chapter 1. Thrillbilly (a12, Ch 2 mission) and Hit 'n' Run (a15, Ch 3) stay."
+  },
+  "ACT:a14": {
+   "from": 2,
+   "to": 1,
+   "why": "Open world: no mission, character or tool unlocks it (thedroidguy unique races guide, 7 Dec 2026: Gellhorn needs only its own Introduction and the Keep it PG amateur series; Boone, Ambrosia and Animal Crackers are found at the venue). Jason can drive there from Chapter 1. Thrillbilly (a12, Ch 2 mission) and Hit 'n' Run (a15, Ch 3) stay."
   }
  }
 }
