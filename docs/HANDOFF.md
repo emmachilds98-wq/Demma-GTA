@@ -98,6 +98,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 21:45 UTC: faster deploys (review lane)
+- `pages.yml` checks job caches `~/.cache/ms-playwright` keyed on the installed Playwright version (a run had spent 11 min installing Chromium); system libraries still install each run. Reminder to every lane: one push per finished batch (§3a step 3).
+
 ### 7 Dec 2026, 21:35 UTC: review and workflow (review lane)
 - `main` has every lane's work (story lane batch 10, mechanics batch 5, review lane batch 14) and the last deploy run succeeded. Spot-check: no duplicate TIPS titles across the 31 groups after the mechanics merge; new Who's who rows are chapter-labelled and spoiler-light; check_accuracy 0 at Ch 2.
 - `regress.js`: the pin-sheet check waits up to 7 s and prints bar/pin/sheet positions if it fails (5 of 5 passes at 420 here; the flake looks like slow panning on a busy machine).
