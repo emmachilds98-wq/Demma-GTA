@@ -145,3 +145,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 ## Missing persons trailer body (`e3`): what colour is the trailer? (open, 6 Dec 2026)
 - App's older text (several guides): green trailer behind the north water tower. VGC: pale blue trailer, loose floorboard on the right. Same spot either way.
 - Status: open; the row names both colours.
+
+## Eddie Acosta's roof price and the bunker tank's name (open, 7 Dec 2026)
+- Eddie's roof demand: about $50,000 (app, magicgameworld, thedroidguy titles) vs $20,000 (xboxplay). Shown as "about $50,000 (one guide says $20,000)".
+- President's bunker vehicle (`e6`): Hauners Ridgway tank (VGC) vs "Pea Shooter armored vehicle" (playday.one). Shown as the Hauners Ridgway; settle with an on-screen name.

@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 08:00 UTC: Ch 4–5 content recheck, batch 1 (this thread)
+- Coordinator (05:46, Emma's standing preference): start the chapter-by-chapter recheck with Ch 4–5. Six new sources read (SWEEP-SEEN "Ch 4–5 recheck, batch 1"): 20 leads all already in; three rows sharpened: Eddie Acosta's party (Heathcliff Heights, parachute exit), `e6` tank (Hauners Ridgway, can't be registered), `ENDS[5]` note (nothing else lost after the credits). Two clashes logged in CONFLICTS.
+- Ch 4–5 now look complete for missables and side content. Next: Ch 3 activities (Vice City venues, ACT has 2 at Ch 3), then thin encounters still listed in the SWEEP-SEEN matrix.
+- check_accuracy 0 at Ch 2, smoke 0 (data text only; regress not needed).
+
 ### 7 Dec 2026, 07:30 UTC: Area picker on Secrets (this thread)
 - Secrets gets the same "Area" select (above the lists): one area narrows both secrets (`SEC_REG`) and encounters (their region), with found/listed per area for the chapter view; `st.secReg`, view only (`secRegBox`, `secIn`, `encIn` in `index.html`).
 - `r11`/`r69` were already folded into `e46` on 6 Dec (inventory "moved"); nothing to do. Wave 3 open item left: second map for `g53`.
