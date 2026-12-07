@@ -26,7 +26,7 @@
 - **Docs**: ideas list `docs/REVIEW-2.md` (PR 19, merged 21:15); gaps `docs/GAPS.md`; conflicts `docs/CONFLICTS.md`; UX test `docs/UX-TEST.md`.
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted on github.com.
 
-## 3. Lanes (wave 1, set 6 Dec 2026, 17:40 UTC from Emma's TEAM SETUP brief)
+## 3. Lanes (wave 1 set 6 Dec 2026, 17:40 UTC from Emma's TEAM SETUP brief; same lanes for wave 2 from 7 Dec 01:15 UTC: coordinator, UX, content, map)
 Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-live) plus three lane threads. Lanes pull before each batch, edit only their files, push small commits to **their own branch** (never `main`), and hand off to the coordinator. A change in another lane's file: message the coordinator with file, proposed change and evidence; don't edit it.
 
 | Lane | Owns (only this lane edits) | First question | Done when |
@@ -79,6 +79,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 7 Dec 2026, 01:25 UTC: wave 2 starts (coordinator)
+- Emma: read every thread, carry on from the last team, clear old threads, split new ones. Wave 2 = coordinator (this file, merges, go-live) + three lane threads: UX (lane 1 files), content (lane 2 files) and map (lane 3 files), §3 ownership unchanged. Pictures still wait for Emma's PC.
+- **The two wave 1 leftovers are already on main**: `0b2144` (WGET 42 more guns, WCAL calibres) merged 18:55, and the car/gun item page (`fpmp8z`) went in finished with lane 1 PR 33 at 19:20 (`#i=`, Found ticks, calibre row). `8pl85f`, `fh7wh3`, `si15jy` are on main too. No lane branch is ahead of main except old ones (below).
+- Old branches still ahead of main, none to merge: `sweep/discoveries`, `pic/batch34`, `pic/batch35` (no common history), `claude/project-thread-z072ke*` (frame data), and 36 `claude/project-thread-*` / `claude/*` branches from 4–6 Dec whose work landed through later merges or rewrites. Deleting them on github.com is Emma's call; harmless to leave.
+- Deploy of `90314e7` (CONFLICTS.md only) failed at deploy-pages (known flake); the next push redeploys.
+- Baseline on main `90314e7`: check_accuracy 0 at Ch 2 (2,032 items, 350 exact, 129 dashed, 41 areas), smoke 0 (6,160 pins).
 
 ### 6 Dec 2026, 20:35 UTC: PRs 41 and 42 merged and live (coordinator/merge thread)
 - Lane 1 PR 41: Exploration filters split into headed runs, filter-walk regress, search finds cars and guns by name. Lane 3 PR 42: basketball hoops (100, kind hobby → Activities) and 1010 murals (5, collectible → Exploration › Collectibles), checked against PR 41's grouping.
