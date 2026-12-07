@@ -38,7 +38,7 @@ Emma (22:54): review the whole app, start any further work we can add, keep rese
 | **Deepen item details: grills, clothes, customs** | `data/looks.js`, `data/shops.js` style rows (STY/MODS), Your look rows in `data/finds.js` | For grills, clothes, hairstyles, tattoos, car customs: what it looks like, where it's sold or found, price, which character, and a photo (by request to the images lane) or a source link; add missing items. Second source per ACCURACY (Game8 + GTA 6 Fits etc.; facts only). Progress: `docs/lanes/looks.md` |
 | **Merger** ("Continue unfinished work from last team") | `docs/HANDOFF.md`, `docs/NEXT-SESSION-PROMPT.md`, merges to `main`, go-live | Review and merge each lane PR, run the checks, go live, write the Log entry |
 
-**Routine for every lane**: `git fetch origin main && git merge origin/main` before each batch; edit only your files (ask the merger for anything else); checks (`node tools/check_accuracy.js` 0 at Ch 2, plus `--ch 1`/`--ch 5` if labels change; `node tools/smoke.js`; `node tools/regress.js --width 360|420|1280` if `index.html`, `sw.js`, map or search change); push to your own `claude/...` branch and open or update one draft PR; **add a line to your `docs/lanes/<lane>.md` Progress with every push** (what changed, checks, next step), so a new thread can resume from it. Push at least every 30 minutes so nothing is lost. The merger merges, goes live and logs here.
+**Routine for every lane**: `git fetch origin main && git merge origin/main` before each batch; edit only your files (ask the merger for anything else); checks (`node tools/check_accuracy.js` 0 at Ch 2, plus `--ch 1`/`--ch 5` if labels change; `node tools/smoke.js`; `node tools/regress.js --width 360|420|1280` if `index.html`, `sw.js`, map or search change); push to your own `claude/...` branch and open or update one draft PR; **add a line to your `docs/lanes/<lane>.md` Progress with every push** (what changed, checks, next step), so a new thread can resume from it. Push after every finished step (Emma, 23:03: usage at 50%, everything on GitHub before 95%). The merger merges, goes live and logs here.
 
 **If usage runs out**: a new thread reads this section, its lane file, and the open PRs, then carries on from the lane file's last "next step".
 
@@ -115,6 +115,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 7 Dec 2026, 23:10 UTC: PR 54 merged (merger)
+- Content lane `mx1xl3` 6da53cd: car registration batch 15 (5 second sources, Mer-Can Blast clash), Ch 3–4 video tips (Dubious Provenance, Clonin' Keys, Credit Check, Gold Blammer step, 2 TIPS), new `p9` Thompson Court Garage (Ch 4), `g54` route two-source, `v19` pre-order garage is Shore Court (CONFLICTS). check_accuracy 0 at Ch 1/2/5 (2,092 items), smoke 0.
+- Emma (23:03): about 50% usage used; every lane now pushes after each finished step, and everything must be on GitHub before 95%.
 
 ### 7 Dec 2026, 23:05 UTC: wave 5 plan written down (merger)
 - Five lane threads plus merger (§3b); per-lane progress files in `docs/lanes/`. Open: PR 54 (content lane).
