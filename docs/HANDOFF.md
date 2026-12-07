@@ -79,6 +79,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 7 Dec 2026, 21:10 UTC: mechanics lane batches 1–3 live (PR 52, "Add mechanics and side activities" thread)
+- Emma: "keep learning from other sites and videos with new mechanics, stories etc so we have a fuller guide". TIPS (`data/info.js`): new groups Food, drink and sleep; Training your stats; Fuel and repairs; Homes and garages; Busted or wasted. More rows in Control settings, Police, Driving, Boats, Fist fights, Phone, Relationship, Good to know. `ACT` `a15` street-race details. Batch 13's one-row fuel, die/busted and settings tips folded into these groups (no duplicates). Sources and skips: `docs/SWEEP-SEEN.md` mechanics batches 1–3.
+- check_accuracy 0 at Ch 1 and Ch 2, smoke 0; regress 230/231 at 420 (pin-sheet position test, not touched by this data-only change; passed to the UX lane).
 
 ### 7 Dec 2026, 21:45 UTC: car registration costs, batch 14 (continue thread)
 - 21 of 35 one-guide register costs in `VINFO` now agree with GTA Boss manufacturer pages: `p` flag lifted. Four clash (GTA Boss: can't register): CONFLICTS. Ten left unchecked, listed in SWEEP-SEEN batch 14.
