@@ -216,7 +216,8 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .cmpbar{position:fixed;z-index:1001;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px 6px 6px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.cmpbar[hidden]{display:none}.cmpbar .cmpgo{background:none;border:0;color:inherit;font:inherit;padding:8px 4px;cursor:pointer}.cmpbar .cmpx{width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font-size:18px;cursor:pointer}
 .cmpt td.best{color:#2e9d5b;font-weight:800}.cmpt thead th .lnk{font-weight:800;text-align:left}
 .mfsub{margin:12px 2px 4px;font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.mfsub .ct{font-weight:700;text-transform:none;letter-spacing:0}
-.hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
+.hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}
+.hfbar{flex-wrap:wrap}.hfbar .hfn{flex-basis:100%;font-weight:500;color:var(--muted)}.hfbar .hfn a{color:var(--sea)}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
 .ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
 .welc .kick{display:block;margin-bottom:6px}
@@ -2579,7 +2580,9 @@ const hfBar = () => { if (typeof cmpBar === "function") setTimeout(cmpBar, 0); c
   /* ticks right away, even when the list is re-drawn by an address change that doesn't run sync() */
   ins.forEach(i => { i.checked = !!st.done[i.dataset.id]; i.closest(".it").classList.toggle("done", i.checked); });
   if (!ids.length) return; const d = ids.filter(i => st.done[i]).length;
-  el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button></div>`); };
+  el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button>${hfNeed(ids)}</div>`); };
+/* GAPS #6 (wave 3): beside the found count, how many of the sets listed count towards 100% (COL_SET need), with the 100% list one tap away */
+const hfNeed = ids => { if (typeof COL_SET === "undefined") return ""; const n = ids.filter(i => COL_SET[i] && COL_SET[i].need).length; return n ? `<small class="hfn">${n} of these count towards 100% (their cards say how much you need) · <a href="#chal">100% list</a></small>` : ""; };
 const renderCollect = () => { LZ.delete("collect");
   colSync();
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }

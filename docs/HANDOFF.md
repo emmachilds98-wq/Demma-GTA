@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 06:25 UTC: "count towards 100%" beside Collect counts (lane C, this thread)
+- GAPS #6: under "N of M found", a line says how many of the listed rows count towards 100% (`COL_SET` with a `need`), "their cards say how much you need", and links the 100% list (`hfNeed` in `index.html`). Shows only where such rows are listed (Collectibles, All).
+- regress: scenario. check_accuracy 0 at Ch 2, smoke 0, regress 212/212 at 360/420/1280; 420 px look at `#collect/c`, no console errors.
+- Lane C left: district filter with found count (GAPS #2).
+
 ### 7 Dec 2026, 06:00 UTC: one style for single-source details (lane C, this thread)
 - GAPS #5: "(one guide …)", "(one source)", "(unconfirmed)" and "One guide only" in secret, encounter and Collect card text get one amber italic style (`unc()` in `index.html`, class `.unc.um`). No card-wide "One source" badge: in the data these markers cover one detail (a price, who can loot), not the whole card; the card-wide "Unconfirmed" badge stays for rows flagged `r`.
 - regress: scenario (e3, mj1). check_accuracy 0 at Ch 2, smoke 0, regress 211/211 at 360/420/1280; 420 px look at `e3`, no console errors.
