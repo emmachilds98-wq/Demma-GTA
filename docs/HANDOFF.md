@@ -80,6 +80,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 01:50 UTC: content lane PR 45 merged (coordinator)
+- Lane 2 PR 45 (`ps4upp`): 47 service vehicles `d235`–`d281` (new VCLS class "service"; VDB has all 277 base models), encounters `r132`–`r134` (Finbuster pitch, Jimmy Figg's seaplane base, man in the sewer), secrets `e119`–`e124` (Leviathan, Chiliad gossip, Deep Roots wall, Race and Chase 7, Lucia and Motivation, Little Sam Ch 3); TATS ranges and counts (6 studios two-source), STYD prices for 20 brands, "Magazine tattoos" tip, aliases. Sources and matched/rejected per batch in SWEEP-SEEN 7–11; one-source leads in DISCOVERIES. Inventory saved (2,088 items).
+- Known gap, sent to lane 1: service cards still offer "Build a custom one" and say "Stats not published yet" (fix: `vNoMod`, `cbCars`, `SIL.service`).
+- Lane 2 left: standouts vs COL `v` rows and lane 3's `sv` layer; ~40 informant "open from the start" place entries; prices for Mid, Callus, WHS, Podium Sports, three souvenir shops.
+- check_accuracy 0 at Ch 2, smoke 0, regress 184/184 at 360/420/1280; 420 px look at `#i=d235`, no console errors.
+- Pages deploy step failed three times in a row on 7 Dec ("Deployment failed, try again later", checks green): dispatching fresh runs.
+
 ### 7 Dec 2026, 01:35 UTC: map lane PR 44 merged and live (coordinator)
 - Lane 3 PR 44 (`k031e3`): 11 `mb` spots named by `c1 c2 c3 c18` (Ch 2) and `c5` (Ch 3) start "Ch N · " so Hide spoilers drops them (five renamed names recorded in inventory "moved"); `vp` needs no labels (all Ch 3; `g37` has its own Ch 1 pin). Field Guide re-read (696 dots), all 112 one-source rings compared: `v47` exact (Y Hotel, Field Guide 28 m, gtadb L16 67 m); `g53`, `v11` leads only.
 - Lane 3 still open: 286 fan-map safes (ask Emma), 15 non-Kenton treasures, CONFLICTS candidates `e94 r39 r98 r99 r120 r80`.
