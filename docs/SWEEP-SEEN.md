@@ -201,3 +201,6 @@ Rows `r35 r38 r39 r62 r77 r129`. Sources: thegameswiki random events (GTABase li
 - `r38`, `r35`, `r129`: steps added from thegameswiki, still one source (`r` kept). `r129` reward: Moreland 850 in the bikers' truck (one guide).
 - `r62`, `r77`: nothing new. Possible overlap to check in game: `r77` (ATV, jump the concession building, $500) and `r5` (car, jump the store roof, $500).
 - Leads, giga only: "Verhör durch Final Chapter" (two bikers torturing a prisoner at a North Kelly County airfield; free him and he names a gang operation): maybe `r129` or `r133`; "Brückenspringer" (bridge jumpers between the Starlet Motel and Kyle's farm steal your car if you jump; chase them on quads). Not added until a second source.
+
+## Thin Ch 1 encounters, batch 4 (7 Dec 2026, 09:15 UTC, resume thread)
+Rows `r22 r59 r73 r74 r75 r76 r107` checked against giga.de "38 verrückte Welt-Events" and timesaver.gg random events (7 Dec): no second source for any of them. Partial: giga "Mann klaut Polizeiauto" (a man steals a police car at a night checkpoint; no left-behind car or cocaine mentioned) may be `r76`. Rows unchanged, `r` flags kept. Next try: Dexerto N–Z if it serves, gamewith.jp / game8.jp random-event lists (Japanese, separate lineage).

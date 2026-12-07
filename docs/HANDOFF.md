@@ -85,6 +85,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - Also merged: map lane 2fdc56b (PIN-CHECKS: per-point chapter count is 357, not 440).
 - check_accuracy 0 at Ch 2, smoke 0 (6,169 pins), regress 223/223 at 360/420/1280; 420 px look at `#collect/hunt/cf`, no overflow, no console errors.
 
+### 7 Dec 2026, 09:15 UTC: thin Ch 1 encounters, batch 4 (this thread)
+- Seven thin Ch 1 rows checked against two more guides: no second source, rows unchanged (SWEEP-SEEN batch 4). Next lead: the Japanese random-event lists (gamewith.jp, game8.jp), a separate lineage.
+
 ### 7 Dec 2026, 09:00 UTC: thin Ch 2 encounters, batch 3 (this thread)
 - `r39` Kitty Litter garage raid now two-source (giga.de + thegameswiki), `r` flag dropped; steps added to `r35`, `r38`, `r129` (still one source). Two giga-only leads logged (Final Chapter interrogation, bridge jumpers). Detail in SWEEP-SEEN "Thin Ch 2 encounters, batch 3".
 - check_accuracy 0 at Ch 2, smoke 0 (data text only).
