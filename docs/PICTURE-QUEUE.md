@@ -10,6 +10,25 @@ How to use it:
 - Every caption should say what to notice ("Map: the trailer north of …", "Buy menu: Spangled Vatra, $…").
 - Chapter gating: everything here is Ch 0–2 unless marked; Emma is in Ch 2.
 
+## Wave 5 (7 Dec 2026, pictures lane): what's missing and where pictures can come from
+
+**Gaps** (`node tools/coverage.js`, 7 Dec): finds/secrets/encounters 313 of 469 with no picture; cars 223 of 279; guns and melee 38 of 75; shops 83 of 170 (67 of them clothes shops); salon looks 379 of 414 show the drawing.
+
+**Sources checked 7 Dec:**
+- Rockstar official media: all 138 screenshots, all 51 Ultimate Edition screenshots and all 12 Vintage Vice City pack shots are already in the app. Only new official images: 5 GTA+ benefit pictures (rockstargames.com/VI/gta-plus); low value for finding things, skip unless Emma has GTA+. Press review screenshots (38, Nov 18) come via outlets, not Rockstar's site: leave out.
+- Wikimedia Commons: only real-world adverts (Toronto, NYC); no in-game pictures with a free licence. GTA 6 Wiki and gtadb stay as before (cloud blocked; PC only).
+- **CC BY YouTube is the growing source.** 36 new videos, licence line "Creative Commons Attribution licence (reuse allowed)" confirmed on each watch page on 7 Dec in Emma's built-in browser:
+  - Cars and bikes (DPJ's own uploads, so no watermark issue): `Db3-YooZiaw` gold cars, `IunBm6IVAwM` barn finds, `6QqUv4JbdCI` and `-cajMhNDs3c` bulletproof cars, `dQtKQgQdOa0` five Elegys, `5DseNL71Wro` Eclipse, `pHMbyvzsJQs` Kamacho, `iac8rS1vMco` ten bikes. LunarGaming `m2YfB5YNpDI` Mammatus, `EiSOpX3On5U` Devil's Rope Gauntlet. EverythingGaming `tgzUIkcU6Ws` Youga, `smoHRscMrzM` Tailgater S. How to Everything `vB-2pLYvlWg` 16 Girlypop vehicles. Nippton `BvyZ9By2-zo` Shifter.
+  - Clothes: How to Everything `bOqnezOBgFM` every clothing item, `w0qTrXQVBW0` 79 outfits and watches, `Kc2deUFtke8` skirts, `Le3UrPSBv74` best outfits; LunarGaming `nYXQ4dPeyH4` gloves.
+  - Guns: AXAGEM `gsY2nRA_rBo` three practice-range guns.
+  - Encounters: How to Everything `2xg0XW2vEl0` every random encounter (32 min), `6-pjR7bJUGc` Port Gellhorn, `nry5ziEJA-Y` Vice City; Nathan Richardson `MyHYW3jn9cE` kidnapped-and-hunted. Storyboard-check first: the earlier How to Everything encounter video `s_oxyutrM-g` was a guide-site screen recording.
+  - Secrets and finds: How to Everything `qRmenbse_Jc`, `rgivswMt63A`, `8PIxty8sMy4`, `pswoO1qeYM0` (cards); TheNeonBrief `vp6CmH_eH6s` Bonnie and Clyde (Martha's 1922, Lyle's .38, Martha's Vamos); EveryThingGames `pCSyU6Zj7EE` drain the lake.
+  - Safes and robberies: How to Everything `eDGKIYCmd5M`; LegacyOfSal `QSj-PHhwgI4` Casa Guardia; LunarGaming `hGpW7_dahCU`, `4GrNCd2Iba0`, `5IAL9lWCN-A`.
+  - Tattoo: How to Everything `ON58vWCCYqs` Electric Fang.
+- New-video signal: re-uploaders now cite CC BY originals in their descriptions (e.g. Casas Plays `W1vfkaDFhuI`, Mateo Roblox `EiOLJsi0_iU`, Ftug `iv3weU3gUA8`). Use the originals, never the re-uploads.
+
+**Order of batches**: 43 cars and bikes (DPJ, Lunar), 44 encounters and secrets (Ch 1–2 first), 45 clothes items and shops, 46 safes and robbery spots, then re-scout weekly (`find_cc_videos.js`, CC filter) as uploads grow.
+
 ## Batch 41 (done 5 Dec 2026) and next
 - Done: 17 car stills from TheNeonBrief `9CbR5Kmb3EU` 0:35–9:36 (see HANDOFF Log). **Batch 42**: the same video's 9:36–18:20 (JDM, sports, monster trucks, novelty, farm), every 5 s, skipping frames with DPJ or Deltias Gaming watermarks.
 - `-tGxzUESkiE` (100% Guides, all 130 legendary weapons), `pu_j0P0se0w` and `93PX8dkexlo` are **Standard licence** (checked on the PC 5 Dec): leads only, never frames. The specials table below stays useful for times and order.
