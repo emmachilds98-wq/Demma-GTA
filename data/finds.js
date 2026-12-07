@@ -201,6 +201,7 @@ COL.push(
  ["v45","v","Key Cloner cars outside Vice City","Gold Rope Infernus (under the porch roof of a small waterside house on Reservoir St, Ambrosia: alarm, advanced tracker, about $34,750 to register) and Bloodless Jugular (detached garage by a white villa on Chastity Ave, north Belville: alarm, standard tracker, about $28,550). Both need the Key Cloner.",3,0],
  ["g53","g","Raul's 1922","Raul's office upstairs in the heist planning garage, Stockyard (Vice City): on the table next to his sunglasses. Guides disagree on when it's there (most say Chapter 5, one says Chapter 3), so check the table whenever you pass.",5,0],
  ["g54","g","DWNPLY's K17","Headliners: once you've dealt with DWNPLY in the break room, choose to stay in the club and the pistol is yours. One guide only (unconfirmed).",4,4,1],
+ ["g59","g","Pete's KZ-59","The Last Mile: Passing the Torch (Pilot Pete, Jason, Chapter 4): in the back room behind the red door of Pete's hangar at Sundown Private Airfield, on the table beside the safe (3718). Take it before you board the plane: you can't come back for it. A unique Kozlov KZ-59 rifle that can't be modified.",4,4,1],
  ["s13","s","Nola outfit from Watch It","Watch It: Dre'Quan offers two free looks, Nola Relaxed Attire and Nola Refined Attire. Jason keeps the one you pick and Dre'Quan wears the other. Take too long and Dre'Quan chooses, leaving Jason the Refined one. You can't have both.",4,4,1],
  ["v47","v","Dragon Gate Furia at the Y Hotel","Valet stand outside the Y Hotel, Washington Beach: a guest leaves a Dragon Gate Furia running. Drive off in it. About $36,250 to register.",4,0],
   ["v48","v","Ghosts Exposed Parkland (ghost-hunter wagon)","Declasse Ghosts Exposed Parkland in the driveway of a Halloween-decorated house in Capri. Driving it unlocks its livery at Vice Vinyl; about $10,500 to register at a Pay 'n' Spray. The video mentions a Chapter 2 condition; shown here from Chapter 3 until confirmed. One video source.",3,0],
@@ -253,7 +254,7 @@ const COL_SET = {
    COL_LINK: collectible id -> [mission name or side-quest id, relation]
    d = grab it during that mission (missable), u = that mission unlocks it, b = grab it before starting that mission */
 const COL_LINK = {
- g1:["Hit Kingpin Bowling","d"], g45:["Don Gone","d"], s9:["Day Release","d"], s10:["Don Gone","d"], s11:["Swamped","b"], g5:["Veteran Hunted (Bret 1)","u"], g6:["Checking Out","d"],
+ g1:["Hit Kingpin Bowling","d"], g59:["sq4-0","d"], g45:["Don Gone","d"], s9:["Day Release","d"], s10:["Don Gone","d"], s11:["Swamped","b"], g5:["Veteran Hunted (Bret 1)","u"], g6:["Checking Out","d"],
  g55:["Clean Up After Donnie","d"], g15:["The Missing Link","d"], g16:["Safe Word","u"], g17:["Cooties","u"], g23:["VCIA Takedown","d"], g24:["Photo/Shoot","u"],
  v1:["Daily Driver","d"], v2:["Twist Wrist, Smash, Grab (Billy 2)","u"], v3:["Moses","u"], v4:["Thrillbillies (Billy 1)","u"],
  v5:["sq2-3","u"], v7:["sq2-1","u"], v8:["Meet the Heders","u"], v9:["The Cartel Heist","b"], v10:["The Cartel Heist","b"],
