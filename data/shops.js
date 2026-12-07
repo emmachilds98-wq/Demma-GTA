@@ -88,6 +88,33 @@ const STYD = {
  "Podium Sports":["Trainers and sports accessories.","",0],
  "Flip Flop House":["Cheap sandals, trainers and beach accessories.","Canvas low-tops up to about $100 (one guide)",0]
 };
+/* STYL: where to see a brand's whole rack with prices, colours and pictures, until the app has its own catalogue (lane looks, 7 Dec 2026):
+   [Game8 store page, GTA Town store page]. Both list every piece they've logged by price; links only, nothing copied. */
+const STYL = {
+ "Slinger":["https://game8.co/games/GTA-6/archives/640491", "https://gtatown.com/style/stores/slinger"],
+ "This / That":["https://game8.co/games/GTA-6/archives/640543", "https://gtatown.com/style/stores/this-that"],
+ "Mid":["https://game8.co/games/GTA-6/archives/640563", "https://gtatown.com/style/stores/mid"],
+ "Suburban":["https://game8.co/games/GTA-6/archives/640746", "https://gtatown.com/style/stores/suburban"],
+ "Urban Legendz":["https://game8.co/games/GTA-6/archives/640748", "https://gtatown.com/style/stores/urban-legendz"],
+ "Drip Drops":["https://game8.co/games/GTA-6/archives/640743", "https://gtatown.com/style/stores/drip-drops"],
+ "Stock 305":["", "https://gtatown.com/style/stores/stock-305"],
+ "Alpha Sports":["https://game8.co/games/GTA-6/archives/640583", "https://gtatown.com/style/stores/alpha-sports"],
+ "Endzone":["https://game8.co/games/GTA-6/archives/640571", "https://gtatown.com/style/stores/endzone"],
+ "Eris":["https://game8.co/games/GTA-6/archives/640739", "https://gtatown.com/style/stores/eris"],
+ "Nola":["https://game8.co/games/GTA-6/archives/640585", "https://gtatown.com/style/stores/nola"],
+ "Ferruccio Tucci":["https://game8.co/games/GTA-6/archives/640659", "https://gtatown.com/style/stores/ferruccio-tucci"],
+ "De'luge Swimwear":["https://game8.co/games/GTA-6/archives/644836", "https://gtatown.com/style/stores/de-luge-swimwear"],
+ "Leroy's":["https://game8.co/games/GTA-6/archives/644838", "https://gtatown.com/style/stores/leroy-s"],
+ "The Wonder Whale":["https://game8.co/games/GTA-6/archives/644839", "https://gtatown.com/style/stores/wonder-whale"],
+ "Key Lento Kahuna":["https://game8.co/games/GTA-6/archives/644837", ""],
+ "Nifty Threads Island Wear":["https://game8.co/games/GTA-6/archives/644448", "https://gtatown.com/style/stores/nifty-threads-island-wear"],
+ "Hamlet Thrift":["https://game8.co/games/GTA-6/archives/644770", "https://gtatown.com/style/stores/hamlet-thrift"],
+ "Aline's Thrift Store":["https://game8.co/games/GTA-6/archives/644771", "https://gtatown.com/style/stores/aline-s-thrift-store"],
+ "Dr Froogal":["https://game8.co/games/GTA-6/archives/644772", "https://gtatown.com/style/stores/dr-froogal"],
+ "Bargain World":["https://game8.co/games/GTA-6/archives/644773", "https://gtatown.com/style/stores/bargain-world"],
+ "WHS":["https://game8.co/games/GTA-6/archives/640667", ""],
+ "Flip Flop House":["https://game8.co/games/GTA-6/archives/640752", ""]
+};
 /* Souvenir rows not named above share this line: summer tees, caps, sunglasses and Leonida merchandise (The Tab, gamerblurb). */
 const STYD_SOUV = "Souvenir and beach wear: summer tees, caps, sunglasses and Leonida merchandise. Prices seen about $12–$68, for example a Vice City sweatshirt about $65 and a raffia Panama hat $59.";
 const TATS = {
