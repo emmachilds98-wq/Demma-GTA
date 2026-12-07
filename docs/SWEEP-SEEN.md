@@ -204,3 +204,11 @@ Rows `r35 r38 r39 r62 r77 r129`. Sources: thegameswiki random events (GTABase li
 
 ## Thin Ch 1 encounters, batch 4 (7 Dec 2026, 09:15 UTC, resume thread)
 Rows `r22 r59 r73 r74 r75 r76 r107` checked against giga.de "38 verrückte Welt-Events" and timesaver.gg random events (7 Dec): no second source for any of them. Partial: giga "Mann klaut Polizeiauto" (a man steals a police car at a night checkpoint; no left-behind car or cocaine mentioned) may be `r76`. Rows unchanged, `r` flags kept. Next try: Dexerto N–Z if it serves, gamewith.jp / game8.jp random-event lists (Japanese, separate lineage).
+
+## Japanese random-event lists, batch 5 (7 Dec 2026, 12:40 UTC, continue thread)
+Sources: game8.jp/gta6/845208 (26 events plus two from comments) and gamewith.jp/gta6/586008 (6 events), read 7 Dec. Two separate Japanese guides, a lineage apart from the English GTABase copies.
+- **Added** `r135` Overturned car with a bag of goods (both lists: crash found while driving, bag of stolen goods, sell to a fence; Ch 1 by the open-world rule).
+- **Now two-source**: `r54` plane crash or burning boat (smoke marks it; plane: three cocaine packages, about $400 each; boat: jet ski helps, look underwater; game8 places a boat off Gambit Bay). `r` flag dropped.
+- **Matched, already in**: cash-truck and store robberies (`r66`, `r101`), Sahara cargo (`r42`), burning Sahara car (`r56`), tractor (`r2`), shot hunter (`r14`), Sal at the bowling alley (`r7`), bear and tourist (`r12`), dumpster lawyer (`r44`), Bring Out the Chimp (Ch 3 side job), Alan's wife (`r55`), Tootsie the cow (`e46`), Wyman's car (`v4`), Shirley's rum (main list), Gary the Gator (`e88`), Zeke and Pimple (`r123`), Hyde Island hunt (`e38`), foggy-road ghost (`e83`), UFO (`e1`/`e2`), motel tiger (`r15`), Beefslap's Apple Shot (`r3`), dog on a jet ski (`e19`), gunman passenger (`r52`).
+- **Leads, game8 only** (not added): a drunk in Keyrent at night who demands money and drops to $5 (no reward); a beggar outside Promenade Bistro, Ocean Beach, asking $1 up to $1,000 (reader comment only); a taco drive-thru worker giving a cap (reader comment only).
+- None of the thin Ch 1 rows (`r22 r59 r73–r76 r107`) or the giga leads appear in either list.

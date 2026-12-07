@@ -80,6 +80,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 12:45 UTC: Japanese random-event lists, batch 5 (continue thread)
+- No unmerged work: the remote branches ahead of `main` all predate the history rewrite (no merge base) and their content is on `main`.
+- game8.jp (26) and gamewith.jp (6) diffed against `ENC`: new `r135` Overturned car with a bag of goods (two sources, Ch 1); `r54` plane crash or burning boat now two-source with steps and reward, `r` dropped. Three game8-only leads logged. Detail in SWEEP-SEEN "Japanese random-event lists, batch 5"; inventory saved (2,091 items).
+- check_accuracy 0 at Ch 2, smoke 0, regress 223/223 at 360/420/1280; 420 px search look at `r135`, no console errors.
+- Next: thin Ch 3 encounters, then walkthroughs `sq3-1`, `sq3-3`, `sq0-0`.
+
 ### 7 Dec 2026, 06:40 UTC: UX lane C PR 51 merged: Hunt list (coordinator, wave 2 thread)
 - Lane C `3ggk89` d5cd7da (its thread was cut off 03:57–06:14; it rebuilt only what the six lane C items didn't cover): Hunt list (Collect › Tools, `#collect/hunt/<layer>`) with a Found tick on every collectible, hobby and stunt map spot, district chips with found/total, Next nearby between spots, Found it and Next nearby on the layer spot card, found spots drawn grey, 100% checklist auto-counts for flamingos and hoops. Reuses `colSet`, `lyPtCh`/`lyPtL`, the unc style. New additive save keys: `st.lyf[layer] = [[x, y, name]]`, `st.lyl`, `st.huHide` (nothing else in the save changes). 9 regress scenarios.
 - Also merged: map lane 2fdc56b (PIN-CHECKS: per-point chapter count is 357, not 440).
