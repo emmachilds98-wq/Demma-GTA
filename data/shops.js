@@ -55,39 +55,41 @@ const STY = [["ks1","Slinger","Clothes · Casual","Southside","Vice-Dale","VC",0
    The Tab (25 Nov), GameLeap, PowerPyx, gamerblurb, GTA Boom (GTA Fits), KeenGamer, Timesaver, RankedBoost and The Droid Guy (5–6 Dec).
    Every branch of one brand carries the same stock (PowerPyx, GTA Boom), so one visit per brand shows its range.
    STYD: brand name (as in STY) → [what it sells, prices seen ("" = none published), oneSource (1 = only one guide so far)].
+   STYD prices (7 Dec 2026): gta6gps.com's players' price list (23 Nov), Game8's brand pages, games.gg's outfit guide, a YouTube clothing guide (H4HZp07DYDc,
+   description and transcript), gtavl.com, cutscenewire, and MeowDB facts seen in search results (not fetched); "two guides" where two agree.
    TATS: studio id (STY xs) → [what stands out, oneSource]. 7 Dec 2026: counts and price ranges from tech4gamers, leonipedia, howtovideogame, playgta6.co.uk,
    bloxodes, bo3.gg and MeowDB facts seen in search results only (not fetched); a range is the lowest and highest price guides have logged, not a full menu. Shown on the shop sheet once lane 1 wires it. ===== */
 const STYD = {
- "Slinger":["Denim and everyday casual: jeans, tees, jackets and shoes. The most branches of any brand, all in Vice City.","",0],
- "This / That":["Casual boutique: everyday clothes, shoes and accessories.","",0],
+ "Slinger":["Denim and everyday casual: jeans, tees, jackets and shoes. The most branches of any brand, all in Vice City.","Jeans about $148, trucker jacket $150, graphic tees $60 (one guide); whole Slinger Apparel outfits $320 Jason, $359 Lucia (one guide)",0],
+ "This / That":["Casual boutique: everyday clothes, shoes and accessories.","Long-sleeve Cuban shirt $210, Lucia's black blazer $360, plain tees and tanks about $70 (one guide)",0],
  "Mid":["Plain everyday casual wear, shoes and accessories.","",0],
- "Suburban":["Streetwear.","",0],
- "Urban Legendz":["Streetwear.","",0],
- "Drip Drops":["Streetwear.","",0],
- "Stock 305":["Skate shop: current streetwear, trainers and accessories. Ultimate Edition only.","",0],
- "Alpha Sports":["Athletic wear: tracksuits, shorts, tops.","",0],
- "Endzone":["Athletic wear.","",0],
- "Eris":["Branded sportswear over several floors, by Sahara Arena.","",0],
- "Nola":["Dressy wear: suits, dress shirts, jackets, trousers and dresses (one guide calls it clubwear).","Jackets about $500–$700 (one guide)",0],
- "Ferruccio Tucci":["High-end designer formal wear: suits, dress shirts, jackets, trousers and dresses.","Jackets about $500–$700 (one guide)",0],
- "De'luge Swimwear":["Swimwear and smart beachwear, at the pricey end.","",0],
- "Leroy's":["Souvenir and beach wear: summer clothes, caps and sunglasses.","",0],
- "The Wonder Whale":["Colourful souvenir shop in the Key Lento artists' village: summer clothes and accessories.","",0],
+ "Suburban":["Streetwear.","Cargos $80, joggers and hoodies $155–175, Lucia's dresses up to $329 (one guide); a whole Suburban Fit $289 Jason, $310 Lucia (one guide)",0],
+ "Urban Legendz":["Streetwear.","About $43–$75 (one players' price list)",0],
+ "Drip Drops":["Streetwear.","About $32–$165 (one players' price list)",0],
+ "Stock 305":["Skate shop: current streetwear, trainers and accessories. Ultimate Edition only.","About $55–$1,600, the dearest streetwear: Lucia's ZKEE cut-out mini dress $1,350, Jason's Crome outfit $1,400 (two guides agree)",0],
+ "Alpha Sports":["Athletic wear: tracksuits, shorts, tops.","Track shorts $30, Heat tees $40, low-top trainers about $50–$57, Eris Rook 1 Highs $210 (one guide)",0],
+ "Endzone":["Athletic wear.","About $39–$415; the dearest is a jersey and track pants set at $415 (two guides)",0],
+ "Eris":["Branded sportswear over several floors, by Sahara Arena.","About $40–$140 a piece; sets like sports bra and sweatpants $265 or a jersey and shorts $325 (guides)",0],
+ "Nola":["Dressy wear: suits, dress shirts, jackets, trousers and dresses (one guide calls it clubwear).","About $70–$4,249; Nola Finery, the whole outfit, is $4,249, the dearest set (two guides)",0],
+ "Ferruccio Tucci":["High-end designer formal wear: suits, dress shirts, jackets, trousers and dresses.","About $180–$3,295: logo tees $180, loafers $755, heels $925–$1,695, a fitted suit with shoes (Ferruccio Tucci Finery) $2,899 and needs a bank account (two guides)",0],
+ "De'luge Swimwear":["Swimwear and smart beachwear, at the pricey end.","Up to about $8,400, the dearest clothes logged (one guide)",0],
+ "Leroy's":["Souvenir and beach wear: summer clothes, caps and sunglasses.","About $21–$46 (one players' price list)",0],
+ "The Wonder Whale":["Colourful souvenir shop in the Key Lento artists' village: summer clothes and accessories.","About $17–$50 (one players' price list)",0],
  "Billie's Key Lento Gift Shop":["Roadside souvenir shop: summer and beach wear.","",0],
  "Key Lento Kahuna":["Tropical shirts, caps, sunglasses and Leonida merchandise.","",1],
  "Lost Mines Souvenirs":["Quirky roadside souvenir shop: summer clothes and accessories.","",0],
- "Nifty Threads Island Wear":["Cheap casual: flannel shirts, cargo shorts, jeans, jackets and graphic tees.","Flannels about $22–$27, jungle jackets $29–$34 (one guide)",0],
- "Hamlet Thrift":["Second-hand and vintage, cheap.","",0],
- "Aline's Thrift Store":["Second-hand and vintage, cheap.","",0],
- "Dr Froogal":["Vintage clothes, shoes and accessories at bargain prices.","",0],
- "Bargain World":["Cheap vintage: tees, track shorts, jackets, dresses. The only clothes shop in Port Gellhorn.","Tees $6–$11, shorts $5–$9, jackets about $28, slip dresses $22–$30 (one guide)",0],
+ "Nifty Threads Island Wear":["Cheap casual: flannel shirts, cargo shorts, jeans, jackets and graphic tees.","About $8–$55: flannels $22–$27, jungle jackets $29–$34 (two guides)",0],
+ "Hamlet Thrift":["Second-hand and vintage, cheap.","About $12–$109 (one players' price list)",0],
+ "Aline's Thrift Store":["Second-hand and vintage, cheap.","About $38–$93 (one players' price list)",0],
+ "Dr Froogal":["Vintage clothes, shoes and accessories at bargain prices.","Cheapest pieces logged: a dollar-print bucket hat $22 (Lucia), a crew-neck tank $27 (Jason) (one guide)",0],
+ "Bargain World":["Cheap vintage: tees, track shorts, jackets, dresses. The only clothes shop in Port Gellhorn.","The cheapest in the game, about $5–$33: tees $6–$11, shorts $5–$9, jackets about $28, slip dresses $22–$30 (two guides)",0],
  "Callus":["High-end shoes: dress shoes, boots and sandals.","",0],
  "WHS":["Discount trainers, boots and sandals.","",0],
  "Podium Sports":["Trainers and sports accessories.","",0],
- "Flip Flop House":["Cheap sandals, trainers and beach accessories.","",0]
+ "Flip Flop House":["Cheap sandals, trainers and beach accessories.","Canvas low-tops up to about $100 (one guide)",0]
 };
 /* Souvenir rows not named above share this line: summer tees, caps, sunglasses and Leonida merchandise (The Tab, gamerblurb). */
-const STYD_SOUV = "Souvenir and beach wear: summer tees, caps, sunglasses and Leonida merchandise.";
+const STYD_SOUV = "Souvenir and beach wear: summer tees, caps, sunglasses and Leonida merchandise. Prices seen about $12–$68, for example a Vice City sweatshirt about $65 and a raffia Panama hat $59.";
 const TATS = {
  xs1:["The first studio you can reach (Key Lento, Chapter 1) and the biggest menu logged, 65–73 designs. Prices run from a small Anchor at $53 (the cheapest in the game) to Battle Royale, a back piece at $8,120. The Rose costs $195 outline, $365 shaded, $675 in colour.",0],
  xs2:["Black and grey work: skulls, reapers, roses and crime imagery. About 26 designs (14 Jason, 12 Lucia), roughly $450 to $7,560, for example Skulls & Web on the neck ($820, Jason) and Shackled Rose ($570, Lucia).",0],
