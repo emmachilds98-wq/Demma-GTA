@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 21:45 UTC: car registration costs, batch 14 (continue thread)
+- 21 of 35 one-guide register costs in `VINFO` now agree with GTA Boss manufacturer pages: `p` flag lifted. Four clash (GTA Boss: can't register): CONFLICTS. Ten left unchecked, listed in SWEEP-SEEN batch 14.
+- Batch 13's deploy failed twice on GitHub's side ("No artifacts named github-pages", checks green); this push redeploys both.
+- check_accuracy 0 at Ch 2, smoke 0 (data flags only).
+
 ### 7 Dec 2026, 21:05 UTC: new tips, batch 13; lanes split (continue thread)
 - TIPS (`data/info.js`): If you die or get busted (gamertagmythras round-up of Push Square, VGC, GameRant, Game8), Pocket cash limit (four guides), No stock market (one guide), Fuel and repairs at the pump (PC Gamer, KeenGamer), Photo Studio (Beebom, Of Zen 17 filters), Easier fights and crashes (GGRecon citing Push Square, ixbt), Throw a melee weapon (ixbt, one guide). Cheats: Gellhorn Raceway no longer tagged Ch 2. The rest of ixbt's 45 hidden features were already in.
 - check_accuracy 0 at Ch 1 and Ch 2, smoke 0, regress 231/231 at 360/420/1280.

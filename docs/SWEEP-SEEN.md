@@ -242,3 +242,10 @@ Sources: gamesfuze "all nightclub locations and how to enter (locked)", dtgre "n
 Rows `r49 r50 r51 r97 r104 r112 r113 r122 r124 r125 r127` searched by name and scene (three web searches) and against timesaver.gg and mapmaster.io random events (7 Dec). mapmaster uses Open GTA 6 Map's event names ("Undercover Cop Torture", "ATM Scam", "Junkie Robbing the Store"), so it is the same GTABase lineage: never a second source. timesaver lists none of them. No rows changed; `r` flags kept.
 - **Leads, mapmaster only** (not added; one lineage): "Vice City Synth Demo" (synth in the second-floor studio of the western Capri villa plays the Vice City theme), "Vice City Tribute Gone Wrong" (a gnome in Tommy-style briefs on top of the AC unit on the Starlet Motel roof), "Crosstown Motel Mugger" (motel courtyard, east Crosstown; loot him to get your money back).
 - Stop rule for these rows: the English guide pool is exhausted; only a new lineage (another language's list, a video) can lift them.
+
+## Car registration costs, batch 14 (7 Dec 2026, 21:40 UTC, continue thread)
+35 `VINFO` rows carried `p` (register cost from Rock Paper Shotgun only). GTA Boss (gtaboss.gg) manufacturer pages (Vapid, Declasse, Bravado, Willard, Benefactor, Maibatsu, Schyster, BF, Canis; read 7 Dec) give "Cost to Register" per model.
+- **Agree, `p` lifted (21)**: d6 d14 d16 d24 d59 d60 d72 d74 d91 d103 d124 d125 d126 d128 d129 d144 d154 d156 d159 d163 d166.
+- **Clash (CONFLICTS)**: d131 Swamp Blaster, d153 Moocher, d160 Trotter, d165 Boomazoom: GTA Boss says "Can't register". `p` kept.
+- **Not checked yet**: d20 Cuban Hermes, d38 Kit Car (no price), d61 Sirius Transgressor, d127 Mer-Can Blast, d132 HVY Wastelander, d150 Brute Boxville, d152 Osprey Journey, d168 Nagasaki Carbon RS, d171 Shift-E Fan-E, d173 Principe Esskey (their manufacturer pages). GTA Boss's sell values are not Moses' prices: not compared.
+- thetab "25 cheapest and most expensive to register" (7 Dec) shares none of these rows.
