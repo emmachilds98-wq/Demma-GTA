@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 02:10 UTC: UX lane PR 46 batch 1 merged (coordinator)
+- Lane 1 `75yply` 12dfbc8: service vehicles (`vNoMod` incl. class "service") get no "Build a custom one" and no "Stats not published yet", own truck silhouette (`SIL.service`), left out of the Car builder; regress scenario. "+ Compare" still shows on vehicles with no stats (left as is). PR 46 stays open: lane 1 adds search row buttons (§4 item 5) to it next.
+- check_accuracy 0 at Ch 2, smoke 0, regress 186/186 at 360/420/1280; 420 px look at `#i=d235`, no console errors.
+
 ### 7 Dec 2026, 01:50 UTC: content lane PR 45 merged (coordinator)
 - Lane 2 PR 45 (`ps4upp`): 47 service vehicles `d235`–`d281` (new VCLS class "service"; VDB has all 277 base models), encounters `r132`–`r134` (Finbuster pitch, Jimmy Figg's seaplane base, man in the sewer), secrets `e119`–`e124` (Leviathan, Chiliad gossip, Deep Roots wall, Race and Chase 7, Lucia and Motivation, Little Sam Ch 3); TATS ranges and counts (6 studios two-source), STYD prices for 20 brands, "Magazine tattoos" tip, aliases. Sources and matched/rejected per batch in SWEEP-SEEN 7–11; one-source leads in DISCOVERIES. Inventory saved (2,088 items).
 - Known gap, sent to lane 1: service cards still offer "Build a custom one" and say "Stats not published yet" (fix: `vNoMod`, `cbCars`, `SIL.service`).
