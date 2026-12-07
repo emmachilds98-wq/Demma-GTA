@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 08:30 UTC: Ch 3 activities, batch 2 (this thread)
+- New activity `a26` Strip clubs (Nine1Nine Ch 1, Jack of Hearts Ch 3, dance prices; keengamer + egamers) in a new ACT group "Clubs and nightlife"; inventory saved (2,090 items). Details and leftovers in SWEEP-SEEN "Ch 3 activities, batch 2".
+- check_accuracy 0 at Ch 2 (Ch 1 still 2, unchanged from before), smoke 0, regress 214/214 at 360/420/1280 (the 420 px pin-sheet check flaked once more and passed on re-run: it still needs a sturdier wait); 420 px look at `a26`, no console errors.
+
 ### 7 Dec 2026, 08:00 UTC: Ch 4–5 content recheck, batch 1 (this thread)
 - Coordinator (05:46, Emma's standing preference): start the chapter-by-chapter recheck with Ch 4–5. Six new sources read (SWEEP-SEEN "Ch 4–5 recheck, batch 1"): 20 leads all already in; three rows sharpened: Eddie Acosta's party (Heathcliff Heights, parachute exit), `e6` tank (Hauners Ridgway, can't be registered), `ENDS[5]` note (nothing else lost after the credits). Two clashes logged in CONFLICTS.
 - Ch 4–5 now look complete for missables and side content. Next: Ch 3 activities (Vice City venues, ACT has 2 at Ch 3), then thin encounters still listed in the SWEEP-SEEN matrix.

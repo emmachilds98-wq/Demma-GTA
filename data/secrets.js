@@ -127,7 +127,7 @@ const SECRETS = [
 ["e124", "Little Sam in Boobie's crew", 3, "During the Chapter 3 story mission Boobie Time", ["Look at the people round Boobie: a quiet older man in a Rockstar logo shirt is called Little Sam.", "Fans read him as a nod to Sam Houser; Rockstar hasn't said."], "Nothing; a cameo.", ""],
 ];
 /* activities: [id, group, name, where/how, from chapter, nearby in chapter (0 = spread out), cost, what it gives, flags x=leaves at chapter end, kind (see KINDS in data/map.js)] */
-const AGRP = [["fit","Fitness and stats"],["shoot","Shooting ranges"],["pool","Pool"],["race","Racing"],["drone","Drone races"],["golf","Golf"],["game","Video games"],["out","Outdoors"]];
+const AGRP = [["fit","Fitness and stats"],["shoot","Shooting ranges"],["pool","Pool"],["race","Racing"],["drone","Drone races"],["golf","Golf"],["game","Video games"],["out","Outdoors"],["night","Clubs and nightlife"]];
 const ACT = [
  ["a1","fit","Join a gym","Gyms need a membership. Weights raise Strength (your health bar); bench press alternates L2 and R2. Stats are tracked per character, so train both.",2,0,"Membership","Strength, Gym Member challenge","","hobby"],
  ["a2","fit","Cardio anywhere","Running, swimming, cycling, kayaking and treadmills raise Cardio (stamina). Eat and sleep too: skipping them slowly makes both characters worse.",1,0,"Free","Stamina, fitness challenges","","hobby"],
@@ -153,7 +153,8 @@ const ACT = [
  ["a22","out","Hunting for Bret (Jason)","Lummox County. Use the W-22 on small game so carcasses stay whole; take alligators, bears, boar and crocodiles with a heavier rifle from a distance. Sell carcasses for cash. An early target deck (the fourth, in one guide) gives the Camo Hunting Outfit: Killtelligence windbreaker, T-shirt, cap, cargos and boots. Animals take longer to notice you in it. His ninth hunt unlocks the Shrewsbury SMS-01.",2,2,"Free","Cash, a gun, 15 target decks for 100%","","hunting"],
  ["a23","out","Rare and unique animals","Watch for the Piebald Whitetail Buck, Blue Axanthic Iguana, Mosaic Mottled Duck, Leonida Wild White Tom and White River Otter. Legendary Hunter challenge: all 8 unique animals.",1,0,"Free","Challenges, Fair Game trophy","","hunting"],
  ["a24","out","Fishing","Open from the start. Catch and release only, so no cash, but it builds Focus. Big Fish challenge: one of 20 lb or more.",1,0,"Free","Focus, fishing challenges","","fishing"],
- ["a25","out","Study animals","Look at animals through binoculars to study them: 20 for Zoologist, 100 of 255 for 100%. Each dog and cat breed counts.",1,0,"Free","Encyclopedia progress","","hobby"]
+ ["a25","out","Study animals","Look at animals through binoculars to study them: 20 for Zoologist, 100 of 255 for 100%. Each dog and cat breed counts.",1,0,"Free","Encyclopedia progress","","hobby"],
+ ["a26","night","Strip clubs: Nine1Nine and Jack of Hearts","Nine1Nine: Downtown Vice City, next to The Vault nightclub, open from Gone Fishing (Ch 1). Jack of Hearts, Boobie Ike's club: north Crosstown, Vice City, open from Welcome to Vice City (Ch 3). Delights in Port Gellhorn has dances too. Face a dancer and hold L2 / LT to greet her, then pick a paid dance; she takes you to a VIP room. Jason and Lucia can go together and neither gets jealous (one guide).",1,0,"Private dance: Delights $40, Nine1Nine $300, Jack of Hearts $1,000 (check the on-screen price; guides differ); tips $5 to $50","Nothing to collect: drinks, stage shows and VIP rooms","","hobby"]
 ];
 /* crime */
 const ROB = [
