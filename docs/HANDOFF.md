@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 07:30 UTC: Area picker on Secrets (this thread)
+- Secrets gets the same "Area" select (above the lists): one area narrows both secrets (`SEC_REG`) and encounters (their region), with found/listed per area for the chapter view; `st.secReg`, view only (`secRegBox`, `secIn`, `encIn` in `index.html`).
+- `r11`/`r69` were already folded into `e46` on 6 Dec (inventory "moved"); nothing to do. Wave 3 open item left: second map for `g53`.
+- regress: scenario. check_accuracy 0 at Ch 2, smoke 0, regress 214/214 at 360/420/1280; 420 px look, no console errors. (The 07:05 docs deploy was cancelled by this newer push, as expected.)
+
 ### 7 Dec 2026, 07:05 UTC: wave 3 done (this thread)
 - Lane A and B wave 3 batches merged at 04:30; lane C's six items live by 06:55 (set rewards, per-point chapters, Next nearby, one-source style, count towards 100%, Area picker). Field Guide discovery leads (GAPS) re-checked: all already in or rejected on purpose; GAPS line marked.
 - Still open from wave 3: second map for `g53` (lane A); `r11`/`r69` (one event, two rows: pick the id that keeps the pin, keep the other id working). Then §4's longer items: lane 2 item 1 full chapter re-check (Ch 4–5 content), item 3 theihtishaam leads, item 5 second sources; lane 1 Area picker on Secrets (`SEC_REG`) if wanted.

@@ -1853,6 +1853,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       
       <h2 style="margin:4px 0 6px">Permanent boosts</h2>
       <div class="tiles t3b" id="boostTiles"></div>
+      <div id="secReg"></div>
       <div id="secList"></div>
       <h2 style="margin:18px 0 4px">Random encounters with rewards</h2>
       <p class="note" style="margin:0 0 8px">No map icon: listen for shouting, sirens or gunfire and use Focus to find the source. Once finished they don't come back.</p>
@@ -2366,7 +2367,7 @@ const offSave = async () => { if (offBusy) return; if (!offSizes) { await offSiz
   await pool(urls, 4, async u => { try { if (!(await c.match(u))) { const r = await fetch(u, {cache:"no-store"}); if (r.ok) await c.put(u, r); else if (r.status !== 404) bad++; } } catch (e) { bad++; } done++; if (done % 5 === 0 || done === urls.length) m.textContent = `Saving ${done} of ${urls.length}…`; });
   offBusy = false; offSizes = null; st.offAt = Date.now(); st.offCh = st.ch; save(); $("#offGo").textContent = "Work out the size"; m.className = "msg" + (bad ? " err" : ""); m.textContent = bad ? `Saved, but ${bad} file${bad > 1 ? "s" : ""} didn't come through. Tap again to fill the gaps.` : "Saved. Pictures and the map up to your chapter now work without signal."; offInfo(); };
 document.addEventListener("click", e => { if (e.target.closest("#offGo")) { offSave(); return; } if (e.target.closest("#offDel")) { const b = e.target.closest("#offDel"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove"; return; } caches.delete(OFFK).then(() => { delete b.dataset.sure; b.textContent = "Remove the offline copy"; delete st.offAt; delete st.offCh; save(); $("#offMsg").textContent = "Offline copy removed."; offInfo(); }); } });
-document.addEventListener("change", e => { if (e.target.id === "colReg") { st.colReg = e.target.value; save(); renderCollect(); sync(); } });
+document.addEventListener("change", e => { if (e.target.id === "colReg") { st.colReg = e.target.value; save(); renderCollect(); sync(); } if (e.target.id === "secRegSel") { st.secReg = e.target.value; save(); renderSecrets(); renderEnc(); sync(); } });
 document.addEventListener("change", e => { if (e.target.closest("#offPic,#offMap,#offPl")) { offSizes = null; $("#offGo").textContent = "Work out the size"; $("#offMsg").textContent = ""; } });
 document.addEventListener("click", e => { if (e.target.closest("#newOk")) { seenSet(seenNow()); NEWD = null; renderNew(); toast("Cleared"); } });
 
@@ -2657,9 +2658,10 @@ const encCard = e => { const b = `${e[9] !== "encounter" ? kindBd(e[9]) : ""}${c
 const renderEnc = () => {
   const f = F(), ch = f === "all" ? 0 : f;
   const ok = e => !ch || e[2] <= ch;
-  const near = ch ? ENC.filter(e => ok(e) && (NEAR[ch] || []).includes(e[3])) : [];
-  const rest = ENC.filter(e => ok(e) && !near.includes(e));
-  const later = ch ? ENC.filter(e => e[2] > ch).length : 0;
+  const EX = ENC.filter(encIn);
+  const near = ch ? EX.filter(e => ok(e) && (NEAR[ch] || []).includes(e[3])) : [];
+  const rest = EX.filter(e => ok(e) && !near.includes(e));
+  const later = ch ? EX.filter(e => e[2] > ch).length : 0;
   const g = (dot, t, l) => l.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${t}</b><span class="ct" data-gids="${l.map(e => e[0]).join(" ")}">${l.length}</span></div><div class="gc">${l.map(encCard).join("")}</div>` : "";
   $("#encList").innerHTML = g("r", `Near you in Chapter ${ch}`, near) + g("t", ch ? "Elsewhere" : "All encounters", rest) + (later ? `<p class="note">${later} more turn up in later chapters.</p>` : "");
 };
@@ -3546,15 +3548,20 @@ const ixOfPc = c => (MIDX.find(x => x[5].includes("pc:" + c)) || [IX_PC[c] || "o
 document.addEventListener("click", e => { const b = e.target.closest("[data-ivm]"); if (!b) return; const k = b.dataset.ivm; if (ivMore.has(k)) ivMore.delete(k); else ivMore.add(k); renderInView(); });
 const openPlace = k => { hiOther("g:" + k); const p = GPL[k]; if (!p) return; $("#pinSheet").innerHTML = `<div class="ps">${plPic(k) ? `<div class="psb big">${ppImg(k, "pscov")}<span>${p[0]}</span></div>` : ""}<button class="psx" data-pclose aria-label="Close">×</button><small>${(PCM[placeCat(p)] || [0, GPLN[p[4]]])[1]} · place from the community map${plPic(k) ? " · in-game photo" : ""}</small><h3>${p[0]}</h3><p>${p[1] || "Leonida"}</p>${p[5] ? `<p><b>Real-life inspiration:</b> ${p[5]}</p>` : ""}${p[6] ? "" : '<p class="note">Fans aren\'t fully sure of this one yet.</p>'}<div class="acts"><a class="ab" href="${photoUrl(p[0])}" target="_blank" rel="noopener">See photos</a><a class="ab" href="${vidUrl(p[0])}" target="_blank" rel="noopener">Watch</a><button class="ab" data-mzoom="${k}">Zoom here</button><button class="ab" data-wpset="${g2ll(p[2], p[3]).join(",")}">Set waypoint</button><button class="ab" data-near="g:${p[2]},${p[3]}">What's near here</button></div><p class="note">Community placement, roughly where fans have matched it from trailers and screenshots.</p></div>`; $("#pinSheet").hidden = false; ppFill($("#pinSheet")); };
 
+/* wave 3: the Collect Area picker on Secrets too: one area for secrets (SEC_REG) and encounters (their region); it only narrows the lists (st.secReg) */
+const secRg = () => REGN[st.secReg] ? st.secReg : "", secIn = s => !secRg() || SEC_REG[s[0]] === secRg(), encIn = e => !secRg() || e[3] === secRg();
+const secRegBox = f => { const okc = c => f === "all" || c <= f, rows = r => SECRETS.filter(s => SEC_REG[s[0]] === r && okc(s[2])).map(s => s[0]).concat(ENC.filter(e => e[3] === r && okc(e[2])).map(e => e[0])), rg = secRg();
+  $("#secReg").innerHTML = `<div class="creg"><label for="secRegSel">Area</label><select id="secRegSel"><option value="">All of Leonida (found/listed)</option>${Object.keys(REGN).map(r => [r, rows(r)]).filter(x => x[1].length || x[0] === rg).map(([r, l]) => `<option value="${r}"${r === rg ? " selected" : ""}>${REGN[r].replace(/ \(.*\)/, "")} · ${l.filter(i => st.done[i]).length}/${l.length}</option>`).join("")}</select></div>${rg ? `<p class="note">Only ${REGN[rg]}; secrets with no known area are left out.</p>` : ""}`; };
 const renderSecrets = () => { LZ.delete("secrets");
-  const f = F();
+  const f = F(); secRegBox(f);
+  const SX = SECRETS.filter(secIn);
   let html = "";
   const sg = (dot, t, l) => l.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${t}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(secCard).join("")}</div>` : "";
   $("#boostTiles").innerHTML = [["All three","Alien rescue","e2"],["Health","Defeat Satan","e32"],["Health","Radar base drug","e43"],["Stamina","The Final Flush","e4"],["Stamina","Mushroom course","e9"],["Stamina","Kyle's strawberry","m2-14"],["Focus","Iguana practice","e41"],["Focus","Injured hunters","e44"],["Focus","Brainwashing","e7"]].map(t => { const c = (SECRETS.find(x => x[0] === t[2]) || [])[2] || 0; return `<button class="tile" data-jump="${t[2]}"><b>${t[0]}</b><span>${t[1]}${c > (st.ch || 1) ? ` · Ch ${c}` : ""}</span></button>`; }).join("");
-  if (f === "all") { [1,2,3].forEach(k => { html += sg("t", `From Chapter ${k}`, SECRETS.filter(s => s[2] === k)); }); }
+  if (f === "all") { [1,2,3].forEach(k => { html += sg("t", `From Chapter ${k}`, SX.filter(s => s[2] === k)); }); }
   else {
-    const now = SECRETS.filter(s => s[2] === f), old = SECRETS.filter(s => s[2] < f), later = SECRETS.filter(s => s[2] > f).length;
-    const boosts = SECRETS.filter(s => s[2] <= f && (s[6] || "").includes("b"));
+    const now = SX.filter(s => s[2] === f), old = SX.filter(s => s[2] < f), later = SX.filter(s => s[2] > f).length;
+    const boosts = SX.filter(s => s[2] <= f && (s[6] || "").includes("b"));
     html += sg("y", "Permanent boosts open to you", boosts);
     html += sg("r", `New in Chapter ${f}`, now.filter(s => !(s[6] || "").includes("b")));
     html += sg("t", "Open from earlier chapters", old.filter(s => !(s[6] || "").includes("b")));

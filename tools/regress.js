@@ -484,6 +484,14 @@ const srv = http.createServer((q, r) => {
     t(ar.n > 0 && !ar.off && /\d+\/\d+/.test(ar.opt) && ar.ch === ch0, "Collect: Area = Vice City lists only Vice City finds with a found count; chapter unchanged", JSON.stringify(ar));
     await p.selectOption("#colReg", ""); await wait(500);
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    // the Area picker on Secrets narrows secrets and encounters to one area, chapter unchanged
+    await p.evaluate(() => { location.hash = "secrets"; }); await wait(900);
+    const sc0 = await p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).ch);
+    await p.selectOption("#secRegSel", "PG"); await wait(700);
+    const sr = await p.evaluate(() => { const s = [...document.querySelectorAll("#secList .it[data-mid]")].map(e => e.dataset.mid), en = [...document.querySelectorAll("#encList .it[data-mid]")].map(e => e.dataset.mid); return { s: s.length, e: en.length, offS: s.filter(i => SEC_REG[i] !== "PG").length, offE: en.filter(i => (ENC.find(x => x[0] === i) || [])[3] !== "PG").length, ch: JSON.parse(localStorage.getItem("leonida-guide")).ch }; });
+    t(sr.s > 0 && sr.e > 0 && !sr.offS && !sr.offE && sr.ch === sc0, "Secrets: Area = Port Gellhorn lists only its secrets and encounters; chapter unchanged", JSON.stringify(sr));
+    await p.selectOption("#secRegSel", ""); await wait(500);
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     // GAPS #1: a special item's pin offers the next nearby unfound one of the same kind, and tapping it opens that pin
     await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "g1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
     const nx = await p.evaluate(() => { const b = document.querySelector("#pinSheet .nxn [data-mpin]"); const c = b && COL.find(x => x[0] === b.dataset.mpin); return b ? { id: b.dataset.mpin, ck: c && c[1], n: c && c[2] } : null; });
