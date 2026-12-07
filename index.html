@@ -216,7 +216,9 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .cmpbar{position:fixed;z-index:1001;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px 6px 6px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.cmpbar[hidden]{display:none}.cmpbar .cmpgo{background:none;border:0;color:inherit;font:inherit;padding:8px 4px;cursor:pointer}.cmpbar .cmpx{width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font-size:18px;cursor:pointer}
 .cmpt td.best{color:#2e9d5b;font-weight:800}.cmpt thead th .lnk{font-weight:800;text-align:left}
 .mfsub{margin:12px 2px 4px;font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.mfsub .ct{font-weight:700;text-transform:none;letter-spacing:0}
-.hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
+.hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}
+.creg{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-weight:700}.creg select{flex:1;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-weight:600;padding:4px 8px}
+.hfbar{flex-wrap:wrap}.hfbar .hfn{flex-basis:100%;font-weight:500;color:var(--muted)}.hfbar .hfn a{color:var(--sea)}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
 .ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
 .welc .kick{display:block;margin-bottom:6px}
@@ -320,6 +322,7 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .cal{margin:8px 0 4px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--sea) 10%,var(--card))}
 .cal.r{background:color-mix(in srgb,var(--coral) 12%,var(--card))}
 .cal.y{background:color-mix(in srgb,var(--sun) 14%,var(--card))}
+.cset ul{margin:4px 0 2px;padding-left:18px}.cset li{margin:3px 0}.cset small{display:block;color:var(--muted)}
 .cal>b{display:block;font-size:13px;font-weight:700;color:var(--sea);margin-bottom:6px}
 .cal.r>b{color:var(--coral)}.cal.y>b{color:var(--sun)}
 .jls{display:flex;flex-wrap:wrap;gap:6px}
@@ -1364,7 +1367,7 @@ img.pcard{object-fit:cover}
 .lkareas button b{font:700 13px Archivo,sans-serif;line-height:1.1;text-align:center}.lkareas button small{font-size:11px;color:var(--muted)}
 .lkareas button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lkareas button.on small{color:inherit;opacity:.8}
 .lksub{margin:-2px 0 6px}
-.lksr.exr .ab,.lksr.exs .ab{grid-column:auto;justify-self:end}.exh{font:700 15px Archivo,sans-serif;margin:14px 0 2px}.exr.got b{color:var(--sea)}.unc{font-style:italic}.exlink{border:0;background:none;padding:0;color:var(--sea);font:inherit;text-decoration:underline;cursor:pointer}
+.lksr.exr .ab,.lksr.exs .ab{grid-column:auto;justify-self:end}.exh{font:700 15px Archivo,sans-serif;margin:14px 0 2px}.exr.got b{color:var(--sea)}.unc{font-style:italic}.unc.um{color:var(--sun);font-size:.92em}.exlink{border:0;background:none;padding:0;color:var(--sea);font:inherit;text-decoration:underline;cursor:pointer}
 .lktiles .mtile{min-height:58px}.lkcats button{flex:none;height:40px;padding:0 13px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}.lkcats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lkfb{min-height:42px}.lkfb[aria-expanded=true],.lkfb.act{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .lkfp{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -1850,6 +1853,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       
       <h2 style="margin:4px 0 6px">Permanent boosts</h2>
       <div class="tiles t3b" id="boostTiles"></div>
+      <div id="secReg"></div>
       <div id="secList"></div>
       <h2 style="margin:18px 0 4px">Random encounters with rewards</h2>
       <p class="note" style="margin:0 0 8px">No map icon: listen for shouting, sirens or gunfire and use Focus to find the source. Once finished they don't come back.</p>
@@ -2119,6 +2123,11 @@ const missionLinks = mid => {
   return out;
 };
 const grabCount = mid => (LINKS_BY[mid] || []).filter(x => (x[1] === "d" || x[1] === "b") && !st.done[x[0]]).length;
+/* wave 3: a collectible set's size, what 100% needs and what it unlocks (COL_SET in data/finds.js); rewards that are a trophy, item or cheat open it */
+const colSet = cid => { const S = typeof COL_SET !== "undefined" && COL_SET[cid]; if (!S) return ""; let ch = 0;
+  const rw = g => { const l = g[2]; if (l && (/^t\d+$/.test(l) || COLN[l])) return `<button class="jl t" data-jump="${l}">${g[1]}</button>`; if (l && typeof CHEATS !== "undefined" && CHEATS.some(c => c[0] === l)) { ch = 1; return `<a class="jl t" href="#cheats">${g[1]}</a>`; } return g[1]; };
+  const li = S.get.map(g => `<li>${g[0]}: ${rw(g)}</li>`).join("");
+  return `<div class="cal cset"><b>The set and what it unlocks</b><span>${S.n}${S.need ? ` · for 100%: ${S.need}` : " · not needed for 100%"}</span><ul>${li}</ul>${S.note ? `<small>${S.note}</small>` : ""}${ch ? "<small>Cheats only work after the story, but what you collect before then counts.</small>" : ""}${S.u ? `<small>Unconfirmed: ${S.u}</small>` : ""}</div>`; };
 const colLinks = cid => { const L = COL_LINK[cid]; if (!L) return ""; const mid = midOf(L[0]); if (!mid) return ""; const lab = L[1] === "d" ? "Get it during" : L[1] === "b" ? "Get it before" : "Unlocked by"; return `<div class="cal ${L[1] === "u" ? "t" : L[1] === "d" ? "r" : "y"}"><b>${lab}</b><div class="jls">${jl(mid, L[1] === "u" ? "t" : L[1] === "d" ? "r" : "y")}</div></div>`; };
 const WHON = {J:"Jason",L:"Lucia",B:"Both",E:"Either",A:"Go alone",T:"Take both",X:"Train both"};
 const WHOT = {J:"Play as Jason",L:"Play as Lucia",B:"Uses both: the game switches between them",E:"Either character",A:"Go alone: your partner mustn't be with you",T:"Bring your partner, or have both playable",X:"Stats are per character, so do it with each"};
@@ -2139,6 +2148,9 @@ const badges = m => {
 };
 const openSet = new Set();
 const isOpen = id => openSet.has(id);
+/* GAPS #5 (wave 3): single-source details read the same everywhere: "(one guide …)", "(one source)", "(unconfirmed)" in card text get one amber italic style.
+   The card-level "Unconfirmed" badge stays only for rows flagged r (the whole thing unconfirmed). */
+const UNC_RE = /\((?:one (?:source|guide|report)|unconfirmed|single source)[^)]*\)|\bOne guide only\b/gi, unc = t => String(t == null ? "" : t).replace(UNC_RE, m => `<span class="unc um">${m}</span>`);
 const head = (id, name, bds, has) => `<div class="hd"><input type="checkbox" data-id="${id}" aria-label="Done: ${name.replace(/<[^>]+>|"/g,"")}"><button class="tg" type="button" aria-expanded="${isOpen(id)}"${has ? "" : " disabled"}><span class="tx"><span class="nm">${name}</span>${bds ? `<span class="bds">${bds}</span>` : ""}</span></button></div>`;
 const mNo = m => ALL.filter(x => x.ch === m.ch).indexOf(m) + 1;
 
@@ -2355,6 +2367,7 @@ const offSave = async () => { if (offBusy) return; if (!offSizes) { await offSiz
   await pool(urls, 4, async u => { try { if (!(await c.match(u))) { const r = await fetch(u, {cache:"no-store"}); if (r.ok) await c.put(u, r); else if (r.status !== 404) bad++; } } catch (e) { bad++; } done++; if (done % 5 === 0 || done === urls.length) m.textContent = `Saving ${done} of ${urls.length}…`; });
   offBusy = false; offSizes = null; st.offAt = Date.now(); st.offCh = st.ch; save(); $("#offGo").textContent = "Work out the size"; m.className = "msg" + (bad ? " err" : ""); m.textContent = bad ? `Saved, but ${bad} file${bad > 1 ? "s" : ""} didn't come through. Tap again to fill the gaps.` : "Saved. Pictures and the map up to your chapter now work without signal."; offInfo(); };
 document.addEventListener("click", e => { if (e.target.closest("#offGo")) { offSave(); return; } if (e.target.closest("#offDel")) { const b = e.target.closest("#offDel"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove"; return; } caches.delete(OFFK).then(() => { delete b.dataset.sure; b.textContent = "Remove the offline copy"; delete st.offAt; delete st.offCh; save(); $("#offMsg").textContent = "Offline copy removed."; offInfo(); }); } });
+document.addEventListener("change", e => { if (e.target.id === "colReg") { st.colReg = e.target.value; save(); renderCollect(); sync(); } if (e.target.id === "secRegSel") { st.secReg = e.target.value; save(); renderSecrets(); renderEnc(); sync(); } });
 document.addEventListener("change", e => { if (e.target.closest("#offPic,#offMap,#offPl")) { offSizes = null; $("#offGo").textContent = "Work out the size"; $("#offMsg").textContent = ""; } });
 document.addEventListener("click", e => { if (e.target.closest("#newOk")) { seenSet(seenNow()); NEWD = null; renderNew(); toast("Cleared"); } });
 
@@ -2422,7 +2435,7 @@ const cArt = (c, s) => { try { return s.replace('<span class="tx">', colArt(c) +
 let cOpt = {};
 const CI = {cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>', pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>', fl:'<svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'};
 const cInside = c => { const n = picsOf(c[0]).length, b = []; if (n) b.push(`<span class="ci" title="${n} picture${n > 1 ? "s" : ""}">${CI.cam}${n}</span>`); if (typeof COL_REG !== "undefined" && COL_REG[c[0]]) b.push(`<span class="ci" title="On the map">${CI.pin}Map</span>`); if (COL_LINK[c[0]]) b.push(`<span class="ci" title="Tied to a mission">${CI.fl}Mission</span>`); return b.length ? `<span class="cis">${b.join("")}</span>` : ""; };
-const cCard = c => `<div class="it ms co${isOpen(c[0]) ? " open" : ""}" data-mid="${c[0]}" data-cat="${c[1]}" data-from="${c[4]}" data-until="${c[5]}" data-ue="${c[7] ? 1 : 0}">${cArt(c, head(c[0], c[2], (cOpt.newCh === c[4] && !c[5] ? "" : colBadge(c)) + (cOpt.sub ? "" : `<span class="bd lo">${CATN[c[1]]}</span>`) + (c[7] ? '<span class="bd y">Ultimate</span>' : "") + cInside(c), 1))}<div class="bdy"><p>${c[3]}</p>${colLinks(c[0])}${acts(c[0], c[2], 1)}</div></div>`;
+const cCard = c => `<div class="it ms co${isOpen(c[0]) ? " open" : ""}" data-mid="${c[0]}" data-cat="${c[1]}" data-from="${c[4]}" data-until="${c[5]}" data-ue="${c[7] ? 1 : 0}">${cArt(c, head(c[0], c[2], (cOpt.newCh === c[4] && !c[5] ? "" : colBadge(c)) + (cOpt.sub ? "" : `<span class="bd lo">${CATN[c[1]]}</span>`) + (c[7] ? '<span class="bd y">Ultimate</span>' : "") + cInside(c), 1))}<div class="bdy"><p>${unc(c[3])}</p>${colLinks(c[0])}${colSet(c[0])}${acts(c[0], c[2], 1)}</div></div>`;
 
 
 /* moved to data/info.js: CODES, SF, TROPHIES */
@@ -2570,7 +2583,9 @@ const hfBar = () => { if (typeof cmpBar === "function") setTimeout(cmpBar, 0); c
   /* ticks right away, even when the list is re-drawn by an address change that doesn't run sync() */
   ins.forEach(i => { i.checked = !!st.done[i.dataset.id]; i.closest(".it").classList.toggle("done", i.checked); });
   if (!ids.length) return; const d = ids.filter(i => st.done[i]).length;
-  el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button></div>`); };
+  el.insertAdjacentHTML("afterbegin", `<div class="hfbar"><span class="ct" data-gids="${ids.join(" ")}">${d} of ${ids.length}</span><span>found</span><button type="button" class="hfb" data-colhide aria-pressed="${!!st.colHide}">${st.colHide ? "Show found" : "Hide found"}</button>${hfNeed(ids)}</div>`); };
+/* GAPS #6 (wave 3): beside the found count, how many of the sets listed count towards 100% (COL_SET need), with the 100% list one tap away */
+const hfNeed = ids => { if (typeof COL_SET === "undefined") return ""; const n = ids.filter(i => COL_SET[i] && COL_SET[i].need).length; return n ? `<small class="hfn">${n} of these count towards 100% (their cards say how much you need) · <a href="#chal">100% list</a></small>` : ""; };
 const renderCollect = () => { LZ.delete("collect");
   colSync();
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }
@@ -2578,8 +2593,10 @@ const renderCollect = () => { LZ.delete("collect");
   if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); hfBar(); return; }
   const f = F();
   const okCat = c => cat === "all" || (cat === "u" ? c[7] : c[1] === cat);
-  const items = COL.filter(okCat);
-  let html = "";
+  /* GAPS #2 (wave 3): an Area picker with found counts; it only narrows the list (st.colReg), never ticks or chapter */
+  const all = COL.filter(okCat), rg = typeof COL_REG !== "undefined" && REGN[st.colReg] ? st.colReg : "", items = rg ? all.filter(c => COL_REG[c[0]] === rg) : all;
+  const rc = r => { const a = all.filter(c => COL_REG[c[0]] === r && (f === "all" || c[4] <= f)); return a.length ? ` · ${a.filter(c => st.done[c[0]]).length}/${a.length}` : ""; };
+  let html = typeof COL_REG === "undefined" ? "" : `<div class="creg"><label for="colReg">Area</label><select id="colReg"><option value="">All of Leonida (found/listed)</option>${Object.keys(REGN).filter(r => rc(r) || r === rg).map(r => `<option value="${r}"${r === rg ? " selected" : ""}>${REGN[r].replace(/ \(.*\)/, "")}${rc(r)}</option>`).join("")}</select></div>${rg ? `<p class="note">Only ${REGN[rg]}. ${all.length - all.filter(c => COL_REG[c[0]]).length} with no known area are left out.</p>` : ""}`;
   cOpt = {sub:cat === "all"};
   if (f === "all") {
     [1,2,3,4,5].forEach(k => { html += cgrp(k === st.ch ? "r" : "t", cn(k), items.filter(c => c[4] === k)); });
@@ -2597,6 +2614,7 @@ const renderCollect = () => { LZ.delete("collect");
   if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each holds one car. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
   $("#colList").innerHTML = html || '<p class="empty">Nothing in this group.</p>';
   hfBar(); cOpt = {};
+  const cr = $("#colList .creg"); if (cr) $("#colList").prepend(cr); /* the Area picker sits above the found count */
 };
 const renderMoney = () => {
   const f = F();
@@ -2629,20 +2647,21 @@ const renderTrophies = () => {
   $("#trH").textContent = f === "all" ? "Other trophies" : `Trophies you can work on by Chapter ${f}`;
   $("#trList").innerHTML = `<div class="gc">${list.map(trCard).join("")}</div>`;
 };
-const secCard = s => { const fl = s[6] || ""; const b = `${chB(s[2])}${wc(SEC_WHO[s[0]] || "E")}${fl.includes("b") ? '<span class="bd g">Permanent boost</span>' : ""}${fl.includes("n") ? '<span class="bd">Night</span>' : ""}${fl.includes("x") ? goneB(s[2]) : ""}${fl.includes("q") ? '<span class="bd y">Unsolved</span>' : ""}${fl.includes("r") ? '<span class="bd y">Unconfirmed</span>' : ""}${waitBd(waitOf(s[0]))}`; return `<div class="it ms" data-mid="${s[0]}">${head(s[0], s[1], b, 1)}<div class="bdy">${whereRow(SEC_REG[s[0]], s[3])}<ol>${s[4].map(x => `<li>${x}</li>`).join("")}</ol><p><span class="lab gt">You get:</span> ${s[5]}</p>${waitCal(waitOf(s[0]))}${acts(s[0], s[1], 1)}${SEC_SQ[s[0]] ? `<div class="cal t"><b>Side quest</b><div class="jls">${jl(SEC_SQ[s[0]], "t")}</div></div>` : ""}</div></div>`; };
+const secCard = s => { const fl = s[6] || ""; const b = `${chB(s[2])}${wc(SEC_WHO[s[0]] || "E")}${fl.includes("b") ? '<span class="bd g">Permanent boost</span>' : ""}${fl.includes("n") ? '<span class="bd">Night</span>' : ""}${fl.includes("x") ? goneB(s[2]) : ""}${fl.includes("q") ? '<span class="bd y">Unsolved</span>' : ""}${fl.includes("r") ? '<span class="bd y">Unconfirmed</span>' : ""}${waitBd(waitOf(s[0]))}`; return `<div class="it ms" data-mid="${s[0]}">${head(s[0], s[1], b, 1)}<div class="bdy">${whereRow(SEC_REG[s[0]], unc(s[3]))}<ol>${s[4].map(x => `<li>${unc(x)}</li>`).join("")}</ol><p><span class="lab gt">You get:</span> ${unc(s[5])}</p>${waitCal(waitOf(s[0]))}${acts(s[0], s[1], 1)}${SEC_SQ[s[0]] ? `<div class="cal t"><b>Side quest</b><div class="jls">${jl(SEC_SQ[s[0]], "t")}</div></div>` : ""}</div></div>`; };
 
 /* moved to data/secrets.js: ENC, REGN, NEAR, SEC_REG */
 /* rough schematic, not to scale: original drawing */
 const RSHAPE = {PG:"M6 18 L40 12 L46 26 L22 34 L8 30Z",LX:"M40 12 L70 8 L74 30 L46 26Z",AM:"M46 26 L74 30 L76 52 L50 54Z",GR:"M50 54 L76 52 L80 80 L58 86 L48 70Z",VC:"M76 52 L92 50 L96 84 L80 80Z",KY:"M58 96 L66 94 L64 98Z M70 98 L78 97 L76 101Z M82 99 L90 98 L88 102Z"};
 const miniMap = r => r && RSHAPE[r] ? `<svg class="mmap" viewBox="0 0 100 106" role="img" aria-label="Rough area: ${REGN[r]}"><path d="M6 18 L70 8 L74 30 L76 52 L92 50 L96 84 L80 80 L58 86 L48 70 L50 54 L46 26 L22 34 L8 30Z" class="land"/><path d="${RSHAPE.KY}" class="land"/>${Object.keys(RSHAPE).map(k => `<path d="${RSHAPE[k]}" class="${k === r ? "hit" : "rg"}"/>`).join("")}</svg>` : "";
 const whereRow = (r, txt) => `<div class="whr">${miniMap(r)}<p><span class="lab">Where:</span> ${txt}${r ? `<br><small>${REGN[r]}</small>` : ""}</p></div>`;
-const encCard = e => { const b = `${e[9] !== "encounter" ? kindBd(e[9]) : ""}${chB(e[2])}${wc(e[7])}${(e[8] || "").includes("b") ? '<span class="bd g">Permanent boost</span>' : ""}${(e[8] || "").includes("r") ? '<span class="bd y">Unconfirmed</span>' : ""}<span class="bd lo">${/^Scene only/i.test(e[6]) ? "Scene only" : e[6]}</span>`; return `<div class="it ms" data-mid="${e[0]}">${head(e[0], e[1], b, 1)}<div class="bdy">${whereRow(e[3], e[4])}<p>${e[5]}</p><p><span class="lab gt">You get:</span> ${e[6]}</p>${acts(e[0], e[1], 1)}</div></div>`; };
+const encCard = e => { const b = `${e[9] !== "encounter" ? kindBd(e[9]) : ""}${chB(e[2])}${wc(e[7])}${(e[8] || "").includes("b") ? '<span class="bd g">Permanent boost</span>' : ""}${(e[8] || "").includes("r") ? '<span class="bd y">Unconfirmed</span>' : ""}<span class="bd lo">${/^Scene only/i.test(e[6]) ? "Scene only" : e[6]}</span>`; return `<div class="it ms" data-mid="${e[0]}">${head(e[0], e[1], b, 1)}<div class="bdy">${whereRow(e[3], unc(e[4]))}<p>${unc(e[5])}</p><p><span class="lab gt">You get:</span> ${unc(e[6])}</p>${acts(e[0], e[1], 1)}</div></div>`; };
 const renderEnc = () => {
   const f = F(), ch = f === "all" ? 0 : f;
   const ok = e => !ch || e[2] <= ch;
-  const near = ch ? ENC.filter(e => ok(e) && (NEAR[ch] || []).includes(e[3])) : [];
-  const rest = ENC.filter(e => ok(e) && !near.includes(e));
-  const later = ch ? ENC.filter(e => e[2] > ch).length : 0;
+  const EX = ENC.filter(encIn);
+  const near = ch ? EX.filter(e => ok(e) && (NEAR[ch] || []).includes(e[3])) : [];
+  const rest = EX.filter(e => ok(e) && !near.includes(e));
+  const later = ch ? EX.filter(e => e[2] > ch).length : 0;
   const g = (dot, t, l) => l.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${t}</b><span class="ct" data-gids="${l.map(e => e[0]).join(" ")}">${l.length}</span></div><div class="gc">${l.map(encCard).join("")}</div>` : "";
   $("#encList").innerHTML = g("r", `Near you in Chapter ${ch}`, near) + g("t", ch ? "Elsewhere" : "All encounters", rest) + (later ? `<p class="note">${later} more turn up in later chapters.</p>` : "");
 };
@@ -3172,19 +3191,21 @@ const openIx0 = id => { ixCur = id; const g = MIDX.find(x => x[0] === id); if (!
 const LYHOW = {landmark:"gtadb landmark", twosrc:"two maps agree", still:"seen in a video still", overlay:"in-game map overlay", fanmap:"one fan map, not checked in the game"};
 const lyNum = (l, i) => { const t = l.pts[i][3], m = /^(\d+)/.exec(t); return m ? m[1] : t[0]; };
 const lyRt = k => (st.route || {})[k] || [];
-const lySp = k => mapNoSp && LAYERS[k].ch > (st.ch || 1), lyPtSp = q => { if (!mapNoSp) return false; const m = /^Ch (\d)/.exec(q[3] || ""); return !!m && +m[1] > (st.ch || 1); };
+/* per-point chapter (wave 3): pts[7] if checked, else a "Ch N · " name prefix, else the layer's ch */
+const lyPtCh = (k, q) => { const m = /^Ch (\d)/.exec(q[3] || ""); return +q[7] || (m ? +m[1] : LAYERS[k].ch || 1); }, lyPtL = (k, q) => { const c = lyPtCh(k, q); return c > (st.ch || 1) && !/^Ch \d/.test(q[3] || "") ? ` · Ch ${c}` : ""; };
+const lySp = k => mapNoSp && LAYERS[k].pts.every(q => lyPtCh(k, q) > (st.ch || 1)), lyPtSp = (k, q) => mapNoSp && lyPtCh(k, q) > (st.ch || 1);
 /* map pins for the newer layers carry their glyph like the game's map: EV chargers a bolt, street food a fork (other spot layers stay plain dots) */
 const lyPinG = k => k === "sf" ? IXG.fork : LYGL[k] || "";
 const drawLY = () => { if (LLY) { LLY.remove(); LLY = null; } document.body.dataset.lyn = 0; if (!LM || mapOff || mapWant) return; const on = LYS().filter(k => mapL[k] && !lySp(k)); if (!on.length) return; LLY = L.layerGroup().addTo(LM); if (!LYR) LYR = L.canvas({padding:.3, tolerance:7}); let n = 0;
   on.forEach(k => { const l = LAYERS[k], c = LYC[k] || "#7a5cff", rt = lyRt(k);
     if (l.order) L.polyline(l.pts.map(q => g2ll(q[0], q[1])), {color:c, weight:2, opacity:.5, dashArray:"6 6", interactive:false}).addTo(LLY);
-    l.pts.forEach((q, i) => { if (lyPtSp(q)) return; const ll = g2ll(q[0], q[1]), dn = l.order && rt.includes(i);
+    l.pts.forEach((q, i) => { if (lyPtSp(k, q)) return; const ll = g2ll(q[0], q[1]), dn = l.order && rt.includes(i);
       if (q[2]) L.circle(ll, {radius:q[2] / 16, weight:1, dashArray:"4 4", color:c, fillOpacity:.12, interactive:false, renderer:LYR}).addTo(LLY);
       n++; if (!l.order && lyPinG(k)) { L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd lyg" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${lyPinG(k)}</svg></div>`, iconSize:[20, 20]}), keyboard:false, title:q[3]}).on("click", () => openLY(k, i)).addTo(LLY); return; }
       if (!l.order) { L.circleMarker(ll, {renderer:LYR, radius:6, weight:1.5, color:"#fff", fillColor:c, fillOpacity:.95}).on("click", () => openLY(k, i)).addTo(LLY); return; }
       L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd${dn ? " dn" : ""}" style="--c:${c}">${dn ? "✓" : lyNum(l, i)}</div>`, iconSize:[22, 22]}), keyboard:false, title:q[3], riseOnHover:true}).on("click", () => openLY(k, i)).addTo(LLY); }); }); document.body.dataset.lyn = n; };
 const openLY = (k, i) => { hiOther("l:" + k + ":" + i); const l = LAYERS[k], q = l.pts[i], its = l.items || [], lyOwn = q[6] ? [q[6]] : its.filter(id => { const n = String(nameOf(id) || "").replace(/<[^>]*>/g, "").toLowerCase(); if (n.length > 3 && String(q[3]).toLowerCase().includes(n)) return true; const m = n.match(/^([^:]+?)s?: (.+)$/), tx = (q[3] + " " + q[4]).toLowerCase(); if (!m) return false; /* "Magazines: Port Gellhorn" / "Book swaps: Keys and Capri": same kind of spot, and one of its places named in the spot */ const sw = /^book swap/.test(m[1]); return sw === /^book swap/i.test(q[3]) && m[2].split(/,| and /).map(x => x.trim()).some(x => x.length > 3 && tx.includes(x)); }), /* 5 Dec 2026: a spot names its own item; otherwise a long list of linked items is one compact line, not a wall of buttons */ c = LYC[k] || "#7a5cff", rt = lyRt(k), nx = l.order ? l.pts.findIndex((_, j) => !rt.includes(j)) : -1, ll = g2ll(q[0], q[1]);
-  $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${c}">${l.name}${l.ch > (st.ch || 1) ? ` · Ch ${l.ch}` : ""}</small><h3>${q[3]}</h3><p>${q[4]}</p>`
+  $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${c}">${l.name}${lyPtL(k, q)}</small><h3>${q[3]}</h3><p>${q[4]}</p>`
     + (l.order ? `<p class="note"><b>${rt.length} of ${l.pts.length} stops done</b>${nx >= 0 ? `; next: ${l.pts[nx][3]}` : ""}. ${l.about}</p>` : `<p class="note">${l.about}</p>`)
     + `<div class="acts">${l.order ? `<button class="ab" data-lytick="${k}:${i}">${rt.includes(i) ? "Untick this stop" : "Stop done"}</button><button class="ab" data-lyreset="${k}">Reset route</button>` : ""}<button class="ab" data-wpset="${ll.join(",")}">Set waypoint</button>${lyOwn.length || its.length <= 2 ? (lyOwn.length ? lyOwn : its).map(id => `<button class="ab" data-jump="${id}">${nameOf(id) || id}</button>`).join("") : ""}</div>`
     + (!lyOwn.length && its.length > 2 ? `<p class="note lylk">Linked (${its.length}): ${its.map(id => `<button class="lnk" data-jump="${id}">${nameOf(id) || id}</button>`).join(", ")}</p>` : "")
@@ -3367,6 +3388,10 @@ const renderMapFS0 = () => { const n = mapItems().length, prow = c => `<button c
   ${grp("key", "Pin key and waypoint", "", `<h4>Waypoint</h4><p class="note">Long-press the map to drop one.</p><h4>Pin key</h4><p class="pkey">${[["#3d6fd6", MGL.pistol, "Ammu-Nation"], ["#3d6fd6", "$", "Fence"], ["#5d6475", MGL.spanner, "Mod shop"], ["#5d6475", MGL.spray, "Pay 'n' Spray"], ["#c2409f", MGL.shirt, "Clothes"], ["#c2409f", MGL.scissors, "Hair"], ["#c2409f", MGL.pen, "Tattoos"], ["#14a6a0", MGL.dumbbell, "Gym"], ["#14a6a0", MGL.target, "Shooting range"], ["#14a6a0", MGL.flag, "Racing"], ["#14a6a0", MGL.golf, "Golf"], ["#14a6a0", MGL.ball, "Pool"], ["#14a6a0", MGL.paw, "Outdoors"], ["#8b5cf6", "U", "Ultimate"]].map(k => `<span><i class="mp" style="--c:${k[0]}">${k[1].length > 2 ? `<svg viewBox="0 0 24 24" class="pg">${k[1]}</svg>` : k[1]}</i>${k[2]}</span>`).join("")}</p><p class="note">Solid = exact spot. Dashed = rough area. Numbers = groups; tap to split.</p>`)}
   <div class="mff"><button class="btn" data-mf="close">Show ${n} pin${n === 1 ? "" : "s"}</button></div></div>`; };
 document.addEventListener("toggle", e => { const d = e.target; if (d && d.dataset && d.dataset.mfg) { mfOpen[d.dataset.mfg] = d.open ? 1 : 0; st.mfo = {...mfOpen}; save(); } }, true);
+/* GAPS feature 1 (wave 3): "Next nearby" on a special item's pin: the closest unfound pinned item of the same kind (gun, car, collectible...) up to her chapter */
+const nextNear = i => { if (i.t !== "col" && i.t !== "gar") return ""; const g0 = placeOf(i).g; let best = null, bd = 1e9;
+  mapAll(st.ch || 1).forEach(x => { if (x.id === i.id || x.ck !== i.ck || st.done[x.id]) return; const g = placeOf(x).g, d = Math.hypot(g[0] - g0[0], g[1] - g0[1]); if (d < bd) { bd = d; best = x; } });
+  return best ? `<p class="note nxn">Next nearby ${(CATN[i.ck] || "item").toLowerCase()} you haven't got: <button class="lnk" data-mpin="${best.id}">${best.n}</button> · ${fmtD(bd)}</p>` : ""; };
 const openPin = id => { hiOther("p:" + id); const i = mapItems().find(x => x.id === id) || mapAll(Math.max(st.ch || 1, F() === "all" ? 0 : F())).find(x => x.id === id) || null; if (!i) return; const tn = MTYPES.find(t => t[0] === i.t); const pl = placeOf(i);
   if (LM) { mapSel = id; const ll = g2ll(...pl.g); setTimeout(() => { renderMap(); }, 0); }
   const dn = st.done[i.id], sh = ["shop","car","style"].includes(i.t), lab = sh ? i.kind : i.t === "act" ? actKind(i) : ({sec:"Secret", enc:"Encounter", act:"Activity", col:"Special item", gar:"Garage", gop:"Gang operation · " + i.gang})[i.t] || tn[1];
@@ -3375,7 +3400,7 @@ const openPin = id => { hiOther("p:" + id); const i = mapItems().find(x => x.id 
   const shopTxt = i.kind === "Ammu-Nation" ? (!st.done.g25 && !st.noUE ? `<p class="pue"><b>Ultimate reminder:</b> your free pistols (Jason's ES9, Lucia's K17, Hawk & Little Morgan revolvers) are in the weapon locker at Ammu-Nations that have one. <button class="lnk" data-jump="g25">Open it</button></p>` : "") : i.from ? `<p class="note">Unlocked by the mission ${i.from}.</p>` : "";
   /* REVIEW-3 #4 (6 Dec 2026): the item's own picture (or its place photo) is the hero; the region is the small line under it, not a postcard */
   const pics = picsOf(i.id), hero = pics.length ? `<img loading="lazy" class="pscov" src="${pics[0].url}" alt="${picAlt(pics[0]) || picAlt({cap:i.n})}" data-gview="${i.id}" data-gi="0">` : plPic(pl.pk) ? ppImg(pl.pk, "pscov", `data-plc="${pl.pk}"`) : "";
-  $("#pinSheet").innerHTML = `<div class="ps${hero ? "" : " nohero"}">${hero ? `<div class="psb big">${hero}</div>` : ""}<button class="psx" data-pclose aria-label="Close">×</button><small style="color:${tn[2]}">${lab} · ${REGN[i.r]}</small><h3>${i.n}</h3><div class="bds" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${i.ch > (st.ch || 1) ? `<span class="bd c">${sh && i.kind !== "Fence" && !i.ue ? "Area opens Ch " + i.ch : "Ch " + i.ch}</span>` : ""}${dn ? "" : i.dl ? goneB(i.dl) : i.easy ? easyB(i.easy) : ""}${sh ? (i.sel ? `<span class="bd lo">${i.sel} stock</span>` : "") : wc(i.w)}${i.ue ? '<span class="bd y">Ultimate</span>' : ""}${dn ? `<span class="bd g">${sh ? "Visited" : "Done"}</span>` : ""}</div>${dlTxt}${ueTxt}<p><b>Where:</b> ${i.where}</p>${i.get ? `<p><b>${sh ? (i.t === "style" ? "Type" : i.kind === "Pay 'n' Spray" ? "Does" : "Sells") : "You get"}:</b> ${i.get}</p>` : ""}${shopTxt}${i.t === "gop" ? `<p><b>Safe:</b> ${i.code}</p>${i.tip ? `<p>${i.tip}</p>` : ""}` : ""}${noteBox(i.id)}<div class="acts"><button class="ab pri" data-pdone="${i.id}">${dn ? (sh ? "Mark not visited" : "Mark not done") : (sh ? "Mark visited" : "Mark done")}</button>${LM ? `<button class="ab wpb2" data-wpset="${g2ll(...pl.g).join(",")}">Waypoint</button>` : ""}${sh ? (i.kind === "Fence" ? `<button class="ab" data-go2="crime">All fences</button>` : i.kind === "Hair" && typeof SALM !== "undefined" && SALM.some(x => x[1] === i.id) ? `<button class="ab" data-lksal="${SALM.findIndex(x => x[1] === i.id)}">Looks sold here</button>` : i.kind === "Ammu-Nation" ? `<button class="ab" data-go2="collect/wdb">Gun stats</button>` : i.kind === "Mod shop" ? `<button class="ab" data-go2="collect/cb">Car builder</button>` : "") : i.t === "gop" ? `<button class="ab" data-go2="crime">All gang operations</button>` : `<button class="ab" data-jump="${i.id}">Full steps</button>`}${moreBox(`${sh ? "" : wantBtn(i.id)}${photoBits(i.id)}${noteBtn(i.id)}<button class="ab" data-share="${i.id}">Share</button>${LM ? mvBtn(i.id) : ""}`)}</div>${guides([["Photos", photoUrl(i.n)], ["Video", vidUrl(i.n)]])}${fbHtml(i.id)}${galBox(i.id)}<p class="note">${pl.moved ? "You moved this pin to where you found it." : pl.how === "spot" && typeof GFAN !== "undefined" && GFAN.has(i.id) ? "Spot from the Open GTA 6 fan map, which matched the community map within 20 m." : pl.how === "spot" ? `Pin is at ${pl.near ? pl.near : "the spot"} on the community map.` : pl.how === "rand" ? `No fixed spot: it can happen anywhere in the shaded area${pl.near ? " around " + pl.near : ""}.` : pl.how === "near" && pl.near ? `Pin is near ${pl.near}, not the exact spot.` : pl.how === "town" && pl.near ? `Pin is in ${pl.near}, not the exact spot.` : pl.how === "town" ? "Dashed pin: the rough spot, not checked exactly." : "Pin shows the area, not the exact spot."}</p></div>`;
+  $("#pinSheet").innerHTML = `<div class="ps${hero ? "" : " nohero"}">${hero ? `<div class="psb big">${hero}</div>` : ""}<button class="psx" data-pclose aria-label="Close">×</button><small style="color:${tn[2]}">${lab} · ${REGN[i.r]}</small><h3>${i.n}</h3><div class="bds" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">${i.ch > (st.ch || 1) ? `<span class="bd c">${sh && i.kind !== "Fence" && !i.ue ? "Area opens Ch " + i.ch : "Ch " + i.ch}</span>` : ""}${dn ? "" : i.dl ? goneB(i.dl) : i.easy ? easyB(i.easy) : ""}${sh ? (i.sel ? `<span class="bd lo">${i.sel} stock</span>` : "") : wc(i.w)}${i.ue ? '<span class="bd y">Ultimate</span>' : ""}${dn ? `<span class="bd g">${sh ? "Visited" : "Done"}</span>` : ""}</div>${dlTxt}${ueTxt}<p><b>Where:</b> ${i.where}</p>${i.get ? `<p><b>${sh ? (i.t === "style" ? "Type" : i.kind === "Pay 'n' Spray" ? "Does" : "Sells") : "You get"}:</b> ${i.get}</p>` : ""}${shopTxt}${i.t === "gop" ? `<p><b>Safe:</b> ${i.code}</p>${i.tip ? `<p>${i.tip}</p>` : ""}` : ""}${noteBox(i.id)}<div class="acts"><button class="ab pri" data-pdone="${i.id}">${dn ? (sh ? "Mark not visited" : "Mark not done") : (sh ? "Mark visited" : "Mark done")}</button>${LM ? `<button class="ab wpb2" data-wpset="${g2ll(...pl.g).join(",")}">Waypoint</button>` : ""}${sh ? (i.kind === "Fence" ? `<button class="ab" data-go2="crime">All fences</button>` : i.kind === "Hair" && typeof SALM !== "undefined" && SALM.some(x => x[1] === i.id) ? `<button class="ab" data-lksal="${SALM.findIndex(x => x[1] === i.id)}">Looks sold here</button>` : i.kind === "Ammu-Nation" ? `<button class="ab" data-go2="collect/wdb">Gun stats</button>` : i.kind === "Mod shop" ? `<button class="ab" data-go2="collect/cb">Car builder</button>` : "") : i.t === "gop" ? `<button class="ab" data-go2="crime">All gang operations</button>` : `<button class="ab" data-jump="${i.id}">Full steps</button>`}${moreBox(`${sh ? "" : wantBtn(i.id)}${photoBits(i.id)}${noteBtn(i.id)}<button class="ab" data-share="${i.id}">Share</button>${LM ? mvBtn(i.id) : ""}`)}</div>${guides([["Photos", photoUrl(i.n)], ["Video", vidUrl(i.n)]])}${fbHtml(i.id)}${galBox(i.id)}<p class="note">${pl.moved ? "You moved this pin to where you found it." : pl.how === "spot" && typeof GFAN !== "undefined" && GFAN.has(i.id) ? "Spot from the Open GTA 6 fan map, which matched the community map within 20 m." : pl.how === "spot" ? `Pin is at ${pl.near ? pl.near : "the spot"} on the community map.` : pl.how === "rand" ? `No fixed spot: it can happen anywhere in the shaded area${pl.near ? " around " + pl.near : ""}.` : pl.how === "near" && pl.near ? `Pin is near ${pl.near}, not the exact spot.` : pl.how === "town" && pl.near ? `Pin is in ${pl.near}, not the exact spot.` : pl.how === "town" ? "Dashed pin: the rough spot, not checked exactly." : "Pin shows the area, not the exact spot."}</p>${nextNear(i)}</div>`;
   $("#mapFS").hidden = true; $("#pinSheet").hidden = false; ppFill($("#pinSheet")); if (LM) pinInView(g2ll(...pl.g)); };
 /* REVIEW-3 #4: after a pin sheet opens, pan so the pin sits in the part of the map the sheet leaves visible */
 const pinInView = (ll, again) => requestAnimationFrame(() => { if (!LM) return; const c = LM.getContainer().getBoundingClientRect(), s = $("#pinSheet .ps"), f = $("#mapF"), top = Math.max(0, f ? f.getBoundingClientRect().bottom - c.top : 0), bot = Math.min(c.height, s && !$("#pinSheet").hidden ? s.getBoundingClientRect().top - c.top : c.height), p = LM.latLngToContainerPoint(ll);
@@ -3502,14 +3527,14 @@ const renderInView = () => { if (!LM) return; const b = LM.getBounds(), q = mapQ
   /* "Nearest to" chip (HANDOFF §4 lane 1 item 4 follow-up): distances from the middle of the map, or from her waypoint, next story mission, a pin of hers or a town (st.ivFrom) */
   const fp = st.ivFrom ? ptOf(st.ivFrom) : null, cg = fp ? fp.g : ll2g(LM.getCenter()), dC = g => Math.hypot(g[0] - cg[0], g[1] - cg[1]);
   $("#ivFrom").hidden = !!q; if (!q) $("#ivFrom").innerHTML = `<label for="ivSel">Nearest to</label><select id="ivSel">${ptOpts(fp ? st.ivFrom : "c", true)}</select>`;
-  const ex = q || mapOff ? [] : plList().filter(p => mapPC[p.c] && b.contains(p.ll)).map(p => ({p, d:dC([GPL[p.k][2], GPL[p.k][3]])})).concat(LYS().filter(k => mapL[k] && !lySp(k)).flatMap(k => LAYERS[k].pts.map((pt, i) => ({k, i, pt}))).filter(x => !lyPtSp(x.pt) && b.contains(g2ll(x.pt[0], x.pt[1]))).map(x => ({...x, d:dC(x.pt)})));
+  const ex = q || mapOff ? [] : plList().filter(p => mapPC[p.c] && b.contains(p.ll)).map(p => ({p, d:dC([GPL[p.k][2], GPL[p.k][3]])})).concat(LYS().filter(k => mapL[k] && !lySp(k)).flatMap(k => LAYERS[k].pts.map((pt, i) => ({k, i, pt}))).filter(x => !lyPtSp(x.k, x.pt) && b.contains(g2ll(x.pt[0], x.pt[1]))).map(x => ({...x, d:dC(x.pt)})));
   ex.sort((a, b2) => a.d - b2.d);
   const nIn = items.length + ex.length;
   $("#ivH").textContent = q ? `Matches for "${mapQ.trim()}" (${items.length + pm.length})` : nIn ? `In this part of the map (${nIn})` : "In this part of the map";
   const myv = LM && !st.myHide ? myPins().filter(p => q ? p.n.toLowerCase().includes(q) : b.contains(p.ll)) : [];
   const rowI = (i, d) => `<button class="ivr" data-pin="${i.id}">${picsOf(i.id).length ? `<img class="ivth" loading="lazy" alt="${picAlt({cap:i.n})}" src="${thumb(picsOf(i.id)[0].url)}" style="border-color:${st.done[i.id] ? "#9aa3a8" : col[i.t]}">` : `<i style="background:${st.done[i.id] ? "#9aa3a8" : col[i.t]}"></i>`}<span>${i.n}<br><small>${i.ch > (st.ch || 1) ? `Ch ${i.ch} · ` : ""}${placeOf(i).near || REGN[i.r]}</small></span>${i.dl && !st.done[i.id] ? goneB(i.dl) : st.done[i.id] ? '<span class="bd g">Done</span>' : ""}${d === undefined ? "" : `<em>${fmtD(d)}</em>`}</button>`,
     rowP = (k, c, d) => `<button class="ivr" data-plc="${k}"><i style="background:${(PCM[c] || [0, 0, "#fff"])[2]};border:2px solid #fff"></i><span>${GPL[k][0]}<br><small>${(PCM[c] || [0, GPLN[GPL[k][4]]])[1]} · ${GPL[k][1] || "Leonida"}</small></span>${d === undefined ? "" : `<em>${fmtD(d)}</em>`}</button>`,
-    rowL = x => `<button class="ivr" data-mlyp="${x.k}:${x.i}"><i style="background:${LYC[x.k] || "#7a5cff"};border:2px solid #fff"></i><span>${nEsc(x.pt[3])}<br><small>${LAYERS[x.k].name}${LAYERS[x.k].ch > (st.ch || 1) ? " · Ch " + LAYERS[x.k].ch : ""}${x.pt[2] ? " · rough" : ""}</small></span><em>${fmtD(x.d)}</em></button>`,
+    rowL = x => `<button class="ivr" data-mlyp="${x.k}:${x.i}"><i style="background:${LYC[x.k] || "#7a5cff"};border:2px solid #fff"></i><span>${nEsc(x.pt[3])}<br><small>${LAYERS[x.k].name}${lyPtL(x.k, x.pt)}${x.pt[2] ? " · rough" : ""}</small></span><em>${fmtD(x.d)}</em></button>`,
     mine = myv.map(p => `<button class="ivr" data-myopen="${p.id}"><i class="myd"></i><span>${nEsc(p.n)}<br><small>My pin · ${myNear(p.ll)}</small></span></button>`).join("");
   if (q) { $("#ivList").innerHTML = mine + items.slice(0, 40).map(i => rowI(i)).join("") + (items.length > 40 ? `<p class="note">Zoom in to see the other ${items.length - 40}.</p>` : "") + pm.map(x => rowP(x[1], x[2])).join("") || '<p class="empty">Nothing matches. Check the layer chips are on.</p>'; return; }
   /* REVIEW-3 #5 (6 Dec 2026): one list, nearest the middle of the map first, grouped under the Map index tabs with a count each
@@ -3523,15 +3548,20 @@ const ixOfPc = c => (MIDX.find(x => x[5].includes("pc:" + c)) || [IX_PC[c] || "o
 document.addEventListener("click", e => { const b = e.target.closest("[data-ivm]"); if (!b) return; const k = b.dataset.ivm; if (ivMore.has(k)) ivMore.delete(k); else ivMore.add(k); renderInView(); });
 const openPlace = k => { hiOther("g:" + k); const p = GPL[k]; if (!p) return; $("#pinSheet").innerHTML = `<div class="ps">${plPic(k) ? `<div class="psb big">${ppImg(k, "pscov")}<span>${p[0]}</span></div>` : ""}<button class="psx" data-pclose aria-label="Close">×</button><small>${(PCM[placeCat(p)] || [0, GPLN[p[4]]])[1]} · place from the community map${plPic(k) ? " · in-game photo" : ""}</small><h3>${p[0]}</h3><p>${p[1] || "Leonida"}</p>${p[5] ? `<p><b>Real-life inspiration:</b> ${p[5]}</p>` : ""}${p[6] ? "" : '<p class="note">Fans aren\'t fully sure of this one yet.</p>'}<div class="acts"><a class="ab" href="${photoUrl(p[0])}" target="_blank" rel="noopener">See photos</a><a class="ab" href="${vidUrl(p[0])}" target="_blank" rel="noopener">Watch</a><button class="ab" data-mzoom="${k}">Zoom here</button><button class="ab" data-wpset="${g2ll(p[2], p[3]).join(",")}">Set waypoint</button><button class="ab" data-near="g:${p[2]},${p[3]}">What's near here</button></div><p class="note">Community placement, roughly where fans have matched it from trailers and screenshots.</p></div>`; $("#pinSheet").hidden = false; ppFill($("#pinSheet")); };
 
+/* wave 3: the Collect Area picker on Secrets too: one area for secrets (SEC_REG) and encounters (their region); it only narrows the lists (st.secReg) */
+const secRg = () => REGN[st.secReg] ? st.secReg : "", secIn = s => !secRg() || SEC_REG[s[0]] === secRg(), encIn = e => !secRg() || e[3] === secRg();
+const secRegBox = f => { const okc = c => f === "all" || c <= f, rows = r => SECRETS.filter(s => SEC_REG[s[0]] === r && okc(s[2])).map(s => s[0]).concat(ENC.filter(e => e[3] === r && okc(e[2])).map(e => e[0])), rg = secRg();
+  $("#secReg").innerHTML = `<div class="creg"><label for="secRegSel">Area</label><select id="secRegSel"><option value="">All of Leonida (found/listed)</option>${Object.keys(REGN).map(r => [r, rows(r)]).filter(x => x[1].length || x[0] === rg).map(([r, l]) => `<option value="${r}"${r === rg ? " selected" : ""}>${REGN[r].replace(/ \(.*\)/, "")} · ${l.filter(i => st.done[i]).length}/${l.length}</option>`).join("")}</select></div>${rg ? `<p class="note">Only ${REGN[rg]}; secrets with no known area are left out.</p>` : ""}`; };
 const renderSecrets = () => { LZ.delete("secrets");
-  const f = F();
+  const f = F(); secRegBox(f);
+  const SX = SECRETS.filter(secIn);
   let html = "";
   const sg = (dot, t, l) => l.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${t}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(secCard).join("")}</div>` : "";
   $("#boostTiles").innerHTML = [["All three","Alien rescue","e2"],["Health","Defeat Satan","e32"],["Health","Radar base drug","e43"],["Stamina","The Final Flush","e4"],["Stamina","Mushroom course","e9"],["Stamina","Kyle's strawberry","m2-14"],["Focus","Iguana practice","e41"],["Focus","Injured hunters","e44"],["Focus","Brainwashing","e7"]].map(t => { const c = (SECRETS.find(x => x[0] === t[2]) || [])[2] || 0; return `<button class="tile" data-jump="${t[2]}"><b>${t[0]}</b><span>${t[1]}${c > (st.ch || 1) ? ` · Ch ${c}` : ""}</span></button>`; }).join("");
-  if (f === "all") { [1,2,3].forEach(k => { html += sg("t", `From Chapter ${k}`, SECRETS.filter(s => s[2] === k)); }); }
+  if (f === "all") { [1,2,3].forEach(k => { html += sg("t", `From Chapter ${k}`, SX.filter(s => s[2] === k)); }); }
   else {
-    const now = SECRETS.filter(s => s[2] === f), old = SECRETS.filter(s => s[2] < f), later = SECRETS.filter(s => s[2] > f).length;
-    const boosts = SECRETS.filter(s => s[2] <= f && (s[6] || "").includes("b"));
+    const now = SX.filter(s => s[2] === f), old = SX.filter(s => s[2] < f), later = SX.filter(s => s[2] > f).length;
+    const boosts = SX.filter(s => s[2] <= f && (s[6] || "").includes("b"));
     html += sg("y", "Permanent boosts open to you", boosts);
     html += sg("r", `New in Chapter ${f}`, now.filter(s => !(s[6] || "").includes("b")));
     html += sg("t", "Open from earlier chapters", old.filter(s => !(s[6] || "").includes("b")));
@@ -3705,9 +3735,9 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   /* extra map layers (LAYERS, lane 2): a layer named like the search, and single spots whose name or note matches; chapter on every row, "Up to my chapter" respected */
   const lyOk = k => st.sScope !== "cur" || LAYERS[k].ch <= (st.ch || 1), lyBd = k => `${kindBd(LAYERS[k].kind)}<span class="bd c">Map layer · Ch ${LAYERS[k].ch}</span>`;
   const lyN = LYS().filter(k => lyOk(k) && (has(LAYERS[k].name) || (q.length > 3 && q.split(/\s+/).filter(w => w.length > 2).every(qw => LAYERS[k].name.toLowerCase().split(/\W+/).some(w => w.length > 2 && w.startsWith(qw.replace(/s$/, "")))))));
-  const lyP = LYS().filter(lyOk).flatMap(k => LAYERS[k].pts.map((pt, i) => [k, i, pt]).filter(x => q.length > 2 && has(x[2][3] + " " + x[2][4])));
+  const lyP = LYS().flatMap(k => LAYERS[k].pts.map((pt, i) => [k, i, pt]).filter(x => (st.sScope !== "cur" || lyPtCh(k, x[2]) <= (st.ch || 1)) && q.length > 2 && has(x[2][3] + " " + x[2][4])));
   const lh0 = lyN.map(k => sqCard(sqEsc(LAYERS[k].name), lyBd(k), sqEsc(LAYERS[k].about || ""), `<button class="jl t" data-mly="${k}">${LAYERS[k].order ? "Route on the map" : `All ${LAYERS[k].pts.length} on the map`}</button>`)).join("")
-    + lyP.slice(0, 12).map(x => sqCard(sqEsc(x[2][3]), lyBd(x[0]) + `<span class="bd c">${sqEsc(LAYERS[x[0]].name)}</span>`, sqEsc(x[2][4] || ""), `<button class="jl t" data-mlyp="${x[0]}:${x[1]}">On the map</button>`)).join("") + (lyP.length > 12 ? `<p class="note">${lyP.length - 12} more spots in the map layers.</p>` : "");
+    + lyP.slice(0, 12).map(x => sqCard(sqEsc(x[2][3]), `${kindBd(LAYERS[x[0]].kind)}<span class="bd c">Map layer · Ch ${lyPtCh(x[0], x[2])}</span><span class="bd c">${sqEsc(LAYERS[x[0]].name)}</span>`, sqEsc(x[2][4] || ""), `<button class="jl t" data-mlyp="${x[0]}:${x[1]}">On the map</button>`)).join("") + (lyP.length > 12 ? `<p class="note">${lyP.length - 12} more spots in the map layers.</p>` : "");
   if (lh0) g.push(["Map layers", lh0]);
   /* guns: shop guns (catalogue) and special versions at your chapter */
   const gs = WDB.filter(w => (w[0] !== "w46" || st.ch >= 2 || st.sScope !== "cur") && has(w[1] + " " + w[3])), us = WUNQ.filter(v => (st.sScope !== "cur" || wvOk(v)) && has(v[1]));

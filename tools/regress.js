@@ -289,6 +289,7 @@ const srv = http.createServer((q, r) => {
     // #4: pin sheet shows the item's own picture, three main buttons and More, and the pin stays visible above the sheet
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "v1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
+    await p.waitForFunction(() => { const h = document.querySelector(".mp.hit"), s = document.querySelector("#pinSheet .ps"); const f = document.querySelector("#mapF"); if (!h || !s || !f) return false; const r = h.getBoundingClientRect(); return r.top >= f.getBoundingClientRect().bottom - 4 && r.bottom <= s.getBoundingClientRect().top + 4; }, null, { timeout: 4000 }).catch(() => {}); /* the map pans after the sheet opens; slower at 1280 px */
     const ps = await p.evaluate(() => { const s = document.querySelector("#pinSheet"), a = s.querySelector(".acts"), hit = document.querySelector(".mp.hit"), sh = s.querySelector(".ps").getBoundingClientRect(), f = document.querySelector("#mapF").getBoundingClientRect(), h = hit && hit.getBoundingClientRect();
       return { hero: (s.querySelector(".psb .pscov") || {}).dataset?.gview || "", main: [...a.children].filter(c => c.matches("button,a")).map(c => c.textContent.trim()), more: !!a.querySelector(":scope > details.amore"), txt: s.innerText, vis: !!h && h.top >= f.bottom - 4 && h.bottom <= sh.top + 4 }; });
     t(ps.hero === "v1", "pin sheet: the hero is the item's own picture", ps.hero);
@@ -458,6 +459,45 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] [data-ipg="w1"]')), "search: klose finds the Klose K17 with its Full page button");
     await p.evaluate(() => { location.hash = "q=dunk"; }); await wait(800);
     t(await p.evaluate(() => (document.querySelector("#resList .grp") || {}).textContent.startsWith("Side quests")), "search: dunk lists Dunk's side job before map spots"); }
+  // wave 3: a collectible set card shows its size, what 100% needs and links its rewards (COL_SET); layer spots use their own chapter (pts[7])
+  { await p.evaluate(() => { const x = document.createElement("button"); x.dataset.jump = "c7"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(900);
+    const cs = await p.evaluate(() => { const e = document.querySelector('.view.on .it[data-mid="c7"] .cset'); return e ? { t: e.innerText, tr: !!e.querySelector('[data-jump="t20"]'), ch: !!e.querySelector('a[href="#cheats"]') } : null; });
+    t(cs && /15 of 18 sets/.test(cs.t) && cs.tr && cs.ch, "Collect: the cards set shows 15 of 18 for 100% and links its trophy and cheat", JSON.stringify(cs));
+    const lp = await p.evaluate(() => { const r = []; for (const k in LAYERS) LAYERS[k].pts.forEach((q, i) => { if (q[7] && q[7] !== LAYERS[k].ch && !/^Ch \d/.test(q[3])) r.push([k, i, q[7], LAYERS[k].ch]); }); return [r.find(z => z[2] <= 2 && z[3] > 2), r.find(z => z[2] > 2 && z[3] <= 2)]; });
+    for (const z of lp.filter(Boolean)) { await p.evaluate(([k, i]) => { const e = document.createElement("button"); e.dataset.mlyp = k + ":" + i; document.body.appendChild(e); e.click(); e.remove(); }, z); await wait(1300);
+      const sm = await p.evaluate(() => document.querySelector("#pinSheet small").innerText);
+      t(z[2] > 2 ? sm.includes("Ch " + z[2]) : !/Ch \d/.test(sm), `map: layer spot ${z[0]}:${z[1]} is labelled by its own chapter (${z[2]}), not the layer's (${z[3]})`, sm);
+      await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
+    // GAPS #5: single-source details in card text share one style
+    for (const id of ["e3", "mj1"]) { await p.evaluate(id => { const x = document.createElement("button"); x.dataset.jump = id; document.body.appendChild(x); x.click(); x.remove(); }, id); await wait(900);
+      t(await p.evaluate(id => !!document.querySelector(`.view.on .it[data-mid="${id}"] .unc.um`), id), `card ${id}: its one-source detail is marked`); }
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    // GAPS #6: the Collectibles list says how many of its rows count towards 100%, with the 100% list a tap away
+    await p.evaluate(() => { location.hash = "collect/c"; }); await wait(900);
+    t(await p.evaluate(() => { const h = document.querySelector("#colList .hfn"); return !!h && /\d+ of these count towards 100%/.test(h.textContent) && !!h.querySelector('a[href="#chal"]'); }), "Collect: Collectibles count says how many count towards 100%");
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    // GAPS #2: the Collect Area picker narrows the list to one area with its found count, and leaves saved progress alone
+    await p.evaluate(() => { location.hash = "collect"; }); await wait(900);
+    const ch0 = await p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).ch);
+    await p.selectOption("#colReg", "VC"); await wait(700);
+    const ar = await p.evaluate(() => { const ids = [...document.querySelectorAll("#colList .it[data-mid]")].map(e => e.dataset.mid); return { n: ids.length, off: ids.filter(i => COL_REG[i] !== "VC").length, opt: document.querySelector("#colReg option:checked").textContent, ch: JSON.parse(localStorage.getItem("leonida-guide")).ch }; });
+    t(ar.n > 0 && !ar.off && /\d+\/\d+/.test(ar.opt) && ar.ch === ch0, "Collect: Area = Vice City lists only Vice City finds with a found count; chapter unchanged", JSON.stringify(ar));
+    await p.selectOption("#colReg", ""); await wait(500);
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    // the Area picker on Secrets narrows secrets and encounters to one area, chapter unchanged
+    await p.evaluate(() => { location.hash = "secrets"; }); await wait(900);
+    const sc0 = await p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).ch);
+    await p.selectOption("#secRegSel", "PG"); await wait(700);
+    const sr = await p.evaluate(() => { const s = [...document.querySelectorAll("#secList .it[data-mid]")].map(e => e.dataset.mid), en = [...document.querySelectorAll("#encList .it[data-mid]")].map(e => e.dataset.mid); return { s: s.length, e: en.length, offS: s.filter(i => SEC_REG[i] !== "PG").length, offE: en.filter(i => (ENC.find(x => x[0] === i) || [])[3] !== "PG").length, ch: JSON.parse(localStorage.getItem("leonida-guide")).ch }; });
+    t(sr.s > 0 && sr.e > 0 && !sr.offS && !sr.offE && sr.ch === sc0, "Secrets: Area = Port Gellhorn lists only its secrets and encounters; chapter unchanged", JSON.stringify(sr));
+    await p.selectOption("#secRegSel", ""); await wait(500);
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    // GAPS #1: a special item's pin offers the next nearby unfound one of the same kind, and tapping it opens that pin
+    await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "g1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
+    const nx = await p.evaluate(() => { const b = document.querySelector("#pinSheet .nxn [data-mpin]"); const c = b && COL.find(x => x[0] === b.dataset.mpin); return b ? { id: b.dataset.mpin, ck: c && c[1], n: c && c[2] } : null; });
+    if (nx) { await p.click("#pinSheet .nxn [data-mpin]"); await wait(1300); }
+    t(nx && nx.ck === "g" && nx.id !== "g1" && await p.evaluate(n => !document.querySelector("#pinSheet").hidden && document.querySelector("#pinSheet h3").textContent.toLowerCase() === n.toLowerCase(), nx.n), "map: Next nearby on a gun pin names another gun and opens it", JSON.stringify(nx));
+    await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

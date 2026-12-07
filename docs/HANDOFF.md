@@ -80,6 +80,62 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 08:30 UTC: Ch 3 activities, batch 2 (this thread)
+- New activity `a26` Strip clubs (Nine1Nine Ch 1, Jack of Hearts Ch 3, dance prices; keengamer + egamers) in a new ACT group "Clubs and nightlife"; inventory saved (2,090 items). Details and leftovers in SWEEP-SEEN "Ch 3 activities, batch 2".
+- check_accuracy 0 at Ch 2 (Ch 1 still 2, unchanged from before), smoke 0, regress 214/214 at 360/420/1280 (the 420 px pin-sheet check flaked once more and passed on re-run: it still needs a sturdier wait); 420 px look at `a26`, no console errors.
+
+### 7 Dec 2026, 08:00 UTC: Ch 4–5 content recheck, batch 1 (this thread)
+- Coordinator (05:46, Emma's standing preference): start the chapter-by-chapter recheck with Ch 4–5. Six new sources read (SWEEP-SEEN "Ch 4–5 recheck, batch 1"): 20 leads all already in; three rows sharpened: Eddie Acosta's party (Heathcliff Heights, parachute exit), `e6` tank (Hauners Ridgway, can't be registered), `ENDS[5]` note (nothing else lost after the credits). Two clashes logged in CONFLICTS.
+- Ch 4–5 now look complete for missables and side content. Next: Ch 3 activities (Vice City venues, ACT has 2 at Ch 3), then thin encounters still listed in the SWEEP-SEEN matrix.
+- check_accuracy 0 at Ch 2, smoke 0 (data text only; regress not needed).
+
+### 7 Dec 2026, 07:30 UTC: Area picker on Secrets (this thread)
+- Secrets gets the same "Area" select (above the lists): one area narrows both secrets (`SEC_REG`) and encounters (their region), with found/listed per area for the chapter view; `st.secReg`, view only (`secRegBox`, `secIn`, `encIn` in `index.html`).
+- `r11`/`r69` were already folded into `e46` on 6 Dec (inventory "moved"); nothing to do. Wave 3 open item left: second map for `g53`.
+- regress: scenario. check_accuracy 0 at Ch 2, smoke 0, regress 214/214 at 360/420/1280; 420 px look, no console errors. (The 07:05 docs deploy was cancelled by this newer push, as expected.)
+
+### 7 Dec 2026, 07:05 UTC: wave 3 done (this thread)
+- Lane A and B wave 3 batches merged at 04:30; lane C's six items live by 06:55 (set rewards, per-point chapters, Next nearby, one-source style, count towards 100%, Area picker). Field Guide discovery leads (GAPS) re-checked: all already in or rejected on purpose; GAPS line marked.
+- Still open from wave 3: second map for `g53` (lane A); `r11`/`r69` (one event, two rows: pick the id that keeps the pin, keep the other id working). Then §4's longer items: lane 2 item 1 full chapter re-check (Ch 4–5 content), item 3 theihtishaam leads, item 5 second sources; lane 1 Area picker on Secrets (`SEC_REG`) if wanted.
+
+### 7 Dec 2026, 06:55 UTC: Collect Area picker with found counts (lane C, this thread)
+- GAPS #2: Collect lists (not the stats/builder tools) get an "Area" select above the found count: All of Leonida, then each `REGN` area with "found/listed" for the current category and chapter view (`COL_REG`). Picking one narrows the list only (`st.colReg`, kept), says "Only <area>. N with no known area are left out."; ticks and chapter untouched.
+- regress: scenario (Vice City, chapter unchanged). check_accuracy 0 at Ch 2, smoke 0, regress 213/213 at 360/420/1280; 420 px look, no console errors.
+- Lane C wave 3 list done. Possible follow-up: the same Area picker on Secrets (`SEC_REG`).
+
+### 7 Dec 2026, 06:25 UTC: "count towards 100%" beside Collect counts (lane C, this thread)
+- GAPS #6: under "N of M found", a line says how many of the listed rows count towards 100% (`COL_SET` with a `need`), "their cards say how much you need", and links the 100% list (`hfNeed` in `index.html`). Shows only where such rows are listed (Collectibles, All).
+- regress: scenario. check_accuracy 0 at Ch 2, smoke 0, regress 212/212 at 360/420/1280; 420 px look at `#collect/c`, no console errors.
+- Lane C left: district filter with found count (GAPS #2).
+
+### 7 Dec 2026, 06:00 UTC: one style for single-source details (lane C, this thread)
+- GAPS #5: "(one guide …)", "(one source)", "(unconfirmed)" and "One guide only" in secret, encounter and Collect card text get one amber italic style (`unc()` in `index.html`, class `.unc.um`). No card-wide "One source" badge: in the data these markers cover one detail (a price, who can loot), not the whole card; the card-wide "Unconfirmed" badge stays for rows flagged `r`.
+- regress: scenario (e3, mj1). check_accuracy 0 at Ch 2, smoke 0, regress 211/211 at 360/420/1280; 420 px look at `e3`, no console errors.
+- Lane C left: district filter with found count; "Needed for 100%" next to Collect counts.
+
+### 7 Dec 2026, 05:35 UTC: "Next nearby" on special-item pins (lane C, this thread)
+- A gun, car, collectible, mod, style or garage pin sheet ends with "Next nearby <kind> you haven't got: <name> · <distance>", the closest unticked pinned item of the same COL type up to her chapter (`nextNear` in `index.html`); tapping opens that pin. GAPS feature 1.
+- regress: scenario for it; the pin-sheet visibility check now waits for the full condition (flaky at 420 and 1280 px before).
+- check_accuracy 0 at Ch 2, smoke 0, regress 209/209 at 360/420/1280; 420 px look at `g1`, `v7`, `c17`, no console errors.
+
+### 7 Dec 2026, 05:05 UTC: set rewards on collectible cards; layer spots by their own chapter (lane C items, this thread)
+- Collect cards for sets in `COL_SET` get "The set and what it unlocks": size, what 100% needs, rewards (trophy and item rewards open the item, cheat rewards open Cheats, with "Cheats only work after the story" when one is listed), note and unconfirmed part (`colSet` in `index.html`).
+- Layer spots now use their own chapter: `lyPtCh(k, q)` = `pts[7]`, else the "Ch N · " name prefix, else the layer's `ch`. Used by Hide spoilers (`lyPtSp`, and a layer hides only when every spot is later), the pin sheet label, "In this part of the map" rows, search spot cards and the "My chapter" search filter (`lyPtL` adds " · Ch N" only for later spots).
+- regress: 2 scenarios (cards set, a layer spot labelled by `pts[7]`); the 1280 px pin-sheet check now waits for the map pan (was flaky).
+- check_accuracy 0 at Ch 2, smoke 0, regress 208/208 at 360/420/1280; 420 px look at `c7` and a `uw` spot, no console errors.
+- Lane C left: district filter with found count, "Needed for 100%" next to counts.
+
+### 7 Dec 2026, 04:30 UTC: wave 3 lane A and lane B batches merged (coordinator, new thread after usage limits)
+- Emma (04:07): "pick up where the last team hit usage limits". One lean thread now runs coordinator + lanes in sequence.
+- Lane A `5pvfd4` 95e97bb: per-point chapters `pts[7]` on 440 layer spots, Del Ocio and BURG-lab treasures, 4 doubloons, `v11` solid, CONFLICTS encounter rings. Lane B `vyib09` (to fcd7558): `WALK` cards for Alvan, Bret, Wyman, Kenton, Cal; steps for 16 thin Ch 2 and 7 thin Ch 1 encounters; Pete's KZ-59 (`g59`) missable linked to Passing the Torch; Three Plate Club in Ch 4 losses.
+- Next: lane C items (show `COL_SET` rewards, read `pts[7]` in `lyPtSp`), then wave 3 leftovers.
+- check_accuracy 0 at Ch 2 (2,089 items, 352 exact, 131 dashed), smoke 0 (6,169 pins), regress 206/206 at 360/420/1280 (one 1280 px pin-sheet timing flake passed on re-run).
+
+### 7 Dec 2026, 03:55 UTC: lane B set rewards merged early; pts[7] agreed (coordinator)
+- Lane B `vyib09` 96570f2 (data/finds.js only): `COL_SET` (+ `COL_SET_MAG`), keyed by COL id: `n`, `need` (for 100%), `get` [[how many, reward, link to CHEATS name / TROPHIES id / item id]], `note`, `u` (unconfirmed part). `c12` watches: 10 → Move Time Forward, 20 → Pause Time of Day (five sources, 7 Dec). Merged early so lane C can show set rewards; lane B's walkthroughs follow on the same branch.
+- Agreed between lanes A and C: `LAYERS` point `pts[7]` = chapter (1–5) the spot first opens in, only where checked; no `pts[7]` = the layer's `ch`; `pts[6]` = "" where no item link. Lane C reads it in `lyPtSp` (then the "Ch N · " prefix).
+- check_accuracy 0 at Ch 2, smoke 0, regress 196/196 at 360/420/1280 (data only, no UI yet).
+
 ### 7 Dec 2026, 03:45 UTC: wave 3 plan (coordinator)
 - Emma (03:38): another batch; assess and split into lanes. Where we stand: every wave 2 branch is on main and live (PRs 44–49); lane 1 ran out of solo work; GAPS "Features worth borrowing" and the Ch 2 walkthrough/encounter gaps are the biggest wins for where she is (Ch 2, next New Look). §3 file ownership unchanged.
 - **Lane A, map (lane 3 files)**: per-point chapter field on every `LAYERS` point that can be tied to a row (a plain `pts[7]` chapter, or the "Ch N · " prefix where a link gives it; start with `ss`, `sv`, `sj`, `rc`, `cp`, `kt`), so lane 1 can label and Hide-spoilers them; the 15 non-Kenton treasures; CONFLICTS candidates `e94 r39 r98 r99 r120 r80` written up; second map for `g53`, `v11`.
