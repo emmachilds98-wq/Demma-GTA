@@ -259,6 +259,15 @@ const srv = http.createServer((q, r) => {
     await p.fill("#q", "pearl"); await p.dispatchEvent("#q", "input"); await wait(600);
     t(await p.evaluate(() => { const h = document.querySelector("#resH"); if (!h) return false; const r = h.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), "search after scrolling Now: the results heading is on screen");
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input");
+    // HANDOFF §4 lane 1 item 5: search rows with no map button get Related buttons (mission start, gun shops, names in a plain row's text), and they work
+    await p.fill("#q", "klose"); await p.dispatchEvent("#q", "input"); await wait(700);
+    t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] .rel [data-mq="Ammu-Nation"]')), "search: a shop gun row offers Gun shops on the map");
+    await p.fill("#q", "hit avery pawn"); await p.dispatchEvent("#q", "input"); await wait(700);
+    t(await p.evaluate(() => { const b = document.querySelector("#resList .rel [data-mlyp]"); if (!b) return false; b.click(); return true; }) && (await wait(700), await p.evaluate(() => document.body.dataset.view === "map")), "search: Related Start on the map opens the map");
+    await p.evaluate(() => { location.hash = "now"; }); await wait(400);
+    await p.fill("#q", "pay 'n' spray"); await p.dispatchEvent("#q", "input"); await wait(700);
+    t(await p.evaluate(() => [...document.querySelectorAll("#resList .rel")].every(r => r.querySelectorAll("button").length <= 3) && document.querySelectorAll("#resList .rel").length > 0), "search: plain rows get up to three Related buttons from the names in their text");
+    await p.fill("#q", ""); await p.dispatchEvent("#q", "input");
     // #2: red "Gone after Ch 2" counts as a deadline; amber "Easiest in Ch 2" is a tip, not counted
     await p.evaluate(() => { location.hash = "now"; }); await wait(500);
     const dl = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); const red = COL.filter(c => c[6] && (c[5] || c[4]) === 2 && c[4] <= 2 && !s.done[c[0]]).length, amb = COL.filter(c => !c[6] && c[5] === 2 && c[4] <= 2 && !s.done[c[0]]); return { red, amb: amb.map(c => c[0]), ct: +(document.querySelector("#dueH .ct") || {}).textContent }; });

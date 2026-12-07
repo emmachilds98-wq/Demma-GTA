@@ -3723,6 +3723,16 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   if (typeof JEWEL !== "undefined") lh += JEWEL.filter(x => has(x[1] + " " + x[2] + " " + x[3] + " " + x[5] + " jewellery")).slice(0, 12).map(x => sqCard(sqEsc(x[2]), `<span class="bd c">${sqEsc(x[1])}${x[0] ? " · " + (x[0] === "J" ? "Jason" : "Lucia") : ""}</span>`, sqEsc([x[3], x[5]].filter(Boolean).join(", ")), lb("jw"), sqEsc(x[4]))).join("");
   if (lh) { const lk = ["Your look", lh]; /* a Your look area named like the search ("grill", "piercings") beats shops that sell it */ if (typeof LKAREA !== "undefined" && LKAREA.some(a => a[1].toLowerCase().startsWith(q.replace(/s$/, "")))) g.unshift(lk); else g.push(lk); }
   return g; };
+/* HANDOFF §4 lane 1 item 5: every search row gets a way on. A row with no map button gets "Related" buttons (up to three): its mission start on the map,
+   and for a gun sold in shops, the gun shops. A plain row (tips, codes, money, trophies, people…) with no buttons at all also gets the shops, places
+   and missions its text names (the same name index as card text links; open cards get those as links in their text instead). */
+const MAPSEL = "[data-mpin],[data-mplc],[data-mly],[data-mlyp],[data-matm],[data-mq]", RELSEL = MAPSEL + ",[data-jump],[data-sub],[data-gosp]";
+const relAdd = (el, id) => { const hasMap = el.querySelector(MAPSEL), bdy = el.querySelector(":scope > .bdy"), bs = [], seen = new Set(), add = (k, v, t) => { if (bs.length >= 3 || seen.has(k + v) || String(v) === String(id)) return; seen.add(k + v); bs.push(`<button class="jl t" type="button" data-${k}="${sqEsc(String(v)).replace(/"/g, "&quot;")}">${t}</button>`); };
+  if (!hasMap && id) { const m = (startBtn(id) || "").match(/data-mlyp="([^"]+)"/); if (m) add("mlyp", m[1], "Start on the map"); }
+  if (!hasMap && /^w\d/.test(id || "")) { const w = WDB.find(r => r[0] === id); if (w && /^\$/.test(w[9] || "")) add("mq", "Ammu-Nation", "Gun shops on the map"); }
+  if (!bdy && !el.querySelector(RELSEL)) { const ix = nameIx(), tx = el.textContent; ix.re.lastIndex = 0; let mm; while ((mm = ix.re.exec(tx)) && bs.length < 3) { const a = ix.m.get(mm[1]); if (!a) continue; const k = Object.keys(a)[0]; add(k, a[k], (k === "jump" ? "Mission: " : "Map: ") + sqEsc(mm[1])); } }
+  if (!bs.length) return; const h = `<div class="jls rel"><small>Related:</small> ${bs.join("")}</div>`, box = bdy || el, ac = box.querySelector(":scope > .acts");
+  if (ac) ac.insertAdjacentHTML("beforebegin", h); else box.insertAdjacentHTML("beforeend", h); };
 const search = q => {
   q = q.trim().toLowerCase();
   /* intent words (HANDOFF §4 lane 1 item 4): "where do I buy a grill", "where is Pearl House", "how do I get the Shark Knife" search for the thing itself */
@@ -3761,7 +3771,7 @@ const search = q => {
   pool.forEach(([name, list], gi) => {
     const hits = [];
     list.forEach((x, k) => { box.innerHTML = x.h; [...box.children].forEach(el => { const s = score(x, el.textContent.toLowerCase()); if (s < 0 || !okS(x.ch, x.id)) return;
-      el.classList.add("open"); el.classList.remove("next");
+      el.classList.add("open"); el.classList.remove("next"); relAdd(el, x.id);
       if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
       hits.push([s, k, el.outerHTML]); }); });
     if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); out.push([Math.min(...hits.map(h => h[0])), gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + hits.map(h => h[2]).join("")]); }
