@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 03:55 UTC: lane B set rewards merged early; pts[7] agreed (coordinator)
+- Lane B `vyib09` 96570f2 (data/finds.js only): `COL_SET` (+ `COL_SET_MAG`), keyed by COL id: `n`, `need` (for 100%), `get` [[how many, reward, link to CHEATS name / TROPHIES id / item id]], `note`, `u` (unconfirmed part). `c12` watches: 10 → Move Time Forward, 20 → Pause Time of Day (five sources, 7 Dec). Merged early so lane C can show set rewards; lane B's walkthroughs follow on the same branch.
+- Agreed between lanes A and C: `LAYERS` point `pts[7]` = chapter (1–5) the spot first opens in, only where checked; no `pts[7]` = the layer's `ch`; `pts[6]` = "" where no item link. Lane C reads it in `lyPtSp` (then the "Ch N · " prefix).
+- check_accuracy 0 at Ch 2, smoke 0, regress 196/196 at 360/420/1280 (data only, no UI yet).
+
 ### 7 Dec 2026, 03:45 UTC: wave 3 plan (coordinator)
 - Emma (03:38): another batch; assess and split into lanes. Where we stand: every wave 2 branch is on main and live (PRs 44–49); lane 1 ran out of solo work; GAPS "Features worth borrowing" and the Ch 2 walkthrough/encounter gaps are the biggest wins for where she is (Ch 2, next New Look). §3 file ownership unchanged.
 - **Lane A, map (lane 3 files)**: per-point chapter field on every `LAYERS` point that can be tied to a row (a plain `pts[7]` chapter, or the "Ch N · " prefix where a link gives it; start with `ss`, `sv`, `sj`, `rc`, `cp`, `kt`), so lane 1 can label and Hide-spoilers them; the 15 non-Kenton treasures; CONFLICTS candidates `e94 r39 r98 r99 r120 r80` written up; second map for `g53`, `v11`.
