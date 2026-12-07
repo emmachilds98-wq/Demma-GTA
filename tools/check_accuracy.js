@@ -86,7 +86,7 @@ const srv = http.createServer((q, r) => {
   Object.entries(d.layers).forEach(([k, l]) => {
     if (!l.name || !(l.ch >= 0) || !l.src || !Array.isArray(l.pts) || !l.pts.length) out.push(`LAYERS ${k}: needs name, ch, src and points`);
     (l.items || []).filter(i => !ids.has(i)).forEach(i => out.push(`LAYERS ${k}: linked item ${i} doesn't exist`));
-    l.pts.forEach((q, n) => { if ((q.length !== 6 && q.length !== 7) || (q.length === 7 && !ids.has(q[6])) || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !(q[2] >= 0) || !q[3] || !["landmark", "twosrc", "still", "overlay", "fanmap"].includes(q[5])) out.push(`LAYERS ${k} point ${n + 1}: needs [x, y, r, label, note, how]`);
+    l.pts.forEach((q, n) => { if (q.length < 6 || q.length > 8 || (q.length >= 7 && q[6] !== "" && !ids.has(q[6])) || (q.length === 7 && q[6] === "") || (q.length === 8 && ![1, 2, 3, 4, 5].includes(q[7])) || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !(q[2] >= 0) || !q[3] || !["landmark", "twosrc", "still", "overlay", "fanmap"].includes(q[5])) out.push(`LAYERS ${k} point ${n + 1}: needs [x, y, r, label, note, how, item?, chapter?]`);
       else if (q[2] === 0 && q[5] === "fanmap") out.push(`LAYERS ${k} point ${n + 1}: one fan map alone can't be exact (ACCURACY §4)`); });
   });
   d.grand.filter(k => !ids.has(k)).forEach(k => out.push(`GRAND area ${k}: no item with that id`));
