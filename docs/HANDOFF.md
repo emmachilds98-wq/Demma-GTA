@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 15:20 UTC: Ch 1 mission objectives, batch 10 (continue thread)
+- 16 Ch 1 main missions in `M[1]` gain a one-line objective (PowerPyx task names; no outcomes). Detail in SWEEP-SEEN batch 10.
+- check_accuracy 0 at Ch 2; at Ch 1 the 2 known map flags (`e35` meteorite, `a11` raceway; lane 2 item 6), smoke 0. (Batch 9's entry said Ch 1 was 2: it read 1 then, 2 now; both are the same old map flags.)
+- This thread's run (batches 5–10) ends here. Next for content: `e35`/`a11` Ch 1 wording, second sources for `r49 r50 r51 r97 r122 r127`, car price second sources (~110 "(one guide)").
+
 ### 7 Dec 2026, 14:55 UTC: nightclub entry, batch 9 (continue thread)
 - Three nightclub guides diffed: every club already in; `a26` gains what to do when a club door is locked (two guides) and a one-player Boobie Time padlock fix. Detail in SWEEP-SEEN batch 9.
 - check_accuracy 0 at Ch 2 (Ch 1 still the known 2), smoke 0 (data text only).

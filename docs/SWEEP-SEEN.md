@@ -5,7 +5,7 @@ Chapter by category: what the app holds (rows; **thin** = no steps or a one-line
 
 | Category | Ch 1 | Ch 2 | Ch 3 | Ch 4 | Ch 5 | Source lists diffed | Next |
 |---|---|---|---|---|---|---|---|
-| Main and optional missions (`M`) | 31 (30 name only) | 27 | 38 | 40 (1 thin) | 10 | GTA 6 Wiki ~150 names (5 Dec); GTABase Strangers & Freaks; four missables lists (Ch 2–3) | Ch 1 objectives and tips (spoiler-light, short); Ch 4–5 missables list diff |
+| Main and optional missions (`M`) | 31 (14 name only after batch 10) | 27 | 38 | 40 (1 thin) | 10 | GTA 6 Wiki ~150 names (5 Dec); GTABase Strangers & Freaks; four missables lists (Ch 2–3) | Ch 1 objectives and tips (spoiler-light, short); Ch 4–5 missables list diff |
 | Side jobs (`SIDE`) | 3 | 5 (1 thin) | 8 (1 thin) | 1 | — (5 any-chapter, 2 thin) | Strangers & Freaks lists; GTA Boom side-missions hub (6 Dec); walkthrough guides per chain (6 Dec) | `WALK` done: `sq1-0`, `sq2-1`, `sq0-1`, `sq0-2`, `sq3-0`, `sq3-2`, `sq3-4`, `sq3-5`, `sq3-7`, `sq4-0` |
 | Encounters (`ENC`) | 42 (9 thin) | 46 (18 thin) | 37 (12 thin) | 1 | — | gtascoop, gtatown, openleonida, GTABase copy (gtaforever 538), Dexerto A–N, gta6guides.cc, neoncoast, gta6gps 144, Reddit (5–6 Dec); scene-only pass, Open GTA 6 Map 92 new leads (6 Dec) | Steps added 7 Dec for 16 Ch 2 and 6 Ch 1 rows (batch 10, below); still thin: Ch 2 r35 r38 r39 r62 r77 r129, Ch 1 r22 r59 r73–r76 r107; Dexerto N–Z if it ever serves |
 | Secrets (`SECRETS`) | 59 (14 thin) | 44 (10 thin) | 9 (1 thin) | — | — | vicecitydb easter eggs 90 (5 Dec); Reddit weirdest-thing (6 Dec) | ~~Field Guide discoveries~~ (7 Dec: 136, 6 added, the rest matched or leads) |
@@ -233,3 +233,7 @@ Sources: gamesfuze "all nightclub locations and how to enter (locked)", dtgre "n
 - **Matched, already in**: Nine1Nine, The Vault, Jack of Hearts, Delights (`a26`, `a8`, `rd23`, `e16`), Afternoon Delight safe 2008, Effluvia is a restaurant (not a club).
 - **Changed** `a26`: locked-door help (gamesfuze and dtgre agree: Jack of Hearts shut until Welcome to Vice City; wanted level or a disturbance blocks entry for a while; use the main doors). Boobie Time padlock fix (restart the game): one player via dtgre, marked as such.
 - **Rejected**: VYB (story only, not open in free roam).
+
+## Ch 1 mission objectives, batch 10 (7 Dec 2026, 15:15 UTC, continue thread)
+- 16 Ch 1 main missions get their one-line objective (the in-game task name PowerPyx gives with each mission title, e.g. Lab Fees = Collect Brian's rent). Spoiler-light: no outcomes. PowerPyx also confirms no mission gold medals or replay, and the two Ch 1 missables already flagged (Shirley's Rum, Steal the Scooter).
+- Still name only: Prologue, Gone Fishing, Hey Arnold! (choice only), Building a Life, Donnie's Lost Drugs, Home Sweet Home, Discharge Time and the optional rows. Per-mission tips would need one PowerPyx page each (24 pages): left for later, low value now that Emma is past Ch 1.
