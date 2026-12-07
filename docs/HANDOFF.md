@@ -80,6 +80,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 07:05 UTC: wave 3 done (this thread)
+- Lane A and B wave 3 batches merged at 04:30; lane C's six items live by 06:55 (set rewards, per-point chapters, Next nearby, one-source style, count towards 100%, Area picker). Field Guide discovery leads (GAPS) re-checked: all already in or rejected on purpose; GAPS line marked.
+- Still open from wave 3: second map for `g53` (lane A); `r11`/`r69` (one event, two rows: pick the id that keeps the pin, keep the other id working). Then §4's longer items: lane 2 item 1 full chapter re-check (Ch 4–5 content), item 3 theihtishaam leads, item 5 second sources; lane 1 Area picker on Secrets (`SEC_REG`) if wanted.
+
 ### 7 Dec 2026, 06:55 UTC: Collect Area picker with found counts (lane C, this thread)
 - GAPS #2: Collect lists (not the stats/builder tools) get an "Area" select above the found count: All of Leonida, then each `REGN` area with "found/listed" for the current category and chapter view (`COL_REG`). Picking one narrows the list only (`st.colReg`, kept), says "Only <area>. N with no known area are left out."; ticks and chapter untouched.
 - regress: scenario (Vice City, chapter unchanged). check_accuracy 0 at Ch 2, smoke 0, regress 213/213 at 360/420/1280; 420 px look, no console errors.
