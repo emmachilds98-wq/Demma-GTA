@@ -153,3 +153,8 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 ## Eddie Acosta's roof price and the bunker tank's name (open, 7 Dec 2026)
 - Eddie's roof demand: about $50,000 (app, magicgameworld, thedroidguy titles) vs $20,000 (xboxplay). Shown as "about $50,000 (one guide says $20,000)".
 - President's bunker vehicle (`e6`): Hauners Ridgway tank (VGC) vs "Pea Shooter armored vehicle" (playday.one). Shown as the Hauners Ridgway; settle with an on-screen name.
+
+## Grillz tab at The Inked Mermaid (open, 7 Dec 2026)
+- gta6.house, GameRant, cutscenewire, gta6land and xboxplay: Jason can buy grills at The Inked Mermaid in Chapter 1. theclick.gg and HowToVideoGame found no Grillz tab there (also none at Freedom Tattoo early on, Layin' Ink, Electric Fang); HowToVideoGame saw Freedom Tattoo gain the tab later in the story.
+- Likely the tab opens with story progress. Shown on Your look → Grills as "may open with the story; if missing, try a Vice City parlour". Settle with an on-screen check at Ch 1.
+- Also: gta6-japan saw every set about 10% off at Inkomplete Tattoo Co. (one source; cause unknown).

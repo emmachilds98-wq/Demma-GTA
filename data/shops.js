@@ -138,6 +138,26 @@ const VPART = {
  sp1:["spoiler","Small spoiler",385,0,0,0,0,0,"some spoilers help handling on some cars"],
  sp2:["spoiler","Custom wing",790,0,0,0,0,0,"some spoilers help handling on some cars"]
 };
+/* MODMENU: everything in a mod shop's menu, tab by tab (lane looks, 7 Dec 2026): [tab, row, what it does or looks like, price text, oneSource].
+   Facts in our own words from consolyte.gg (19 Nov, read on Jason's Ganado), gtaboss.gg (20 Nov), gtaviceguides.com (19 Nov), rankedboost.com (24 Nov)
+   and allthings.how (23 Nov); prices are what those guides saw on one car, so yours can differ a little. oneSource 1 = only one guide so far. */
+const MODMENU = [
+ ["Pro Builds","Full kits","A ready-made look plus parts in one purchase, in the shop's own style (Retro, Off-Road, Street Racing, Luxury, Muscle and so on) at Standard, Advanced and Elite levels. Advanced and Elite need a bank account.","About $1,500 (Standard) to $13,300 (an Elite off-road build); one guide saw an Elite build at $25,200",0],
+ ["Pro Builds","Wheel kits","Ready-made wheel and suspension sets.","From $250 (Stock Calibration)",1],
+ ["Cosmetics","Respray","Paint colour in groups (Recommended, Black, Gray, White, Red, Blue, Green, Pink). The finish sets the price: Gloss, Smooth Gloss, Solid Satin, Solid Metallic, Satin Metallic, Pearlescent, Flip, Brushed Metal and Chrome. Some colours carry an Exclusive tag. While a story mission asks for a respray, the gloss colours are free.","Gloss $400, Solid Metallic $825; one guide: Smooth Gloss $475, Solid Satin $600, Satin Metallic $1,100, Pearlescent $3,800, Flip $4,900, Brushed Metal $6,800, Chrome $10,000",0],
+ ["Cosmetics","Customizable liveries","Stripes and designs you colour yourself, such as a retro striped set or the Street Raider.","From about $750 to $1,000",1],
+ ["Cosmetics","Curated liveries and wraps","Finished artist designs (Hoxxoh and Denial among them) and full wraps, all marked Exclusive. Vice Vinyl in Stockyard has the most; some standout cars unlock their own livery here when you drive them in.","$4,250 to $6,000",1],
+ ["Cosmetics","Plates","Plate style; the Leonida plate is standard.","",0],
+ ["Cosmetics","Clean-up","Remove the livery and stickers, or restore a worn finish.","Remove $50, restore $185",0],
+ ["Bodywork","Body parts","Bumpers and overriders (rear bumper guards), lettering, spoilers and wings, side exhausts, hood materials (eight, including forged carbon), lights (seven headlight colours, three front tints) and, on pickups, a coated bed. What's offered depends on the car.","Overriders $190, side exhausts $280, spoilers $385 to $790, LED headlights $135, coated bed $170; one guide: hoods $1,150 to $1,780",0],
+ ["Performance","Engine","Four stages; each adds top speed and acceleration. The bonnet opens so you can see it.","Stage 1 $900, stage 2 $1,800",0],
+ ["Performance","Intakes","Air filters (five on the Ganado) or induction kits on modern cars; small speed gains.","$700 to $800",0],
+ ["Performance","Transmission","Quicker gear changes; pairs with engine upgrades.","Level 1 $600, level 2 $1,500",0],
+ ["Performance","Boost","Nitrous on older cars (fire it with L3), turbo or supercharger on modern ones. Needs a bank account.","Nitrous $5,000",0],
+ ["Wheels","Rims and tyres","Rim styles (over 20, many Exclusive, price rises a little with size), tyres with a choice of sidewall decals, and suspension: lowered for roads, raised for off-road.","Tyres from $360, rims $650 to $1,745 (one guide); lowered $750, raised $600",0],
+ ["Interior","Interior","Steering wheel (nine on the Ganado), seats (six types), upholstery colour and layout, and leather or cloth.","Steering wheel about $150, seats about $450, upholstery $125 to $215, full cloth $475",1],
+ ["Pay 'n' Spray","Repair and respray","Not a mod shop: it repairs, resprays to lose the police (only when you have heat) and registers cars.","Repair $100 to $725 depending on damage; one guide: respray $100",0]
+];
 /* parts a guide has seen in that vehicle's own menu; other vehicles get their type's usual slots, marked as a guess */
 const VKIT = {
  d24:{kit:["pbs","pba","pbe","pbu"], engine:["e1","e2"], intake:["in1","in2","in3","in4"], trans:["t1","t2"], boost:["nos"], susp:["lo","hi"], exhaust:["ex"], spoiler:["sp1","sp2"]},
