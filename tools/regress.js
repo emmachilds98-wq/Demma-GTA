@@ -369,6 +369,12 @@ const srv = http.createServer((q, r) => {
     t(n2.v === "story" && n2.saved === "story" && n2.sorted, "map list: Nearest to my next story mission is saved and each group is nearest first", JSON.stringify(n2));
     await p.selectOption("#ivSel", "c"); await wait(500);
     t(!(await state()).ivFrom, "map list: back to the middle of the map clears it"); }
+  // HOME-PLAN D: Now's "See all" under Grab before this chapter ends opens Collect, All, at her chapter with "Gone after" first, even after Gun stats was the last Collect page; progress untouched
+  { await p.evaluate(() => { location.hash = "collect/wdb"; }); await wait(600); await closeW();
+    await p.evaluate(() => { location.hash = "now"; }); await wait(600);
+    const ch0 = (await state()).ch; await p.evaluate(() => document.querySelector("#dueAll").click()); await wait(600);
+    const da = await p.evaluate(() => ({ view: document.body.dataset.view, cf: (document.querySelector("[data-cf].on") || {}).dataset?.cf, first: ((document.querySelector("#colList .gh b, #colList h2, #colList .grp") || {}).textContent || "").slice(0, 60) }));
+    t(da.view === "collect" && da.cf === "all" && /^Gone after/.test(da.first) && (await state()).ch === ch0, "Now: See all under the deadline opens Collect at Gone after, progress untouched", JSON.stringify(da)); }
   // REVIEW-3 F1: a car or gun opens on its own page from "Full page" and from #i=<id>; Got it ticks the same save; Back closes it
   { await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600); await closeW();
     await p.evaluate(() => { const c = document.querySelector('#v-collect .it[data-mid="d1"]'); if (!c.classList.contains("open")) c.querySelector(".tg").click(); c.querySelector("[data-ipg]").click(); }); await wait(400);

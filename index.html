@@ -1654,7 +1654,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <section class="endblk" id="endBlk">
     <div id="endStrip"></div>
     <details class="find prep" id="prep" hidden><summary>Before the chapter ends</summary><div class="gc" id="prepList"></div></details>
-    <div class="gh"><i class="dot r"></i><b id="dueH">Grab before this chapter ends</b><button class="lnk" data-go2="collect">See all</button></div>
+    <div class="gh"><i class="dot r"></i><b id="dueH">Grab before this chapter ends</b><button class="lnk" data-go2="collect/all" id="dueAll">See all</button></div>
     <div class="gc" id="dueBox"></div>
     </section>
     <div id="planBox"></div>
@@ -2436,7 +2436,7 @@ const leftIn = k => {
   return {items, opt, secs};
 };
 const endBanner = k => { const e = ENDS[k]; return `<div class="endb" data-endch="${k}"><h4>Chapter ${k} ends at ${e.m}</h4><p>Starting it is a point of no return. Before you do:</p><ul>${e.lose.map(x => `<li>${x}</li>`).join("")}</ul>${e.note ? `<p>${e.note}</p>` : ""}<div class="left" id="left${k}"></div></div>`; };
-const leftBtns = k => { const l = leftIn(k); return (l.items ? `<button data-go2="collect" data-ch2="${k}">${l.items} item${l.items > 1 ? "s" : ""} to grab</button>` : `<button class="ok" data-go2="collect" data-ch2="${k}">Items all grabbed</button>`) + (l.opt ? `<button data-go2="missions" data-ch2="${k}">${l.opt} optional job${l.opt > 1 ? "s" : ""} open</button>` : "") + (l.secs ? `<button data-go2="secrets" data-ch2="${k}">${l.secs} secret${l.secs > 1 ? "s" : ""}</button>` : "") + `<button class="ok" data-go2="backup">Make a manual save</button>`; };
+const leftBtns = k => { const l = leftIn(k); return (l.items ? `<button data-go2="collect/all" data-ch2="${k}">${l.items} item${l.items > 1 ? "s" : ""} to grab</button>` : `<button class="ok" data-go2="collect/all" data-ch2="${k}">Items all grabbed</button>`) + (l.opt ? `<button data-go2="missions" data-ch2="${k}">${l.opt} optional job${l.opt > 1 ? "s" : ""} open</button>` : "") + (l.secs ? `<button data-go2="secrets" data-ch2="${k}">${l.secs} secret${l.secs > 1 ? "s" : ""}</button>` : "") + `<button class="ok" data-go2="backup">Make a manual save</button>`; };
 let lastNext = null, expAll = false;
 const nextMain = () => ALL.find(m => m.t === "m" && !st.done[m.id]);
 /* chapter-tagged data */
@@ -3604,6 +3604,7 @@ const renderNow = nx => { setTimeout(areasNow, 0);
   const secNow = SECRETS.filter(s => s[2] === ch && !st.done[s[0]]);
   $("#secNow").innerHTML = capList(secNow.map(secCard), "sec", 5) || '<p class="empty">No new secrets this chapter.</p>';
   $("#secNowH").innerHTML = `New secrets in Chapter ${ch} <span class="ct">${secNow.length}</span>`;
+  $("#dueAll").dataset.ch2 = ch; /* HOME-PLAN D: See all opens Collect, All, at this chapter, where "Gone after …" is the first group */
   $("#dueBox").innerHTML = (capList(due.map(cCard), "due", 3) || '<p class="empty">Nothing time-sensitive left in this chapter.</p>') + (easyNow.length ? `<details class="find easyn"><summary>Easiest in Ch ${ch} (${easyNow.length}): best grabbed now, but they turn up again later</summary><div class="gc">${easyNow.map(cCard).join("")}</div></details>` : "");
   const ue = COL.filter(c => c[7] && !st.done[c[0]] && c[4] <= ch && c[5] !== ch).sort((a, b) => (a[5] || 9) - (b[5] || 9)), ueL = COL.filter(c => c[7] && !st.done[c[0]] && c[4] > ch).length, ueDue = due.filter(c => c[7]).length;
   $("#ueH").innerHTML = `Ultimate Edition extras <span class="ct">${ue.length}</span>`;
