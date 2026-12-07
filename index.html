@@ -216,6 +216,10 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .cmpbar{position:fixed;z-index:1001;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:6px 6px 6px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.cmpbar[hidden]{display:none}.cmpbar .cmpgo{background:none;border:0;color:inherit;font:inherit;padding:8px 4px;cursor:pointer}.cmpbar .cmpx{width:34px;height:34px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font-size:18px;cursor:pointer}
 .cmpt td.best{color:#2e9d5b;font-weight:800}.cmpt thead th .lnk{font-weight:800;text-align:left}
 .mfsub{margin:12px 2px 4px;font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.mfsub .ct{font-weight:700;text-transform:none;letter-spacing:0}
+.hul{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}.hur{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}.hur:last-child{border-bottom:0}.hur .ivr{flex:1;min-width:0;border-bottom:0}.hur.got .ivr span{color:var(--muted)}
+.hft{flex:none;min-width:84px;min-height:44px;margin:6px 8px 6px 0;align-self:center;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}.hft[aria-pressed="true"]{background:#2e9d5b;border-color:#2e9d5b;color:#fff}
+.hun.all{color:#2e9d5b}.huh{margin:4px 2px 0;font:800 20px Archivo,sans-serif}.chips.hua button .n{margin-left:6px}
+@media (max-width:380px){.hft{min-width:74px}}
 .hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}
 .creg{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-weight:700}.creg select{flex:1;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-weight:600;padding:4px 8px}
 .hfbar{flex-wrap:wrap}.hfbar .hfn{flex-basis:100%;font-weight:500;color:var(--muted)}.hfbar .hfn a{color:var(--sea)}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
@@ -2055,7 +2059,7 @@ const CHN = {1:"Just Like Paradise",2:"Paradise Lost",3:"Vice City, part one",4:
 
 /* moved to data/missions.js: M, SIDE, SIDE_WHO */
 /* moved to data/finds.js: COL, MAGS, TMAGS */
-const CATS = [["all","All"],["wdb","Gun stats"],["wb","Gun builder"],["vdb","Car stats"],["cb","Car builder"],["c","Collectibles"],["g","Guns"],["v","Vehicles"],["p","Garages"],["m","Mods & paint"],["s","Clothes & style"],["u","Ultimate"]];
+const CATS = [["all","All"],["wdb","Gun stats"],["wb","Gun builder"],["vdb","Car stats"],["cb","Car builder"],["hunt","Hunt list"],["c","Collectibles"],["g","Guns"],["v","Vehicles"],["p","Garages"],["m","Mods & paint"],["s","Clothes & style"],["u","Ultimate"]];
 
 /* moved to data/info.js: AVOID, TIERS, BIG, EARN, RULES, TQREF, TIPS */
 /* original illustrated chapter banners */
@@ -2496,6 +2500,8 @@ const hcAuto = i => { const h = HUNDRED[i]; if (!h) return null; const t = h[1];
   if (/challenges$/.test(t) && typeof CHAL !== "undefined") return {ex:1, n:CHAL.reduce((n, g) => n + g[4].filter((c, j) => st.done["cl-" + g[0] + j]).length, 0), lab:"the challenges below", go:""};
   if (/base vehicles/.test(t)) return {n:VDB.filter(v => st.done[v[0]]).length, lab:"Car stats", go:"#collect/vdb"};
   if (/standard weapons/.test(t)) return {n:WDB.filter(w => st.done[w[0]]).length, lab:"Gun stats", go:"#collect/wdb"};
+  if (/cocaine flamingos/.test(t) && isHu("cf")) return {n:huSet("cf").size, lab:"Hunt list", go:"#collect/hunt/cf"};
+  if (/hoops/.test(t) && isHu("bh")) return {n:huSet("bh").size, lab:"Hunt list", go:"#collect/hunt/bh"};
   return null; };
 const hcAutoRow = (A, g) => { const goal = g ? g[0] : A.of || A.n, of = A.of || (g ? g[1] : 0); return `<div class="hca"><div class="prgbar"><i style="width:${Math.min(100, goal ? A.n / goal * 100 : 0)}%"></i></div><p class="note">${A.n} of ${goal}${of && of > goal ? ` (${of} in the game)` : ""} from your ticks in ${A.go ? `<a class="lnk" href="${A.go}">${A.lab}</a>` : A.lab}.</p></div>`; };
 const renderChal = () => {
@@ -2525,7 +2531,7 @@ $("#chPanels").innerHTML = [1,2,3,4,5].map(k => {
   const sides = sidesIn(k).map(x => sideCard(x[2], x[0], x[1])).join("");
   return `<div class="panel" id="ch-${k}">${scene(k)}<div class="prgbar"><i id="pb${k}"></i></div><div class="hdnote" id="hdn${k}"></div><div class="tl">${list.map(m => (ENDS[k] && m.n === ENDS[k].m ? endBanner(k) : "") + mCard(m)).join("")}</div>${sides ? `<div class="gh"><i class="dot t"></i><b>Side quests opening in Chapter ${k}</b></div><div class="tl">${sides}</div>` : ""}</div>`;
 }).join("");
-const CTOOLS = ["wdb", "wb", "vdb", "cb"];
+const CTOOLS = ["wdb", "wb", "vdb", "cb", "hunt"];
 $("#colTabs").innerHTML = CATS.filter(c => !CTOOLS.includes(c[0])).map(c => `<button data-cf="${c[0]}">${c[1]}</button>` + (c[0] === "all" ? `<button data-go="secrets" class="cfsec">Secrets ›</button>` : "")).join("");
 $("#colTools").insertAdjacentHTML("beforeend", CATS.filter(c => CTOOLS.includes(c[0])).map(c => `<button type="button" data-cf="${c[0]}">${c[1]}</button>`).join(""));
 $("#mnRules").innerHTML = RULES.map(t => `<div class="it">${t}</div>`).join("");
@@ -2568,8 +2574,8 @@ function navTo(h, replace, y) { h = "#" + String(h).replace(/^#/, ""); if (h ===
 /* Collect tools have their own address: #collect/wdb, #collect/wdb/sp, #collect/cb … */
 /* pictures and lazy lists can still be growing, so set the old scroll position twice */
 const scrollBack = h => { const y = scrollMem[h] || 0; window.scrollTo(0, y); [60, 250].forEach(t => setTimeout(() => { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, t)); };
-const colHash = () => "collect" + (cat === "all" ? "" : "/" + cat + ((cat === "wdb" || cat === "vdb") && typeof dbSort !== "undefined" && dbSort !== "class" ? "/" + dbSort : ""));
-const colSync = () => { if (document.body.dataset.view !== "collect") return; const h = "#" + colHash(); if (h !== navHash()) navTo(h, (navHash().split("/")[1] || "all") === cat); };
+const colHash = () => "collect" + (cat === "all" ? "" : "/" + cat + ((cat === "wdb" || cat === "vdb") && typeof dbSort !== "undefined" && dbSort !== "class" ? "/" + dbSort : "") + (cat === "hunt" && huK ? "/" + huK : ""));
+const colSync = () => { if (document.body.dataset.view !== "collect") return; const h = "#" + colHash(); if (h !== navHash()) navTo(h, (navHash().split("/")[1] || "all") === cat && cat !== "hunt"); };
 const F = () => st.fch === "all" ? "all" : +st.fch;
 const renderMissions = () => { const f = F(); $$(".panel").forEach(p => p.classList.toggle("on", f === "all" || p.id === "ch-" + f)); };
 const CORD = ["c", "g", "v", "p", "m", "s"], CPL = {g:"Guns", v:"Vehicles", p:"Garages", m:"Mods & paint", s:"Clothes & style", c:"Collectibles"};
@@ -2590,6 +2596,7 @@ const renderCollect = () => { LZ.delete("collect");
   colSync();
   if (cat === "wb") { $("#colList").innerHTML = renderGB(); return; }
   if (cat === "cb") { $("#colList").innerHTML = renderCB(); return; }
+  if (cat === "hunt") { $("#colList").innerHTML = renderHunt(); return; }
   if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); hfBar(); return; }
   const f = F();
   const okCat = c => cat === "all" || (cat === "u" ? c[7] : c[1] === cat);
@@ -3197,22 +3204,79 @@ const lySp = k => mapNoSp && LAYERS[k].pts.every(q => lyPtCh(k, q) > (st.ch || 1
 /* map pins for the newer layers carry their glyph like the game's map: EV chargers a bolt, street food a fork (other spot layers stay plain dots) */
 const lyPinG = k => k === "sf" ? IXG.fork : LYGL[k] || "";
 const drawLY = () => { if (LLY) { LLY.remove(); LLY = null; } document.body.dataset.lyn = 0; if (!LM || mapOff || mapWant) return; const on = LYS().filter(k => mapL[k] && !lySp(k)); if (!on.length) return; LLY = L.layerGroup().addTo(LM); if (!LYR) LYR = L.canvas({padding:.3, tolerance:7}); let n = 0;
-  on.forEach(k => { const l = LAYERS[k], c = LYC[k] || "#7a5cff", rt = lyRt(k);
+  on.forEach(k => { const l = LAYERS[k], c = LYC[k] || "#7a5cff", rt = lyRt(k), HF = isHu(k) ? huSet(k) : null;
     if (l.order) L.polyline(l.pts.map(q => g2ll(q[0], q[1])), {color:c, weight:2, opacity:.5, dashArray:"6 6", interactive:false}).addTo(LLY);
     l.pts.forEach((q, i) => { if (lyPtSp(k, q)) return; const ll = g2ll(q[0], q[1]), dn = l.order && rt.includes(i);
       if (q[2]) L.circle(ll, {radius:q[2] / 16, weight:1, dashArray:"4 4", color:c, fillOpacity:.12, interactive:false, renderer:LYR}).addTo(LLY);
       n++; if (!l.order && lyPinG(k)) { L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd lyg" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${lyPinG(k)}</svg></div>`, iconSize:[20, 20]}), keyboard:false, title:q[3]}).on("click", () => openLY(k, i)).addTo(LLY); return; }
-      if (!l.order) { L.circleMarker(ll, {renderer:LYR, radius:6, weight:1.5, color:"#fff", fillColor:c, fillOpacity:.95}).on("click", () => openLY(k, i)).addTo(LLY); return; }
+      if (!l.order) { const got = HF && HF.has(i); if (got && mapHideDone) { n--; return; } L.circleMarker(ll, {renderer:LYR, radius:got ? 5 : 6, weight:1.5, color:"#fff", fillColor:got ? "#9aa3a8" : c, fillOpacity:.95}).on("click", () => openLY(k, i)).addTo(LLY); return; }
       L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="lyd${dn ? " dn" : ""}" style="--c:${c}">${dn ? "✓" : lyNum(l, i)}</div>`, iconSize:[22, 22]}), keyboard:false, title:q[3], riseOnHover:true}).on("click", () => openLY(k, i)).addTo(LLY); }); }); document.body.dataset.lyn = n; };
 const openLY = (k, i) => { hiOther("l:" + k + ":" + i); const l = LAYERS[k], q = l.pts[i], its = l.items || [], lyOwn = q[6] ? [q[6]] : its.filter(id => { const n = String(nameOf(id) || "").replace(/<[^>]*>/g, "").toLowerCase(); if (n.length > 3 && String(q[3]).toLowerCase().includes(n)) return true; const m = n.match(/^([^:]+?)s?: (.+)$/), tx = (q[3] + " " + q[4]).toLowerCase(); if (!m) return false; /* "Magazines: Port Gellhorn" / "Book swaps: Keys and Capri": same kind of spot, and one of its places named in the spot */ const sw = /^book swap/.test(m[1]); return sw === /^book swap/i.test(q[3]) && m[2].split(/,| and /).map(x => x.trim()).some(x => x.length > 3 && tx.includes(x)); }), /* 5 Dec 2026: a spot names its own item; otherwise a long list of linked items is one compact line, not a wall of buttons */ c = LYC[k] || "#7a5cff", rt = lyRt(k), nx = l.order ? l.pts.findIndex((_, j) => !rt.includes(j)) : -1, ll = g2ll(q[0], q[1]);
-  $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${c}">${l.name}${lyPtL(k, q)}</small><h3>${q[3]}</h3><p>${q[4]}</p>`
-    + (l.order ? `<p class="note"><b>${rt.length} of ${l.pts.length} stops done</b>${nx >= 0 ? `; next: ${l.pts[nx][3]}` : ""}. ${l.about}</p>` : `<p class="note">${l.about}</p>`)
-    + `<div class="acts">${l.order ? `<button class="ab" data-lytick="${k}:${i}">${rt.includes(i) ? "Untick this stop" : "Stop done"}</button><button class="ab" data-lyreset="${k}">Reset route</button>` : ""}<button class="ab" data-wpset="${ll.join(",")}">Set waypoint</button>${lyOwn.length || its.length <= 2 ? (lyOwn.length ? lyOwn : its).map(id => `<button class="ab" data-jump="${id}">${nameOf(id) || id}</button>`).join("") : ""}</div>`
+  const hu = isHu(k), HF = hu ? huSet(k) : null, got = hu && HF.has(i), hnx = hu ? huNext(k, q, i) : null, hnd = hu ? huNeed(k) : "";
+  $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:${c}">${l.name}${lyPtL(k, q)}${got ? " · found" : ""}</small><h3>${q[3]}</h3><p>${q[4]}</p>`
+    + (l.order ? `<p class="note"><b>${rt.length} of ${l.pts.length} stops done</b>${nx >= 0 ? `; next: ${l.pts[nx][3]}` : ""}. ${l.about}</p>` : hu ? `<p class="note"><b>${HF.size} of ${l.pts.length} found</b> (<button class="lnk" data-go2="collect/hunt/${k}">Hunt list</button>)${hnd ? ` · Needed for 100%: ${hnd}` : ""}. ${l.about}</p>` : `<p class="note">${l.about}</p>`)
+    + `<div class="acts">${hu ? `<button class="ab hub${got ? "" : " pri"}" data-huf="${k}:${i}" aria-pressed="${got}">${got ? "Not found yet" : "Found it"}</button>${hnx ? `<button class="ab hub" data-mlyp="${k}:${hnx.i}">Next nearby · ${fmtD(hnx.d)}</button>` : ""}` : ""}${l.order ? `<button class="ab" data-lytick="${k}:${i}">${rt.includes(i) ? "Untick this stop" : "Stop done"}</button><button class="ab" data-lyreset="${k}">Reset route</button>` : ""}<button class="ab" data-wpset="${ll.join(",")}">Set waypoint</button>${lyOwn.length || its.length <= 2 ? (lyOwn.length ? lyOwn : its).map(id => `<button class="ab" data-jump="${id}">${nameOf(id) || id}</button>`).join("") : ""}</div>`
     + (!lyOwn.length && its.length > 2 ? `<p class="note lylk">Linked (${its.length}): ${its.map(id => `<button class="lnk" data-jump="${id}">${nameOf(id) || id}</button>`).join(", ")}</p>` : "")
     + `<p class="note">${q[2] ? `Rough spot: within about ${q[2]} m` : "Exact spot"} (${LYHOW[q[5]] || q[5]}). Source: ${l.src}.</p></div>`;
   $("#pinSheet").hidden = false; if (LM) pinInView(ll); };
 const lyShow = k => { mapL[k] = 1; mapOff = false; mfSave(); go("map", true); setTimeout(() => { if (!LM) return; drawLY(); LM.fitBounds(LAYERS[k].pts.map(q => g2ll(q[0], q[1])), {padding:[30, 30]}); mapHi("L:" + k, LAYERS[k].pts.map((q, i) => ({ll:g2ll(q[0], q[1]), n:q[3], c:LYC[k] || "#7a5cff", go:() => openLY(k, i)}))); }, 250); };
-const lyBtns = id => LYS().filter(k => (LAYERS[k].items || []).includes(id)).map(k => `<button class="ab" data-mly="${k}">${LAYERS[k].order ? "Route on the map" : `All ${LAYERS[k].pts.length} on the map`}</button>`).join("");
+const lyBtns = id => LYS().filter(k => (LAYERS[k].items || []).includes(id)).map(k => `<button class="ab" data-mly="${k}">${LAYERS[k].order ? "Route on the map" : `All ${LAYERS[k].pts.length} on the map`}</button>${isHu(k) ? `<button class="ab" data-go2="collect/hunt/${k}">Hunt list · ${huSet(k).size} of ${LAYERS[k].pts.length}</button>` : ""}`).join("");
+/* Collectible hunt (wave 3 UX lane, 7 Dec 2026; GAPS "Features worth borrowing" 1, 2, 6): a Found tick on every spot of the collectible,
+   hobby and stunt layers, "Next nearby" (closest spot of the same set not found yet), an area filter with found counts, and what the set
+   needs for 100% and unlocks (colSet; the 100% checklist line where a layer has no COL_SET row; item pins have their own nextNear). Ticks live in st.lyf[layer] as [x, y, name], not list
+   positions, so added or reordered points never move them, and a tick still finds its spot if the map lane nudges it by up to 150 m.
+   Nothing here touches st.done or any other saved progress. */
+const HUK = new Set(["collectible", "hobby", "stunt"]);
+const isHu = k => !!(typeof LAYERS !== "undefined" && LAYERS[k]) && !LAYERS[k].order && (HUK.has(LAYERS[k].kind) || k === "lw");
+const huLys = () => LYS().filter(isHu);
+let huC = {};
+/* each saved tick claims the nearest unclaimed spot (a different name costs 75 m, so two machines on one spot keep their own ticks) */
+const huMap = k => { if (huC[k]) return huC[k]; const P = LAYERS[k].pts, by = new Map(), of = [];
+  ((st.lyf || {})[k] || []).forEach((g, e) => { let bi = -1, bd = 150; P.forEach((q, i) => { if (by.has(i)) return; const d = Math.hypot(q[0] - g[0], q[1] - g[1]) + (g[2] !== undefined && g[2] !== q[3] ? 75 : 0); if (d < bd) { bd = d; bi = i; } }); if (bi >= 0) { by.set(bi, e); of[e] = bi; } });
+  return huC[k] = {by, of}; };
+const huSet = k => new Set(huMap(k).by.keys());
+const huTog = (k, i) => { const m = huMap(k), q = LAYERS[k].pts[i], was = m.by.has(i); st.lyf = st.lyf || {}; const a = (st.lyf[k] || []).slice();
+  if (was) a.splice(m.by.get(i), 1); else { a.push([q[0], q[1], q[3]]); st.lyl = st.lyl || {}; st.lyl[k] = [q[0], q[1]]; }
+  st.lyf[k] = a; huC = {}; save(); return !was; };
+/* the closest spot not found yet, from a point; hidden spoiler spots are skipped while Hide spoilers is on */
+const huNext = (k, g, skip, ok) => { const P = LAYERS[k].pts, F = huSet(k); let bi = -1, bd = Infinity;
+  P.forEach((q, i) => { if (i === skip || F.has(i) || lyPtSp(k, q) || (ok && !ok(i))) return; const d = Math.hypot(q[0] - g[0], q[1] - g[1]); if (d < bd) { bd = d; bi = i; } }); return bi < 0 ? null : {i:bi, d:bd}; };
+/* areas: the district of the nearest named place (Vice City and Vice Beach split into their neighbourhoods) */
+const AREA_ST = /\d|\b(St|Ave|Dr|Blvd|Hwy|Rd|Ct|Cir|Cswy|Way|Cr|Route|US|I|Interstate|Lot)\b|&/;
+const plArea = s => { const a = String(s || "").split(", "); let L = a[a.length - 1].replace("Vice CIty", "Vice City"); if (a.length > 1 && /^(Vice City|Vice Beach)$/.test(L) && !AREA_ST.test(a[0])) L = a[0].replace(/^Vice Decor District$/, "Decor District"); return L; };
+let GPA = null; const huAC = {};
+const ptArea = g => { if (!GPA) GPA = GPL.map(p => [p[2], p[3], plArea(p[1])]).filter(p => p[2] && !/^(Leonida|Liberty State\?)$/.test(p[2]) && isFinite(p[0]) && isFinite(p[1])); let b = "Leonida", bd = Infinity; for (const p of GPA) { const d = (p[0] - g[0]) ** 2 + (p[1] - g[1]) ** 2; if (d < bd) { bd = d; b = p[2]; } } return b; };
+/* a spot whose name already names an area (e.g. "Cocaine Flamingo: Leonard County #2") goes under that area */
+let GPAN = null;
+const huArea = k => huAC[k] || (huAC[k] = LAYERS[k].pts.map(q => { ptArea([0, 0]); if (!GPAN) GPAN = [...new Set(GPA.map(p => p[2]))].filter(a => a.length > 4).sort((a, b) => b.length - a.length); const nm = String(q[3] || ""); return GPAN.find(a => nm.includes(a)) || ptArea(q); }));
+/* Needed for 100%: the set's own COL_SET row (content lane), else the matching 100% checklist line */
+const HU100 = {cf:/flamingos/, bh:/hoops/, md:/meditation/, wn:/WAiNK/, ws:/WAiNK/, kt:/Kenton/, cd:/card sets/, mb:/magazines/, ud:/underwater/, sj:/stunts/, lw:/styles/, ar:/video games/};
+const huSid = k => (LAYERS[k].items || []).find(id => typeof COL_SET !== "undefined" && COL_SET[id]) || "";
+const huNeed = k => { const s = huSid(k) && COL_SET[huSid(k)]; if (s) return s.need || ""; const h = HU100[k] && typeof HUNDRED !== "undefined" ? HUNDRED.find(x => HU100[k].test(x[1])) : null; return h ? h[1] : ""; };
+const lyOne = q => !q[5] || q[5] === "fanmap";
+let huK = "", huA = "";
+const huRow = (k, i, F, A) => { const q = LAYERS[k].pts[i], f = F.has(i), c = LYC[k] || "#7a5cff";
+  return `<div class="hur${f ? " got" : ""}"><button class="ivr" type="button" data-mlyp="${k}:${i}"><i style="background:${f ? "#9aa3a8" : c};border:2px solid #fff"></i><span>${nEsc(q[3])}<br><small>${A[i]}${lyPtL(k, q)}${q[2] ? " · rough spot" : ""}${lyOne(q) ? ' · <span class="unc um">(one map)</span>' : ""}</small></span></button><button type="button" class="hft" data-huf="${k}:${i}" aria-pressed="${f}" aria-label="${f ? "Found" : "Not found yet"}: ${nEsc(q[3])}">${f ? "✓ Found" : "Found?"}</button></div>`; };
+const renderHunt = () => {
+  if (!huK || !isHu(huK)) { huK = "";
+    return `<p class="note">Every collectible, hobby and stunt spot on the map, set by set. Tick each one as you find it; a set opens with an area filter and a Next nearby button. Ticks here are separate from the Collect list ticks.</p><div class="hul">${huLys().sort((a, b) => LAYERS[a].name.localeCompare(LAYERS[b].name)).map(k => { const l = LAYERS[k], F = huSet(k).size, n = l.pts.length, nd = huNeed(k);
+      return `<button class="ivr" type="button" data-huk="${k}"><i style="background:${LYC[k] || "#7a5cff"};border:2px solid #fff"></i><span>${l.name}${l.ch > (st.ch || 1) ? ` <span class="bd c">Ch ${l.ch}</span>` : ""}<br><small><b class="hun${F && F === n ? " all" : ""}">${F} of ${n} found</b>${nd ? ` · Needed for 100%: ${nd}` : ""}</small></span><em>›</em></button>`; }).join("")}</div>`; }
+  const k = huK, l = LAYERS[k], P = l.pts, A = huArea(k), F = huSet(k), cnt = {};
+  P.forEach((q, i) => { const a = A[i]; cnt[a] = cnt[a] || [0, 0]; cnt[a][1]++; if (F.has(i)) cnt[a][0]++; });
+  if (huA && !cnt[huA]) huA = "";
+  const areas = Object.keys(cnt).sort((a, b) => cnt[b][1] - cnt[a][1] || a.localeCompare(b)), inA = i => !huA || A[i] === huA, sel = huA ? cnt[huA] : [F.size, P.length];
+  const last = (st.lyl || {})[k], nx = last ? huNext(k, last, -1, inA) : null, ord = areas.flatMap(a => P.map((q, i) => i).filter(i => A[i] === a)), first = nx ? -1 : ord.find(i => inA(i) && !F.has(i) && !lyPtSp(k, P[i])) ?? -1;
+  const nxB = nx ? `<button class="ab pri" type="button" data-mlyp="${k}:${nx.i}">Next nearby: ${nEsc(P[nx.i][3])} · ${fmtD(nx.d)}</button>` : first >= 0 ? `<button class="ab pri" type="button" data-mlyp="${k}:${first}">Start here: ${nEsc(P[first][3])}</button>` : "";
+  const sid = huSid(k), nd = huNeed(k);
+  const rows = areas.filter(a => !huA || a === huA).map(a => { const ix = ord.filter(i => A[i] === a && !(st.huHide && F.has(i))); return ix.length ? `<div class="csh"><b>${nEsc(a)}</b><span>${cnt[a][0]} of ${cnt[a][1]}</span></div><div class="hul">${ix.map(i => huRow(k, i, F, A)).join("")}</div>` : ""; }).join("");
+  return `<p class="crumb"><button class="lnk" type="button" data-huk="">‹ All hunt sets</button></p><h3 class="huh">${l.name}${l.ch > (st.ch || 1) ? ` <span class="bd c">Ch ${l.ch}</span>` : ""}</h3>`
+    + `<div class="hfbar"><span class="ct${sel[0] === sel[1] ? " all" : ""}">${sel[0]} of ${sel[1]}</span><span>found${huA ? " in " + nEsc(huA) : " on the map"}</span><button type="button" class="hfb" data-huhide aria-pressed="${!!st.huHide}">${st.huHide ? "Show found" : "Hide found"}</button></div>`
+    + (sid ? colSet(sid) : nd ? `<div class="cal cset"><b>Needed for 100%</b><span>${nd}</span></div>` : "")
+    + `<p class="note">${l.about} ${P.length} spots on the map; ${P.filter(q => !lyOne(q)).length} confirmed.</p>`
+    + (nxB ? `<div class="acts">${nxB}<button class="ab" type="button" data-mly="${k}">All on the map</button></div>` : `<div class="acts"><button class="ab" type="button" data-mly="${k}">All on the map</button></div>`)
+    + `<div class="chips hua" role="group" aria-label="Area">${[["", "All", F.size, P.length], ...areas.map(a => [a, a, ...cnt[a]])].map(x => `<button type="button" data-hua="${nEsc(x[0])}" class="${x[0] === huA ? "on" : ""}" aria-pressed="${x[0] === huA}">${nEsc(x[1])}<span class="n">${x[2]}/${x[3]}</span></button>`).join("")}</div>`
+    + (rows || `<p class="empty">Everything here is found.${st.huHide ? " Tap Show found to see them." : ""}</p>`); };
+
 const drawMS = () => { drawATM(); if (LMS) { LMS.remove(); LMS = null; } if (!LM || !mapMS || mapOff) return; LMS = L.layerGroup().addTo(LM); const cur = storyAt(), cll = cur && cur.ll.join(); msGroups().forEach(g => { const same = g2ll(...g.sp.g).join() === cll, left = g.l.filter(m => !st.done[m.id]).length; L.marker(g2ll(...g.sp.g), {icon:L.divIcon({className:"", html:`<div class="stm ms2${left ? "" : " dn"}"><b>${SPI}${g.l.length}</b></div>`, iconSize:[40, 40], iconAnchor:same ? [-6, 34] : [20, 20]}), zIndexOffset:1700, keyboard:false, title:g.l.length + " main story missions"}).on("click", () => openMS(g)).addTo(LMS); }); };
 const openMS = g => { $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:#d99a00">Main story · ${g.sp.exact ? "starts here" : "picked up around here"}</small><h3>${g.sp.near.replace(/^the /, "").replace(/^./, c => c.toUpperCase())}</h3><div class="gc pgl">${g.l.map(m => `<button class="ivr" data-jump="${m.id}"><i style="background:${st.done[m.id] ? "#9aa3a8" : "#ffc400"}"></i><span>${m.n}<br><small>Chapter ${m.ch}${({J:" · Jason", L:" · Lucia", B:" · Jason and Lucia"})[m.w] || ""}</small></span>${st.done[m.id] ? '<span class="bd g">Done</span>' : ""}</button>`).join("")}</div><p class="note">${g.sp.exact ? "These missions start at this place." : "Where you stay that chapter. Most story missions are picked up here or close by; the yellow marker in the game shows the exact spot."} Your next mission has its own marker.</p></div>`; $("#mapFS").hidden = true; $("#pinSheet").hidden = false; };
 const drawStory = () => { if (!LM) return; drawMS(); if (LStory) { LStory.remove(); LStory = null; } const s = storyAt(); if (!s || mapOff) return;
@@ -3534,7 +3598,7 @@ const renderInView = () => { if (!LM) return; const b = LM.getBounds(), q = mapQ
   const myv = LM && !st.myHide ? myPins().filter(p => q ? p.n.toLowerCase().includes(q) : b.contains(p.ll)) : [];
   const rowI = (i, d) => `<button class="ivr" data-pin="${i.id}">${picsOf(i.id).length ? `<img class="ivth" loading="lazy" alt="${picAlt({cap:i.n})}" src="${thumb(picsOf(i.id)[0].url)}" style="border-color:${st.done[i.id] ? "#9aa3a8" : col[i.t]}">` : `<i style="background:${st.done[i.id] ? "#9aa3a8" : col[i.t]}"></i>`}<span>${i.n}<br><small>${i.ch > (st.ch || 1) ? `Ch ${i.ch} · ` : ""}${placeOf(i).near || REGN[i.r]}</small></span>${i.dl && !st.done[i.id] ? goneB(i.dl) : st.done[i.id] ? '<span class="bd g">Done</span>' : ""}${d === undefined ? "" : `<em>${fmtD(d)}</em>`}</button>`,
     rowP = (k, c, d) => `<button class="ivr" data-plc="${k}"><i style="background:${(PCM[c] || [0, 0, "#fff"])[2]};border:2px solid #fff"></i><span>${GPL[k][0]}<br><small>${(PCM[c] || [0, GPLN[GPL[k][4]]])[1]} · ${GPL[k][1] || "Leonida"}</small></span>${d === undefined ? "" : `<em>${fmtD(d)}</em>`}</button>`,
-    rowL = x => `<button class="ivr" data-mlyp="${x.k}:${x.i}"><i style="background:${LYC[x.k] || "#7a5cff"};border:2px solid #fff"></i><span>${nEsc(x.pt[3])}<br><small>${LAYERS[x.k].name}${lyPtL(x.k, x.pt)}${x.pt[2] ? " · rough" : ""}</small></span><em>${fmtD(x.d)}</em></button>`,
+    rowL = x => `<button class="ivr" data-mlyp="${x.k}:${x.i}"><i style="background:${LYC[x.k] || "#7a5cff"};border:2px solid #fff"></i><span>${nEsc(x.pt[3])}<br><small>${LAYERS[x.k].name}${lyPtL(x.k, x.pt)}${x.pt[2] ? " · rough" : ""}${isHu(x.k) && huSet(x.k).has(x.i) ? " · found" : ""}</small></span><em>${fmtD(x.d)}</em></button>`,
     mine = myv.map(p => `<button class="ivr" data-myopen="${p.id}"><i class="myd"></i><span>${nEsc(p.n)}<br><small>My pin · ${myNear(p.ll)}</small></span></button>`).join("");
   if (q) { $("#ivList").innerHTML = mine + items.slice(0, 40).map(i => rowI(i)).join("") + (items.length > 40 ? `<p class="note">Zoom in to see the other ${items.length - 40}.</p>` : "") + pm.map(x => rowP(x[1], x[2])).join("") || '<p class="empty">Nothing matches. Check the layer chips are on.</p>'; return; }
   /* REVIEW-3 #5 (6 Dec 2026): one list, nearest the middle of the map first, grouped under the Map index tabs with a count each
@@ -3689,7 +3753,7 @@ const mapBackDraw = () => { const b = $("#mapBack"); if (!b) return; b.hidden = 
 const go = (v, push) => {
   let ch = null;
   const prev = document.body.dataset.view, prevH = navHash(), prevL = prev ? navLabel(prev) : "", y0 = window.scrollY;
-  if (/^collect\//.test(v) || (v === "collect" && !push)) { const p = v.split("/"); cat = CATS.some(c => c[0] === p[1]) ? p[1] : "all"; if (cat === "wdb" || cat === "vdb") dbSort = p[2] || "class"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); v = "collect"; renderCollect(); }
+  if (/^collect\//.test(v) || (v === "collect" && !push)) { const p = v.split("/"); cat = CATS.some(c => c[0] === p[1]) ? p[1] : "all"; if (cat === "wdb" || cat === "vdb") dbSort = p[2] || "class"; if (cat === "hunt") { huK = p[2] && isHu(p[2]) ? p[2] : ""; huA = ""; } $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); v = "collect"; renderCollect(); }
   if (/^ch[1-5]$/.test(v)) { ch = +v.slice(2); v = "missions"; st.fch = ch; save(); renderFiltered(); }
   if (v === "story") v = "missions";
   if (v === "ultimate") v = "collect";
@@ -4016,6 +4080,13 @@ document.addEventListener("click", e => {
   if (e.target.closest("#brandBtn")) { if (st.wNeed) { welcome(); return; } go("now", true); window.scrollTo(0, 0); return; }
   if (e.target.closest("#appUpd")) { appUpdate(); return; }
   if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
+  /* collectible hunt: open a set, pick an area, hide found, tick a spot (the map and an open spot card redraw) */
+  const huk = e.target.closest("[data-huk]"); if (huk) { huK = huk.dataset.huk; huA = ""; renderCollect(); window.scrollTo(0, 0); return; }
+  const hua = e.target.closest("[data-hua]"); if (hua) { huA = hua.dataset.hua; const y = window.scrollY; renderCollect(); window.scrollTo(0, y); return; }
+  if (e.target.closest("[data-huhide]")) { st.huHide = !st.huHide; save(); const y = window.scrollY; renderCollect(); window.scrollTo(0, y); return; }
+  const huf = e.target.closest("[data-huf]"); if (huf) { const [k, i] = huf.dataset.huf.split(":"), n = +i; if (!isHu(k)) return; const now = huTog(k, n);
+    if (huf.closest("#pinSheet")) { drawLY(); openLY(k, n); } else { const y = window.scrollY; renderCollect(); window.scrollTo(0, y); if (LM) drawLY(); }
+    toast(now ? `Found: ${huSet(k).size} of ${LAYERS[k].pts.length}` : "Tick taken off"); return; }
   if (e.target.closest("[data-colhide]")) { st.colHide = !st.colHide; save(); renderCollect(); sync(); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkFile,#bkLater,#rsAsk,#rsYes,#rsNo");
@@ -4041,7 +4112,7 @@ document.addEventListener("click", e => {
   else if (b.id === "rsNo") { $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; }
   else if (b.id === "rsYes") { snap("before reset"); st = {done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional", v2:1, fch:2, sub:"backup"}; save(); bkCopies(); tracker(); renderFiltered(); $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; $("#rsMsg").className = "msg"; $("#rsMsg").textContent = "Everything cleared."; }
   else if (b.id === "expBtn") { expAll = !expAll; $$(".panel.on .ms").forEach(x => { if (expAll) openSet.add(x.dataset.mid); else openSet.delete(x.dataset.mid); }); sync(); }
-  else if (b.dataset.cf) { cat = b.dataset.cf; $$("[data-cf]").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
+  else if (b.dataset.cf) { cat = b.dataset.cf; if (cat === "hunt") huK = ""; $$("[data-cf]").forEach(x => x.classList.toggle("on", x === b)); renderCollect(); sync(); }
   else if (b.dataset.tp && $("#tipTabs")) { $$("#tipTabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".tg2").forEach(g => { g.style.display = b.dataset.tp === "all" || g.dataset.tg === b.dataset.tp ? "" : "none"; }); }
 });
 /* ===== Home screen (first visit, and the brand button in the top bar): your next mission, areas, shortcuts, then "where are you in the story" lower down ===== */
