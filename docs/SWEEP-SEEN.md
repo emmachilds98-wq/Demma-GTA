@@ -290,3 +290,4 @@ Added to `TIPS`: new group Guns and gun shops (9 rows).
 ## Mechanics batch 6: fishing how-to (7 Dec 2026, 21:55 UTC, mechanics lane)
 Read: KeenGamer fishing guide, The Droid Guy fishing (cites Shacknews and GTA Base). Not read: Red Bull, gamesfuze, xboxplay, rosenberryrooms, ofzenandcomputing fishing (same facts).
 Added to `TIPS`: new group Fishing (6 rows). Matched: `a24` Fishing, Baited My Tackle trophy, Catch of the Day and Angler challenges.
+- Batch 11 (same thread): finalboss Chapter 2 walkthrough (stored copy 7 Dec) against `M[2]`, Emma's current chapter: 11 rows gain a practical line (statuette note, pay per shelf, top and bottom at Bargain World, HUD notifications for Dunk, ATV and fuel can, $2 coffee, park facing out, Bret's scent trail, separate save before Checking Out), and Pick Up A Gun gets a tip. gamerblurb choices page read: nothing new (Top Billing fries and Meet the Heders cigar are cosmetic). Not read: roonby choices.
