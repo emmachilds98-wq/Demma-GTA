@@ -80,6 +80,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 04:30 UTC: wave 3 lane A and lane B batches merged (coordinator, new thread after usage limits)
+- Emma (04:07): "pick up where the last team hit usage limits". One lean thread now runs coordinator + lanes in sequence.
+- Lane A `5pvfd4` 95e97bb: per-point chapters `pts[7]` on 440 layer spots, Del Ocio and BURG-lab treasures, 4 doubloons, `v11` solid, CONFLICTS encounter rings. Lane B `vyib09` (to fcd7558): `WALK` cards for Alvan, Bret, Wyman, Kenton, Cal; steps for 16 thin Ch 2 and 7 thin Ch 1 encounters; Pete's KZ-59 (`g59`) missable linked to Passing the Torch; Three Plate Club in Ch 4 losses.
+- Next: lane C items (show `COL_SET` rewards, read `pts[7]` in `lyPtSp`), then wave 3 leftovers.
+- check_accuracy 0 at Ch 2 (2,089 items, 352 exact, 131 dashed), smoke 0 (6,169 pins), regress 206/206 at 360/420/1280 (one 1280 px pin-sheet timing flake passed on re-run).
+
 ### 7 Dec 2026, 03:55 UTC: lane B set rewards merged early; pts[7] agreed (coordinator)
 - Lane B `vyib09` 96570f2 (data/finds.js only): `COL_SET` (+ `COL_SET_MAG`), keyed by COL id: `n`, `need` (for 100%), `get` [[how many, reward, link to CHEATS name / TROPHIES id / item id]], `note`, `u` (unconfirmed part). `c12` watches: 10 → Move Time Forward, 20 → Pause Time of Day (five sources, 7 Dec). Merged early so lane C can show set rewards; lane B's walkthroughs follow on the same branch.
 - Agreed between lanes A and C: `LAYERS` point `pts[7]` = chapter (1–5) the spot first opens in, only where checked; no `pts[7]` = the layer's `ch`; `pts[6]` = "" where no item link. Lane C reads it in `lyPtSp` (then the "Ch N · " prefix).
