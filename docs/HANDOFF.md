@@ -80,6 +80,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 05:05 UTC: set rewards on collectible cards; layer spots by their own chapter (lane C items, this thread)
+- Collect cards for sets in `COL_SET` get "The set and what it unlocks": size, what 100% needs, rewards (trophy and item rewards open the item, cheat rewards open Cheats, with "Cheats only work after the story" when one is listed), note and unconfirmed part (`colSet` in `index.html`).
+- Layer spots now use their own chapter: `lyPtCh(k, q)` = `pts[7]`, else the "Ch N · " name prefix, else the layer's `ch`. Used by Hide spoilers (`lyPtSp`, and a layer hides only when every spot is later), the pin sheet label, "In this part of the map" rows, search spot cards and the "My chapter" search filter (`lyPtL` adds " · Ch N" only for later spots).
+- regress: 2 scenarios (cards set, a layer spot labelled by `pts[7]`); the 1280 px pin-sheet check now waits for the map pan (was flaky).
+- check_accuracy 0 at Ch 2, smoke 0, regress 208/208 at 360/420/1280; 420 px look at `c7` and a `uw` spot, no console errors.
+- Lane C left: "Next nearby" on a collectible, district filter with found count, "Needed for 100%" next to counts, one Confirmed / One source badge.
+
 ### 7 Dec 2026, 04:30 UTC: wave 3 lane A and lane B batches merged (coordinator, new thread after usage limits)
 - Emma (04:07): "pick up where the last team hit usage limits". One lean thread now runs coordinator + lanes in sequence.
 - Lane A `5pvfd4` 95e97bb: per-point chapters `pts[7]` on 440 layer spots, Del Ocio and BURG-lab treasures, 4 doubloons, `v11` solid, CONFLICTS encounter rings. Lane B `vyib09` (to fcd7558): `WALK` cards for Alvan, Bret, Wyman, Kenton, Cal; steps for 16 thin Ch 2 and 7 thin Ch 1 encounters; Pete's KZ-59 (`g59`) missable linked to Passing the Torch; Three Plate Club in Ch 4 losses.

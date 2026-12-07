@@ -289,6 +289,7 @@ const srv = http.createServer((q, r) => {
     // #4: pin sheet shows the item's own picture, three main buttons and More, and the pin stays visible above the sheet
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "v1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
+    await p.waitForFunction(() => { const h = document.querySelector(".mp.hit"), s = document.querySelector("#pinSheet .ps"); return h && s && h.getBoundingClientRect().bottom <= s.getBoundingClientRect().top + 4; }, null, { timeout: 2500 }).catch(() => {}); /* the map pans after the sheet opens; slower at 1280 px */
     const ps = await p.evaluate(() => { const s = document.querySelector("#pinSheet"), a = s.querySelector(".acts"), hit = document.querySelector(".mp.hit"), sh = s.querySelector(".ps").getBoundingClientRect(), f = document.querySelector("#mapF").getBoundingClientRect(), h = hit && hit.getBoundingClientRect();
       return { hero: (s.querySelector(".psb .pscov") || {}).dataset?.gview || "", main: [...a.children].filter(c => c.matches("button,a")).map(c => c.textContent.trim()), more: !!a.querySelector(":scope > details.amore"), txt: s.innerText, vis: !!h && h.top >= f.bottom - 4 && h.bottom <= sh.top + 4 }; });
     t(ps.hero === "v1", "pin sheet: the hero is the item's own picture", ps.hero);
@@ -458,6 +459,15 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] [data-ipg="w1"]')), "search: klose finds the Klose K17 with its Full page button");
     await p.evaluate(() => { location.hash = "q=dunk"; }); await wait(800);
     t(await p.evaluate(() => (document.querySelector("#resList .grp") || {}).textContent.startsWith("Side quests")), "search: dunk lists Dunk's side job before map spots"); }
+  // wave 3: a collectible set card shows its size, what 100% needs and links its rewards (COL_SET); layer spots use their own chapter (pts[7])
+  { await p.evaluate(() => { const x = document.createElement("button"); x.dataset.jump = "c7"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(900);
+    const cs = await p.evaluate(() => { const e = document.querySelector('.view.on .it[data-mid="c7"] .cset'); return e ? { t: e.innerText, tr: !!e.querySelector('[data-jump="t20"]'), ch: !!e.querySelector('a[href="#cheats"]') } : null; });
+    t(cs && /15 of 18 sets/.test(cs.t) && cs.tr && cs.ch, "Collect: the cards set shows 15 of 18 for 100% and links its trophy and cheat", JSON.stringify(cs));
+    const lp = await p.evaluate(() => { const r = []; for (const k in LAYERS) LAYERS[k].pts.forEach((q, i) => { if (q[7] && q[7] !== LAYERS[k].ch && !/^Ch \d/.test(q[3])) r.push([k, i, q[7], LAYERS[k].ch]); }); return [r.find(z => z[2] <= 2 && z[3] > 2), r.find(z => z[2] > 2 && z[3] <= 2)]; });
+    for (const z of lp.filter(Boolean)) { await p.evaluate(([k, i]) => { const e = document.createElement("button"); e.dataset.mlyp = k + ":" + i; document.body.appendChild(e); e.click(); e.remove(); }, z); await wait(1300);
+      const sm = await p.evaluate(() => document.querySelector("#pinSheet small").innerText);
+      t(z[2] > 2 ? sm.includes("Ch " + z[2]) : !/Ch \d/.test(sm), `map: layer spot ${z[0]}:${z[1]} is labelled by its own chapter (${z[2]}), not the layer's (${z[3]})`, sm);
+      await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); } }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
