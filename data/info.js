@@ -155,8 +155,16 @@ const TIPS = [
   ["Cast and catch",["Hold L2 / LT to hold the rod out.","Hold R2 / RT and let go to cast: the longer you hold, the further it goes.","Reel in slowly with the right stick until something bites, then press R2 / RT to hook it.","Push the left stick against the way the fish pulls to tire it, and reel with the right stick when it rests. Pull too hard and the line snaps.","Circle / B resets a cast, or cuts the line once a fish is on."],{n:1}],
   ["Find the fish","Focus (L3 and R3) shows fish as pale patches in the water, so you know where to cast. Sunrise and sunset are good times; storms are bad."],
   ["Bigger fish","Use a medium or large lure, and go out by boat for the big saltwater fish (drop the anchor first). Lures are sold at Chuck's Tackle & Shot near Jason's house and at some Ammu-Nations: about $45 medium freshwater, $56 medium saltwater, $125 large saltwater.",{u:"Prices from one guide."}],
-  ["Easier reeling","If spinning the stick is a pain, set the Fishing option to Hold and reel with Square / X instead.",{u:"One guide so far."}],
+  ["Easier reeling","Settings, Gameplay, Fishing: change the reeling from Stick Pull to Hold or Tap (Square / X) if spinning the stick is a pain."],
+  ["Where the good fish are","Barracuda east of Key Lento, mahi-mahi on the Goose Key reefs, tarpon under the Draper Island Bridge, yellowfin tuna off Belpoint, and freshwater and rare fish in Lake Leonida. Cal texts more spots as purple circles. The Off the Hook magazine says which bait each fish likes.",{u:"One guide so far."}],
   ["What you get","It's catch and release: no cash, but every catch builds Focus for good and counts towards activity progress. Each catch shows its weight and your record."]]],
+ /* Hunting how-to (7 Dec 2026, mechanics lane): GameTyrant and MetaForge hunting guides; the jobs themselves are in Bret's walkthrough. */
+ ["Hunting",[
+  ["When it opens","Jason only, after Veteran Hunted for Bret Vogel in Chapter 2. Bret then sends target decks one at a time (see his walkthrough in Missions).",{ch:2}],
+  ["Track it","Focus (L3 and R3) lights up fresh tracks: follow them, ideally from higher ground. Study the animal through binoculars or a scope first: the panel says which gun gives a clean kill."],
+  ["One clean shot","A single shot to the head or heart gives a pristine carcass, which pays most. Every extra shot lowers the price. Aim with Focus to slow time and see the vital spots in red."],
+  ["Right gun, right animal","W-22 for small game (rabbits, turkeys, skunks, snakes), the Mediator for foxes, coyotes and bobcats, the SM-69 for deer, boar, bears and alligators.",{u:"One guide gives this split."}],
+  ["Getting paid","Put the carcass in your boot (a pickup bed holds more) and drive it to Killtelligence Provisions, Bret's place in Mount Kalaga National Park. Anything bigger than a deer: send Bret the location and he collects it."]]],
  ["Pushing and flipping",[
   ["Push a car (no fuel, stuck)","Stand at the front or back and keep walking into it until you start pushing.",{n:1}],
   ["Shove hard","While braced against it, hold Square / X."],
