@@ -7,3 +7,4 @@
 **Plan (wave 5, 7 Dec 2026)**: PR 54 first. Car price second sources (~110 "(one guide)"); mechanics "still one source" list (SWEEP-SEEN mechanics batch 10); unread Ch 3–4 videos (`KkLudDvU1jQ`, `jV02vGr-BII`, `vvLeO1JnwN4`, `zd2dON2zcQs`: desktop-app browser only); Ammu-Nation trunk supplies and Chico Bones card leads.
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 7 Dec 23:35 UTC: car costs batch 15 (5 second sources, Blast clash) and all four Ch 3–4 videos read: 3 mission tips, Gold Blammer step, 2 TIPS, Thompson Court garage `p9`, K17 route, pre-order garage fixed to Shore Court (also touched `data/finds.js` p7/p9/g54/v19). check_accuracy 0 at Ch 1/2/5, smoke 0. Next: mechanics "still one source" list (SWEEP-SEEN mechanics batch 10), then Chico Bones card and Ammu-Nation trunk leads.
