@@ -55,7 +55,8 @@ const STY = [["ks1","Slinger","Clothes · Casual","Southside","Vice-Dale","VC",0
    The Tab (25 Nov), GameLeap, PowerPyx, gamerblurb, GTA Boom (GTA Fits), KeenGamer, Timesaver, RankedBoost and The Droid Guy (5–6 Dec).
    Every branch of one brand carries the same stock (PowerPyx, GTA Boom), so one visit per brand shows its range.
    STYD: brand name (as in STY) → [what it sells, prices seen ("" = none published), oneSource (1 = only one guide so far)].
-   TATS: studio id (STY xs) → [what stands out, oneSource]. Shown on the shop sheet once lane 1 wires it. ===== */
+   TATS: studio id (STY xs) → [what stands out, oneSource]. 7 Dec 2026: counts and price ranges from tech4gamers, leonipedia, howtovideogame, playgta6.co.uk,
+   bloxodes, bo3.gg and MeowDB facts seen in search results only (not fetched); a range is the lowest and highest price guides have logged, not a full menu. Shown on the shop sheet once lane 1 wires it. ===== */
 const STYD = {
  "Slinger":["Denim and everyday casual: jeans, tees, jackets and shoes. The most branches of any brand, all in Vice City.","",0],
  "This / That":["Casual boutique: everyday clothes, shoes and accessories.","",0],
@@ -88,17 +89,17 @@ const STYD = {
 /* Souvenir rows not named above share this line: summer tees, caps, sunglasses and Leonida merchandise (The Tab, gamerblurb). */
 const STYD_SOUV = "Souvenir and beach wear: summer tees, caps, sunglasses and Leonida merchandise.";
 const TATS = {
- xs1:["The first studio you can reach (Key Lento, Chapter 1) and the biggest menu logged so far, about 65 designs. Cheapest design in the game: a small Anchor, $53. The Rose costs $195 outline, $365 shaded, $675 in colour.",0],
- xs2:["Black and grey work, for example Skulls & Web on the neck ($820, Jason) and Shackled Rose ($570, Lucia).",1],
- xs3:["Anime designs, including one of the dearest back pieces, Bubblegum Power ($13,500, Jason). Also sells grills and piercings, about 10% cheaper than Freedom Tattoo.",0],
- xs4:["Illustrative designs, for example Grim Monkey ($890) and Candled Skull ($1,470), both Jason.",1],
+ xs1:["The first studio you can reach (Key Lento, Chapter 1) and the biggest menu logged, 65–73 designs. Prices run from a small Anchor at $53 (the cheapest in the game) to Battle Royale, a back piece at $8,120. The Rose costs $195 outline, $365 shaded, $675 in colour.",0],
+ xs2:["Black and grey work: skulls, reapers, roses and crime imagery. About 26 designs (14 Jason, 12 Lucia), roughly $450 to $7,560, for example Skulls & Web on the neck ($820, Jason) and Shackled Rose ($570, Lucia).",0],
+ xs3:["Anime designs and the dearest tattoos guides have seen: Sky Battle on the back ($14,700, one guide), Bubblegum Power ($13,500, Jason) and Blossoming Snake ($10,280, Lucia). Guides differ on how it compares with Freedom Tattoo: about 10% cheaper, or the same price for its standard designs. Also sells grills (gold sets from about $1,260) and piercings.",0],
+ xs4:["Illustrative designs, from about $70 to $12,285, for example Grim Monkey ($890) and Candled Skull ($1,470), both Jason.",1],
  xs5:["New school designs, north of Panos Plaza. Small pieces from $180 (Double Dollars, Jason).",1],
- xs6:["Old school designs, for example Fatalitas, a $9,700 back piece for Jason. Also sells grills.",1],
- xs7:["Neo-traditional designs such as Medusa and Koi, and the longest piercing menu logged (22).",1],
+ xs6:["Old school designs (skulls, roses, daggers, pin-ups), about $95 to $9,700; the top one is Fatalitas, a back piece for Jason. Also sells grills.",0],
+ xs7:["Neo-traditional designs such as Medusa and Koi: about 130 designs (65 each) from $50 to $8,600, and the longest piercing menu (22). Its Souvenirs tab holds story-linked designs that open as you play.",0],
  xs8:["Ultimate Edition: 50+ designs by the art collective FAILE. Winged Skeletons is the one true matching pair: the same back piece on both menus, $4,580 each.",0],
- xs9:["Geometric and blackwork, from fine-line pieces at $150 up to a $14,500 Floral Mandala.",1],
- xs10:["Lettering, for example Love Will Be There ($1,610, Jason) and Ni Permiso, Ni Perdón ($370, Lucia). Guides saw the matching hand tattoos scene here (see the Matching hand tattoos secret).",1],
- xs11:["Stick and poke. Rose, Spider, Eastern Dragon and Barbed Wire are on both Jason's and Lucia's menus, so you can match them. Its piercing prices are the ones in Your look.",1]
+ xs9:["Geometric and blackwork, from fine-line pieces such as Flower Line ($210, Lucia) up to a $14,500 Floral Mandala (one guide); Lucia's Flowering Blackout ($6,700) and Sunburst Pattern ($6,200) sit in between. Also sells grills.",0],
+ xs10:["Lettering in English, Spanish and Latin, about $520 to $4,220, for example Love Will Be There ($1,610, Jason) and Ni Permiso, Ni Perdón ($370, Lucia). Guides saw the matching hand tattoos scene here (see the Matching hand tattoos secret).",1],
+ xs11:["Stick and poke, the cheaper end: standard designs from $50 (Sparkles, Lucia). Guides' top prices differ ($2,000 to $6,315). Rose, Spider, Eastern Dragon and Barbed Wire are on both Jason's and Lucia's menus, so you can match them. Piercings on five spots, $45 to $890; those are the prices in Your look.",1]
 };
 const SHOP_CH = {KY:1, GR:1, PG:1, LX:1, AM:1, VC:1, LE:1};
 const FENCE_REG = ["KY","KY","PG","PG","VC","VC","VC"];
