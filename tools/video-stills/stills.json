@@ -946,6 +946,42 @@
    "channel": "https://www.youtube.com/@TheNeonBrief",
    "title": "Every GTA 6 Car Location",
    "licence_checked": "2026-12-05"
+  },
+  "Db3-YooZiaw": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How To Get 10 SECRET GOLD CARS! (All Car Locations)",
+   "licence_checked": "2026-12-07"
+  },
+  "IunBm6IVAwM": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - 5+ SECRET BARN FINDS You NEED To Restore! (All Car Locations)",
+   "licence_checked": "2026-12-07"
+  },
+  "6QqUv4JbdCI": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How To Get 4 SECRET BULLETPROOF CARS! (NEW DISCOVERIES)",
+   "licence_checked": "2026-12-07"
+  },
+  "dQtKQgQdOa0": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How To Get ALL 5 SECRET SKYLINE GTRs! (All Elegy Locations)",
+   "licence_checked": "2026-12-07"
+  },
+  "iac8rS1vMco": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/@dpjsc08",
+   "title": "GTA 6 - How To Get 10 BEST SECRET BIKES! All Locations Guide",
+   "licence_checked": "2026-12-07"
+  },
+  "m2YfB5YNpDI": {
+   "creator": "LunarGaming",
+   "channel": "https://www.youtube.com/@xLunarGaming",
+   "title": "GTA 6 - How To Get The Pussycat Mammatus Standout Unique Vehicle",
+   "licence_checked": "2026-12-07"
   }
  },
  "stills": [
@@ -6240,6 +6276,96 @@
    "video": "9CbR5Kmb3EU",
    "t": 1029,
    "caption": "Jason's '70 Ganado outside his house, Key Lento"
+  },
+  {
+   "item": "d122",
+   "video": "Db3-YooZiaw",
+   "t": 39,
+   "caption": "Pegassi Toros: the gold 'Charred Toros' version at a RON fuel station"
+  },
+  {
+   "item": "d57",
+   "video": "IunBm6IVAwM",
+   "t": 217,
+   "caption": "'74 Declasse Vamos, black with white stripes, being driven"
+  },
+  {
+   "item": "d43",
+   "video": "IunBm6IVAwM",
+   "t": 472,
+   "caption": "'64 Invetero Coquette in the mod shop (white, 'Lucia's '64 Coquette')"
+  },
+  {
+   "item": "d55",
+   "video": "6QqUv4JbdCI",
+   "t": 78,
+   "caption": "Classique Stallion: the red 'Emancipator' version with the blower, parked outside Capri Classics"
+  },
+  {
+   "item": "v39",
+   "video": "6QqUv4JbdCI",
+   "t": 68,
+   "caption": "What it looks like: the red Classique Emancipator Stallion with gold wheels"
+  },
+  {
+   "item": "v51",
+   "video": "dQtKQgQdOa0",
+   "t": 368,
+   "caption": "What it looks like: the blue-and-white Pixel livery Elegy"
+  },
+  {
+   "item": "v51",
+   "video": "dQtKQgQdOa0",
+   "t": 373,
+   "caption": "Pixel Elegy from the side, with the big rear wing"
+  },
+  {
+   "item": "d170",
+   "video": "iac8rS1vMco",
+   "t": 33,
+   "caption": "Dinka Double-T, black sports bike"
+  },
+  {
+   "item": "d167",
+   "video": "iac8rS1vMco",
+   "t": 98,
+   "caption": "LCC Avarus chopper (the purple 'Monarch Avarus' version)"
+  },
+  {
+   "item": "d181",
+   "video": "iac8rS1vMco",
+   "t": 293,
+   "caption": "Nagasaki SFB 1000 (left, yellow) in a garage"
+  },
+  {
+   "item": "d174",
+   "video": "iac8rS1vMco",
+   "t": 486,
+   "caption": "Übermacht FCR 1000, dark blue café racer, at a fuel station at night"
+  },
+  {
+   "item": "d164",
+   "video": "iac8rS1vMco",
+   "t": 555,
+   "caption": "Western Zombie Bobber (the orange 'Searing' version)"
+  },
+  {
+   "item": "d175",
+   "video": "iac8rS1vMco",
+   "t": 602,
+   "caption": "Principe Lectro (the black-and-red 'Emilio's Lectro' version) at a fuel station"
+  },
+  {
+   "item": "d219",
+   "video": "m2YfB5YNpDI",
+   "t": 15,
+   "caption": "Lapwing Mammatus (the pink 'Pussycat' version) in an open hangar"
+  },
+  {
+   "item": "d219",
+   "video": "m2YfB5YNpDI",
+   "t": 27,
+   "caption": "Standout vehicle card: Lapwing Pussycat Mammatus"
   }
  ]
 }
