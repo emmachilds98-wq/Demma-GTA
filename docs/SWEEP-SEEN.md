@@ -279,3 +279,4 @@ Merged `main` (batch 13 from the work-list thread, 20:47, before the lane split)
 ## Mechanics batch 4: phone apps (7 Dec 2026, 21:30 UTC, mechanics lane)
 Read: GTA Boom phone apps, Of Zen and Computing phone apps (16 apps, two plugins). Not read: Beebom, games.gg, NoobFeed, rosenberryrooms copies of the same list; MeowDB phone page (blocked site).
 Added to `TIPS`: new group Phone apps (10 rows; Scooter Bros and Real Estate `ch:2`).
+- Batch 8 (same thread): techwiser choices guide (stored copy 7 Dec). Twist Wrist guard, Bricked Up, Buddy? and Child's Play's "no profile hit" now two-source; Buck Me reworded (two guides: no difference); Hey Arnold!'s $10,000 now has techwiser for it, conquestcapped against (CONFLICTS updated). Still one source: This is a Free Call From..., Tourist Trap, Mami Knows Best (Lorena), Headliners. Not read: roonby, gamerblurb.

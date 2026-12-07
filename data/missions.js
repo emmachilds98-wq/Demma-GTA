@@ -380,20 +380,20 @@ const CHOICES = {
  "Swamped": {o:[["gn", "Back home, tell Lucia that Brian is retiring", "Raises the relationship."], ["e", "Keep it to yourself", "No boost."]]},
  "Girl's Trip": {o:[["gn", "Defuse, both times", "No fight, and Lucia gets Professional points."], ["e", "Provoke", "Starts a fight. The mission carries on the same."]]},
  "Collect Chemicals for Kyle (Kyle 2)": {o:[["g", "Pay the bikers $5,000", "No fight and no chase."], ["ne", "Refuse to pay and take the van", "A gunfight and a two-star chase, but you keep your $5,000."]], n:"Kyle pays $1,000 either way."},
- "Twist Wrist, Smash, Grab (Billy 2)": {u:1, o:[["g", "Calm the guard down", ""], ["n", "Leave him", ""], ["e", "Threaten him", ""]], n:"Nothing changes: you get your $2,000 whichever you pick."},
+ "Twist Wrist, Smash, Grab (Billy 2)": {o:[["g", "Calm the guard down", ""], ["n", "Leave him", ""], ["e", "Threaten him", ""]], n:"Nothing changes: you get your $2,000 whichever you pick."},
  "Afternoon Delight": {o:[["gn", "Help: Jason dances", "Longer. Lucia goes for the safe alone and Jason has to get her out, and Jason needs new clothes afterwards."], ["en", "Don't help", "Quicker. Jason starts the robbery early and the whole club is alerted."]], n:"Same pay either way: $10,000 from Vicki the next day."},
  "Dealer's Choice": {o:[["gn", "Pure product", "The deal goes through smoothly."], ["n", "Cut product, then \"My Bad, Half Price?\"", "The buyers accept, but you're paid less."], ["e", "Cut product, then \"Take It or Leave It\"", "A shootout with the buyers, then the police. Letting the timer run out does the same."]]},
  "Dubious Provenance": {o:[["gn", "Spare Halifax at the end", "Keeps the Criminal Profile clean. You still get his stash."], ["e", "Shoot him", "Pushes the profile towards Violent. You still get the stash."]]},
  "The Missing Link": {o:[["gn", "Set Monty down on land", "Get all the answers without lowering him fully into the water for Professional points."], ["e", "Drop him to the alligator", ""]], n:"He doesn't make it out of the mission either way."},
  "Safe Word": {o:[["gn", "Turn down the next scenes", "Lucia stays happy, and you still get into Gil's office."], ["e", "Join in", "Upsets Lucia."]]},
- "Bricked Up": {u:1, o:[["gne", "Grab Boobie's red bag of bricks during the raid", "Professional bonus and extra cash."]]},
+ "Bricked Up": {o:[["gne", "Grab Boobie's red bag of bricks during the raid", "Professional bonus and extra cash."]]},
  "Bad Driver!": {o:[["gn", "Spare Felipe", "Opens Collect Felipe's Gift: his '80 Impaler."], ["en", "Kill him", "Andrea pays you $20,000."]]},
- "Child's Play": {o:[["gn", "Don't shoot", ""], ["en", "Shoot", ""]], n:"Same outcome either way. One guide says Jason shooting doesn't count against his profile (unconfirmed)."},
+ "Child's Play": {o:[["gn", "Don't shoot", ""], ["en", "Shoot", ""]], n:"Same outcome either way. Two guides say Jason shooting doesn't count against his profile."},
  "This is a Free Call From...": {u:1, o:[["gn", "Talk Shayna down, then talk the gang down", "No fight, and the gang leaves the drugs behind."], ["e", "Shoot the gang", "Adds a fight."]]},
  "Starting From Zero": {o:[["gn", "Shoot neither: let the timer run out", "Restrained profile points."], ["e", "Pull the trigger", "The story carries on the same way."]]},
  "VC Baby": {o:[["gn", "Help", "Better Criminal Profile."]]},
  "Protective Custody": {o:[["gne", "Wait until Family Savings is $2,000,000, then take the shoot option", "Needed for the best ending."], ["", "Accept the offer", "Leads to a bad ending, whatever your style."]]},
- "Buck Me": {"u": 1, "o": [["gn", "Mention the saved cash", "One guide says it raises the relationship; another says the bank answers the same either way, with a dig at Jason's credit."], ["e", "Say nothing", "No boost."]], "n": "Putting $5,000 into Family Savings and texting Lucia is reported to add two more hearts (one guide)."},
+ "Buck Me": {"o": [["gne", "Mention the saved cash or say nothing", "No difference: the bank says no either way (two guides). One guide says mentioning it raises the relationship."]], "n": "Putting $5,000 into Family Savings and texting Lucia is reported to add two more hearts (one guide)."},
  "Coming Home": {"o": [["gn", "Turn down Donnie's offer in the bathroom", "Raises the relationship (two guides)."], ["e", "Accept it", "Costs a heart."], ["gne", "Have the beer, dance and stand up for Lucia", "Each raises the relationship (one guide)."]], "n": "Helping Cal on the dating app is only an extra scene. The errands before her release all raise the relationship."},
  "Tourist Trap": {"u": 1, "o": [["gn", "Hold hands and carry Jason when asked", "Each raises the relationship."]], "n": "Skipping them changes nothing else."},
  "Steal the Scooter": {"o": [["gne", "Take Peggy's scooter to Shirley", "Shirley's Penumbra with paw-print decals becomes yours. Getting seen can bring a wanted level."], ["", "Leave it", "No Penumbra; the story is the same."]], "n": "Missable: only before Tourist Trap."},
@@ -404,7 +404,7 @@ const CHOICES = {
  "Headliners": {"u": 1, "o": [["g", "Drop the brass knuckles", "Restrained."], ["e", "Keep punching", "Violent."], ["gne", "Stay after the show", "Raises the relationship and gives a K17 pistol."]], "n": "VIP choices change the night's takings and followers, not the story."},
  "Pipework": {"o": [["gne", "Interrupt, provoke or calm Mandy", "Only the talk changes; she still asks Jason to leave."]]},
  "Welcome to Vice City": {"o": [["gne", "Take Dre'Quan's money", "You must spend all of it at the Jack of Hearts before the mission moves on."], ["", "Turn it down", "Skips that step."]]},
- "Buddy? (Kyle 3)": {"u": 1, "o": [["n", "Finish it before the police arrive", "$5,000, and Kyle is gone."], ["g", "Wait", "Kyle lives and turns up again later; no pay."]]}
+ "Buddy? (Kyle 3)": {"o": [["n", "Finish it before the police arrive", "$5,000, and Kyle is gone for good."], ["g", "Wait", "Kyle lives and turns up again later, for example at a meth-lab robbery spot; no pay."]], "n": "Accepting his hug costs some health but gives a Focus boost."}
 };
 /* waits: key = mission name, side quest id or secret id. k: call | pay | later | gate | timed. t: what happens. nx: the thing it unlocks (mission name or id). */
 const WAITS = {
