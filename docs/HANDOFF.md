@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 21:05 UTC: new tips, batch 13; lanes split (continue thread)
+- TIPS (`data/info.js`): If you die or get busted (gamertagmythras round-up of Push Square, VGC, GameRant, Game8), Pocket cash limit (four guides), No stock market (one guide), Fuel and repairs at the pump (PC Gamer, KeenGamer), Photo Studio (Beebom, Of Zen 17 filters), Easier fights and crashes (GGRecon citing Push Square, ixbt), Throw a melee weapon (ixbt, one guide). Cheats: Gellhorn Raceway no longer tagged Ch 2. The rest of ixbt's 45 hidden features were already in.
+- check_accuracy 0 at Ch 1 and Ch 2, smoke 0, regress 231/231 at 360/420/1280.
+- **Lanes from 20:43 (Emma: "split threads appropriately so we can get more done")**: "Expand story and mission coverage" owns story, missions and characters research; "Add mechanics and side activities" owns systems, activities and TIPS research. This thread ("Continue the remaining work list") keeps the §4 list, map, pins, collectibles, car catalogue and HANDOFF.md. Emma (20:43): her PC may be used if needed.
+
 ### 7 Dec 2026, 20:45 UTC: Ch 1 labels, batches 11–12 (continue thread, Emma: "continue")
 - Batch 11: no second sources for the remaining one-source Vice City encounters (mapmaster.io copies Open GTA 6 Map; timesaver lists none). Three mapmaster-only leads logged in SWEEP-SEEN.
 - Batch 12: `a11` Gellhorn Raceway, `a13` Boone/Ambrosia, `a14` Animal Crackers moved Ch 2 → Ch 1 (no unlock needed; recorded in `docs/chapter-moves.json`). `check_accuracy.js`: map place, town and Ch 1 layer names are open-world labels and no longer count as a later item's name unless they equal one (fixes the `e35` meteorite false alarm). HANDOFF §4 lane 2 item 6 is now done: 0 problems at Ch 1, 2 and 5.
