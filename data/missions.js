@@ -376,8 +376,8 @@ const PSTYLE = {g:["Good", "Spare people, talk things down, keep the Criminal Pr
 const CHOICES = {
  "Hey Arnold!": {o:[["gn", "Spare him", "Counts towards a clean Criminal Profile for Jason. He's reported to send $10,000 later in the story as thanks."], ["e", "Shoot him", "Pushes Jason's Criminal Profile the harder way. No reward."]]},
  "Clean Up After Donnie": {u:1, o:[["gn", "Reason", "Talk only."], ["en", "Threaten", "Talk only."]], n:"It turns into a fight either way. How you finish the fight still counts towards the Criminal Profile."},
- "Day Release": {u:1, o:[["gn", "Ride the jet ski together, hold hands at the club and the hotel", "Each one raises the relationship."], ["e", "Ride alone, don't hold hands", "No relationship boost."]]},
- "Swamped": {u:1, o:[["gn", "Back home, tell Lucia that Brian is retiring", "Raises the relationship."], ["e", "Keep it to yourself", "No boost."]]},
+ "Day Release": {o:[["gn", "Ride the jet ski together, hold hands at the club and the hotel", "Each one raises the relationship."], ["e", "Ride alone, don't hold hands", "No relationship boost."]]},
+ "Swamped": {o:[["gn", "Back home, tell Lucia that Brian is retiring", "Raises the relationship."], ["e", "Keep it to yourself", "No boost."]]},
  "Girl's Trip": {o:[["gn", "Defuse, both times", "No fight, and Lucia gets Professional points."], ["e", "Provoke", "Starts a fight. The mission carries on the same."]]},
  "Collect Chemicals for Kyle (Kyle 2)": {o:[["g", "Pay the bikers $5,000", "No fight and no chase."], ["ne", "Refuse to pay and take the van", "A gunfight and a two-star chase, but you keep your $5,000."]], n:"Kyle pays $1,000 either way."},
  "Twist Wrist, Smash, Grab (Billy 2)": {u:1, o:[["g", "Calm the guard down", ""], ["n", "Leave him", ""], ["e", "Threaten him", ""]], n:"Nothing changes: you get your $2,000 whichever you pick."},
@@ -392,7 +392,17 @@ const CHOICES = {
  "This is a Free Call From...": {u:1, o:[["gn", "Talk Shayna down, then talk the gang down", "No fight, and the gang leaves the drugs behind."], ["e", "Shoot the gang", "Adds a fight."]]},
  "Starting From Zero": {o:[["gn", "Shoot neither: let the timer run out", "Restrained profile points."], ["e", "Pull the trigger", "The story carries on the same way."]]},
  "VC Baby": {o:[["gn", "Help", "Better Criminal Profile."]]},
- "Protective Custody": {o:[["gne", "Wait until Family Savings is $2,000,000, then take the shoot option", "Needed for the best ending."], ["", "Accept the offer", "Leads to a bad ending, whatever your style."]]}
+ "Protective Custody": {o:[["gne", "Wait until Family Savings is $2,000,000, then take the shoot option", "Needed for the best ending."], ["", "Accept the offer", "Leads to a bad ending, whatever your style."]]},
+ "Buck Me": {"u": 1, "o": [["gn", "Tell Lucia you saved the cash", "Raises the relationship."], ["e", "Say nothing", "No boost."]], "n": "Putting $5,000 into Family Savings and texting Lucia is reported to add two more hearts (one guide)."},
+ "Coming Home": {"u": 1, "o": [["gn", "Have the beer, dance and stand up for Lucia", "Each raises the relationship."], ["e", "Forget her drink or take the cocaine with Donnie", "Costs a heart."]]},
+ "Tourist Trap": {"u": 1, "o": [["gn", "Hold hands and carry Jason when asked", "Each raises the relationship."]], "n": "Skipping them changes nothing else."},
+ "Steal the Scooter": {"u": 1, "o": [["gne", "Take Peggy's scooter to Shirley", "Shirley's Penumbra with paw-print decals becomes yours."]], "n": "Missable: only before Tourist Trap."},
+ "Mami Knows Best": {"u": 1, "o": [["gn", "Give Lorena $5,000", "Raises the relationship."], ["e", "Refuse", "No boost."]]},
+ "Meet the Heders": {"o": [["gne", "Order Surf and Turf", "Raises the relationship."]], "n": "The cigar choice is only for looks."},
+ "Pool Day": {"o": [["gne", "Bring Lucia the Tequila Sunrise", "Raises the relationship."]], "n": "One guide says talking to the bartender is what opens Eddie Acosta's party later; others say the party opens either way."},
+ "Watch It": {"o": [["gne", "Pick either outfit", "Jason keeps the one you choose; wait too long and he gets the Refined one (one guide)."]]},
+ "Headliners": {"u": 1, "o": [["g", "Drop the brass knuckles", "Restrained."], ["e", "Keep punching", "Violent."], ["gne", "Stay after the show", "Raises the relationship and gives a K17 pistol."]], "n": "VIP choices change the night's takings and followers, not the story."},
+ "Buddy? (Kyle 3)": {"u": 1, "o": [["n", "Finish it before the police arrive", "$5,000, and Kyle is gone."], ["g", "Wait", "Kyle lives and turns up again later; no pay."]]}
 };
 /* waits: key = mission name, side quest id or secret id. k: call | pay | later | gate | timed. t: what happens. nx: the thing it unlocks (mission name or id). */
 const WAITS = {
