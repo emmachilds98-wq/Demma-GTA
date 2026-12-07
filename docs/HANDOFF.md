@@ -26,6 +26,24 @@
 - **Docs**: ideas list `docs/REVIEW-2.md` (PR 19, merged 21:15); gaps `docs/GAPS.md`; conflicts `docs/CONFLICTS.md`; UX test `docs/UX-TEST.md`.
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted on github.com.
 
+## 3a. How we work now (wave 4, from 7 Dec 2026, 21:30 UTC; this wins over §3 where they differ)
+Emma (20:43): "split threads appropriately so we can get more done"; (21:10): keep researching other sites and videos, review the lanes' work, optimise how we work, keep `main` current. Her PC may be used if a job needs it (20:43).
+
+| Thread | Owns |
+|---|---|
+| **Continue the remaining work list** (review lane) | This file, `docs/NEXT-SESSION-PROMPT.md`, review of the other lanes, checks and tools (`tools/*.js`, `.github/workflows/`), map, pins and layers (`data/map.js`), collectibles (`data/finds.js`), car catalogue (`data/weapons.js` VDB/VINFO), encounters and secrets second sources, the §4 list |
+| **Expand story and mission coverage** | Story, missions, choices, walkthroughs, Who's who (`data/missions.js`, story rows in `data/info.js`) |
+| **Add mechanics and side activities** | TIPS, systems, activities, shops and services research (`data/info.js` TIPS, `ACT` in `data/secrets.js`, `data/shops.js`) |
+
+**Branch and merge routine** (every lane, every batch):
+1. `git fetch origin main && git merge origin/main` before you start and again before you push. On a conflict in a doc (SWEEP-SEEN, HANDOFF, CONFLICTS), keep both sides; in a data file, keep both rows and re-run the checks.
+2. Checks: `node tools/check_accuracy.js` (0 at Ch 2; add `--ch 1` / `--ch 5` when chapter labels change), `node tools/smoke.js`; `node tools/regress.js --width 360|420|1280` when `index.html`, `sw.js`, the map or search change (data-text-only batches may skip regress).
+3. Commit on your own `claude/...` branch, then push the same commit to `main` (`git push origin HEAD:main HEAD:<your branch>`). **Batch pushes**: one push per finished batch, roughly every 20–30 minutes, not per edit.
+4. `python3 tools/check_live.py --dispatch --wait`. Pages runs now queue instead of cancelling each other (`cancel-in-progress: false`, mechanics lane, 65d2a47: fine; only the newest waiting run is kept, which still carries every commit). If only the deploy step fails ("No artifacts named github-pages"), dispatch once more later; the next push redeploys anyway.
+5. One short Log entry per batch here (a lane may add its own; keep it to 3 lines) and one research section in `docs/SWEEP-SEEN.md`.
+
+**Shared research log**: `docs/SWEEP-SEEN.md` is the one log: one section per batch with sources read (URL or site, date), lineage, and what was added, matched, rejected or left as a lead. Grep it before reading a source. Source lineage so far (never count two of the same family as two sources): GTABase family = GTABase, Open GTA 6 Map, thegameswiki, gtaforever, mapmaster.io, GTAVIMap/GTA6Help (positions); separate guides = giga.de, game8.jp, gamewith.jp, KeenGamer, finalboss.io, VGC, GTA Boom, GTA Boss, PowerPyx, Beebom, Push Square, Rock Paper Shotgun, techwiser, playday.one, MetaForge. Round-up pages (gamertagmythras, GGRecon) count as their cited sources, not as a new one.
+
 ## 3. Lanes (wave 1 set 6 Dec 2026, 17:40 UTC from Emma's TEAM SETUP brief; same lanes for wave 2 from 7 Dec 01:15 UTC: coordinator, UX, content, map)
 Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-live) plus three lane threads. Lanes pull before each batch, edit only their files, push small commits to **their own branch** (never `main`), and hand off to the coordinator. A change in another lane's file: message the coordinator with file, proposed change and evidence; don't edit it.
 
@@ -79,6 +97,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 7 Dec 2026, 21:35 UTC: review and workflow (review lane)
+- `main` has every lane's work (story lane batch 10, mechanics batch 5, review lane batch 14) and the last deploy run succeeded. Spot-check: no duplicate TIPS titles across the 31 groups after the mechanics merge; new Who's who rows are chapter-labelled and spoiler-light; check_accuracy 0 at Ch 2.
+- `regress.js`: the pin-sheet check waits up to 7 s and prints bar/pin/sheet positions if it fails (5 of 5 passes at 420 here; the flake looks like slow panning on a busy machine).
+- New §3a: lane split, branch and merge routine, shared research log and source lineage.
 ### 7 Dec 2026, 21:10 UTC: mechanics lane batches 1–3 live (PR 52, "Add mechanics and side activities" thread)
 - Emma: "keep learning from other sites and videos with new mechanics, stories etc so we have a fuller guide". TIPS (`data/info.js`): new groups Food, drink and sleep; Training your stats; Fuel and repairs; Homes and garages; Busted or wasted. More rows in Control settings, Police, Driving, Boats, Fist fights, Phone, Relationship, Good to know. `ACT` `a15` street-race details. Batch 13's one-row fuel, die/busted and settings tips folded into these groups (no duplicates). Sources and skips: `docs/SWEEP-SEEN.md` mechanics batches 1–3.
 - check_accuracy 0 at Ch 1 and Ch 2, smoke 0; regress 230/231 at 420 (pin-sheet position test, not touched by this data-only change; passed to the UX lane).
