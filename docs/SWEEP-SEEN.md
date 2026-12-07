@@ -319,4 +319,4 @@ Clash: second level's name, Partners in Crime (VGC) vs Not So Hot (KeenGamer).
 
 ## Mechanics batch 9: weather, impound (7 Dec 2026, 22:35 UTC, mechanics lane)
 Read: GTA Boom weather (Edge feature), GTABase weather explainer, Beebom and AltChar impound guides. GTABase relationship explainer read for batch 8 second sources: pre-release hedging, no help. Dexerto relationship wiki: no body.
-Added: Map and time +1 (Weather). Cars "Car impounded?" gained when it happens and how to find it; Busted or wasted "Your car" lost its `u` (Beebom, AltChar agree). Hurricanes as a gameplay switch are already in the Dodos Rising row.
+Added: Map and time +1 (Weather). Cars "Car impounded?" gained when it happens and how to find it; Busted or wasted "Your car" lost its `u` (Beebom, AltChar agree). Hurricanes as a gameplay switch are already in the Freddie's compound row (`e13`).
