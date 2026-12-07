@@ -237,3 +237,8 @@ Sources: gamesfuze "all nightclub locations and how to enter (locked)", dtgre "n
 ## Ch 1 mission objectives, batch 10 (7 Dec 2026, 15:15 UTC, continue thread)
 - 16 Ch 1 main missions get their one-line objective (the in-game task name PowerPyx gives with each mission title, e.g. Lab Fees = Collect Brian's rent). Spoiler-light: no outcomes. PowerPyx also confirms no mission gold medals or replay, and the two Ch 1 missables already flagged (Shirley's Rum, Steal the Scooter).
 - Still name only: Prologue, Gone Fishing, Hey Arnold! (choice only), Building a Life, Donnie's Lost Drugs, Home Sweet Home, Discharge Time and the optional rows. Per-mission tips would need one PowerPyx page each (24 pages): left for later, low value now that Emma is past Ch 1.
+
+## Vice City encounters, second-source hunt, batch 11 (7 Dec 2026, 20:30 UTC, continue thread)
+Rows `r49 r50 r51 r97 r104 r112 r113 r122 r124 r125 r127` searched by name and scene (three web searches) and against timesaver.gg and mapmaster.io random events (7 Dec). mapmaster uses Open GTA 6 Map's event names ("Undercover Cop Torture", "ATM Scam", "Junkie Robbing the Store"), so it is the same GTABase lineage: never a second source. timesaver lists none of them. No rows changed; `r` flags kept.
+- **Leads, mapmaster only** (not added; one lineage): "Vice City Synth Demo" (synth in the second-floor studio of the western Capri villa plays the Vice City theme), "Vice City Tribute Gone Wrong" (a gnome in Tommy-style briefs on top of the AC unit on the Starlet Motel roof), "Crosstown Motel Mugger" (motel courtyard, east Crosstown; loot him to get your money back).
+- Stop rule for these rows: the English guide pool is exhausted; only a new lineage (another language's list, a video) can lift them.
