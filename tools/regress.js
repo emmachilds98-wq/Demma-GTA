@@ -267,6 +267,10 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "now"; }); await wait(400);
     await p.fill("#q", "pay 'n' spray"); await p.dispatchEvent("#q", "input"); await wait(700);
     t(await p.evaluate(() => [...document.querySelectorAll("#resList .rel")].every(r => r.querySelectorAll("button").length <= 3) && document.querySelectorAll("#resList .rel").length > 0), "search: plain rows get up to three Related buttons from the names in their text");
+    // broad searches never make the page scroll sideways (long reward badges wrap; a Related row goes under a code row, not beside it)
+    for (const q of ["bank", "safe", "shop"]) { await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
+      const w = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, squeezed: [...document.querySelectorAll("#resList .it.code")].filter(r => r.querySelector(":scope > .rel") && r.firstElementChild.getBoundingClientRect().width < r.getBoundingClientRect().width * 0.5).length }));
+      t(w.sw <= w.iw && !w.squeezed, `search "${q}": no sideways scroll, code rows not squeezed`, JSON.stringify(w)); }
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input");
     // #2: red "Gone after Ch 2" counts as a deadline; amber "Easiest in Ch 2" is a tip, not counted
     await p.evaluate(() => { location.hash = "now"; }); await wait(500);
