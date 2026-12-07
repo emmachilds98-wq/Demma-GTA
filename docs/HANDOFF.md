@@ -27,6 +27,7 @@
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted on github.com.
 
 ## 3a. How we work now (wave 4, from 7 Dec 2026, 21:30 UTC; this wins over §3 where they differ)
+**Status 7 Dec 22:35 UTC**: the three wave 4 threads stopped at about 21:55 when usage ran out; all their work is on `main` and live. A new thread can take any lane below; the routine still applies.
 Emma (20:43): "split threads appropriately so we can get more done"; (21:10): keep researching other sites and videos, review the lanes' work, optimise how we work, keep `main` current. Her PC may be used if a job needs it (20:43).
 
 | Thread | Owns |
@@ -97,6 +98,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 7 Dec 2026, 22:35 UTC: wave 4 stopped on usage limits; leftovers picked up ("Continue unfinished work from last team" thread)
+- Found: every branch is on `main` (only the never-merge scratch branches and old `claude/atms-open-gta6-map` differ), no open PRs, last deploy (127f2f5) green, check_accuracy 0 at Ch 1/2/5, smoke 0. Nothing was half-done in code. Unlogged but live: story lane batches 19–24 (Who's who gangs and groups, second sources, YouTube transcripts for Ch 2–4 tips, Cartel Heist clean-getaway checklist) and mechanics batches 4–12 (phone apps, guns, fishing, hunting, relationships, weather and impound, second sources, driving and mod shops, early money); detail in SWEEP-SEEN.
+- Finished the leads those lanes left for other owners: `r26` sell-the-bear route, `r28` place/time, `r50` second source (`r` flag dropped); Vicki's card after Ch 2 logged in CONFLICTS; `sj` stunt spots checked for chapter locks (none, stay Ch 1; PIN-CHECKS). 420 px look at all three, no console errors.
+- Next: the unread Ch 3–4 videos (desktop-app browser), mechanics "still one source" list (SWEEP-SEEN batch 10), car price second sources, `cp` chapters for Rusty Anchor merch and Donnie's hat.
 
 ### 7 Dec 2026, 21:45 UTC: story lane batches 1–18 (Expand story and mission coverage)
 - `M` tips/objectives for all of Ch 1 and gaps in Ch 2–5; 3 new `WALK` (Scarlet, Defeat Satan, Cellerica Van = Andy's Read the Label, now Ch 3) and Yasmani's Bank Jobs part; 14 new `CHOICES` (10 two-source); 8 `WAITS`; 5 `START`; `ENDS[4]` losses; Who's who +18 people and Andy fix. Sources and lineage in SWEEP-SEEN "Ch 1 story-mission tips" batches 1–18; clashes (Hey Arnold $10,000, Donnie's fence) in CONFLICTS.

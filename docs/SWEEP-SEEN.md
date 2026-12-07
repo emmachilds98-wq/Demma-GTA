@@ -335,3 +335,13 @@ Added to `TIPS`: Driving +6 (handbrake turns, stop before getting out, car HUD, 
 ## Mechanics batch 12: money-making (7 Dec 2026, 22:40 UTC, mechanics lane)
 Read: GTA Boom early money guide, gfinity easy money guide. Failed: dotesports early money.
 Added to `EARN`: Ch 1 stick-ups and muggings, Kenton's treasure dives, smugglers' plane crash and boat wrecks (one guide); mid Ch 2 pawn shops; mid Ch 3 small banks and payday loans. `RULES` +1 (compare fences in the map Index). Matched: gang hideouts (`GOPS`), Moses, Randy, jewellery, Pay 'n' Spray, bank vaults, Three Sheets stash (`e23`/`go27`).
+
+## Leftover leads from the story lane, picked up (7 Dec 2026, 22:30 UTC, unfinished-work thread)
+No new reading: the leads the story lane logged for other owners (batch 19 roonby, TGG and KultZ videos) checked against the data.
+- `r26` polar bear: the sell-to-Bret route (up to $17,250) and "run the activists over, truck stays locked" added as one source (techwiser lineage).
+- `r28` Gene: KultZ's place and time (outside Hathaway Apartments, after 8 p.m.) and the "cover" choice added as one video.
+- `r50` thieving dog: KultZ's morning Vice Beach dog leading to a watch is a second source for the row, so the `r` flag is dropped; watch name (BNG Arc Royal) and morning timing marked one video.
+- Already in: ghost on the road north of Bret's (`e39` La Llorona), Gentrifier wrestling trailer in Hamlet (`e22`, magazine `mt9`).
+- Clash logged in CONFLICTS: Vicki's Starlet card after Ch 2 (`c16`).
+- Left as leads: Ammu-Nation trunk supplies (too vague to place), Chico Bones card (not on our card lists yet; needs a place), unread Ch 3–4 videos (`KkLudDvU1jQ`, `jV02vGr-BII`, `vvLeO1JnwN4`, `zd2dON2zcQs`; desktop-app browser only).
+
