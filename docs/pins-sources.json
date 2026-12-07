@@ -2104,5 +2104,11 @@
   "how": "landmark",
   "err_m": 28,
   "date": "2026-12-07"
+ },
+ "v11": {
+  "src": "Open GTA 6 Map spot \"Vapid Hustler\" (0 m, 'spawns in Halifax's storage unit after Dubious Provenance'); GTA VI Field Guide \"Store n' Bolt\" garage 10 m; gta6.house: finishing Dubious Provenance unlocks the Store 'N' Bolt garage in northern Ambrosia (same storage site)",
+  "how": "landmark",
+  "err_m": 10,
+  "date": "2026-12-07"
  }
 }
