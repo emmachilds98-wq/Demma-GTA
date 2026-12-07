@@ -1,4 +1,4 @@
-> **Latest (7 Dec 2026, 22:35 UTC)**: wave 4 (review, story and mechanics lanes, HANDOFF §3a) stopped on usage limits; everything is on `main` and live, and their leftover leads were picked up. Start from HANDOFF §3a and the newest Log entry. Work lean: standard Opus 5.5, no subagents.
+> **Latest (7 Dec 2026, 23:05 UTC)**: wave 5 running: five lanes (usability, content research, map pins, images, item details) plus one merger. Read `docs/HANDOFF.md` §3b, then your lane's `docs/lanes/<lane>.md` (last "next step") and the open PRs. Work lean: standard Opus 5.5, no subagents; push at least every 30 minutes.
 
 # Kickoff prompt for a new team (refreshed 6 Dec 2026, 16:30 UTC)
 
