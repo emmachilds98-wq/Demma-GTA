@@ -6,6 +6,77 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 7 Dec 2026, wave 5 batch 2 (map lane): layer spots made exact with the Field Guide map
+Emma (22:57): "all pins should be verified with exact spots wherever we can". The GTA VI Field Guide map (read in the built-in browser, 7 Dec 23:15 UTC) still has the same 696 dots as on 7 Dec 01:35, and every one-source ring was compared against them then, so this batch checked the **dashed layer spots** (about 5,900) instead. A spot went exact (radius 0) only when a non-rough Field Guide dot within 50 m is the same thing (`twosrc`) or the very place its label names (`landmark`, ACCURACY §4). Rejected: matches on a building that merely holds something else (cards next to a safe, items near a dive site), generic labels ("Safe: Downtown #4", "Pawn Stash", "Pawn City"), big areas (Mount Kalaga, Aqua Stadium, Sahara Arena), the open egg-nest conflict (`e64`), and weapons whose names differ (556 Shortcut / Clunker 556).
+
+| Layer | Spot | How | Field Guide dot | Apart |
+|---|---|---|---|---|
+| `lw` | Luxury watch | twosrc | Luxury watch: Crowex Octane ‘Orca’ | 5 m |
+| `wp` | Scraper VF5C | twosrc | Scrapper VF5C | 40 m |
+| `sp` | SCOOP container · Pawn & Gun | landmark | Pawn & Gun - Port Gellhorn | 6 m |
+| `hp` | Easter Egg: Beeping Bed (observatory) | landmark | Hoffman Observatory | 4 m |
+| `hp` | Jason's Rainy Day Funds | landmark | Jason's House | 10 m |
+| `hp` | Donnie's Stash | twosrc | Follow the hangar photo to Donnie’s secret stash | 7 m |
+| `hp` | Secret Bunker (tank) | twosrc | President’s bunkers: second bunker hatch | 4 m |
+| `hp` | Stash Bag (June Warehouse) | landmark | June Warehouse | 8 m |
+| `hp` | Cocaine (Vespucci Mansion table) | landmark | Vespucci Mansion | 13 m |
+| `hp` | Ecstasy (pawn shop garage) | landmark | Salton Pawn Shop | 19 m |
+| `hp` | Easter Egg: Giant Grab | twosrc | Karkinos, the giant crab | 14 m |
+| `sj` | Parachute (Badger R&D Tower) | landmark | Badger R&D tower | 19 m |
+| `wn` | QR Code (The Thirsty Wolf) | landmark | Thirsty Wolf biker clubhouse | 13 m |
+| `wn` | The Vault Poster | twosrc | Scan a nightclub poster to unlock a hidden station | 11 m |
+| `sv` | Pegassi Tempesta (Gold) | twosrc | Gold Rush Tempesta | 6 m |
+| `sv` | Pegassi Lustrous Toros | twosrc | Lustrous Toros | 6 m |
+| `sv` | Emperor Moses' Sultan | landmark | Moses (fence) | 15 m |
+| `mt` | Meteorite Fragments (Selkie Hole) | landmark | Selkie Hole | 28 m |
+| `yl` | Yellow Loot Box (Jack of Hearts roof) | landmark | Jack of Hearts | 7 m |
+| `yl` | Yellow Loot Box (gun store roof) | landmark | Pawn & Gun - Crosstown | 5 m |
+| `yl` | Yellow Loot Box (behind Brian's lockup) | landmark | Brian’s Lockup | 9 m |
+| `yl` | Yellow Loot Box (Payday Loans roof) | landmark | Payline Loans 247 | 24 m |
+| `yl` | Yellow Loot Box (roof, by Dexter's apartment) | landmark | Trinity Apartments (Dexter’s kill kit) | 6 m |
+| `yl` | Yellow Loot Box (Lombank roof) | landmark | Lombank - Bayside | 8 m |
+| `sg` | Hamlet Pawn | landmark | Hamlet Pawn | 7 m |
+| `sg` | Vice City Pawn | landmark | Vice City Pawn | 6 m |
+| `cp` | The Sniper of La Perle 4 | twosrc | The Sniper of La Perle 4 | 6 m |
+| `cp` | The Sniper of La Perle 3 | twosrc | The Sniper of La Perle flyer: Twa Ponya Tattoo | 4 m |
+| `cp` | The Sniper of La Perle 2 | twosrc | The Sniper of La Perle 2 | 5 m |
+| `cp` | The Sniper of La Perle 1 | twosrc | The Sniper of La Perle 1 | 5 m |
+| `cp` | The Vault Radio 1 | twosrc | The Vault Radio | 11 m |
+| `cp` | Arthur Morgan's Hat (yard sale) | twosrc | Find Arthur Morgan’s hat | 31 m |
+| `mb` | Mermaid Tattoo Book | landmark | Mermaid Display | 6 m |
+| `mb` | Magazine (behind Neptune Rises) | landmark | Neptune Rises | 14 m |
+| `ss` | Ch 2 · Hit Kingpin Bowling | landmark | Kingpin Bowling | 7 m |
+| `fs` | Locked Safe - Carter Mining Boathouse | landmark | Carter Mining Boathouse | 13 m |
+| `fs` | Warehouse Safe - Brooks Boatworks | twosrc | Brooks Boatworks warehouse office safe | 39 m |
+| `fs` | Locked Safe - Walker Farm | landmark | Walker Farm | 16 m |
+| `fs` | Office Safe - Hog Stars Garage | landmark | Hog Stars Garage | 3 m |
+| `fs` | Safe - Irons Building Supply | landmark | Irons Building Supply | 5 m |
+| `fs` | Safe - Biker Hideout | twosrc | Thirsty Wolf biker clubhouse safe | 19 m |
+| `fs` | Safe - June Warehouse | landmark | June Warehouse | 3 m |
+| `fs` | Locked Safe - Backroom Weed Front | landmark | Backroom Weed Front | 1 m |
+| `fs` | Safe - Sound4Sound Studio | landmark | Sound4Sound Studio | 12 m |
+| `fs` | Armory Safe - Vespucci Mansion | landmark | Vespucci Mansion | 5 m |
+| `fs` | Armory Safe 2 - Vespucci Mansion | landmark | Vespucci Mansion | 10 m |
+| `fs` | Safe - Leonida Carrier Warehouse | twosrc | Leonida Carrier Warehouse back-office safe | 6 m |
+| `fs` | Safe - Ocean Beach Lab | landmark | Ocean Beach Lab | 3 m |
+| `fs` | Safe - Saber Shipping Facility | twosrc | Saber Shipping Facility warehouse safe | 5 m |
+| `fs` | Office Safe - Chatfield Storage & Logistics | twosrc | Chatfield Storage & Logistics upstairs safe | 7 m |
+| `fs` | Safe - Slator Towing Inc | landmark | Slator Towing Inc | 7 m |
+| `fs` | Safe - Illegal Goods Store | landmark | Illegal Goods Store | 22 m |
+| `fs` | Locked Safe - Mill Station Radar Base | landmark | Mill Station Radar Base | 10 m |
+| `fs` | Safe - Manatee Motel | landmark | Manatee Motel | 7 m |
+| `fs` | Office Safe - Sunrise RV Park | landmark | Sunrise RV Park | 25 m |
+| `fs` | Safe - Exotic Animal Front | landmark | Exotic Animals Front | 7 m |
+| `fs` | Exotic Animals Front: Hidden Stash | landmark | Exotic Animals Front | 2 m |
+| `fs` | Safe - Fleeca Bank (Key Lento) | landmark | Fleeca - Key Lento | 18 m |
+| `fs` | Safe - Stormy | twosrc | Stormy back-room safe | 6 m |
+| `fs` | Safe (slum house) | twosrc | Slum House safe | 7 m |
+| `fs` | Safe - Abandoned Research Lab | twosrc | Crab research outpost safe | 18 m |
+| `fs` | Safe (Pawn & Gun - Port Gellhorn) | landmark | Pawn & Gun - Port Gellhorn | 2 m |
+| `fs` | Safe (Payline Loans) | landmark | Payline Loans 247 | 14 m |
+| `fs` | Safe (pawn shop back room) | landmark | La Perle Pawn Shop | 7 m |
+| `fs` | Safe (Quick Buck Loan) | landmark | Quick Buck - Hamlet | 10 m |
+
 ## 7 Dec 2026, wave 5 (map lane): Open GTA 6 Map sync to 0ff2177
 Diffed `locations.json` b281536 (6 Dec 17:13 UTC, 8,073 points) → 0ff2177 (7 Dec 21:59 UTC, 8,555): 486 added, 4 removed, 1 moved, 2 renamed, 56 retyped. Unlike before, the map now **corrects** points from player reports (its e52838b, 1acac79), so each sync must check removals and moves too.
 - **Appended** (dashed, one map): 303 new spots in sets we already show: `yl` 85, `sv` 85, `hp` 37, `wp` 23, `cp` 20 (scuba gear, Arthur Morgan's hats, Big Bucks Cap, Final Chapter Helmet), `hu` 14, `sp` 13, `sj` 8 (parachuting), `mb` 6, `mt` 6, `lw` 2, `fs` 2, `cf` 1, `fi` 1. The cocaine-flamingo bonfire (easter egg) is not a flamingo and was left out.
