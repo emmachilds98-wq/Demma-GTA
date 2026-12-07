@@ -1,0 +1,3 @@
+# Append-only logs: on a conflict keep both sides (every lane adds its own section at the end).
+docs/SWEEP-SEEN.md merge=union
+docs/CONFLICTS.md merge=union
