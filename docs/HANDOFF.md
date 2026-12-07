@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 02:25 UTC: UX lane PR 46 batch 2 merged (coordinator)
+- Lane 1 `75yply` 49def5c (§4 lane 1 item 5): search rows with no map button get up to three "Related:" buttons (mission start on the map via `LAYERS` `pts[6]`, "Gun shops on the map" for shop-bought guns, names a plain row's text mentions via `nameIx`); 3 regress scenarios. PR 46 stays open for the "Near: map centre" chip.
+- Found while checking, not from this batch (same on main before): at 420 px a "bank" search lets the page scroll sideways ~178 px (document scrollWidth 598); smoke doesn't search "bank". Sent to lane 1.
+- check_accuracy 0 at Ch 2, smoke 0, regress 189/189 at 360/420/1280; 420 px look at "klose" and "bank", no console errors.
+
 ### 7 Dec 2026, 02:10 UTC: UX lane PR 46 batch 1 merged (coordinator)
 - Lane 1 `75yply` 12dfbc8: service vehicles (`vNoMod` incl. class "service") get no "Build a custom one" and no "Stats not published yet", own truck silhouette (`SIL.service`), left out of the Car builder; regress scenario. "+ Compare" still shows on vehicles with no stats (left as is). PR 46 stays open: lane 1 adds search row buttons (§4 item 5) to it next.
 - check_accuracy 0 at Ch 2, smoke 0, regress 186/186 at 360/420/1280; 420 px look at `#i=d235`, no console errors.
