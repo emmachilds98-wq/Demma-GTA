@@ -80,6 +80,13 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 03:45 UTC: wave 3 plan (coordinator)
+- Emma (03:38): another batch; assess and split into lanes. Where we stand: every wave 2 branch is on main and live (PRs 44–49); lane 1 ran out of solo work; GAPS "Features worth borrowing" and the Ch 2 walkthrough/encounter gaps are the biggest wins for where she is (Ch 2, next New Look). §3 file ownership unchanged.
+- **Lane A, map (lane 3 files)**: per-point chapter field on every `LAYERS` point that can be tied to a row (a plain `pts[7]` chapter, or the "Ch N · " prefix where a link gives it; start with `ss`, `sv`, `sj`, `rc`, `cp`, `kt`), so lane 1 can label and Hide-spoilers them; the 15 non-Kenton treasures; CONFLICTS candidates `e94 r39 r98 r99 r120 r80` written up; second map for `g53`, `v11`.
+- **Lane B, Ch 2-first content (lane 2 files)**: `WALK` cards for `sq2-0` Alvan, `sq2-2` Bret, `sq2-3` Wyman, `sq1-1` Kenton, `sq1-2`; steps for the 18 thin Ch 2 (then 9 thin Ch 1) encounters; collectible rewards ("what it unlocks") checked against `CHEATS` as a plain data field on each set row; the Field Guide discovery leads (GAPS list) by place and reward; Ch 4–5 missables diff.
+- **Lane C, UX (lane 1 files)**: GAPS features: "Next nearby" on a collectible (closest unfound of the same set), district filter with found count, "Needed for 100%" next to counts, one Confirmed / One source badge, show set rewards once lane B's field lands, then per-point layer chapter labels (needs lane A's field). Each with a regress scenario.
+- Pictures stay queued (Emma's PC only).
+
 ### 7 Dec 2026, 03:00 UTC: UX lane PR 49 merged; HOME-PLAN done (coordinator)
 - Lane 1 `75yply` ae44099: Now's "See all" under Grab before this chapter ends and the chapter strip's "N items to grab" opened the last Collect page (e.g. Gun stats); they now open Collect, All at the chapter (`#dueAll`, `data-ch2`), "Gone after …" first, `st.ch` untouched. Regress scenario fails on old main, passes now. HOME-PLAN A–E done (D's row meta icons moot: not shown on Now rows any more).
 - Lane 1 has no items left that don't depend on another lane: §4 item 6 (per-point chapter labels in layers) needs a per-point chapter field from lane 2 first; then UX-TEST P3 and the REVIEW QR code.
