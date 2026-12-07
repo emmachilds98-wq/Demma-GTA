@@ -2,7 +2,7 @@
 
 **Owns**: `data/looks.js`, `data/shops.js` style rows (STY/MODS), Your look rows in `data/finds.js`
 
-**Branch and PR**: `claude/project-thread-dlrjnu`, PR: (filled after push)
+**Branch and PR**: `claude/project-thread-dlrjnu`, PR 58
 
 **Plan (wave 5, 7 Dec 2026)**: For grills, clothes, hairstyles, tattoos, car customs: what it looks like, where it's sold or found, price, which character, and a photo (by request to the images lane) or a source link; add missing items. Second source per ACCURACY (Game8 + GTA 6 Fits etc.; facts only).
 
