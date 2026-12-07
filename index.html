@@ -1211,7 +1211,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .mdue2 b{color:#d22f37}
 .jumps{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
 .jumps button{flex:none;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif}
-.inview h3{margin:14px 0 6px;font-size:18px}
+.inview h3{margin:14px 0 6px;font-size:18px}.ivfrom{margin:0 0 8px;font-size:14px}.ivfrom select{flex:0 1 auto;max-width:70%;padding:6px 10px;border-radius:999px}
 .ivr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .ivr:last-child{border-bottom:0}.ivr i{flex:none;width:14px;height:14px;border-radius:50%}.ivr span{flex:1}.ivr small{color:var(--muted)}
 .ivr .bd{flex:none}
@@ -1922,7 +1922,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <p class="mdue" id="mapDue"></p>
     <div id="sketchBox" hidden><div class="mapbox"><div class="mapwrap"><svg id="mapSvg" viewBox="0 0 1000 1100" role="img" aria-label="Sketch map of Leonida with pins"></svg></div>
       <div class="mzoom"><button data-mz="1" aria-label="Zoom in">+</button><button data-mz="-1" aria-label="Zoom out">−</button></div></div></div>
-    <div class="inview"><h3 id="ivH">In this part of the map</h3><div class="gc" id="ivList"></div></div>
+    <div class="inview"><h3 id="ivH">In this part of the map</h3><div class="nrsel ivfrom" id="ivFrom"></div><div class="gc" id="ivList"></div></div>
     <p class="mcred"><button class="lnk" data-go2="photos">Photos of every region</button> · <button class="lnk" data-mf="open">Filters and pin key</button> · Solid pins are at a known spot; dashed pins only show the rough area.</p>
   </section>
   <section class="view" id="v-res" data-name="Search">
@@ -3279,7 +3279,7 @@ const myClick = b => { const d = b.dataset;
   if (d.plan !== undefined) { planMin = +d.plan; renderPlan(); return true; }
   if (d.planmap !== undefined) { const r = planLast; if (!r || !r.steps.length) return true; toMap(() => { if (!LM) return; const lls = [g2ll(...r.pt.g), ...r.steps.map(s => g2ll(...s.pl.g))]; LM.fitBounds(lls, {padding:[50, 50], maxZoom:3.5}); setWp(g2ll(...r.steps[0].pl.g)); openPin(r.steps[0].i.id); }); return true; }
   return false; };
-document.addEventListener("change", e => { const t = e.target; if (t.id === "nearSel") { const k = t.value; if (LM && k !== "c") { const pt = ptOf(k); if (pt) LM.setView(g2ll(...pt.g), Math.max(LM.getZoom(), 2.5)); } openNear(k); } else if (t.id === "planSel") { st.planFrom = t.value; save(); renderPlan(); } });
+document.addEventListener("change", e => { const t = e.target; if (t.id === "ivSel") { const k = t.value; st.ivFrom = k === "c" ? "" : k; save(); const pt = k === "c" ? null : ptOf(k); if (LM && pt) LM.setView(g2ll(...pt.g), Math.max(LM.getZoom(), 2.5)); renderInView(); return; } if (t.id === "nearSel") { const k = t.value; if (LM && k !== "c") { const pt = ptOf(k); if (pt) LM.setView(g2ll(...pt.g), Math.max(LM.getZoom(), 2.5)); } openNear(k); } else if (t.id === "planSel") { st.planFrom = t.value; save(); renderPlan(); } });
 document.addEventListener("click", e => { const z = e.target.closest("[data-mzoomll]"); if (z && LM) { $("#pinSheet").hidden = true; LM.flyTo(z.dataset.mzoomll.split(",").map(Number), Math.max(LM.getZoom(), 3), {duration:0.6}); } });
 const mapFull = on => { document.body.classList.toggle("mapfs", on); const w = document.querySelector(".lfwrap"); if (w) w.classList.toggle("fs", on); const b = document.querySelector(".mfull"); if (b) { b.innerHTML = FSI(on); b.setAttribute("aria-label", on ? "Close full-screen map" : "Full-screen map"); } if (LM) setTimeout(() => { LM.invalidateSize(); renderMap(); }, 60); };
 addEventListener("hashchange", () => { if (document.body.classList.contains("mapfs")) mapFull(false); });
@@ -3499,7 +3499,9 @@ const renderInView = () => { if (!LM) return; const b = LM.getBounds(), q = mapQ
   const col = Object.fromEntries(MTYPES.map(t => [t[0], t[2]]));
   const pm = plSearch(q).slice(0, qCat(q) ? 40 : 8).map(p => [GPL[p.k], p.k, p.c]);
   /* UX-TEST P2 item 5: places and extra-layer spots in view count and list too, nearest the map centre first */
-  const cg = ll2g(LM.getCenter()), dC = g => Math.hypot(g[0] - cg[0], g[1] - cg[1]);
+  /* "Nearest to" chip (HANDOFF §4 lane 1 item 4 follow-up): distances from the middle of the map, or from her waypoint, next story mission, a pin of hers or a town (st.ivFrom) */
+  const fp = st.ivFrom ? ptOf(st.ivFrom) : null, cg = fp ? fp.g : ll2g(LM.getCenter()), dC = g => Math.hypot(g[0] - cg[0], g[1] - cg[1]);
+  $("#ivFrom").hidden = !!q; if (!q) $("#ivFrom").innerHTML = `<label for="ivSel">Nearest to</label><select id="ivSel">${ptOpts(fp ? st.ivFrom : "c", true)}</select>`;
   const ex = q || mapOff ? [] : plList().filter(p => mapPC[p.c] && b.contains(p.ll)).map(p => ({p, d:dC([GPL[p.k][2], GPL[p.k][3]])})).concat(LYS().filter(k => mapL[k] && !lySp(k)).flatMap(k => LAYERS[k].pts.map((pt, i) => ({k, i, pt}))).filter(x => !lyPtSp(x.pt) && b.contains(g2ll(x.pt[0], x.pt[1]))).map(x => ({...x, d:dC(x.pt)})));
   ex.sort((a, b2) => a.d - b2.d);
   const nIn = items.length + ex.length;

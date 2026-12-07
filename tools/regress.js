@@ -356,6 +356,15 @@ const srv = http.createServer((q, r) => {
     for (const id in wk.want) { const g = wk.r[id], w = wk.want[id];
       t(g && g.parts === w.parts && g.steps >= w.parts, `walkthrough ${id}: ${w.parts} parts with their steps`, JSON.stringify(g));
       if (/^sq\d-/.test(id)) t(g && g.panel === "ch-" + w.ch && (w.ch <= 2 || new RegExp("Ch " + w.ch).test(g.bd)), `walkthrough ${id}: listed in Chapter ${w.ch} with its label`, JSON.stringify(g)); } }
+  // "Nearest to" chip on the map's In this part of the map list: picks the point distances count from, saved, and back to the middle of the map
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(900); await closeW();
+    const nt = await p.evaluate(() => { const s = document.querySelector("#ivSel"); return { has: !!s, opts: s ? [...s.options].map(o => o.value) : [], cur: s && s.value }; });
+    t(nt.has && nt.cur === "c" && nt.opts.includes("story"), "map list: Nearest to chip shows, starting at the middle of the map", JSON.stringify(nt).slice(0, 200));
+    await p.selectOption("#ivSel", "story"); await wait(700);
+    const n2 = await p.evaluate(() => { const ds = [...document.querySelectorAll("#ivList .ivg")].map(g => [...g.querySelectorAll(".ivr em")].map(e => /km/.test(e.textContent) ? parseFloat(e.textContent) * 1000 : parseFloat(e.textContent))); return { v: document.querySelector("#ivSel").value, saved: JSON.parse(localStorage.getItem("leonida-guide")).ivFrom, sorted: ds.every(l => l.every((d, i) => !i || d >= l[i - 1])) }; });
+    t(n2.v === "story" && n2.saved === "story" && n2.sorted, "map list: Nearest to my next story mission is saved and each group is nearest first", JSON.stringify(n2));
+    await p.selectOption("#ivSel", "c"); await wait(500);
+    t(!(await state()).ivFrom, "map list: back to the middle of the map clears it"); }
   // REVIEW-3 F1: a car or gun opens on its own page from "Full page" and from #i=<id>; Got it ticks the same save; Back closes it
   { await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600); await closeW();
     await p.evaluate(() => { const c = document.querySelector('#v-collect .it[data-mid="d1"]'); if (!c.classList.contains("open")) c.querySelector(".tg").click(); c.querySelector("[data-ipg]").click(); }); await wait(400);
