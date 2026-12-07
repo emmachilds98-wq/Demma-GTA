@@ -286,3 +286,7 @@ Read: GTA Boss weapons guide (wheel, lockers, shops, payment, ammo, stats, mods)
 Added to `TIPS`: new group Guns and gun shops (9 rows).
 - Batch 9 (same thread): Who's who gains 18 people (Donnie, Kenton, Mandy, Kat and Mattia, Scarlet, Freddie, Dr. Merle, Alvan West, Lorena, Mia, Cecilia, Valentina, Santino, Eddie Acosta, Pilot Pete, Nate, Shayna, Giorgio), written from facts already in `M`, `SIDE` and `WALK` (no new source), each with a chapter label and no plot outcomes.
 - Batch 10 (same thread): Chapter 4–5 missables diffed: Beebom Chapter 4 missables (21 rows) and finalboss missables checklist Ch 1–5 (stored copies 7 Dec). Story rows already flagged; `This is a Free Call From...` gains how it triggers (two guides disagree: after Lawyer Up or after Child's Play) and `Sunset` a before-you-go list. Not mine, passed on: Jack Sheepe H&L .38 at Biff's Gun Supply and Dre'Quan's Nagasaki SFB 1000 (both "before Chapter 4 ends", Beebom) are already in weapons/map data. Not read: metaforge Ch 4 missables, gameriv points of no return, xboxplay missables.
+
+## Mechanics batch 6: fishing how-to (7 Dec 2026, 21:55 UTC, mechanics lane)
+Read: KeenGamer fishing guide, The Droid Guy fishing (cites Shacknews and GTA Base). Not read: Red Bull, gamesfuze, xboxplay, rosenberryrooms, ofzenandcomputing fishing (same facts).
+Added to `TIPS`: new group Fishing (6 rows). Matched: `a24` Fishing, Baited My Tackle trophy, Catch of the Day and Angler challenges.

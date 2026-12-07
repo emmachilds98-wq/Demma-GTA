@@ -149,6 +149,14 @@ const TIPS = [
   ["Boat trailers","Reverse a pickup or SUV up to a trailer to hitch it. Back it down a slipway to put the boat in the water.",{n:1,u:"One guide so far."}],
   ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels.",{u:"One guide so far."}],
   ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing."],{h:1}]]],
+ /* Fishing (7 Dec 2026, mechanics lane): KeenGamer fishing guide and The Droid Guy (citing Shacknews and GTA Base). */
+ ["Fishing",[
+  ["Get a rod","Free from the start: there's one at the dock behind Jason's house in Key Lento, and more by docks and boats. Hold L1 / LB, go to Equipment and pick the rod. You start with small freshwater and small saltwater lures."],
+  ["Cast and catch",["Hold L2 / LT to hold the rod out.","Hold R2 / RT and let go to cast: the longer you hold, the further it goes.","Reel in slowly with the right stick until something bites, then press R2 / RT to hook it.","Push the left stick against the way the fish pulls to tire it, and reel with the right stick when it rests. Pull too hard and the line snaps.","Circle / B resets a cast, or cuts the line once a fish is on."],{n:1}],
+  ["Find the fish","Focus (L3 and R3) shows fish as pale patches in the water, so you know where to cast. Sunrise and sunset are good times; storms are bad."],
+  ["Bigger fish","Use a medium or large lure, and go out by boat for the big saltwater fish (drop the anchor first). Lures are sold at Chuck's Tackle & Shot near Jason's house and at some Ammu-Nations: about $45 medium freshwater, $56 medium saltwater, $125 large saltwater.",{u:"Prices from one guide."}],
+  ["Easier reeling","If spinning the stick is a pain, set the Fishing option to Hold and reel with Square / X instead.",{u:"One guide so far."}],
+  ["What you get","It's catch and release: no cash, but every catch builds Focus for good and counts towards activity progress. Each catch shows its weight and your record."]]],
  ["Pushing and flipping",[
   ["Push a car (no fuel, stuck)","Stand at the front or back and keep walking into it until you start pushing.",{n:1}],
   ["Shove hard","While braced against it, hold Square / X."],
