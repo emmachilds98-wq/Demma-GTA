@@ -279,3 +279,7 @@ Merged `main` (batch 13 from the work-list thread, 20:47, before the lane split)
 ## Mechanics batch 4: phone apps (7 Dec 2026, 21:30 UTC, mechanics lane)
 Read: GTA Boom phone apps, Of Zen and Computing phone apps (16 apps, two plugins). Not read: Beebom, games.gg, NoobFeed, rosenberryrooms copies of the same list; MeowDB phone page (blocked site).
 Added to `TIPS`: new group Phone apps (10 rows; Scooter Bros and Real Estate `ch:2`).
+
+## Mechanics batch 5: guns and gun shops (7 Dec 2026, 21:45 UTC, mechanics lane)
+Read: GTA Boss weapons guide (wheel, lockers, shops, payment, ammo, stats, mods), gfinity weapon modding guide. Prices (Griffin Range list) left for the weapons data owner: one source.
+Added to `TIPS`: new group Guns and gun shops (9 rows).

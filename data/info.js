@@ -101,6 +101,17 @@ const TIPS = [
   ["Throw explosives","R2 / RT throws; hold it to cook first. R3 / RS turns the throw arc on and off. D-pad Right sets off charges you've placed."],
   ["Shoot from a car","Draw your sidearm with L1 / LB and fire with R1 / RB, because R2 / RT stays on the accelerator. Drive-By Assist (a lock-on) is in Settings, Gameplay, Combat."],
   ["Dodge roll","Hold L2 / LT, push the left stick sideways, then press Cross / A.",{u:"Some guides list it, others say nothing happens and it isn't in the control screen. Crouch or take cover instead."}]]],
+ /* Guns and gun shops (7 Dec 2026, mechanics lane): GTA Boss weapons guide and gfinity weapon modding guide; one source unless both agree. */
+ ["Guns and gun shops",[
+  ["What you can carry","Away from your car: two sidearms and two longarms, plus a melee weapon, explosives and equipment. The rest waits in your car's boot locker, sorted by type."],
+  ["The boot locker","Near your car, the wheel lets you cycle through every stored gun of that type, stow longarms, and take an Ammo Pack or Explosives Pack. Garages and some gun shops (Gellhorn Outfitters, for one) have lockers too.",{u:"One guide so far."}],
+  ["Fit attachments",["At an Ammu-Nation, pick a gun you own and choose Modify.","Grips, magazines, scopes, barrels, stocks, triggers, suppressors and torches, depending on the gun. The shop shows how each one changes the stats before you pay.","Suppressors and torches can be put on or taken off from your loadout later; the rest only at a shop. A scope also lets you aim in first person."],{n:1}],
+  ["Colours","Dye, Classic and Premium colours and two-tone palettes are for looks only.",{u:"One guide so far."}],
+  ["More guns unlock as you buy","On a first visit most guns say Unavailable; some unlock after you've bought a few others (\"Buy 4 more guns to unlock\").",{h:1,u:"One guide so far."}],
+  ["Pay by bank","You can pay cash or with BuckMe, but many guns, bundles, shop-only versions and the Explosives Pack are BuckMe only. Buy & Send to Trunk puts packs straight in your boot.",{u:"One guide so far."}],
+  ["Ammo","One fixed pack per ammo type. The Ammo Pack refills all normal ammo; the Explosives Pack refills grenades and sticky bombs. Out? Pick ammo up, buy it, Refill Ammo (Full) at a shop, or take a pack from your boot.",{u:"One guide so far."}],
+  ["Compare before you swap","Each gun is rated 0 to 10 for Damage, Accuracy, Handling and Range. Press L1 / LB over a gun on the ground to compare it with yours.",{u:"The L1 / LB compare is from one guide."}],
+  ["Shop-only versions","Guns marked Exclusive can't be modified, and bundles come with mods already fitted.",{u:"One guide so far."}]]],
  ["Fist fights and takedowns",[
   ["Lock on and hit",["Holster first (tap L1 / LB).","Hold L2 / LT to lock on; the left stick circles them.","Square / X punches and kicks; hold it for a heavy hit. Same with a bat."]],
   ["Block, dodge, counter",["Hold Cross / A to block.","Tap Cross / A just before a punch lands to slip it.","Press Square / X straight away to hit back."],{h:1}],
