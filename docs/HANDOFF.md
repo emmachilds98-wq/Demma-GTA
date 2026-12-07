@@ -80,6 +80,12 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 01:35 UTC: map lane PR 44 merged and live (coordinator)
+- Lane 3 PR 44 (`k031e3`): 11 `mb` spots named by `c1 c2 c3 c18` (Ch 2) and `c5` (Ch 3) start "Ch N · " so Hide spoilers drops them (five renamed names recorded in inventory "moved"); `vp` needs no labels (all Ch 3; `g37` has its own Ch 1 pin). Field Guide re-read (696 dots), all 112 one-source rings compared: `v47` exact (Y Hotel, Field Guide 28 m, gtadb L16 67 m); `g53`, `v11` leads only.
+- Lane 3 still open: 286 fan-map safes (ask Emma), 15 non-Kenton treasures, CONFLICTS candidates `e94 r39 r98 r99 r120 r80`.
+- Lane 1 had nothing to merge (all its wave 1 items on main); next: §4 lane 1 item 5 (search related buttons), then "Near: map centre" chip, item 6, HOME-PLAN.
+- check_accuracy 0 at Ch 2 (351 exact, 128 dashed), smoke 0 (6,160 pins), regress 184/184 at 360/420/1280.
+
 ### 7 Dec 2026, 01:25 UTC: wave 2 starts (coordinator)
 - Emma: read every thread, carry on from the last team, clear old threads, split new ones. Wave 2 = coordinator (this file, merges, go-live) + three lane threads: UX (lane 1 files), content (lane 2 files) and map (lane 3 files), §3 ownership unchanged. Pictures still wait for Emma's PC.
 - **The two wave 1 leftovers are already on main**: `0b2144` (WGET 42 more guns, WCAL calibres) merged 18:55, and the car/gun item page (`fpmp8z`) went in finished with lane 1 PR 33 at 19:20 (`#i=`, Found ticks, calibre row). `8pl85f`, `fh7wh3`, `si15jy` are on main too. No lane branch is ahead of main except old ones (below).
