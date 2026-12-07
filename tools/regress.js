@@ -362,6 +362,15 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => !document.querySelector("#itemPg").hidden && /Klose/.test(document.querySelector("#itemPg h2").textContent)), "item page: #i=w1 opens the gun's page");
     await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300);
     t((await state()).ch === ch0, "item page: progress untouched"); }
+  // service and work vehicles (VCLS "service"): no builder button, no "Stats not published" note, a silhouette, and not offered in the Car builder
+  { await p.evaluate(() => { location.hash = "i=d235"; }); await wait(800);
+    const sv = await p.evaluate(() => { const el = document.querySelector("#itemPg"); return { open: !el.hidden, build: !!el.querySelector("[data-cbw]:not([data-cbw=''])"), note: /Stats not published/.test(el.textContent), sil: !!el.querySelector(".iphero svg path, .iphero img") }; });
+    t(sv.open && !sv.build && !sv.note && sv.sil, "service vehicle page: no custom build, no stats note, has a silhouette", JSON.stringify(sv));
+    await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300);
+    await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600); await closeW();
+    await p.evaluate(() => document.querySelector('#v-collect [data-cbw=""]').click()); await wait(500);
+    const cb = await p.evaluate(() => ({ opts: document.querySelectorAll('option[value="d24"]').length, svc: document.querySelectorAll('option[value="d235"]').length }));
+    t(cb.opts > 0 && !cb.svc, "Car builder lists cars but not service vehicles", JSON.stringify(cb)); }
   // REVIEW-3 F2: Found count and Hide found on Collect lists, cars and guns included
   { await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(600);
     const before = await p.evaluate(() => (document.querySelector("#colList .hfbar .ct") || {}).textContent);
