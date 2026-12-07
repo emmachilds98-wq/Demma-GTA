@@ -284,3 +284,4 @@ Added to `TIPS`: new group Phone apps (10 rows; Scooter Bros and Real Estate `ch
 ## Mechanics batch 5: guns and gun shops (7 Dec 2026, 21:45 UTC, mechanics lane)
 Read: GTA Boss weapons guide (wheel, lockers, shops, payment, ammo, stats, mods), gfinity weapon modding guide. Prices (Griffin Range list) left for the weapons data owner: one source.
 Added to `TIPS`: new group Guns and gun shops (9 rows).
+- Batch 9 (same thread): Who's who gains 18 people (Donnie, Kenton, Mandy, Kat and Mattia, Scarlet, Freddie, Dr. Merle, Alvan West, Lorena, Mia, Cecilia, Valentina, Santino, Eddie Acosta, Pilot Pete, Nate, Shayna, Giorgio), written from facts already in `M`, `SIDE` and `WALK` (no new source), each with a chapter label and no plot outcomes.
