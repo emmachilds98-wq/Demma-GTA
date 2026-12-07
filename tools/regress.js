@@ -476,6 +476,14 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "collect/c"; }); await wait(900);
     t(await p.evaluate(() => { const h = document.querySelector("#colList .hfn"); return !!h && /\d+ of these count towards 100%/.test(h.textContent) && !!h.querySelector('a[href="#chal"]'); }), "Collect: Collectibles count says how many count towards 100%");
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
+    // GAPS #2: the Collect Area picker narrows the list to one area with its found count, and leaves saved progress alone
+    await p.evaluate(() => { location.hash = "collect"; }); await wait(900);
+    const ch0 = await p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).ch);
+    await p.selectOption("#colReg", "VC"); await wait(700);
+    const ar = await p.evaluate(() => { const ids = [...document.querySelectorAll("#colList .it[data-mid]")].map(e => e.dataset.mid); return { n: ids.length, off: ids.filter(i => COL_REG[i] !== "VC").length, opt: document.querySelector("#colReg option:checked").textContent, ch: JSON.parse(localStorage.getItem("leonida-guide")).ch }; });
+    t(ar.n > 0 && !ar.off && /\d+\/\d+/.test(ar.opt) && ar.ch === ch0, "Collect: Area = Vice City lists only Vice City finds with a found count; chapter unchanged", JSON.stringify(ar));
+    await p.selectOption("#colReg", ""); await wait(500);
+    await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     // GAPS #1: a special item's pin offers the next nearby unfound one of the same kind, and tapping it opens that pin
     await p.evaluate(() => { const x = document.createElement("button"); x.dataset.mpin = "g1"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(1300);
     const nx = await p.evaluate(() => { const b = document.querySelector("#pinSheet .nxn [data-mpin]"); const c = b && COL.find(x => x[0] === b.dataset.mpin); return b ? { id: b.dataset.mpin, ck: c && c[1], n: c && c[2] } : null; });

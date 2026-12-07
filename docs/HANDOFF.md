@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 06:55 UTC: Collect Area picker with found counts (lane C, this thread)
+- GAPS #2: Collect lists (not the stats/builder tools) get an "Area" select above the found count: All of Leonida, then each `REGN` area with "found/listed" for the current category and chapter view (`COL_REG`). Picking one narrows the list only (`st.colReg`, kept), says "Only <area>. N with no known area are left out."; ticks and chapter untouched.
+- regress: scenario (Vice City, chapter unchanged). check_accuracy 0 at Ch 2, smoke 0, regress 213/213 at 360/420/1280; 420 px look, no console errors.
+- Lane C wave 3 list done. Possible follow-up: the same Area picker on Secrets (`SEC_REG`).
+
 ### 7 Dec 2026, 06:25 UTC: "count towards 100%" beside Collect counts (lane C, this thread)
 - GAPS #6: under "N of M found", a line says how many of the listed rows count towards 100% (`COL_SET` with a `need`), "their cards say how much you need", and links the 100% list (`hfNeed` in `index.html`). Shows only where such rows are listed (Collectibles, All).
 - regress: scenario. check_accuracy 0 at Ch 2, smoke 0, regress 212/212 at 360/420/1280; 420 px look at `#collect/c`, no console errors.

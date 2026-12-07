@@ -217,6 +217,7 @@ body:has(#itemPg:not([hidden])){overflow:hidden}body:has(#itemPg:not([hidden])) 
 .cmpt td.best{color:#2e9d5b;font-weight:800}.cmpt thead th .lnk{font-weight:800;text-align:left}
 .mfsub{margin:12px 2px 4px;font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.mfsub .ct{font-weight:700;text-transform:none;letter-spacing:0}
 .hfbar{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-weight:700}.hfbar .ct{font-weight:800}
+.creg{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-weight:700}.creg select{flex:1;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-weight:600;padding:4px 8px}
 .hfbar{flex-wrap:wrap}.hfbar .hfn{flex-basis:100%;font-weight:500;color:var(--muted)}.hfbar .hfn a{color:var(--sea)}.hfbar .ct.all{color:#2e9d5b}.hfbar .hfb{margin-left:auto;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;font:inherit;font-weight:700;cursor:pointer}.hfbar .hfb[aria-pressed="true"]{background:var(--soft)}
 .ipg .sb{grid-template-columns:minmax(84px,108px) 1fr auto}.ipg .sb em{white-space:nowrap;min-width:58px}
 .welc .win{max-width:600px;margin:0 auto}
@@ -2365,6 +2366,7 @@ const offSave = async () => { if (offBusy) return; if (!offSizes) { await offSiz
   await pool(urls, 4, async u => { try { if (!(await c.match(u))) { const r = await fetch(u, {cache:"no-store"}); if (r.ok) await c.put(u, r); else if (r.status !== 404) bad++; } } catch (e) { bad++; } done++; if (done % 5 === 0 || done === urls.length) m.textContent = `Saving ${done} of ${urls.length}…`; });
   offBusy = false; offSizes = null; st.offAt = Date.now(); st.offCh = st.ch; save(); $("#offGo").textContent = "Work out the size"; m.className = "msg" + (bad ? " err" : ""); m.textContent = bad ? `Saved, but ${bad} file${bad > 1 ? "s" : ""} didn't come through. Tap again to fill the gaps.` : "Saved. Pictures and the map up to your chapter now work without signal."; offInfo(); };
 document.addEventListener("click", e => { if (e.target.closest("#offGo")) { offSave(); return; } if (e.target.closest("#offDel")) { const b = e.target.closest("#offDel"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove"; return; } caches.delete(OFFK).then(() => { delete b.dataset.sure; b.textContent = "Remove the offline copy"; delete st.offAt; delete st.offCh; save(); $("#offMsg").textContent = "Offline copy removed."; offInfo(); }); } });
+document.addEventListener("change", e => { if (e.target.id === "colReg") { st.colReg = e.target.value; save(); renderCollect(); sync(); } });
 document.addEventListener("change", e => { if (e.target.closest("#offPic,#offMap,#offPl")) { offSizes = null; $("#offGo").textContent = "Work out the size"; $("#offMsg").textContent = ""; } });
 document.addEventListener("click", e => { if (e.target.closest("#newOk")) { seenSet(seenNow()); NEWD = null; renderNew(); toast("Cleared"); } });
 
@@ -2590,8 +2592,10 @@ const renderCollect = () => { LZ.delete("collect");
   if (cat === "wdb" || cat === "vdb") { $("#colList").innerHTML = renderDB(cat); hfBar(); return; }
   const f = F();
   const okCat = c => cat === "all" || (cat === "u" ? c[7] : c[1] === cat);
-  const items = COL.filter(okCat);
-  let html = "";
+  /* GAPS #2 (wave 3): an Area picker with found counts; it only narrows the list (st.colReg), never ticks or chapter */
+  const all = COL.filter(okCat), rg = typeof COL_REG !== "undefined" && REGN[st.colReg] ? st.colReg : "", items = rg ? all.filter(c => COL_REG[c[0]] === rg) : all;
+  const rc = r => { const a = all.filter(c => COL_REG[c[0]] === r && (f === "all" || c[4] <= f)); return a.length ? ` · ${a.filter(c => st.done[c[0]]).length}/${a.length}` : ""; };
+  let html = typeof COL_REG === "undefined" ? "" : `<div class="creg"><label for="colReg">Area</label><select id="colReg"><option value="">All of Leonida (found/listed)</option>${Object.keys(REGN).filter(r => rc(r) || r === rg).map(r => `<option value="${r}"${r === rg ? " selected" : ""}>${REGN[r].replace(/ \(.*\)/, "")}${rc(r)}</option>`).join("")}</select></div>${rg ? `<p class="note">Only ${REGN[rg]}. ${all.length - all.filter(c => COL_REG[c[0]]).length} with no known area are left out.</p>` : ""}`;
   cOpt = {sub:cat === "all"};
   if (f === "all") {
     [1,2,3,4,5].forEach(k => { html += cgrp(k === st.ch ? "r" : "t", cn(k), items.filter(c => c[4] === k)); });
@@ -2609,6 +2613,7 @@ const renderCollect = () => { LZ.delete("collect");
   if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each holds one car. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
   $("#colList").innerHTML = html || '<p class="empty">Nothing in this group.</p>';
   hfBar(); cOpt = {};
+  const cr = $("#colList .creg"); if (cr) $("#colList").prepend(cr); /* the Area picker sits above the found count */
 };
 const renderMoney = () => {
   const f = F();
