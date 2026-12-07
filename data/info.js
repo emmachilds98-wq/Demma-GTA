@@ -127,7 +127,8 @@ const TIPS = [
   ["Lights and ducking","Tap Circle / B for the headlights. Hold it to duck down: police are less likely to see you, and you take fewer bullets.",{h:1}],
   ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren."],
   ["Indicators","Tap D-pad Left or D-pad Right. They switch off by themselves.",{n:1,h:1}],
-  ["Auto-drive speed","While your character drives you to a waypoint, L2 / LT and R2 / RT slow it down or speed it up. Boats can auto-drive too when the waypoint can be reached by water.",{h:1,u:"One guide so far."}],
+  ["Auto-drive speed","While your character drives you to a waypoint, L2 / LT and R2 / RT pick one of three speeds (it starts on the middle one). Boats can auto-drive too and stop at the shore."],
+  ["Auto-drive won't start?","It's off during police chases and limited by default. Settings, Gameplay, Auto Drive: Unrestricted lets it run in more places. It still keeps to traffic rules and uses fuel, so it isn't fast travel."],
   ["Melee weapons in the boot","Your own car's boot can hold a bat, shovel or similar, so you needn't carry it.",{h:1,u:"One guide so far."}],
   ["Radio and podcasts","Double-tap D-pad Left to turn the radio on or off. Hold it for the station wheel, where L1 / LB and R1 / RB change station; flick the right stick down for podcasts.",{h:1}],
   ["Car menu",["Hold D-pad Left.","Flick the right stick up to Vehicle.","Pick: boot, hazards, windows, full beam, roof, underglow, engine off."],{n:1,h:1}],
@@ -146,7 +147,8 @@ const TIPS = [
  ["Boats and parachutes",[
   ["Leave the wheel moving","Double-tap Triangle / Y at a boat's wheel: it keeps its speed and heading while you walk about.",{h:1}],
   ["Drop the anchor","Hold D-pad Left, flick the right stick up to Vehicle and pick Anchor. Good before a dive.",{n:1,h:1}],
-  ["Boat trailers","Reverse a pickup or SUV up to a trailer to hitch it. Back it down a slipway to put the boat in the water.",{n:1,u:"One guide so far."}],
+  ["Boat trailers","Reverse straight into a trailer and it hitches by itself. Back it down a slipway until the trailer is under water, then press Circle / B to float the boat or jet ski off. Jason's jet ski trailer waits at his Key Lento house.",{n:1,u:"The release button and the jet ski trailer are from one guide."}],
+  ["Towing","Unhitch with D-pad Right or the car menu. Sports and super cars can't tow; other cars can be given a hitch at a mod shop. You can't take a trailer into a Pay 'n' Spray. A tow truck's arm hooks a car when you reverse into it.",{u:"One guide so far."}],
   ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels.",{u:"One guide so far."}],
   ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing."],{h:1}]]],
  /* Fishing (7 Dec 2026, mechanics lane): KeenGamer fishing guide and The Droid Guy (citing Shacknews and GTA Base). */
@@ -235,19 +237,22 @@ const TIPS = [
     Two or more agree unless marked u. */
  ["Food, drink and sleep",[
   ["Eat and drink",["Press Triangle / Y at a fridge, cupboard or counter to pick something up.","Hold R1 / RB to eat or drink a bit at a time.","Let go to stop; you can then put it down or bin it (binning helps your profile)."],{u:"One guide gives these buttons."}],
-  ["Free food at home","Safehouse fridges and cupboards never run out: protein shakes, water, beer, snacks, fruit and a coffee machine.",{u:"One guide so far."}],
+  ["Free food at home","Safehouse fridges and cupboards are free and restock every time you're back: protein shakes, water, beer, snacks, fruit and a coffee machine."],
   ["What food does","Proper food restores health. Coffee and tea give a short Focus boost. Protein bars give a short stamina boost, and protein shakes speed recovery between workouts. Zombix heals. None of these raise a stat for good."],
   ["Smaller boosts","Cigarettes and cigars give a little Focus but cost some health. A wash at a shower or sink gives a small Focus boost. Blitz smoothies top up stamina and Focus.",{u:"One guide so far."}],
-  ["Hunger","Go too long without eating and a hunger warning pops up. While hungry, health stops coming back by itself: eat something.",{u:"One guide so far."}],
+  ["Hunger","Go too long without eating and a hunger warning pops up. While hungry, health stops coming back by itself, and workouts give less: eat something."],
+  ["Health coming back","Get out of sight and health refills by itself, but only up to the white line on the bar. Above that you need food, Zombix or sleep. A pink heart on food heals up to your normal maximum; an orange heart adds extra above it for a while."],
+  ["Zombix wears off","Zombix is the fastest heal, even mid-fight, but each dose in a row does a little less.",{u:"One guide so far."}],
   ["Sleep","Sleep at a safehouse to restore health and Focus and get a short stamina lift. It moves the clock on; saving doesn't. Stay up too long and dark circles show and both of you get worse."],
   ["Body shape","Lots of heavy fast food can show as weight gain after you sleep. Regular gym work shows as muscle. Each character changes separately.",{n:1}],
   ["Buy for both","With your partner beside you, you can buy food or a drink for them too.",{u:"One guide so far."}]]],
  ["Training your stats",[
   ["The three stats","Health (Strength, the heart), Stamina (Cardio, the lightning bolt) and Focus (the eye, your slow-mo time). Jason and Lucia train separately, so train both."],
-  ["How a gym session counts",["Do three exercises in one visit: squats, bench, deadlifts, flys, pull-ups or kettlebells for Strength; treadmill, exercise bike or punchbag for Cardio.","Fill the bar to the white marker.","Come back in the next workout window. Missing windows can let a level slip, and training while worn out gives less."],{u:"One guide so far; it also says each stat has four levels and the punchbag needs a score of 90."}],
-  ["Gym cost","Membership is about $600, varying by gym. A protein shake or bar straight after lifting cuts recovery time.",{u:"The price is from one guide."}],
+  ["How a gym session counts",["Do three exercises in one visit: squats, bench, deadlifts, flys, pull-ups or kettlebells for Strength; treadmill, exercise bike or punchbag for Cardio.","Fill the bar to the white marker.","Come back in the next workout window. Missing windows can let a level slip, and training while worn out gives less."],{u:"The punchbag score of 90 is from one guide."}],
+  ["Gym cost","Pay once per gym and both of you can use it: Muscle Sands on Ocean Beach is free, others run from about $250 (Grand Majestic) to $1,800 (Ajax), most about $600. A protein shake or bar straight after a workout brings the next window round sooner.",{u:"The full price list is from one guide."}],
+  ["Don't over-train","Only about three full workouts a day count towards a level; more that day add nothing. A workout only counts once all three exercises are done.",{u:"One guide so far."}],
   ["Fastest Focus","Players' rough gains per session: meditation about 12%, mini golf 10%, pool 8%, fishing 5%, one range challenge 4%. The Market Range challenge at Rodgers Ranch can be replayed as often as you like.",{u:"Community estimates from one guide; the Market Range tip is from another."}],
-  ["Partner workouts","Some fitness studios let your partner train next to you while you play the other one.",{u:"One guide so far."}],
+  ["Partner workouts","Once it unlocks, training as one of you lets your partner finish a session at the same time, so both move up in the time of one."],
   ["Permanent boosts from secrets","A few secrets raise stats for good: the Alien rescue (max health, stamina and Focus), Defeat Satan (health), and the experimental drug at Mill Station Radar Base (max health). Body armour doesn't raise max health."]]],
  ["Fuel and repairs",[
   ["Fuel gauge","Hidden while you drive. Tap D-pad Down to show it by the minimap: green is full, yellow low, red about to cut out. You're also warned at half a tank and near empty, and the nearest station shows on the compass.",{n:1,h:1,u:"The colours and warnings are from one guide."}],
