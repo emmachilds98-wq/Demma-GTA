@@ -108,6 +108,7 @@ const TIPS = [
   ["Silent takedown",["Press Circle / B to crouch.","Sneak up behind them.","Hold R2 / RT to grab.","Keep tapping Square / X until they go limp. No noise, no gunshot."]],
   ["Split up a group","Pick up a bottle or can and press R2 / RT to throw it: guards go and look. R3 / RS shows where it will land.",{h:1}],
   ["Running hit","Sprint at someone and press Square / X for a tackle, clothesline or dropkick.",{n:1,u:"One guide so far."}],
+  ["Throw a melee weapon","Aim with L2 / LT and tap R2 / RT for a quick throw. Hold R2 / RT and click R3 / RS to see the arc first.",{h:1,u:"One guide so far."}],
   ["Choke-out","While grabbing, hold Square / X and press the D-pad.",{h:1,u:"One guide and one video; others didn't find it."}],
   ["Stamina","Punching, blocking and dodging all drain it. Running, cycling, swimming and the gym raise it for good."]]],
  ["Driving",[
@@ -115,6 +116,8 @@ const TIPS = [
   ["Lights and ducking","Tap Circle / B for the headlights. Hold it to duck down: police are less likely to see you, and you take fewer bullets.",{h:1}],
   ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren."],
   ["Indicators","Tap D-pad Left or D-pad Right. They switch off by themselves.",{n:1,h:1}],
+  ["Auto-drive speed","While your character drives you to a waypoint, L2 / LT and R2 / RT slow it down or speed it up. Boats can auto-drive too when the waypoint can be reached by water.",{h:1,u:"One guide so far."}],
+  ["Melee weapons in the boot","Your own car's boot can hold a bat, shovel or similar, so you needn't carry it.",{h:1,u:"One guide so far."}],
   ["Radio and podcasts","Double-tap D-pad Left to turn the radio on or off. Hold it for the station wheel, where L1 / LB and R1 / RB change station; flick the right stick down for podcasts.",{h:1}],
   ["Car menu",["Hold D-pad Left.","Flick the right stick up to Vehicle.","Pick: boot, hazards, windows, full beam, roof, underglow, engine off."],{n:1,h:1}],
   ["Leave the engine running","Double-tap Triangle / Y to get out. At speed the car rolls on. Good for quick getaways, but someone may drive off in it.",{h:1}],
@@ -132,6 +135,8 @@ const TIPS = [
  ["Boats and parachutes",[
   ["Leave the wheel moving","Double-tap Triangle / Y at a boat's wheel: it keeps its speed and heading while you walk about.",{h:1}],
   ["Drop the anchor","Hold D-pad Left, flick the right stick up to Vehicle and pick Anchor. Good before a dive.",{n:1,h:1}],
+  ["Boat trailers","Reverse a pickup or SUV up to a trailer to hitch it. Back it down a slipway to put the boat in the water.",{n:1,u:"One guide so far."}],
+  ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels.",{u:"One guide so far."}],
   ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing."],{h:1}]]],
  ["Pushing and flipping",[
   ["Push a car (no fuel, stuck)","Stand at the front or back and keep walking into it until you start pushing.",{n:1}],
@@ -171,7 +176,38 @@ const TIPS = [
   ["Three layouts","Settings, Control Scheme: Default, Classic and Left-Handed, each with a preview. Single buttons can't be remapped. This page uses Default."],
   ["Classic","Closest to GTA V on foot: Cross / A runs, Square / X jumps, Circle / B is melee, L3 / LS crouches. Vehicles stay the same."],
   ["Tired of clicking to run?","Set Movement Speed to Run under Settings, Gameplay, and keep the Default layout."],
-  ["Cover picks the wrong wall?","Settings, Gameplay, Combat, Cover Selection: decides whether the camera direction counts."]]],
+  ["Cover picks the wrong wall?","Settings, Gameplay, Combat, Cover Selection: decides whether the camera direction counts."],
+  ["Find fights too hard?","There's no Easy, Normal or Hard choice. Instead turn on Accessible Combat at the bottom of Settings, Gameplay: enemies have less health and hit you less hard. You can still die."],
+  ["Car keeps getting wrecked?","Reduced Vehicle Damage, in the same place, makes your vehicles much tougher."],
+  ["Do these cost trophies?","No. Players who tested them still got trophies with Accessible Combat and Reduced Vehicle Damage switched on."],
+  ["Aim help","Settings, Gameplay: Targeting (Lock-On, Partial or Free Aim), Aim Assist Strength, Shooting Assist and Drive-By Assist.",{u:"One guide lists these names."}],
+  ["More helpers","The accessibility settings also list simpler mini games, wearing a helmet automatically, hold instead of button-mashing, bigger text, colour-blind and high-contrast modes, and subtitle options.",{u:"One guide's list; not yet checked one by one."}]]],
+ /* Food, sleep, training and fuel (added 7 Dec 2026, mechanics lane). Own words from gfinityesports diet guide, ofzenandcomputing stats guide,
+    nerdzap tips, GamesRadar (Dazed deep-dive), PC Gamer and KeenGamer fuel guides, ggrecon (Push Square) and egamers settings guides, ixbt.games hidden features.
+    Two or more agree unless marked u. */
+ ["Food, drink and sleep",[
+  ["Eat and drink",["Press Triangle / Y at a fridge, cupboard or counter to pick something up.","Hold R1 / RB to eat or drink a bit at a time.","Let go to stop; you can then put it down or bin it (binning helps your profile)."],{u:"One guide gives these buttons."}],
+  ["Free food at home","Safehouse fridges and cupboards never run out: protein shakes, water, beer, snacks, fruit and a coffee machine.",{u:"One guide so far."}],
+  ["What food does","Proper food restores health. Coffee and tea give a short Focus boost. Protein bars give a short stamina boost, and protein shakes speed recovery between workouts. Zombix heals. None of these raise a stat for good."],
+  ["Smaller boosts","Cigarettes and cigars give a little Focus but cost some health. A wash at a shower or sink gives a small Focus boost. Blitz smoothies top up stamina and Focus.",{u:"One guide so far."}],
+  ["Hunger","Go too long without eating and a hunger warning pops up. While hungry, health stops coming back by itself: eat something.",{u:"One guide so far."}],
+  ["Sleep","Sleep at a safehouse to restore health and Focus and get a short stamina lift. It moves the clock on; saving doesn't. Stay up too long and dark circles show and both of you get worse."],
+  ["Body shape","Lots of heavy fast food can show as weight gain after you sleep. Regular gym work shows as muscle. Each character changes separately.",{n:1}],
+  ["Buy for both","With your partner beside you, you can buy food or a drink for them too.",{u:"One guide so far."}]]],
+ ["Training your stats",[
+  ["The three stats","Health (Strength, the heart), Stamina (Cardio, the lightning bolt) and Focus (the eye, your slow-mo time). Jason and Lucia train separately, so train both."],
+  ["How a gym session counts",["Do three exercises in one visit: squats, bench, deadlifts, flys, pull-ups or kettlebells for Strength; treadmill, exercise bike or punchbag for Cardio.","Fill the bar to the white marker.","Come back in the next workout window. Missing windows can let a level slip, and training while worn out gives less."],{u:"One guide so far; it also says each stat has four levels and the punchbag needs a score of 90."}],
+  ["Gym cost","Membership is about $600, varying by gym. A protein shake or bar straight after lifting cuts recovery time.",{u:"The price is from one guide."}],
+  ["Fastest Focus","Players' rough gains per session: meditation about 12%, mini golf 10%, pool 8%, fishing 5%, one range challenge 4%. The Market Range challenge at Rodgers Ranch can be replayed as often as you like.",{u:"Community estimates from one guide; the Market Range tip is from another."}],
+  ["Partner workouts","Some fitness studios let your partner train next to you while you play the other one.",{u:"One guide so far."}],
+  ["Permanent boosts from secrets","A few secrets raise stats for good: the Alien rescue (max health, stamina and Focus), Defeat Satan (health), and the experimental drug at Mill Station Radar Base (max health). Body armour doesn't raise max health."]]],
+ ["Fuel and repairs",[
+  ["Fuel gauge","Hidden while you drive. Tap D-pad Down to show it by the minimap: green is full, yellow low, red about to cut out. You're also warned at half a tank and near empty, and the nearest station shows on the compass.",{n:1,h:1,u:"The colours and warnings are from one guide."}],
+  ["Refuel",["Stop next to a pump until Services appears, and open it.","Pick Refuel: the price shows before you pay.","Hold the button on screen until the tank is full."],{n:1}],
+  ["Repair at the pump","The same Services menu has Repair. The price depends on the damage (one guide showed about $143, with a fill-up about $46). It opens through the story.",{h:1,u:"When it opens is from one guide."}],
+  ["Electric cars","Use an EV charger (Charge Vehicle) instead. The battery runs down just like a tank.",{n:1}],
+  ["Running dry","The engine cuts out and the car rolls to a stop: push it (see Pushing and flipping) or take another. Stolen cars often start low. A full tank lasts about 20 to 30 minutes of non-stop highway driving, enough to cross the map, so you'll rarely need to stop."],
+  ["Find a station","Map Index, Vehicles tab, then Gas Stations or Electric Chargers. Highlight one to see how far it is and set a route.",{u:"One guide so far."}]]],
  /* Criminal Profile (added 5 Dec 2026, content lane). Facts in our own words from GTABase, AltChar, NoobFeed, VGC and allthings.how guides;
     two or more agree unless marked u. allthings.how calls the second tier "Aggressive"; the others and the game say Hardened. */
  ["Criminal Profile",[
