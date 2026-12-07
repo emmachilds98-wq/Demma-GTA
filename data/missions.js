@@ -73,10 +73,10 @@ const M = {
  ["South Leonida Real Estate","L","m","Drive Mia and a client to three houses.","","","$2,000, paid days later"],
  ["The Cartel Heist","B","m","The big bank job.","Take $10M+ without the alarm","Collect all Chapter 3 items first. With all 3 towers down you have about 11 minutes inside. Afterwards pick Hang Out to keep free roam.","$120,000","p"]],
 4:[
- ["Ocean Beach","","m","Move into your hotel suite.","","","Room 701"],
- ["Another Life","L","m","A flashback.","","","BuckMe account limit rises to $2,000,000"],
- ["Pool Day","B","m","A day at the pool.","Party invite: either","","Pilot Pete's first call (Jason)"],
- ["Company Cars","","m","Pick cars at a dealership.","Your favourite","","Keep the cars you pick"],
+ ["Ocean Beach","","m","Move into your hotel suite.","","Leave the car with the concierge, meet Valentina on the right of the lobby and take the lift to floor 7. In the suite try the wardrobe, then bring a glass of champagne to the balcony. Room-service snacks give a health and stamina boost (one guide).","Room 701"],
+ ["Another Life","L","m","A flashback.","","Short and can't be failed. Do every prompt to the end, the dance included: the reward only unlocks when it finishes.","BuckMe account limit rises to $2,000,000"],
+ ["Pool Day","B","m","A day at the pool.","Party invite: either","As Jason, buy a Tequila Sunrise at the pool bar (about $36) and bring it to Lucia, then follow her to the beach. Either answer to the party invite still adds the optional party.","Pilot Pete's first call (Jason)"],
+ ["Company Cars","","m","Pick cars at a dealership.","Your favourite","Talk to Santino at the hotel desk (if the marker shows a padlock, walk up and speak to him anyway). Sit in a car and confirm to pick it: one for Jason, one for Lucia. The job ends when you get back to the hotel.","Keep the cars you pick"],
  ["Lawyer Up", "", "m", "Meet a lawyer, then fetch the hard drive.", "", "Say you're friends of Valentina to be sent upstairs. The drive is in locker A726 at Big House Storage. No fighting."],
  ["Heavy Lifting", "B", "m", "Deliver the hard drive, then clone a phone at a gym.", "", "No fighting. Skip the empty lockers: Nate is in the tanning room. As Lucia, tap the prompts for the 15 reps. When tailing the car, keep the marker in sight."],
  ["It's A Date!","B","o","A date.","","Relationship time. You'll have less of it soon."],
@@ -112,7 +112,7 @@ const M = {
  ["That's Where The Money Is...","","o","Wait at the cafe for Yasmani's tip.","","Unlocks bank vaults: farm them now for Family Savings.","Vaults up to ~$205,000 each"],
  ["Call Valentina Back", "", "m", "Phone Valentina.", "", "Either character, from anywhere. Calling brings the next step sooner. Next is Stop by the Front Desk (Sunset), the point of no return."],
  ["Sunset","","m","Stop by the hotel front desk.","Either","Point of no return. Clear everything in this chapter first.","","p"],
- ["Starting From Zero","J","m","","Shoot neither","","Restrained profile points"]],
+ ["Starting From Zero","J","m","Recover a bag and get to a rooftop meeting.","Shoot neither","The bag is near the Aqua Stadium; the meeting is at the Açai Dreams rooftop bar and closes the chapter.","Restrained profile points"]],
 5:[
  ["Bird in the Hand", "B", "m", "A helicopter job.", "", "When scouting, pan slowly over everything so the talk moves on, and note the dog. Keep it quiet on the way in (reaching the roof hatch unseen is reported to give Professional points). When jets chase you, use the heavier weapons in the back and lead your shots."],
  ["Taking Liberties", "B", "m", "Meet Giorgio in the spa.", "", "Mostly a cutscene; you can't fail it. Afterwards VC Baby and Doggie Bag can go in either order."],

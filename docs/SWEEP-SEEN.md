@@ -246,3 +246,4 @@ Rows `r49 r50 r51 r97 r104 r112 r113 r122 r124 r125 r127` searched by name and s
 ## Ch 1 story-mission tips, story lane batch 1 (7 Dec, 21:00 UTC)
 - Sources: Beebom Chapter 1 walkthrough (stored copy 7 Dec) and finalboss.io Chapter 1 walkthrough (stored copy 6 Dec); separate lineages. 30 `M[1]` rows gain a short tip, the 14 name-only rows an objective, and rewards where a guide gives one. Facts only one of the two gives are marked "(one guide)".
 - Clash noted, not logged as a conflict: finalboss calls the Gear Up shop "Ammu-Nation", Beebom names Chuck's Tackle & Shot (our `n2`); the row says the gun shop near home (Chuck's).
+- Batch 2 (same thread): Ch 4 thin rows `Ocean Beach`, `Another Life`, `Pool Day`, `Company Cars`, `Starting From Zero` gain tips/objective from finalboss.io Chapter 4 walkthrough and metaforge (Ocean Beach / Another Life / Pool Day), kept spoiler-light.
