@@ -8,3 +8,4 @@
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
 - 7 Dec 23:35 UTC: car costs batch 15 (5 second sources, Blast clash) and all four Ch 3–4 videos read: 3 mission tips, Gold Blammer step, 2 TIPS, Thompson Court garage `p9`, K17 route, pre-order garage fixed to Shore Court (also touched `data/finds.js` p7/p9/g54/v19). check_accuracy 0 at Ch 1/2/5, smoke 0. Next: mechanics "still one source" list (SWEEP-SEEN mechanics batch 10), then Chico Bones card and Ammu-Nation trunk leads.
+- 7 Dec 23:55 UTC: Emma's ask (more safe codes, mission info): 7 codes added to CODES (Avery Pawn random, 5270, 1122, 9256, 5800, 2404, 0260), Ch 2 tips for New Look, Daily Driver, Breakfast Run, Hit Kingpin Bowling. check_accuracy 0, smoke 0. Next: more Ch 2–3 mission tips (Moses, Behind on Payments, Take Care of Jason, Prepare for Vice City, then Ch 3 short rows), then mechanics one-source list.
