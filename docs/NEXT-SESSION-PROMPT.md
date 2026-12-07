@@ -1,4 +1,27 @@
-> **Latest (7 Dec 2026, 22:35 UTC)**: wave 4 (review, story and mechanics lanes, HANDOFF §3a) stopped on usage limits; everything is on `main` and live, and their leftover leads were picked up. Start from HANDOFF §3a and the newest Log entry. Work lean: standard Opus 5.5, no subagents.
+> **Latest (7 Dec 2026, 23:05 UTC)**: wave 5 running: five lanes (usability, content research, map pins, images, item details) plus one merger. Read `docs/HANDOFF.md` §3b, then your lane's `docs/lanes/<lane>.md` (last "next step") and the open PRs. Work lean: standard Opus 5.5, no subagents; push at least every 30 minutes.
+
+# Quick takeover (wave 5, kept current by the merger)
+
+Paste one block into a new Claude Code session (cloud is fine; the images lane's capture needs the Claude desktop app on `C:\Users\Emma\Downloads\Demma-GTA`). Each lane's file in `docs/lanes/` names its branch, its open PR, what is done and the exact next step: that file is the source of truth, this page only points to it.
+
+| Lane | Progress file | Branch / PR (when known) |
+|---|---|---|
+| Review whole app and fix usability | `docs/lanes/usability.md` | see file |
+| Research new content from other sites | `docs/lanes/content.md` | `claude/project-thread-mx1xl3`, PR 54 |
+| Add missing map spots and fix pins | `docs/lanes/map.md` | see file |
+| Plan and add more in-game images | `docs/lanes/images.md` | see file |
+| Deepen item details: grills, clothes, customs | `docs/lanes/looks.md` | see file |
+| Merger (merge, go live, HANDOFF Log) | `docs/HANDOFF.md` §3b and Log | pushes to `main` |
+
+**Lane thread** (replace LANE with the file name, e.g. `map`):
+```text
+Take over the LANE lane of my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git pull, then read CLAUDE.md, docs/HANDOFF.md §1 and §3b, docs/ACCURACY.md, and docs/lanes/LANE.md. Check out the branch named there (or start your own claude/... branch from main), look at its open PR, and carry on from the last "next step" in the Progress list. Edit only the files the lane owns. Before each push: node tools/check_accuracy.js (0 at Ch 2), node tools/smoke.js, regress if index.html/sw.js/map/search changed. Push to the branch and the PR at least every 30 minutes, and add one Progress line (what changed, checks, next step) with every push. Work lean: standard Opus 5.5, no subagents, targeted reads, short replies. I never take screenshots: don't ask.
+```
+
+**Merger thread**:
+```text
+Be the merger for my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git pull, read CLAUDE.md, docs/HANDOFF.md §1, §3b and the newest Log entries. For each open lane PR: merge origin/main into it, run node tools/check_accuracy.js (also --ch 1 and --ch 5 if chapter labels change), node tools/smoke.js and regress where the UI changed, look at the changed item at 420 px, merge to main, run python3 tools/check_live.py --dispatch --wait (from the cloud a green Pages run is the proof), then add one short Log entry. Keep docs/NEXT-SESSION-PROMPT.md's table current. Work lean: standard Opus 5.5, no subagents.
+```
 
 # Kickoff prompt for a new team (refreshed 6 Dec 2026, 16:30 UTC)
 
