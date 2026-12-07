@@ -5,7 +5,7 @@ const AVOID = [
  ["Any time",[
   ["Rely on autosaves","They get overwritten, so a bad choice can't be undone.","Manual save in a separate slot before every choice and point of no return."],
   ["Kill people you can spare, civilians or police","Drags your Criminal Profile down. Past Psycho it becomes Irredeemable, which is permanent and blocks the best ending.","Spare at every choice, aim for legs, keep robberies quiet."],
-  ["Leave Jason and Lucia apart for long","The relationship drops; too low and they can split before the finale.","Text check-ins, do things together, play both characters."],
+  ["Leave Jason and Lucia apart for long","The relationship drops; at its lowest you miss dialogue and some mission options (one guide says an ending too).","Text check-ins, do things together, play both characters."],
   ["Carry big cash around","Pocket cash is lost if you're busted or killed.","Deposit at an ATM after every job."],
   ["Put every penny in Family Savings","It can never come out, and story bills still need cash.","Keep enough in checking for the next bill, save the rest."],
   ["Sell your registered car to Moses","You lose the car you paid to keep.","Only drive stolen, tracker-free cars into his garage."],
@@ -207,7 +207,13 @@ const TIPS = [
   ["Share a drink","Carrying two drinks? Give one to your partner: you both get the boost.",{h:1}],
   ["Texts","Check in when apart (hold D-pad Right) and reply quickly."],
   ["Together time","Sleep at the safehouse together; gym, basketball, pool, dancing, gifts."],
-  ["Both sides","Play both characters and treat each well."]]],
+  ["Both sides","Play both characters and treat each well."],
+  ["The four levels","Running on Empty, then a second level, Crazy in Love and Hot Together (the top). It never falls below Running on Empty. Check it in the Jason and Lucia page of the pause menu; a heart icon shows when something raises it.",{u:"Guides name the second level differently: Partners in Crime or Not So Hot."}],
+  ["What raises it most","Main missions together count most. Robberies, escaping the police together, gym, basketball, pool, mini golf, scuba, parachuting and kayaking help too, as do the small things: holding hands, a hug, buying them food, a drink or clothes, and complimenting a new look."],
+  ["What lowers it","Mostly neglect: long stretches apart, ignored texts and calls, and walking off during an outing. Running your partner over drops it fast, and some story choices they dislike cost a little. The game warns you before it slips.",{u:"The running-over and story-choice points are from one guide."}],
+  ["Start an outing","Hold D-pad Right for the partner menu and press Triangle / Y to suggest something to do together.",{u:"One guide so far."}],
+  ["Can they break up?","No. A low level costs you dialogue and some mission options, and the lowest level has its own scenes; small kind gestures bring it back quickly."],
+  ["Top-level reward","At Hot Together, a double-heart icon over your home marks an optional intimate scene: pick the two-heart line with your partner. There are no stat boosts or discounts for a full bond.",{u:"One guide so far."}]]],
  ["Little extras",[
   ["Swap drink hands","D-pad Left while carrying a drink.",{h:1}],
   ["Flick a cigarette","Hold R2 / RT while smoking. It can light spilled petrol.",{h:1}],
