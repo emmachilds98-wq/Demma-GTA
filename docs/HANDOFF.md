@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 13:45 UTC: walkthroughs Tyrone and Papa Audacity, batch 7 (continue thread)
+- `WALK` gains `sq3-3` (Kitty Litter labs and Spin On This, two guides) and `sq3-1` (Papa Audacity's six jobs, stunt spots, when to sell DacityCoin). Detail in SWEEP-SEEN batch 7.
+- check_accuracy 0 at Ch 2, smoke 0, regress 227/227 at 360/420/1280; 420 px look at both cards, no overflow, no console errors.
+- Next: `sq0-0` Dr. Merle, `sq0-3` Scarlet, `sq3-6` Capri Cops; nightclub entry (gamesfuze).
+
 ### 7 Dec 2026, 13:10 UTC: thin Ch 3 encounters, batch 6 (continue thread)
 - `r67`, `r121`, `r105` now two-source (giga.de, thegameswiki, game8 comment), `r` dropped, steps and rewards sharpened; `r48` steps and reward filled in (one lineage). Two leads logged. Detail in SWEEP-SEEN "Thin Ch 3 encounters, batch 6".
 - check_accuracy 0 at Ch 2, smoke 0 (data text only).
