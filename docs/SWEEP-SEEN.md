@@ -254,3 +254,8 @@ Read: Dexerto (Kotaku interview) and gfinity on casinos, dtgre property guide (o
 Added to `TIPS`: Phone +1 (Snapmatic leads), Relationship +2 (dance, dance at home), new group Homes and garages (2; garages tip `ch:2`), Good to know +2 (casinos, tennis courts). `ACT` `a15` Hit 'n' Run: how the first race opens, hire cars, first prize, nine races (one guide).
 Matched: scuba gear, metal detector and dive sites (Island Dreams walkthrough), backyard wrestling (`e22`), Little Boxes trophy, Kordell's club.
 Flag for content lane: Who's who "Andy (Ch 3, Lucia)" says his parts start "when you buy the Bellville house", but the property guide says no houses can be bought. Needs a second look.
+
+## Mechanics batch 3: police and busted or wasted (7 Dec 2026, 21:50 UTC, mechanics lane)
+Read: GTA Boom "every way to shake the police", KeenGamer wanted level guide, Beebom mask piece (Rockstar quote), gamertagmythras death and arrest page (it cross-checks Push Square, GameRant, Game8, GamesRadar+, PC Gamer, PowerPyx). Failed: dotesports arrested page.
+Added to `TIPS`: Police +6 (mask first, change after breaking sight, Focus shows officers, five and six stars, red area returns, spike strips and dogs `u`); new group Busted or wasted (8; disputed points marked `u`).
+Not added: the pocket-cash cap ($20,000 per character in four guides, $2,000 early Ch 1 in one; overlaps BuckMe tiers, needs a closer look).
