@@ -80,6 +80,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 09:15 UTC: thin Ch 1 encounters, batch 4 (this thread)
+- Seven thin Ch 1 rows checked against two more guides: no second source, rows unchanged (SWEEP-SEEN batch 4). Next lead: the Japanese random-event lists (gamewith.jp, game8.jp), a separate lineage.
+
 ### 7 Dec 2026, 09:00 UTC: thin Ch 2 encounters, batch 3 (this thread)
 - `r39` Kitty Litter garage raid now two-source (giga.de + thegameswiki), `r` flag dropped; steps added to `r35`, `r38`, `r129` (still one source). Two giga-only leads logged (Final Chapter interrogation, bridge jumpers). Detail in SWEEP-SEEN "Thin Ch 2 encounters, batch 3".
 - check_accuracy 0 at Ch 2, smoke 0 (data text only).
