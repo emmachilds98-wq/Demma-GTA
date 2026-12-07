@@ -248,7 +248,7 @@ const TIPS = [
   ["Randy Kozlov (Ch 3)","Fence for high-end stolen cars. His Wish List supercars pay $30,000 and up: deliver them undamaged."],
   ["Yago (Ch 3)","Street racer. Start Race Against Yago as soon as the hourglass shows, or his whole chain can lock."],
   ["Tyrone (Ch 3)","Dealer and fence in La Perle with jobs of his own."],
-  ["Andy (Ch 3, Lucia)","Lucia's friend from the Keys. Five parts that start when you buy the Bellville house."],
+  ["Andy (Ch 3, Lucia)","Lucia's friend from the Keys. Five jobs for Lucia only. Usually after Mami Knows Best and Car Service, Andy calls and texts her own new house in Belville (the Visit Andy's New House marker); nothing has to be bought."],
   ["Raul Bautista (Ch 3)","Bank-robbery planner leading a Vice City crew (Andrea, Felipe, Karim, Valentina). Starts with Raul's Next Job."],
   ["Abe Gonzalez (Ch 4)","Lawyer at the Lucretia Law Group. Keep $75,000 ready for his fee, and read the Chapter 5 tips before his later deal."],
   ["Arlo (Ch 4)","Runs an underground fight club in Vice City. In the cage, dodge and counter, and back off when your health is low."]]],
