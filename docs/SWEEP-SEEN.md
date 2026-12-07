@@ -248,3 +248,9 @@ Read: ixbt.games 40 hidden features (24 Nov), nerdzap tips, playday hidden contr
 Added to `TIPS` (`data/info.js`): new groups Food, drink and sleep (8), Training your stats (6), Fuel and repairs (6); Control settings +5 (Accessible Combat, Reduced Vehicle Damage, trophies unaffected, aim help, more helpers); Driving +2 (auto-drive speed, melee in the boot); Boats +2 (trailers, landing gear); Fist fights +1 (throw a melee weapon). Single-source facts carry `u`.
 Matched (already in app): car menu, auto-drive, rest/lean, Defuse prompt, door hit, wheelie, push/flip, whistle, distraction throw, cap wear, radio on foot, cigarette flick, swap hands, first-person views.
 Not added: grapple suplex / leg-choke (ixbt only, close to the existing throw row); jerrycan fire (one source); phone cases and wallpapers (cosmetic, one source).
+
+## Mechanics batch 2: homes, casinos, Snapmatic, dancing, street races (7 Dec 2026, 21:30 UTC, mechanics lane)
+Read: Dexerto (Kotaku interview) and gfinity on casinos, dtgre property guide (one fan blog), iTechPost Snapmatic piece, Beebom social media, GTABase street races, gfinity scuba, nerdschalk and gamerblurb dancing. Pre-release activity lists (allthings.how, thegameswiki history, gmtreks) skipped: trailer-era guesses.
+Added to `TIPS`: Phone +1 (Snapmatic leads), Relationship +2 (dance, dance at home), new group Homes and garages (2; garages tip `ch:2`), Good to know +2 (casinos, tennis courts). `ACT` `a15` Hit 'n' Run: how the first race opens, hire cars, first prize, nine races (one guide).
+Matched: scuba gear, metal detector and dive sites (Island Dreams walkthrough), backyard wrestling (`e22`), Little Boxes trophy, Kordell's club.
+Flag for content lane: Who's who "Andy (Ch 3, Lucia)" says his parts start "when you buy the Bellville house", but the property guide says no houses can be bought. Needs a second look.
