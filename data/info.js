@@ -155,6 +155,18 @@ const TIPS = [
   ["Save your game",["Leave any mission first.","Options / Menu, then Game, then Save Game.","Saving doesn't move the clock, unlike sleeping. There are 15 slots: keep a spare save before big choices."]],
   ["Story diary","Map, then D-pad Right, then the pink Story diary."],
   ["Scroll Snapmatic","Posts on your phone's Snapmatic feed can mark new places and start side jobs; some pin themselves on your map. Locals also post about gyms and meditation spots. The news app, the radio and notice boards point to things to do too.",{h:1}]]],
+ /* Phone apps (7 Dec 2026, mechanics lane): GTA Boom and Of Zen and Computing app lists agree unless marked u. */
+ ["Phone apps",[
+  ["WAiNK","Scan a parked car before you take it: lock, alarm, tracker, value and what registering it would cost. It also scans landmarks and sculptures, which count towards 100%."],
+  ["WhatUp","Texts with contacts and between Jason and Lucia. A message with a location drops a pin on your map."],
+  ["BuckMe","Your bank: checking, Family Savings, savings goals and an ATM finder. Opens in Buck Me! (Ch 1)."],
+  ["RydeMe","Ride-hailing: see the fare first, and pay more to skip the ride. Opens after Buck Me! (Ch 1)."],
+  ["Scooter Bros","Brings your registered car to you for a fee. Opens after Moses' first job (Ch 2).",{ch:2}],
+  ["Vice City Real Estate","Buy extra garages. Opens in Chapter 2 after Moses' jobs.",{ch:2}],
+  ["Fitness","Tracks sleep, tiredness, hunger, weight and Focus: check it before a long session.",{u:"One app list mentions hunger and weight here."}],
+  ["Contacts","There's no keypad: contacts save themselves as you meet people, and services are called from here."],
+  ["Reminders","Unread texts, missed calls, news and posts in one list. Check it when you're stuck."],
+  ["The rest","Snapmatic (read, follow and like; you can't post), Camera and Gallery, News, Weather (two days and sunset times), On Demand (podcasts and shows) and Settings (wallpaper, ringtone, and plugins such as the cop scanner and key cloner as the story adds them)."]]],
  ["Partner",[
   ["Partner menu","Hold D-pad Right: call them over, let them drive you to your waypoint, go quiet, sell the bag.",{n:1}],
   ["Switch between Jason and Lucia","Hold D-pad Right and press R1 / RB. Triangle / Y meets up with your partner.",{n:1,ch:2}],
