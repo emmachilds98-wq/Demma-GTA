@@ -98,6 +98,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 21:45 UTC: story lane batches 1–18 (Expand story and mission coverage)
+- `M` tips/objectives for all of Ch 1 and gaps in Ch 2–5; 3 new `WALK` (Scarlet, Defeat Satan, Cellerica Van = Andy's Read the Label, now Ch 3) and Yasmani's Bank Jobs part; 14 new `CHOICES` (10 two-source); 8 `WAITS`; 5 `START`; `ENDS[4]` losses; Who's who +18 people and Andy fix. Sources and lineage in SWEEP-SEEN "Ch 1 story-mission tips" batches 1–18; clashes (Hey Arnold $10,000, Donnie's fence) in CONFLICTS.
+- check_accuracy 0 at Ch 1/2/5, smoke 0, regress 237/237 at 420. Live through 34c4f43 (deploy green 21:40). Next: unread choices pages (roonby), side-chain second sources, any new Ch 4–5 walkthroughs.
+
 ### 7 Dec 2026, 21:45 UTC: faster deploys (review lane)
 - `pages.yml` checks job caches `~/.cache/ms-playwright` keyed on the installed Playwright version (a run had spent 11 min installing Chromium); system libraries still install each run. Reminder to every lane: one push per finished batch (§3a step 3).
 
