@@ -194,3 +194,10 @@ Sources: keengamer strip clubs and dance prices, egamers.io strip club guide (ci
 - **Added** `a26` Strip clubs: Nine1Nine (Ch 1, Gone Fishing) and Jack of Hearts (Ch 3, Welcome to Vice City), dance prices, how to ask for a dance; new ACT group "Clubs and nightlife"; `ACT_REG` VC. Prices differ between guides: shown with "check the on-screen price".
 - **Already in**: The Vault nightclub (radio `rd23`, `e16`), races (`rc` layer, `a11`–`a15`), drone races (`a16`), boats and jet skis (no activity row needed).
 - **Still open**: nightclub entry (gamesfuze "all nightclub locations and how to enter (locked)") not read; tennis courts exist but aren't playable (gmtreks).
+
+## Thin Ch 2 encounters, batch 3 (7 Dec 2026, 08:45 UTC, resume thread)
+Rows `r35 r38 r39 r62 r77 r129`. Sources: thegameswiki random events (GTABase lineage, same as gtaforever: one source with the rows' origin), giga.de "38 verrückte Welt-Events" (separate, German), gamertagmythras (none of the six).
+- `r39` now **two-source** (giga: SWAT raid on a Kelly County garage that only makes cat litter, cash box $546; thegameswiki: Kitty Litter house, Ambrosia and Port Gellhorn, $600+): steps and reward rewritten, `r` flag dropped.
+- `r38`, `r35`, `r129`: steps added from thegameswiki, still one source (`r` kept). `r129` reward: Moreland 850 in the bikers' truck (one guide).
+- `r62`, `r77`: nothing new. Possible overlap to check in game: `r77` (ATV, jump the concession building, $500) and `r5` (car, jump the store roof, $500).
+- Leads, giga only: "Verhör durch Final Chapter" (two bikers torturing a prisoner at a North Kelly County airfield; free him and he names a gang operation): maybe `r129` or `r133`; "Brückenspringer" (bridge jumpers between the Starlet Motel and Kyle's farm steal your car if you jump; chase them on quads). Not added until a second source.

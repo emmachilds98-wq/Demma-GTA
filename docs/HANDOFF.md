@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 09:00 UTC: thin Ch 2 encounters, batch 3 (this thread)
+- `r39` Kitty Litter garage raid now two-source (giga.de + thegameswiki), `r` flag dropped; steps added to `r35`, `r38`, `r129` (still one source). Two giga-only leads logged (Final Chapter interrogation, bridge jumpers). Detail in SWEEP-SEEN "Thin Ch 2 encounters, batch 3".
+- check_accuracy 0 at Ch 2, smoke 0 (data text only).
+- Next for content: thin Ch 1 encounters (`r22 r59 r73–r76 r107`), then Ch 3 thin rows; 420 px pin-sheet regress check needs a sturdier wait (flakes about 1 run in 6).
+
 ### 7 Dec 2026, 08:30 UTC: Ch 3 activities, batch 2 (this thread)
 - New activity `a26` Strip clubs (Nine1Nine Ch 1, Jack of Hearts Ch 3, dance prices; keengamer + egamers) in a new ACT group "Clubs and nightlife"; inventory saved (2,090 items). Details and leftovers in SWEEP-SEEN "Ch 3 activities, batch 2".
 - check_accuracy 0 at Ch 2 (Ch 1 still 2, unchanged from before), smoke 0, regress 214/214 at 360/420/1280 (the 420 px pin-sheet check flaked once more and passed on re-run: it still needs a sturdier wait); 420 px look at `a26`, no console errors.
