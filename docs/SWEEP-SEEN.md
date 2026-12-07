@@ -227,3 +227,9 @@ Single-source Ch 3 rows (`r48 r49 r50 r51 r67 r97 r104 r105 r112 r113 r121 r122 
 ## Walkthroughs `sq0-0` and `sq3-6`, batch 8 (7 Dec 2026, 14:20 UTC, continue thread)
 - `sq0-0` The Final Flush: KeenGamer and VGC agree step by step (WAiNK scan, TRUTH, code 00-00-02, Frank's Waffles at night, van to the Gloriana Key sewage plant, Defuse, Lie, panel lights, red button, step into the chamber). New: poster spots at the Watson Bay campground and Nine1Nine (KeenGamer, VGC names Watson Bay too); the stamina boost goes only to the character who finishes it (VGC).
 - `sq3-6` By Invitation Only: GTA Boom step by step (second trigger route: offence in Capri, then surrender; hide the first guard; spare the last officer). Same facts as the SIDE row's earlier sources.
+
+## Nightclubs, batch 9 (7 Dec 2026, 14:50 UTC, continue thread)
+Sources: gamesfuze "all nightclub locations and how to enter (locked)", dtgre "nightclub door locked", Beebom nightclub locations (7 Dec).
+- **Matched, already in**: Nine1Nine, The Vault, Jack of Hearts, Delights (`a26`, `a8`, `rd23`, `e16`), Afternoon Delight safe 2008, Effluvia is a restaurant (not a club).
+- **Changed** `a26`: locked-door help (gamesfuze and dtgre agree: Jack of Hearts shut until Welcome to Vice City; wanted level or a disturbance blocks entry for a while; use the main doors). Boobie Time padlock fix (restart the game): one player via dtgre, marked as such.
+- **Rejected**: VYB (story only, not open in free roam).

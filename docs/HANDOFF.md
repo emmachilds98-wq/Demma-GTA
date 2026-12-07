@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 14:55 UTC: nightclub entry, batch 9 (continue thread)
+- Three nightclub guides diffed: every club already in; `a26` gains what to do when a club door is locked (two guides) and a one-player Boobie Time padlock fix. Detail in SWEEP-SEEN batch 9.
+- check_accuracy 0 at Ch 2 (Ch 1 still the known 2), smoke 0 (data text only).
+- Next for content: Ch 1 story-mission tips (spoiler-light), `sq0-3` Scarlet card, Ch 2 thin rows `r62 r77` if a new source appears.
+
 ### 7 Dec 2026, 14:25 UTC: walkthroughs Dr. Merle and Capri Cops, batch 8 (continue thread)
 - `WALK` gains `sq0-0` The Final Flush (two guides; poster spots, code, night meeting, plant steps, reward goes to the finishing character) and `sq3-6` By Invitation Only (GTA Boom plus the earlier sources). Detail in SWEEP-SEEN batch 8.
 - check_accuracy 0 at Ch 2 (Ch 1 still the known 2), smoke 0, regress 231/231 at 360/420/1280.
