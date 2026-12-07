@@ -80,6 +80,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 7 Dec 2026, 13:10 UTC: thin Ch 3 encounters, batch 6 (continue thread)
+- `r67`, `r121`, `r105` now two-source (giga.de, thegameswiki, game8 comment), `r` dropped, steps and rewards sharpened; `r48` steps and reward filled in (one lineage). Two leads logged. Detail in SWEEP-SEEN "Thin Ch 3 encounters, batch 6".
+- check_accuracy 0 at Ch 2, smoke 0 (data text only).
+- Next: walkthroughs `sq3-1`, `sq3-3`, `sq0-0`.
+
 ### 7 Dec 2026, 12:45 UTC: Japanese random-event lists, batch 5 (continue thread)
 - No unmerged work: the remote branches ahead of `main` all predate the history rewrite (no merge base) and their content is on `main`.
 - game8.jp (26) and gamewith.jp (6) diffed against `ENC`: new `r135` Overturned car with a bag of goods (two sources, Ch 1); `r54` plane crash or burning boat now two-source with steps and reward, `r` dropped. Three game8-only leads logged. Detail in SWEEP-SEEN "Japanese random-event lists, batch 5"; inventory saved (2,091 items).
