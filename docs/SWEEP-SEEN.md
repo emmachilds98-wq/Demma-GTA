@@ -242,3 +242,7 @@ Sources: gamesfuze "all nightclub locations and how to enter (locked)", dtgre "n
 Rows `r49 r50 r51 r97 r104 r112 r113 r122 r124 r125 r127` searched by name and scene (three web searches) and against timesaver.gg and mapmaster.io random events (7 Dec). mapmaster uses Open GTA 6 Map's event names ("Undercover Cop Torture", "ATM Scam", "Junkie Robbing the Store"), so it is the same GTABase lineage: never a second source. timesaver lists none of them. No rows changed; `r` flags kept.
 - **Leads, mapmaster only** (not added; one lineage): "Vice City Synth Demo" (synth in the second-floor studio of the western Capri villa plays the Vice City theme), "Vice City Tribute Gone Wrong" (a gnome in Tommy-style briefs on top of the AC unit on the Starlet Motel roof), "Crosstown Motel Mugger" (motel courtyard, east Crosstown; loot him to get your money back).
 - Stop rule for these rows: the English guide pool is exhausted; only a new lineage (another language's list, a video) can lift them.
+
+## Ch 1 story-mission tips, story lane batch 1 (7 Dec, 21:00 UTC)
+- Sources: Beebom Chapter 1 walkthrough (stored copy 7 Dec) and finalboss.io Chapter 1 walkthrough (stored copy 6 Dec); separate lineages. 30 `M[1]` rows gain a short tip, the 14 name-only rows an objective, and rewards where a guide gives one. Facts only one of the two gives are marked "(one guide)".
+- Clash noted, not logged as a conflict: finalboss calls the Gear Up shop "Ammu-Nation", Beebom names Chuck's Tackle & Shot (our `n2`); the row says the gun shop near home (Chuck's).
