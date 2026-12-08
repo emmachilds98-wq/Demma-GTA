@@ -45,7 +45,7 @@
 ## 4. What's next (best first)
 The ranked plan is `docs/REVIEW-4.md` §4, the data gaps its §5. Each lane's exact next step is the last Progress line in its `docs/lanes/*.md`. In short:
 - **Pictures lane**: the Chapter 2 batch on Emma's PC (Pearl House menu, salon menus past the starters, Ch 2 clothes shops), then `tools/video-stills/batches/batch43-plan.json` (cars). Gaps: `docs/COVERAGE.md`; leads: `docs/PICTURE-QUEUE.md`.
-- **App lane**: map Focus chip (only if Emma says yes; her answer is on the REVIEW-4 card), short answers first in search, Right / Not right on dashed pins and one-source cards, Collect folded by group, one page per thing with "Good to know", map filter walk, "Near: map centre" chip, merge the two "Guns" search groups, faster regress (widths in parallel, pin-sheet flake).
+- **App lane** (Opus for UI changes; threads rotate, read `docs/lanes/usability.md` last Progress line): *Done 8 Dec*: map Focus chip, short search answers, Right / Not right on layer spots (+ nudge at 5), Collect folds, Good to know on finds/shops/salons/looks (data lane fills `GOOD`), pin strength and Peek chips, `tools/regress-all.js`. *Next, in order*: merge the two "Guns" search groups; map filter walk; one full page for finds/shops/looks (cars and guns have one); 100% page from her ticks; desktop two-pane. The "Near here" chip already exists (map middle); nothing more to do there. Checks: `node tools/regress-all.js` once before go-live (if the pin-sheet check fails at 420/1280, rerun that width alone).
 - **Data lane** (one theme per batch): looks batch 2 (hair, tattoos, clothes: price, shop, character, picture link; exact salon and shop pins); car facts (sell value, tracker, seats, drive; 19 one-guide prices); pins toward exact (131 dashed, 97 unlinked `rl` leads, `ev`/`sf` second sources); Ch 1 short mission rows and side-job requirement checks; thin encounters against the community lists, two sources each; Ch 1 wording (`check_accuracy --ch 1`).
 - **Waiting on Emma**: scene-only encounters with no reward (don't add yet); the REVIEW-4 Focus chip question.
 - The full lane-by-lane list as it stood on 7 Dec is in `docs/archive/HISTORY.md` ("Archived from HANDOFF on 8 Dec 2026").
@@ -63,6 +63,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 8 Dec 2026, 05:40 UTC: app lane batch 5, crowded pins (Emma 04:27)
+- Map chips **Pins: Full / Faded / Faint** (fades and shrinks pins, layer dots and clusters; `st.pinOp`, display only) and **Peek** (hold to hide every pin, quick tap to latch off/on; `peekOn`). Place labels and the base map stay. §4 App lane bullet updated for the next team.
+- check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.
 
 ### 8 Dec 2026, 05:00 UTC: app lane batch 4, Good to know for shops, salons and looks
 - Wired the box on the shop pin sheet, salon/shop sheet and look sheet. **Data lane: fill `GOOD` in `data/shops.js`** (schema comment above it): `GOOD[key] = {who, when, buy, keep, miss, tip}`, every field optional, one short UK-English sentence, no HTML; key = branch id (`n1`, `s12`), the shop/salon name exactly as listed, or a look id (`lkJc-...`). Single-source facts end "(one source)".
