@@ -327,3 +327,8 @@ Read: Red Bull daily routine guide, Neon Lights Media gym guide (full gym price 
 Now confirmed (u dropped or narrowed): Free food at home, Hunger, How a gym session counts (only the punchbag 90 left), Partner workouts, Auto-drive speed, Busted "Your car" (batch 9).
 Added: Health coming back (white line, heart colours), Zombix wears off (u), Don't over-train (u), Auto-drive won't start?, Towing (u); Gym cost now a price range; Boat trailers rewritten.
 Still one source: eat buttons, melee in the boot, landing gear, aim-help names, more helpers list, station finder, most gun-shop rows, Hot Together reward, start an outing.
+
+## Story lane batch 25 (8 Dec 2026, paused at Emma's request)
+- YouTube `KkLudDvU1jQ` (Jaac, Ch 3 missables), transcript: Halifax call-back and Ch 3 limit (Dubious Provenance), extra charges slow the heist police (Hidden Charges), Lorena's two $5,000 payments have no marker. Weapon, encounter and money items left for other lanes.
+- YouTube `vvLeO1JnwN4` (Hazard, Ch 4 missables): second source for Bad Driver! needing the bus getaway; Shayna's boyfriend choice (Free Call); Making Gainz injection clash logged in CONFLICTS.
+- YouTube `zd2dON2zcQs` (Hazard, Ch 3): read, not yet applied. Notes: refusing Halifax's first offer loses the Crowex watch; fences' hidden relationship perks. Next: `jV02vGr-BII`, `kYoBb3z9ngk`, `BWUjs-FxGIU`.
