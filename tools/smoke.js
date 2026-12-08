@@ -61,7 +61,8 @@ const srv = http.createServer((q, r) => {
 
   // home screen (top bar brand button)
   where = "home screen";
-  await p.click("#brandBtn"); await settle(); if (!(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden))) fails.push("[home] the brand button didn't go to Now");
+  await p.click("#brandBtn"); await settle(); if (!(await p.evaluate(() => !document.querySelector("#sideNav").hidden && document.querySelectorAll("#sideNav [data-sn]").length > 20))) fails.push("[home] the logo didn't open the menu");
+  await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await settle(); if (!(await p.evaluate(() => location.hash === "#now" && document.querySelector("#sideNav").hidden && document.querySelector("#welcome").hidden))) fails.push("[home] the menu's Now didn't go to Now");
   await p.evaluate(() => document.querySelector("#nowHB").click()); await settle(); /* HOME-PLAN A: setup is the "Where you are" sheet, from the chapter title */
   const wOpen = await p.evaluate(() => { const w = document.querySelector("#welcome"); return w && !w.hidden && w.innerText.trim().length > 20; });
   if (!wOpen) fails.push("[home screen] didn't open");

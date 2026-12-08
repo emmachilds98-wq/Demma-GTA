@@ -91,7 +91,9 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => /Vice City portal route · Ch 3/.test(document.querySelector('#mapFS [data-mf="ly:vp"]').textContent)), "layers: portal chip says Ch 3");
     bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = await p.evaluate(() => Object.keys(LAYERS).length - 1);
     t(bd.n === nl && await p.evaluate(n => +document.body.dataset.lyn === n, nv), "layers: others off, portal shows every stop, badge counts the ones off", `${bd.n}, ${nv}`);
-    await mf("close"); await p.evaluate(() => document.querySelectorAll(".lyd")[1].click()); await wait(200);
+    await mf("close"); await p.evaluate(() => document.querySelector(".lyd.lyr").click()); await wait(200);
+    await p.evaluate(() => document.querySelector("#pinSheet [data-lyall]").click()); await wait(700); await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(150);
+    await p.evaluate(() => [...document.querySelectorAll(".lyd:not(.lyr)")].find(e => e.closest(".leaflet-marker-icon").title === LAYERS.vp.pts[1][3]).click()); await wait(200);
     t(await p.evaluate(() => /portal route/i.test(document.querySelector("#pinSheet").innerText) && !!document.querySelector("[data-lytick]")), "layers: tapping stop 2 opens its card");
     await p.evaluate(() => document.querySelector("[data-lytick]").click()); await wait(150);
     t((await state()).route && (await state()).route.vp.includes(1), "layers: Stop done is saved in route, not done");
@@ -340,19 +342,52 @@ const srv = http.createServer((q, r) => {
     t(iv.every(g => g.d.every((x, i) => !i || x >= g.d[i - 1])), "under the map: nearest first in each group");
     const big = iv.find(g => g.more); if (big) { await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelector("[data-ivm]").click(), big.h); await wait(300);
       t(await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelectorAll(".ivr").length > 5, big.h), "under the map: Show more opens the group"); } }
-  // pin strength Auto (8 Dec 2026): the default fades pins where they crowd the view and not where they are sparse; tapping cycles Full, Faded, Faint, Auto; display only
+  // pin strength Auto (Emma, 8 Dec 2026: "pins actually faded unless chosen to view"): Faint by default, full once she searches or narrows the view; tapping cycles Full, Faded, Faint, Auto; display only
   { await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
     const chip = () => p.evaluate(() => { const b = document.querySelector('[data-mf="pop"]'); return { t: b && b.textContent.trim(), pop: document.querySelector("#lmap").dataset.pop, s: JSON.parse(localStorage.getItem("leonida-guide")).pinOp }; });
     const before = JSON.stringify((await state()).done); let c = await chip();
-    t(c.t === "Pins: Auto" && c.s === undefined, "pin strength: Auto by default", JSON.stringify(c));
-    for (let i = 0; i < 3; i++) { await p.evaluate(() => document.querySelector(".leaflet-control-zoom-out").click()); await wait(450); }
-    t((await chip()).pop === "1", "pin strength Auto: zoomed out over a crowded map, pins are faded", JSON.stringify(await chip()));
-    for (let i = 0; i < 14; i++) { await p.evaluate(() => document.querySelector(".leaflet-control-zoom-in").click()); await wait(350); }
-    await p.evaluate(() => document.querySelector(".leaflet-control-zoom-in").click()); await wait(700);
-    t((await chip()).pop === "0", "pin strength Auto: zoomed right in, pins are at full strength", JSON.stringify(await chip()));
+    t(c.t === "Pins: Auto" && c.s === undefined && c.pop === "2", "pin strength: Auto by default, pins faint", JSON.stringify(c));
+    await p.fill("#mapQ", "Ammu-Nation"); await wait(500);
+    t((await chip()).pop === "0", "pin strength Auto: a map search shows pins at full strength", JSON.stringify(await chip()));
+    await p.fill("#mapQ", ""); await wait(500);
+    t((await chip()).pop === "2", "pin strength Auto: clearing the search fades them again", JSON.stringify(await chip()));
     const seq = []; for (let i = 0; i < 4; i++) { await p.evaluate(() => document.querySelector('[data-mf="pop"]').click()); await wait(200); c = await chip(); seq.push(c.t.replace("Pins: ", "") + "/" + c.pop + "/" + c.s); }
-    t(seq.join(" ") === "Full/0/0 Faded/1/1 Faint/2/2 Auto/0/undefined", "pin strength: taps cycle Full, Faded, Faint, Auto", seq.join(" "));
+    t(seq.join(" ") === "Full/0/0 Faded/1/1 Faint/2/2 Auto/2/undefined", "pin strength: taps cycle Full, Faded, Faint, Auto", seq.join(" "));
     t(JSON.stringify((await state()).done) === before, "pin strength: ticks untouched"); }
+  // Emma 8 Dec 2026: a multi-step route shows one pin until opened; walkthrough steps with a spot have a Map button that opens it on the map
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
+    const rk = await p.evaluate(() => Object.keys(LAYERS).find(k => LAYERS[k].order && LAYERS[k].pts.length > 2));
+    if (rk) { await p.evaluate(k => { const e = document.createElement("button"); e.dataset.mlyp = k + ":0"; document.body.appendChild(e); e.click(); e.remove(); }, rk); await wait(1300);
+      const one = await p.evaluate(() => ({ r: document.querySelectorAll("#lmap .lyd.lyr").length, b: !!document.querySelector("#pinSheet [data-lyall]") }));
+      t(one.r >= 1 && one.b, "route: one pin for the whole route, with Show all stops on its sheet", JSON.stringify(one));
+      await p.evaluate(() => document.querySelector("#pinSheet [data-lyall]").click()); await wait(900);
+      const all = await p.evaluate(k => ({ n: [...document.querySelectorAll("#lmap .lyd:not(.lyr)")].filter(e => /^\d+$|✓/.test(e.textContent.trim())).length, want: LAYERS[k].pts.length }), rk);
+      t(all.n >= all.want - 2, "route: Show all stops draws every stop", JSON.stringify(all));
+      await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); }
+    const wm = await p.evaluate(() => { const w = Object.keys(WALKM).find(k => WALKM[k].ch <= 2 && (WALKM[k].parts || []).some(q => (q[3] || []).some(x => Array.isArray(x) && Array.isArray(x[1])))); return w; });
+    t(!!wm, "walkthrough: at least one step carries a map spot");
+    if (wm) { const before = JSON.stringify((await state()).done); await p.evaluate(() => { location.hash = "missions"; }); await wait(900);
+      const ok = await p.evaluate(() => { const b = document.querySelector(".view.on .wmap[data-wpt]"); if (!b) return false; b.click(); return true; }); await wait(1300);
+      const r = await p.evaluate(() => ({ h: location.hash, hi: document.querySelectorAll("#lmap .mhi").length }));
+      t(ok && r.h === "#map" && r.hi === 1, "walkthrough: a step's Map button opens the map with that spot highlighted", JSON.stringify(r));
+      t(JSON.stringify((await state()).done) === before, "walkthrough Map button: ticks untouched"); } }
+  // Emma 8 Dec 2026 picks (ideas 2-5) and the refresh button: night map, #p= share links, one progress page for every set, ranked tables; all display only
+  { const st0 = JSON.stringify((await state()).done);
+    await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
+    await p.evaluate(() => document.querySelector('[data-mf="night"]').click()); await wait(400);
+    t(await p.evaluate(() => document.querySelector("#lmap").classList.contains("night") && JSON.parse(localStorage.getItem("leonida-guide")).mapNight === 1), "night map: on and remembered");
+    await p.evaluate(() => document.querySelector('[data-mf="night"]').click()); await wait(400);
+    t(await p.evaluate(() => !document.querySelector("#lmap").classList.contains("night")), "night map: back to day");
+    await p.evaluate(() => { location.hash = "p=g:5"; }); await wait(1300);
+    t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && !!document.querySelector("#pinSheet [data-shp]")), "share link #p=g:5 opens that place on the map, with Share");
+    await p.evaluate(() => { location.hash = "collect/hunt"; }); await wait(900);
+    const hu = await p.evaluate(() => ({ tot: !!document.querySelector(".hutot"), bars: document.querySelectorAll(".hul .hubar").length, sets: document.querySelectorAll(".hul [data-huk]").length }));
+    t(hu.tot && hu.bars === hu.sets && hu.sets > 5, "progress page: a total and a bar for every set", JSON.stringify(hu));
+    await p.evaluate(() => { location.hash = "collect/vdb/top"; }); await wait(900); await p.evaluate(() => { const b = document.querySelector("[data-dbtab]"); if (b && !b.classList.contains("on")) b.click(); }); await wait(500);
+    const rk = await p.evaluate(() => { const v = [...document.querySelectorAll(".rkt .rkr b")].map(b => +b.textContent); return { n: v.length, sorted: v.every((x, i) => !i || x <= v[i - 1]) }; });
+    t(rk.n > 20 && rk.sorted, "ranked table: fastest cars, best first", JSON.stringify(rk));
+    await p.evaluate(() => document.querySelector("[data-dbtab]").click()); await wait(300);
+    t(!!(await p.evaluate(() => document.querySelector("#rfBtn"))) && JSON.stringify((await state()).done) === st0, "refresh button present; nothing here changed ticks"); }
   // REVIEW-3 #1, batch 3: place, shop and mission names in card text open that place or mission
   { await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
     const nl = await p.evaluate(() => { const c = [...document.querySelectorAll('#v-collect .it[data-mid="s1"]')].find(x => x.offsetParent); if (!c) return null; if (!c.classList.contains("open")) c.querySelector(".tg").click();
@@ -374,7 +409,15 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => location.hash.startsWith("#ch") || location.hash === "#missions"), "Now: the Missions tile opens Missions"); }
   // HOME-PLAN A and B: Now is the one home (Areas row), the brand goes to Now, the chapter title opens the three-step "Where you are" sheet
   { await p.evaluate(() => { location.hash = "map"; }); await wait(300); await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(400);
-    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "brand button goes to Now, which has the Areas row");
+    const sn = await p.evaluate(() => ({ open: !document.querySelector("#sideNav").hidden, areas: document.querySelectorAll("#sideNav .sng").length, items: document.querySelectorAll("#sideNav [data-sn]").length }));
+    t(sn.open && sn.areas === 6 && sn.items > 30, "logo opens the side menu: six areas, each with its sections", JSON.stringify(sn));
+    const stB = JSON.stringify(await state()); await p.evaluate(() => document.querySelector('#sideNav [data-sn="codes"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#codes" && document.querySelector("#sideNav").hidden), "side menu: a section opens and the menu closes");
+    await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="missions"][data-snch="3"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#missions" && (document.querySelector("#chbar .on") || {}).textContent === "3"), "side menu: Chapter 3 browses Missions at Chapter 3");
+    t(JSON.parse(stB).ch === (await state()).ch && JSON.stringify(JSON.parse(stB).done) === JSON.stringify((await state()).done), "side menu: saved chapter and ticks untouched");
+    await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "side menu: Now goes home, which has the Areas row");
     await p.evaluate(() => document.querySelector("#nowHB").click()); await wait(300);
     t(await p.evaluate(() => { const w = document.querySelector("#welcome"); return !w.hidden && w.querySelectorAll(".wn").length === 3 && !w.querySelector("[data-warea]") && !/Chapter 3\s*Vice City/.test(w.innerText); }), "chapter title opens Where you are: three steps, no areas, later chapter titles hidden");
     await p.evaluate(() => document.querySelector("#welcome [data-wclose]").click()); await wait(200);

@@ -37,6 +37,13 @@ const hook = `window.__acc = () => ({
     return {n, names:ix.m.size, miss:[...miss].sort()}; })(),
   /* map place and layer names are open-world labels (shown from Ch 1): text matching them isn't a later item's name (7 Dec 2026) */
   openNames: [...GPL.map(g => g[0]), ...TOWNS.map(t => t[0]), ...Object.values(typeof LAYERS === "undefined" ? {} : LAYERS).flatMap(l => [l.name, ...(l.ch > 1 ? [] : (l.pts || []).map(q => q[3]))])],
+  /* walkthrough map links (8 Dec 2026): every startAt and step spot must resolve to coordinates, a GPL place name or an item with a map pin */
+  wrefs: (() => { const ids = new Set(mapAll("all").map(i => i.id)), gp = new Set(GPL.map(g => g[0])), bad = [];
+    const ok = a => Array.isArray(a) ? (typeof a[0] === "number" && typeof a[1] === "number") || (typeof a[0] === "string" && (gp.has(a[0]) || ids.has(a[0]))) : typeof a === "string" && (gp.has(a) || ids.has(a));
+    [typeof WALK === "undefined" ? {} : WALK, typeof WALKM === "undefined" ? {} : WALKM].forEach(W => Object.keys(W).forEach(k => { const w = W[k];
+      if (w.startAt && !ok(w.startAt)) bad.push(k + " startAt " + JSON.stringify(w.startAt));
+      (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
+    return bad; })(),
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
@@ -159,6 +166,7 @@ const srv = http.createServer((q, r) => {
     if ((await prog()) !== before) out.push(`browse: picking other chapters changed saved progress: ${before} -> ${await prog()}`);
     if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
     if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
+  if (d.wrefs && d.wrefs.length) out.push(`walkthrough map links that point at nothing (${d.wrefs.length}): ${d.wrefs.slice(0, 12).join("; ")}`);
   if (d.names) out.push(`names (info): ${d.names.n} mentions of ${d.names.names} place, shop and mission names link in card text` + (d.names.miss.length ? `; shop-like names with no match (${d.names.miss.length}): ${d.names.miss.join("; ")}` : ""));
   errors.forEach(e => out.push("console error: " + e));
   // site size (REVIEW-2 #14): GitHub Pages sites are limited to 1 GB; warn past 800 MB so pictures can move out before it bites
