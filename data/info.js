@@ -623,3 +623,19 @@ const TROPHIES = [
  ["t42","A Long Road","Gold","Reach 100% completion.",1]
 ];
 
+/* Story trophies are secret in game; shown only when the player opts in to spoilers (st.spo === 1). Source: gta6bible.com list, gta6-wiki.org (facts only, unconfirmed). Chapter = chapter of the mission. */
+const STROPHIES = [
+ ["s1","Just Like Paradise","Bronze","Complete Gone Fishing.",1],
+ ["s2","Paradise Lost","Bronze","Complete Chapter 1.",1],
+ ["s3","T**s Ass Drug Money","Bronze","Complete Chapter 2.",2],
+ ["s4","Trust","Bronze","Complete Breakfast Run.",2],
+ ["s5","Vice City, Baby!","Bronze","Complete Chapter 3.",3],
+ ["s6","Break the Bank","Bronze","Complete The Cartel Heist.",3],
+ ["s7","Top Of The World, Ma","Bronze","Complete Chapter 4.",4],
+ ["s8","Family Matters","Bronze","Complete Child's Play.",4],
+ ["s9","DWNFALL","Bronze","Complete Headliners.",4],
+ ["s10","Hi-Jacked","Bronze","Complete VCIA Takedown.",4],
+ ["s11","Snow Storm","Bronze","Complete Operation Savage Glory.",5],
+ ["s12","You Gotta Know When to Get Off","Gold","Complete the final mission.",5],
+ ["s13","Vice Got a Price!","Platinum","Earn every other trophy: you're a Leonida Legend.",1]
+];
