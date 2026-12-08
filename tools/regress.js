@@ -120,6 +120,12 @@ const srv = http.createServer((q, r) => {
   for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
   { let r = await srch("where do I buy a grill"); t(r.n > 0 && /Showing results for grill/.test(r.txt), "search: intent words are dropped and the note says so", r.n);
     r = await srch("how do i get the shark knife?"); t(/Shark Knife/i.test(r.txt), "search: how-do-I question finds the item");
+    /* review 7 Dec 2026: page names offer the page first; button labels don't count as matches; place words put places first */
+    r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
+    r = await srch("how to make money"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="money"]')), "search: how to make money offers the Money page");
+    r = await srch("dont"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="avoid"]')), "search: dont (no apostrophe) offers the Don't page");
+    r = await srch("photos"); t(r.n < 120, "search: photos doesn't match every card's Photos link", r.n);
+    r = await srch("atm"); t(await p.evaluate(() => { const g = [...document.querySelectorAll("#resList .grp")].map(x => x.textContent.trim()); return g[0] === "Places"; }), "search: a place word (atm) lists places first");
     if (await p.evaluate(() => typeof LAYERS !== "undefined")) {
       r = await srch("safe codes"); t(/Map layers/.test(r.txt) && /Safe and door codes/.test(r.txt) && /Map layer · Ch \d/.test(r.txt), "search: a map layer is found by name with its chapter");
       r = await srch("meditation"); const dn1 = JSON.stringify((await state()).done);

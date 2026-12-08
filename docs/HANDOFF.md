@@ -38,7 +38,7 @@ Emma (22:54): review the whole app, start any further work we can add, keep rese
 | **Deepen item details: grills, clothes, customs** | `data/looks.js`, `data/shops.js` style rows (STY/MODS), Your look rows in `data/finds.js` | For grills, clothes, hairstyles, tattoos, car customs: what it looks like, where it's sold or found, price, which character, and a photo (by request to the images lane) or a source link; add missing items. Second source per ACCURACY (Game8 + GTA 6 Fits etc.; facts only). Progress: `docs/lanes/looks.md` |
 | **Merger** ("Continue unfinished work from last team") | `docs/HANDOFF.md`, `docs/NEXT-SESSION-PROMPT.md`, merges to `main`, go-live | Review and merge each lane PR, run the checks, go live, write the Log entry |
 
-**Routine for every lane**: `git fetch origin main && git merge origin/main` before each batch; edit only your files (ask the merger for anything else); checks (`node tools/check_accuracy.js` 0 at Ch 2, plus `--ch 1`/`--ch 5` if labels change; `node tools/smoke.js`; `node tools/regress.js --width 360|420|1280` if `index.html`, `sw.js`, map or search change); push to your own `claude/...` branch and open or update one draft PR; **add a line to your `docs/lanes/<lane>.md` Progress with every push** (what changed, checks, next step), so a new thread can resume from it. Push at least every 30 minutes so nothing is lost. The merger merges, goes live and logs here.
+**Routine for every lane**: `git fetch origin main && git merge origin/main` before each batch; edit only your files (ask the merger for anything else); checks (`node tools/check_accuracy.js` 0 at Ch 2, plus `--ch 1`/`--ch 5` if labels change; `node tools/smoke.js`; `node tools/regress.js --width 360|420|1280` if `index.html`, `sw.js`, map or search change); push to your own `claude/...` branch and open or update one draft PR; **add a line to your `docs/lanes/<lane>.md` Progress with every push** (what changed, checks, next step), so a new thread can resume from it. Push after every finished step (Emma, 23:03: usage at 50%, everything on GitHub before 95%). The merger merges, goes live and logs here.
 
 **If usage runs out**: a new thread reads this section, its lane file, and the open PRs, then carries on from the lane file's last "next step".
 
@@ -97,7 +97,8 @@ Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-li
 5. A second source for `cd` cards, `sv` cars, `mt`, `hp`, `yl`, `ub` layers; the 42 dashed rings in `docs/PIN-CHECKS.md`; Car Meets (6) and Towable ATMs (121) layers.
 6. Ch 1 wording (`check_accuracy --ch 1`, 4 left): Cheats "Repair Vehicle" unlock names two Ch 2 venues; Crime gang-ops tip names a Ch 2 motel; Meteorites layer labelled Ch 1 against the Ch 2 Meteorite secret `e35`. Add a chapter note or reword.
 7. Open conflicts (§6) as on-screen evidence turns up, incl. lane 3's batch 39 notes on `n4`, `n12` and the 30 Ammu-Nation count; data clash `v14`; map tile clean-up (`mt/6` old icons on 14 tiles).
-8. Not assigned yet: car catalogue second sources (~110 "(one guide)" prices) and Car stats filters; Your look extras; special-weapon stat clashes; Chapters 4–5 content sweep (part of item 1).
+8. **Content lane, Emma 7 Dec 23:02**: more safe and door codes (check new code round-ups against `CODES` and `GOPS`, two sources each) and mission info wherever players need it (steps, requirements, missables), starting with short `M` tips in Emma's chapter. Expand research and additions broadly.
+9. Not assigned yet: car catalogue second sources (~110 "(one guide)" prices) and Car stats filters; Your look extras; special-weapon stat clashes; Chapters 4–5 content sweep (part of item 1).
 
 **Lane 3 (pictures)**: Ch 1–2 first: shop fronts and interiors (Pearl House `hs17`, Bargain World `ks67`), special weapons and guns with no picture, collectible containers, entrances, safe doors, mission-start landmarks, then cars; clothes and special hairstyles with their shop/salon (Emma wants pictures plus exact places for those). Salon menus past the starter looks still have no CC BY source. Next capture names `ccgta43` / `batch40`. Method: `docs/VIDEO-STILLS.md` and HISTORY "0. Next team" (timestamped playthroughs, storyboard before capture, plans under ~150 frames, back frames up to `/mnt/project-files/stills/` at once).
 
@@ -114,6 +115,14 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+
+### 7 Dec 2026, 23:20 UTC: PRs 55, 57 and 59 merged (merger)
+- Content PR 55 (`mx1xl3`): 7 codes, ~25 Ch 2–4 mission tips, Abe's fee rows fixed, mechanics rows second-sourced. Usability PR 57 (`y4sc2v`): Pages group in search ("codes", "backup"…), search ignores button text, place words put places first, wider desktop map; 3 still-title fixes. Map PR 59 (`u72lq0`): Open GTA 6 Map synced (303 find spots, 55 flamingos `hp`→`cf`), 65 layer spots exact via the Field Guide, 127 `rl` leads (30 linked).
+- check_accuracy 0 at Ch 1/2/5, smoke 0 (6,598 pins), regress 242/242 at 420 on the merged result.
+
+### 7 Dec 2026, 23:10 UTC: PR 54 merged (merger)
+- Content lane `mx1xl3` 6da53cd: car registration batch 15 (5 second sources, Mer-Can Blast clash), Ch 3–4 video tips (Dubious Provenance, Clonin' Keys, Credit Check, Gold Blammer step, 2 TIPS), new `p9` Thompson Court Garage (Ch 4), `g54` route two-source, `v19` pre-order garage is Shore Court (CONFLICTS). check_accuracy 0 at Ch 1/2/5 (2,092 items), smoke 0.
+- Emma (23:03): about 50% usage used; every lane now pushes after each finished step, and everything must be on GitHub before 95%.
 
 ### 7 Dec 2026, 23:05 UTC: wave 5 plan written down (merger)
 - Five lane threads plus merger (§3b); per-lane progress files in `docs/lanes/`. Open: PR 54 (content lane).
