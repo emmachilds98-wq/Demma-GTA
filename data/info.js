@@ -206,6 +206,15 @@ const TIPS = [
   ["Focus trail hard to see?","Settings, Display, Focus Trail Colorblind Mode boosts the trail colours.",{u:"One guide."}],
   ["Are you hidden?","Your player arrow on the map changes colour when you're hidden or when the police know where you are. Ladders, unlocked doors, woods and bushes (in the country) all hide you.",{u:"One guide."}],
   ["Fire in bursts","Sustained fire loses accuracy; hip fire trades accuracy for movement. Suppressing fire slows enemies without hitting them.",{u:"One guide."}]]],
+ /* Focus in detail and profile extras (8 Dec 2026, mechanics lane): GTABase Focus and Criminal Profile guides. One source unless noted. */
+ ["Focus in detail",[
+  ["Searching is free","Only Combat Focus drains the purple bar. Click L3 and R3 out of a fight to scout, spot valuables in a robbery and hear which way an odd noise is coming from, as often as you like.",{u:"One guide."}],
+  ["Look closer","While Focus is on, hold L2 / LT and press R3 / RS to inspect your surroundings more closely.",{h:1,u:"One guide."}],
+  ["Red and yellow on a target","In a fight, red areas are lethal and yellow are non-lethal (arms and legs): a yellow hit puts them down without a kill. On vehicles it marks the engine block, fuel tank and tyres.",{u:"One guide; the colours match the hit markers other guides describe."}],
+  ["Where are the police?","Officers no longer show on the minimap like in older games. Focus is how you check where they are when you're wanted.",{u:"One guide."}],
+  ["Refill faster","The bar refills fully by itself. Coffee, tea and similar drinks speed it up, sleeping at a safehouse restores it, and so does freshening up at a safehouse shower or sink, or a restroom or shop.",{u:"One guide."}],
+  ["Buffed bar","Food and drinks can stretch the bar for a while: it lasts until you're wasted or start a new session. Adrenaline is the strongest boost, filling Focus and slowing how fast it drains.",{u:"One guide."}],
+  ["Make it bigger for good","Shooting ranges, golf putting, pool and fishing all raise the size of the bar permanently.",{u:"One guide; GTA BOOM also lists the range, minigolf, pool and fishing."}]]],
  ["Fishing",[
   ["Get a rod","Free from the start: there's one at the dock behind Jason's house in Key Lento, and more by docks and boats. Hold L1 / LB, go to Equipment and pick the rod. You start with small freshwater and small saltwater lures."],
   ["Cast and catch",["Hold L2 / LT to hold the rod out.","Hold R2 / RT and let go to cast: the longer you hold, the further it goes.","Reel in slowly with the right stick until something bites, then press R2 / RT to hook it.","Push the left stick against the way the fish pulls to tire it, and reel with the right stick when it rests. Pull too hard and the line snaps.","Circle / B resets a cast, or cuts the line once a fish is on."],{n:1}],
@@ -341,6 +350,7 @@ const TIPS = [
   ["The warning sign","When the Psycho icon starts to crack you're at the edge: one more spree and it locks at Irredeemable. Stop and reload a manual save."],
   ["Together counts","When Jason and Lucia are together, one's actions can move the other's profile too."],
   ["Focus rewards","Professional and Hardened: non-lethal takedowns and careful play fill Focus. Violent and Psycho: headshots fill it instead."],
+  ["Threats and self-defence are free","Holding up a clerk and fighting back against someone who attacks you don't count against your profile. Killing cops, hurting fleeing civilians and killing pets and other defenceless animals do.",{u:"One guide."}],
   ["Small good deeds","Pet dogs and cats (hold L2 / LT on them, then Triangle / Y), feed Jason's snake Dolores, and bin empty cans and cups (R2 / RT at a bin).",{u:"One guide says each of these nudges the profile towards Professional; another says petting only builds Focus."}],
   ["For the best ending","Keep both profiles clean: aim for Professional by the credits. Irredeemable rules the best ending out.",{u:"One guide says Hardened is still enough for a good ending."}],
   ["Save before risky jobs","Make a manual save before a robbery or a spare-or-kill choice. Reloading puts the profile back as it was. The Actions Speak Louder trophy wants 500 profile actions, so a clean run gets it on the way."]]],
