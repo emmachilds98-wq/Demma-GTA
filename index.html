@@ -1845,6 +1845,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <p class="lead">Saved on this device.</p>
       <div id="lookBox"></div>
       <div class="row"><button class="btn ghost" id="lookReset">Back to default look</button></div>
+      <div class="row"><span>Spoilers (story trophies, later-chapter pins)</span><button class="btn ghost" id="spoTog" type="button">Off</button></div>
       <div class="row"><span>Ultimate Edition items</span><button class="btn ghost" id="ueTog" type="button">On</button></div>
       <details class="find" id="myph" open><summary>Your photos</summary>
         <p>Add your own screenshots to any item, secret, place or shop with its <b>Add photo</b> button. They're saved only in this browser on this device and never uploaded, so add them on the phone you use the guide on.</p>
@@ -2068,6 +2069,9 @@ migrate(st);
 if (RAW && Object.keys(st.done).length) { const l = snaps()[0]; if (!l || Date.now() - l.at > 20 * 3600e3) snap("daily copy", RAW); }
 /* Ultimate Edition items show by default; "No" on the home screen or in More → Look hides them (st.noUE, applied on load) */
 if (st.noUE) { for (let i = COL.length - 1; i >= 0; i--) if (COL[i][7]) COL.splice(i, 1); }
+/* Spoiler choice (st.spo: 1 show, 0 hide, unset = hide as before). Gates only the 13 secret story trophies and, once answered "No", turns the map's Hide spoilers on. */
+if (st.spo === 1 && typeof STROPHIES !== "undefined") TROPHIES.push(...STROPHIES);
+const setSpo = (on, noReload) => { if (!!on === (st.spo === 1) && st.spo !== undefined) return; st.spo = on ? 1 : 0; if (st.mapf) st.mapf.nsp = on ? 0 : 1; save(); if (!noReload) location.reload(); };
 const setUE = on => { if (!on === !!st.noUE) return; st.noUE = !on; save(); location.reload(); };
 const save = () => { const v = JSON.stringify(st); try { localStorage.setItem("leonida-guide", v); } catch (e) {
   try { localStorage.removeItem(SNAPK); localStorage.setItem("leonida-guide", v); } catch (e2) { try { toast("This phone's storage is full: your last change wasn't saved. Make a backup code."); } catch (e3) {} } } };
@@ -3092,7 +3096,7 @@ const hsh = t => { let h = 2166136261; for (const ch of t) { h ^= ch.charCodeAt(
 const pinPos = (id, r) => { if (MANUAL[id]) return MANUAL[id]; const P = MAPR[r]; if (!P) return null; const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); let h = hsh(id); for (let k = 0; k < 40; k++) { const x = x0 + 20 + (h % 1000) / 1000 * (x1 - x0 - 40); h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; const y = y0 + 20 + (h % 1000) / 1000 * (y1 - y0 - 40); h = Math.imul(h ^ (h >>> 11), 2246822519) >>> 0; if (r === "KY" || inPoly(x, y, P)) return [Math.round(x), Math.round(y)]; } return [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)]; };
 /* moved to data/map.js: ACT_REG, COL_REG */
 const MTYPES = [["sec","Secrets","#8d73ff"],["enc","Encounters","#ff7a7d"],["act","Activities","#14a6a0"],["col","Special items","#e8a200"],["gar","Garages","#9a6b3f"],["shop","Guns & fences","#3d6fd6"],["car","Mods & Pay 'n' Spray","#5d6475"],["style","Clothes, hair & tattoos","#c2409f"],["gop","Gang operations","#c4541a"]];
-let mapF = {sec:1, enc:1, act:1, col:1, gar:1, shop:1, car:1, style:1, gop:1}, mapMS = false, mapATM = true, mapL = {}, mapMine = false, mapZ = 1, mapHideDone = false, mapNoSp = false, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false, mapFocus = false, mapFocusC = null, mapOff = false, mapK = {}, mapJ = "", mapWant = false, wantSet = new Set();
+let mapF = {sec:1, enc:1, act:1, col:1, gar:1, shop:1, car:1, style:1, gop:1}, mapMS = false, mapATM = true, mapL = {}, mapMine = false, mapZ = 1, mapHideDone = false, mapNoSp = st.spo === 0, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false, mapFocus = false, mapFocusC = null, mapOff = false, mapK = {}, mapJ = "", mapWant = false, wantSet = new Set();
 const MF_DEF = {sec:1, enc:1, act:1, col:1, gar:1, shop:1, car:1, style:1, gop:1};
 const MGL = {plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
   pistol:'<path d="M2 6h16.5l.8-1H22v4.5h-3.2L17.6 12H13l-.8 2.2h-2.4L8.5 20H4.2l1.6-6.4L4.6 12H2z"/>',
@@ -4242,6 +4246,7 @@ const areaCards = () => { const rc = wRegs(), base = (MBASE[st.ch] || [])[3], re
 const areasNow = () => { const el = $("#areasNow"); if (el) el.innerHTML = `<div class="gh"><i class="dot t"></i><b>Areas</b><span class="note">open and not done</span></div><div class="wareas">${areaCards()}</div>`; };
 document.addEventListener("click", e => { const b = e.target.closest("#areasNow [data-warea]"); if (!b) return; const r = b.dataset.warea; mapReg = r; mfSave(); go("map", true);
   setTimeout(() => { if (!LM) return; const j = JUMPS.find(x => x[0] === r); if (j) LM.setView(g2ll(j[2], j[3]), j[4] + 0.5); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); renderMap(); }, 150); });
+let wSpoChg = 0;
 const wDraw = () => {
   const el = $("#welcome"), pad = st.pad || "ps", mains = ALL.filter(m => m.t === "m"), first = !!st.wNeed;
   const chs = [[0, "Just starting", "Nothing played yet"]].concat([1,2,3,4,5].map(k => [k, "Chapter " + k, k <= (first ? 1 : st.ch || 1) ? CHN[k] : ""])); /* HOME-PLAN #11: a later chapter's title stays hidden until she reaches it */
@@ -4254,6 +4259,7 @@ const wDraw = () => {
   <h3>Your chapter</h3><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
   ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
   <h2><span class="wn">2</span>Your game</h2><div class="wue"><b>Ultimate Edition?</b><button type="button" data-wue="1" class="${st.noUE ? "" : "on"}">Yes</button><button type="button" data-wue="0" class="${st.noUE ? "on" : ""}">No</button></div>
+  <div class="wue"><b>Show spoilers?</b><button type="button" data-wspo="1" class="${st.spo === 1 ? "on" : ""}">Yes</button><button type="button" data-wspo="0" class="${st.spo === 1 ? "" : "on"}">No</button></div><p class="note">Story trophies like chapter and mission-ending ones, and map pins from later chapters. Everything else stays visible. Change it any time in More → Look.</p>
   <div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
   <h2 id="wStyle"><span class="wn">3</span>How do you want to play? <small>optional</small></h2><p class="lead">Highlights the matching choice. Nothing is hidden.</p><div class="wgrid wps3">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="${st.style === k ? "on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}<small>${PSTYLE[k][1]}</small></button>`).join("")}</div>${st.style === "e" ? `<p class="wps">The best ending needs a clean Criminal Profile, so cards still say which options cost it.</p>` : ""}<p class="note">Free roam counts too: Jason and Lucia each have a Criminal Profile. Robberies where nobody gets killed keep it clean; killing civilians and police drags it down.</p>
   ${first || wPick ? `<div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${!wSel ? "Pick where you are" : !first && nx && wSel === nx.id ? "Keep this and show what's next" : "Save and show what's next"}</button></div>` : ""}
@@ -4262,6 +4268,7 @@ const wDraw = () => {
 const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
+{ const sp = $("#spoTog"); if (sp) { sp.textContent = st.spo === 1 ? "On: turn off" : "Off: turn on"; sp.onclick = () => setSpo(st.spo !== 1); } }
 { const u = $("#ueTog"); if (u) { u.textContent = st.noUE ? "Off: turn on" : "On: turn off"; u.onclick = () => setUE(!!st.noUE); } }
 /* one-time tip in iPhone/iPad Safari: add to Home Screen (never shown when already opened from the Home Screen) */
 { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -4271,6 +4278,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidd
 $("#welcome").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.wclose) { wClose(); return; }
+  if (b.dataset.wspo) { setSpo(b.dataset.wspo === "1", true); wSpoChg = 1; wDraw(); return; }
   if (b.dataset.wue) { setUE(b.dataset.wue === "1"); return; }
   if (b.dataset.wscroll) { $("#wWhere").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (b.dataset.wnav) { wClose(); go(b.dataset.wnav, true); return; }
@@ -4286,7 +4294,7 @@ $("#welcome").addEventListener("click", e => {
     const idx = ALL.findIndex(m => m.id === wSel); if (idx < 0) return;
     if (Object.keys(st.done).length) snap("before changing where you are in the story");
     ALL.forEach((m, i) => { if (m.t === "m") { if (i < idx) st.done[m.id] = true; else delete st.done[m.id]; } });
-    st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
+    st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); if (wSpoChg) { location.reload(); return; } wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
   }
 });
 if (st.wNeed) welcome();
