@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 51, vans, trucks, bikes and pickups (pictures lane)
+- 47 vehicles that had none, from Kramer Gaming's named showcase videos (standard licence, credited), cropped to drop the on-screen name labels.
+
 ### 8 Dec 2026: picture batch 50, random encounters (pictures lane)
 - 6 stills from mlane_otta's encounter compilation (onopItQuoJI, standard licence, credited), cropped where needed to drop subtitles and menus. About 110 random encounters still have no picture; most have no clear footage with chapter markers.
 

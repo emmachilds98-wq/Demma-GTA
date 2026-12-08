@@ -7,6 +7,7 @@
 **Plan (wave 5, 7 Dec 2026)**: Picture plan by gap (Ch 1–2 first: shop fronts, special weapons, collectible containers, entrances, then cars, clothes, hairstyles); only allowed licences (Rockstar official, CC BY video stills grabbed in the desktop app, CC BY maps). Capture runs on Emma's PC only; back frames up to `/mnt/project-files/stills/` at once.
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 8 Dec: batch 51 (47 vehicles). Next: SUVs, sedans, muscle, coupes, bicycles, construction and emergency vehicles (look for chaptered showcases by name; ids without pictures from stills.json vs VDB).
 - 8 Dec: batch 50 (6 encounter stills; crop frames in the scratch folder before build_stills to remove subtitles). Next: standout cars, police and service vehicles, other chaptered encounter videos.
 - 8 Dec: batch 49 (16 stills, searched by name from youtube.com/robots.txt with ~2 s between searches). Next: remaining secrets without pictures by name, standout cars, police and service vehicles.
 - 8 Dec: batch 48 (17 encounter and easter egg stills). Next: more times inside zHCPenbcrAM and yTLrrMEe6kQ chapters, standout cars sampled later in each chapter (xvznOZu2ad0, M6g4j8TIFLE), secrets without pictures by name.
