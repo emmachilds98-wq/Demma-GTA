@@ -68,6 +68,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: side menu, refresh, new logo, night map, share links, progress page, ranked tables (app lane)
+Emma asked for a top-bar refresh, a logo picture with no text under it, a side menu from the logo, and ideas 2-5 (not 1 or 6). Logo = inline SVG palm and sunset (also icon-180/192/512.png); `#rfBtn` refetches page and data past every cache and reloads; logo opens `#sideNav` (SNAV: six areas with dropdowns); map Night chip (`st.mapNight`); `#p=<id|l:k:n|g:n>` links open the map on a pin, Share on pin, spot and place sheets; Hunt list overview has a total, bars and a sort (`st.huSort`); Car/Gun stats get a Ranked table (`st.dbTab`). Checks: accuracy 0, smoke 0, regress 265 at 420 and 1280; 360 keeps the older search "safe"/"shop" scrollWidth flag (body clips it).
 ### 8 Dec 2026: faint pins, one pin per route, walkthrough Map buttons (app lane)
 Emma: "pins actually faded unless chosen to view", "not all missions parts appear in the map if its multiple steps", "locations should have hyperlinks to the map area". Pins Auto = Faint until a search, My list, Focus, Deadlines or a view of 3 groups or fewer; ordered routes show one "n/N" pin with Show all stops; WALK/WALKM steps `["text", ref or [x, y(, r)]]` and `startAt` get a Map button (content lane's 90 refs merged), check_accuracy flags refs that resolve to nothing. Known, older: search "safe"/"shop" at 360 reports scrollWidth over the screen (body clips it; not from this batch).
 ### 8 Dec 2026: picture batch 58, Ch 1-2 encounters, tools, bat, flash grenade, headscarf (pictures lane)

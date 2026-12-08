@@ -371,6 +371,23 @@ const srv = http.createServer((q, r) => {
       const r = await p.evaluate(() => ({ h: location.hash, hi: document.querySelectorAll("#lmap .mhi").length }));
       t(ok && r.h === "#map" && r.hi === 1, "walkthrough: a step's Map button opens the map with that spot highlighted", JSON.stringify(r));
       t(JSON.stringify((await state()).done) === before, "walkthrough Map button: ticks untouched"); } }
+  // Emma 8 Dec 2026 picks (ideas 2-5) and the refresh button: night map, #p= share links, one progress page for every set, ranked tables; all display only
+  { const st0 = JSON.stringify((await state()).done);
+    await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
+    await p.evaluate(() => document.querySelector('[data-mf="night"]').click()); await wait(400);
+    t(await p.evaluate(() => document.querySelector("#lmap").classList.contains("night") && JSON.parse(localStorage.getItem("leonida-guide")).mapNight === 1), "night map: on and remembered");
+    await p.evaluate(() => document.querySelector('[data-mf="night"]').click()); await wait(400);
+    t(await p.evaluate(() => !document.querySelector("#lmap").classList.contains("night")), "night map: back to day");
+    await p.evaluate(() => { location.hash = "p=g:5"; }); await wait(1300);
+    t(await p.evaluate(() => location.hash === "#map" && !document.querySelector("#pinSheet").hidden && !!document.querySelector("#pinSheet [data-shp]")), "share link #p=g:5 opens that place on the map, with Share");
+    await p.evaluate(() => { location.hash = "collect/hunt"; }); await wait(900);
+    const hu = await p.evaluate(() => ({ tot: !!document.querySelector(".hutot"), bars: document.querySelectorAll(".hul .hubar").length, sets: document.querySelectorAll(".hul [data-huk]").length }));
+    t(hu.tot && hu.bars === hu.sets && hu.sets > 5, "progress page: a total and a bar for every set", JSON.stringify(hu));
+    await p.evaluate(() => { location.hash = "collect/vdb/top"; }); await wait(900); await p.evaluate(() => { const b = document.querySelector("[data-dbtab]"); if (b && !b.classList.contains("on")) b.click(); }); await wait(500);
+    const rk = await p.evaluate(() => { const v = [...document.querySelectorAll(".rkt .rkr b")].map(b => +b.textContent); return { n: v.length, sorted: v.every((x, i) => !i || x <= v[i - 1]) }; });
+    t(rk.n > 20 && rk.sorted, "ranked table: fastest cars, best first", JSON.stringify(rk));
+    await p.evaluate(() => document.querySelector("[data-dbtab]").click()); await wait(300);
+    t(!!(await p.evaluate(() => document.querySelector("#rfBtn"))) && JSON.stringify((await state()).done) === st0, "refresh button present; nothing here changed ticks"); }
   // REVIEW-3 #1, batch 3: place, shop and mission names in card text open that place or mission
   { await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
     const nl = await p.evaluate(() => { const c = [...document.querySelectorAll('#v-collect .it[data-mid="s1"]')].find(x => x.offsetParent); if (!c) return null; if (!c.classList.contains("open")) c.querySelector(".tg").click();
@@ -392,7 +409,15 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => location.hash.startsWith("#ch") || location.hash === "#missions"), "Now: the Missions tile opens Missions"); }
   // HOME-PLAN A and B: Now is the one home (Areas row), the brand goes to Now, the chapter title opens the three-step "Where you are" sheet
   { await p.evaluate(() => { location.hash = "map"; }); await wait(300); await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(400);
-    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "brand button goes to Now, which has the Areas row");
+    const sn = await p.evaluate(() => ({ open: !document.querySelector("#sideNav").hidden, areas: document.querySelectorAll("#sideNav .sng").length, items: document.querySelectorAll("#sideNav [data-sn]").length }));
+    t(sn.open && sn.areas === 6 && sn.items > 30, "logo opens the side menu: six areas, each with its sections", JSON.stringify(sn));
+    const stB = JSON.stringify(await state()); await p.evaluate(() => document.querySelector('#sideNav [data-sn="codes"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#codes" && document.querySelector("#sideNav").hidden), "side menu: a section opens and the menu closes");
+    await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="missions"][data-snch="3"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#missions" && (document.querySelector("#chbar .on") || {}).textContent === "3"), "side menu: Chapter 3 browses Missions at Chapter 3");
+    t(JSON.parse(stB).ch === (await state()).ch && JSON.stringify(JSON.parse(stB).done) === JSON.stringify((await state()).done), "side menu: saved chapter and ticks untouched");
+    await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await wait(400);
+    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "side menu: Now goes home, which has the Areas row");
     await p.evaluate(() => document.querySelector("#nowHB").click()); await wait(300);
     t(await p.evaluate(() => { const w = document.querySelector("#welcome"); return !w.hidden && w.querySelectorAll(".wn").length === 3 && !w.querySelector("[data-warea]") && !/Chapter 3\s*Vice City/.test(w.innerText); }), "chapter title opens Where you are: three steps, no areas, later chapter titles hidden");
     await p.evaluate(() => document.querySelector("#welcome [data-wclose]").click()); await wait(200);
