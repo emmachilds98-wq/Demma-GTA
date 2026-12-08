@@ -302,3 +302,12 @@ Added to `TIPS`: Fishing +1 row and reeling row confirmed; new group Hunting (5 
 - Batch 16 (same thread): KeenGamer Chapter 1 missables (7 Dec): confirms Don Gone's .38 and Shirley's two favours (rum is Salty Squid Rum); Donnie's fence deadline clash logged in CONFLICTS; meditation already in `c13`. Not read: ofzenandcomputing and rosenberryrooms Ch 1 (both reuse Beebom's text).
 - Batch 17 (same thread): `WAITS` gains 8 "what happens next" notes from facts gathered in batches 1–16 (mailbox payments in Lab Fees and Clean Up After Donnie, Encrypted Hard Drive delay, Cooties call, Dre'Quan's Gift, Call Valentina Back timing (conquestcapped), Scarlet's text, Andy/Cecilia).
 - Batch 18 (same thread): finalboss Ch 2–3 side-job notes against Kyle, Billy, Yago rows and `WALK` sq2-1 Moses: Moses payouts and Vamos code 2727 already match (now two-source); 5 rows gain a line (Spray Chemicals slot, gate trigger, Mud Club outfits and bike rental, Yago's locked hours, Salton Freeway Run).
+
+## Car registration costs, batch 15 (7 Dec 2026, 21:55 UTC, review lane)
+GTA Boss manufacturer pages for Sirius, Nagasaki, Principe, Mer-Can, HVY, Brute, Osprey, Shift-E (read 7 Dec).
+- **Agree, `p` lifted (4)**: d61 Transgressor '67 $21,500, d168 Carbon RS $8,750, d173 Esskey $4,250, d127 Blast $4,650 (25 of 35 now two-source).
+- **Clash** (added to the CONFLICTS row): d132 Wastelander, d150 Boxville, d152 Journey '78: GTA Boss "Can't register".
+- **Still one source**: d171 Fan-E (GTA Boss gives no cost), d20 Cuban Hermes (manufacturer page not found), d38 Kit Car (no price in either).
+
+## Open GTA 6 Map update, batch 16 (7 Dec 2026, 22:00 UTC, review lane)
+`locations.json` at main (read 7 Dec, 8,204 points) against commit b281536 (8,073): 135 new ids, 4 gone, 1 moved, 2 renamed. Converted with X = 32x - 16384, Y = -32y + 16384 (fitted on 3,184 same-name pairs, median 0.01 m). Added dashed (one map) to their layers: sv 34, yl 13, hp 12, wp 10, hu 8, sj 3, mt 2, mb 1, sp 1, fi 1, lw 1, cp 1. Events and easter eggs: 9 linked to existing rows in `re` (Dumpster Lawyer r44, Carjacking Women r112, Choke-Out r45, Dog Camp e19, Follow the Police r47, Bear in a Dumpster r88), 33 new leads in `rl` (e.g. Taser Mishap, Autonomous Car, Sperm Whale dive spot, Gunther Griffin Paper Company, Tenebrae Lux lighthouse, Scam Call Center, Snake in the Trunk, Trunk Thief, Man Pays You to Leave Town). Skipped: 2 duplicates, parking garages, helipad, one clothing shop. The 4 gone and 1 moved ids not yet compared with app points.

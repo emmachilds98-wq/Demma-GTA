@@ -98,6 +98,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 01:15 UTC: PAUSED by Emma (review lane)
+- Emma (00:39): "Pause ... I will continue with you soon." Nothing new starts until she's back.
+- Pushed in this entry: car register costs batch 15 (25 of 35 now two-source; 7 clashes in CONFLICTS) and the Open GTA 6 Map update batch 16 (129 dashed layer points, 33 new `rl` leads; SWEEP-SEEN). check_accuracy 0 at Ch 1/2/5, smoke 0 (6,298 pins), regress 237/237 at 360/420/1280.
+- Left for later (review lane): the story lane's video leads in SWEEP-SEEN "Story lane: YouTube transcripts" (Vice Beach morning dog → BNG Arc Royal watch; Jean outside Hathaway Apartments after 8 p.m. → watch; ghost on the road north of Bret Vogel's place, 1–5 a.m.; Gentrifier wrestling trailer in Hamlet: mask, tattoo magazine, Chico Bones card) as unconfirmed finds; OGM's 4 gone and 1 moved ids; cars d20, d38, d171.
+
 ### 7 Dec 2026, 21:45 UTC: faster deploys (review lane)
 - `pages.yml` checks job caches `~/.cache/ms-playwright` keyed on the installed Playwright version (a run had spent 11 min installing Chromium); system libraries still install each run. Reminder to every lane: one push per finished batch (§3a step 3).
 

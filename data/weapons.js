@@ -721,7 +721,7 @@ const VDB = [
 const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"],["coupe","Coupes"],["sedan","Saloons"],["suv","SUVs"],["offroad","Off-road"],["pickup","Pickups"],["van","Vans"],["classic","Classics"],["bike","Bikes"],["boat","Boats"],["air","Planes and helicopters"],["service","Service and work"]];
 /* Keeping, selling and modding each vehicle: id: [register cost (0 = not published), what Moses pays, tracker (n none, s standard, a advanced),
    mod-shop specialist (VSPEC in shops.js), areas guides often see it in, flags], all from Rock Paper Shotgun's class guides (5 Dec 2026); register costs without the p flag are confirmed by a second guide (SPACE4GAMES or howtovideogame WAiNK scans, gta6resell) or were never single-source.
-   Flags: s = stats from one guide, x = guides differ on its stats (the card shows the ones most agree on), p = price from one guide (21 lifted 7 Dec 2026: GTA Boss manufacturer pages agree)
+   Flags: s = stats from one guide, x = guides differ on its stats (the card shows the ones most agree on), p = price from one guide (25 lifted 7 Dec 2026: GTA Boss manufacturer pages agree)
    (otherwise GTA Master's list agrees), k = some of these are keyless (Key Cloner, Chapter 3), u = Ultimate Edition route (Wyman's jobs). */
 /* Fixed spots where guides found a car that has no find of its own (5 Dec 2026; techwiser and gtabay unless marked). Shown as "Guides found one ...". */
 const VSPOT = {
@@ -814,7 +814,7 @@ const VINFO = {
  d58:[28750,11110,"a","Muscle","Ocean Beach, Key Lento and Salton",""],
  d59:[6250,1870,"n","Muscle","Kelly County",""],
  d60:[7400,0,"n","Muscle","","u"],
- d61:[21500,6060,"n","Muscle","","pu"],
+ d61:[21500,6060,"n","Muscle","","u"],
  d62:[5250,1595,"n","Tuner","Port Gellhorn, Hamlet, Capri, Ambrosia and Sunbelt Highway",""],
  d63:[6000,1760,"s","Tuner","Lummox County, Lake Tallaloko, Southside, Key Lento and La Perle",""],
  d64:[3250,990,"n","Donk","Mariana County, Waxman Island and Watson Bay",""],
@@ -880,7 +880,7 @@ const VINFO = {
  d124:[20000,5450,"s","","Shoeless Keys, Southwind and Key Lento","su"],
  d125:[4750,1430,"n","Off-road","",""],
  d126:[11000,0,"n","Off-road","",""],
- d127:[4650,1430,"n","","","p"],
+ d127:[4650,1430,"n","","",""],
  d128:[4650,1430,"n","Off-road","",""],
  d129:[32150,7150,"s","","","s"],
  d130:[8150,2420,"n","Off-road","",""],
@@ -921,12 +921,12 @@ const VINFO = {
  d165:[300,250,"n","","","p"],
  d166:[900,250,"n","","","s"],
  d167:[7000,2090,"n","Chopper","","s"],
- d168:[8750,2640,"n","Sports bike","","p"],
+ d168:[8750,2640,"n","Sports bike","",""],
  d169:[9400,2805,"n","Dirt bike","","s"],
  d170:[6250,1870,"n","Sports bike","","s"],
  d171:[250,250,"n","","","p"],
  d172:[2400,715,"n","Dirt bike","",""],
- d173:[4250,1265,"n","","","sp"],
+ d173:[4250,1265,"n","","","s"],
  d174:[4450,1320,"n","Sports bike","","s"],
  d175:[5400,1595,"n","Sports bike","","s"],
  d176:[2700,770,"n","Dirt bike","",""],
