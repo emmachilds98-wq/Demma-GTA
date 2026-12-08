@@ -169,3 +169,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 
 ## Overnight Charges rent (open, 8 Dec 2026)
 - One guide: seeing Linda before the Just Moved In shopping keeps the rent at $900, otherwise about $1,080. thedroidguy (citing GTABase and PowerPyx): "rent plus 10%, a total of $900"; VGC puts the rent-or-necklace choice inside Just Moved In, GTABase and PowerPyx in Overnight Charges. Row shows both; settle with an on-screen check.
+
+## Prologue chase and Unwanted Attention WAiNK (open, 8 Dec 2026)
+- Prologue: finalboss says keep moving rather than hiding in the chase; PowerPyx (stored 7 Dec) says escaping is impossible and the game cuts to the counsellor's office on its own. Row now shows both.
+- Unwanted Attention: finalboss says scan the target with WAiNK if you can't tell the cars apart; PowerPyx says WAiNK doesn't identify it (only the 100% checklist) and the target is simply the red sports car hooked to the tow truck. Row shows both; also adds R3 to unhook, the $150 in Brian's backroom, and hat/glasses/outfit to lower recognition (PowerPyx).
