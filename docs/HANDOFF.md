@@ -73,6 +73,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - check_accuracy 0, smoke 0, regress 245/245 at 420 (+2 scenarios; the pin-sheet flake failed once, passed on rerun). 360/1280 not run this batch.
 - Next (app lane): Collect folded by group, one page per thing with Good to know, "Near: map centre" chip, merge the two Guns search groups, faster regress.
 ### 8 Dec 2026, 02:00 UTC: data lane bulk-source pass (new data thread)
+- 02:30: car price clash logged (CONFLICTS); new layers `sr` shooting ranges (15) and `pl` pool tables (36), 6,794 pins, checks 0.
 - Diffed Open GTA 6 Map (8,555 pts), GTA6Help stores, weapons and places.csv against the app: nearly all already in (details in SWEEP-SEEN "Bulk-source pass"). Added the 15 missing spots (`sv` 6, `hp` 2, `rl` 5, `mb`, `ss`, `cp`; dashed). check_accuracy 0, smoke 0 (6,743 pins); regress skipped (data only). Next: gaps one by one: 19 one-guide car prices and car facts, looks batch 2 pins, small shooting-range and pool-table layers.
 
 ### 8 Dec 2026, 01:40 UTC: "use less" rules and lean repo ("Review last 2 days" thread, Emma 01:06–01:08)

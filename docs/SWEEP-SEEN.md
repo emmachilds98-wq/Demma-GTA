@@ -400,3 +400,4 @@ Pulled whole datasets from raw.githubusercontent.com and diffed them against the
 
 ## Car one-guide prices recheck (8 Dec 2026, data lane)
 GTA Boss manufacturer pages for HVY, Brute, Osprey and Reynolds (via WebFetch; stored copies from 5–6 Dec): Wastelander, Boxville and Journey '78 all "can't register", access Locked, tracker none; Reynolds Revival Kit Car 2 seats, no price. No data changed; clash logged in CONFLICTS. Cloud `curl` is refused for gtaboss, gtabase, metaforge and timesaver; WebFetch reads gtaboss. d20, d38, d171 from the paused thread were already settled (d20 $21,650 and d171 $250 via GTABase; d38 has no price anywhere).
+- **8 Dec, shooting ranges and pool tables**: new dashed hobby layers `sr` (15) and `pl` (36) from GTAVIMap via GTA6Help places.csv (one map). check_accuracy 0, smoke 0 (6,794 pins).
