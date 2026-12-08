@@ -340,6 +340,19 @@ const srv = http.createServer((q, r) => {
     t(iv.every(g => g.d.every((x, i) => !i || x >= g.d[i - 1])), "under the map: nearest first in each group");
     const big = iv.find(g => g.more); if (big) { await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelector("[data-ivm]").click(), big.h); await wait(300);
       t(await p.evaluate(h => [...document.querySelectorAll("#ivList .ivg")].find(g => g.querySelector(".ivgh b").textContent === h).querySelectorAll(".ivr").length > 5, big.h), "under the map: Show more opens the group"); } }
+  // pin strength Auto (8 Dec 2026): the default fades pins where they crowd the view and not where they are sparse; tapping cycles Full, Faded, Faint, Auto; display only
+  { await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
+    const chip = () => p.evaluate(() => { const b = document.querySelector('[data-mf="pop"]'); return { t: b && b.textContent.trim(), pop: document.querySelector("#lmap").dataset.pop, s: JSON.parse(localStorage.getItem("leonida-guide")).pinOp }; });
+    const before = JSON.stringify((await state()).done); let c = await chip();
+    t(c.t === "Pins: Auto" && c.s === undefined, "pin strength: Auto by default", JSON.stringify(c));
+    for (let i = 0; i < 3; i++) { await p.evaluate(() => document.querySelector(".leaflet-control-zoom-out").click()); await wait(450); }
+    t((await chip()).pop === "1", "pin strength Auto: zoomed out over a crowded map, pins are faded", JSON.stringify(await chip()));
+    for (let i = 0; i < 14; i++) { await p.evaluate(() => document.querySelector(".leaflet-control-zoom-in").click()); await wait(350); }
+    await p.evaluate(() => document.querySelector(".leaflet-control-zoom-in").click()); await wait(700);
+    t((await chip()).pop === "0", "pin strength Auto: zoomed right in, pins are at full strength", JSON.stringify(await chip()));
+    const seq = []; for (let i = 0; i < 4; i++) { await p.evaluate(() => document.querySelector('[data-mf="pop"]').click()); await wait(200); c = await chip(); seq.push(c.t.replace("Pins: ", "") + "/" + c.pop + "/" + c.s); }
+    t(seq.join(" ") === "Full/0/0 Faded/1/1 Faint/2/2 Auto/0/undefined", "pin strength: taps cycle Full, Faded, Faint, Auto", seq.join(" "));
+    t(JSON.stringify((await state()).done) === before, "pin strength: ticks untouched"); }
   // REVIEW-3 #1, batch 3: place, shop and mission names in card text open that place or mission
   { await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
     const nl = await p.evaluate(() => { const c = [...document.querySelectorAll('#v-collect .it[data-mid="s1"]')].find(x => x.offsetParent); if (!c) return null; if (!c.classList.contains("open")) c.querySelector(".tg").click();
@@ -480,7 +493,7 @@ const srv = http.createServer((q, r) => {
       t(z[2] > 2 ? sm.includes("Ch " + z[2]) : !/Ch \d/.test(sm), `map: layer spot ${z[0]}:${z[1]} is labelled by its own chapter (${z[2]}), not the layer's (${z[3]})`, sm);
       await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
     // GAPS #5: single-source details in card text share one style
-    for (const id of ["e3", "mj1"]) { await p.evaluate(id => { const x = document.createElement("button"); x.dataset.jump = id; document.body.appendChild(x); x.click(); x.remove(); }, id); await wait(900);
+    for (const id of ["e3", "v16"]) { await p.evaluate(id => { const x = document.createElement("button"); x.dataset.jump = id; document.body.appendChild(x); x.click(); x.remove(); }, id); await wait(900);
       t(await p.evaluate(id => !!document.querySelector(`.view.on .it[data-mid="${id}"] .unc.um`), id), `card ${id}: its one-source detail is marked`); }
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     // GAPS #6: the Collectibles list says how many of its rows count towards 100%, with the 100% list a tap away
