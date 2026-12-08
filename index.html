@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b0912">
+<meta name="theme-color" content="#15111f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1547,7 +1547,10 @@ header.top{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
    A solid strip behind the status area; the magnifier lets taps through to the box; no grey tap flash anywhere in the bar */
 /* Emma, 5 Dec 20:34: then it sat too low, with a shade between the status strip and the bar. Now one solid floating bar from the very top:
    it starts under the status area, sits 4 px below it, rounded bottom corners, bigger search and title so it fills the space; same on every page */
-html:not(#z) header.top{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:10px;background:light-dark(#ffffff,#15111f);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;border-radius:0 0 20px 20px;box-shadow:0 1px 0 light-dark(#0000001a,#ffffff14),0 2px 6px light-dark(#00000014,#0000004d)} /* Emma, 6 Dec: the big shade darkened text under the bar; now a hairline and a short soft edge */
+html:not(#z) header.top{padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:10px;background:light-dark(#ffffff,#15111f);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;border-radius:0 0 20px 20px;box-shadow:0 1px 0 light-dark(#0000001a,#ffffff14)} /* Emma, 6 Dec: the big shade darkened text under the bar; 8 Dec ("take the blur off the top of the screen when on iPhone"): hairline only, no soft edge */
+/* 8 Dec 2026: on iPhone the strip under the clock showed page content blurred as it scrolled past; a solid strip the colour of the bar sits there instead, over open pages too */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:light-dark(#ffffff,#15111f);z-index:3500;pointer-events:none}
+:root[data-style=vice] body::before{background:#1a0f35}:root[data-style=classic] body::before{background:var(--bg)}
 html:not(#z) header.top .q input{height:48px;border-radius:24px;font-size:17px;padding-left:44px}
 html:not(#z) header.top .q svg{top:15px;left:16px;width:19px;height:19px}
 html:not(#z) header.top .brand{font-size:26px}
