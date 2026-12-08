@@ -283,7 +283,8 @@ const TIPS = [
   ["Partner menu","Hold D-pad Right: call them over, let them drive you to your waypoint, go quiet, sell the bag.",{n:1}],
   ["Switch between Jason and Lucia","Hold D-pad Right and press R1 / RB. Triangle / Y meets up with your partner.",{n:1,ch:2}],
   ["Take two cars",["Hold D-pad Right and press Cross / A: your partner takes a car.","Get in another car.","Hold D-pad Right again and press Square / X: they follow you. Handy for a second getaway car."],{n:1,h:1}],
-  ["Go quiet","Crouch and your partner goes stealthy too."]]],
+  ["Go quiet","Crouch and your partner goes stealthy too."],
+  ["Share loot bags (Chapter 2 on)",["Partner controls unlock after Coffee Break (Chapter 2).","Each of you carries two bags; with both of you that makes four. Full hands slow you down, so hand some over.","Stand near your partner, hold D-pad Right and pick Hand Over Bag.","At a registered car, wait for the stow animations to finish before driving off: bags only count once they're in the boot.","Only stolen-goods bags can be passed. Weapons, ammo, armour, parachutes and healing items can't.","No partner nearby? Switch character (D-pad Right, then R1 / RB) and carry the rest yourself."],{n:1,h:1}]]],
  ["Relationship",[
   ["Hug and kiss",["Put your weapon away.","Hold L2 / LT on your partner.","Hold Square / X: hold it longer for a longer one. Push the left stick to let go."],{n:1,h:1}],
   ["Hold hands","R2 / RT when prompted."],

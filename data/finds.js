@@ -166,7 +166,7 @@ var MAGS = [
  ["mj4","J","Mutton Chops","Watson Bay: reception office of the Plaza Island Motel.",1],
  ["mj5","J","Green & Red Shards Buzz Cut","Southside, Vice-Dale.",1],
  ["mj6","J","Rainbow Leopard Buzz Cut","Bayside, Vice-Dale.",1],
- ["mj7","J","Hipster Mustache","Southern Tequesta, on the terrace of the hotel next to the police station.",1],
+ ["mj7","J","Hipster Mustache","Eternity Apartments on SW 5th Ave, southern Tequesta (the building next to the police station). Take the elevator to the roof terrace: the magazine is on a sofa or lounger by the pool, near the terrace door. $45 at the salon once you have it.",1],
  ["mj8","J","Light Blonde Wavy Spikes","Southern tip of Catalan Key.",1],
  ["mj9","J","Lumberjack","Balsero, Vice-Dale: on the couch in the white trailer just north of the small blue shack.",1],
  ["mj10","J","Rose Buzz Cut","Balsero, Vice-Dale: table left of the double doors in the small blue shack in the south-west.",1],

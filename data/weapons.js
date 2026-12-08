@@ -787,7 +787,7 @@ const VINFO = {
  d18:[29450,13310,"s","Luxury","Gellhorn International Raceway, Peacock Bay and Capri",""],
  d19:[5400,1595,"n","Tuner","Lummox County and Vice City",""],
  d20:[21650,5850,"s","Hot rod","","s"],
- d21:[0,0,"","","","s"],
+ d21:[0,0,"","","","sq"],
  d22:[9150,2695,"n","Sports bike","",""],
  d24:[6500,1980,"n","Muscle","Mariana County and Rockridge",""],
  d25:[66250,23045,"a","Luxury","",""],
@@ -947,6 +947,8 @@ const VINFO = {
  d181:[10500,3135,"n","Sports bike","",""],
  d182:[6150,1815,"n","Chopper","",""],
  d183:[4650,1300,"n","Dirt bike","",""],
- d184:[3500,950,"n","Dirt bike","",""]
+ d184:[3500,950,"n","Dirt bike","",""],
+ d282:[0,0,"","Luxury","","s"],
+ d283:[0,0,"","","","sq"],
+ d284:[0,0,"","","","sq"]
 };
-
