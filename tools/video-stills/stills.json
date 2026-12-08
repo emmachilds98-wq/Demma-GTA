@@ -1000,6 +1000,13 @@
    "channel": "https://www.youtube.com/@HowtoEverything01",
    "title": "GTA 6 - The MOUNT KALAGA METEORITE Secret",
    "licence_checked": "2026-12-08"
+  },
+  "i7BjBA22zdQ": {
+   "creator": "LaazrGaming",
+   "channel": "https://www.youtube.com/@LaazrGaming",
+   "title": "GTA 6 - All Haircuts & Hairstyles - Lucia + Jason (Every Hair & Beauty Salon Store Location)",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -6408,6 +6415,642 @@
    "video": "g8wX1Oz7KQg",
    "t": 46,
    "caption": "In the crater: sell meteorites to Kenton or at a pawn shop"
+  },
+  {
+   "item": "hs9",
+   "video": "i7BjBA22zdQ",
+   "t": 295,
+   "caption": "Salon Belle: the front, with its sign"
+  },
+  {
+   "item": "hs10",
+   "video": "i7BjBA22zdQ",
+   "t": 475,
+   "caption": "Inside Fabiola's Unisex Salon"
+  },
+  {
+   "item": "hs11",
+   "video": "i7BjBA22zdQ",
+   "t": 595,
+   "caption": "Inside Crosstown Cutz"
+  },
+  {
+   "item": "hs13",
+   "video": "i7BjBA22zdQ",
+   "t": 945,
+   "caption": "Inside Onyx"
+  },
+  {
+   "item": "hs16",
+   "video": "i7BjBA22zdQ",
+   "t": 1065,
+   "caption": "A Better You: the entrance"
+  },
+  {
+   "item": "hs8",
+   "video": "i7BjBA22zdQ",
+   "t": 1150,
+   "caption": "Inside Bellissima"
+  },
+  {
+   "item": "hs6",
+   "video": "i7BjBA22zdQ",
+   "t": 1210,
+   "caption": "Au Courant: the front, with its sign"
+  },
+  {
+   "item": "hs1",
+   "video": "i7BjBA22zdQ",
+   "t": 1675,
+   "caption": "Barnacle: the front"
+  },
+  {
+   "item": "hs17",
+   "video": "i7BjBA22zdQ",
+   "t": 2015,
+   "caption": "Inside Pearl Hair Salon"
+  },
+  {
+   "item": "hs18",
+   "video": "i7BjBA22zdQ",
+   "t": 2017,
+   "caption": "Cpt. Starlings: the barber shop front"
+  },
+  {
+   "item": "hs15",
+   "video": "i7BjBA22zdQ",
+   "t": 2097,
+   "caption": "Gabriel Wexler: the Wexler salon front"
+  },
+  {
+   "item": "lkJc-platinum-twin-line-faux-hawk",
+   "video": "i7BjBA22zdQ",
+   "t": 75,
+   "caption": "Platinum Twin Line Faux Hawk at Salon Pérez ($110)"
+  },
+  {
+   "item": "lkJc-line-design-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 85,
+   "caption": "Line Design Buzz Cut at Salon Pérez ($85)"
+  },
+  {
+   "item": "lkJc-elongated-star-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 86,
+   "caption": "Elongated Star Buzz Cut at Salon Pérez ($95)"
+  },
+  {
+   "item": "lkJc-quad-line-faux-hawk",
+   "video": "i7BjBA22zdQ",
+   "t": 95,
+   "caption": "Quad Line Faux Hawk at Salon Pérez ($115)"
+  },
+  {
+   "item": "lkJc-surgical-line-faux-hawk",
+   "video": "i7BjBA22zdQ",
+   "t": 125,
+   "caption": "Surgical Line Faux Hawk at Salon Pérez ($105)"
+  },
+  {
+   "item": "lkJb-wispy-horseshoe-and-growth",
+   "video": "i7BjBA22zdQ",
+   "t": 145,
+   "caption": "Wispy Horseshoe & Growth at Salon Pérez ($32)"
+  },
+  {
+   "item": "lkLh-curly-pixie-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 185,
+   "caption": "Curly Pixie Cut at Salon Pérez ($68)"
+  },
+  {
+   "item": "lkLh-side-part-curly-bob",
+   "video": "i7BjBA22zdQ",
+   "t": 195,
+   "caption": "Side Part Curly Bob at Salon Pérez ($132)"
+  },
+  {
+   "item": "lkLh-straight-lob",
+   "video": "i7BjBA22zdQ",
+   "t": 205,
+   "caption": "Straight Lob at Salon Pérez ($54)"
+  },
+  {
+   "item": "lkLk-chestnut-brown-l-s-hair-and-beauty",
+   "video": "i7BjBA22zdQ",
+   "t": 255,
+   "caption": "Chestnut Brown at Salon Pérez ($55)"
+  },
+  {
+   "item": "lkLn-french-manicure",
+   "video": "i7BjBA22zdQ",
+   "t": 315,
+   "caption": "French Manicure at Salon Belle ($65)"
+  },
+  {
+   "item": "lkLn-black-gel",
+   "video": "i7BjBA22zdQ",
+   "t": 325,
+   "caption": "Black Gel at Salon Belle ($70)"
+  },
+  {
+   "item": "lkLn-glossy-red-stars",
+   "video": "i7BjBA22zdQ",
+   "t": 335,
+   "caption": "Glossy Red Stars at Salon Belle"
+  },
+  {
+   "item": "lkJh-cornrows-fade",
+   "video": "i7BjBA22zdQ",
+   "t": 355,
+   "caption": "Cornrows Fade at Salon Belle ($80)"
+  },
+  {
+   "item": "lkJh-tied-box-braids",
+   "video": "i7BjBA22zdQ",
+   "t": 365,
+   "caption": "Tied Box Braids at Salon Belle ($84)"
+  },
+  {
+   "item": "lkJh-zigzag-cornrows",
+   "video": "i7BjBA22zdQ",
+   "t": 375,
+   "caption": "Zigzag Cornrows at Salon Belle ($107)"
+  },
+  {
+   "item": "lkLh-90s-beachy-waves",
+   "video": "i7BjBA22zdQ",
+   "t": 395,
+   "caption": "90s Beachy Waves at Salon Belle ($90)"
+  },
+  {
+   "item": "lkLh-long-curly-ponytail",
+   "video": "i7BjBA22zdQ",
+   "t": 405,
+   "caption": "Long Curly Ponytail at Salon Belle ($190)"
+  },
+  {
+   "item": "lkLh-high-top-ponytail-and-baby-hair",
+   "video": "i7BjBA22zdQ",
+   "t": 415,
+   "caption": "High Top Ponytail & Baby Hair at Salon Belle ($134)"
+  },
+  {
+   "item": "lkLm-celestial",
+   "video": "i7BjBA22zdQ",
+   "t": 435,
+   "caption": "Celestial at Salon Belle ($90)"
+  },
+  {
+   "item": "lkJh-induction-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 480,
+   "caption": "Induction Cut at Fabiola's Unisex Salon ($30)"
+  },
+  {
+   "item": "lkJh-braided-cornrows-top-knot",
+   "video": "i7BjBA22zdQ",
+   "t": 485,
+   "caption": "Braided Cornrows Top Knot at Fabiola's Unisex Salon ($74)"
+  },
+  {
+   "item": "lkJh-skinny-box-braids",
+   "video": "i7BjBA22zdQ",
+   "t": 495,
+   "caption": "Skinny Box Braids at Fabiola's Unisex Salon ($84)"
+  },
+  {
+   "item": "lkLh-goddess-box-braids",
+   "video": "i7BjBA22zdQ",
+   "t": 555,
+   "caption": "Goddess Box Braids at Fabiola's Unisex Salon ($210)"
+  },
+  {
+   "item": "lkLh-dutch-braids-and-tied-headband",
+   "video": "i7BjBA22zdQ",
+   "t": 575,
+   "caption": "Dutch Braids & Tied Headband at Fabiola's Unisex Salon"
+  },
+  {
+   "item": "lkJh-skin-fade-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 606,
+   "caption": "Skin Fade Buzz Cut at Crosstown Cutz ($38)"
+  },
+  {
+   "item": "lkJh-undercut-slick-back",
+   "video": "i7BjBA22zdQ",
+   "t": 615,
+   "caption": "Undercut Slick Back at Crosstown Cutz"
+  },
+  {
+   "item": "lkJb-patchy-chevron-and-goatee",
+   "video": "i7BjBA22zdQ",
+   "t": 645,
+   "caption": "Patchy Chevron & Goatee at Crosstown Cutz ($35)"
+  },
+  {
+   "item": "lkLh-dutch-braids",
+   "video": "i7BjBA22zdQ",
+   "t": 675,
+   "caption": "Dutch Braids at Crosstown Cutz ($98)"
+  },
+  {
+   "item": "lkLh-bun-and-forehead-curl",
+   "video": "i7BjBA22zdQ",
+   "t": 685,
+   "caption": "Bun & Forehead Curl at Crosstown Cutz ($165)"
+  },
+  {
+   "item": "lkLk-pastel-peach-blonde",
+   "video": "i7BjBA22zdQ",
+   "t": 695,
+   "caption": "Pastel Peach Blonde at Crosstown Cutz ($75)"
+  },
+  {
+   "item": "lkLk-dusty-pink-and-brown",
+   "video": "i7BjBA22zdQ",
+   "t": 705,
+   "caption": "Dusty Pink & Brown at Crosstown Cutz ($120)"
+  },
+  {
+   "item": "lkJh-shaved-close-mohawk",
+   "video": "i7BjBA22zdQ",
+   "t": 715,
+   "caption": "Shaved Close Mohawk at Clip & Fade ($50)"
+  },
+  {
+   "item": "lkJk-magenta-and-black",
+   "video": "i7BjBA22zdQ",
+   "t": 735,
+   "caption": "Magenta & Black at Clip & Fade ($120)"
+  },
+  {
+   "item": "lkJk-green",
+   "video": "i7BjBA22zdQ",
+   "t": 745,
+   "caption": "Green at Clip & Fade ($120)"
+  },
+  {
+   "item": "lkJc-fluoro-web-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 765,
+   "caption": "Fluoro Web Buzz Cut at Clip & Fade ($195)"
+  },
+  {
+   "item": "lkJc-zebra-stripes-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 775,
+   "caption": "Zebra Stripes Buzz Cut at Clip & Fade ($260)"
+  },
+  {
+   "item": "lkJc-inverted-flames-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 785,
+   "caption": "Inverted Flames Buzz Cut at Clip & Fade ($115)"
+  },
+  {
+   "item": "lkJc-rainbow-sessanta-nove-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 795,
+   "caption": "Rainbow Sessanta Nove Buzz Cut at Clip & Fade ($310)"
+  },
+  {
+   "item": "lkJc-rainbow-kitsch-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 805,
+   "caption": "Rainbow Kitsch Buzz Cut at Clip & Fade ($270)"
+  },
+  {
+   "item": "lkJc-aqua-blue-twinkle-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 825,
+   "caption": "Aqua Blue Twinkle Buzz Cut at Clip & Fade"
+  },
+  {
+   "item": "lkLh-spiky-twin-buns",
+   "video": "i7BjBA22zdQ",
+   "t": 865,
+   "caption": "Spiky Twin Buns at Clip & Fade ($142)"
+  },
+  {
+   "item": "lkLk-intense-red",
+   "video": "i7BjBA22zdQ",
+   "t": 875,
+   "caption": "Intense Red at Clip & Fade ($105)"
+  },
+  {
+   "item": "lkLk-rose-gold-blonde",
+   "video": "i7BjBA22zdQ",
+   "t": 885,
+   "caption": "Rose Gold Blonde at Clip & Fade"
+  },
+  {
+   "item": "lkJh-textured-caesar-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 955,
+   "caption": "Textured Caesar Cut at Onyx ($43)"
+  },
+  {
+   "item": "lkJh-mid-length-wavy-ear-tuck",
+   "video": "i7BjBA22zdQ",
+   "t": 965,
+   "caption": "Mid Length Wavy Ear Tuck at Onyx ($79)"
+  },
+  {
+   "item": "lkLh-wavy-high-ponytail-and-braids",
+   "video": "i7BjBA22zdQ",
+   "t": 1005,
+   "caption": "Wavy High Ponytail & Braids at Onyx"
+  },
+  {
+   "item": "lkLh-bun-and-asymmetrical-side-fringe",
+   "video": "i7BjBA22zdQ",
+   "t": 1015,
+   "caption": "Bun & Asymmetrical Side Fringe at Onyx ($156)"
+  },
+  {
+   "item": "lkJh-short-slick-back-hair-by-clair",
+   "video": "i7BjBA22zdQ",
+   "t": 1085,
+   "caption": "Short Slick Back at A Better You ($105)"
+  },
+  {
+   "item": "lkLh-straight-side-ponytail-and-pin",
+   "video": "i7BjBA22zdQ",
+   "t": 1125,
+   "caption": "Straight Side Ponytail & Pin at A Better You ($77)"
+  },
+  {
+   "item": "lkLh-straight-lob-and-wide-headband",
+   "video": "i7BjBA22zdQ",
+   "t": 1135,
+   "caption": "Straight Lob & Wide Headband at A Better You"
+  },
+  {
+   "item": "lkLh-wavy-pixie-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 1159,
+   "caption": "Wavy Pixie Cut at Bellissima ($62)"
+  },
+  {
+   "item": "lkJh-close-sides-tousled-quiff",
+   "video": "i7BjBA22zdQ",
+   "t": 1225,
+   "caption": "Close Sides Tousled Quiff at Au Courant ($85)"
+  },
+  {
+   "item": "lkLh-straight-side-ponytail-and-clip",
+   "video": "i7BjBA22zdQ",
+   "t": 1275,
+   "caption": "Straight Side Ponytail & Clip at Au Courant ($77)"
+  },
+  {
+   "item": "lkLk-warm-platinum-crosstown-cutz",
+   "video": "i7BjBA22zdQ",
+   "t": 1285,
+   "caption": "Warm Platinum at Au Courant ($77)"
+  },
+  {
+   "item": "lkJh-faux-hawk",
+   "video": "i7BjBA22zdQ",
+   "t": 1295,
+   "caption": "Faux Hawk at Sara's Unisex Salon ($53)"
+  },
+  {
+   "item": "lkJh-beachy-waves-sara-s-unisex-salon",
+   "video": "i7BjBA22zdQ",
+   "t": 1298,
+   "caption": "Beachy Waves at Sara's Unisex Salon ($71)"
+  },
+  {
+   "item": "lkJh-textured-spiky",
+   "video": "i7BjBA22zdQ",
+   "t": 1303,
+   "caption": "Textured Spiky at Sara's Unisex Salon ($60)"
+  },
+  {
+   "item": "lkJh-messy-mullet",
+   "video": "i7BjBA22zdQ",
+   "t": 1315,
+   "caption": "Messy Mullet at Sara's Unisex Salon ($56)"
+  },
+  {
+   "item": "lkJc-blue-snakeskin-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 1325,
+   "caption": "Blue Snakeskin Buzz Cut at Sara's Unisex Salon ($215)"
+  },
+  {
+   "item": "lkJc-blonde-leopard-buzz-cut-sara-s-unisex-salon",
+   "video": "i7BjBA22zdQ",
+   "t": 1335,
+   "caption": "Blonde Leopard Buzz Cut at Sara's Unisex Salon ($185)"
+  },
+  {
+   "item": "lkJb-designer-stubble",
+   "video": "i7BjBA22zdQ",
+   "t": 1365,
+   "caption": "Designer Stubble at Sara's Unisex Salon ($29)"
+  },
+  {
+   "item": "lkLh-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 1385,
+   "caption": "Buzz Cut at Sara's Unisex Salon ($45)"
+  },
+  {
+   "item": "lkLh-shaggy-ear-tuck",
+   "video": "i7BjBA22zdQ",
+   "t": 1395,
+   "caption": "Shaggy Ear Tuck at Sara's Unisex Salon ($60)"
+  },
+  {
+   "item": "lkLh-tousled-lob-and-bangs",
+   "video": "i7BjBA22zdQ",
+   "t": 1405,
+   "caption": "Tousled Lob & Bangs at Sara's Unisex Salon ($70)"
+  },
+  {
+   "item": "lkLh-sleek-braided-cornrows",
+   "video": "i7BjBA22zdQ",
+   "t": 1415,
+   "caption": "Sleek Braided Cornrows at Sara's Unisex Salon ($130)"
+  },
+  {
+   "item": "lkLh-twin-bun-and-tied-headband",
+   "video": "i7BjBA22zdQ",
+   "t": 1425,
+   "caption": "Twin Bun & Tied Headband at Sara's Unisex Salon"
+  },
+  {
+   "item": "lkLk-pink-blonde-ombr",
+   "video": "i7BjBA22zdQ",
+   "t": 1435,
+   "caption": "Pink-Blonde Ombré at Sara's Unisex Salon ($85)"
+  },
+  {
+   "item": "lkLm-soft-taupe",
+   "video": "i7BjBA22zdQ",
+   "t": 1475,
+   "caption": "Soft Taupe at Sara's Unisex Salon ($70)"
+  },
+  {
+   "item": "lkJh-flat-top",
+   "video": "i7BjBA22zdQ",
+   "t": 1505,
+   "caption": "Flat Top at Kurt's Barber Shop ($47)"
+  },
+  {
+   "item": "lkJh-undercut-top-knot",
+   "video": "i7BjBA22zdQ",
+   "t": 1509,
+   "caption": "Undercut Top Knot at Kurt's Barber Shop ($46)"
+  },
+  {
+   "item": "lkJc-black-web-fade-and-mohawk",
+   "video": "i7BjBA22zdQ",
+   "t": 1525,
+   "caption": "Black Web Fade & Mohawk at Kurt's Barber Shop ($82)"
+  },
+  {
+   "item": "lkJc-ear-web-buzz-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 1535,
+   "caption": "Ear Web Buzz Cut at Kurt's Barber Shop ($56)"
+  },
+  {
+   "item": "lkJh-spiky-fringe-flick",
+   "video": "i7BjBA22zdQ",
+   "t": 1606,
+   "caption": "Spiky Fringe Flick at L. S. Hair & Beauty ($45)"
+  },
+  {
+   "item": "lkJh-long-straight-ear-tuck",
+   "video": "i7BjBA22zdQ",
+   "t": 1615,
+   "caption": "Long Straight Ear Tuck at L. S. Hair & Beauty ($56)"
+  },
+  {
+   "item": "lkLh-short-ponytail-and-bangs",
+   "video": "i7BjBA22zdQ",
+   "t": 1655,
+   "caption": "Short Ponytail & Bangs at L. S. Hair & Beauty ($52)"
+  },
+  {
+   "item": "lkLk-brown-ash",
+   "video": "i7BjBA22zdQ",
+   "t": 1665,
+   "caption": "Brown Ash at L. S. Hair & Beauty ($47)"
+  },
+  {
+   "item": "lkJh-textured-bed-head",
+   "video": "i7BjBA22zdQ",
+   "t": 1690,
+   "caption": "Textured Bed Head at Barnacle ($82)"
+  },
+  {
+   "item": "lkJb-yeard",
+   "video": "i7BjBA22zdQ",
+   "t": 1715,
+   "caption": "Yeard at Barnacle ($45)"
+  },
+  {
+   "item": "lkLh-top-knot-and-twist-framing",
+   "video": "i7BjBA22zdQ",
+   "t": 1745,
+   "caption": "Top Knot & Twist Framing at Barnacle ($89)"
+  },
+  {
+   "item": "lkLh-twin-bun-and-headband",
+   "video": "i7BjBA22zdQ",
+   "t": 1755,
+   "caption": "Twin Bun & Headband at Barnacle"
+  },
+  {
+   "item": "lkJh-short-undercut-pompadour",
+   "video": "i7BjBA22zdQ",
+   "t": 1785,
+   "caption": "Short Undercut Pompadour at Hair by Clair ($89)"
+  },
+  {
+   "item": "lkJh-crew-cut-and-light-spikes",
+   "video": "i7BjBA22zdQ",
+   "t": 1795,
+   "caption": "Crew Cut & Light Spikes at Hair by Clair ($100)"
+  },
+  {
+   "item": "lkJh-flowing-off-center-part",
+   "video": "i7BjBA22zdQ",
+   "t": 1805,
+   "caption": "Flowing Off-Center Part at Hair by Clair ($95)"
+  },
+  {
+   "item": "lkJh-skullet",
+   "video": "i7BjBA22zdQ",
+   "t": 1885,
+   "caption": "Skullet at Pearl Hair Salon ($57)"
+  },
+  {
+   "item": "lkJh-flat-top-mullet",
+   "video": "i7BjBA22zdQ",
+   "t": 1895,
+   "caption": "Flat Top Mullet at Pearl Hair Salon ($60)"
+  },
+  {
+   "item": "lkJh-surf-center-part",
+   "video": "i7BjBA22zdQ",
+   "t": 1905,
+   "caption": "Surf Center Part at Pearl Hair Salon ($53)"
+  },
+  {
+   "item": "lkLh-undercut-pixie-cut",
+   "video": "i7BjBA22zdQ",
+   "t": 1975,
+   "caption": "Undercut Pixie Cut at Pearl Hair Salon ($65)"
+  },
+  {
+   "item": "lkLh-messy-ponytail-and-bangs",
+   "video": "i7BjBA22zdQ",
+   "t": 1995,
+   "caption": "Messy Ponytail & Bangs at Pearl Hair Salon ($70)"
+  },
+  {
+   "item": "lkJh-long-wavy-ear-tuck",
+   "video": "i7BjBA22zdQ",
+   "t": 2035,
+   "caption": "Long Wavy Ear Tuck at Cpt. Starlings ($66)"
+  },
+  {
+   "item": "lkJb-door-knocker",
+   "video": "i7BjBA22zdQ",
+   "t": 2045,
+   "caption": "Door Knocker at Cpt. Starlings ($39)"
+  },
+  {
+   "item": "lkLh-long-braided-cornrows",
+   "video": "i7BjBA22zdQ",
+   "t": 2085,
+   "caption": "Long Braided Cornrows at Cpt. Starlings ($130)"
+  },
+  {
+   "item": "lkJh-long-straightened",
+   "video": "i7BjBA22zdQ",
+   "t": 2125,
+   "caption": "Long Straightened at Gabriel Wexler ($83)"
+  },
+  {
+   "item": "lkLh-straight-middle-part-clipped",
+   "video": "i7BjBA22zdQ",
+   "t": 2145,
+   "caption": "Straight Middle Part Clipped at Gabriel Wexler ($68)"
+  },
+  {
+   "item": "lkLk-copper-brown-highlights",
+   "video": "i7BjBA22zdQ",
+   "t": 2155,
+   "caption": "Copper Brown Highlights at Gabriel Wexler ($65)"
   }
  ]
 }

@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 45, hair and salons (pictures lane)
+- 106 stills: 95 hair, colour, beard, nail and makeup looks with salon and price, plus front or inside pictures of 11 salons. All from LaazrGaming, a standard-licence video (Emma allowed any source with credit; `"licence": "youtube"`). Still no picture: salons hs7, hs12, hs14, and looks not shown in the sampled frames.
+- Rejected: EPICTREASURE hair video (screen recording of a database site).
+
 ### 8 Dec 2026, 01:55 UTC: picture batches 43–44 (pictures lane, Emma's PC)
 - 19 CC BY stills: 12 cars and bikes (DPJ, LunarGaming); Bargain World front and two priced items, map cards for ks64, ks6, ks9, the meteorite sell tip (How to Everything). Pearl House and the starter salons already had pictures; the full salon-menu videos found are Standard licence.
 - Next names `ccgta49` / `batch45`. Smoke 0; check_accuracy's only local flag is size from untracked `.scratch*` folders (tracked files ~460 MB). Request for the app lane: `tools/coverage.js` times out at line 38 on `main`, so COVERAGE.md was not refreshed.

@@ -11,7 +11,7 @@ The point of these pictures is to help Emma **find things she hasn't found yet**
 3. **Credit every creator.** Each still carries its creator in the lightbox ("Video still: DPJ (CC BY)"), and every video is listed with a link in More → Look → Credits. `build_stills.py` writes both from `stills.json`, so record every video there.
 4. **Spoiler-light.** Skip frames that show story missions, mission text for later chapters, characters you meet later, or endings. If a frame shows a mission prompt for a later chapter, pick another frame. Attach stills to items that are already chapter-gated (the item's chapter decides when its pictures appear).
 5. **The footage must be the creator's own gameplay.** Some CC-licensed videos are screen recordings of guide websites (PowerPyx, Push Square, Sportskeeda…). The uploader can't license those sites' images, so skip such videos entirely.
-6. **No other sources by this route.** This method is for CC BY videos only. The site rules in `CLAUDE.md` still apply to everything else (GTA Wiki pages are saved by Emma by hand; commercial guide sites are facts-only, paraphrased, no images; no scraping of sites that block tools).
+6. **CC BY first.** (8 Dec 2026, Emma: "Any source is allowed. Credit videos.") A standard-licence video may be used where no CC BY one shows the thing: set `"licence": "youtube"` on its entry in `stills.json`, so the lightbox and Credits say so instead of CC BY. The site rules in `CLAUDE.md` still apply to everything else (GTA Wiki pages are saved by Emma by hand; commercial guide sites are facts-only, paraphrased, no images; no scraping of sites that block tools).
 
 ## How it works
 
