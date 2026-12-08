@@ -68,6 +68,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: planner extras (app lane, not yet pushed)
+- More, Cheats: "Closest to unlocking" (top 3 cheats whose unlock the app counts from challenge ticks). More, Challenges: "Sessions left to 100%" (rough minutes per 100% row in `HC_MIN`, our own guess, scaled by her ticks; 30/60/90/120 min session chips, `st.sesm`). Tips: new "Myths checked" group (8 myths from gta6.house, se7en.ws and GameRant; most marked two or one write-up). Data-lane request: add more myths to that TIPS group as they're found; tune `HC_MIN`. check_accuracy 0, smoke 0.
+
 ### 8 Dec 2026: pictures on jewellery, piercing, grill and radio rows (app lane)
 - Emma (via pictures lane): batch 53 pictures weren't showing. `exRow` and the radio list now show a thumbnail (count if several) that opens the lightbox; `check_accuracy.js` now knows the xjw-/xpc-/xgz- and rd ids. Went live together with batch 53.
 

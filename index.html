@@ -1383,7 +1383,7 @@ img.pcard{object-fit:cover}
 .lkareas button b{font:700 13px Archivo,sans-serif;line-height:1.1;text-align:center}.lkareas button small{font-size:11px;color:var(--muted)}
 .lkareas button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lkareas button.on small{color:inherit;opacity:.8}
 .lksub{margin:-2px 0 6px}
-.lksr.exr .ab,.lksr.exs .ab{grid-column:auto;justify-self:end}.exh{font:700 15px Archivo,sans-serif;margin:14px 0 2px}.exr.got b{color:var(--sea)}.unc{font-style:italic}.unc.um{color:var(--sun);font-size:.92em}.exlink{border:0;background:none;padding:0;color:var(--sea);font:inherit;text-decoration:underline;cursor:pointer}.exsee{color:var(--sea);font-size:13px;display:inline-block;min-height:28px;padding-top:4px}.exlook{color:var(--ink)}.exsees{font-size:13px;margin:6px 0 0}.mmh{margin:10px 0 2px;font-size:14px}.mmr{margin:4px 0}.mmp{display:block;color:var(--sea);font-size:13px}
+.lksr.exr .ab,.lksr.exs .ab{grid-column:auto;justify-self:end}.exh{font:700 15px Archivo,sans-serif;margin:14px 0 2px}.exr.got b{color:var(--sea)}.cnx .cnr,.hcs2 .chips{margin-top:8px}.cnx .cnr small{color:var(--muted)}.cnx .prgbar{margin-top:4px}.unc{font-style:italic}.unc.um{color:var(--sun);font-size:.92em}.exlink{border:0;background:none;padding:0;color:var(--sea);font:inherit;text-decoration:underline;cursor:pointer}.exsee{color:var(--sea);font-size:13px;display:inline-block;min-height:28px;padding-top:4px}.exlook{color:var(--ink)}.exsees{font-size:13px;margin:6px 0 0}.mmh{margin:10px 0 2px;font-size:14px}.mmr{margin:4px 0}.mmp{display:block;color:var(--sea);font-size:13px}
 .lktiles .mtile{min-height:58px}.lkcats button{flex:none;height:40px;padding:0 13px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}.lkcats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lkfb{min-height:42px}.lkfb[aria-expanded=true],.lkfb.act{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .lkfp{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -1822,6 +1822,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <p class="lead">Everything the game counts for 100%, with what you've done so far. Rows the guide already tracks count from your ticks; the rest have a counter.</p>
       <h2>100% checklist <span class="ct" id="hcN"></span></h2>
       <p class="note" style="margin:0 0 6px">Guides say nothing here is permanently missable: free roam continues after the story.</p>
+      <div id="hcSess"></div>
       <div id="hcList"></div>
       <h2 id="chalH">Challenges</h2>
       <p class="note" style="margin:0 0 6px">All open now. 70 count for 100%.</p>
@@ -1832,6 +1833,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <p class="lead"><b>None work until you finish the story</b>, and each needs its own unlock.</p>
       <div class="card chhow"><b>How to enter one</b><p>Bring up the phone (D-pad Up), hold L1 + R1 (LB + RB on Xbox), then press the D-pad code. </p><p><b>Save first:</b> any cheat turns off saving and trophies until you reload.</p></div>
       <div class="card"><div class="ghd"><span><b id="cheatN"></b></span></div></div>
+      <div id="cheatNext"></div>
       <div id="cheatList"></div>
     </div>
     <div class="sub" id="sub-avoid">
@@ -2420,7 +2422,10 @@ const renderRadio = () => { const el = $("#radList"); if (!el) return;
 const renderCheats = () => { const el = $("#cheatList"); if (!el) return; let earned = 0;
   el.innerHTML = Object.keys(CHTN).map(k => { const l = CHEATS.map((c, i) => [c, i]).filter(x => x[0][4] === k); return `<div class="gh"><i class="dot t"></i><b>${CHTN[k]}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(x => cheatRow(x[0], x[1])).join("")}</div>`; }).join("");
   CHEATS.forEach((c, i) => { const s = cheatState(c); if (s.auto ? s.ok : st.done["ct-" + i]) earned++; });
-  $("#cheatN").textContent = earned + " of 61 unlocks earned"; };
+  $("#cheatN").textContent = earned + " of 61 unlocks earned";
+  /* 8 Dec 2026: "Closest to unlocking" ranks the cheats whose unlock the app counts itself (challenge sets); the rest are counted in the game, so they can't be ranked */
+  const nx = CHEATS.map((c, i) => [c, cheatState(c)]).filter(x => x[1].auto && !x[1].ok && x[0][5] !== "s").map(x => { const a = x[0][5], n = a === "all" ? CHAL.reduce((t, g) => t + chalN(g[0]), 0) : chalN(a[0]), need = a === "all" ? 80 : a[1]; return {c:x[0], n:Math.min(n, need), need}; }).sort((a, b) => (a.need - a.n) - (b.need - b.n) || b.n / b.need - a.n / a.need).slice(0, 3);
+  const nel = $("#cheatNext"); if (nel) nel.innerHTML = nx.length ? `<div class="card cnx"><b>Closest to unlocking</b><p class="note">Cheats whose unlock the guide counts from your challenge ticks. Cheats only work after the story, so this is for planning.</p>${nx.map(x => `<div class="cnr"><span><b>${x.c[0]}</b> <small>${x.n} of ${x.need} ${x.c[5] === "all" ? "challenges" : GRPN[x.c[5][0]] + " challenges"} · ${x.need - x.n} to go</small></span><div class="prgbar"><i style="width:${x.n / x.need * 100}%"></i></div></div>`).join("")}<p class="note">The other cheats are counted in the game: check Progress in the phone menu.</p></div>` : ""; };
 
 /* moved to data/missions.js: WAITS */
 const WAIT_LAB = {call:"Then wait for a call", pay:"Paid later", later:"Next part comes later", gate:"Needs money first", timed:"Timed call"};
@@ -2533,7 +2538,16 @@ const hcAuto = i => { const h = HUNDRED[i]; if (!h) return null; const t = h[1];
   if (HC_LY[i] && i !== 3 && i !== 4 && isHu(HC_LY[i])) return {n:huSet(HC_LY[i]).size, lab:"Hunt list", go:"#collect/hunt/" + HC_LY[i]};
   return null; };
 const hcAutoRow = (A, g) => { const goal = g ? g[0] : A.of || A.n, of = A.of || (g ? g[1] : 0); return `<div class="hca"><div class="prgbar"><i style="width:${Math.min(100, goal ? A.n / goal * 100 : 0)}%"></i></div><p class="note">${A.n} of ${goal}${of && of > goal ? ` (${of} in the game)` : ""} from your ticks in ${A.go ? `<a class="lnk" href="${A.go}">${A.lab}</a>` : A.lab}.</p></div>`; };
+/* 8 Dec 2026: "Sessions left to 100%". HC_MIN is a rough planning guess of minutes for each whole row (our own estimate, not from the game or a guide); what's left of a row is scaled by her ticks or counter. Session length is hers to pick. */
+const HC_MIN = [1500,300,390,330,70,210,120,90,60,90,240,120,90,90,240,30,150,240,130,200,60,60,40,100,210,300,300,100,200,100,150];
+const hcLeft = i => { const h = HUNDRED[i], g = hcGoal(h), A = hcAuto(i); if (st.done["hc" + i]) return 0; let n = A ? A.n : (st.hcn || {})[i] || 0, goal = A && A.of && /^Finish/.test(h[1]) ? A.of : g ? g[0] : 1; return Math.max(0, 1 - Math.min(n, goal) / goal); };
+const renderSess = () => { const el = $("#hcSess"); if (!el) return; const sl = st.sesm || 60;
+  const rows = HUNDRED.map((h, i) => [i, hcLeft(i) * HC_MIN[i]]).filter(x => x[1] > 0), tot = rows.reduce((t, x) => t + x[1], 0), ses = Math.ceil(tot / sl);
+  const big = rows.sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => HUNDRED[x[0]][1]);
+  el.innerHTML = `<div class="card hcs2"><b>${tot ? `About ${ses} session${ses === 1 ? "" : "s"} of ${sl} minutes left` : "Everything here is ticked"}</b><p class="note">${tot ? `A rough guess of about ${Math.round(tot / 60)} hours, worked out from what you've ticked below. It's our own planning estimate, not a number from the game, and tasks overlap, so treat it as a ballpark. Biggest chunks left: ${big.map(t => t.replace(/ \(.*$/, "")).join("; ")}.` : "Nothing left to count."}</p><div class="chips" role="group" aria-label="Session length">${[30, 60, 90, 120].map(m => `<button type="button" class="chip${m === sl ? " on" : ""}" data-sesm="${m}" aria-pressed="${m === sl}">${m} min</button>`).join("")}</div></div>`; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-sesm]"); if (b) { st.sesm = +b.dataset.sesm; save(); renderSess(); } });
 const renderChal = () => {
+  renderSess();
   const done = CHAL.reduce((n, g) => n + g[4].filter((c, i) => st.done["cl-" + g[0] + i]).length, 0);
   $("#chN").textContent = done; $("#chBar").style.width = Math.min(100, done / 70 * 100) + "%";
   $("#chalList").innerHTML = CHAL.map(g => { const d = g[4].filter((c, i) => st.done["cl-" + g[0] + i]).length; return `<div class="gh"><i class="dot t"></i><b>${g[1]}</b><span class="ct">${d}/10</span></div><p class="note" style="margin:0 0 6px">5 done: ${g[2]}. All 10: ${g[3]}.</p><div class="gc">${g[4].map((c, i) => chalCard(g, c, i)).join("")}</div>`; }).join("");
