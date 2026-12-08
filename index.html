@@ -50,7 +50,7 @@ button.brand:focus:not(:focus-visible){outline:none}
 .q{flex:1;position:relative}
 .q input{width:100%;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Archivo,sans-serif;padding:0 16px 0 40px}
 .q input:focus{outline:3px solid color-mix(in srgb,var(--sea) 45%,transparent);border-color:var(--sea)}
-.q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted);pointer-events:none}.qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:700 18px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}.qx[hidden]{display:none}.q input{padding-right:42px}.q input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted);pointer-events:none}.qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:700 18px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}.qx[hidden]{display:none}.q input{padding-right:42px}.q input:placeholder-shown{padding-right:12px}.exlink{padding-block:6px;margin-block:-6px}.q input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 header.top,header.top *{-webkit-tap-highlight-color:transparent}
 .prog{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
 .prog b{display:block;color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
@@ -500,10 +500,10 @@ body[data-view=more][data-sub=secrets]{--bg:#062a33;--ink:#f4efe6;--card:#0b3843
 .nlk{display:inline;border:0;padding:0 2px;margin:0;background:color-mix(in srgb,var(--sea) 14%,transparent);border-radius:5px;color:var(--sea);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.nlk::after{content:" ›";text-decoration:none}
 .ivg{margin:0 0 10px}.ivgh{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}.ivgh .ct{color:var(--muted);font-weight:700}.ivgh .ixi{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center}.ivgh .ixi svg{width:15px;height:15px;fill:currentColor}.ivm{min-height:34px;font-weight:800}
 #colTabs .cfsec{border-style:dashed}.crumb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:14px;color:var(--muted)}.crumb .lnk{font-weight:800;min-height:32px}
-body[data-secseen="1"] #secMv{display:none}
+
 .walk h4{margin:12px 0 4px;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.walk h4 .bds{display:inline-flex;gap:6px;margin:0}.walk ol{margin:4px 0 6px;padding-left:22px}.walk li{margin:4px 0}
 .wkm{margin:6px 0}.wkm>summary{cursor:pointer;color:var(--accent,#0a7);padding:4px 0}
-.wpt{border-left:3px solid var(--line);padding-left:10px;margin:8px 0}.wmap{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;min-height:28px;padding:0 9px 0 6px;margin:0 2px;border-radius:14px;border:1.5px solid var(--sea);background:none;color:var(--sea);font:700 12px Archivo,sans-serif;cursor:pointer}.wmap svg{width:14px;height:14px;fill:currentColor}.wun{border-left:3px solid var(--sun);padding-left:8px}.wsrc summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;padding:6px 0}
+.wpt{border-left:3px solid var(--line);padding-left:10px;margin:8px 0}.wmap{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;min-height:32px;padding:0 9px 0 6px;margin:0 2px;border-radius:14px;border:1.5px solid var(--sea);background:none;color:var(--sea);font:700 12px Archivo,sans-serif;cursor:pointer}.wmap svg{width:14px;height:14px;fill:currentColor}.wun{border-left:3px solid var(--sun);padding-left:8px}.wsrc summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;padding:6px 0}
 .gds{margin:6px 0 2px;font-size:14px;color:var(--muted)}.gds .lnk{font-weight:700}.gds i{font-style:normal}
 #pinSheet .ps.nohero>small{display:block;padding-right:44px}#pinSheet .psb.big~.gal:has(>.gth:only-child){display:none}.ab{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;text-decoration:none;cursor:pointer}.ab.pri{background:var(--coral);border-color:var(--coral);color:#fff}
 .dbtop{display:flex;gap:12px;align-items:center;margin:2px 0 8px}.dbtop b{display:block;font-size:16px}.dbtop small{color:var(--muted)}
@@ -1749,7 +1749,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <p class="lead">Pick up, buy or unlock. Tap for where.</p>
     <div class="chips" id="colTabs" aria-label="Show"></div>
     <div class="ctools" id="colTools"><span>Tools</span></div>
-    <p class="note secmv" id="secMv">Secrets moved here from the bottom bar: it's the <button class="lnk" data-go="secrets" type="button">Secrets ›</button> chip above. Your look took its place.</p>
+
     <div id="colList"></div>
   </section>
 
@@ -1886,7 +1886,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       </details>
     </div>
     <div class="sub" id="sub-secrets">
-      <p class="crumb"><button class="lnk" data-v="collect" type="button">‹ Collect</button><span>Secrets are part of Collect now: things to find, like collectibles.</span></p>
+      <p class="crumb"><button class="lnk" data-v="collect" type="button">‹ Collect</button></p>
       
       <h2 style="margin:4px 0 6px">Permanent boosts</h2>
       <div class="tiles t3b" id="boostTiles"></div>
