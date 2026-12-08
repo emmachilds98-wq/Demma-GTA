@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 50, random encounters (pictures lane)
+- 6 stills from mlane_otta's encounter compilation (onopItQuoJI, standard licence, credited), cropped where needed to drop subtitles and menus. About 110 random encounters still have no picture; most have no clear footage with chapter markers.
+
 ### 8 Dec 2026: picture batch 49, encounters and easter eggs (pictures lane)
 - 16 stills on 14 items, one short video per item (standard licence, credited). Skipped: La Llorona, caged puma, pineapple, fortune teller, Scarface room, sewer man, Joel's guitar, Jurassic car, prepper bunker (overlays, facecam, subtitles or not clearly the item); mannequin town had no video.
 
