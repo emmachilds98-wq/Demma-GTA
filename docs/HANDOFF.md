@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 52, more cars and service vehicles (pictures lane)
+- 33 vehicles from Dan The Delight's one-per-vehicle location videos (standard licence, credited).
+
 ### 8 Dec 2026: picture batch 51, vans, trucks, bikes and pickups (pictures lane)
 - 47 vehicles that had none, from Kramer Gaming's named showcase videos (standard licence, credited), cropped to drop the on-screen name labels.
 
