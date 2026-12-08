@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 47, boats, planes and military vehicles (pictures lane)
+- 37 vehicle pictures (Kramer Gaming, TheGentlemen HDR; standard licence, credited). Cheap capture: run the in-page grab loop, then a background `sleep 600` and check; ads play out on their own, no clicking needed.
+
 ### 8 Dec 2026, 07:20 UTC: app lane batch 8, 100% page counts more from her ticks
 - The 100% checklist (More → Challenges, `HUNDRED`) already counted missions, gang operations, challenges, cars, guns, flamingos and hoops; it now also shows "You've ticked N in Hunt list" for dive sets, card sets, WAiNK, underwater, magazines, meditation and stunts (`hcAuto`, via each row's `HC_LY` layer; bank jobs and payday loans share a layer so stay manual). Next: desktop two-pane, then one full page for finds/shops/looks.
 - check_accuracy 0, smoke 0; no regress needed (checklist text only).
