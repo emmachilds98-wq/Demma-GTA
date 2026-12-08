@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 03:00 UTC: app lane batch 2, Collect folds, parallel regress
+- Collect groups are `<details>`: her chapter's group, "Gone after" and "Easiest in" start open, the rest one tap away (state in `st.cgo`, display only; search/jump opens the group). `node tools/regress-all.js` runs 360/420/1280 together (use it instead of three runs).
+- check_accuracy 0, smoke 0, regress 245/245 at 360, 420 and 1280. Next: one page per thing with Good to know (finds, shops, looks), "Near: map centre" chip, merge the two Guns search groups.
+
 ### 8 Dec 2026, 01:55 UTC: picture batches 43–44 (pictures lane, Emma's PC)
 - 19 CC BY stills: 12 cars and bikes (DPJ, LunarGaming); Bargain World front and two priced items, map cards for ks64, ks6, ks9, the meteorite sell tip (How to Everything). Pearl House and the starter salons already had pictures; the full salon-menu videos found are Standard licence.
 - Next names `ccgta49` / `batch45`. Smoke 0; check_accuracy's only local flag is size from untracked `.scratch*` folders (tracked files ~460 MB). Request for the app lane: `tools/coverage.js` times out at line 38 on `main`, so COVERAGE.md was not refreshed.
