@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 08:15 UTC: app lane batch 10, full page for finds and shops
+- Find cards (Collect and search) have "Full page ›" (`ipFind` in `index.html`, same `#itemPg` page as cars and guns): facts, where, Good to know, mission links, set, photos, Right / Not right, and the rest of its chapter group to hop through. Shop rows in search have "Full page" (`ipShop`). Looks and salons already open their own full sheet. Not done: a pin-sheet button for the full page; Collect/Missions two-pane on desktop.
+- check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.
+
 ### 8 Dec 2026, 07:45 UTC: app lane batch 9, desktop two-pane map
 - At 1100 px wide and 640 px tall or more, the Map page is two panes: map on the left, deadline line, area jumps and "In this part of the map" list on the right (CSS only, `#v-map.on` grid). Phones and narrow windows unchanged. Looked at 1400 px: no overflow. Next: one full page for finds/shops/looks (cars and guns have one); Collect/Missions two-pane is not done.
 - check_accuracy 0, smoke 0, regress 245/245 at 1280 (CSS only, so 360/420 skipped).
