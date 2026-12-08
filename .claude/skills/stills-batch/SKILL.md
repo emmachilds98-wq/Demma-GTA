@@ -16,7 +16,7 @@ The full method and its reasons are in `docs/VIDEO-STILLS.md`; the setup and pip
 
 ## 1. Pick targets
 - What Emma asked for first. Otherwise the gaps in section 3 of `docs/HANDOFF.md` and `docs/COVERAGE.md`, Chapter 1–2 items first.
-- Don't redo anything in `docs/TAKEOVER-PLAN.md` §5 or the "Skipped" lines in `docs/HISTORY.md`. Skip videos already in `tools/video-stills/stills.json` `videos` unless sampling new ranges.
+- Don't redo anything in `docs/TAKEOVER-PLAN.md` §5 or the "Skipped" lines in `docs/archive/HISTORY.md`. Skip videos already in `tools/video-stills/stills.json` `videos` unless sampling new ranges.
 
 ## 2. Find videos
 - Run `tools/video-stills/find_cc_videos.js` (edit `QUERIES`) with `javascript_tool` on a youtube.com page in the built-in browser. Keep rows with `cc: true`.

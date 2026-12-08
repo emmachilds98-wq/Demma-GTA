@@ -1,4 +1,4 @@
-/* Offline cache for the guide (REVIEW.md item 2).
+/* Offline cache for the guide (docs/archive/REVIEW.md item 2).
    The page and its data files (data/*.js): network first, so a new version shows as soon as there is signal; the saved copy when offline.
    The data files go with the page, so the page never runs with an older copy of its data.
    Everything else (map, fonts, pictures, tiles): the saved copy at once, refreshed in the background.
