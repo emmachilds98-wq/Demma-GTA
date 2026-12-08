@@ -2110,5 +2110,17 @@
   "how": "landmark",
   "err_m": 10,
   "date": "2026-12-07"
+ },
+ "e43": {
+  "src": "Open GTA 6 Map spot \"Criminals: Mill Station Radar Base\" (3 m) and the GTA VI Field Guide dot \"Criminals: Mill Station Radar Base\" (2 m) agree",
+  "how": "twosrc",
+  "err_m": 3,
+  "date": "2026-12-08"
+ },
+ "e12": {
+  "src": "Open GTA 6 Map safe-code spot \"Red Apple orchard garage\" (0 m) and the GTA VI Field Guide \"Father Scrumpy's Red Apple Orchard, garage keypad\" dot (8 m from the old ring centre) agree: the garage keypad is the barn garage",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-08"
  }
 }
