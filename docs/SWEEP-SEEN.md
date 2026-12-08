@@ -414,3 +414,4 @@ GTA Boss manufacturer pages for HVY, Brute, Osprey and Reynolds (via WebFetch; s
 - **8 Dec, GOOD filled** (data/shops.js, 131 keys): clothes brands by name, gun shops n*, mod shops o*, Pay 'n' Spray ps*, tattoo studios xs*, salons hs*. Built only from facts already in STYD, TATS, SHOPS, MODS and salon rows; Pearl House (hs17) carries the New Look line. Looks (lk ids) and per-branch miss/keep details still to add.
 - 8 Dec: Hit Avery Pawn fence route second-sourced (metaforge, gamesfuze: Dunk's trailer, needs Slam Dunk, Sell Stash Bag from the old car's trunk); Overnight Charges rent clash logged.
 - 8 Dec: Just a Scratch (free Full Engine, any colour, skip mods; wrecked-car reload) and Ocean Beach suite steps second/third-sourced (thedroidguy citing VGC, VGC, GTA Boom). Room-service snack boost still one guide.
+- 8 Dec: Prologue chase and Unwanted Attention rechecked against PowerPyx (stored 7 Dec); two clashes logged in CONFLICTS.
