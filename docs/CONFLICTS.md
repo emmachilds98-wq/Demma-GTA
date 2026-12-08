@@ -162,3 +162,7 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 - gta6.house, GameRant, cutscenewire, gta6land and xboxplay: Jason can buy grills at The Inked Mermaid in Chapter 1. theclick.gg and HowToVideoGame found no Grillz tab there (also none at Freedom Tattoo early on, Layin' Ink, Electric Fang); HowToVideoGame saw Freedom Tattoo gain the tab later in the story.
 - Likely the tab opens with story progress. Shown on Your look → Grills as "may open with the story; if missing, try a Vice City parlour". Settle with an on-screen check at Ch 1.
 - Also: gta6-japan saw every set about 10% off at Inkomplete Tattoo Co. (one source; cause unknown).
+
+## Register prices vs "can't register" (open, 8 Dec 2026)
+- `d132` HVY Wastelander ($21,250), `d150` Brute Boxville ($7,400), `d152` '78 Osprey Journey ($4,250): Rock Paper Shotgun gives a price (wikily.gg agrees on the Wastelander), but GTA Boss's manufacturer pages (HVY, Brute, Osprey; stored copies 5–6 Dec) say "can't register" with access "Locked". The prices stay shown as one guide; read them as what the vehicle sells for if the price is a sale value, until an on-screen check settles it.
+- `d38` Reynolds Revival Kit Car: still no price anywhere (GTA Boss lists it as a one-of-a-kind standout, 2 seats, speed 7.0/10).
