@@ -68,6 +68,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - Every clothes shop that had no picture now has one except the Shoreline Market stalls and a few small ones (chains share one branch's picture, captioned so); plus v18, v44, d169, d217. Standard-licence videos: Grand Theft Guides, vanijelli, Gamer Guru, BreeZe GTA.
 - Banden's encounter video (`lL-xIb7MLdk`) is age-restricted: skipped. Frames kept in `.scratch50/` (more standout cars with stats cards: Lagoon and Nightlight Schafter, Bareback Cypher, Tsunami Zorrusso).
 
+### 8 Dec 2026, 05:00 UTC: app lane batch 4, Good to know for shops, salons and looks
+- Wired the box on the shop pin sheet, salon/shop sheet and look sheet. **Data lane: fill `GOOD` in `data/shops.js`** (schema comment above it): `GOOD[key] = {who, when, buy, keep, miss, tip}`, every field optional, one short UK-English sentence, no HTML; key = branch id (`n1`, `s12`), the shop/salon name exactly as listed, or a look id (`lkJc-...`). Single-source facts end "(one source)".
+- check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.
+
 ### 8 Dec 2026, 04:30 UTC: app lane batch 3, Good to know on finds
 - Every Collect/search find card has a "Good to know" box (`gtk` in `index.html`): opens in Ch N, missable (gone after X) or not, counts towards 100% or not, Ultimate. Built from the row's own fields. Shops and looks have no such fields yet (data lane could add them).
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280; the pin-sheet check fails under `regress-all.js` load at 420/1280 but passes run alone (run those two alone if it trips).
@@ -90,6 +94,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - check_accuracy 0, smoke 0, regress 245/245 at 420 (+2 scenarios; the pin-sheet flake failed once, passed on rerun). 360/1280 not run this batch.
 - Next (app lane): Collect folded by group, one page per thing with Good to know, "Near: map centre" chip, merge the two Guns search groups, faster regress.
 ### 8 Dec 2026, 02:00 UTC: data lane bulk-source pass (new data thread)
+- 05:00: `GOOD` in data/shops.js filled for 131 shops, salons, studios, mod shops and Pay 'n' Sprays (from existing facts). Looks (lk ids) not yet.
+- 04:45: Field Guide dots (docs/fieldguide-dots.json) compared with the 66 new layer spots: 5 went exact (`landmark`, PIN-CHECKS 8 Dec). Story second sources (10 tips) and "Display, sound and HUD settings" TIPS group added. Waiting on the app thread for field names to add "Good to know" data to shops and looks.
 - 02:30: car price clash logged (CONFLICTS); new layers `sr` shooting ranges (15) and `pl` pool tables (36), 6,794 pins, checks 0.
 - Diffed Open GTA 6 Map (8,555 pts), GTA6Help stores, weapons and places.csv against the app: nearly all already in (details in SWEEP-SEEN "Bulk-source pass"). Added the 15 missing spots (`sv` 6, `hp` 2, `rl` 5, `mb`, `ss`, `cp`; dashed). check_accuracy 0, smoke 0 (6,743 pins); regress skipped (data only). Next: gaps one by one: 19 one-guide car prices and car facts, looks batch 2 pins, small shooting-range and pool-table layers.
 
