@@ -64,6 +64,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 04:30 UTC: app lane batch 3, Good to know on finds
+- Every Collect/search find card has a "Good to know" box (`gtk` in `index.html`): opens in Ch N, missable (gone after X) or not, counts towards 100% or not, Ultimate. Built from the row's own fields. Shops and looks have no such fields yet (data lane could add them).
+- check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280; the pin-sheet check fails under `regress-all.js` load at 420/1280 but passes run alone (run those two alone if it trips).
+- Next: "Near: map centre" chip, merge the two Guns search groups.
+
 ### 8 Dec 2026: picture batch 45, hair and salons (pictures lane)
 - 106 stills: 95 hair, colour, beard, nail and makeup looks with salon and price, plus front or inside pictures of 11 salons. All from LaazrGaming, a standard-licence video (Emma allowed any source with credit; `"licence": "youtube"`). Still no picture: salons hs7, hs12, hs14, and looks not shown in the sampled frames.
 - Rejected: EPICTREASURE hair video (screen recording of a database site).
