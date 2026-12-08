@@ -26,7 +26,24 @@
 - **Docs**: ideas list `docs/REVIEW-2.md` (PR 19, merged 21:15); gaps `docs/GAPS.md`; conflicts `docs/CONFLICTS.md`; UX test `docs/UX-TEST.md`.
 - **Branches**: everything is on `main`. Scratch branches `claude/project-thread-z072ke` and `-z072ke-b35` hold frame data only: never merge. `claude/atms-open-gta6-map` can be deleted on github.com.
 
+## 3b. Wave 5 (from 7 Dec 2026, 23:00 UTC; this wins over §3a where they differ)
+Emma (22:54): review the whole app, start any further work we can add, keep researching and learning from other sites, split into threads, don't overuse usage, always get things onto GitHub so nothing is lost. (23:00): every planned piece of work must be written down here in case usage runs out.
+
+| Thread | Owns | Plan |
+|---|---|---|
+| **Review whole app and fix usability** | `index.html`, `sw.js`, `tools/*.js`, `.github/workflows/`, `docs/REVIEW-*.md`, `docs/UX-TEST.md`, `docs/HOME-PLAN.md` | Whole-app review at 360/420/1280 px: bugs, confusing flows, slow views; ideas from other GTA 6 sites built our own way (no copied text, images or layouts). HANDOFF §4 lane 1 items 4–7 (map filter walk, related buttons on search rows, Near: map centre chip, desktop layout). A `regress` scenario per fix. Progress: `docs/lanes/usability.md` |
+| **Research new content from other sites** | rows in `data/missions.js`, `data/info.js`, `data/secrets.js`, `data/shops.js`, car rows in `data/weapons.js` (VDB/VINFO), `docs/SWEEP-SEEN.md`, fact rows in `docs/CONFLICTS.md` | PR 54 first. Car price second sources (~110 "(one guide)"); mechanics "still one source" list (SWEEP-SEEN mechanics batch 10); unread Ch 3–4 videos (`KkLudDvU1jQ`, `jV02vGr-BII`, `vvLeO1JnwN4`, `zd2dON2zcQs`: desktop-app browser only); Ammu-Nation trunk supplies and Chico Bones card leads. Progress: `docs/lanes/content.md` |
+| **Add missing map spots and fix pins** | `data/map.js`, `docs/pins-sources.json`, `docs/PIN-CHECKS.md`, location rows in `docs/CONFLICTS.md`, `mt/`, `pt/`, `tools/map-icons/` | Verify pins toward exact (ACCURACY §4: landmark, two maps within ~50 m, or a still; never call one-map spots exact); EV chargers `ev` and street food `sf` second sources; missing spots from allowed maps; `cp` chapters (Rusty Anchor merch, Donnie's hat); 42 dashed rings. Progress: `docs/lanes/map.md` |
+| **Plan and add more in-game images** | `tools/video-stills/stills.json`, `op/y*.json`, `data/stills.js`, `docs/PICTURE-QUEUE.md`, `docs/COVERAGE.md`, `docs/VIDEO-STILLS.md`, picture wiring (`addTo`/`addG`) by request to the usability lane | Picture plan by gap (Ch 1–2 first: shop fronts, special weapons, collectible containers, entrances, then cars, clothes, hairstyles); only allowed licences (Rockstar official, CC BY video stills grabbed in the desktop app, CC BY maps). Capture runs on Emma's PC only; back frames up to `/mnt/project-files/stills/` at once. Progress: `docs/lanes/images.md` |
+| **Deepen item details: grills, clothes, customs** | `data/looks.js`, `data/shops.js` style rows (STY/MODS), Your look rows in `data/finds.js` | For grills, clothes, hairstyles, tattoos, car customs: what it looks like, where it's sold or found, price, which character, and a photo (by request to the images lane) or a source link; add missing items. Second source per ACCURACY (Game8 + GTA 6 Fits etc.; facts only). Progress: `docs/lanes/looks.md` |
+| **Merger** ("Continue unfinished work from last team") | `docs/HANDOFF.md`, `docs/NEXT-SESSION-PROMPT.md`, merges to `main`, go-live | Review and merge each lane PR, run the checks, go live, write the Log entry |
+
+**Routine for every lane**: `git fetch origin main && git merge origin/main` before each batch; edit only your files (ask the merger for anything else); checks (`node tools/check_accuracy.js` 0 at Ch 2, plus `--ch 1`/`--ch 5` if labels change; `node tools/smoke.js`; `node tools/regress.js --width 360|420|1280` if `index.html`, `sw.js`, map or search change); push to your own `claude/...` branch and open or update one draft PR; **add a line to your `docs/lanes/<lane>.md` Progress with every push** (what changed, checks, next step), so a new thread can resume from it. Push after every finished step (Emma, 23:03: usage at 50%, everything on GitHub before 95%). The merger merges, goes live and logs here.
+
+**If usage runs out**: a new thread reads this section, its lane file, and the open PRs, then carries on from the lane file's last "next step".
+
 ## 3a. How we work now (wave 4, from 7 Dec 2026, 21:30 UTC; this wins over §3 where they differ)
+**Status 7 Dec 22:35 UTC**: the three wave 4 threads stopped at about 21:55 when usage ran out; all their work is on `main` and live. A new thread can take any lane below; the routine still applies.
 Emma (20:43): "split threads appropriately so we can get more done"; (21:10): keep researching other sites and videos, review the lanes' work, optimise how we work, keep `main` current. Her PC may be used if a job needs it (20:43).
 
 | Thread | Owns |
@@ -60,6 +77,8 @@ Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-li
 **Branches**: `sweep/discoveries` and `pic/batch35` are 24 h old, from before `main` was rewritten (no common history): never merge. Nor `claude/project-thread-z072ke*` (frame data only). The overnight commits pushed straight to `main` (map pin highlight `7a45f51`, vehicles, REVIEW-2 items) are kept; build on them.
 
 ## 4. Everything still to do (best first; nothing here is done)
+**Next-upgrade plan (8 Dec 2026)**: `docs/REVIEW-4.md` §4 ranks what comes next (Chapter 2 picture batch, map Focus chip, short search answers, easier Right / Not right, then one page per thing); its §6 has three questions for Emma. Where it and the list below differ, REVIEW-4 is newer.
+
 **Emma's answers (6 Dec 17:31, all steering questions now asked once)**: iPhone top bar position good, but its shading darkens the very top and slightly covers text (lane 1: fix). Keep notes/docs off the live site (lane 1, REVIEW-2 #11). No weekly automatic check (she runs checks herself). Add EV charger and street food layers, not bus stops, fitting the current map layout (lane 3 data, lane 1 styling). REVIEW-3 Q1 yes ("Easiest in Ch N" tip, not a deadline); Q2 Your look gets its own tab with Secrets in Collect, made clear where Secrets are; Q3 broadened: optimise all map buttons on the game's map scheme, keeping clear-all-pins and Hide spoilers; Q4 batch 1 first. Scene-only encounters with no reward: not answered, don't add them yet.
 
 **Lane 1 (UX and data safety)**
@@ -80,7 +99,8 @@ Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-li
 5. A second source for `cd` cards, `sv` cars, `mt`, `hp`, `yl`, `ub` layers; the 42 dashed rings in `docs/PIN-CHECKS.md`; Car Meets (6) and Towable ATMs (121) layers.
 6. Ch 1 wording (`check_accuracy --ch 1`, 4 left): Cheats "Repair Vehicle" unlock names two Ch 2 venues; Crime gang-ops tip names a Ch 2 motel; Meteorites layer labelled Ch 1 against the Ch 2 Meteorite secret `e35`. Add a chapter note or reword.
 7. Open conflicts (§6) as on-screen evidence turns up, incl. lane 3's batch 39 notes on `n4`, `n12` and the 30 Ammu-Nation count; data clash `v14`; map tile clean-up (`mt/6` old icons on 14 tiles).
-8. Not assigned yet: car catalogue second sources (~110 "(one guide)" prices) and Car stats filters; Your look extras; special-weapon stat clashes; Chapters 4–5 content sweep (part of item 1).
+8. **Content lane, Emma 7 Dec 23:02**: more safe and door codes (check new code round-ups against `CODES` and `GOPS`, two sources each) and mission info wherever players need it (steps, requirements, missables), starting with short `M` tips in Emma's chapter. Expand research and additions broadly.
+9. Not assigned yet: car catalogue second sources (~110 "(one guide)" prices) and Car stats filters; Your look extras; special-weapon stat clashes; Chapters 4–5 content sweep (part of item 1).
 
 **Lane 3 (pictures)**: Ch 1–2 first: shop fronts and interiors (Pearl House `hs17`, Bargain World `ks67`), special weapons and guns with no picture, collectible containers, entrances, safe doors, mission-start landmarks, then cars; clothes and special hairstyles with their shop/salon (Emma wants pictures plus exact places for those). Salon menus past the starter looks still have no CC BY source. Next capture names `ccgta43` / `batch40`. Method: `docs/VIDEO-STILLS.md` and HISTORY "0. Next team" (timestamped playthroughs, storyboard before capture, plans under ~150 frames, back frames up to `/mnt/project-files/stills/` at once).
 
@@ -102,6 +122,30 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - Emma (00:39): "Pause ... I will continue with you soon." Nothing new starts until she's back.
 - Pushed in this entry: car register costs batch 15 (25 of 35 now two-source; 7 clashes in CONFLICTS) and the Open GTA 6 Map update batch 16 (129 dashed layer points, 33 new `rl` leads; SWEEP-SEEN). check_accuracy 0 at Ch 1/2/5, smoke 0 (6,298 pins), regress 237/237 at 360/420/1280.
 - Left for later (review lane): the story lane's video leads in SWEEP-SEEN "Story lane: YouTube transcripts" (Vice Beach morning dog → BNG Arc Royal watch; Jean outside Hathaway Apartments after 8 p.m. → watch; ghost on the road north of Bret Vogel's place, 1–5 a.m.; Gentrifier wrestling trailer in Hamlet: mask, tattoo magazine, Chico Bones card) as unconfirmed finds; OGM's 4 gone and 1 moved ids; cars d20, d38, d171.
+### 8 Dec 2026, 01:10 UTC: PRs 56 and 58 merged ("Review last 2 days and plan next upgrades" thread)
+- Wave 5 stopped before the merger reached them. Looks PR 58 (`dlrjnu`): grill looks and parlours (Inked Mermaid clash logged), 17 more jewellery pieces with Game8 / GTA 6 Fits links, full mod shop menu (`MODMENU`), clothes brands link to full price lists (`STYL`). Pictures PR 56 (`gqiwzz`): COVERAGE refreshed, 36 new CC BY videos logged in PICTURE-QUEUE, batch 43 plan (capture still needs Emma's PC).
+- check_accuracy 0 at Ch 2, smoke 0, regress 242/242 at 360/420/1280; Grills page looked at 420 px, no console errors. Every branch is now on `main` except the never-merge frame branches.
+- Wrote `docs/REVIEW-4.md`: what 6–7 Dec added, a product review at 420 px, the ranked next-upgrade plan and data gaps, three questions for Emma.
+
+### 7 Dec 2026, 23:20 UTC: PRs 55, 57 and 59 merged (merger)
+- Content PR 55 (`mx1xl3`): 7 codes, ~25 Ch 2–4 mission tips, Abe's fee rows fixed, mechanics rows second-sourced. Usability PR 57 (`y4sc2v`): Pages group in search ("codes", "backup"…), search ignores button text, place words put places first, wider desktop map; 3 still-title fixes. Map PR 59 (`u72lq0`): Open GTA 6 Map synced (303 find spots, 55 flamingos `hp`→`cf`), 65 layer spots exact via the Field Guide, 127 `rl` leads (30 linked).
+- check_accuracy 0 at Ch 1/2/5, smoke 0 (6,598 pins), regress 242/242 at 420 on the merged result.
+
+### 7 Dec 2026, 23:10 UTC: PR 54 merged (merger)
+- Content lane `mx1xl3` 6da53cd: car registration batch 15 (5 second sources, Mer-Can Blast clash), Ch 3–4 video tips (Dubious Provenance, Clonin' Keys, Credit Check, Gold Blammer step, 2 TIPS), new `p9` Thompson Court Garage (Ch 4), `g54` route two-source, `v19` pre-order garage is Shore Court (CONFLICTS). check_accuracy 0 at Ch 1/2/5 (2,092 items), smoke 0.
+- Emma (23:03): about 50% usage used; every lane now pushes after each finished step, and everything must be on GitHub before 95%.
+
+### 7 Dec 2026, 23:05 UTC: wave 5 plan written down (merger)
+- Five lane threads plus merger (§3b); per-lane progress files in `docs/lanes/`. Open: PR 54 (content lane).
+
+### 7 Dec 2026, 22:35 UTC: wave 4 stopped on usage limits; leftovers picked up ("Continue unfinished work from last team" thread)
+- Found: every branch is on `main` (only the never-merge scratch branches and old `claude/atms-open-gta6-map` differ), no open PRs, last deploy (127f2f5) green, check_accuracy 0 at Ch 1/2/5, smoke 0. Nothing was half-done in code. Unlogged but live: story lane batches 19–24 (Who's who gangs and groups, second sources, YouTube transcripts for Ch 2–4 tips, Cartel Heist clean-getaway checklist) and mechanics batches 4–12 (phone apps, guns, fishing, hunting, relationships, weather and impound, second sources, driving and mod shops, early money); detail in SWEEP-SEEN.
+- Finished the leads those lanes left for other owners: `r26` sell-the-bear route, `r28` place/time, `r50` second source (`r` flag dropped); Vicki's card after Ch 2 logged in CONFLICTS; `sj` stunt spots checked for chapter locks (none, stay Ch 1; PIN-CHECKS). 420 px look at all three, no console errors.
+- Next: the unread Ch 3–4 videos (desktop-app browser), mechanics "still one source" list (SWEEP-SEEN batch 10), car price second sources, `cp` chapters for Rusty Anchor merch and Donnie's hat.
+
+### 7 Dec 2026, 21:45 UTC: story lane batches 1–18 (Expand story and mission coverage)
+- `M` tips/objectives for all of Ch 1 and gaps in Ch 2–5; 3 new `WALK` (Scarlet, Defeat Satan, Cellerica Van = Andy's Read the Label, now Ch 3) and Yasmani's Bank Jobs part; 14 new `CHOICES` (10 two-source); 8 `WAITS`; 5 `START`; `ENDS[4]` losses; Who's who +18 people and Andy fix. Sources and lineage in SWEEP-SEEN "Ch 1 story-mission tips" batches 1–18; clashes (Hey Arnold $10,000, Donnie's fence) in CONFLICTS.
+- check_accuracy 0 at Ch 1/2/5, smoke 0, regress 237/237 at 420. Live through 34c4f43 (deploy green 21:40). Next: unread choices pages (roonby), side-chain second sources, any new Ch 4–5 walkthroughs.
 
 ### 7 Dec 2026, 21:45 UTC: faster deploys (review lane)
 - `pages.yml` checks job caches `~/.cache/ms-playwright` keyed on the installed Playwright version (a run had spent 11 min installing Chromium); system libraries still install each run. Reminder to every lane: one push per finished batch (§3a step 3).
