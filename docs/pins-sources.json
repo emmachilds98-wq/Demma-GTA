@@ -2122,5 +2122,17 @@
   "how": "twosrc",
   "err_m": 8,
   "date": "2026-12-08"
+ },
+ "e118": {
+  "src": "gtadb landmark \"Mandy's House\" (Peach Palm Dr, Key Lento); the card names the same house",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-08"
+ },
+ "r116": {
+  "src": "gtadb landmark \"Bert's House\" (Peach Palm Dr, Key Lento); the card names the same house",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-08"
  }
 }
