@@ -90,6 +90,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - check_accuracy 0, smoke 0, regress 245/245 at 420 (+2 scenarios; the pin-sheet flake failed once, passed on rerun). 360/1280 not run this batch.
 - Next (app lane): Collect folded by group, one page per thing with Good to know, "Near: map centre" chip, merge the two Guns search groups, faster regress.
 ### 8 Dec 2026, 02:00 UTC: data lane bulk-source pass (new data thread)
+- 05:00: `GOOD` in data/shops.js filled for 131 shops, salons, studios, mod shops and Pay 'n' Sprays (from existing facts). Looks (lk ids) not yet.
 - 04:45: Field Guide dots (docs/fieldguide-dots.json) compared with the 66 new layer spots: 5 went exact (`landmark`, PIN-CHECKS 8 Dec). Story second sources (10 tips) and "Display, sound and HUD settings" TIPS group added. Waiting on the app thread for field names to add "Good to know" data to shops and looks.
 - 02:30: car price clash logged (CONFLICTS); new layers `sr` shooting ranges (15) and `pl` pool tables (36), 6,794 pins, checks 0.
 - Diffed Open GTA 6 Map (8,555 pts), GTA6Help stores, weapons and places.csv against the app: nearly all already in (details in SWEEP-SEEN "Bulk-source pass"). Added the 15 missing spots (`sv` 6, `hp` 2, `rl` 5, `mb`, `ss`, `cp`; dashed). check_accuracy 0, smoke 0 (6,743 pins); regress skipped (data only). Next: gaps one by one: 19 one-guide car prices and car facts, looks batch 2 pins, small shooting-range and pool-table layers.
