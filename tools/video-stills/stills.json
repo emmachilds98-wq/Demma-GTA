@@ -1609,6 +1609,41 @@
    "title": "GTA 6 - How to meet the Swamp Witch",
    "licence_checked": "2026-12-08",
    "licence": "youtube"
+  },
+  "jshCTdE_VUo": {
+   "creator": "Taser Guy",
+   "channel": "https://www.youtube.com/@thetaserguy",
+   "title": "GTA 6 Stun Gun Location - How to Get the Taser (Coil Shocker) Fast",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "F3fwIsHXteA": {
+   "creator": "sadeqe info",
+   "channel": "https://www.youtube.com/@sadeqeinfo",
+   "title": "How to Find & Get golf club Stick In GTA 6",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "fDXKW7Y8h44": {
+   "creator": "Matt",
+   "channel": "https://www.youtube.com/@matt-squires",
+   "title": "Is THIS all of the \"In Hand\" Items in GTA VI? 20261202",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "2N4qopIIxYc": {
+   "creator": "Lynnx Gaming",
+   "channel": "https://www.youtube.com/@lynnxgaming",
+   "title": "GTA 6 - Random Event: Hijack a Robbery (Mother and Daughter Thieves)",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "Z3B5Gj5VyPo": {
+   "creator": "CJGTutorials",
+   "channel": "https://www.youtube.com/@CJGTutorials",
+   "title": "How to Find & Follow The Plane Crash on GTA 6 (Random Event)",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -10137,6 +10172,114 @@
    "video": "GsjMcuCy3w0",
    "t": 43,
    "caption": "The Swamp Witch wading in the pond"
+  },
+  {
+   "item": "w74",
+   "video": "jshCTdE_VUo",
+   "t": 7,
+   "caption": "Guide's map: Fleeca Bank, back entrance, Downtown Vice City"
+  },
+  {
+   "item": "w74",
+   "video": "jshCTdE_VUo",
+   "t": 23,
+   "caption": "Weapon wheel: the Coil Shocker (stun gun) in the top slot"
+  },
+  {
+   "item": "w64",
+   "video": "F3fwIsHXteA",
+   "t": 39,
+   "caption": "Golf clubs in the bag on the golf cart"
+  },
+  {
+   "item": "w64",
+   "video": "F3fwIsHXteA",
+   "t": 43,
+   "caption": "Golf cart bag: press to take a golf club"
+  },
+  {
+   "item": "w64",
+   "video": "fDXKW7Y8h44",
+   "t": 27,
+   "caption": "Weapon wheel: Golf Club in hand"
+  },
+  {
+   "item": "w65",
+   "video": "fDXKW7Y8h44",
+   "t": 6,
+   "caption": "Weapon wheel: Claw Hammer in hand"
+  },
+  {
+   "item": "w67",
+   "video": "fDXKW7Y8h44",
+   "t": 12,
+   "caption": "Weapon wheel: Machete in hand"
+  },
+  {
+   "item": "w69",
+   "video": "fDXKW7Y8h44",
+   "t": 18,
+   "caption": "Weapon wheel: Pool Cue in hand"
+  },
+  {
+   "item": "w61",
+   "video": "V81P61mE4CQ",
+   "t": 306,
+   "caption": "Ammu-Nation menu: EDC Knife, $275"
+  },
+  {
+   "item": "w62",
+   "video": "V81P61mE4CQ",
+   "t": 307,
+   "caption": "Ammu-Nation menu: Diving Knife, $300"
+  },
+  {
+   "item": "w38",
+   "video": "V81P61mE4CQ",
+   "t": 309,
+   "caption": "Ammu-Nation menu: Combat Knife, $285"
+  },
+  {
+   "item": "w40",
+   "video": "V81P61mE4CQ",
+   "t": 312,
+   "caption": "Ammu-Nation menu: Baton, $160"
+  },
+  {
+   "item": "r21",
+   "video": "2N4qopIIxYc",
+   "t": 15,
+   "caption": "Behind the store at night: the thieves loading the van"
+  },
+  {
+   "item": "r21",
+   "video": "2N4qopIIxYc",
+   "t": 25,
+   "caption": "Confront them at the white van"
+  },
+  {
+   "item": "r21",
+   "video": "2N4qopIIxYc",
+   "t": 105,
+   "caption": "The loot in the back of the van"
+  },
+  {
+   "item": "r54",
+   "video": "Z3B5Gj5VyPo",
+   "t": 38,
+   "caption": "Pause map: route out to the crash site"
+  },
+  {
+   "item": "r54",
+   "video": "Z3B5Gj5VyPo",
+   "t": 83,
+   "caption": "Burning plane wreck in the grass"
+  },
+  {
+   "item": "r54",
+   "video": "Z3B5Gj5VyPo",
+   "t": 98,
+   "caption": "Searching the wreck for the cargo"
   }
  ]
 }

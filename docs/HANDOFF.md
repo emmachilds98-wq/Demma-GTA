@@ -68,6 +68,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: picture batch 56, melee and two encounters (pictures lane)
+- 18 stills (standard-licence videos, credited): Ammu-Nation menu frames for w38 combat knife, w40 baton, w61 EDC knife, w62 diving knife (AcezProduction V81P61mE4CQ); weapon-wheel frames for w64 golf club, w65 hammer, w67 machete, w69 pool cue (Matt fDXKW7Y8h44); golf cart club bag for w64 (sadeqe info F3fwIsHXteA); stun gun map and wheel for w74 (Taser Guy jshCTdE_VUo); r21 mother and daughter thieves (Lynnx Gaming 2N4qopIIxYc); r54 plane crash (CJGTutorials Z3B5Gj5VyPo).
+- Rejected: nWGmnkhez8k (text slideshow, no gameplay), xyJ2IL5NsJY (facecam). Still no picture: w60, w63, w66, w68 (only a "Torque Wrench" wheel frame, name unclear), w72, w73, w75, and most Ch 1-2 encounters: YouTube cut off the name searches after about 8 queries. Port 8778 was in use by another session's receiver (its chunks 010-011 hold my frames); I used 8791.
+- check_accuracy: only the site-size warning (1657 MB). Smoke 0 problems. Next free ccgta57 / gta-cc-frames-57.json; frames backed up as Downloads\gta-cc-frames-56.json.
 ### 8 Dec 2026: picture batch 55, guns and four encounters (pictures lane)
 - 50 stills. 42 on guns: w9, w11, w12, w32, w37, w39, w41-w45, w47, w50-w54, w57-w59, w70, w71 (22 from Fire Mountain x6R28Fx0fP0, standard licence, credited; 20 Ammu-Nation menu frames from AcezProduction V81P61mE4CQ). 8 on encounters r58, r70, r80, r81 (videos qyUhkZzfTq8, -TP3cEIaPD4, GsjMcuCy3w0, 4wDOtwE2L_w).
 - Still no picture: w38, w40, w60-w69, w72-w75 (not taken in this batch; frames for them weren't kept). Most other Ch 1-2 encounters untouched: the YouTube encounter search was stopped early.
