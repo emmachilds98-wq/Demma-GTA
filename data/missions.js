@@ -177,7 +177,7 @@ const WALK = {
   fail:"Moses sends the next request only after the earlier ones are delivered. His garage shuts for a minute or two after each drop-off, so you can't hand in two back to back. Damage cuts the bonus, not the base pay.",
   done:"The gift text, and Moses' Sultan in your garage once registered.",
   reward:"About $18,610 plus up to $500 a car, and Moses' Sultan.", next:["v7"],
-  u:"Eurogamer's list has a Dinka Banjo in Buckskin Swamp instead of the BF Bandito (five other guides say Bandito). MetaForge was paid slightly different amounts (about $1,785, $1,250). Whether Moses' jobs count for Strangers & Freaks: PadCodes says no.",
+  u:"Eurogamer's list has a Dinka Banjo in Buckskin Swamp instead of the BF Bandito (six other guides say Bandito, so it reads as a slip). MetaForge was paid slightly different amounts (about $1,785, $1,250). Whether Moses' jobs count for Strangers & Freaks: PadCodes says no.",
   src:"GTA VI Field Guide (19 Nov), gta6walk (19 Nov), MetaForge (22 Nov), atlasgta6 (22 Nov), allgtaworld citing PowerPyx and Push Square (22 Nov), grandtheftautowiki (26 Nov, Yosemite seen in its own game), PadCodes (20 Nov), Eurogamer (1 Dec); checked 6 Dec 2026. The Field Guide, gta6walk and atlasgta6 may share PowerPyx's numbers."},
  "sq3-0":{ch:3, who:"L",
   start:"Lucia only, in Chapter 3. Usually after her missions Mami Knows Best and Car Service, Andy calls and texts her new address in Belville, Leonard County (the Visit Andy's New House marker). If nothing comes, spend more time as Lucia.",
