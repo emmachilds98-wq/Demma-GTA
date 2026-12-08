@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 11:30 UTC: app lane batch 11, Full page on pin sheets, desktop Collect columns, credit
+- Shop and find pin sheets have "Full page ›" inside More. At 1100 px+ Collect lists run in two columns on a 1280 px page (Missions keep their single timeline, which reads better). More → Look → Credits now credits GTA6SafeCode (gta6safecode.com, CC BY 4.0) for the data thread.
+- check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280 (420 pin-sheet flake passed alone).
+
 ### 8 Dec 2026, 08:15 UTC: app lane batch 10, full page for finds and shops
 - Find cards (Collect and search) have "Full page ›" (`ipFind` in `index.html`, same `#itemPg` page as cars and guns): facts, where, Good to know, mission links, set, photos, Right / Not right, and the rest of its chapter group to hop through. Shop rows in search have "Full page" (`ipShop`). Looks and salons already open their own full sheet. Not done: a pin-sheet button for the full page; Collect/Missions two-pane on desktop.
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.
