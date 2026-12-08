@@ -69,6 +69,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 53, jewellery, piercings, grills and secret radio (pictures lane, not yet live)
+- 81 stills registered on 48 ids. 49 from Grand Theft Guides' shop-menu video (Rj2alOXiKqA; standard licence, credited; the footage carries a LaazaGaming watermark in places): 26 on jewellery rows, 15 on Lucia's piercings, 5 on Jason's, 3 on grills. 16 from Arekkz Gaming's secret radio video (spgE1XHEyg4), each on both rd23/rd24 and e16 Secret radio stations (map cards, entrances and poster scans; 32 attachments).
+- Rejected: EPICTREASURE jewellery, eyewear and hat videos (wFmJgl9I5og, Vi60Sxb8ie0, 9I--m8oBxdY): all three are screen recordings of a database site, so glasses and hats still have no picture. Skipped from the kept video: Bejeweled Body Chains (swimwear shot) and frames where the on-screen name lagged the item.
+- App-lane request: jewellery (xjw-), piercing (xpc-) and grill (xgz-) ids and radio rd23/rd24 are not in check_accuracy's inventory, so it flags 96 lines ("no item with that id") until exRow and the radio list show attached pictures. Smoke 0 problems. Next free names ccgta54 / gta-cc-frames-54.json; frames backed up in Emma's Downloads as gta-cc-frames-53.json.
+
 ### 8 Dec 2026: pictures lane paused (usage limit)
 - Live at batch 52: 1,064 video stills on 728 items. Coverage table, gaps and next steps are at the top of the Progress list in `docs/lanes/images.md`.
 
