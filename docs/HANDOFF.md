@@ -77,6 +77,8 @@ Standard Opus 5.5, no subagents. One **coordinator** thread (plan, merges, go-li
 **Branches**: `sweep/discoveries` and `pic/batch35` are 24 h old, from before `main` was rewritten (no common history): never merge. Nor `claude/project-thread-z072ke*` (frame data only). The overnight commits pushed straight to `main` (map pin highlight `7a45f51`, vehicles, REVIEW-2 items) are kept; build on them.
 
 ## 4. Everything still to do (best first; nothing here is done)
+**Next-upgrade plan (8 Dec 2026)**: `docs/REVIEW-4.md` §4 ranks what comes next (Chapter 2 picture batch, map Focus chip, short search answers, easier Right / Not right, then one page per thing); its §6 has three questions for Emma. Where it and the list below differ, REVIEW-4 is newer.
+
 **Emma's answers (6 Dec 17:31, all steering questions now asked once)**: iPhone top bar position good, but its shading darkens the very top and slightly covers text (lane 1: fix). Keep notes/docs off the live site (lane 1, REVIEW-2 #11). No weekly automatic check (she runs checks herself). Add EV charger and street food layers, not bus stops, fitting the current map layout (lane 3 data, lane 1 styling). REVIEW-3 Q1 yes ("Easiest in Ch N" tip, not a deadline); Q2 Your look gets its own tab with Secrets in Collect, made clear where Secrets are; Q3 broadened: optimise all map buttons on the game's map scheme, keeping clear-all-pins and Hide spoilers; Q4 batch 1 first. Scene-only encounters with no reward: not answered, don't add them yet.
 
 **Lane 1 (UX and data safety)**
@@ -119,6 +121,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 ### 8 Dec 2026, 01:10 UTC: PRs 56 and 58 merged ("Review last 2 days and plan next upgrades" thread)
 - Wave 5 stopped before the merger reached them. Looks PR 58 (`dlrjnu`): grill looks and parlours (Inked Mermaid clash logged), 17 more jewellery pieces with Game8 / GTA 6 Fits links, full mod shop menu (`MODMENU`), clothes brands link to full price lists (`STYL`). Pictures PR 56 (`gqiwzz`): COVERAGE refreshed, 36 new CC BY videos logged in PICTURE-QUEUE, batch 43 plan (capture still needs Emma's PC).
 - check_accuracy 0 at Ch 2, smoke 0, regress 242/242 at 360/420/1280; Grills page looked at 420 px, no console errors. Every branch is now on `main` except the never-merge frame branches.
+- Wrote `docs/REVIEW-4.md`: what 6–7 Dec added, a product review at 420 px, the ranked next-upgrade plan and data gaps, three questions for Emma.
 
 ### 7 Dec 2026, 23:20 UTC: PRs 55, 57 and 59 merged (merger)
 - Content PR 55 (`mx1xl3`): 7 codes, ~25 Ch 2–4 mission tips, Abe's fee rows fixed, mechanics rows second-sourced. Usability PR 57 (`y4sc2v`): Pages group in search ("codes", "backup"…), search ignores button text, place words put places first, wider desktop map; 3 still-title fixes. Map PR 59 (`u72lq0`): Open GTA 6 Map synced (303 find spots, 55 flamingos `hp`→`cf`), 65 layer spots exact via the Field Guide, 127 `rl` leads (30 linked).
