@@ -50,7 +50,7 @@ button.brand:focus:not(:focus-visible){outline:none}
 .q{flex:1;position:relative}
 .q input{width:100%;height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px Archivo,sans-serif;padding:0 16px 0 40px}
 .q input:focus{outline:3px solid color-mix(in srgb,var(--sea) 45%,transparent);border-color:var(--sea)}
-.q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted);pointer-events:none}
+.q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted);pointer-events:none}.qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:700 18px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}.qx[hidden]{display:none}.q input{padding-right:42px}.q input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 header.top,header.top *{-webkit-tap-highlight-color:transparent}
 .prog{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
 .prog b{display:block;color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
@@ -1663,7 +1663,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 <body>
 <header class="top"><div class="topin">
   <button class="brand" id="brandBtn" type="button" aria-label="Menu: every area of the guide" aria-controls="sideNav" aria-expanded="false"><span class="blw"><svg class="blogo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1458"/><stop offset=".55" stop-color="#8b3fb8"/><stop offset="1" stop-color="#f472b6"/></linearGradient><linearGradient id="lgU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".6" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient><clipPath id="lgO"><circle cx="35" cy="40" r="17"/></clipPath><clipPath id="lgC"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#lgC)"><rect width="64" height="64" fill="url(#lgS)"/><circle cx="35" cy="40" r="17" fill="url(#lgU)"/><g fill="#7a2f9e" clip-path="url(#lgO)"><rect x="14" y="36" width="44" height="1.6"/><rect x="14" y="40" width="44" height="2"/><rect x="14" y="44.5" width="44" height="2.4"/></g><rect y="47" width="64" height="17" fill="#1a0d33"/><g stroke="#f472b6" stroke-width="1.4" stroke-linecap="round" opacity=".75"><path d="M24 51h22M20 55h30M15 59.5h40"/></g><g fill="#12081f"><path d="M17.5 64c.4-9 1.6-19 5.6-31l1.9.7c-3.2 11.6-4.3 21.2-4.4 30.3z"/><path d="M24.6 33c-4.2-4.6-10-5.6-15-3.6 4.6-.4 8.8.8 12.2 4z"/><path d="M24.6 33c-2.4-5.6-7.6-8.6-13-8.4 4.4 1 8 3.8 10.4 7.6z"/><path d="M24.6 33c.4-6 4-10.4 9.4-11.4-3.8 2.2-6.4 6-7.4 10.6z"/><path d="M24.6 33c4.4-3.4 10.2-3.6 14.6-.8-4.2-.8-8.6 0-12.4 2.4z"/><path d="M24.6 33c3.4 1.2 6 4.6 6.4 9-1.8-3.2-4.4-5.6-7.6-6.8z"/><path d="M24.6 33c-3.6.2-6.8 2.8-8.2 6.8 2.2-2.6 5-4.2 8.2-4.6z"/></g></g></svg><em class="bml" aria-hidden="true">Menu</em></span><span class="bwm">GTA VI <span class="bw2">Guide</span></span></button>
-  <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"></div>
+  <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button type="button" class="qx" id="qx" aria-label="Clear the search" hidden>×</button></div>
   <div class="prog"><b id="pc">0/0</b>missions done</div>
   <button class="rfb" id="rfBtn" type="button" aria-label="Get the latest version of the guide" title="Get the latest version"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Update</span></button>
 </div>
@@ -4389,6 +4389,9 @@ let qFrom = "#now";
 $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = navHash().startsWith("#q=");
   if (v.length >= 2) { if (!onQ) qFrom = navHash(); navTo("q=" + encodeURIComponent(v), onQ); } else if (onQ) navTo(qFrom, true);
   search(e.target.value); if (v.length >= 2) scrollTo(0, 0); /* REVIEW-3: new results start at the top, not at the old page's scroll */ });
+/* Emma 8 Dec 2026: "a small x button in the search bar for clearing the search" */
+const qxSync = () => { $("#qx").hidden = !$("#q").value; }; $("#q").addEventListener("input", qxSync); addEventListener("hashchange", () => setTimeout(qxSync, 0)); qxSync();
+$("#qx").addEventListener("click", () => { const q = $("#q"); q.value = ""; q.dispatchEvent(new Event("input", {bubbles:true})); qxSync(); q.focus(); });
 /* Back closes an open picture, sheet or full-screen map first, then goes to the previous screen and its scroll position.
    Opening one adds a history entry (watched on the hidden attribute, so every way of opening it is covered). */
 const OVS = ["#lightbox", "#itemPg", "#lkSheet", "#pinSheet", "#mapFS"];
@@ -4761,11 +4764,11 @@ var renderLooks = () => {
   if (st.lkOnlyW) act.push(["want", "Only my picks"]);
   $("#lkAct").innerHTML = act.map(([k, t]) => `<button type="button" data-lkun="${k}" aria-label="Remove filter: ${t}">${t} ×</button>`).join("");
   $("#lkFb").textContent = act.length ? `Filter (${act.length})` : "Filter"; $("#lkFb").classList.toggle("act", !!act.length);
-  $("#lkSz").textContent = st.lkBig ? "Small cards" : "Big cards";
+  $("#lkSz").textContent = st.lkSm ? "Big cards" : "Small cards"; /* Emma 8 Dec 2026: "Make big cards default for the looks images": small cards are now the opt-in (st.lkSm; the old st.lkBig is ignored) */
   const q = lkV.q.trim().toLowerCase();
   let L = LOOKS.filter(l => l.w === w && l.c === c && (!q || l.n.toLowerCase().includes(q)) && (lkV.sal < 0 || l.off.some(o => o[0] === lkV.sal)) && (!st.lkNow || l.off.some(o => lkOpenNow(o[0]))) && (!st.lkOnlyW || lkMark(l.id)));
   if (lkV.sort === "lo") L.sort((a, b) => lkMin(a) - lkMin(b)); else if (lkV.sort === "hi") L.sort((a, b) => (lkMin(b) % 9999) - (lkMin(a) % 9999)); else if (lkV.sort === "az") L.sort((a, b) => a.n.localeCompare(b.n));
-  box.className = st.lkBig ? "lkgrid" : "lkgrid cmp";
+  box.className = st.lkSm ? "lkgrid cmp" : "lkgrid";
   box.innerHTML = L.slice(0, lkV.show).map(lkCard).join("") || `<p class="empty">No ${LKPL[c][1]} match. Clear the search or pick Any salon.</p>`;
   $("#lkMore").hidden = L.length <= lkV.show; $("#lkMore").textContent = `Show ${Math.min(48, L.length - lkV.show)} more of ${L.length - lkV.show}`;
   $("#lkCount").textContent = `${L.length} ${LKPL[c][L.length === 1 ? 0 : 1]}${st.lkNow ? " open in Chapter " + (st.ch || 1) : ""}`;
@@ -4793,7 +4796,7 @@ document.addEventListener("click", e => {
   if (t.id === "lkMore") { lkV.show += 48; renderLooks(); return; }
   if (t.id === "lkNow") { st.lkNow = !st.lkNow; save(); renderLooks(); return; }
   if (t.id === "lkFb") { const fp = $("#lkFp"), op = fp.hidden; fp.hidden = !op; t.setAttribute("aria-expanded", op); return; }
-  if (t.id === "lkSz") { st.lkBig = !st.lkBig; save(); renderLooks(); return; }
+  if (t.id === "lkSz") { st.lkSm = st.lkSm ? 0 : 1; delete st.lkBig; save(); renderLooks(); return; }
   const un = t.closest("[data-lkun]"); if (un) { const k = un.dataset.lkun; if (k === "sort") { lkV.sort = "menu"; $("#lkSort").value = "menu"; } else if (k === "sal") lkV.sal = -1; else if (k === "now") st.lkNow = false; else st.lkOnlyW = false; save(); renderLooks(); return; }
   if (t.id === "lkWant") { st.lkOnlyW = !st.lkOnlyW; save(); renderLooks(); return; }
 });
