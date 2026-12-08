@@ -99,6 +99,10 @@ const srv = http.createServer((q, r) => {
     const s3 = await state(); t(!(s3.route || {}).vp && JSON.stringify(s3.done) === doneBefore, "layers: Reset route clears the stops and leaves ticks alone");
     await p.evaluate(() => document.querySelector("[data-pclose]").click());
     await mf("open"); await mf("alloff"); t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll(".lyd").length), "layers: Clear all turns them off");
+    /* review 7 Dec 2026: Deadlines only hides layer spots, ATMs and places so the deadline pins aren't buried; the header says so */
+    await mf("reset"); await mf("due"); await wait(300);
+    t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll("#lmap .atmd").length && /layers hidden \(Deadlines only\)/.test(document.querySelector("#mapN").textContent)), "map: Deadlines only hides layer spots and ATMs and says so");
+    await mf("due"); await wait(300); t(await p.evaluate(() => +document.body.dataset.lyn > 0), "map: turning Deadlines only off brings the layer spots back");
     await mf("reset"); await mf("close"); }
 
   // filter sheet: folding parts, open state kept as a display setting only
