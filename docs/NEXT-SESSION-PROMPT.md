@@ -1,19 +1,21 @@
-> **Latest (7 Dec 2026, 01:25 UTC)**: wave 2 running (coordinator + UX, content, map lanes). Read `docs/HANDOFF.md` §3 (lanes, ownership, handoff format) and the newest Log entries; wave 1's leftovers are all on main. Source rules incl. "Learn, then build it our way" are in `CLAUDE.md`. Work lean: standard Opus 5.5, no subagents, one coordinator merges and goes live.
+> **Latest (8 Dec 2026)**: "use less" rules (HANDOFF §3): at most two lane threads (app, data) plus the pictures lane on Emma's PC; each lane merges its own batch. Plan: `docs/REVIEW-4.md`. Older prompts and lane set-ups: `docs/archive/HISTORY.md`.
 
-# Kickoff prompt for a new team (refreshed 6 Dec 2026, 16:30 UTC)
+# Starter prompts
 
-Paste the block below into a new Claude Code session. The picture lane needs the **Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`** on Emma's PC (YouTube blocks cloud sessions); everything else works in a cloud session. Lanes, file ownership and the full to-do list are in `docs/HANDOFF.md` §3–4.
+Paste one block into a new Claude Code session. Cloud is fine for the app and data lanes; the pictures lane needs the Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`. Pick the model as HANDOFF §3 item 2 says: Sonnet for routine data, pins and pictures; Opus for reviews, planning, tricky fixes and UI work.
 
-**For the coordinator**: start one thread per lane in §3 (lane 3 only on Emma's PC). Give each thread its lane name and its first items from §4, and put the "Waiting on Emma" questions from §4 to her once, as decision cards. If lane 2 is split, split it by file as §3 says.
+| Lane | Progress file | Model |
+|---|---|---|
+| App (UI, search, map controls, tools) | `docs/lanes/usability.md` | Opus |
+| Data (content, map pins, looks; one theme per batch) | `docs/lanes/content.md`, `map.md`, `looks.md` | Sonnet |
+| Pictures (Emma's PC only) | `docs/lanes/images.md` | Sonnet |
 
-**The REVIEW-3 upgrade** (UI and flow clean-up, `docs/REVIEW-3.md`) is lane 1's next job (§4 lane 1 item 0). Give it to one lane 1 thread now, one batch at a time in the order at the end of REVIEW-3, starting with whatever Emma picked in the REVIEW-3 questions. Lane 2 picks up REVIEW-3 item 9 and the alias list from batch 3.
-
+**Lane thread** (replace LANE with the lane file name, e.g. `map`):
 ```text
-You're taking over my GTA VI companion guide (repo emmachilds98-wq/Demma-GTA, live on GitHub Pages). Start with git pull and git status. Read CLAUDE.md, then docs/HANDOFF.md (the only handover: my rules, state, lanes, what's left), then docs/ACCURACY.md. docs/HISTORY.md is the archive: read it only for a past method or source.
+Take over the LANE lane of my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git pull, then read only CLAUDE.md, docs/HANDOFF.md §1–3 and docs/lanes/LANE.md (plus docs/ACCURACY.md if you touch facts or pins). Carry on from the last "next step" in the lane file, in one big batch: bulk sources first, grep docs/SWEEP-SEEN.md before reading any source. At the end of the batch: node tools/check_accuracy.js (0 at Ch 2) and node tools/smoke.js; regress only if index.html, sw.js, the map or search changed. Then commit, git push origin HEAD:main HEAD:<your branch>, python3 tools/check_live.py --dispatch --wait, one Log entry in HANDOFF (max 3 lines) and one Progress line in the lane file. Standard effort, no subagents, grep and line ranges only, one short reply when the batch is live. I never take screenshots: don't ask.
+```
 
-About me: Chapter 2, Ultimate Edition, next mission New Look. Every chapter's information must be available and searchable; the default view may focus on my chapter, but I must be able to browse any chapter without changing my saved progress, with clear chapter labels and spoiler-aware presentation. The map shows every pin and layer from every chapter by default (later ones badged "Ch N"); I switch things off myself. I will never take screenshots: don't ask. Never delete or merge items, pins, notes or my saved progress without a recorded migration.
-
-Work in the lanes in HANDOFF §3 (UX and data safety; map and content research; pictures on my PC, one capture thread only) and take work from HANDOFF §4 in order (lane 1 starts with the REVIEW-3 upgrade in docs/REVIEW-3.md, one batch per go-live); nothing listed there is done yet. Each thread owns its files, pulls before each batch, pushes small commits, and adds a short Log entry to HANDOFF. One coordinator merges serially. Ask me the open questions in §4 ("Waiting on Emma") once.
-
-Before every go-live: node tools/check_accuracy.js (0 problems at Ch 2), node tools/smoke.js, node tools/regress.js at 360/420/1280, a look at the changed flow at phone width, then /go-live. Work lean by default on standard Opus 5.5: no subagents or parallel agents, targeted reads, batched searches, short replies, checks kept; ask me before using more power (more threads, subagents, bigger model or effort). I watch usage: batch searches, read files in targeted pieces, keep each batch reviewable, and stop and hand over when a batch is live.
+**Pictures thread** (desktop app on my PC):
+```text
+Run /stills-batch for my GTA VI guide. git pull, read CLAUDE.md, docs/HANDOFF.md §1–3 and docs/lanes/images.md, then take the targets in its last "next step" (Chapter 1–2 gaps first, docs/COVERAGE.md and docs/PICTURE-QUEUE.md). Plans under ~150 frames, extract frames right after capture, then checks, HANDOFF Log line, lane Progress line, /go-live. Standard effort, no subagents, one short reply when it's live.
 ```

@@ -1,6 +1,6 @@
 # Gaps against database and info sites (5 Dec 2026)
 
-Research only, no app changes. Emma (5 Dec): "Look at the database sites and info on other websites to see if we're missing info or items etc across all app areas and if we could add more. Read and learn from them so we can include in plans". Work items from this file are added to `docs/PLAN.md` (Phase 5) and should be picked up as rows in `docs/HANDOFF.md` §3.
+Research only, no app changes. Emma (5 Dec): "Look at the database sites and info on other websites to see if we're missing info or items etc across all app areas and if we could add more. Read and learn from them so we can include in plans". Work items from this file are added to `docs/archive/PLAN.md` (Phase 5) and should be picked up as rows in `docs/HANDOFF.md` §3.
 
 ## Sources read
 | Source | On the approved list? | What it has |
