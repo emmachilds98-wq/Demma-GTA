@@ -50,6 +50,11 @@ The ranked plan is `docs/REVIEW-4.md` §4, the data gaps its §5. Each lane's ex
 - **Waiting on Emma**: scene-only encounters with no reward (don't add yet); the REVIEW-4 Focus chip question.
 - The full lane-by-lane list as it stood on 7 Dec is in `docs/archive/HISTORY.md` ("Archived from HANDOFF on 8 Dec 2026").
 
+## 4a. Possible future plans (not started; Emma 8 Dec 2026)
+- **Realistic in-game-style gun and car customisation menu** (Emma: a model that looks like it does in game as we build it, built from the custom menu adding parts, cheap on usage). Agreed approach: use menu walkthrough videos where the camera is fixed while parts swap. A script grabs a frame on each scene change (e.g. ffmpeg scene detection), OCR reads the part name and price off the menu, and Claude only matches labels to the app's data and spot-checks. App shows the frame as parts are picked; layer cut-out parts for combos. Pilot on one gun and one car first and measure usage before scaling. Video leads and capture belong to the PC thread; credit videos (CC BY only, `docs/VIDEO-STILLS.md`).
+- **Not recommended**: true 3D (models can't be extracted, AI-made 3D looks off) and AI image or video generation (inaccurate, costly).
+- **New-sites sweep** is the next data task: see the 12:50 entry in the Log (gta6bible.com, gta6wiki.io, gta6-wiki.org, other new sites, old sources).
+
 ## 5. Checks before every go-live
 §3 item 4. The Pages workflow runs `check_accuracy.js` and `smoke.js` itself (job `checks`) and only deploys when both pass: a red `checks` job means fix and push again. If only the deploy step fails, don't re-run failed jobs: dispatch a fresh run (`gh api -X POST repos/emmachilds98-wq/Demma-GTA/actions/workflows/pages.yml/dispatches -f ref=main`), wait ~45 s, repeat once if needed.
 
