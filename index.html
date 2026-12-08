@@ -3839,9 +3839,9 @@ const searchExtra = q => { const g = [], has = t => String(t).toLowerCase().incl
   if (lh0) g.push(["Map layers", lh0]);
   /* guns: shop guns (catalogue) and special versions at your chapter */
   const gs = WDB.filter(w => (w[0] !== "w46" || st.ch >= 2 || st.sScope !== "cur") && has(w[1] + " " + w[3])), us = WUNQ.filter(v => (st.sScope !== "cur" || wvOk(v)) && has(v[1]));
-  const gh = gs.map(w => sqCard(sqEsc(w[1]), `<span class="bd c">${w[3]}</span>`, "", `<button class="jl t" data-jump="${w[0]}">Gun stats</button>${wvOf(w[0]).length ? `<button class="jl t" data-gosp="${w[0]}">Shop vs special (${wvOf(w[0]).length})</button>` : ""}`, w[9])).join("")
-    + us.map(v => { const b = WDB.find(w => w[0] === v[2]); return sqCard(sqEsc(v[1]), `<span class="bd ${WHOW[v[3]][1]}">Special${b ? " " + sqEsc(b[1]) : ""} · ${WHOW[v[3]][0]}</span>`, sqEsc(v[4]), (v[2] ? `<button class="jl t" data-gosp="${v[2]}">Shop vs special</button>` : `<button class="jl t" data-gosp="">Special melee</button>`) + wvLink(v[6])); }).join("");
-  if (gh) g.push(["Guns", gh]);
+  /* 8 Dec 2026: the catalogue guns are already the "Guns" group (wCard, with Full page and Compare), so this group is only the special versions: one "Guns" group, one "Special guns" group */
+  const gh = us.map(v => { const b = WDB.find(w => w[0] === v[2]); return sqCard(sqEsc(v[1]), `<span class="bd ${WHOW[v[3]][1]}">Special${b ? " " + sqEsc(b[1]) : ""} · ${WHOW[v[3]][0]}</span>`, sqEsc(v[4]), (v[2] ? `<button class="jl t" data-gosp="${v[2]}">Shop vs special</button>` : `<button class="jl t" data-gosp="">Special melee</button>`) + wvLink(v[6])); }).join("");
+  if (gh) g.push(["Special guns", gh]);
   /* cars */
   const cs = VDB.filter(v => has(v[1] + " " + v[3]));
   const chh = cs.slice(0, 20).map(v => { const vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return sqCard(sqEsc(v[1]), `<span class="bd c">${v[3]}</span>`, "", `<button class="jl t" data-jump="${v[0]}">Car stats</button>`, vi[0] ? "$" + vi[0].toLocaleString("en-GB") : ""); }).join("") + (cs.length > 20 ? `<p class="note">${cs.length - 20} more in Collect, Car stats.</p>` : "");

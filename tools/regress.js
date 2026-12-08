@@ -172,7 +172,7 @@ const srv = http.createServer((q, r) => {
     t(JSON.stringify(s1.done) === JSON.stringify(s0.done) && s1.ch === s0.ch && JSON.stringify(s1.want || {}) === JSON.stringify(s0.want || {}), "map index: tabs only change what's shown, never ticks, chapter or stars"); }
   // Back from a result returns to the search with its query and scroll
   { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);
-    await p.evaluate(() => [...document.querySelectorAll("#resList [data-jump]")].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);
+    await p.evaluate(() => [...document.querySelectorAll('#resList [data-jump^="m"]')].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);
     await p.goBack(); await wait(900);
     t(await p.evaluate(y => location.hash === "#q=gun" && document.querySelector("#q").value === "gun" && Math.abs(scrollY - y) < 60, y), "search: Back from a result restores the query and scroll", await p.evaluate(() => location.hash + " " + scrollY)); }
   // layer card: a spot that names its item shows one button; otherwise linked items are one compact line
