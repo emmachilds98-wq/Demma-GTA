@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 02:00 UTC: data lane bulk-source pass (new data thread)
+- Diffed Open GTA 6 Map (8,555 pts), GTA6Help stores, weapons and places.csv against the app: nearly all already in (details in SWEEP-SEEN "Bulk-source pass"). Added the 15 missing spots (`sv` 6, `hp` 2, `rl` 5, `mb`, `ss`, `cp`; dashed). check_accuracy 0, smoke 0 (6,743 pins); regress skipped (data only). Next: gaps one by one: 19 one-guide car prices and car facts, looks batch 2 pins, small shooting-range and pool-table layers.
+
 ### 8 Dec 2026, 01:40 UTC: "use less" rules and lean repo ("Review last 2 days" thread, Emma 01:06–01:08)
 - §3 rewritten: two lanes plus pictures, bigger batches, Sonnet for routine work, bulk sources first, checks once per batch, few replies. HANDOFF cut from 131 KB to ~15 KB; old lanes, to-do and Log entries moved to `docs/archive/HISTORY.md`; finished docs moved to `docs/archive/` (index there). CLAUDE.md points to the few files a new session needs; starter prompts rewritten.
 
