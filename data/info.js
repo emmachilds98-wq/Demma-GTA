@@ -129,6 +129,25 @@ const TIPS = [
   ["Throw a melee weapon","Aim with L2 / LT and tap R2 / RT for a quick throw. Hold R2 / RT and click R3 / RS to see the arc first.",{h:1,u:"One guide so far."}],
   ["Choke-out","While grabbing, hold Square / X and press the D-pad.",{h:1,u:"One guide and one video; others didn't find it."}],
   ["Stamina","Punching, blocking and dodging all drain it. Running, cycling, swimming and the gym raise it for good."]]],
+ /* Fighting moves (8 Dec 2026, mechanics lane): BroModding, Mobalytics and MmoGah combat guides; Reddit r/GTA6 melee threads agree on grab-and-suplex. Inputs differ between guides, so each row says how many agree. Default layout; Classic swaps Square / X for Circle / B. */
+ ["Fighting moves: grabs, throws, kicks",[
+  ["No fixed combos","There's no combo list to learn. Which move you get depends on how far away you are, whether you're in front, beside or behind, which way you push the left stick, tap or hold, and how hurt they are. Land a few strikes first: healthy enemies break out of grabs.",{n:1}],
+  ["Jason and Lucia fight differently","Jason is a brawler (dropkick, suplex, double punch). Lucia is more technical (kicks, submissions). Most grabs work for both.",{n:1,u:"The split comes from two guides; neither lists every move for each."}],
+  ["Throw into a wall, rail or water",["Hold R2 / RT to grab.","Push the left stick towards the wall, railing or water.","Press R2 / RT again."],{h:1,u:"Two guides. One warns that a throw into water or off a ledge counts as a kill for your Criminal Profile."}],
+  ["German suplex (Jason)",["Sneak up behind them and hold R2 / RT to grab.","Hold Square / X briefly, then let go.","Pull the left stick back and press Square / X."],{h:1,u:"Two guides agree on Jason and a knockout, but one says push the stick diagonally down-left and mash Square / X. Try both."}],
+  ["Body slam and Attitude Adjustment",["Grab from the front (side works too).","Hold Square / X briefly, then let go.","Pull the stick back and press Square / X for a body slam. Tilt it sideways for the Attitude Adjustment."],{h:1,u:"One guide (still being updated)."}],
+  ["Flying triangle choke",["Grab from the front.","Push the left stick straight down and press Square / X.","Keep tapping Square / X until they go limp."],{h:1,u:"Two guides; one ties it to Lucia."}],
+  ["Arm break",["Grab them.","Push the stick diagonally down and press Square / X to trip them.","Push it down and press Square / X again to break the arm. Stop after the trip if you'd rather keep punching."],{h:1,u:"Two guides; they differ on whether R2 / RT or Square / X is the second press."}],
+  ["Single leg takedown","Grab, push the stick diagonally down and hold Square / X (don't tap it).",{h:1,u:"Two guides."}],
+  ["Lift slam (Jason)",["Grab them.","Push the stick towards a wall and press R2 / RT again.","Tap Square / X to lift and slam: they're out."],{h:1,u:"One guide."}],
+  ["Scoop slam","They must already be hurt. Grab, hold L2 / LT, push the stick diagonally down-right, press Square / X, then Square / X again. On a healthy enemy you usually get a Rock Bottom instead.",{h:1,u:"One guide."}],
+  ["Running moves","Sprint (not a jog) and press Square / X. Jason throws a dropkick (more often from the side), Lucia a spinning kick. Hold Square / X on a full sprint for a spear, from the front or back. If you both run at each other you may get a clothesline.",{n:1,h:1,u:"Dropkick, spinning kick and spear: two guides. Clothesline: one."}],
+  ["Lucia's kicks","Standing close, hold Square / X for a hook kick. A little further away it becomes a spinning back kick that can send them flying.",{h:1,u:"One guide."}],
+  ["Lucia against bike riders","Press Square / X from the side for a kick, from behind for a different kick, or from the front for a running clothesline that knocks them off. Once they're down she can stomp.",{h:1,u:"One guide."}],
+  ["Jason's double punch","When two enemies stand close together, one punch can hit both.",{h:1,u:"One guide."}],
+  ["Perfect dodge","Press Cross / A as the hit lands. A good dodge flashes the screen purple and gives you stamina back, on police too.",{h:1,u:"One guide."}],
+  ["Melee weapons","Nine standard ones: baseball bat, golf club, hammer, pool cue, knives, brass knuckles and a switchblade. They use the fist-fight buttons. Ammu-Nation sells some (brass knuckles about $95, switchblade about $290); others lie around Leonida. Square / X still swings while you drive.",{u:"Prices and the list are from one guide."}],
+  ["Does Strength hit harder?","Nobody has shown it. Strength raises your maximum health; Cardio gives a bigger stamina bar, and when stamina runs out your hits get weaker. Back off and block to recover.",{u:"Two guides agree on stamina; the Strength point is only 'not shown'."}]]],
  ["Driving",[
   ["Pedals and handbrake","R2 / RT accelerates, L2 / LT brakes and reverses, Cross / A is the handbrake."],
   ["Lights and ducking","Tap Circle / B for the headlights. Hold it to duck down: police are less likely to see you, and you take fewer bullets.",{h:1}],
@@ -152,6 +171,7 @@ const TIPS = [
   ["How cars handle","Wet roads mean longer stopping and earlier slides. Tall pickups and SUVs can roll in hard corners. Rear-wheel-drive muscle cars spin if you floor them mid-bend. Low sports cars bog down in sand and mud. Fast cars and muscle cars use fuel quicker.",{u:"One guide so far."}],
   ["Damage you can feel","Heavy hits can hurt the engine or rip off a wheel, and a car that pulls to one side has suspension damage. Fix it at a pump or Pay 'n' Spray before a chase or a mission.",{u:"One guide so far."}]]],
  ["Stealing cars",[
+  ["Hijack a bus","Hold Triangle / Y on the driver, then throw them out and drive off. Inside a bus, click R3 / RS for a rear-facing camera.",{h:1,u:"One guide."}],
   ["Scan it first",["Hold D-pad Up to open the WAiNK scanner.","Point it at the car and press R1 / RB.","Read the result: locked or not, alarm, tracker, and whether it's keyless."],{n:1}],
   ["Getting in","Unlocked: Triangle / Y. Locked: smash the window (loud, can set off the alarm) or use the Slim Jim.",{n:1}],
   ["Slim Jim",["At the driver's or passenger door, press Triangle / Y.","Turn the right stick round to fill the gauge until the lock pops.","Hotwire it at the prompt once you're in."],{n:1,ch:2}],
