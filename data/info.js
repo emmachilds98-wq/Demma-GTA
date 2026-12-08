@@ -256,7 +256,7 @@ const TIPS = [
   ["Cap backwards, hat off","Hold L1 / LB, go to Items, highlight the cap and use Wear Style. Hats and sunglasses come off there too.",{n:1,h:1}],
   ["Radio on foot","Buy headphones at an electronics shop and wear them from the item wheel. Then hold D-pad Left for stations, or double-tap it to switch on and off.",{n:1,h:1}],
   ["Feed a dog or cat","Buy pet food first. Hold L2 / LT on the animal and praise it until Feed appears.",{n:1,h:1}],
-  ["How many to find?","Doubloons 99 (three guides agree; sell them to Kenton Rees for more than a pawn shop pays). Messages in a bottle 6, all off the Shoeless Keys. Meteorites about 330: the two counts we have are 328 and 335, so don't trust a 100% tick until a third guide settles it.",{u:"Meteorite total: two guides, two numbers."}]]],
+  ["How many to find?","Doubloons 99 (three guides agree; sell them to Kenton Rees for more than a pawn shop pays). Messages in a bottle 6, all off the Shoeless Keys. Meteorites: fan maps are still adding them (308, 321, 328 and 335 in one day), so treat 335 as the highest count so far, not a final total.",{u:"Meteorite total: guides disagree and are still counting."}]]],
  ["Control settings",[
   ["Three layouts","Settings, Control Scheme: Default, Classic and Left-Handed, each with a preview. Single buttons can't be remapped. This page uses Default."],
   ["Classic","Closest to GTA V on foot: Cross / A runs, Square / X jumps, Circle / B is melee, L3 / LS crouches. Vehicles stay the same."],
