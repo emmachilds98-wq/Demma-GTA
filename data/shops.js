@@ -1,6 +1,11 @@
 /* Gun shops, mod shops, Pay 'n' Spray and style shops.
    Data only, loaded by index.html with <script src> before the app code, so the app sees these names as globals.
    Keep it plain data: no references to the app's functions or state (st), or the page breaks. See CLAUDE.md. */
+/* Good to know for shops, salons and looks (shown as a box on the pin sheet, salon/shop sheet and look sheet; the same box finds already have).
+   GOOD[key] = {who, when, buy, keep, miss, tip}: key is a shop/salon branch id (n1, s12...), the shop or salon NAME exactly as listed, or a look id (lkJc-...).
+   Every field is optional, one short plain sentence in UK English, no HTML. who = Jason, Lucia or both; when = chapter or opening condition; buy = what it sells and price band;
+   keep = whether purchases stay (clothes and hair stay; say if not); miss = what is gone and after which chapter, or leave out; tip = one useful thing. Single-source facts end "(one source)". */
+const GOOD = {};
 /* gun shops: [id, name, county, area, region, selection, unique variant] */
 const SHOPS = [
  ["n1","Barrage Gun Supply","Mariana","Southwind, near Mile Zero Air Station","KY","Standard","Mossy Mediator"],

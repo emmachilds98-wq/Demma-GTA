@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 05:00 UTC: app lane batch 4, Good to know for shops, salons and looks
+- Wired the box on the shop pin sheet, salon/shop sheet and look sheet. **Data lane: fill `GOOD` in `data/shops.js`** (schema comment above it): `GOOD[key] = {who, when, buy, keep, miss, tip}`, every field optional, one short UK-English sentence, no HTML; key = branch id (`n1`, `s12`), the shop/salon name exactly as listed, or a look id (`lkJc-...`). Single-source facts end "(one source)".
+- check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.
+
 ### 8 Dec 2026, 04:30 UTC: app lane batch 3, Good to know on finds
 - Every Collect/search find card has a "Good to know" box (`gtk` in `index.html`): opens in Ch N, missable (gone after X) or not, counts towards 100% or not, Ultimate. Built from the row's own fields. Shops and looks have no such fields yet (data lane could add them).
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280; the pin-sheet check fails under `regress-all.js` load at 420/1280 but passes run alone (run those two alone if it trips).
