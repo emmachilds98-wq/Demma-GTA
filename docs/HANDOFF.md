@@ -68,6 +68,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - 106 stills: 95 hair, colour, beard, nail and makeup looks with salon and price, plus front or inside pictures of 11 salons. All from LaazrGaming, a standard-licence video (Emma allowed any source with credit; `"licence": "youtube"`). Still no picture: salons hs7, hs12, hs14, and looks not shown in the sampled frames.
 - Rejected: EPICTREASURE hair video (screen recording of a database site).
 
+### 8 Dec 2026, 03:00 UTC: app lane batch 2, Collect folds, parallel regress
+- Collect groups are `<details>`: her chapter's group, "Gone after" and "Easiest in" start open, the rest one tap away (state in `st.cgo`, display only; search/jump opens the group). `node tools/regress-all.js` runs 360/420/1280 together (use it instead of three runs).
+- check_accuracy 0, smoke 0, regress 245/245 at 360, 420 and 1280. Next: one page per thing with Good to know (finds, shops, looks), "Near: map centre" chip, merge the two Guns search groups.
+
 ### 8 Dec 2026, 01:55 UTC: picture batches 43–44 (pictures lane, Emma's PC)
 - 19 CC BY stills: 12 cars and bikes (DPJ, LunarGaming); Bargain World front and two priced items, map cards for ks64, ks6, ks9, the meteorite sell tip (How to Everything). Pearl House and the starter salons already had pictures; the full salon-menu videos found are Standard licence.
 - Next names `ccgta49` / `batch45`. Smoke 0; check_accuracy's only local flag is size from untracked `.scratch*` folders (tracked files ~460 MB). Request for the app lane: `tools/coverage.js` times out at line 38 on `main`, so COVERAGE.md was not refreshed.
@@ -77,6 +81,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - check_accuracy 0, smoke 0, regress 245/245 at 420 (+2 scenarios; the pin-sheet flake failed once, passed on rerun). 360/1280 not run this batch.
 - Next (app lane): Collect folded by group, one page per thing with Good to know, "Near: map centre" chip, merge the two Guns search groups, faster regress.
 ### 8 Dec 2026, 02:00 UTC: data lane bulk-source pass (new data thread)
+- 02:30: car price clash logged (CONFLICTS); new layers `sr` shooting ranges (15) and `pl` pool tables (36), 6,794 pins, checks 0.
 - Diffed Open GTA 6 Map (8,555 pts), GTA6Help stores, weapons and places.csv against the app: nearly all already in (details in SWEEP-SEEN "Bulk-source pass"). Added the 15 missing spots (`sv` 6, `hp` 2, `rl` 5, `mb`, `ss`, `cp`; dashed). check_accuracy 0, smoke 0 (6,743 pins); regress skipped (data only). Next: gaps one by one: 19 one-guide car prices and car facts, looks batch 2 pins, small shooting-range and pool-table layers.
 
 ### 8 Dec 2026, 01:40 UTC: "use less" rules and lean repo ("Review last 2 days" thread, Emma 01:06–01:08)
