@@ -337,6 +337,10 @@ Now confirmed (u dropped or narrowed): Free food at home, Hunger, How a gym sess
 Added: Health coming back (white line, heart colours), Zombix wears off (u), Don't over-train (u), Auto-drive won't start?, Towing (u); Gym cost now a price range; Boat trailers rewritten.
 Still one source: eat buttons, melee in the boot, landing gear, aim-help names, more helpers list, station finder, most gun-shop rows, Hot Together reward, start an outing.
 
+## Story lane batch 25 (8 Dec 2026, paused at Emma's request)
+- YouTube `KkLudDvU1jQ` (Jaac, Ch 3 missables), transcript: Halifax call-back and Ch 3 limit (Dubious Provenance), extra charges slow the heist police (Hidden Charges), Lorena's two $5,000 payments have no marker. Weapon, encounter and money items left for other lanes.
+- YouTube `vvLeO1JnwN4` (Hazard, Ch 4 missables): second source for Bad Driver! needing the bus getaway; Shayna's boyfriend choice (Free Call); Making Gainz injection clash logged in CONFLICTS.
+- YouTube `zd2dON2zcQs` (Hazard, Ch 3): read, not yet applied. Notes: refusing Halifax's first offer loses the Crowex watch; fences' hidden relationship perks. Next: `jV02vGr-BII`, `kYoBb3z9ngk`, `BWUjs-FxGIU`.
 ## Mechanics batch 11: driving and mod shops (7 Dec 2026, 22:25 UTC, mechanics lane)
 Read: GTABase driving tips, Technerdiness driving physics, KeenGamer 14 mod shops. Not read: games.gg driving (site fails), gfinity mod shops, gamertagmythras customisation, GTA Boss customisation (next pass for second sources).
 Added to `TIPS`: Driving +6 (handbrake turns, stop before getting out, car HUD, slow a chase `u`, how cars handle `u`, damage you can feel `u`); Cars +2 (mod shop basics, pick the right shop). Matched: Pro Build prices (car builder `VPART`), Serious Modder challenge, push/flip, door hit, leave engine running.

@@ -4,7 +4,7 @@
 
 **How it was checked**: `main` at `594ab9c` (PRs 56 and 58 merged today), served locally, Playwright at 420 × 860 (and the regress suite at 360 / 420 / 1280), Chapter 2 start state. Walked Now, Missions, Collect, Your look (Grills, Jewellery), Map, More and five searches. No console errors, no sideways scroll. Numbers from `check_accuracy.js`, `smoke.js`, `coverage.js` and the data files.
 
-Earlier reviews: `REVIEW.md` (done), `REVIEW-2.md` (done but item 15), `REVIEW-3.md` (batches 1–4 done; section F partly done, see §3). This file doesn't repeat what they cover.
+Earlier reviews: `docs/archive/REVIEW.md` (done), `docs/archive/REVIEW-2.md` (done but item 15), `docs/archive/REVIEW-3.md` (batches 1–4 done; section F partly done, see §3). This file doesn't repeat what they cover.
 
 ## 1. Stopped work, picked up today
 - **Open PRs at the start**: 56 (pictures lane: picture plan, 36 new CC BY videos logged, batch 43 plan) and 58 (looks lane: grills, 17 more jewellery pieces, full mod shop menu, clothes price-list links). Both were finished and checked by their lanes but never merged because wave 5 stopped. Merged into `main` today; check_accuracy 0 at Ch 2, smoke 0, regress 242/242 at 360, 420 and 1280; Grills page looked at 420 px.

@@ -1,6 +1,6 @@
 # Lane: Review whole app and fix usability
 
-**Owns**: `index.html`, `sw.js`, `tools/*.js`, `.github/workflows/`, `docs/REVIEW-*.md`, `docs/UX-TEST.md`, `docs/HOME-PLAN.md`
+**Owns**: `index.html`, `sw.js`, `tools/*.js`, `.github/workflows/`, `docs/REVIEW-*.md`, `docs/archive/UX-TEST.md`, `docs/archive/HOME-PLAN.md`
 
 **Branch and PR**: `claude/project-thread-y4sc2v`, draft PR (link in the Progress line below)
 

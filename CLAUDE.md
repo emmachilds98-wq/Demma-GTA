@@ -1,12 +1,12 @@
 # GTA VI guide — notes for Claude
 
-**Taking over?** Read `docs/HANDOFF.md` (the only handover: Emma's rules, current state, lanes, what's left, open conflicts), then `docs/ACCURACY.md`; `docs/TAKEOVER-PLAN.md` has the Windows setup and stills pipeline. Older handovers and Log entries are in `docs/HISTORY.md`; read it only when you need a detail. Emma never takes screenshots: don't ask. The ready-made starter prompt is in `docs/NEXT-SESSION-PROMPT.md`.
+**Taking over?** Read only: `docs/HANDOFF.md` §1–3 (Emma's rules, state, how we work), your lane's file in `docs/lanes/` (its last "next step"), and `docs/ACCURACY.md` when you touch facts or pins. Pictures lane also: `docs/VIDEO-STILLS.md` and `docs/TAKEOVER-PLAN.md` (Windows setup). The plan is `docs/REVIEW-4.md`. Finished and old docs are in `docs/archive/` (index `docs/archive/README.md`); grep them only when you need a past detail. Emma never takes screenshots: don't ask. The starter prompt is `docs/NEXT-SESSION-PROMPT.md`.
 
-**Working lean** (Emma, 5 Dec 2026): every thread works lean by default on standard Opus 5.5: no subagents or parallel agents, no raised effort, targeted file reads (grep and line ranges, not whole files), batched searches, re-run only the checks that failed while fixing, short replies. Quality checks (accuracy, smoke, regress, phone-width look, /go-live) are never skipped. Ask Emma before using more power (more threads, subagents, a bigger model or higher effort).
+**Use less** (Emma, 8 Dec 2026: "find more for less usage"; three accounts keep hitting limits; full rules in `docs/HANDOFF.md` §3): at most two lane threads plus pictures on her PC; bigger batches with one push, one go-live and one short Log entry each; Sonnet for routine work (data entry, pins, picture capture, merges), Opus for reviews, planning, tricky fixes and UI; standard effort, no subagents; bulk sources first (whole datasets, list pages) and grep `docs/SWEEP-SEEN.md` before reading a source; checks once per batch (accuracy and smoke always, regress only when the UI, map or search changed); grep and line ranges, never whole big files; one chat reply per finished batch. Ask Emma before using more power.
 
 **Project commands** (in `.claude/skills/`):
 - **/stills-batch**: one batch of CC BY YouTube stills, from search to live. Local desktop-app sessions only; YouTube blocks cloud sessions.
-- **/go-live**: commit, push to `main`, and prove the Pages deploy ran and the site serves the new files (`tools/check_live.py`). Use after every change. A push alone isn't enough: batch 13's push never started a deploy.
+- **/go-live**: commit, push to `main`, and prove the Pages deploy ran and the site serves the new files (`tools/check_live.py`). Use once per finished batch. A push alone isn't enough: batch 13's push never started a deploy.
 
 Sessions should be opened on this folder (`C:\Users\Emma\Downloads\Demma-GTA`), so this file, the commands and the `guide` preview server (`.claude/launch.json`, git-ignored) load.
 
@@ -61,7 +61,7 @@ There's also an older Claude artifact copy ("GTA VI"). Since 3 Dec 2026 Emma has
 Follow `docs/VIDEO-STILLS.md`. The registry is `tools/video-stills/stills.json`. `tools/video-stills/build_stills.py` regenerates the `op/y*.json` packs, `data/stills.js` and the credits paragraph. Don't hand-edit the generated parts.
 
 ## Checking a change
-Run `node tools/check_accuracy.js` (data links, inventory, and chapters: default view clean at Chapter 2, browsing other chapters labelled and never touching saved progress) and `node tools/smoke.js` (every view at 420 px: console errors, missing files, overflow, pictures, map); both exit 1 if anything needs a look. Then serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
+Once per batch, not per edit (HANDOFF §3 item 4). Run `node tools/check_accuracy.js` (data links, inventory, and chapters: default view clean at Chapter 2, browsing other chapters labelled and never touching saved progress) and `node tools/smoke.js` (every view at 420 px: console errors, missing files, overflow, pictures, map); both exit 1 if anything needs a look. Then serve the folder (`python3 -m http.server`) and open it with Playwright at a phone width (about 420 px):
 - no console errors;
 - the item you changed renders and its pictures open in the lightbox with the right credit;
 - in the default view at Emma's chapter, anything from a later chapter carries its chapter label; picking another chapter on the chapter bar shows it and leaves her progress alone.
