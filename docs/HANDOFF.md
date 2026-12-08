@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 07:20 UTC: app lane batch 8, 100% page counts more from her ticks
+- The 100% checklist (More → Challenges, `HUNDRED`) already counted missions, gang operations, challenges, cars, guns, flamingos and hoops; it now also shows "You've ticked N in Hunt list" for dive sets, card sets, WAiNK, underwater, magazines, meditation and stunts (`hcAuto`, via each row's `HC_LY` layer; bank jobs and payday loans share a layer so stay manual). Next: desktop two-pane, then one full page for finds/shops/looks.
+- check_accuracy 0, smoke 0; no regress needed (checklist text only).
+
 ### 8 Dec 2026, 06:55 UTC: app lane, map filter walk (no code change)
 - Walked the chips at 420 px (Deadlines, Focus on/off, Pins strength x3, Filters sheet): counts agree, no console errors, Focus and Deadlines clear each other cleanly. Left for the next app thread: one full page for finds/shops/looks (cars and guns have one), a 100% page from her ticks, desktop two-pane.
 

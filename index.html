@@ -2522,6 +2522,8 @@ const hcAuto = i => { const h = HUNDRED[i]; if (!h) return null; const t = h[1];
   if (/standard weapons/.test(t)) return {n:WDB.filter(w => st.done[w[0]]).length, lab:"Gun stats", go:"#collect/wdb"};
   if (/cocaine flamingos/.test(t) && isHu("cf")) return {n:huSet("cf").size, lab:"Hunt list", go:"#collect/hunt/cf"};
   if (/hoops/.test(t) && isHu("bh")) return {n:huSet("bh").size, lab:"Hunt list", go:"#collect/hunt/bh"};
+  /* 8 Dec 2026: every other row that has its own Hunt list (dive sets, cards, WAiNK, underwater, magazines, meditation, stunts...) counts from her Found ticks too; rows 3 and 4 share one layer, so they stay manual */
+  if (HC_LY[i] && i !== 3 && i !== 4 && isHu(HC_LY[i])) return {n:huSet(HC_LY[i]).size, lab:"Hunt list", go:"#collect/hunt/" + HC_LY[i]};
   return null; };
 const hcAutoRow = (A, g) => { const goal = g ? g[0] : A.of || A.n, of = A.of || (g ? g[1] : 0); return `<div class="hca"><div class="prgbar"><i style="width:${Math.min(100, goal ? A.n / goal * 100 : 0)}%"></i></div><p class="note">${A.n} of ${goal}${of && of > goal ? ` (${of} in the game)` : ""} from your ticks in ${A.go ? `<a class="lnk" href="${A.go}">${A.lab}</a>` : A.lab}.</p></div>`; };
 const renderChal = () => {
