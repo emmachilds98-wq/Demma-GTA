@@ -68,6 +68,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: picture batch 54, watches, hats, glasses and Dan The Delight (pictures lane)
+- 69 stills. 34 on c12 Luxury watches (one location frame each: map card or the room, watches 1 to 34, Grand Theft Guides CkmRZ2tIa4I). 11 Grand Theft Guides watch-store menu frames on the Triple Chronograph, Takio, Classic Analog and Eraso rows, 1 TJRH Nola frame, 8 Grand Theft Guides hat frames (Vice Beach Cap x4, Three Sheets, MID Modern, Always Late, Slouch Beanie), 1 TJRH Classic Aviators. 14 Dan The Delight frames (standard licence, credited) on mj1, mj2, mj6, mt10, mt11, mt12, v9, v12, v15, v22. Videos all standard licence.
+- Rejected: Journey Gz 2sQC0e0VF3I (streamer facecam and OTR watermark, no jewellery), Dan videos for mj11, mj12 (Lucia on screen, ours are Jason's magazines), mt3, mt4, mt9 and v11 (too dark or wrong spot). No Lion Signet Ring or glasses frame in TJRH. Hats video covers 213 hats but only 5 of our 12 hat rows are in it. Note: Aline's Thrift Takio watch ($107, golden yellow) and Hamlet Takio black and gold ($44) aren't in the JEWEL data.
+- Next free names ccgta55 / gta-cc-frames-55.json; frames backed up in Emma's Downloads as gta-cc-frames-54.json.
+
 ### 8 Dec 2026: planner extras (app lane, not yet pushed)
 - More, Cheats: "Closest to unlocking" (top 3 cheats whose unlock the app counts from challenge ticks). More, Challenges: "Sessions left to 100%" (rough minutes per 100% row in `HC_MIN`, our own guess, scaled by her ticks; 30/60/90/120 min session chips, `st.sesm`). Tips: new "Myths checked" group (8 myths from gta6.house, se7en.ws and GameRant; most marked two or one write-up). Data-lane request: add more myths to that TIPS group as they're found; tune `HC_MIN`. check_accuracy 0, smoke 0.
 
