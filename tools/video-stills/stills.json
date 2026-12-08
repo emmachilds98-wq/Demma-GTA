@@ -982,6 +982,24 @@
    "channel": "https://www.youtube.com/@xLunarGaming",
    "title": "GTA 6 - How To Get The Pussycat Mammatus Standout Unique Vehicle",
    "licence_checked": "2026-12-08"
+  },
+  "Le3UrPSBv74": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "How To Make Jason and Lucia Look GOOD In GTA 6 (BEST OUTFITS)",
+   "licence_checked": "2026-12-08"
+  },
+  "Kc2deUFtke8": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - Where To Buy SKIRTS FOR LUCIA (Rare Clothing)",
+   "licence_checked": "2026-12-08"
+  },
+  "g8wX1Oz7KQg": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/@HowtoEverything01",
+   "title": "GTA 6 - The MOUNT KALAGA METEORITE Secret",
+   "licence_checked": "2026-12-08"
   }
  },
  "stills": [
@@ -6348,6 +6366,48 @@
    "video": "m2YfB5YNpDI",
    "t": 27,
    "caption": "In the hangar: the \"standout vehicle\" message"
+  },
+  {
+   "item": "ks67",
+   "video": "Le3UrPSBv74",
+   "t": 3,
+   "caption": "Bargain World, Port Gellhorn: the front door"
+  },
+  {
+   "item": "ks67",
+   "video": "Le3UrPSBv74",
+   "t": 63,
+   "caption": "Bargain World Ensemble outfit: Cuban shirt and denim shorts ($52)"
+  },
+  {
+   "item": "ks67",
+   "video": "Le3UrPSBv74",
+   "t": 72,
+   "caption": "Backlot City cropped tank, black ($35), at Bargain World"
+  },
+  {
+   "item": "ks64",
+   "video": "Le3UrPSBv74",
+   "t": 48,
+   "caption": "Map card: Hamlet Thrift"
+  },
+  {
+   "item": "ks6",
+   "video": "Kc2deUFtke8",
+   "t": 15,
+   "caption": "Map card: Urban Legendz, Crosstown"
+  },
+  {
+   "item": "ks9",
+   "video": "Kc2deUFtke8",
+   "t": 31,
+   "caption": "Map card: Slinger, Decor District"
+  },
+  {
+   "item": "e35",
+   "video": "g8wX1Oz7KQg",
+   "t": 46,
+   "caption": "In the crater: sell meteorites to Kenton or at a pawn shop"
   }
  ]
 }

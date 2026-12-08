@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 01:55 UTC: picture batches 43–44 (pictures lane, Emma's PC)
+- 19 CC BY stills: 12 cars and bikes (DPJ, LunarGaming); Bargain World front and two priced items, map cards for ks64, ks6, ks9, the meteorite sell tip (How to Everything). Pearl House and the starter salons already had pictures; the full salon-menu videos found are Standard licence.
+- Next names `ccgta49` / `batch45`. Smoke 0; check_accuracy's only local flag is size from untracked `.scratch*` folders (tracked files ~460 MB). Request for the app lane: `tools/coverage.js` times out at line 38 on `main`, so COVERAGE.md was not refreshed.
+
 ### 8 Dec 2026, 02:10 UTC: app lane batch 1, map Focus, short search answers, reports on layer spots
 - Map **Focus** chip (row above the map; `mapFocus`, not saved): shows only deadlines, My list and unfinished things within 2.5 km of the map's middle (shops included), hides layers and place labels, keeps the next-story pin; follows the map as it moves; Show all / Defaults / tapping Focus again return everything. Search groups with more than 7 hits show the best 5 and a Show all button. Right / Not right now also on layer-spot sheets (id `ly:<layer>:<x>,<y>`; `tools/read_reports.js` reads it) and a toast at every 5th report says to send them.
 - check_accuracy 0, smoke 0, regress 245/245 at 420 (+2 scenarios; the pin-sheet flake failed once, passed on rerun). 360/1280 not run this batch.

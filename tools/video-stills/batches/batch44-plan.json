@@ -1,4 +1,8 @@
 {"videos": {
-  "Le3UrPSBv74": {"length": 77, "every": 2},
-  "Kc2deUFtke8": {"length": 61, "every": 2}
+  "Le3UrPSBv74": {"length": 77, "ranges": "0:00-1:17", "every": 3},
+  "Kc2deUFtke8": {"length": 61, "ranges": "0:08-1:01", "every": 4},
+  "bOqnezOBgFM": {"length": 117, "ranges": "0:02-1:57", "every": 4},
+  "-DcBwcar7SU": {"length": 105, "ranges": "0:01-1:45", "every": 3},
+  "g8wX1Oz7KQg": {"length": 66, "ranges": "0:37-1:06", "every": 3},
+  "ON58vWCCYqs": {"length": 54, "ranges": "0:01-0:54", "every": 4}
 }}
