@@ -249,6 +249,18 @@ const TIPS = [
  /* Food, sleep, training and fuel (added 7 Dec 2026, mechanics lane). Own words from gfinityesports diet guide, ofzenandcomputing stats guide,
     nerdzap tips, GamesRadar (Dazed deep-dive), PC Gamer and KeenGamer fuel guides, ggrecon (Push Square) and egamers settings guides, ixbt.games hidden features.
     Two or more agree unless marked u. */
+ ["Display, sound and HUD settings",[
+  ["Motion blur","Settings, Display, Visual Effects, Motion Blur Strength: it starts at 3. Three guides say lower it (0 is the sharpest) because signs and road markings smear when you turn the camera."],
+  ["Queasy in the car or on foot?","Settings, Camera, Comfort: turn Camera Shake off and lower Camera Bob (it affects walking, running and swimming). Weapon Sway can be switched off too, though sniper rifles still sway.",{"n":1}],
+  ["Hard to see things?","Settings, Display: High Contrast Shaders (off by default) turn the world grey while you, allies, threats and things you can use keep their colour. The HUD also has Colour Adjustments for Protan, Deutan and Tritan, and a Focus Trail colour-blind mode (on or off only)."],
+  ["Subtitles and text size","Settings, UI, Subtitles & Captions: turn them on, then raise the text size and background. One guide says to pick On rather than Mission Only so you catch radio, phone and street chatter.",{"u":"One guide on the Mission Only wording."}],
+  ["Sound","Mute Licensed Music (for streaming), Tinnitus Reduction (ringing after explosions), Screen Narration and Audio Descriptions (English only). One guide adds a mono option and raising dialogue volume if the music drowns it.",{"u":"Mono and dialogue volume: one guide."}],
+  ["Minimap, compass and GPS","Keep the minimap on Dynamic or On. The compass is off by default: On shows it all the time, Dynamic only while driving, wanted or pressing Down on the D-pad. Turn GPS voice on if you miss turns.",{"u":"Compass details and GPS voice: one guide each."}],
+  ["Reticle and units","The weapon reticle can be Default or Large and its shape Complex, Simple or Dot. Units switch between imperial and metric, Celsius and Fahrenheit, 12 and 24 hour."],
+  ["Fuel gauge","One guide says to turn the fuel gauge on before flying: a plane that runs dry crashes.",{"u":"One guide."}],
+  ["Progress messages","Keep HUD notifications and Progress Notifications on: they confirm when a collectible or activity registers, and Dunk's calls need them. Trim pop-ups only if they clutter the screen.",{"u":"The Progress Notifications name is from one guide."}],
+  ["No performance mode","Two guides say there is no quality or performance choice: consoles run at 30 frames a second, and a 120 Hz TV makes no difference. Set the TV to Game Mode and switch off motion smoothing."]
+ ]],
  ["Food, drink and sleep",[
   ["Eat and drink",["Press Triangle / Y at a fridge, cupboard or counter to pick something up.","Hold R1 / RB to eat or drink a bit at a time.","Let go to stop; you can then put it down or bin it (binning helps your profile)."],{u:"One guide gives these buttons."}],
   ["Free food at home","Safehouse fridges and cupboards are free and restock every time you're back: protein shakes, water, beer, snacks, fruit and a coffee machine."],
