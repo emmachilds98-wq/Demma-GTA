@@ -2136,151 +2136,85 @@
   "date": "2026-12-08"
  },
  "v49": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 4,
   "date": "2026-12-08"
  },
- "v16": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 2,
-  "date": "2026-12-08"
- },
  "g47": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 4,
   "date": "2026-12-08"
  },
  "mt17": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 17,
   "date": "2026-12-08"
  },
  "mj9": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 4,
   "date": "2026-12-08"
  },
  "mj6": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 11,
   "date": "2026-12-08"
  },
- "ml7": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 2,
-  "date": "2026-12-08"
- },
- "mj13": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 1,
-  "date": "2026-12-08"
- },
- "mj5": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 2,
-  "date": "2026-12-08"
- },
  "mj1": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 14,
   "date": "2026-12-08"
  },
  "mj2": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 33,
   "date": "2026-12-08"
  },
- "mj10": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 3,
-  "date": "2026-12-08"
- },
  "ml2": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 18,
   "date": "2026-12-08"
  },
  "ml9": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 17,
   "date": "2026-12-08"
  },
- "v35": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 1,
-  "date": "2026-12-08"
- },
- "v39": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 2,
-  "date": "2026-12-08"
- },
- "v40": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 0,
-  "date": "2026-12-08"
- },
  "mt5": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 4,
   "date": "2026-12-08"
  },
  "mt9": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 5,
   "date": "2026-12-08"
  },
- "mt12": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 2,
-  "date": "2026-12-08"
- },
- "mt13": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 1,
-  "date": "2026-12-08"
- },
  "mt15": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 6,
   "date": "2026-12-08"
  },
  "e75": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 7,
   "date": "2026-12-08"
  },
- "v1": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
-  "how": "twosrc",
-  "err_m": 1,
-  "date": "2026-12-08"
- },
  "v15": {
-  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree (MapGenie calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
   "how": "twosrc",
   "err_m": 5,
   "date": "2026-12-08"
