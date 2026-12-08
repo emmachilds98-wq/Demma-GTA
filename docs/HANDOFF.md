@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 07:45 UTC: app lane batch 9, desktop two-pane map
+- At 1100 px wide and 640 px tall or more, the Map page is two panes: map on the left, deadline line, area jumps and "In this part of the map" list on the right (CSS only, `#v-map.on` grid). Phones and narrow windows unchanged. Looked at 1400 px: no overflow. Next: one full page for finds/shops/looks (cars and guns have one); Collect/Missions two-pane is not done.
+- check_accuracy 0, smoke 0, regress 245/245 at 1280 (CSS only, so 360/420 skipped).
+
 ### 8 Dec 2026, 07:20 UTC: app lane batch 8, 100% page counts more from her ticks
 - The 100% checklist (More → Challenges, `HUNDRED`) already counted missions, gang operations, challenges, cars, guns, flamingos and hoops; it now also shows "You've ticked N in Hunt list" for dive sets, card sets, WAiNK, underwater, magazines, meditation and stunts (`hcAuto`, via each row's `HC_LY` layer; bank jobs and payday loans share a layer so stay manual). Next: desktop two-pane, then one full page for finds/shops/looks.
 - check_accuracy 0, smoke 0; no regress needed (checklist text only).
