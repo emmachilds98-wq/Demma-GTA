@@ -1234,10 +1234,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .cgrp{margin:16px 0 4px;padding:2px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--c,var(--sea)) 7%,transparent);border-left:4px solid var(--c,var(--sea))}
 .cgrp.cg-r{--c:var(--coral)}.cgrp.cg-y{--c:#e8a200}.cgrp.cg-t{--c:var(--sea)}
 .mtg[data-peek]{-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
-#lmap[data-pop="1"] .mp:not(.hit),#lmap[data-pop="1"] .mcl,#lmap[data-pop="1"] .lyd{opacity:.62;transform:scale(.8)}
-#lmap[data-pop="2"] .mp:not(.hit),#lmap[data-pop="2"] .mcl,#lmap[data-pop="2"] .lyd{opacity:.32;transform:scale(.62)}
-#lmap[data-pop="1"] .leaflet-overlay-pane svg{opacity:.7}#lmap[data-pop="2"] .leaflet-overlay-pane svg{opacity:.4}
-#lmap.peek .mp,#lmap.peek .mcl,#lmap.peek .lyd{visibility:hidden}#lmap.peek .leaflet-overlay-pane svg{opacity:0}
+#lmap[data-pop="1"] .mp:not(.hit),#lmap[data-pop="1"] .mcl,#lmap[data-pop="1"] .lyd,#lmap[data-pop="1"] .atmd,#lmap[data-pop="1"] .blp:not(.hit){opacity:.62;transform:scale(.8)}
+#lmap[data-pop="2"] .mp:not(.hit),#lmap[data-pop="2"] .mcl,#lmap[data-pop="2"] .lyd,#lmap[data-pop="2"] .atmd,#lmap[data-pop="2"] .blp:not(.hit){opacity:.32;transform:scale(.62)}
+#lmap[data-pop="1"] .leaflet-overlay-pane>*{opacity:.7}#lmap[data-pop="2"] .leaflet-overlay-pane>*{opacity:.4}
+#lmap.peek .mp,#lmap.peek .mcl,#lmap.peek .lyd,#lmap.peek .atmd,#lmap.peek .blp{visibility:hidden}#lmap.peek .leaflet-overlay-pane>*{opacity:0}
 .gtk{margin:6px 0;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--sea) 8%,transparent);font-size:13.5px}.gtk b:first-child{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.gtk ul{margin:2px 0 0;padding-left:18px}.gtk li{margin:1px 0}
 .cgrp>.gh{margin:10px 0 2px;cursor:pointer;list-style:none;min-height:36px}.cgrp>.gh::-webkit-details-marker{display:none}.cgx{margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}.cgrp[open]>.gh .cgx{transform:rotate(-135deg)}.cgn{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
 .csh{display:flex;align-items:baseline;gap:6px;margin:12px 2px 6px;font:800 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.csh b{color:var(--ink)}.csh span{font-weight:600}
@@ -1845,6 +1845,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <p class="lead">Saved on this device.</p>
       <div id="lookBox"></div>
       <div class="row"><button class="btn ghost" id="lookReset">Back to default look</button></div>
+      <div class="row"><span>Spoilers (story trophies, later-chapter pins)</span><button class="btn ghost" id="spoTog" type="button">Off</button></div>
       <div class="row"><span>Ultimate Edition items</span><button class="btn ghost" id="ueTog" type="button">On</button></div>
       <details class="find" id="myph" open><summary>Your photos</summary>
         <p>Add your own screenshots to any item, secret, place or shop with its <b>Add photo</b> button. They're saved only in this browser on this device and never uploaded, so add them on the phone you use the guide on.</p>
@@ -2068,6 +2069,9 @@ migrate(st);
 if (RAW && Object.keys(st.done).length) { const l = snaps()[0]; if (!l || Date.now() - l.at > 20 * 3600e3) snap("daily copy", RAW); }
 /* Ultimate Edition items show by default; "No" on the home screen or in More → Look hides them (st.noUE, applied on load) */
 if (st.noUE) { for (let i = COL.length - 1; i >= 0; i--) if (COL[i][7]) COL.splice(i, 1); }
+/* Spoiler choice (st.spo: 1 show, 0 hide, unset = hide as before). Gates only the 13 secret story trophies and, once answered "No", turns the map's Hide spoilers on. */
+if (st.spo === 1 && typeof STROPHIES !== "undefined") TROPHIES.push(...STROPHIES);
+const setSpo = (on, noReload) => { if (!!on === (st.spo === 1) && st.spo !== undefined) return; st.spo = on ? 1 : 0; if (st.mapf) st.mapf.nsp = on ? 0 : 1; save(); if (!noReload) location.reload(); };
 const setUE = on => { if (!on === !!st.noUE) return; st.noUE = !on; save(); location.reload(); };
 const save = () => { const v = JSON.stringify(st); try { localStorage.setItem("leonida-guide", v); } catch (e) {
   try { localStorage.removeItem(SNAPK); localStorage.setItem("leonida-guide", v); } catch (e2) { try { toast("This phone's storage is full: your last change wasn't saved. Make a backup code."); } catch (e3) {} } } };
@@ -3092,7 +3096,7 @@ const hsh = t => { let h = 2166136261; for (const ch of t) { h ^= ch.charCodeAt(
 const pinPos = (id, r) => { if (MANUAL[id]) return MANUAL[id]; const P = MAPR[r]; if (!P) return null; const xs = P.map(p => p[0]), ys = P.map(p => p[1]); const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); let h = hsh(id); for (let k = 0; k < 40; k++) { const x = x0 + 20 + (h % 1000) / 1000 * (x1 - x0 - 40); h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; const y = y0 + 20 + (h % 1000) / 1000 * (y1 - y0 - 40); h = Math.imul(h ^ (h >>> 11), 2246822519) >>> 0; if (r === "KY" || inPoly(x, y, P)) return [Math.round(x), Math.round(y)]; } return [Math.round((x0 + x1) / 2), Math.round((y0 + y1) / 2)]; };
 /* moved to data/map.js: ACT_REG, COL_REG */
 const MTYPES = [["sec","Secrets","#8d73ff"],["enc","Encounters","#ff7a7d"],["act","Activities","#14a6a0"],["col","Special items","#e8a200"],["gar","Garages","#9a6b3f"],["shop","Guns & fences","#3d6fd6"],["car","Mods & Pay 'n' Spray","#5d6475"],["style","Clothes, hair & tattoos","#c2409f"],["gop","Gang operations","#c4541a"]];
-let mapF = {sec:1, enc:1, act:1, col:1, gar:1, shop:1, car:1, style:1, gop:1}, mapMS = false, mapATM = true, mapL = {}, mapMine = false, mapZ = 1, mapHideDone = false, mapNoSp = false, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false, mapFocus = false, mapFocusC = null, mapOff = false, mapK = {}, mapJ = "", mapWant = false, wantSet = new Set();
+let mapF = {sec:1, enc:1, act:1, col:1, gar:1, shop:1, car:1, style:1, gop:1}, mapMS = false, mapATM = true, mapL = {}, mapMine = false, mapZ = 1, mapHideDone = false, mapNoSp = st.spo === 0, mapDue = false, mapQ = "", mapWho = "all", mapReg = "all", mapUE = false, mapFocus = false, mapFocusC = null, mapOff = false, mapK = {}, mapJ = "", mapWant = false, wantSet = new Set();
 const MF_DEF = {sec:1, enc:1, act:1, col:1, gar:1, shop:1, car:1, style:1, gop:1};
 const MGL = {plane:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
   pistol:'<path d="M2 6h16.5l.8-1H22v4.5h-3.2L17.6 12H13l-.8 2.2h-2.4L8.5 20H4.2l1.6-6.4L4.6 12H2z"/>',
@@ -3158,12 +3162,16 @@ const EYE = off => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3
 const MGI = (svg, c) => `<i class="gi"><svg viewBox="0 0 24 24">${svg}</svg></i>`;
 const mtg = (k, on, c, ic, label, aria) => `<button class="mtg${on ? " on" : ""}" data-mf="${k}" aria-pressed="${!!on}" style="--c:${c}"${aria ? ` aria-label="${aria}"` : ""}>${ic}${label}</button>`;
 const POPN = ["Full", "Faded", "Faint"]; /* Emma 8 Dec 2026: "in crowded pin areas ... it can obscure the road and buildings". Pin strength (st.pinOp 0-2, display only) and a Peek button (hold to hide pins, tap to latch) */
+/* 8 Dec 2026: Auto (st.pinOp unset, the default) fades pins only where they crowd the view: measured coverage of the visible map, with a gap between the on and off levels so it doesn't flicker. Tap cycles Auto, Full, Faded, Faint */
+let popAuto = 0; const popMan = () => st.pinOp === 0 || st.pinOp === 1 || st.pinOp === 2; const popLvl = () => popMan() ? st.pinOp : popAuto;
+const popName = () => popMan() ? POPN[st.pinOp] : "Auto";
+const popApply = () => { const M = document.getElementById("lmap"); if (!M) return; if (!popMan()) { const R = M.getBoundingClientRect(), A = R.width * R.height; let a = 0; if (A) for (const e of M.querySelectorAll(".leaflet-marker-icon")) { const r = e.getBoundingClientRect(); if (r.width && r.right > R.left && r.left < R.right && r.bottom > R.top && r.top < R.bottom) a += r.width * r.height; } if (LLY && LM) { const B = LM.getBounds(); LLY.eachLayer(l => { if (l instanceof L.CircleMarker && !(l instanceof L.Circle) && B.contains(l.getLatLng())) a += 170; }); } const c = A ? a / A : 0; popAuto = popAuto ? (c < 0.15 ? 0 : 1) : (c >= 0.25 ? 1 : 0); } M.dataset.pop = popLvl(); };
 let peekOn = false, peekT = 0; const setPeek = v => { peekOn = v; const m = document.getElementById("lmap"); if (m) m.classList.toggle("peek", v); $$("[data-peek]").forEach(b => b.classList.toggle("on", v)); };
 const mapAllOn = () => !mapOff && MTYPES.every(t => mapF[t[0]]) && PCAT.every(c => mapPC[c[0]]) && (!LM || mapATM) && LYS().every(k => mapL[k]) && !Object.keys(mapK).some(k => mapK[k]) && !mapDue && !mapUE;
 const mapAllOff = () => mapOff || (!MTYPES.some(t => mapF[t[0]]) && !PCAT.some(c => mapPC[c[0]]) && !mapATM && !mapMS && !LYS().some(k => mapL[k]));
 const mapAtDef = () => mfActive() === 0;
 const mapToggles = (pills) => (wantSet.size && !mapWant ? `<button data-mf="want" class="mtg" style="--c:#e0a800" aria-label="Show only my list">★ My list</button>` : "") + pills.map(p => `<button data-mf="${p[0]}" class="mtg on np" style="--c:#0a9bb8" aria-label="Remove filter: ${p[1]}">${p[1]} <span aria-hidden="true">✕</span></button>`).join("") + (st.wp && LM ? `<button data-mf="wp" class="mtg on" style="--c:#c13cff"><i class="gi">${WPI}</i>Waypoint</button><button data-mf="wpx" class="mtg on np" style="--c:#c13cff" aria-label="Clear waypoint">✕</button>` : "")
-  + (LM ? `<button data-mf="pop" class="mtg${st.pinOp ? " on" : ""}" style="--c:#6b7a8a" aria-label="Pin strength: ${POPN[st.pinOp | 0]}. Tap to change." title="Fade and shrink pins so the roads and buildings show">${MGI('<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/>')}Pins: ${POPN[st.pinOp | 0]}</button><button data-peek class="mtg" style="--c:#6b7a8a" aria-label="Peek: hold to hide pins, tap to switch them off and on" title="Hold to look at the map without pins; tap to switch them off or on">${MGI('<path d="M12 5c-5 0-8.5 4.2-9.5 7 1 2.8 4.5 7 9.5 7s8.5-4.2 9.5-7c-1-2.8-4.5-7-9.5-7zm0 3.2a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z"/>')}Peek</button>` : "")
+  + (LM ? `<button data-mf="pop" class="mtg${popMan() && st.pinOp ? " on" : ""}" style="--c:#6b7a8a" aria-label="Pin strength: ${popName()}. Tap to change." title="Fade and shrink pins so the roads and buildings show. Auto fades them only where they crowd the map">${MGI('<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"/>')}Pins: ${popName()}</button><button data-peek class="mtg" style="--c:#6b7a8a" aria-label="Peek: hold to hide pins, tap to switch them off and on" title="Hold to look at the map without pins; tap to switch them off or on">${MGI('<path d="M12 5c-5 0-8.5 4.2-9.5 7 1 2.8 4.5 7 9.5 7s8.5-4.2 9.5-7c-1-2.8-4.5-7-9.5-7zm0 3.2a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z"/>')}Peek</button>` : "")
   + mtg("focus", mapFocus, "#0a9bb8", MGI('<path fill-rule="evenodd" d="M12 8.5a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM11 2h2v3.1a7 7 0 015.9 5.9H22v2h-3.1a7 7 0 01-5.9 5.9V22h-2v-3.1A7 7 0 015.1 13H2v-2h3.1A7 7 0 0111 5.1zm1 5.1a5 5 0 100 9.8 5 5 0 000-9.8z"/>'), "Focus", "Show only deadlines, my list and things near the middle of the map; tap again for everything") + mtg("due", mapDue, "#e5484d", MGI('<path fill-rule="evenodd" d="M12 3.5a8.5 8.5 0 110 17 8.5 8.5 0 010-17zm0 3.2a5.3 5.3 0 100 10.6 5.3 5.3 0 000-10.6z"/>'), "Deadlines only", "Show only things with a chapter deadline")
   + (LM ? `<button data-near="c" class="mtg mact" style="--c:#fff" aria-label="What's open near the middle of the map">${MGI('<path fill-rule="evenodd" d="M11 1.5h2v2.6a8 8 0 016.9 6.9h2.6v2h-2.6a8 8 0 01-6.9 6.9v2.6h-2v-2.6A8 8 0 014.1 13H1.5v-2h2.6A8 8 0 0111 4.1zm1 4.5a6 6 0 100 12 6 6 0 000-12zm0 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z"/>')}Near here</button>` : "")
   /* 6 Dec 2026: the long row of type, layer and place chips moved into the Map index column (MIDX) */;
@@ -3474,7 +3482,7 @@ const renderMap = () => {
       const tc = {}; g.m.forEach(i => tc[i.t] = (tc[i.t] || 0) + 1); let a0 = 0; const tt = MTYPES.filter(t => tc[t[0]]), top = tt.reduce((m, t) => tc[t[0]] > tc[m[0]] ? t : m, tt[0]), ring = tt.map(t => { const s0 = a0; a0 += tc[t[0]] / g.m.length * 360; return `${t[2]} ${s0}deg ${a0}deg`; }).join(",");
       const big = zz < 1.75, pts = g.m.map(i => LM.project(g2ll(...placeOf(i).g), zz)), spread = Math.max(...pts.map(p => Math.hypot(p.x - pts[0].x, p.y - pts[0].y))), need = spread > 0.5 ? zz + Math.log2(30 / spread) + 0.3 : 99;
       L.marker(ll, {icon:L.divIcon({className:"", html:`<div class="mcl${big ? "" : " sm"}${due ? " dl" : ""}" style="--c:${top[2]};--ring:conic-gradient(${ring})" title="${tt.map(t => tc[t[0]] + " " + t[1].toLowerCase()).join(", ")}">${g.m.length}</div>`, iconSize:big ? [36, 36] : [30, 30]}), zIndexOffset:due ? 600 : 100}).on("click", () => { if (need > LM.getMaxZoom() || zz >= 4.5) openGroup(g.m); else LM.flyTo(ll, Math.min(LM.getMaxZoom(), Math.max(zz + 1, need)), {duration:0.5}); }).addTo(LPins); });
-    renderPlaces(); drawStory(); drawMy(); $("#lmap").classList.toggle("nolab", !mapLabels); $("#lmap").dataset.pop = st.pinOp | 0; $("#lmap").classList.toggle("peek", peekOn);
+    renderPlaces(); drawStory(); drawMy(); $("#lmap").classList.toggle("nolab", !mapLabels); popApply(); $("#lmap").classList.toggle("peek", peekOn);
     const q = mapQ.trim().toLowerCase(); if (q.length > 2 && renderMap.lq !== q) { renderMap.lq = q; const pm = plSearch(q); const pts = items.map(i => g2ll(...placeOf(i).g)).concat(pm.slice(0, 60).map(p => p.ll)); if (pts.length === 1) LM.setView(pts[0], Math.max(LM.getZoom(), 3)); else if (pts.length) LM.fitBounds(pts, {padding:[40, 40], maxZoom:3}); } if (!q) renderMap.lq = "";
     renderInView(); }
   const col = Object.fromEntries(MTYPES.map(t => [t[0], t[2]]));
@@ -3646,8 +3654,8 @@ const initLeaflet = () => {
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
   LPlaces.addTo(LM);
   TOWNS.forEach(t => L.marker(g2ll(t[1], t[2]), {icon:L.divIcon({className:"", html:`<div class="tl ${t[3]}">${t[0]}</div>`, iconSize:[0, 0]}), interactive:false, keyboard:false}).addTo(LTowns));
-  const zc = () => { const z = Math.max(0, Math.round(LM.getZoom())); $("#lmap").className = $("#lmap").className.replace(/\bzl\d\b/g, "") + " zl" + Math.min(z, 4); };
-  LM.on("zoomend", () => { zc(); renderMap(); }); LM.on("moveend", () => { if (mapFocus) { const c = focusC(), o = mapFocusC; if (!o || !c || Math.hypot(c[0] - o[0], c[1] - o[1]) > 400) { renderMap(); return; } } renderInView(); renderPlaces(); });
+  const zc = () => { const z = Math.max(0, Math.round(LM.getZoom())); $("#lmap").className = $("#lmap").className.replace(/\s*\bzl\d\b/g, "") + " zl" + Math.min(z, 4); };
+  LM.on("zoomend", () => { zc(); renderMap(); }); LM.on("moveend", () => { if (mapFocus) { const c = focusC(), o = mapFocusC; if (!o || !c || Math.hypot(c[0] - o[0], c[1] - o[1]) > 400) { renderMap(); return; } } renderInView(); renderPlaces(); popApply(); });
   LM.on("contextmenu", e => { setWp(e.latlng); openWp(); });
   LM.on("click", e => { if (!moveId) { mapHiX(); return; } const g = ll2g(e.latlng).map(Math.round); st.mv = st.mv || {}; st.mv[moveId] = g; moveId = null; save(); $("#lmap").classList.remove("mving"); drawATM(); renderMap(); toast("Pin moved"); }); drawWp();
   LM.fitBounds(tb); mapHome(); zc();
@@ -4144,7 +4152,7 @@ document.addEventListener("click", e => {
     else if (k.startsWith("reg:")) { mapReg = k.slice(4); if (LM) { const j = JUMPS.find(x => x[0] === mapReg); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); } }
     else if (k.startsWith("sty:")) { if (LM && mapStyle() !== k.slice(4)) { LBase[mapStyle()].remove(); st.mapStyle = k.slice(4); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } }
     else if (k === "ue") mapUE = !mapUE;
-    else if (k === "pop") { st.pinOp = ((st.pinOp | 0) + 1) % 3; save(); } else if (k === "want") mapWant = !mapWant; else if (k === "focus") { mapFocus = !mapFocus; if (mapFocus) { mapOff = false; mapWant = false; mapDue = false; } else mapFocusC = null; renderMap(); return; }
+    else if (k === "pop") { if (popMan()) { if (st.pinOp === 2) delete st.pinOp; else st.pinOp++; } else st.pinOp = 0; save(); } else if (k === "want") mapWant = !mapWant; else if (k === "focus") { mapFocus = !mapFocus; if (mapFocus) { mapOff = false; mapWant = false; mapDue = false; } else mapFocusC = null; renderMap(); return; }
     else if (k === "mstory") mapMS = !mapMS;
     else if (k === "atm") mapATM = !mapATM;
     else if (k === "mine") mapMine = !mapMine;
@@ -4238,6 +4246,7 @@ const areaCards = () => { const rc = wRegs(), base = (MBASE[st.ch] || [])[3], re
 const areasNow = () => { const el = $("#areasNow"); if (el) el.innerHTML = `<div class="gh"><i class="dot t"></i><b>Areas</b><span class="note">open and not done</span></div><div class="wareas">${areaCards()}</div>`; };
 document.addEventListener("click", e => { const b = e.target.closest("#areasNow [data-warea]"); if (!b) return; const r = b.dataset.warea; mapReg = r; mfSave(); go("map", true);
   setTimeout(() => { if (!LM) return; const j = JUMPS.find(x => x[0] === r); if (j) LM.setView(g2ll(j[2], j[3]), j[4] + 0.5); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); renderMap(); }, 150); });
+let wSpoChg = 0;
 const wDraw = () => {
   const el = $("#welcome"), pad = st.pad || "ps", mains = ALL.filter(m => m.t === "m"), first = !!st.wNeed;
   const chs = [[0, "Just starting", "Nothing played yet"]].concat([1,2,3,4,5].map(k => [k, "Chapter " + k, k <= (first ? 1 : st.ch || 1) ? CHN[k] : ""])); /* HOME-PLAN #11: a later chapter's title stays hidden until she reaches it */
@@ -4250,6 +4259,7 @@ const wDraw = () => {
   <h3>Your chapter</h3><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
   ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
   <h2><span class="wn">2</span>Your game</h2><div class="wue"><b>Ultimate Edition?</b><button type="button" data-wue="1" class="${st.noUE ? "" : "on"}">Yes</button><button type="button" data-wue="0" class="${st.noUE ? "on" : ""}">No</button></div>
+  <div class="wue"><b>Show spoilers?</b><button type="button" data-wspo="1" class="${st.spo === 1 ? "on" : ""}">Yes</button><button type="button" data-wspo="0" class="${st.spo === 1 ? "" : "on"}">No</button></div><p class="note">Story trophies like chapter and mission-ending ones, and map pins from later chapters. Everything else stays visible. Change it any time in More → Look.</p>
   <div class="wgrid"><button data-wpad="ps" class="${pad === "ps" ? "on" : ""}" aria-pressed="${pad === "ps"}">PlayStation</button><button data-wpad="xb" class="${pad === "xb" ? "on" : ""}" aria-pressed="${pad === "xb"}">Xbox</button></div>
   <h2 id="wStyle"><span class="wn">3</span>How do you want to play? <small>optional</small></h2><p class="lead">Highlights the matching choice. Nothing is hidden.</p><div class="wgrid wps3">${Object.keys(PSTYLE).map(k => `<button type="button" data-pstyle="${k}" class="${st.style === k ? "on" : ""}" aria-pressed="${st.style === k}">${PSTYLE[k][0]}<small>${PSTYLE[k][1]}</small></button>`).join("")}</div>${st.style === "e" ? `<p class="wps">The best ending needs a clean Criminal Profile, so cards still say which options cost it.</p>` : ""}<p class="note">Free roam counts too: Jason and Lucia each have a Criminal Profile. Robberies where nobody gets killed keep it clean; killing civilians and police drags it down.</p>
   ${first || wPick ? `<div class="wgo"><button class="btn" id="wGo" type="button"${wSel ? "" : " disabled"}>${!wSel ? "Pick where you are" : !first && nx && wSel === nx.id ? "Keep this and show what's next" : "Save and show what's next"}</button></div>` : ""}
@@ -4258,6 +4268,7 @@ const wDraw = () => {
 const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
+{ const sp = $("#spoTog"); if (sp) { sp.textContent = st.spo === 1 ? "On: turn off" : "Off: turn on"; sp.onclick = () => setSpo(st.spo !== 1); } }
 { const u = $("#ueTog"); if (u) { u.textContent = st.noUE ? "Off: turn on" : "On: turn off"; u.onclick = () => setUE(!!st.noUE); } }
 /* one-time tip in iPhone/iPad Safari: add to Home Screen (never shown when already opened from the Home Screen) */
 { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
@@ -4267,6 +4278,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidd
 $("#welcome").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.wclose) { wClose(); return; }
+  if (b.dataset.wspo) { setSpo(b.dataset.wspo === "1", true); wSpoChg = 1; wDraw(); return; }
   if (b.dataset.wue) { setUE(b.dataset.wue === "1"); return; }
   if (b.dataset.wscroll) { $("#wWhere").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (b.dataset.wnav) { wClose(); go(b.dataset.wnav, true); return; }
@@ -4282,7 +4294,7 @@ $("#welcome").addEventListener("click", e => {
     const idx = ALL.findIndex(m => m.id === wSel); if (idx < 0) return;
     if (Object.keys(st.done).length) snap("before changing where you are in the story");
     ALL.forEach((m, i) => { if (m.t === "m") { if (i < idx) st.done[m.id] = true; else delete st.done[m.id]; } });
-    st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
+    st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); if (wSpoChg) { location.reload(); return; } wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
   }
 });
 if (st.wNeed) welcome();

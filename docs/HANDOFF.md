@@ -68,6 +68,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: map pin strength Auto (app lane)
+Map "Pins" chip now starts on **Auto**: pins fade only where they crowd the visible map (measured coverage, with a gap so it doesn't flicker), full strength where sparse; taps cycle Full, Faded, Faint, Auto. Faded, Faint and Peek now also cover ATMs, shop places and the canvas layer dots they used to miss. Regress +1 scenario; the one-source card check moved from mj1 (now two sources) to v16. Checks green at 360/420/1280.
 ### 8 Dec 2026: picture batch 56, melee and two encounters (pictures lane)
 - 18 stills (standard-licence videos, credited): Ammu-Nation menu frames for w38 combat knife, w40 baton, w61 EDC knife, w62 diving knife (AcezProduction V81P61mE4CQ); weapon-wheel frames for w64 golf club, w65 hammer, w67 machete, w69 pool cue (Matt fDXKW7Y8h44); golf cart club bag for w64 (sadeqe info F3fwIsHXteA); stun gun map and wheel for w74 (Taser Guy jshCTdE_VUo); r21 mother and daughter thieves (Lynnx Gaming 2N4qopIIxYc); r54 plane crash (CJGTutorials Z3B5Gj5VyPo).
 - Rejected: nWGmnkhez8k (text slideshow, no gameplay), xyJ2IL5NsJY (facecam). Still no picture: w60, w63, w66, w68 (only a "Torque Wrench" wheel frame, name unclear), w72, w73, w75, and most Ch 1-2 encounters: YouTube cut off the name searches after about 8 queries. Port 8778 was in use by another session's receiver (its chunks 010-011 hold my frames); I used 8791.

@@ -220,8 +220,8 @@ const TIPS = [
   ["Make it bigger for good","Shooting ranges, golf putting, pool and fishing all raise the size of the bar permanently.",{u:"One guide; GTA BOOM also lists the range, minigolf, pool and fishing."}]]],
  /* First hours and efficiency (8 Dec 2026, mechanics lane): Red Bull's beginner's guide; the YouTube "23 tips" video lists cash stash, shipwreck diving and weapon variants too. One source unless noted. */
  ["First hours and efficiency",[
-  ["Hide cash before you have a bank","Until the Buck Me! mission opens your account (about one or two hours in), every dollar is in your pocket and lost if you die or are busted. Interact with the loose floorboards in Jason's bedroom to stash cash, and drop money off whenever you pass.",{h:1,u:"Two sources (a written guide and a video tip list)."}],
-  ["Buy a suppressor early","Ammu-Nation in Key Lento sells suppressors for most guns, cheap enough from the start. Quiet shots let you take enemies out one at a time.",{u:"One guide."}],
+  ["Hide cash before you have a bank","Until the Buck Me! mission opens your account (about one or two hours in), every dollar is in your pocket and lost if you die or are busted. Interact with the loose floorboards in Jason's bedroom to stash cash, and drop money off whenever you pass. The stash is for Chapter 1 only: move what's left into Family Savings (BuckMe) before the chapter ends.",{h:1,u:"Stash: four sources. The Chapter 1-only limit is from Dot Esports; Screen Rant warns against leaving money there."}],
+  ["Buy a suppressor early","Ammu-Nation in Key Lento sells suppressors for most guns, cheap enough from the start. Quiet shots let you take enemies out one at a time.",{u:"Two guides say buy one early; only Red Bull names the Key Lento shop."}],
   ["Do the Keys side content first","Once the story moves you out of Key Lento the drive back can take about ten minutes. Treasure diving, fishing and Shirley's odd requests are easiest while you're there.",{u:"One guide; early shipwreck diving as easy money is also in a video."}],
   ["Buy a garage as soon as they open","Just under a dozen are for sale during the story, but only after you leave Key Lento. Any vehicle is stored free, you reach your loadout there, and you can drop off illegal goods for others to sell.",{u:"One guide."}],
   ["Don't grind early cash","Money runs short in the first part of the story. Spend on useful guns and mods instead of grinding for every dollar.",{u:"One guide."}],
@@ -357,15 +357,18 @@ const TIPS = [
  ["Criminal Profile",[
   ["What it is","Jason and Lucia each have their own Criminal Profile. It rates how you commit crimes, not whether you do: quiet, clean jobs rate well, needless killing rates badly. It shapes how police treat you, your Focus bonuses and the ending."],
   ["Where to see it",["Press Touchpad / View, then L1 / LB to the Jason & Lucia tab, and pick a character.","In play, hold D-pad Right to see both profile icons.","Note them in this app under Now, Ending tracker, so the meters stay right."]],
-  ["The five ratings, best to worst",["Professional: no needless casualties. Police are more willing to let you surrender.","Hardened: force when the job needs it. Most players sit here much of the time.","Violent: hurting civilians, killing police, shooting people who are down or running away.","Psycho: repeated extreme violence, including killing pets. Police no longer accept your surrender.","Irredeemable: permanent for that save. Nothing brings it back except loading an older save."]],
+  ["The five ratings, best to worst",["Professional: no needless casualties. Police are more willing to let you surrender.","Hardened: force when the job needs it. Most players sit here much of the time.","Violent: hurting civilians, killing police, shooting people who are down or running away.","Psycho: repeated extreme violence, including killing pets. Police no longer accept your surrender.","Irredeemable: permanent for that character, and Rockstar says it leaves a mark on the ending. Nothing brings it back except loading an older save."],{u:"Surrender: three guides agree it ends by Psycho or Irredeemable; Red Bull says Violent can still surrender, another guide says only Irredeemable can't."}],
   ["What keeps it clean",["Aim for legs, knees and hands. A yellow hit marker means the target is down, not dead; red means killed.","Use fists or a silent takedown rather than finishing someone off.","Rob quietly: back door, alarms off, cameras broken or wiped, out before police arrive.","Spare people at story choices.","Fighting back when attacked and threatening shop staff don't count against you."]],
   ["What drags it down","Killing civilians or police, shooting people who are down or fleeing, killing dogs, cats and other defenceless animals, and dragging a fight on after the threat is gone."],
   ["It can come back","It follows how you play over time, so one bad moment doesn't ruin it. Switch to non-lethal play and it climbs back, even from Psycho. No guide says how fast."],
   ["The warning sign","When the Psycho icon starts to crack you're at the edge: one more spree and it locks at Irredeemable. Stop and reload a manual save."],
   ["Together counts","When Jason and Lucia are together, one's actions can move the other's profile too."],
-  ["Focus rewards","Professional and Hardened: non-lethal takedowns and careful play fill Focus. Violent and Psycho: headshots fill it instead."],
+  ["Focus rewards","Professional and Hardened: non-lethal takedowns, stealth takedowns and careful play fill Focus. Violent and Psycho: headshots fill it instead. Irredeemable: no passive way to fill it at all.",{u:"Three guides agree on the first two; for Irredeemable one says nothing, another says only violent actions."}],
   ["Threats and self-defence are free","Holding up a clerk and fighting back against someone who attacks you don't count against your profile. Killing cops, hurting fleeing civilians and killing pets and other defenceless animals do.",{u:"One guide."}],
-  ["Small good deeds","Pet dogs and cats (hold L2 / LT on them, then Triangle / Y), feed Jason's snake Dolores, and bin empty cans and cups (R2 / RT at a bin).",{u:"One guide says each of these nudges the profile towards Professional; another says petting only builds Focus."}],
+  ["Small good deeds","Pet dogs and cats (hold L2 / LT on them, then Triangle / Y), feed Jason's snake Dolores, and bin empty cans and cups (R2 / RT at a bin).",{u:"Rock Paper Shotgun says all of these improve the profile (bins once per in-game day); one other guide says petting only builds Focus."}],
+  ["More good deeds","Praise and feed animals, help someone in need (for example a random event where gang members are hurting someone) and donate to homeless people. A Clean Getaway, where no police officer is hurt, earns extra Professional points.",{u:"One guide (Rock Paper Shotgun)."}],
+  ["Both start Hardened","Jason and Lucia each begin at Hardened. Play both to shape each profile; only the character you push over the edge is locked at Irredeemable.",{u:"Starting at Hardened: one guide. Per-character lock: two guides."}],
+  ["Smaller slips","Finishing off an enemy who's already down, running over civilians or driving over gravestones pushes you towards Violent and Psycho. Hunting animals doesn't count. Punching a stranger reads as Violent, killing them as Psycho.",{u:"Downed enemies: two guides. The rest: one each."}],
   ["For the best ending","Keep both profiles clean: aim for Professional by the credits. Irredeemable rules the best ending out.",{u:"One guide says Hardened is still enough for a good ending."}],
   ["Save before risky jobs","Make a manual save before a robbery or a spare-or-kill choice. Reloading puts the profile back as it was. The Actions Speak Louder trophy wants 500 profile actions, so a clean run gets it on the way."]]],
  /* Who's who (added 5 Dec 2026, content lane). Roles from GTABase's character list; what each one does for you and the chapter from this app's
@@ -623,3 +626,19 @@ const TROPHIES = [
  ["t42","A Long Road","Gold","Reach 100% completion.",1]
 ];
 
+/* Story trophies are secret in game; shown only when the player opts in to spoilers (st.spo === 1). Source: gta6bible.com list, gta6-wiki.org (facts only, unconfirmed). Chapter = chapter of the mission. */
+const STROPHIES = [
+ ["s1","Just Like Paradise","Bronze","Complete Gone Fishing.",1],
+ ["s2","Paradise Lost","Bronze","Complete Chapter 1.",1],
+ ["s3","T**s Ass Drug Money","Bronze","Complete Chapter 2.",2],
+ ["s4","Trust","Bronze","Complete Breakfast Run.",2],
+ ["s5","Vice City, Baby!","Bronze","Complete Chapter 3.",3],
+ ["s6","Break the Bank","Bronze","Complete The Cartel Heist.",3],
+ ["s7","Top Of The World, Ma","Bronze","Complete Chapter 4.",4],
+ ["s8","Family Matters","Bronze","Complete Child's Play.",4],
+ ["s9","DWNFALL","Bronze","Complete Headliners.",4],
+ ["s10","Hi-Jacked","Bronze","Complete VCIA Takedown.",4],
+ ["s11","Snow Storm","Bronze","Complete Operation Savage Glory.",5],
+ ["s12","You Gotta Know When to Get Off","Gold","Complete the final mission.",5],
+ ["s13","Vice Got a Price!","Platinum","Earn every other trophy: you're a Leonida Legend.",1]
+];
