@@ -415,3 +415,4 @@ GTA Boss manufacturer pages for HVY, Brute, Osprey and Reynolds (via WebFetch; s
 - 8 Dec: Hit Avery Pawn fence route second-sourced (metaforge, gamesfuze: Dunk's trailer, needs Slam Dunk, Sell Stash Bag from the old car's trunk); Overnight Charges rent clash logged.
 - 8 Dec: Just a Scratch (free Full Engine, any colour, skip mods; wrecked-car reload) and Ocean Beach suite steps second/third-sourced (thedroidguy citing VGC, VGC, GTA Boom). Room-service snack boost still one guide.
 - 8 Dec: Prologue chase and Unwanted Attention rechecked against PowerPyx (stored 7 Dec); two clashes logged in CONFLICTS.
+- 8 Dec: Sunset helicopter tip second-sourced (metaforge: tail rotor; BuckMe frozen at $0 in Starting From Zero, one guide).
