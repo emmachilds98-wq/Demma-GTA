@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 01:40 UTC: "use less" rules and lean repo ("Review last 2 days" thread, Emma 01:06–01:08)
+- §3 rewritten: two lanes plus pictures, bigger batches, Sonnet for routine work, bulk sources first, checks once per batch, few replies. HANDOFF cut from 131 KB to ~15 KB; old lanes, to-do and Log entries moved to `docs/archive/HISTORY.md`; finished docs moved to `docs/archive/` (index there). CLAUDE.md points to the few files a new session needs; starter prompts rewritten.
+
 ### 8 Dec 2026, 01:10 UTC: PRs 56 and 58 merged ("Review last 2 days and plan next upgrades" thread)
 - Wave 5 stopped before the merger reached them. Looks PR 58 (`dlrjnu`): grill looks and parlours (Inked Mermaid clash logged), 17 more jewellery pieces with Game8 / GTA 6 Fits links, full mod shop menu (`MODMENU`), clothes brands link to full price lists (`STYL`). Pictures PR 56 (`gqiwzz`): COVERAGE refreshed, 36 new CC BY videos logged in PICTURE-QUEUE, batch 43 plan (capture still needs Emma's PC).
 - check_accuracy 0 at Ch 2, smoke 0, regress 242/242 at 360/420/1280; Grills page looked at 420 px, no console errors. Every branch is now on `main` except the never-merge frame branches.
