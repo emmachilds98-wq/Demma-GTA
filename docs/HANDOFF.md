@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 49, encounters and easter eggs (pictures lane)
+- 16 stills on 14 items, one short video per item (standard licence, credited). Skipped: La Llorona, caged puma, pineapple, fortune teller, Scarface room, sewer man, Joel's guitar, Jurassic car, prepper bunker (overlays, facecam, subtitles or not clearly the item); mannequin town had no video.
+
 ### 8 Dec 2026: picture batch 48, encounters and easter eggs (pictures lane)
 - 17 stills: 14 encounters and easter eggs that had none, plus 2 more and the Volatus (ZelexFPS, Dan Allen Gaming, Zancudo, Arekkz Gaming, Gamer Guru; standard licence, credited). Not usable: Trophy Tom bling set frames (car not visible at sampled times).
 
