@@ -90,6 +90,7 @@ const TIPS = [
   ["Rest, lean, sit",["Stand right next to a railing, wall or car.","Hold Circle / B.","At the edge of a dock or pool you sit and dangle your feet."],{n:1,h:1}],
   ["Trick dive","Hold Cross / A at the edge of a dock or the water.",{n:1,h:1}],
   ["Swim","Click L3 to swim faster, twice for full speed. Hold L2 / LT to swim backwards."],
+  ["Dive under and come up","In the water, R1 / RB dives and Cross / A surfaces. Underwater, hold L2 / LT to strafe or swim backwards.",{u:"One guide."}],
   ["Interact, get in","Triangle / Y. With your partner, hold Triangle / Y to jump in the back seat.",{h:1}],
   ["Look behind","Hold R3 / RS, on foot or driving."]]],
  ["Talking and gestures",[
@@ -183,23 +184,24 @@ const TIPS = [
   ["Drop the anchor","Hold D-pad Left, flick the right stick up to Vehicle and pick Anchor. Good before a dive.",{n:1,h:1}],
   ["Boat trailers","Reverse straight into a trailer and it hitches by itself. Back it down a slipway until the trailer is under water, then press Circle / B to float the boat or jet ski off. Jason's jet ski trailer waits at his Key Lento house.",{n:1,u:"The release button and the jet ski trailer are from one guide."}],
   ["Towing","Unhitch with D-pad Right or the car menu. Sports and super cars can't tow; other cars can be given a hitch at a mod shop. You can't take a trailer into a Pay 'n' Spray. A tow truck's arm hooks a car when you reverse into it.",{u:"One guide so far."}],
-  ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels.",{u:"One guide so far."}],
-  ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing."],{h:1}]]],
+  ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels."],
+  ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing.","Steer with the left stick; L2 / LT and R2 / RT brake the left and right side; Triangle / Y lets go of it."],{h:1}]]],
  /* Fishing (7 Dec 2026, mechanics lane): KeenGamer fishing guide and The Droid Guy (citing Shacknews and GTA Base). */
  /* Flying, stealth and Focus (8 Dec 2026, mechanics lane): Output Lag flying guide, GTABase combat and stealth guide, GTA BOOM Focus and stealth guide. One source unless noted. */
  ["Flying",[
   ["Take off",["Wait a moment for the engine (helicopters spin up first).","Hold R2 / RT for throttle.","Once moving, pull the left stick back."],{n:1,u:"One guide. On water, line a seaplane up with the rudder first."}],
-  ["Rudder is on the face buttons","Hold Square / Circle (X / B on Xbox) to yaw. The bumpers L1 and R1 no longer turn you, as they did in GTA V.",{n:1,h:1,u:"One guide, from the game's own flying tips."}],
+  ["Rudder is on the face buttons","Hold Square / Circle (X / B on Xbox) to yaw. The bumpers L1 and R1 no longer turn you, as they did in GTA V.",{n:1,h:1}],
+  ["Throttle down and helicopters","Planes: R2 / RT up, L2 / LT down. Helicopters: R2 / RT climbs, L2 / LT descends, Square / Circle (X / B) turns. In an armed aircraft, hold L1 / LB for the weapon wheel.",{n:1,u:"Two guides agree on the buttons."}],
   ["Pitch is inverted","Pull back to climb, push forward to dive. Settings, Controller, Aircraft Movement turns the inversion off. It's the only aircraft control setting.",{n:1,u:"One guide."}],
-  ["Land",["Let go of the throttle and hold L2 / LT to slow as you come down.","Come in shallow.","On a runway, lower the wheels first (click L3 / LS).","Steer with the rudder after touchdown."],{u:"One guide."}],
+  ["Land",["Let go of the throttle and hold L2 / LT to slow as you come down.","Come in shallow.","On a runway, lower the wheels first (click L3 / LS).","Steer with the rudder after touchdown."],{u:"The wheels and L2 / LT are in two guides; 'come in shallow' is one."}],
   ["Free planes and helicopters","Airfields and helipads marked on the map spawn aircraft with no wanted level, and most big Vice City rooftops have a helipad. The airport (airliners, fighters chase you) and Mile Zero Air Station (Lazer jets, five stars rising to six) bring the police.",{u:"One guide, with spawn notes from several video creators."}],
   ["Don't climb to lose the police","The height limit is much lower than in GTA V: an alarm sounds and a red line shows on the map. Flying low makes you harder to spot.",{u:"One guide."}],
   ["Stolen jet chased?","Fighters sit behind you and lock on, and the Lazer has no flares. A fast straight line buys time; ejecting over the city and parachuting down is the better escape.",{u:"One guide."}],
   ["Planes survive crashes?","Reduced Vehicle Damage (Accessibility) lets aircraft bounce off the ground or trees instead of exploding. Switch it off for proper crashes.",{u:"One guide."}],
   ["Flying camera","Settings, Camera, Aircraft, Follow Roll: turn it off to keep the horizon steadier when you bank.",{u:"One guide."}]]],
  ["Stealth and Focus",[
-  ["Tag a guard","Aim at a guard and tap D-pad Right: their marker stays on your minimap so you can time your move.",{n:1,h:1,u:"One guide; GTABase also lists tagging."}],
-  ["Whistle prompt","Aim down sights at a guard and press Triangle / Y when the Whistle prompt shows. Wait for them to investigate before you move.",{h:1}],
+  ["Tag a guard","Aim at a guard and tap D-pad Right: their marker stays on your minimap so you can time your move.",{n:1,h:1,u:"One guide (GTA BOOM); GTABase lists the tag button too."}],
+  ["Whistle prompt","Aim down sights at a guard and press Triangle / Y when the Whistle prompt shows (some guides say hold L2 / LT while looking at them). Wait for them to investigate before you move.",{h:1}],
   ["Focus finds things","Click L3 and R3 together out of a fight: a trail leads to an objective, and pulsing rings point to a sound. If the rings don't show, get closer; one stash is up a tree, so look above ground.",{u:"One guide."}],
   ["Combat Focus unlocks in Down to Earth","It's the boat shootout in that story mission. Until then Focus only helps you find things.",{u:"One guide."}],
   ["Grow the Focus bar","Eating refills it. A shooting range, minigolf, pool and fishing raise how much it holds, and the dock meditation after Down to Earth gives a buff.",{u:"One guide."}],
@@ -208,13 +210,25 @@ const TIPS = [
   ["Fire in bursts","Sustained fire loses accuracy; hip fire trades accuracy for movement. Suppressing fire slows enemies without hitting them.",{u:"One guide."}]]],
  /* Focus in detail and profile extras (8 Dec 2026, mechanics lane): GTABase Focus and Criminal Profile guides. One source unless noted. */
  ["Focus in detail",[
-  ["Searching is free","Only Combat Focus drains the purple bar. Click L3 and R3 out of a fight to scout, spot valuables in a robbery and hear which way an odd noise is coming from, as often as you like.",{u:"One guide."}],
+  ["Searching is free","Only Combat Focus drains the purple bar. Click L3 and R3 out of a fight to scout, spot valuables in a robbery and hear which way an odd noise is coming from, as often as you like.",{u:"Two guides agree it's free."}],
+  ["What Focus colours mean","Outside a fight: enemies show red, things you can interact with yellow and cash green. It spots enemies through walls, notes that hide safe codes, animal tracks and valuables hidden in a trunk. Doors show white (enter) or red (alarmed).",{u:"One guide for the colours; the door colours are also in the Controls list above."}],
   ["Look closer","While Focus is on, hold L2 / LT and press R3 / RS to inspect your surroundings more closely.",{h:1,u:"One guide."}],
   ["Red and yellow on a target","In a fight, red areas are lethal and yellow are non-lethal (arms and legs): a yellow hit puts them down without a kill. On vehicles it marks the engine block, fuel tank and tyres.",{u:"One guide; the colours match the hit markers other guides describe."}],
   ["Where are the police?","Officers no longer show on the minimap like in older games. Focus is how you check where they are when you're wanted.",{u:"One guide."}],
   ["Refill faster","The bar refills fully by itself. Coffee, tea and similar drinks speed it up, sleeping at a safehouse restores it, and so does freshening up at a safehouse shower or sink, or a restroom or shop.",{u:"One guide."}],
-  ["Buffed bar","Food and drinks can stretch the bar for a while: it lasts until you're wasted or start a new session. Adrenaline is the strongest boost, filling Focus and slowing how fast it drains.",{u:"One guide."}],
+  ["Buffed bar","Food and drinks can stretch the bar for a while: it lasts until you're wasted or start a new session. Adrenaline is the strongest boost, filling Focus and slowing how fast it drains.",{u:"Buff length: two guides; adrenaline: one."}],
   ["Make it bigger for good","Shooting ranges, golf putting, pool and fishing all raise the size of the bar permanently.",{u:"One guide; GTA BOOM also lists the range, minigolf, pool and fishing."}]]],
+ /* First hours and efficiency (8 Dec 2026, mechanics lane): Red Bull's beginner's guide; the YouTube "23 tips" video lists cash stash, shipwreck diving and weapon variants too. One source unless noted. */
+ ["First hours and efficiency",[
+  ["Hide cash before you have a bank","Until the Buck Me! mission opens your account (about one or two hours in), every dollar is in your pocket and lost if you die or are busted. Interact with the loose floorboards in Jason's bedroom to stash cash, and drop money off whenever you pass.",{h:1,u:"Two sources (a written guide and a video tip list)."}],
+  ["Buy a suppressor early","Ammu-Nation in Key Lento sells suppressors for most guns, cheap enough from the start. Quiet shots let you take enemies out one at a time.",{u:"One guide."}],
+  ["Do the Keys side content first","Once the story moves you out of Key Lento the drive back can take about ten minutes. Treasure diving, fishing and Shirley's odd requests are easiest while you're there.",{u:"One guide; early shipwreck diving as easy money is also in a video."}],
+  ["Buy a garage as soon as they open","Just under a dozen are for sale during the story, but only after you leave Key Lento. Any vehicle is stored free, you reach your loadout there, and you can drop off illegal goods for others to sell.",{u:"One guide."}],
+  ["Don't grind early cash","Money runs short in the first part of the story. Spend on useful guns and mods instead of grinding for every dollar.",{u:"One guide."}],
+  ["Fast travel","There's no map warp. RydeMe: an extra $100 skips the ride (dear early on). Buses and trains run to nearly everywhere on a timetable. Switching to the other character is free and quickest: they usually wait near your safehouse.",{u:"One guide; the $100 skip is not in the RydeMe row above."}],
+  ["Sleep to skip the night","Press D-pad Up for the phone clock. Sleeping at Jason's house lets you pick a new time of day. Some shops close at night and some missions only run at certain hours; quiet streets at night make jobs easier.",{u:"One guide."}],
+  ["Read the map for hiding places","Dark blue buildings on the world map have an entrance or interior; light blue is scenery. In a shop, walk to the back doors and the minimap shows whether there's a hidden room or staircase.",{u:"One guide."}],
+  ["Scout before a robbery","Every shop in the starting area except the bank is low security (no armed guards, few alarms) and needs only one of you. Medium and high security are easier as a pair: press Triangle / Y on the map icon to invite your partner. Carry loot in stash bags: two each, several fit a car boot, vans and trucks up to eight, bikes none.",{u:"One guide."}]]],
  ["Fishing",[
   ["Get a rod","Free from the start: there's one at the dock behind Jason's house in Key Lento, and more by docks and boats. Hold L1 / LB, go to Equipment and pick the rod. You start with small freshwater and small saltwater lures."],
   ["Cast and catch",["Hold L2 / LT to hold the rod out.","Hold R2 / RT and let go to cast: the longer you hold, the further it goes.","Reel in slowly with the right stick until something bites, then press R2 / RT to hook it.","Push the left stick against the way the fish pulls to tire it, and reel with the right stick when it rests. Pull too hard and the line snaps.","Circle / B resets a cast, or cuts the line once a fish is on."],{n:1}],
