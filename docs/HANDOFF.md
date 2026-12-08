@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 06:40 UTC: app lane batch 7, Back from a search result to a car or Collect item
+- Fixed: opening a Collect item from search used to swap the search address (`colSync` replaced instead of pushing), so Back left the search. It now only replaces one Collect address with another. The regress Back test is back to clicking any result and passes at 360/420/1280. The quirk noted in the 06:10 entry is fixed. Next: map filter walk, one full page for finds/shops/looks.
+- check_accuracy 0, smoke 0, regress 245/245 (pin-sheet flake once at 420 under parallel load).
+
 ### 8 Dec 2026, 06:10 UTC: app lane batch 6, one Guns group in search
 - Search now has one "Guns" group (the catalogue cards) and a "Special guns" group (map-extra specials); the duplicate catalogue rows are gone. Regress's Back-from-a-result test now clicks a mission link. Known quirk found: jumping from a search result to a car (e.g. `data-jump="v1"`) and pressing Back leaves the search (hash empty); missions return fine. Next app item: fix that Back quirk, map filter walk, one full page for finds/shops/looks.
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.

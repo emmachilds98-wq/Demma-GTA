@@ -2595,7 +2595,7 @@ function navTo(h, replace, y) { h = "#" + String(h).replace(/^#/, ""); if (h ===
 /* pictures and lazy lists can still be growing, so set the old scroll position twice */
 const scrollBack = h => { const y = scrollMem[h] || 0; window.scrollTo(0, y); [60, 250].forEach(t => setTimeout(() => { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, t)); };
 const colHash = () => "collect" + (cat === "all" ? "" : "/" + cat + ((cat === "wdb" || cat === "vdb") && typeof dbSort !== "undefined" && dbSort !== "class" ? "/" + dbSort : "") + (cat === "hunt" && huK ? "/" + huK : ""));
-const colSync = () => { if (document.body.dataset.view !== "collect") return; const h = "#" + colHash(); if (h !== navHash()) navTo(h, (navHash().split("/")[1] || "all") === cat && cat !== "hunt"); };
+const colSync = () => { if (document.body.dataset.view !== "collect") return; const h = "#" + colHash(); if (h !== navHash()) navTo(h, /^#collect/.test(navHash()) && (navHash().split("/")[1] || "all") === cat && cat !== "hunt"); }; /* only swap a Collect address for another; from search or any other page it is a new step, so Back returns there (8 Dec 2026) */
 const F = () => st.fch === "all" ? "all" : +st.fch;
 const renderMissions = () => { const f = F(); $$(".panel").forEach(p => p.classList.toggle("on", f === "all" || p.id === "ch-" + f)); };
 const CORD = ["c", "g", "v", "p", "m", "s"], CPL = {g:"Guns", v:"Vehicles", p:"Garages", m:"Mods & paint", s:"Clothes & style", c:"Collectibles"};
