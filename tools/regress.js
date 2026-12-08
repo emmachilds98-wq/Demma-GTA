@@ -115,12 +115,17 @@ const srv = http.createServer((q, r) => {
 
   // search
   const later = await p.evaluate(() => M[4][0][0]);
+  // Focus view (REVIEW-4 #2): fewer pins on, everything back off; never saved
+  { await mf("reset"); await mf("close"); const all = await pins(); await p.evaluate(() => document.querySelector('#mapT [data-mf="focus"]').click()); await wait(500); const foc = await pins();
+    t(foc > 0 && foc < all, "map Focus shows fewer pins than everything", `${foc} of ${all}`);
+    await p.evaluate(() => document.querySelector('#mapT [data-mf="focus"]').click()); await wait(500); t((await pins()) === all, "map Focus off brings every pin back"); }
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
     return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText })); };
   for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
   { let r = await srch("where do I buy a grill"); t(r.n > 0 && /Showing results for grill/.test(r.txt), "search: intent words are dropped and the note says so", r.n);
     r = await srch("how do i get the shark knife?"); t(/Shark Knife/i.test(r.txt), "search: how-do-I question finds the item");
     /* review 7 Dec 2026: page names offer the page first; button labels don't count as matches; place words put places first */
+    r = await srch("where to buy guns"); t(await p.evaluate(() => document.querySelectorAll("#resList .capb").length > 0 && document.querySelector("#resList").innerText.length < 40000), "search: a long group folds behind Show all");
     r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
     r = await srch("how to make money"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="money"]')), "search: how to make money offers the Money page");
     r = await srch("dont"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="avoid"]')), "search: dont (no apostrophe) offers the Don't page");

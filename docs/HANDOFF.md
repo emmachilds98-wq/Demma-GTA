@@ -64,6 +64,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 02:10 UTC: app lane batch 1, map Focus, short search answers, reports on layer spots
+- Map **Focus** chip (row above the map; `mapFocus`, not saved): shows only deadlines, My list and unfinished things within 2.5 km of the map's middle (shops included), hides layers and place labels, keeps the next-story pin; follows the map as it moves; Show all / Defaults / tapping Focus again return everything. Search groups with more than 7 hits show the best 5 and a Show all button. Right / Not right now also on layer-spot sheets (id `ly:<layer>:<x>,<y>`; `tools/read_reports.js` reads it) and a toast at every 5th report says to send them.
+- check_accuracy 0, smoke 0, regress 245/245 at 420 (+2 scenarios; the pin-sheet flake failed once, passed on rerun). 360/1280 not run this batch.
+- Next (app lane): Collect folded by group, one page per thing with Good to know, "Near: map centre" chip, merge the two Guns search groups, faster regress.
+
 ### 8 Dec 2026, 01:40 UTC: "use less" rules and lean repo ("Review last 2 days" thread, Emma 01:06–01:08)
 - §3 rewritten: two lanes plus pictures, bigger batches, Sonnet for routine work, bulk sources first, checks once per batch, few replies. HANDOFF cut from 131 KB to ~15 KB; old lanes, to-do and Log entries moved to `docs/archive/HISTORY.md`; finished docs moved to `docs/archive/` (index there). CLAUDE.md points to the few files a new session needs; starter prompts rewritten.
 
