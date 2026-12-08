@@ -410,7 +410,10 @@ const srv = http.createServer((q, r) => {
   // HOME-PLAN A and B: Now is the one home (Areas row), the brand goes to Now, the chapter title opens the three-step "Where you are" sheet
   { await p.evaluate(() => { location.hash = "map"; }); await wait(300); await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(400);
     const sn = await p.evaluate(() => ({ open: !document.querySelector("#sideNav").hidden, areas: document.querySelectorAll("#sideNav .sng").length, items: document.querySelectorAll("#sideNav [data-sn]").length }));
-    t(sn.open && sn.areas === 6 && sn.items > 30, "logo opens the side menu: six areas, each with its sections", JSON.stringify(sn));
+    t(sn.open && sn.areas >= 8 && sn.items > 30, "logo opens the side menu: every area, each with its sections", JSON.stringify(sn));
+    const miss = await p.evaluate(() => ["now", "missions", "map", "collect", "collect/c", "collect/g", "collect/v", "collect/p", "collect/m", "collect/s", "collect/u", "collect/wdb", "collect/wb", "collect/vdb", "collect/cb", "collect/hunt", "secrets", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "radio", "wiki", "photos", "backup", "look", "more"].filter(h => !document.querySelector(`#sideNav [data-sn="${h}"]`)));
+    t(!miss.length, "side menu: every page and Collect tab is in it", miss.join(", "));
+    t(await p.evaluate(() => [...document.querySelectorAll("#sideNav .sng")].some(g => /Guns/.test(g.querySelector("summary").textContent) && !!g.querySelector('[data-sn="collect/wb"]'))), "side menu: Gun builder sits under Guns");
     const stB = JSON.stringify(await state()); await p.evaluate(() => document.querySelector('#sideNav [data-sn="codes"]').click()); await wait(400);
     t(await p.evaluate(() => location.hash === "#codes" && document.querySelector("#sideNav").hidden), "side menu: a section opens and the menu closes");
     await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="missions"][data-snch="3"]').click()); await wait(400);
