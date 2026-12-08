@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 48, encounters and easter eggs (pictures lane)
+- 17 stills: 14 encounters and easter eggs that had none, plus 2 more and the Volatus (ZelexFPS, Dan Allen Gaming, Zancudo, Arekkz Gaming, Gamer Guru; standard licence, credited). Not usable: Trophy Tom bling set frames (car not visible at sampled times).
+
 ### 8 Dec 2026, 11:30 UTC: app lane batch 11, Full page on pin sheets, desktop Collect columns, credit
 - Shop and find pin sheets have "Full page ›" inside More. At 1100 px+ Collect lists run in two columns on a 1280 px page (Missions keep their single timeline, which reads better). More → Look → Credits now credits GTA6SafeCode (gta6safecode.com, CC BY 4.0) for the data thread.
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280 (420 pin-sheet flake passed alone).

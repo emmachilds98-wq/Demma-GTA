@@ -1056,6 +1056,41 @@
    "title": "All Military Vehicles Showcase in GTA 6",
    "licence_checked": "2026-12-08",
    "licence": "youtube"
+  },
+  "G3A6zixNogQ": {
+   "creator": "Arekkz Gaming",
+   "channel": "https://www.youtube.com/@ArekkzGaming",
+   "title": "GTA 6 - 7 Secret Easter Eggs You NEED To Find! (Max Stats, Hidden Weapons, UFOs & More)",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "JnTgyd4DIlg": {
+   "creator": "Zancudo",
+   "channel": "https://www.youtube.com/@ZancudoOG",
+   "title": "12 Rare Random Events In GTA 6 Almost Nobody Has Seen Yet",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "yTLrrMEe6kQ": {
+   "creator": "Dan Allen Gaming",
+   "channel": "https://www.youtube.com/@DanAllenGaming",
+   "title": "GTA 6 - 25 Random & Funny NPC Encounters",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "zHCPenbcrAM": {
+   "creator": "ZelexFPS",
+   "channel": "https://www.youtube.com/@ZelexFPS",
+   "title": "20 Random & Funny NPC Encounters - GTA 6",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
+  },
+  "M6g4j8TIFLE": {
+   "creator": "Gamer Guru",
+   "channel": "https://www.youtube.com/@GamerGuruOfficial",
+   "title": "GTA 6 - All 19 Ultra-Luxe Standout Vehicle Locations",
+   "licence_checked": "2026-12-08",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -7670,6 +7705,108 @@
    "video": "X6oa5OlX0Ak",
    "t": 444,
    "caption": "'92 Mammoth Patriot"
+  },
+  {
+   "item": "e119",
+   "video": "G3A6zixNogQ",
+   "t": 317,
+   "caption": "The skeleton on the seabed"
+  },
+  {
+   "item": "e91",
+   "video": "G3A6zixNogQ",
+   "t": 990,
+   "caption": "Lanterns in the trees at Fairy Lane"
+  },
+  {
+   "item": "r85",
+   "video": "JnTgyd4DIlg",
+   "t": 604,
+   "caption": "The streamer in the open boot"
+  },
+  {
+   "item": "r54",
+   "video": "JnTgyd4DIlg",
+   "t": 649,
+   "caption": "The wreck burning in the field"
+  },
+  {
+   "item": "r58",
+   "video": "yTLrrMEe6kQ",
+   "t": 198,
+   "caption": "The woman on the scooter by the road"
+  },
+  {
+   "item": "r45",
+   "video": "yTLrrMEe6kQ",
+   "t": 442,
+   "caption": "The man who wants to be choked out"
+  },
+  {
+   "item": "r20",
+   "video": "yTLrrMEe6kQ",
+   "t": 765,
+   "caption": "The sailor outside the bar"
+  },
+  {
+   "item": "e22",
+   "video": "yTLrrMEe6kQ",
+   "t": 1245,
+   "caption": "The B.A.M. yard: sign, trailer and ring area"
+  },
+  {
+   "item": "r64",
+   "video": "yTLrrMEe6kQ",
+   "t": 1623,
+   "caption": "The robber with a banana at the till"
+  },
+  {
+   "item": "r41",
+   "video": "zHCPenbcrAM",
+   "t": 145,
+   "caption": "The tow truck and the pink supercar"
+  },
+  {
+   "item": "r36",
+   "video": "zHCPenbcrAM",
+   "t": 190,
+   "caption": "Paleo Bro on the dirt road"
+  },
+  {
+   "item": "r26",
+   "video": "zHCPenbcrAM",
+   "t": 284,
+   "caption": "The stopped lorry and the activists on the highway"
+  },
+  {
+   "item": "e45",
+   "video": "zHCPenbcrAM",
+   "t": 405,
+   "caption": "The lift"
+  },
+  {
+   "item": "r12",
+   "video": "zHCPenbcrAM",
+   "t": 534,
+   "caption": "The bear on the track"
+  },
+  {
+   "item": "r109",
+   "video": "zHCPenbcrAM",
+   "t": 596,
+   "caption": "The cyclist at the petrol station"
+  },
+  {
+   "item": "e46",
+   "video": "zHCPenbcrAM",
+   "t": 839,
+   "caption": "The farmer and his trailer by the road"
+  },
+  {
+   "item": "d227",
+   "video": "M6g4j8TIFLE",
+   "t": 774,
+   "caption": "Atlantic Volatus, a standout version, in the hangar"
   }
  ]
 }

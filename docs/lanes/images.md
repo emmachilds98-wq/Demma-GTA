@@ -7,6 +7,7 @@
 **Plan (wave 5, 7 Dec 2026)**: Picture plan by gap (Ch 1–2 first: shop fronts, special weapons, collectible containers, entrances, then cars, clothes, hairstyles); only allowed licences (Rockstar official, CC BY video stills grabbed in the desktop app, CC BY maps). Capture runs on Emma's PC only; back frames up to `/mnt/project-files/stills/` at once.
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 8 Dec: batch 48 (17 encounter and easter egg stills). Next: more times inside zHCPenbcrAM and yTLrrMEe6kQ chapters, standout cars sampled later in each chapter (xvznOZu2ad0, M6g4j8TIFLE), secrets without pictures by name.
 - 8 Dec: batch 47 (37 boats, planes, military). Next: police and service vehicles (C8bg6RN92jw), standout sets (xvznOZu2ad0, rawLBBH_a0k, M6g4j8TIFLE), encounters (zHCPenbcrAM, yTLrrMEe6kQ), easter eggs (G3A6zixNogQ).
 - 8 Dec: batch 46 (clothes shop pictures, 4 cars). Next: remaining standout cars (vMGm4hsL5CI from 1306 s, other sets: xvznOZu2ad0, rawLBBH_a0k, M6g4j8TIFLE), encounters (zHCPenbcrAM, yTLrrMEe6kQ), easter eggs (G3A6zixNogQ).
 - 8 Dec 03:15 UTC: paused (Emma). Next batch: add d122 Pegassi Toros (Db3-YooZiaw t=39, gold 'Charred Toros' at a RON station), d57 Declasse Vamos (IunBm6IVAwM t=217, being driven) and d55 Classique Stallion (6QqUv4JbdCI t=78, red Emancipator outside Capri Classics) from /mnt/project-files/stills/gta-cc-frames-46.json; both videos are already in stills.json. Ignore branch claude/project-thread-gqiwzz after a0e052d (stale).
