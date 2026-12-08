@@ -448,3 +448,6 @@ Looked for second sources for the 23 Ch 2 `r` rows (r1, r7, r33–r35, r38, r40,
 
 ## PowerPyx Strangers & Freaks hub diff (8 Dec, content lane)
 Diffed the coordinator's scrape (`sweep/powerpyx-strangers-freaks.md`, 68 quest names across Any chapter and Ch 1–4) against `SIDE`, `WALK`, `M` and the Ch 3–4 optional rows: every quest or chain is already in the app (the only unmatched names were spelling variants such as curly quotes and "Dodo Rise" for Dodos Rising). The trophy-counting chains it names (Dr. Merle, Freddie, Kirk, Kyle, Yago, Pilot Pete; Shirley doesn't count) match the app's trophy flags. Nothing changed.
+
+## Car facts vs coordinator's scrapes (8 Dec, content lane)
+Dexerto "Most expensive to register" (25 rows read, stored 8 Dec), GTA Boss cars page 7 (24 cards) and GTABase's vehicle list (filter page only, no stats) against `VINFO`: all 23 register costs we could match agree (so no `p` flag needed lifting or adding). Sell values: all are exactly 10% under ours, see CONFLICTS 8 Dec. Standout and one-off cars (Pink Sunset Baller, Devanity, Trippin' Picador etc.) have no `VINFO` row, so nothing to compare; trackers agree where both give one. Not done: weapons (gta6bible weapons 102 KB was diffed on 8 Dec by the earlier sweep).
