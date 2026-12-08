@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 46, clothes shops and a few cars (pictures lane)
+- Every clothes shop that had no picture now has one except the Shoreline Market stalls and a few small ones (chains share one branch's picture, captioned so); plus v18, v44, d169, d217. Standard-licence videos: Grand Theft Guides, vanijelli, Gamer Guru, BreeZe GTA.
+- Banden's encounter video (`lL-xIb7MLdk`) is age-restricted: skipped. Frames kept in `.scratch50/` (more standout cars with stats cards: Lagoon and Nightlight Schafter, Bareback Cypher, Tsunami Zorrusso).
+
 ### 8 Dec 2026, 04:30 UTC: app lane batch 3, Good to know on finds
 - Every Collect/search find card has a "Good to know" box (`gtk` in `index.html`): opens in Ch N, missable (gone after X) or not, counts towards 100% or not, Ultimate. Built from the row's own fields. Shops and looks have no such fields yet (data lane could add them).
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280; the pin-sheet check fails under `regress-all.js` load at 420/1280 but passes run alone (run those two alone if it trips).
