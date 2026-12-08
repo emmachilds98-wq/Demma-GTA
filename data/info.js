@@ -503,7 +503,10 @@ const CODES = [
  ["Nancy's garage","6156","Read it off the Manifest Canyon tower monitor; may differ",2],
  ["Red Apple orchard garage","360782","Code is in the Manly Gaze magazine in the loft",2],
  ["Alien lab keypad","2341","South Point Airfield; read yours from the dream (2134 and 2314 also reported)",2],
- ["Balsero kitty litter lab","1999","Balsero",3]
+ ["Balsero kitty litter lab","1999","Balsero",3],
+ ["Port Gellhorn trailer safe","5710","A small safe inside a trailer in Port Gellhorn. One code list reports this; not yet confirmed in game.",2],
+ ["Tiger Mansion safe","4377","Upstairs office of the mansion you rob; the keypad offers Plant Explosive or Enter Code. One code list reports this code; not yet confirmed.",1],
+ ["247 store safe, Ocean Beach","1739","Titanvault safe in the storage room at the back of the 247 convenience store in Ocean Beach (one code list).",1]
 ];
 /* Strangers & Freaks strands that count: [id, name, chapter] */
 const SF = [["sf1","Kirk (Skunk Ape)",1],["sf2","Kyle McKittrick",2],["sf3","Alvan",2],["sf4","Yago",3],["sf5","Papa Audacity",3],["sf6","Pilot Pete (Jason)",4],["sf7","Dr. Merle",0],["sf8","Freddie",0],["sf9","Dodos Rising",0],["sf10","Scarlet",0]];

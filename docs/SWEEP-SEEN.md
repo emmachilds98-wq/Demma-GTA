@@ -417,3 +417,6 @@ GTA Boss manufacturer pages for HVY, Brute, Osprey and Reynolds (via WebFetch; s
 - 8 Dec: Prologue chase and Unwanted Attention rechecked against PowerPyx (stored 7 Dec); two clashes logged in CONFLICTS.
 - 8 Dec: Sunset helicopter tip second-sourced (metaforge: tail rotor; BuckMe frozen at $0 in Starting From Zero, one guide).
 - 8 Dec: dashed pins vs saved Field Guide dots: e43, e12 and 9 layer spots exact (PIN-CHECKS 8 Dec).
+
+## GTA6SafeCode safes dataset (8 Dec 2026, data lane)
+`mossepoch/gta6-safe-codes` `data/safes.json` (114 entries, CC BY 4.0, updated 30 Nov), separate lineage from GTABase. 86 of its codes are already in `CODES` (second source for those). Added 3 unconfirmed rows (Port Gellhorn trailer 5710, Tiger Mansion 4377, 247 Ocean Beach 1739). Not added: Kowalski jewellery 1282 and Skala Diamonds 2407 (story robberies, chapter unknown), "No code" break-open safes (28, covered by the safe layer or gang operations), Carter Mining Boathouse (conflicting, varies), prison tunnel garage 120113 (already a note in finds.js). Its coordinates are approximate (tens to hundreds of metres), so not a second map for pins. Also seen: navanem/gta6-leonida-atlas (AGPL code on gtadb landmarks, same lineage as our tiles): nothing new. Credit line for GTA6SafeCode requested from the app lane.
