@@ -64,6 +64,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: picture batch 46, clothes shops and a few cars (pictures lane)
+- Every clothes shop that had no picture now has one except the Shoreline Market stalls and a few small ones (chains share one branch's picture, captioned so); plus v18, v44, d169, d217. Standard-licence videos: Grand Theft Guides, vanijelli, Gamer Guru, BreeZe GTA.
+- Banden's encounter video (`lL-xIb7MLdk`) is age-restricted: skipped. Frames kept in `.scratch50/` (more standout cars with stats cards: Lagoon and Nightlight Schafter, Bareback Cypher, Tsunami Zorrusso).
+
 ### 8 Dec 2026, 05:40 UTC: app lane batch 5, crowded pins (Emma 04:27)
 - Map chips **Pins: Full / Faded / Faint** (fades and shrinks pins, layer dots and clusters; `st.pinOp`, display only) and **Peek** (hold to hide every pin, quick tap to latch off/on; `peekOn`). Place labels and the base map stay. §4 App lane bullet updated for the next team.
 - check_accuracy 0, smoke 0, regress 245/245 at 360/420/1280.
