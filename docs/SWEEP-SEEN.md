@@ -432,3 +432,5 @@ GTA Boss manufacturer pages for HVY, Brute, Osprey and Reynolds (via WebFetch; s
 - 8 Dec meteorite count: tracker.gg 308, duuro 304 pins, GTABase 321 (page text) / 329 / 328, gta6bible 335; older pages say 100 or 153. Fan maps still growing, so no settled total; TIPS says 335 is the highest so far.
 
 - 8 Dec 2026, flying and stealth (mechanics lane): outputlag.com flying guide, gtabase.com combat-stealth guide, gtaboom.com Focus and stealth guide read via Firecrawl. Added `TIPS` groups Flying (9 rows) and Stealth and Focus (8). All one source except tagging and burst fire (two). Driving, swimming and phone were already thorough: no gaps found.
+
+- 8 Dec 2026, Focus and profile (mechanics lane): gtabase.com Focus guide and Criminal Profile guide read via Firecrawl. Added `TIPS` group Focus in detail (7 rows) and a Criminal Profile row (threats and self-defence free). The profile tiers were already covered; nothing else new there.
