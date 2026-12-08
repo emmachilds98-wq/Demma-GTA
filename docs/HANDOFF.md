@@ -64,6 +64,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026: pictures lane paused (usage limit)
+- Live at batch 52: 1,064 video stills on 728 items. Coverage table, gaps and next steps are at the top of the Progress list in `docs/lanes/images.md`.
+
 ### 8 Dec 2026: picture batch 52, more cars and service vehicles (pictures lane)
 - 33 vehicles from Dan The Delight's one-per-vehicle location videos (standard licence, credited).
 
