@@ -116,6 +116,10 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log (newest first; one short entry per batch)
 
+### 8 Dec 2026, 01:10 UTC: PRs 56 and 58 merged ("Review last 2 days and plan next upgrades" thread)
+- Wave 5 stopped before the merger reached them. Looks PR 58 (`dlrjnu`): grill looks and parlours (Inked Mermaid clash logged), 17 more jewellery pieces with Game8 / GTA 6 Fits links, full mod shop menu (`MODMENU`), clothes brands link to full price lists (`STYL`). Pictures PR 56 (`gqiwzz`): COVERAGE refreshed, 36 new CC BY videos logged in PICTURE-QUEUE, batch 43 plan (capture still needs Emma's PC).
+- check_accuracy 0 at Ch 2, smoke 0, regress 242/242 at 360/420/1280; Grills page looked at 420 px, no console errors. Every branch is now on `main` except the never-merge frame branches.
+
 ### 7 Dec 2026, 23:20 UTC: PRs 55, 57 and 59 merged (merger)
 - Content PR 55 (`mx1xl3`): 7 codes, ~25 Ch 2–4 mission tips, Abe's fee rows fixed, mechanics rows second-sourced. Usability PR 57 (`y4sc2v`): Pages group in search ("codes", "backup"…), search ignores button text, place words put places first, wider desktop map; 3 still-title fixes. Map PR 59 (`u72lq0`): Open GTA 6 Map synced (303 find spots, 55 flamingos `hp`→`cf`), 65 layer spots exact via the Field Guide, 127 `rl` leads (30 linked).
 - check_accuracy 0 at Ch 1/2/5, smoke 0 (6,598 pins), regress 242/242 at 420 on the merged result.
