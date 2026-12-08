@@ -68,6 +68,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: pictures on jewellery, piercing, grill and radio rows (app lane)
+- Emma (via pictures lane): batch 53 pictures weren't showing. `exRow` and the radio list now show a thumbnail (count if several) that opens the lightbox; `check_accuracy.js` now knows the xjw-/xpc-/xgz- and rd ids. Went live together with batch 53.
+
 
 ### 8 Dec 2026: picture batch 53, jewellery, piercings, grills and secret radio (pictures lane, not yet live)
 - 81 stills registered on 48 ids. 49 from Grand Theft Guides' shop-menu video (Rj2alOXiKqA; standard licence, credited; the footage carries a LaazaGaming watermark in places): 26 on jewellery rows, 15 on Lucia's piercings, 5 on Jason's, 3 on grills. 16 from Arekkz Gaming's secret radio video (spgE1XHEyg4), each on both rd23/rd24 and e16 Secret radio stations (map cards, entrances and poster scans; 32 attachments).
