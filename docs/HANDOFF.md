@@ -68,6 +68,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 8 Dec 2026: picture batch 55, guns and four encounters (pictures lane)
+- 50 stills. 42 on guns: w9, w11, w12, w32, w37, w39, w41-w45, w47, w50-w54, w57-w59, w70, w71 (22 from Fire Mountain x6R28Fx0fP0, standard licence, credited; 20 Ammu-Nation menu frames from AcezProduction V81P61mE4CQ). 8 on encounters r58, r70, r80, r81 (videos qyUhkZzfTq8, -TP3cEIaPD4, GsjMcuCy3w0, 4wDOtwE2L_w).
+- Still no picture: w38, w40, w60-w69, w72-w75 (not taken in this batch; frames for them weren't kept). Most other Ch 1-2 encounters untouched: the YouTube encounter search was stopped early.
+- check_accuracy: only the site-size warning (1655 MB). Smoke 0 problems. Playwright wasn't installed in the repo: ran with a scratch copy (playwright 1.65 matches Emma's installed browsers).
+- Next free names ccgta56 / gta-cc-frames-56.json; frames backed up in Emma's Downloads as gta-cc-frames-55.json. Untracked `yt-ENugfF3P2P4-0043/` in the repo root is an old scratch file (5 Dec), left out of the commit.
 ### 8 Dec 2026: picture batch 54, watches, hats, glasses and Dan The Delight (pictures lane)
 - 69 stills. 34 on c12 Luxury watches (one location frame each: map card or the room, watches 1 to 34, Grand Theft Guides CkmRZ2tIa4I). 11 Grand Theft Guides watch-store menu frames on the Triple Chronograph, Takio, Classic Analog and Eraso rows, 1 TJRH Nola frame, 8 Grand Theft Guides hat frames (Vice Beach Cap x4, Three Sheets, MID Modern, Always Late, Slouch Beanie), 1 TJRH Classic Aviators. 14 Dan The Delight frames (standard licence, credited) on mj1, mj2, mj6, mt10, mt11, mt12, v9, v12, v15, v22. Videos all standard licence.
 - Rejected: Journey Gz 2sQC0e0VF3I (streamer facecam and OTR watermark, no jewellery), Dan videos for mj11, mj12 (Lucia on screen, ours are Jason's magazines), mt3, mt4, mt9 and v11 (too dark or wrong spot). No Lion Signet Ring or glasses frame in TJRH. Hats video covers 213 hats but only 5 of our 12 hat rows are in it. Note: Aline's Thrift Takio watch ($107, golden yellow) and Hamlet Takio black and gold ($44) aren't in the JEWEL data.
