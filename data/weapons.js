@@ -666,6 +666,8 @@ const VDB = [
  ["d232","Del Perro Erode","bike","Bicycle (mountain bike), 2010s",0.0,0.0,0.0,0.0,0.0,""],
  ["d233","Walter LomBike","bike","Bicycle (hire bike), 2020s; rent one for $5 at LomBike stands",0.0,0.0,0.0,0.0,0.0,""],
  ["d234","Del Perro Scorcher","bike","Bicycle (mountain bike), 2010s",0.0,0.0,0.0,0.0,0.0,""],
+/* d282-d289 (8 Dec 2026, gta6bible.com's "not in the app" list): d282 Gentrifier Comet, d283 Berserker Sanchez and d284 1776 Phantom have stats that Rock Paper Shotgun and tracker.gg agree on (tracker's off-road 3.6, 7.7 and 2.5 used).
+   d285-d289 (Amloco, Metromule, Freight Train, Blimp, Reef Clipper II) have no published stats anywhere (tracker.gg shows dashes or TBD); Blimp seats 4 per gta6bible and tracker.gg. */
 /* d235-d281: the 47 service vehicles (trucks, utility, emergency, military, industrial, transport), added 7 Dec 2026. They count toward
    the 277 base models of the WAiNK scan line. Names and groups: gameta.gg's Progress-menu list (via fullsweepmap) and Rock Paper Shotgun's
    full vehicle list agree on all 47 (7 Dec). Era from Rock Paper Shotgun, which also reads speed/accel./handling/strength for 21 of them (trucks about 2-3, buses 2, Police Riot strength 4.4,
@@ -716,7 +718,15 @@ const VDB = [
  ["d278","Whiffler Dashound","service","Transport vehicle, 2000s",0.0,0.0,0.0,0.0,0.0,""],
  ["d279","Brute Rental Bus","service","Rental bus, 2000s",0.0,0.0,0.0,0.0,0.0,""],
  ["d280","Hulls Seacab","service","Water taxi, 2010s",0.0,0.0,0.0,0.0,0.0,""],
- ["d281","Taxi","service","Taxi, 2000s",0.0,0.0,0.0,0.0,0.0,""]
+ ["d281","Taxi","service","Taxi, 2000s",0.0,0.0,0.0,0.0,0.0,""],
+ ["d282","Pfister Gentrifier Comet","sports","Sports coupe, standout 'Ultra Luxe': a Comet S2 look-alike with the same numbers",7.7,8.0,7.5,3.6,3.0,""],
+ ["d283","Maibatsu Berserker Sanchez","bike","Dirt bike, standout 'Leonida Man': the Sanchez with the same numbers",3.9,5.9,5.2,7.7,4.0,""],
+ ["d284","JoBuilt 1776 Phantom","service","Truck, standout; four seats, rear-wheel drive and very slow",2.0,1.5,2.2,2.5,3.0,""],
+ ["d285","Amloco","service","Intercity train on the Amloco rail network between Vice City and the other towns; scenery, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d286","Metromule","service","Vice City metro train; scenery, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d287","Freight Train","service","Freight train on the rail network; one guide lists it rear-wheel drive, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d288","Blimp","air","Airship, four seats; two guides list it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d289","Reef Clipper II","boat","Boat; two guides list it, no stats published",0.0,0.0,0.0,0.0,0.0,""]
 ];
 const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"],["coupe","Coupes"],["sedan","Saloons"],["suv","SUVs"],["offroad","Off-road"],["pickup","Pickups"],["van","Vans"],["classic","Classics"],["bike","Bikes"],["boat","Boats"],["air","Planes and helicopters"],["service","Service and work"]];
 /* Keeping, selling and modding each vehicle: id: [register cost (0 = not published), what Moses pays, tracker (n none, s standard, a advanced),

@@ -235,7 +235,8 @@ const TIPS = [
   ["Flick a cigarette","Hold R2 / RT while smoking. It can light spilled petrol.",{h:1}],
   ["Cap backwards, hat off","Hold L1 / LB, go to Items, highlight the cap and use Wear Style. Hats and sunglasses come off there too.",{n:1,h:1}],
   ["Radio on foot","Buy headphones at an electronics shop and wear them from the item wheel. Then hold D-pad Left for stations, or double-tap it to switch on and off.",{n:1,h:1}],
-  ["Feed a dog or cat","Buy pet food first. Hold L2 / LT on the animal and praise it until Feed appears.",{n:1,h:1}]]],
+  ["Feed a dog or cat","Buy pet food first. Hold L2 / LT on the animal and praise it until Feed appears.",{n:1,h:1}],
+  ["How many to find?","Doubloons 99 (three guides agree; sell them to Kenton Rees for more than a pawn shop pays). Messages in a bottle 6, all off the Shoeless Keys. Meteorites about 330: the two counts we have are 328 and 335, so don't trust a 100% tick until a third guide settles it.",{u:"Meteorite total: two guides, two numbers."}]]],
  ["Control settings",[
   ["Three layouts","Settings, Control Scheme: Default, Classic and Left-Handed, each with a preview. Single buttons can't be remapped. This page uses Default."],
   ["Classic","Closest to GTA V on foot: Cross / A runs, Square / X jumps, Circle / B is melee, L3 / LS crouches. Vehicles stay the same."],
@@ -259,6 +260,7 @@ const TIPS = [
   ["Reticle and units","The weapon reticle can be Default or Large and its shape Complex, Simple or Dot. Units switch between imperial and metric, Celsius and Fahrenheit, 12 and 24 hour."],
   ["Fuel gauge","One guide says to turn the fuel gauge on before flying: a plane that runs dry crashes.",{"u":"One guide."}],
   ["Progress messages","Keep HUD notifications and Progress Notifications on: they confirm when a collectible or activity registers, and Dunk's calls need them. Trim pop-ups only if they clutter the screen.",{"u":"The Progress Notifications name is from one guide."}],
+  ["HDR looks washed out?","Settings, Display, HDR Calibration has three sliders (Max Brightness, Black Levels, Paper White) and they replace the console's own HDR setting. The defaults (600, 50, 50) look flat and grey on a good TV. Guides land on Black Levels about 15 to 25, Paper White 35 to 45 and Max Brightness well above your TV's peak (for example 2,000 on a 1,000-nit TV at Paper White 35), because a lower Paper White also dims the highlights. If your TV has HGiG, turn it on with Game Mode first. Set it in a dim room.",{u:"Exact numbers differ by TV: one guide's table, two player reports."}],
   ["No performance mode","Two guides say there is no quality or performance choice: consoles run at 30 frames a second, and a 120 Hz TV makes no difference. Set the TV to Game Mode and switch off motion smoothing."]
  ]],
  ["Food, drink and sleep",[
