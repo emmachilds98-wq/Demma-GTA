@@ -6,6 +6,9 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 9 Dec 2026, wave 6d (map lane): MapMaster random-event pins
+Found MapMaster, an independent survey of random events (see docs/lanes/map.md). Mariana County frame calibrated; four same-named events 9 to 32 m from ours promoted `twosrc` (`r99`, `r80`, two `rl` mini-golf spots). Now 374 exact item pins, 109 dashed.
+
 ## 9 Dec 2026, wave 6c (map lane): pins checked against card text and still captions
 Emma (9 Dec): "hand check pins other ways and make them definite spots where possible". Method: for every dashed item pin, searched the card text and the captions of its video stills for a gtadb place name (`GPL`) within 300 m. 16 pins had a name; only 2 say the event is AT the place (not "near" it): `r122` (store burglary, Vetiver Minimarket) and `e110` (Peewees reward, Belville). Both now sit on the landmark and are exact (`landmark`). Left: `r79`, `r55` (card says near a shop), `r109` (two same-name gas stations), generic names (restaurant, train station) and areas. GTABase's map was not used (its data is scrambled and the page hides its map object; reading it by eye can't hold 50 m). Now 372 exact pins, 111 dashed at Ch 2.
 

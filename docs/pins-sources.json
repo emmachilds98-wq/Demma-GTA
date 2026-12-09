@@ -2230,5 +2230,17 @@
   "how": "landmark",
   "err_m": 0,
   "date": "2026-12-09"
+ },
+ "r99": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-named event pin (calibrated on 5 legendary-weapon spots, max 6 m); the two differ by more than 3 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2026-12-09"
+ },
+ "r80": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-named event pin (calibrated on 5 legendary-weapon spots, max 6 m); the two differ by more than 3 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 32,
+  "date": "2026-12-09"
  }
 }
