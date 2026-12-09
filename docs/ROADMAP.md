@@ -16,8 +16,8 @@ Emma (9 Dec): "make sure our long term update plan with gaps and things like thi
 - **Gap**: remaining outbound links are the credits list, the Google image search on photo actions and the style-shop links in `looks.js`; remove each as our own version covers it.
 
 ### Depth and guides (content lane, this thread)
-- **Done**: walkthroughs for every chapter (137 entries, 56 with map spots, 43 steps with place links); optional chains; loot-bag sharing, Guns at a glance (gun colours), fishing (35 fish), map icons, police stars, collectible rewards, replays and saves, phone extras, Port Gellhorn district guide, finds and magazine confirmations.
-- **Next**: district guides for the Keys and Grassrivers (Ch 1), Vice City, Hamlet and the rest, each chapter-labelled; fences and selling stolen goods guide; deeper mission tips (approach, hidden objectives, missables) wherever a second guide adds something; disguises and robbery outfits; safehouses and Social media detail.
+- **Done**: walkthroughs for every chapter (137 entries, 56 with map spots, 43 steps with place links); optional chains; loot-bag sharing, Guns at a glance (gun colours), fishing (35 fish), map icons, police stars, collectible rewards, replays and saves, phone extras, Port Gellhorn and Key Lento district guides, finds and magazine confirmations.
+- **Next**: district guides for Grassrivers, Vice City, Hamlet and the rest (Port Gellhorn and Key Lento done), each chapter-labelled; fences and selling stolen goods guide; deeper mission tips (approach, hidden objectives, missables) wherever a second guide adds something; disguises and robbery outfits; safehouses and Social media detail.
 - **Method**: check each topic against the app first (many are already covered), then write only what's missing, marked "one guide" until a second agrees.
 
 ### Research
@@ -38,6 +38,7 @@ Emma (9 Dec): "make sure our long term update plan with gaps and things like thi
 - **Garage totals**: 20 vs 22 garages and the owned-car cap (PowerPyx vs Red Bull vs another).
 - **Places with no position**: about 13, among them Big House Storage, Evelyn Andrews Antiques, Los Bollos, Wyman's salvage and Donnie's Auto.
 - **Meteorite total**: counts disagree between sources.
+- **Chapter 1 end and Family Savings**: MetaForge says it stays, RetroBroker says it is drained (CONFLICTS).
 - **Weapon colours**: guides say grey/white, blue, gold; Emma saw green. The app says to go by the wheel; confirm in game when she can.
 - **Editions and pricing**: skipped on purpose.
 

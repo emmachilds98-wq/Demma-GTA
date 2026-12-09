@@ -463,3 +463,4 @@ Dexerto "Most expensive to register" (25 rows read, stored 8 Dec), GTA Boss cars
 - 9 Dec 2026: Mobalytics' Ammu-Nation tier list (24 stores) matches our SHOPS: the six Expanded (Woodhatch, Big Shots, Phil's, Black Eagle, Iron & Oak, Prestige) agree, no change.
 - 9 Dec 2026, vehicle spawn spots: GTABase base-model pages carry a spawn heatmap line ('best spot is …') and sell range; 6 rows filled (d22 d89 d168 d170 d175 d181). 52 rows still lack a spawn spot; GTABase slugs for them are not in the sweep file (only the first 100 listed) — next: scrape the listing pages or search by name.
 - 9 Dec: melee sweep (Mobalytics combos, space4games melee): 'More fighting moves' group in info.js; stick directions differ between guides.
+- 9 Dec: TATTOOS catalogue (594 rows, Game8 full list, one source, who not filled) appended to data/looks.js; second source RankedBoost/MeowDB/GTA Town for who + prices still to do.
