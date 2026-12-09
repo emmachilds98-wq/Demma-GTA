@@ -19406,6 +19406,948 @@
    "video": "sJlginmnDFg",
    "t": 1296,
    "caption": "Lilac-Brown 90s Beachy Waves in the menu"
+  },
+  {
+   "item": "xci-mid-boxy-crew-neck-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 24,
+   "caption": "Boxy Crew Neck T-Shirt in White, Mid shop menu"
+  },
+  {
+   "item": "xci-bargain-world-vintage-ecola-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 48,
+   "caption": "Vintage Ecola T-Shirt in Faded Red, Bargain World shop menu"
+  },
+  {
+   "item": "xci-bargain-world-vintage-metv-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 56,
+   "caption": "Vintage MeTV T-Shirt in Stained White, Bargain World shop menu"
+  },
+  {
+   "item": "xci-bargain-world-ranch-graphic-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 120,
+   "caption": "Ranch Graphic T-Shirt in Stained Ivory, Bargain World shop menu"
+  },
+  {
+   "item": "xci-bargain-world-pre-loved-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 136,
+   "caption": "Pre-Loved T-Shirt in Faded Fuchsia, Bargain World shop menu"
+  },
+  {
+   "item": "xci-bargain-world-yoke-detail-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 176,
+   "caption": "Yoke Detail Shirt in Sand Buffalo Plaid, Bargain World shop menu"
+  },
+  {
+   "item": "xci-bargain-world-retro-flash-fm-sweatshirt",
+   "video": "bHPbfa6rVKk",
+   "t": 184,
+   "caption": "Retro Flash FM Sweatshirt in Guy Heather Melange, Bargain World shop menu"
+  },
+  {
+   "item": "xci-bargain-world-discount-patched-jeans",
+   "video": "bHPbfa6rVKk",
+   "t": 200,
+   "caption": "Discount Patched Jeans in Medium Sand Wash, Bargain World shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-sports-wrap-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 440,
+   "caption": "Sports Wrap Shades in Classic Blue & Smoky, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-rectangle-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 448,
+   "caption": "Rectangle Shades in Black & Blue, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-stained-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 480,
+   "caption": "Stained Shirt in Light Indigo Denim Effect, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-slim-fit-jeans",
+   "video": "bHPbfa6rVKk",
+   "t": 504,
+   "caption": "Slim Fit Jeans in Dusty Blue Camo, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-video-forever-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 536,
+   "caption": "Video Forever Cap in Red & White, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-sports-wrap-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 544,
+   "caption": "Sports Wrap Shades in Walnut, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-rectangle-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 552,
+   "caption": "Rectangle Shades in Black & Blue, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-slim-second-hand-cargos",
+   "video": "bHPbfa6rVKk",
+   "t": 648,
+   "caption": "Slim Second-Hand Cargos in the menu at Nifty Threads"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-shabby-slim-fit-jeans",
+   "video": "bHPbfa6rVKk",
+   "t": 656,
+   "caption": "Shabby Slim Fit Jeans in the menu at Nifty Threads"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-weathered-canvas-high-tops",
+   "video": "bHPbfa6rVKk",
+   "t": 704,
+   "caption": "Weathered Canvas High Tops in the menu at Nifty Threads"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-bargain-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 720,
+   "caption": "Bargain Cap in the menu at Nifty Threads"
+  },
+  {
+   "item": "xci-aline-s-thrift-store-shodi-1992-jersey",
+   "video": "bHPbfa6rVKk",
+   "t": 760,
+   "caption": "Shodi 1992 Jersey in Navy & Red, Aline's Thrift Store shop menu"
+  },
+  {
+   "item": "xci-aline-s-thrift-store-used-rivers-9-jersey",
+   "video": "bHPbfa6rVKk",
+   "t": 768,
+   "caption": "Used Rivers 9 Jersey in Light Teal, Aline's Thrift Store shop menu"
+  },
+  {
+   "item": "xci-aline-s-thrift-store-shodi-logo-hoodie",
+   "video": "bHPbfa6rVKk",
+   "t": 776,
+   "caption": "Shodi Logo Hoodie in Light Guy Heather Melange, Aline's Thrift Store shop menu"
+  },
+  {
+   "item": "xci-aline-s-thrift-store-old-flying-bravo-sweatshirt",
+   "video": "bHPbfa6rVKk",
+   "t": 784,
+   "caption": "Old Flying Bravo Sweatshirt in White Heather Melange, Aline's Thrift Store shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-principe-alvino-v1-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 880,
+   "caption": "Principe Alvino V1 T-Shirt in Black, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-pegsty-s-bmx-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 888,
+   "caption": "Pegsty's BMX T-Shirt in Scarlet, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-bargain-crew-neck-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 896,
+   "caption": "Bargain Crew Neck Tank in Blood Red, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-distressed-slim-fit-jeans",
+   "video": "bHPbfa6rVKk",
+   "t": 920,
+   "caption": "Distressed Slim Fit Jeans in Raw Indigo, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-slim-classic-cargos",
+   "video": "bHPbfa6rVKk",
+   "t": 928,
+   "caption": "Slim Classic Cargos in Light Beige Contrast Stitch, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-ankle-cushion-logger-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 976,
+   "caption": "Ankle Cushion Logger Boots in Brown, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-fudo-baseball-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 984,
+   "caption": "Fudo Baseball Cap in Cream, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-skinny-thong-flip-flops",
+   "video": "bHPbfa6rVKk",
+   "t": 1160,
+   "caption": "Skinny Thong Flip Flops in White, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-key-lento-sunset-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 1168,
+   "caption": "Key Lento Sunset Cap in Dirk Blue & White, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-key-lento-palms-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 1176,
+   "caption": "Key Lento Palms Cap in Classic Blue, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-square-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1184,
+   "caption": "Square Shades in Blue & Black, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-rectangle-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1192,
+   "caption": "Rectangle Shades in Clear Guy & Pink, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-thick-wrap-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1200,
+   "caption": "Thick Wrap Shades in Red & Black, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-the-wonder-whale-beaded-bracelet-set",
+   "video": "bHPbfa6rVKk",
+   "t": 1216,
+   "caption": "Beaded Bracelet Set in Onyx & Walnut, The Wonder Whale shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-ocean-beach-graphic-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 1240,
+   "caption": "Ocean Beach Graphic T-Shirt in White, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-vice-city-graphic-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 1248,
+   "caption": "Vice City Graphic T-Shirt in Faded Black Fluoro, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-split-hem-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 1280,
+   "caption": "Split Hem Swim Shorts, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-vc-graphic-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 1296,
+   "caption": "VC Graphic Cap in Black, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-vice-beach-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 1352,
+   "caption": "Vice Beach T-Shirt in Turquoise, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-vice-city-graphic-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 1360,
+   "caption": "Vice City Graphic Tank in Black, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-vice-city-stylized-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 1368,
+   "caption": "Vice City Stylized Tank in Black & Green, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-key-lento-kahuna-vice-city-graphic-sweatshirt",
+   "video": "bHPbfa6rVKk",
+   "t": 1384,
+   "caption": "Vice City Graphic Sweatshirt in Guy Heather Melange, Key Lento Kahuna shop menu"
+  },
+  {
+   "item": "xci-souvenir-shops-fun-cat-eye-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1440,
+   "caption": "Fun Cat Eye Shades in the menu at Billie's Gift Shop"
+  },
+  {
+   "item": "xci-flip-flop-house-buck-and-bait-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 1464,
+   "caption": "Buck and Bait Cap in Black Stag Logo, Flip Flop House shop menu"
+  },
+  {
+   "item": "xci-flip-flop-house-thick-wrap-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1472,
+   "caption": "Thick Wrap Shades in Black & Gray, Flip Flop House shop menu"
+  },
+  {
+   "item": "xci-flip-flop-house-oval-detail-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1480,
+   "caption": "Oval Detail Shades in Black & Blue, Flip Flop House shop menu"
+  },
+  {
+   "item": "xci-flip-flop-house-i-got-piped-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 1496,
+   "caption": "I Got Piped Cap in Light Faded Indigo, Flip Flop House shop menu"
+  },
+  {
+   "item": "xci-flip-flop-house-thick-wrap-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1512,
+   "caption": "Thick Wrap Shades in Tortoiseshell & Brown, Flip Flop House shop menu"
+  },
+  {
+   "item": "xci-flip-flop-house-square-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 1520,
+   "caption": "Square Shades in Clear & Purple, Flip Flop House shop menu"
+  },
+  {
+   "item": "xci-souvenir-shops-alien-pussycat-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 1824,
+   "caption": "Alien Pussycat Cap in the menu at Lost Mines Souvenirs"
+  },
+  {
+   "item": "xci-mid-boxy-crew-neck-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 2056,
+   "caption": "Boxy Crew Neck T-Shirt in White, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-mid-strike-twice-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 2072,
+   "caption": "MID Strike Twice T-Shirt in Dark Green, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-no-26-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 2080,
+   "caption": "No. 26 T-Shirt in Ivory & Cranberry, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-mid-logo-pullover-hoodie",
+   "video": "bHPbfa6rVKk",
+   "t": 2112,
+   "caption": "MID Logo Pullover Hoodie in White Hunting Camo, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-deviant-graphic-top",
+   "video": "bHPbfa6rVKk",
+   "t": 2120,
+   "caption": "Deviant Graphic Top in Burnt Orange, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-mid-thigh-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 2168,
+   "caption": "Mid Thigh Swim Shorts in Brown Botanical, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-side-stripe-harrington-jacket",
+   "video": "bHPbfa6rVKk",
+   "t": 2184,
+   "caption": "Side Stripe Harrington Jacket in Black & Red, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-mid-slouch-beanie",
+   "video": "bHPbfa6rVKk",
+   "t": 2224,
+   "caption": "MID Slouch Beanie in Blue Graffiti Print, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-mid-modern-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 2232,
+   "caption": "Mid Modern Cap in Light Gray Heather Melange, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-henley-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 2280,
+   "caption": "Henley Tank in White, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-satin-lace-strip-cami",
+   "video": "bHPbfa6rVKk",
+   "t": 2288,
+   "caption": "Satin & Lace Strip Cami in Cow Print, Mid shop menu"
+  },
+  {
+   "item": "xci-mid-utility-cargos",
+   "video": "bHPbfa6rVKk",
+   "t": 2328,
+   "caption": "Utility Cargos in the menu at Pants"
+  },
+  {
+   "item": "xci-mid-mid-rib-knit-track-jacket",
+   "video": "bHPbfa6rVKk",
+   "t": 2392,
+   "caption": "Mid Rib Knit Track Jacket in the menu at Track Jackets"
+  },
+  {
+   "item": "xci-mid-mid-canvas-slip-ons",
+   "video": "bHPbfa6rVKk",
+   "t": 2464,
+   "caption": "Mid Canvas Slip-Ons in the menu at Slip-Ons"
+  },
+  {
+   "item": "xci-suburban-hinterland-flat-pocket-cargos",
+   "video": "bHPbfa6rVKk",
+   "t": 2608,
+   "caption": "Hinterland Flat Pocket Cargos in Black, Suburban shop menu"
+  },
+  {
+   "item": "xci-eris-eris-basics-sweatshirt",
+   "video": "bHPbfa6rVKk",
+   "t": 2752,
+   "caption": "Eris Basics Sweatshirt in & Fuchsia Colorblock, Eris shop menu"
+  },
+  {
+   "item": "xci-eris-eris-elite-sweatshirt",
+   "video": "bHPbfa6rVKk",
+   "t": 2760,
+   "caption": "Eris Elite Sweatshirt in Black Neoprene, Eris shop menu"
+  },
+  {
+   "item": "xci-eris-vice-city-narcos-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 2792,
+   "caption": "Vice City Narcos Shorts in Neon Pink, Eris shop menu"
+  },
+  {
+   "item": "xci-eris-eris-basics-windbreaker",
+   "video": "bHPbfa6rVKk",
+   "t": 2808,
+   "caption": "Eris Basics Windbreaker, Eris shop menu"
+  },
+  {
+   "item": "xci-eris-eris-strife-90-customs",
+   "video": "bHPbfa6rVKk",
+   "t": 2840,
+   "caption": "Eris Strife 90 Customs, Eris shop menu"
+  },
+  {
+   "item": "xci-eris-eris-rise-low-customs",
+   "video": "bHPbfa6rVKk",
+   "t": 2872,
+   "caption": "Eris Rise Low Customs, Eris shop menu"
+  },
+  {
+   "item": "xci-alpha-sports-heat-zipped-hoodie",
+   "video": "bHPbfa6rVKk",
+   "t": 2928,
+   "caption": "Heat Zipped Hoodie in Ruby Red, Alpha Sports shop menu"
+  },
+  {
+   "item": "xci-alpha-sports-classic-joggers",
+   "video": "bHPbfa6rVKk",
+   "t": 2952,
+   "caption": "Classic Joggers in Ivory, Alpha Sports shop menu"
+  },
+  {
+   "item": "xci-alpha-sports-classic-joggers",
+   "video": "bHPbfa6rVKk",
+   "t": 2960,
+   "caption": "Classic Joggers in Midnight Blue, Alpha Sports shop menu"
+  },
+  {
+   "item": "xci-alpha-sports-classic-track-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 2976,
+   "caption": "Classic Track Shorts in Midnight Blue, Alpha Sports shop menu"
+  },
+  {
+   "item": "xci-alpha-sports-basketball-low-tops",
+   "video": "bHPbfa6rVKk",
+   "t": 2984,
+   "caption": "Basketball Low Tops, Alpha Sports shop menu"
+  },
+  {
+   "item": "xci-alpha-sports-onguard-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 2992,
+   "caption": "ONGUARD Cap in Guy Heather Melange, Alpha Sports shop menu"
+  },
+  {
+   "item": "xci-endzone-velasco-2-jersey",
+   "video": "bHPbfa6rVKk",
+   "t": 3024,
+   "caption": "Velasco 2 Jersey in White & Navy, Endzone shop menu"
+  },
+  {
+   "item": "xci-endzone-rivers-9-jersey",
+   "video": "bHPbfa6rVKk",
+   "t": 3040,
+   "caption": "Rivers 9 Jersey, Endzone shop menu"
+  },
+  {
+   "item": "xci-endzone-basketball-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 3056,
+   "caption": "Basketball Shorts in Midnight Blue, Endzone shop menu"
+  },
+  {
+   "item": "xci-endzone-vice-city-manatees-jacket",
+   "video": "bHPbfa6rVKk",
+   "t": 3064,
+   "caption": "Vice City Manatees Jacket in Light Teal Zipped, Endzone shop menu"
+  },
+  {
+   "item": "xci-endzone-vc-narcos-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 3096,
+   "caption": "VC Narcos Cap in Deep Blue & Orange, Endzone shop menu"
+  },
+  {
+   "item": "xci-slinger-slinger-sweatshirt",
+   "video": "bHPbfa6rVKk",
+   "t": 3144,
+   "caption": "Slinger Sweatshirt in Light Gray Heather Melange, Slinger shop menu"
+  },
+  {
+   "item": "xci-stock-305-queen-andrea-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 3360,
+   "caption": "Queen Andrea T-Shirt in Off-White, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-crome-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 3368,
+   "caption": "Crome T-Shirt in Lime Green, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-saute-long-sleeve-top",
+   "video": "bHPbfa6rVKk",
+   "t": 3376,
+   "caption": "Saute Long Sleeve Top in Sandstone, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-ahol-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 3408,
+   "caption": "Ahol Shorts in Black & White, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-eris-rise-low",
+   "video": "bHPbfa6rVKk",
+   "t": 3424,
+   "caption": "Eris Rise Low, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-eris-strife-360",
+   "video": "bHPbfa6rVKk",
+   "t": 3432,
+   "caption": "Eris Strife 360 in Olive Camo & Black, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-hinterland-logger-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 3440,
+   "caption": "Hinterland Logger Boots in Cedar Patent Leather, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-hinterland-logger-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 3448,
+   "caption": "Hinterland Logger Boots, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-stock-305-stacks-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 3456,
+   "caption": "Stacks Cap in Guy, Stock 305 shop menu"
+  },
+  {
+   "item": "xci-whs-low-top-skate-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 3552,
+   "caption": "Low Top Skate Shoes in the menu at We Shoes"
+  },
+  {
+   "item": "xci-podium-sports-heat-cushioned-runners",
+   "video": "bHPbfa6rVKk",
+   "t": 3576,
+   "caption": "Heat Cushioned Runners in White & Black, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-eris-cross-trainers",
+   "video": "bHPbfa6rVKk",
+   "t": 3584,
+   "caption": "Eris Cross Trainers in Black Mono, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-eris-cross-trainers",
+   "video": "bHPbfa6rVKk",
+   "t": 3592,
+   "caption": "Eris Cross Trainers in Black & Red, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-cushioned-mesh-runners",
+   "video": "bHPbfa6rVKk",
+   "t": 3600,
+   "caption": "Cushioned Mesh Runners in Brown & Black, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-classic-low-tops",
+   "video": "bHPbfa6rVKk",
+   "t": 3616,
+   "caption": "Classic Low Tops in White & Taupe, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-eris-basics-slides",
+   "video": "bHPbfa6rVKk",
+   "t": 3640,
+   "caption": "Eris Basics Slides in Black & Light Brown, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-baseball-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 3648,
+   "caption": "Baseball Cap in Ginger, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-heat-cushioned-runners",
+   "video": "bHPbfa6rVKk",
+   "t": 3672,
+   "caption": "Heat Cushioned Runners, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-center-seam-sneakers",
+   "video": "bHPbfa6rVKk",
+   "t": 3696,
+   "caption": "Center Seam Sneakers in White & Guy Sole Detail, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-classic-low-tops",
+   "video": "bHPbfa6rVKk",
+   "t": 3704,
+   "caption": "Classic Low Tops in Sandstone & Cream, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-classic-tennis-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 3712,
+   "caption": "Classic Tennis Shoes in White & Green Camo Heel, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-podium-sports-baseball-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 3728,
+   "caption": "Baseball Cap in Fern Green, Podium Sports shop menu"
+  },
+  {
+   "item": "xci-callus-leather-work-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 3744,
+   "caption": "Leather Work Boots in Black Crocodile, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-crocodile-work-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 3752,
+   "caption": "Crocodile Work Boots in Chestnut, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-double-monk-strap-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 3768,
+   "caption": "Double Monk Strap Shoes in Dark Brown, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-cutout-thick-strap-sandals",
+   "video": "bHPbfa6rVKk",
+   "t": 3776,
+   "caption": "Cutout Thick Strap Sandals in Tan Leather, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-classic-tennis-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 3792,
+   "caption": "Classic Tennis Shoes in Black Suede & Gum, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-pointed-toe-court-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 3800,
+   "caption": "Pointed Toe Court Shoes in Champagne Satin, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-ankle-strap-stilettos",
+   "video": "bHPbfa6rVKk",
+   "t": 3808,
+   "caption": "Ankle Strap Stilettos, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-pointed-toe-court-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 3816,
+   "caption": "Pointed Toe Court Shoes in Black Lace, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-h-strap-sandals",
+   "video": "bHPbfa6rVKk",
+   "t": 3840,
+   "caption": "H Strap Sandals in Black & White Sunburst, Callus shop menu"
+  },
+  {
+   "item": "xci-callus-h-strap-sandals",
+   "video": "bHPbfa6rVKk",
+   "t": 3848,
+   "caption": "H Strap Sandals in Taupe Suede, Callus shop menu"
+  },
+  {
+   "item": "xci-this-that-this-that-long-sleeve-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 3896,
+   "caption": "THIS/THAT Long Sleeve T-Shirt in Muted Blue, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-short-sleeve-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 3912,
+   "caption": "Short Sleeve Shirt in Black, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-this-that-zip-neck-sweater",
+   "video": "bHPbfa6rVKk",
+   "t": 3944,
+   "caption": "THIS/THAT Zip Neck Sweater in Forest Green, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-side-stripe-track-pants",
+   "video": "bHPbfa6rVKk",
+   "t": 3984,
+   "caption": "Side Stripe Track Pants in White Heather & Black, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-slim-fit-chino-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 3992,
+   "caption": "Slim Fit Chino Shorts in Black Linen, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-this-that-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4000,
+   "caption": "THIS/THAT Swim Shorts in Russet Seersucker, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-classic-tennis-shoes",
+   "video": "bHPbfa6rVKk",
+   "t": 4040,
+   "caption": "Classic Tennis Shoes in Off-White Mono, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-penny-loafers",
+   "video": "bHPbfa6rVKk",
+   "t": 4048,
+   "caption": "Penny Loafers in Brown Leather, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-logger-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 4056,
+   "caption": "Logger Boots in Black Leather, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-always-late-cap",
+   "video": "bHPbfa6rVKk",
+   "t": 4064,
+   "caption": "Always Late Cap in Light Gray Heather Melange, This / That shop menu"
+  },
+  {
+   "item": "xci-this-that-square-navigators",
+   "video": "bHPbfa6rVKk",
+   "t": 4072,
+   "caption": "Square Navigators in Gold & Yellow, This / That shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-de-luge-embroidered-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 4112,
+   "caption": "De'Luge Embroidered T-Shirt in Ocean Blue, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-slim-fit-chino-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4160,
+   "caption": "Slim Fit Chino Shorts in Blue Viscose, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-color-block-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4168,
+   "caption": "Color Block Swim Shorts in Dark Teal & Palm Stripe, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-mid-thigh-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4176,
+   "caption": "Mid Thigh Swim Shorts in Leopard Print, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-short-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4192,
+   "caption": "Short Swim Shorts in Black Botanical, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-bucket-hat",
+   "video": "bHPbfa6rVKk",
+   "t": 4216,
+   "caption": "Bucket Hat in Brown Woven, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-de-luge-swimwear-classic-cuban-chain",
+   "video": "bHPbfa6rVKk",
+   "t": 4240,
+   "caption": "Classic Cuban Chain in Silver, De'luge Swimwear shop menu"
+  },
+  {
+   "item": "xci-nola-regular-ringer-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 4256,
+   "caption": "Regular Ringer Tank in Black, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-classic-swim-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4312,
+   "caption": "Classic Swim Shorts in Blue Gator Print, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-single-breasted-blazer",
+   "video": "bHPbfa6rVKk",
+   "t": 4320,
+   "caption": "Single Breasted Blazer in Pastel Blue, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-single-breasted-blazer",
+   "video": "bHPbfa6rVKk",
+   "t": 4328,
+   "caption": "Single Breasted Blazer in Earthy Green, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-paneled-bustier",
+   "video": "bHPbfa6rVKk",
+   "t": 4392,
+   "caption": "Paneled Bustier in Fuchsia Lace, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-pressed-crease-chino-shorts",
+   "video": "bHPbfa6rVKk",
+   "t": 4408,
+   "caption": "Pressed Crease Chino Shorts in Cream & Brown Pinstripe, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-double-cutout-bodysuit",
+   "video": "bHPbfa6rVKk",
+   "t": 4464,
+   "caption": "Double Cutout Bodysuit in Tiger Print, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-oval-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 4480,
+   "caption": "Oval Shades in Silver & Brown, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-flat-top-aviators",
+   "video": "bHPbfa6rVKk",
+   "t": 4496,
+   "caption": "Flat Top Aviators in Black & Purple, Nola shop menu"
+  },
+  {
+   "item": "xci-nola-drop-earrings",
+   "video": "bHPbfa6rVKk",
+   "t": 4504,
+   "caption": "Drop Earrings in Diamond, Nola shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-regular-ringer-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 4528,
+   "caption": "Regular Ringer Tank in White, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-ferruccio-tucci-luxury-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 4536,
+   "caption": "Ferruccio Tucci Luxury T-Shirt, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-cuban-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 4552,
+   "caption": "Cuban Shirt in Anthracite Snakeskin, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-chelsea-boots",
+   "video": "bHPbfa6rVKk",
+   "t": 4616,
+   "caption": "Chelsea Boots in Brown Leather, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-strapless-mini-dress",
+   "video": "bHPbfa6rVKk",
+   "t": 4712,
+   "caption": "Strapless Mini Dress in Chartreuse Crepe, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-ankle-strap-stilettos",
+   "video": "bHPbfa6rVKk",
+   "t": 4720,
+   "caption": "Ankle Strap Stilettos in Gold, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-xl-curved-square-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 4752,
+   "caption": "XL Curved Square Shades in Maroon & Black, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-edge-cat-eye-shades",
+   "video": "bHPbfa6rVKk",
+   "t": 4760,
+   "caption": "Edge Cat Eye Shades in White & Blue, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-bangle-set",
+   "video": "bHPbfa6rVKk",
+   "t": 4768,
+   "caption": "Bangle Set in Gold, Ferruccio Tucci shop menu"
+  },
+  {
+   "item": "xci-bargain-world-vintage-ecola-t-shirt",
+   "video": "bHPbfa6rVKk",
+   "t": 4776,
+   "caption": "Vintage Ecola T-Shirt in Faded Red, Bargain World shop menu"
+  },
+  {
+   "item": "xci-ferruccio-tucci-regular-ringer-tank",
+   "video": "bHPbfa6rVKk",
+   "t": 4784,
+   "caption": "Regular Ringer Tank in White, Ferruccio Tucci shop menu"
   }
  ]
 }
