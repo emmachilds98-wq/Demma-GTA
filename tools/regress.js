@@ -319,7 +319,7 @@ const srv = http.createServer((q, r) => {
     await p.click('#tabs [data-v="looks"]'); await wait(600);
     t(await on() === "looks" && await p.evaluate(() => location.hash === "#looks" && document.querySelector("#subTabs").hidden && document.querySelectorAll("#sub-looks .lkcard, #sub-looks .it, #sub-looks [data-lkopen]").length > 5), "Your look tab opens Your look, no More sub-tab row", await on());
     await p.click('#tabs [data-v="more"]'); await wait(400); t(await p.evaluate(() => location.hash === "#more"), "More tab from Your look goes to More");
-    t(await p.evaluate(() => getComputedStyle(document.querySelector("#secMv")).display === "none"), "Collect's 'Secrets moved' note goes once Secrets has been opened");
+    t(await p.evaluate(() => !document.querySelector("#secMv")), "Collect has no old Secrets moved note (removed 8 Dec 2026)");
     await p.evaluate(() => { location.hash = "q=" + encodeURIComponent("ufo"); }); await wait(500); t(await p.evaluate(() => /Secrets \(in Collect\)/.test(document.querySelector("#resList").innerText)), "search labels secrets as in Collect"); }
   // REVIEW-3 batch 2 (Emma, 6 Dec 2026: "optimise all map buttons on the game's map scheme", keep clear-all and Hide spoilers)
   { await p.evaluate(() => { location.hash = "map"; }); await wait(900); await closeW();
