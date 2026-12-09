@@ -89,6 +89,7 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
 ### 9 Dec 2026: rough-area circles only on the tapped pin; Pins: Lighter (app lane)
+- Also: Your look shop and salon links on cards are small pin chips (`.lkc .exlink`), single line with ellipsis, no underline (Emma: "not be so bulky or email looking").
 - Emma: big circles cluttered the zoomed map; wants a less-faint pin option with the default kept. Rough-area circles no longer draw at zoom 4.8+; they show only for the pin you tap (`RADS` lookup in `tapHi`) or the selected place pin, thin dashed, almost no fill. Pin strength chip cycles Auto, Lighter (`st.pinOp` 3: unchosen pins Faded, not Faint), Full, Faded, Faint; regress updated.
 ### 9 Dec 2026: two photos for pieces both can wear (app lane)
 - Emma: a piece both can wear gets a photo of each wearing it, random cover, Both pill; applies to every Your look area. Agreed with the pictures lane: both stills `addTo` the same item id; `STILLS.who` (from build_stills.py) maps still key to J or L. `lkPair`/`lkCv` pick the cover (fixed per piece), pill says Both; every clothes, jewellery and tattoo card now shows the pill on photos too. Handles .webp keys. Top switch filters; the pill says who can wear it.
