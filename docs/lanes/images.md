@@ -6,6 +6,8 @@
 
 **Plan (wave 5, 7 Dec 2026)**: Picture plan by gap (Ch 1–2 first: shop fronts, special weapons, collectible containers, entrances, then cars, clothes, hairstyles); only allowed licences (Rockstar official, CC BY video stills grabbed in the desktop app, CC BY maps). Capture runs on Emma's PC only; back frames up to `/mnt/project-files/stills/` at once.
 
+**Low-usage method (9 Dec 2026): `docs/LOW-USAGE.md`**: visible Brave tab, double-speed menu playback, several videos per run, one script for OCR matching, checks and building, spaced YouTube searches, one chat report every three batches.
+
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
 ### 9 Dec (3)
 - Batch 76 (8 Jason looks) and 77 (clothes racks Mid, Podium Sports, This/That, Callus, Nola, Ferruccio Tucci, Stock 305, others, from bHPbfa6rVKk GTG 80-min tour at 8 s steps) pushed. Batch 76's first deploy failed at the deploy step (checks passed): dispatched a fresh run. Sj ginmnDFg colour matches dropped (Jason/Lucia names clash without --who). Next free ccgta78. Queue: cars batch65-plan, finds, more gun Modify footage (0dj0ziKwJj8, HllBT-j15Xs), piercings (no footage yet).
