@@ -69,6 +69,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: picture batch 64c (pictures lane)
+- clothes: Nola, Ferruccio Tucci, Endzone, Eris, The Wonder Whale, De'luge and souvenir shops (about 87 rows pictured)
 ### 9 Dec 2026: picture batch 64b (pictures lane)
 - 54 clothing rows pictured: Suburban, Alpha Sports and more Mid
 ### 9 Dec 2026: Tattoo catalogue as cards (app lane)

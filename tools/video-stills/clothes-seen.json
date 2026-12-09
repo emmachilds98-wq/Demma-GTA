@@ -1528,5 +1528,914 @@
   "still": "yt-zKjyPqk8v4w-0867",
   "video": "zKjyPqk8v4w",
   "t": 867
+ },
+ {
+  "brand": "Lost Mines Souvenirs",
+  "piece": "Vice City T-Shirt",
+  "price": "$36",
+  "slot": "T-Shirts",
+  "still": "yt-UuxCvTn_tpc-0624",
+  "video": "UuxCvTn_tpc",
+  "t": 624
+ },
+ {
+  "brand": "Lost Mines Souvenirs",
+  "piece": "Vice City Outline T-Shirt",
+  "price": "$36",
+  "slot": "T-Shirts",
+  "still": "yt-UuxCvTn_tpc-0627",
+  "video": "UuxCvTn_tpc",
+  "t": 627
+ },
+ {
+  "brand": "Nola",
+  "piece": "High Waisted Zip Cargos",
+  "price": "$529",
+  "slot": "Pants",
+  "still": "yt-UuxCvTn_tpc-0669",
+  "video": "UuxCvTn_tpc",
+  "t": 669
+ },
+ {
+  "brand": "Nola",
+  "piece": "Cross Front Halter Bra Top",
+  "price": "$319",
+  "slot": "Crop Tops",
+  "still": "yt-UuxCvTn_tpc-0696",
+  "video": "UuxCvTn_tpc",
+  "t": 696
+ },
+ {
+  "brand": "Nola",
+  "piece": "Layered Bralette",
+  "price": "$279",
+  "slot": "Crop Tops",
+  "still": "yt-UuxCvTn_tpc-0702",
+  "video": "UuxCvTn_tpc",
+  "t": 702
+ },
+ {
+  "brand": "Nola",
+  "piece": "Dainty Charm Bracelet Set",
+  "price": "$999",
+  "slot": "Jewelry",
+  "still": "yt-UuxCvTn_tpc-0714",
+  "video": "UuxCvTn_tpc",
+  "t": 714
+ },
+ {
+  "brand": "Nola",
+  "piece": "Ankle Strap Stilettos",
+  "price": "$2,009",
+  "slot": "Heels",
+  "still": "yt-UuxCvTn_tpc-0729",
+  "video": "UuxCvTn_tpc",
+  "t": 729
+ },
+ {
+  "brand": "Nola",
+  "piece": "Twisted Strap Stilettos",
+  "price": "$2,149",
+  "slot": "Heels",
+  "still": "yt-UuxCvTn_tpc-0735",
+  "video": "UuxCvTn_tpc",
+  "t": 735
+ },
+ {
+  "brand": "Nola",
+  "piece": "Single Slit Mini Dress",
+  "price": "$1,499",
+  "slot": "Dresses",
+  "still": "yt-UuxCvTn_tpc-0741",
+  "video": "UuxCvTn_tpc",
+  "t": 741
+ },
+ {
+  "brand": "Nola",
+  "piece": "Knit Mini Dress",
+  "price": "$829",
+  "slot": "Dresses",
+  "still": "yt-UuxCvTn_tpc-0744",
+  "video": "UuxCvTn_tpc",
+  "t": 744
+ },
+ {
+  "brand": "Nola",
+  "piece": "Mini Skirt",
+  "price": "$879",
+  "slot": "Skirts",
+  "still": "yt-UuxCvTn_tpc-0750",
+  "video": "UuxCvTn_tpc",
+  "t": 750
+ },
+ {
+  "brand": "Nola",
+  "piece": "High Split Maxi Skirt",
+  "price": "$539",
+  "slot": "Skirts",
+  "still": "yt-UuxCvTn_tpc-0753",
+  "video": "UuxCvTn_tpc",
+  "t": 753
+ },
+ {
+  "brand": "Nola",
+  "piece": "Octagonal Shades",
+  "price": "$639",
+  "slot": "Eyewear",
+  "still": "yt-UuxCvTn_tpc-0768",
+  "video": "UuxCvTn_tpc",
+  "t": 768
+ },
+ {
+  "brand": "Nola",
+  "piece": "Relaxed Pressed Crease Pants",
+  "price": "$619",
+  "slot": "Pants",
+  "still": "yt-UuxCvTn_tpc-0774",
+  "video": "UuxCvTn_tpc",
+  "t": 774
+ },
+ {
+  "brand": "Nola",
+  "piece": "Slim Stretch Chinos",
+  "price": "$439",
+  "slot": "Pants",
+  "still": "yt-UuxCvTn_tpc-0780",
+  "video": "UuxCvTn_tpc",
+  "t": 780
+ },
+ {
+  "brand": "Nola",
+  "piece": "Slim Fit Chino Shorts",
+  "price": "$389",
+  "slot": "Shorts",
+  "still": "yt-UuxCvTn_tpc-0786",
+  "video": "UuxCvTn_tpc",
+  "t": 786
+ },
+ {
+  "brand": "Nola",
+  "piece": "Slim Fit Long Sleeve Shirt",
+  "price": "$135",
+  "slot": "Dress Shirts",
+  "still": "yt-UuxCvTn_tpc-0798",
+  "video": "UuxCvTn_tpc",
+  "t": 798
+ },
+ {
+  "brand": "Nola",
+  "piece": "Rib Knit Polo Shirt",
+  "price": "$189",
+  "slot": "Casual Shirts",
+  "still": "yt-UuxCvTn_tpc-0813",
+  "video": "UuxCvTn_tpc",
+  "t": 813
+ },
+ {
+  "brand": "Nola",
+  "piece": "Eris Rise Low",
+  "price": "$399",
+  "slot": "Sneakers",
+  "still": "yt-UuxCvTn_tpc-0828",
+  "video": "UuxCvTn_tpc",
+  "t": 828
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Long Sleeve Satin Blouse",
+  "price": "$700",
+  "slot": "Blouses",
+  "still": "yt-UuxCvTn_tpc-0864",
+  "video": "UuxCvTn_tpc",
+  "t": 864
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Tailored Pencil Skirt",
+  "price": "$680",
+  "slot": "Skirts",
+  "still": "yt-UuxCvTn_tpc-0870",
+  "video": "UuxCvTn_tpc",
+  "t": 870
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Slim Crew Neck T-Shirt",
+  "price": "$40",
+  "slot": "T-Shirts",
+  "still": "yt-UuxCvTn_tpc-0873",
+  "video": "UuxCvTn_tpc",
+  "t": 873
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Single Breasted Blazer",
+  "price": "$960",
+  "slot": "Suit Jackets",
+  "still": "yt-UuxCvTn_tpc-0879",
+  "video": "UuxCvTn_tpc",
+  "t": 879
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Wide Leg Dress Pants",
+  "price": "$740",
+  "slot": "Suit Pants",
+  "still": "yt-UuxCvTn_tpc-0885",
+  "video": "UuxCvTn_tpc",
+  "t": 885
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Strappy Bodycon Dress",
+  "price": "$2,290",
+  "slot": "Dresses",
+  "still": "yt-UuxCvTn_tpc-0894",
+  "video": "UuxCvTn_tpc",
+  "t": 894
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Ferruccio Tucci Mini Dressi",
+  "price": "$2,195",
+  "slot": "Dresses",
+  "still": "yt-UuxCvTn_tpc-0900",
+  "video": "UuxCvTn_tpc",
+  "t": 900
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Balcony Bra",
+  "price": "$220",
+  "slot": "Bras",
+  "still": "yt-UuxCvTn_tpc-0903",
+  "video": "UuxCvTn_tpc",
+  "t": 903
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Mesh Plunge Bodysuit",
+  "price": "$620",
+  "slot": "Bodysuits",
+  "still": "yt-UuxCvTn_tpc-0912",
+  "video": "UuxCvTn_tpc",
+  "t": 912
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Leather Strapless Fitted Jumpsuit",
+  "price": "$1,600",
+  "slot": "Bodysuits",
+  "still": "yt-UuxCvTn_tpc-0915",
+  "video": "UuxCvTn_tpc",
+  "t": 915
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Strapless Fitted Jumpsuit",
+  "price": "$2,100",
+  "slot": "Bodysuits",
+  "still": "yt-UuxCvTn_tpc-0918",
+  "video": "UuxCvTn_tpc",
+  "t": 918
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Split Flared Leggings",
+  "price": "$1,230",
+  "slot": "Leggings",
+  "still": "yt-UuxCvTn_tpc-0921",
+  "video": "UuxCvTn_tpc",
+  "t": 921
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Rib Knit Polo Shirt",
+  "price": "$75",
+  "slot": "Polo Shirts",
+  "still": "yt-UuxCvTn_tpc-0939",
+  "video": "UuxCvTn_tpc",
+  "t": 939
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Horsebit Loafers",
+  "price": "$1,520",
+  "slot": "Loafers",
+  "still": "yt-UuxCvTn_tpc-0942",
+  "video": "UuxCvTn_tpc",
+  "t": 942
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Crew Neck T-Shirt",
+  "price": "$70",
+  "slot": "Base Layers",
+  "still": "yt-UuxCvTn_tpc-0948",
+  "video": "UuxCvTn_tpc",
+  "t": 948
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Long Sleeve Crew Neck",
+  "price": "$110",
+  "slot": "Base Layers",
+  "still": "yt-UuxCvTn_tpc-0951",
+  "video": "UuxCvTn_tpc",
+  "t": 951
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Ferruccio Tucci Skull T-Shirt",
+  "price": "$180",
+  "slot": "Base Layers",
+  "still": "yt-UuxCvTn_tpc-0954",
+  "video": "UuxCvTn_tpc",
+  "t": 954
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Relaxed Pressed Crease Pants",
+  "price": "$690",
+  "slot": "Suit Pants",
+  "still": "yt-UuxCvTn_tpc-0966",
+  "video": "UuxCvTn_tpc",
+  "t": 966
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Slim Fit Long Sleeve Shirt",
+  "price": "$S2S",
+  "slot": "Dress Shirts",
+  "still": "yt-UuxCvTn_tpc-0984",
+  "video": "UuxCvTn_tpc",
+  "t": 984
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Eris Basketball Jersey",
+  "price": "$37",
+  "slot": "Tank Tops",
+  "still": "yt-zKjyPqk8v4w-0906",
+  "video": "zKjyPqk8v4w",
+  "t": 906
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Fierro Disruptors Jacket",
+  "price": "$179",
+  "slot": "Baseball Jackets",
+  "still": "yt-zKjyPqk8v4w-0915",
+  "video": "zKjyPqk8v4w",
+  "t": 915
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Los Santos Pounders Pants",
+  "price": "$72",
+  "slot": "Track Pants",
+  "still": "yt-zKjyPqk8v4w-0921",
+  "video": "zKjyPqk8v4w",
+  "t": 921
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Liberty City Swingers Pants",
+  "price": "$72",
+  "slot": "Track Pants",
+  "still": "yt-zKjyPqk8v4w-0924",
+  "video": "zKjyPqk8v4w",
+  "t": 924
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Los Santos Pounders T-Shirt",
+  "price": "$40",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-0930",
+  "video": "zKjyPqk8v4w",
+  "t": 930
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Liberty City Swingers T-Shirt",
+  "price": "$40",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-0933",
+  "video": "zKjyPqk8v4w",
+  "t": 933
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Vc Manatees Cap",
+  "price": "$40",
+  "slot": "Flat Brim Caps",
+  "still": "yt-zKjyPqk8v4w-0948",
+  "video": "zKjyPqk8v4w",
+  "t": 948
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Lc Swingers Cap",
+  "price": "$40",
+  "slot": "Flat Brim Caps",
+  "still": "yt-zKjyPqk8v4w-0951",
+  "video": "zKjyPqk8v4w",
+  "t": 951
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Larios I Jersey",
+  "price": "$117",
+  "slot": "Baseball Jerseys",
+  "still": "yt-zKjyPqk8v4w-0954",
+  "video": "zKjyPqk8v4w",
+  "t": 954
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Eris Rise Low",
+  "price": "$108",
+  "slot": "Sneakers",
+  "still": "yt-zKjyPqk8v4w-0966",
+  "video": "zKjyPqk8v4w",
+  "t": 966
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Vc Flamingos Cap",
+  "price": "$35 $3",
+  "slot": "Baseball Caps",
+  "still": "yt-zKjyPqk8v4w-0972",
+  "video": "zKjyPqk8v4w",
+  "t": 972
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Mack Jr. 7 Jersey",
+  "price": "$107",
+  "slot": "Basketball Jerseys",
+  "still": "yt-zKjyPqk8v4w-0984",
+  "video": "zKjyPqk8v4w",
+  "t": 984
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Richardson 35 Jersey",
+  "price": "$107",
+  "slot": "Basketball Jerseys",
+  "still": "yt-zKjyPqk8v4w-0987",
+  "video": "zKjyPqk8v4w",
+  "t": 987
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Eris Rook I High",
+  "price": "$207",
+  "slot": "Basketball High Tops",
+  "still": "yt-zKjyPqk8v4w-0999",
+  "video": "zKjyPqk8v4w",
+  "t": 999
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Classic Tennis Shoes",
+  "price": "$63 e,",
+  "slot": "Tennis Shoes",
+  "still": "yt-zKjyPqk8v4w-1005",
+  "video": "zKjyPqk8v4w",
+  "t": 1005
+ },
+ {
+  "brand": "Endzone",
+  "piece": "Eris Cross Trainers",
+  "price": "$108",
+  "slot": "Sneakers",
+  "still": "yt-zKjyPqk8v4w-1011",
+  "video": "zKjyPqk8v4w",
+  "t": 1011
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Basics Ringer Tank",
+  "price": "$36",
+  "slot": "Basic Tank Tops",
+  "still": "yt-zKjyPqk8v4w-1077",
+  "video": "zKjyPqk8v4w",
+  "t": 1077
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Basics Shorts",
+  "price": "$40",
+  "slot": "Basic Shorts",
+  "still": "yt-zKjyPqk8v4w-1083",
+  "video": "zKjyPqk8v4w",
+  "t": 1083
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Basics Track Pants",
+  "price": "$49 sss",
+  "slot": "Basic Track Pants",
+  "still": "yt-zKjyPqk8v4w-1089",
+  "video": "zKjyPqk8v4w",
+  "t": 1089
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Basics T-Shirt",
+  "price": "$38",
+  "slot": "Basic T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1098",
+  "video": "zKjyPqk8v4w",
+  "t": 1098
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Basics Bomber Jacket",
+  "price": "$103",
+  "slot": "Basic Jackets",
+  "still": "yt-zKjyPqk8v4w-1101",
+  "video": "zKjyPqk8v4w",
+  "t": 1101
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Origins Half Zip Top",
+  "price": "$40",
+  "slot": "Origins Track Shirts",
+  "still": "yt-zKjyPqk8v4w-1122",
+  "video": "zKjyPqk8v4w",
+  "t": 1122
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Origins T-Shirt",
+  "price": "$40",
+  "slot": "Origins T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1125",
+  "video": "zKjyPqk8v4w",
+  "t": 1125
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Origins Cap",
+  "price": "$37",
+  "slot": "Origins Baseball Caps",
+  "still": "yt-zKjyPqk8v4w-1128",
+  "video": "zKjyPqk8v4w",
+  "t": 1128
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Origins Shorts",
+  "price": "$46",
+  "slot": "Origins Shorts",
+  "still": "yt-zKjyPqk8v4w-1134",
+  "video": "zKjyPqk8v4w",
+  "t": 1134
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Rook I High Origins",
+  "price": "$175",
+  "slot": "Origins High Tops",
+  "still": "yt-zKjyPqk8v4w-1149",
+  "video": "zKjyPqk8v4w",
+  "t": 1149
+ },
+ {
+  "brand": "Eris",
+  "piece": "Vice City Flamingos Jersey",
+  "price": "$107",
+  "slot": "Baseball Jerseys",
+  "still": "yt-zKjyPqk8v4w-1155",
+  "video": "zKjyPqk8v4w",
+  "t": 1155
+ },
+ {
+  "brand": "Eris",
+  "piece": "Vice City Manatees Jersey",
+  "price": "$107",
+  "slot": "Football Jerseys",
+  "still": "yt-zKjyPqk8v4w-1158",
+  "video": "zKjyPqk8v4w",
+  "t": 1158
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Elite Windbreaker",
+  "price": "$171",
+  "slot": "Elite Ripstop Track Jackets",
+  "still": "yt-zKjyPqk8v4w-1209",
+  "video": "zKjyPqk8v4w",
+  "t": 1209
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Elite Cap",
+  "price": "$71",
+  "slot": "Elite Baseball Caps",
+  "still": "yt-zKjyPqk8v4w-1233",
+  "video": "zKjyPqk8v4w",
+  "t": 1233
+ },
+ {
+  "brand": "Eris",
+  "piece": "Eris Rise Low Elite",
+  "price": "$157",
+  "slot": "Elite Low Tops",
+  "still": "yt-zKjyPqk8v4w-1248",
+  "video": "zKjyPqk8v4w",
+  "t": 1248
+ },
+ {
+  "brand": "Nola",
+  "piece": "Hawaiian Shirt",
+  "price": "$386",
+  "slot": "Casual Shirts",
+  "still": "yt-zKjyPqk8v4w-1347",
+  "video": "zKjyPqk8v4w",
+  "t": 1347
+ },
+ {
+  "brand": "Nola",
+  "piece": "Cuban Shirt",
+  "price": "$305",
+  "slot": "Casual Shirts",
+  "still": "yt-zKjyPqk8v4w-1350",
+  "video": "zKjyPqk8v4w",
+  "t": 1350
+ },
+ {
+  "brand": "Nola",
+  "piece": "Horsebit Loafers",
+  "price": "$791",
+  "slot": "Shoes",
+  "still": "yt-zKjyPqk8v4w-1371",
+  "video": "zKjyPqk8v4w",
+  "t": 1371
+ },
+ {
+  "brand": "Nola",
+  "piece": "Triple Chronograph Watch",
+  "price": "$1,043",
+  "slot": "Watches",
+  "still": "yt-zKjyPqk8v4w-1377",
+  "video": "zKjyPqk8v4w",
+  "t": 1377
+ },
+ {
+  "brand": "Nola",
+  "piece": "Double Bar Aviators",
+  "price": "$602",
+  "slot": "Eyewear",
+  "still": "yt-zKjyPqk8v4w-1383",
+  "video": "zKjyPqk8v4w",
+  "t": 1383
+ },
+ {
+  "brand": "Nola",
+  "piece": "Oval Detail Shades",
+  "price": "$SS7",
+  "slot": "Eyewear",
+  "still": "yt-zKjyPqk8v4w-1386",
+  "video": "zKjyPqk8v4w",
+  "t": 1386
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Ferruccio Tucci Chef T-Shirt",
+  "price": "$162",
+  "slot": "Base Layers",
+  "still": "yt-zKjyPqk8v4w-1407",
+  "video": "zKjyPqk8v4w",
+  "t": 1407
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Ferruccio Tucci Car T-Shirt",
+  "price": "$162",
+  "slot": "Base Layers",
+  "still": "yt-zKjyPqk8v4w-1410",
+  "video": "zKjyPqk8v4w",
+  "t": 1410
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Ferruccio Tucci Cuban Shirt",
+  "price": "$675",
+  "slot": "Casual Shirts",
+  "still": "yt-zKjyPqk8v4w-1416",
+  "video": "zKjyPqk8v4w",
+  "t": 1416
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Thick Wrap Shades",
+  "price": "$18",
+  "slot": "",
+  "still": "yt-zKjyPqk8v4w-1488",
+  "video": "zKjyPqk8v4w",
+  "t": 1488
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Vice Beach Cap",
+  "price": "$32 $3",
+  "slot": "Baseball Caps",
+  "still": "yt-zKjyPqk8v4w-1497",
+  "video": "zKjyPqk8v4w",
+  "t": 1497
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Vice Beach Tank",
+  "price": "$30",
+  "slot": "Tank Tops",
+  "still": "yt-zKjyPqk8v4w-1503",
+  "video": "zKjyPqk8v4w",
+  "t": 1503
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Disclose This!+Shirt",
+  "price": "$37",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1512",
+  "video": "zKjyPqk8v4w",
+  "t": 1512
+ },
+ {
+  "brand": "Ferruccio Tucci",
+  "piece": "Vice City Outline It-Shirt",
+  "price": "$32",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1515",
+  "video": "zKjyPqk8v4w",
+  "t": 1515
+ },
+ {
+  "brand": "Lost Mines Souvenirs",
+  "piece": "Lost Alien Top",
+  "price": "$37",
+  "slot": "Long Sleeve Tops",
+  "still": "yt-zKjyPqk8v4w-1518",
+  "video": "zKjyPqk8v4w",
+  "t": 1518
+ },
+ {
+  "brand": "Lost Mines Souvenirs",
+  "piece": "Skinny Thong Flip Flops",
+  "price": "$10",
+  "slot": "Flip Flops",
+  "still": "yt-zKjyPqk8v4w-1524",
+  "video": "zKjyPqk8v4w",
+  "t": 1524
+ },
+ {
+  "brand": "Lost Mines Souvenirs",
+  "piece": "Vice Beach Cap",
+  "price": "$32",
+  "slot": "Baseball Caps",
+  "still": "yt-zKjyPqk8v4w-1536",
+  "video": "zKjyPqk8v4w",
+  "t": 1536
+ },
+ {
+  "brand": "Little Cuba Souvenirs",
+  "piece": "Vice Beach Cap",
+  "price": "$34",
+  "slot": "Baseball Caps",
+  "still": "yt-zKjyPqk8v4w-1545",
+  "video": "zKjyPqk8v4w",
+  "t": 1545
+ },
+ {
+  "brand": "HATS",
+  "piece": "Vice Beach Cap",
+  "price": "$32 $3",
+  "slot": "",
+  "still": "yt-zKjyPqk8v4w-1578",
+  "video": "zKjyPqk8v4w",
+  "t": 1578
+ },
+ {
+  "brand": "Beach Please",
+  "piece": "Vc Stylized Cap",
+  "price": "$30 $3",
+  "slot": "Hats",
+  "still": "yt-zKjyPqk8v4w-1599",
+  "video": "zKjyPqk8v4w",
+  "t": 1599
+ },
+ {
+  "brand": "Beach Please",
+  "piece": "Vice City Tank",
+  "price": "$28",
+  "slot": "Tank Tops",
+  "still": "yt-zKjyPqk8v4w-1602",
+  "video": "zKjyPqk8v4w",
+  "t": 1602
+ },
+ {
+  "brand": "De'luge Swimwear",
+  "piece": "Thick Square Shades",
+  "price": "$279",
+  "slot": "Eyewear",
+  "still": "yt-zKjyPqk8v4w-1617",
+  "video": "zKjyPqk8v4w",
+  "t": 1617
+ },
+ {
+  "brand": "De'luge Swimwear",
+  "piece": "Drawstring Shorts",
+  "price": "$297",
+  "slot": "Shorts",
+  "still": "yt-zKjyPqk8v4w-1629",
+  "video": "zKjyPqk8v4w",
+  "t": 1629
+ },
+ {
+  "brand": "De'luge Swimwear",
+  "piece": "Cuban Shirt",
+  "price": "$373",
+  "slot": "Cuban Shirts",
+  "still": "yt-zKjyPqk8v4w-1647",
+  "video": "zKjyPqk8v4w",
+  "t": 1647
+ },
+ {
+  "brand": "De'luge Swimwear",
+  "piece": "De'Luge Resort Shirt",
+  "price": "$310",
+  "slot": "Cuban Shirts",
+  "still": "yt-zKjyPqk8v4w-1650",
+  "video": "zKjyPqk8v4w",
+  "t": 1650
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Key Lento Palms Tank",
+  "price": "$34",
+  "slot": "Tank Tops",
+  "still": "yt-zKjyPqk8v4w-1668",
+  "video": "zKjyPqk8v4w",
+  "t": 1668
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Key Lento Sunset Tank",
+  "price": "$30 $3",
+  "slot": "Tank Tops",
+  "still": "yt-zKjyPqk8v4w-1671",
+  "video": "zKjyPqk8v4w",
+  "t": 1671
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Baggy Cargo Shorts",
+  "price": "$29",
+  "slot": "Shorts",
+  "still": "yt-zKjyPqk8v4w-1677",
+  "video": "zKjyPqk8v4w",
+  "t": 1677
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Multi Bracelet Set",
+  "price": "$38",
+  "slot": "Bracelets",
+  "still": "yt-zKjyPqk8v4w-1683",
+  "video": "zKjyPqk8v4w",
+  "t": 1683
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Key Lento Sunset T-Shirt",
+  "price": "$39",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1692",
+  "video": "zKjyPqk8v4w",
+  "t": 1692
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Leonida Flamingos T-Shirt",
+  "price": "$36",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1695",
+  "video": "zKjyPqk8v4w",
+  "t": 1695
+ },
+ {
+  "brand": "The Wonder Whale",
+  "piece": "Leonida Cocktail T-Shirt",
+  "price": "$37",
+  "slot": "T-Shirts",
+  "still": "yt-zKjyPqk8v4w-1698",
+  "video": "zKjyPqk8v4w",
+  "t": 1698
  }
 ]
