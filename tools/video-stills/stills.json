@@ -2855,6 +2855,13 @@
    "title": "GTA 6 – EVERYTHING YOU CAN BUY at ALINES THRIFT STORE with Lucia 👗🔥 Complete Clothing Store Tour",
    "licence_checked": "2026-12-09",
    "licence": "youtube"
+  },
+  "uvdYzNFLJHg": {
+   "creator": "Dragonsubmann",
+   "channel": "https://www.youtube.com/watch?v=uvdYzNFLJHg",
+   "title": "GTA 6 – ALL CLOTHES at ENDZONE! 👕🔥 (Ocean Beach – Jason Clothing Store Tour | PS5 Pro)",
+   "licence_checked": "2026-12-09",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -28691,6 +28698,39 @@
    "t": 471,
    "caption": "Octagonal Shades in Clear Yellow & Blue, Aline's Thrift Store shop menu",
    "who": "L"
+  },
+  {
+   "item": "xci-aline-s-thrift-store-1-hole-ski-mask",
+   "video": "9yhwac9I3JQ",
+   "t": 399,
+   "caption": "1 Hole Ski Mask in Blood Red Skull Stack, Aline's Thrift Store shop menu"
+  },
+  {
+   "item": "xci-aline-s-thrift-store-ok-jeans-cap",
+   "video": "CZTnOCZW7DI",
+   "t": 391,
+   "caption": "OK Jeans Cap in Dark Blue & Yellow, Aline's Thrift Store shop menu"
+  },
+  {
+   "item": "xci-hamlet-thrift-lsp-track-team-cap",
+   "video": "FeF9YJiMkBU",
+   "t": 45,
+   "caption": "LSP Track Team Cap in Neon Orange & White, Hamlet Thrift shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-leroy-s-square-shades",
+   "video": "QwTJm_o5k14",
+   "t": 126,
+   "caption": "Square Shades in Magenta & Black, Leroy's shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-lairos-1-jersey",
+   "video": "uvdYzNFLJHg",
+   "t": 237,
+   "caption": "Lairos 1 Jersey in Red & White, Endzone shop menu",
+   "who": "J"
   }
  ]
 }
