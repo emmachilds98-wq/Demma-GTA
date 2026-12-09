@@ -103,6 +103,11 @@ On Windows, run the scripts with `python -I -X utf8 …`: without `-X utf8` Pyth
 ### 7. Tidy up
 The batch JSON stays in Emma's Downloads. Claude can't delete files there, so tell her its name so she can bin it.
 
+## Efficiency: match menu frames by their on-screen text (9 Dec 2026)
+- For shop and salon menus skip the contact sheets: `python -I -X utf8 tools/video-stills/ocr_match.py <framesdir> <out.json> --kinds salon|clothes|jewel|pierce` reads each frame with Windows' built-in OCR (`ocr.ps1`), matches names to app items, keeps the two sharpest frames per item and skips items that already have a still. Then `register_ocr.py <out.json> <videos.json> [--also video@t:itemId]`.
+- `auto` (score 0.92 or more) needs only a sample check (35 of 35 right in batch 62). `low` is mostly the same name for Jason and Lucia: look at those frames. `unmatched` with a price can be an item the app doesn't list.
+- Plan only the menu scroll-through stretches of long videos, at 2-3 s steps (scout with the storyboard).
+
 ## Files
 
 | File | What it is |
