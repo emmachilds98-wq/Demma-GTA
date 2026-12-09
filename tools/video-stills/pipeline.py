@@ -20,7 +20,7 @@ out = os.path.join(a.work, "out.json")
 cmd = [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "ocr_match.py"), fr, out, "--kinds", a.kinds]
 if a.who: cmd += ["--who", a.who]
 if a.pair: cmd += ["--pair"]
-for s in a.shop: cmd += ["--shop", s]
+for s in a.shop: cmd += ["--shop=" + s]
 subprocess.run(cmd, check=True)
 o = json.load(open(out, encoding="utf8"))
 drops = [x for x in a.drop_kinds.split(",") if x]
