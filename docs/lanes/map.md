@@ -11,3 +11,17 @@
 - 7 Dec 23:10 UTC, batch 1: Open GTA 6 Map sync b281536 → 0ff2177: 303 new find spots appended (dashed), 55 flamingos moved hp → cf, 3 corrected spots (card → loot box, Great Uncle Sam card moved, Shrooms removed), uv99 ring 40 m; inventory moved rows; PIN-CHECKS wave 5 section. check_accuracy 0, smoke 0. Next: batch 2, verify dashed pins against the GTA VI Field Guide map (built-in browser on Emma's PC) and make two-map matches exact.
 - 7 Dec 23:30 UTC, batch 2: 65 dashed layer spots exact (Field Guide dot is the same thing or the named place within 50 m; list in PIN-CHECKS). check_accuracy 0, smoke 0, regress 420: 236/237, the one fail (pin sheet "tapped pin above the sheet", 298 vs 293) also fails on main, so not from this lane. Next: batch 3, 95 new random events + 28 easter eggs from the sync as leads, name-matched to ENC/SECRETS.
 - 7 Dec 23:45 UTC, batch 3: 127 new encounter/easter-egg/side-mission spots in `rl` as dashed leads, 30 linked to their cards with chapters (PIN-CHECKS). check_accuracy 0 at Ch 1 and Ch 2, smoke 0. Next: second sources for `ev`/`sf` (only 13/20 near any Field Guide dot, none the same thing) and the unlinked leads; then re-sync Open GTA 6 Map after its next update.
+
+## Handover, 9 Dec 2026 (pins thread)
+**Counts (Ch 2):** 372 exact item pins, 111 dashed; layer spots about 590 exact of 6,450 (most still one-map rings). Random events, encounters and similar are areas by nature.
+
+**Exact-pin rules in use** (ACCURACY §4 plus):
+- `landmark`: the item's own name or card says it is AT a same-name gtadb place (GPL) within about 40 m. "Near" is not enough; generic names (bridge, bus stop, gas station) don't count.
+- `twosrc`: a second independent map agrees. A MapGenie spot of the same item counts only if it is 4 to 40 m from ours (50 m for item pins). **Copy test:** if the second map is within 0 to 3 m, treat it as a copy of Open GTA 6 Map and don't promote. MapGenie mirrors Open GTA 6 Map for EV chargers, ATMs, hoops, arcades, murals, labs, fishing, under-the-bridge, jumps and magazines; it is independent for flamingos, doubloons, Kenton's treasures, watches, style/tattoo magazines, unique weapons and cars.
+- Record each exact pin in `docs/pins-sources.json` (item pins) and set `"twosrc"`/`"landmark"` as the how tag on layer points (r = 0).
+
+**Sources tried:** Open GTA 6 Map (base, one source), gtadb landmarks (GPL), Field Guide dots (all 696 compared, nothing more), MapGenie (calibrated on 23 WAiNK landmarks, max 2 m: x = 23330.46*lng + 1.946*lat + 12605.24; y = 0.636*lng + 23310.34*lat - 15590.68; read in the built-in browser with `window.mapData.locations`, positions only), LootMapped (copy of Open GTA 6 Map, no use), GTABase map (data scrambled, map object hidden: not used), MapLibre/other GitHub fan maps (all load Open GTA 6 Map or gtadb: no use), `vicecompass` (installer pipes a script into PowerShell: don't use).
+
+**Walkthrough places:** `docs/WALK-PLACES.md` has coordinates for 12 places and the list no source has.
+
+**Next steps:** (1) Turn `tools/video-stills/landmarks.json` entries marked placeable into exact pins when a note names the spot itself (none did on 9 Dec). (2) Remaining dashed item pins: check `r79`, `r55`, `r109`, `mj3`, `ml11`, `ml13`, `mt4`, `mj7` (MapGenie disagrees by 57 to 140 m or names it differently; settle in CONFLICTS). (3) Layer spots in the independent MapGenie categories not yet tried: unique weapon pickups (`wp`, 202), cards (`cd`, match by name and tier), Kitty-style sets. (4) A still or Emma's game settles any pin on its own.
