@@ -1,46 +1,65 @@
-# Long-term update plan (kept current; last updated 9 Dec 2026, 01:50 UTC)
+# Roadmap and handover (rewritten 9 Dec 2026, 03:00 UTC)
 
-Emma (9 Dec): "make sure our long term update plan with gaps and things like this are up to date." Each lane edits its own section when a batch lands; the newest dated line wins. Rules and state stay in `docs/HANDOFF.md`; this file is the plan and the gap list.
+**Start here if you are a new thread or team.** Read this file, then `CLAUDE.md`, `docs/HANDOFF.md` §1–3, and your lane's last Progress line in `docs/lanes/`. Emma (9 Dec): "make sure our long term update plan with gaps … are up to date", "merge everything to live soon and write a handover". Every lane edits its own section here when a batch lands; the newest dated line wins.
 
-**Where the app stands** (`node tools/check_accuracy.js`): 2,254 items; 372 exact pins, 111 dashed, 41 shaded areas. Pictures: `docs/COVERAGE.md`.
+## 1. What the app is
+A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK English, **she is in Chapter 2**). One page, `index.html` (vanilla JS), data in `data/*.js` (plain globals, no functions), served by GitHub Pages from `main`: https://emmachilds98-wq.github.io/Demma-GTA/ . State is in her browser (`localStorage` key `leonida-guide`); routing is by URL hash. Not affiliated with Rockstar; `noindex`.
+- **Data files** (`CLAUDE.md` Layout has the full map): `missions.js` (M, SIDE, WALK, WALKM walkthroughs), `finds.js`, `secrets.js` (encounters, ENC, GOPS, ROB), `info.js` (TIPS groups, CODES, CHEATS, TROPHIES), `shops.js`, `weapons.js`, `map.js` (GPL places, layers), `looks.js`, `wiki.js`, `stills.js` (generated).
+- **Pictures**: `img/o/`, packs `op/*.json`, key prefixes decide the credit (`CLAUDE.md`). Never hand-edit generated parts.
+- **Guides**: Tips page groups in `data/info.js` (`[title, [[head, body | steps[], flags]]]`; flags `n` numbered, `h` hint, `ch` chapter label, `u` unconfirmed note). Walkthroughs: `WALKM["Mission name"]` (steps may be `["text", x, y, r]` or `["text", "place ref"]`, which become map links).
+- **Side menu**: `SNAV_CFG` in `index.html`: one row per page.
 
-## Standing aims (Emma)
-- Full info for every chapter, chapter-labelled, no spoilers in chat. Everything other sites show should be in our own design so she never has to link out. Keep research, learning and content going continuously; push finished, checked work to `main` without asking.
-- Use less: two lane threads plus pictures on her PC, big batches (HANDOFF §3).
+## 2. Standing rules from Emma (they win over anything older; full text in HANDOFF §1)
+1. Push finished, checked work to `main` and prove the deploy; no asking between batches. Keep every stream moving; research and learning never pause.
+2. **Chat and reports stay spoiler-free**: she is in Chapter 2. Counts and "later chapter" only; never name later missions, plot, endings or trophies. In the app, later content stays but carries a Ch label; the default view focuses on her chapter and the chapter bar browses others without touching her progress.
+3. Full guides **inside** the app: no outbound "see more" links where we cover it. Still outbound: the footer Sources list (credits), the Google image search on photo actions, clothing-shop links in `looks.js`.
+4. Sources: official Rockstar media, CC BY sources (gtadb, Mysteries of Leonida, Open GTA 6 Map, GTA6SafeCode), approved fan maps; **GTABase and other commercial guide sites: facts only, own words, no images**; Reddit and X for facts marked one-source; CC YouTube stills only; never leaked files; never work around tool blocks (GTA Wiki, MeowDB, Fandom, ViMap, IGN). Single-source facts say "one guide".
+5. Clashes: she will not check in-game, so settle from sources, log in `docs/CONFLICTS.md`, say what the app follows.
+6. No screenshots from Emma, ever. No editions or pricing content. Protect her data (ids never disappear; `tools/inventory.json`).
+7. Use less: at most two lane threads plus pictures on her PC; big batches, one push and one short Log line each; Opus for UI, planning, reviews and tricky fixes, Sonnet for routine data, standard effort, no subagents unless she asks.
 
-## Lanes: now, next, gaps
+## 3. How to work and prove it
+- Start: `git pull` (or `git fetch origin main && git merge origin/main`). Work on your `claude/...` branch.
+- Checks once per batch: `node tools/check_accuracy.js` (also `--ch 1` / `--ch 5` if chapter labels changed) and `node tools/smoke.js`; `node tools/regress.js` only if the UI, map or search changed (its pin-sheet check is flaky: confirm on clean `main`).
+- Ship: commit (with the attribution lines your session gives), `git push origin HEAD:main HEAD:<your branch>`; if rejected, fetch and merge `origin/main` (docs conflicts: keep both sides) and push again.
+- Prove it live: `python3 tools/check_live.py --dispatch --wait` (or `/go-live`). Cloud sessions cannot open github.io; a green Pages run (`gh api repos/emmachilds98-wq/Demma-GTA/actions/runs`) is the proof there. Deploys queue behind other threads' pushes. If only the deploy step fails, dispatch a fresh run rather than re-running failed jobs.
+- Log: one Progress line in your lane file; one Log entry in HANDOFF only if the state changed.
+- Cloud reach: Firecrawl reads gta6wiki.wiki, gta6bible and many guide sites (RetroBroker, MetaForge, Red Bull, u7buy); `curl` is blocked for several sites; IGN and game8 are blocked. Grep `docs/SWEEP-SEEN.md` before reading a source and add what you read.
 
-### UI (app lane)
-- **Now/done (9 Dec)**: app updates itself on open and on return (build stamp + version.json, "Updated" note); Small/Big cards remembered per Your look tab; My items (Owned and Wanted) replaced Salon trips; tattoo catalogue as cards; Controls holds buttons only (each control leads with a button box); new How it works page for mechanics; Clothes and Jewellery as picture cards in Your look with "Buy at" shop links (Clothes shops tab removed); tabs reordered; side menu splits Controls and How it works topics per area; sticky Jump to rows on long pages; Who's who by chapter; map pins with own symbols, fewer small clusters, chosen pin dims the rest with a Show all pins bar.
-- **Next**: map filter walk (Near here on the map centre already exists); one page per thing; tattoo pictures as the pictures lane adds them.
-- **Gap**: remaining outbound links are the credits list, the Google image search on photo actions and the style-shop links in `looks.js`; remove each as our own version covers it.
+## 4. Lanes: state, next steps, gaps
 
-### Depth and guides (content lane, this thread)
-- **Done**: walkthroughs for every chapter (137 entries, 56 with map spots, 43 steps with place links); optional chains; loot-bag sharing, Guns at a glance (gun colours), fishing (35 fish), map icons, police stars, collectible rewards, replays and saves, phone extras, Port Gellhorn and Key Lento district guides, finds and magazine confirmations.
-- **Next** (fences guide done 9 Dec): district guides for Grassrivers, Hamlet, Ambrosia, Leonida Keys and the rest (Port Gellhorn, Key Lento and Vice City arrival done), each chapter-labelled; fences and selling stolen goods guide; deeper mission tips (approach, hidden objectives, missables) wherever a second guide adds something; disguises and robbery outfits; safehouses and Social media detail.
-- **Method**: check each topic against the app first (many are already covered), then write only what's missing, marked "one guide" until a second agrees.
+### UI (app lane, Opus; file `docs/lanes/usability.md`)
+- **State**: side menu from the logo (`SNAV_CFG`), Guns menu group, per-step map links and one pin per mission, pin symbols per layer kind, Good to know on finds and shops, Hunt list, compare, search groups, progress pages.
+- **Next**: split Controls and mechanics into separate pages; tidy Your look; clothing "Buy at" links; merge the two "Guns" search groups; map filter walk and "Near: map centre" chip; one page per thing; keep the side menu in step with new Tips groups (add a row per page).
+- **Gaps**: outbound links listed in §2 item 3; Tips is now long, so consider an in-page index or search jump for groups.
 
-### Research
-- **Now/next**: fighting moves, vehicle spawns, shops, and partial clothing brands (Callus, Podium and souvenir shops still have no list); new-sites sweep (`docs/SWEEP-SEEN.md`); encounters still on one source (about 75).
-- **Gap**: some sites block tools (IGN, MeowDB, Fandom, GTA Wiki): study only through pages Emma saves.
+### Guides and depth (content lane, Sonnet; `docs/lanes/content.md`)
+- **Done**: walkthroughs for all five chapters (137 entries, 56 with start spots, 43 steps with place links), optional chains, loot-bag sharing, gun colours and Guns at a glance, fishing (35 fish), map icons, police stars, collectible rewards, replays and saves, phone extras, selling stolen goods, district hubs (Key Lento, Port Gellhorn, Vice City arrival), finds and magazine confirmations, extra safe codes.
+- **Next**: district guides for Hamlet, Ambrosia, Grassrivers only where a source adds beyond what the app has; deeper mission tips (best approach, hidden objectives, missables) wherever a second guide adds something; disguises and robbery outfits; safehouses and social media detail; more per-activity guides (racing, golf, pool, strip clubs).
+- **Method**: check the topic against the app first (many are covered), write only what's missing, mark single-source facts, label chapters, keep the Sources list and the "no link out" rule.
 
-### Pictures (Emma's PC only)
-- **Order**: salon looks, then jewellery, then about 1,000 clothes, then cars (`tools/video-stills/batches/batch43-plan.json`). Leads in `docs/PICTURE-QUEUE.md`.
-- **Gap**: 313 finds/secrets/encounters, most salon looks, about 80 shops and many cars have no picture yet.
+### Research (data lane; `content.md`, `looks.md`)
+- **Now/next**: fighting moves, vehicle spawns, shops, partial clothing brands (Callus, Podium and souvenir shops have no list); new-sites sweep; about 75 encounters and finds on one source.
+- **Gap**: sites that block tools (IGN, game8, MeowDB, Fandom, GTA Wiki): study only through pages Emma saves.
 
-### Pins and map
-- **Now**: 372 exact, 111 dashed, 41 areas; second sources for `ev` and `sf`; 97 unlinked `rl` leads.
-- **Next**: turn dashed pins exact where two sources agree (`docs/PIN-CHECKS.md`); add map refs to walkthrough steps as coordinates appear (`docs/WALK-PLACES.md`); re-sync Open GTA 6 Map.
+### Pictures (Emma's PC only; `docs/lanes/images.md`)
+- **Order**: salon looks, then jewellery, then about 1,000 clothes, then cars (`tools/video-stills/batches/batch43-plan.json`). Leads in `docs/PICTURE-QUEUE.md`; gaps in `docs/COVERAGE.md` (313 finds/secrets/encounters, most salon looks, about 80 shops, many cars).
+- Needs the Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`; YouTube blocks cloud sessions. `/stills-batch` runs a batch.
 
-## Gaps with no source yet (not guessed; shown as unconfirmed)
-- **Special-car prices**: some one-guide register costs and sell values (`docs/CONFLICTS.md`).
-- **Moses sell bonus**: what the +10% is measured against (open clash; needs a third source or an in-game check).
-- **Garage totals**: 20 vs 22 garages and the owned-car cap (PowerPyx vs Red Bull vs another).
-- **Places with no position**: about 13, among them Big House Storage, Evelyn Andrews Antiques, Los Bollos, Wyman's salvage and Donnie's Auto.
-- **Meteorite total**: counts disagree between sources.
-- **Chapter 1 end and Family Savings**: MetaForge says it stays, RetroBroker says it is drained (CONFLICTS).
-- **Weapon colours**: guides say grey/white, blue, gold; Emma saw green. The app says to go by the wheel; confirm in game when she can.
-- **Editions and pricing**: skipped on purpose.
+### Pins and map (`docs/lanes/map.md`)
+- **State**: 372 exact, 111 dashed, 41 areas, about 6,800 points. Rules in `docs/ACCURACY.md` §4 (exact needs a landmark, two maps within about 50 m, or a still; log in `docs/pins-sources.json`).
+- **Next**: dashed to exact where two sources agree (`docs/PIN-CHECKS.md`); more map refs in walkthroughs (`docs/WALK-PLACES.md`); re-sync Open GTA 6 Map; second sources for the `ev` and `sf` layers; 97 unlinked `rl` leads.
 
-## Review checklist for each lane's next batch
-1. Grep `docs/SWEEP-SEEN.md` before reading a source. 2. One push, one go-live, one short Log entry. 3. `check_accuracy` and `smoke` always; `regress` only if UI, map or search changed. 4. New facts: own words, chapter label, "one guide" if single-sourced, credit in Sources if a new site.
+## 5. Known gaps and open conflicts (no source settles them yet)
+- Some special-car register costs and sell values (one-guide); the **Moses +10%** basis (open, needs a third source).
+- **Garage totals**: 20 vs 22 garages and the owned-car cap.
+- **About 13 places with no position**: Big House Storage, Evelyn Andrews Antiques, Los Bollos, Wyman's salvage, Donnie's Auto and others.
+- **Meteorite total** differs between sources.
+- **Chapter 1 end and Family Savings**: MetaForge says it stays, RetroBroker says drained (app follows MetaForge).
+- **Weapon colours**: guides say grey/white, blue, gold; Emma said green (the app notes the green locker and says to go by her wheel).
+- **Dalton Island safe code**: `0260` in the app, `02605` on MetaForge (note added).
+- Also open in `docs/CONFLICTS.md` (Shark Knife spot, Dirt Merchants, some shop positions, Vice City portal chapter and more; HANDOFF §6 lists them).
+- Regress's "pin sheet" check fails on clean `main` sometimes (flaky; not a blocker); `tools/regress.js` ids ["e3","mj1"] test text that was deliberately changed (swap for g37 or v16 if it fails).
+
+## 6. Who owns what (to avoid collisions)
+App lane: `index.html`, `sw.js`, `tools/*.js`, workflows. Data lane: all `data/*.js` rows and the docs logs (`SWEEP-SEEN`, `CONFLICTS`, `PIN-CHECKS`, `GAPS`). Pictures lane: `tools/video-stills/`, `op/y*.json`, `data/stills.js`, `COVERAGE`, `PICTURE-QUEUE`. Frame-transfer branches (`claude/frames-*`) hold capture data only: never merge. A change in another lane's files goes in your Log line as a request.
