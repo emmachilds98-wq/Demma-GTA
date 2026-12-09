@@ -69,6 +69,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: picture batch 64b (pictures lane)
+- 54 clothing rows pictured: Suburban, Alpha Sports and more Mid
 ### 9 Dec 2026: Tattoo catalogue as cards (app lane)
 The Tattoos tab shows the TATTOOS catalogue (data/looks.js) as cards like clothes (ttCard): search, parlour picker, body part chips (Arms, Legs, Torso, Back, Head and neck), kind chips, Want and Got, "Get it at" links (parlour pin, or the map's tattoo search for "Any parlour"). Pictures attach by exId("tt", [parlour, name]); check_accuracy now accepts xtt- ids (one per name at a parlour). Memento designs (names can give away story moments) show only with spoilers on (st.spo). Tattoos also appear in My items. Stale branches checked: the old lane branches predate main's history reset and their work is on main; frames branches are "not for merge". Checks: accuracy and smoke 0, regress 420 267/267.
 
