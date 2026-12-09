@@ -466,3 +466,4 @@ Dexerto "Most expensive to register" (25 rows read, stored 8 Dec), GTA Boss cars
 - 9 Dec: TATTOOS catalogue (594 rows, Game8 full list, one source, who not filled) appended to data/looks.js; second source RankedBoost/MeowDB/GTA Town for who + prices still to do.
 - 9 Dec: TATTOOS who filled for 139 rows from RankedBoost (price match = two sources); rest need MeowDB/GTA Town.
 - 9 Dec: combat second sources MetaForge (full move table, Classic layout, disarm) + Duuro: most Fighting combos rows now two-source; clash: German suplex from behind (MetaForge, Mobalytics) vs front (Duuro); throw ends by pressing R2 again (ours) vs releasing R2 (Duuro).
+- 9 Dec: TATTOOS who 363/594 (KeenGamer added; MeowDB blocked by policy).
