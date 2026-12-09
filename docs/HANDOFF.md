@@ -70,6 +70,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: pictures lane paused (usage)
+- Batches 61-64 and 63a/b live. Queue, counts and how-to: docs/lanes/images.md "Handover, 9 Dec". Nothing finished is left unpushed.
 ### 9 Dec 2026: picture batch 63b (pictures lane)
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)

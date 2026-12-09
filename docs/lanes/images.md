@@ -7,6 +7,14 @@
 **Plan (wave 5, 7 Dec 2026)**: Picture plan by gap (Ch 1–2 first: shop fronts, special weapons, collectible containers, entrances, then cars, clothes, hairstyles); only allowed licences (Rockstar official, CC BY video stills grabbed in the desktop app, CC BY maps). Capture runs on Emma's PC only; back frames up to `/mnt/project-files/stills/` at once.
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+### Handover, 9 Dec (capture stopped, usage nearly out)
+- Route: pictures run only on Emma's PC, folder C:\Users\Emma\Downloads\Demma-GTA (cloud threads reach it by Remote Control; browser-pane downloads don't land).
+- Pipeline: capture job on a YouTube watch tab (IndexedDB ccgtaN) -> form-POST ~135 frames at a time from youtube.com/robots.txt to `receiver.py --chunks <dir>` on a free port (kill stale listeners) -> unpack -> `ocr_match.py <frames> <out.json> --kinds salon|clothes,jewel|pierce|tattoo` (>=0.92 auto, check one sheet) -> `register_ocr.py` -> build_stills, checks, go live.
+- Rules: standard licence OK with credit; no guide-site recordings or images from guide sites, Reddit or Imgur. landmarks.json = placeable facts only; clothes-seen.json = menu items and prices.
+- Bare: jewellery 23/75, piercings 17/39, grills 7/10 (leads wFmJgl9I5og, LYXmXoTq5x8); tattoos 546/573 (anvSEaXmxGY, 2DB0jgtLvJc, 6VmsusD1_CY).
+- Bare: clothes 767/1011 (Aline's 86, Dr Froogal 82, Hamlet Thrift 38, Stock 305 24, Flip Flop House 20; leads zKjyPqk8v4w 31-760 and 1712-2222, UuxCvTn_tpc 1500-1800 and 21-621, 0F46xHbG3lM).
+- Bare: salon 103/414 (qr80v6Gz3As, 82SwXRfagFQ); cars 106/287 (batches/batch65-plan.json ready); finds/secrets/encounters 200/476 (docs/COVERAGE.md). Radio dropped.
+- Next free: ccgta66 / gta-cc-frames-66.json (65 kept for cars). Pages "no artifacts" error: dispatch a fresh run, don't re-run.
 - 9 Dec: 64a (98 clothes stills on 80 rows, clothes-seen.json). Next: 64b Suburban, formal, sports, souvenir; then 63 jewellery/piercings/grills, tattoos (TATTOOS list, exId tt), bare salon looks; cars after.
 - 9 Dec: batch 62 (40 salon stills, matched by OCR: ocr_match.py). 103 salon rows still bare. Next: 64 clothes (OCR, clothes-seen.json), then 63 jewellery/glasses/hats/piercings, 65 cars.
 - 9 Dec: batch 61 (124 stills: encounters r8 r55 r65 r71 r72 r77 r116; finds c10 c14 c19 c20-c22 c34; guns g37 g41 g43 g46-g50; e27 e99; cars v33 v49) plus landmarks.json. Still bare: c24, e11, c34 (few). Next free ccgta62; batch 62 (finish Your look) then 63 (jewellery, glasses, hats, piercings), 64 (clothes) queued.
