@@ -50,6 +50,14 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 - **State**: 372 exact, 111 dashed, 41 areas, about 6,800 points. Rules in `docs/ACCURACY.md` §4 (exact needs a landmark, two maps within about 50 m, or a still; log in `docs/pins-sources.json`).
 - **Next**: dashed to exact where two sources agree (`docs/PIN-CHECKS.md`); more map refs in walkthroughs (`docs/WALK-PLACES.md`); re-sync Open GTA 6 Map; second sources for the `ev` and `sf` layers; 97 unlinked `rl` leads.
 
+## 4a. Content lane pick-up (9 Dec 2026, written at 94% usage)
+Done and live: deeper mission notes (`need:` strings, labelled "one guide") for Chapter 1 (9 missions), most of Chapter 2, Chapter 3 (about 25, from gtaboss.gg per-mission pages), and choice consequences for 12 missions in Chapters 1 to 4 (Game8 choices page).
+Next, in order:
+1. Chapter 3: heist parts (Sinfrontera, Cartel Heist, Cooties, Hidden Charges, Bricked Up etc.), and add a WALKM entry for Destroy Synthetics Lab (Jason only, La Perle, $2,000, one guide).
+2. Chapter 4: 25 missions, per-mission pages at outputlag.com/guides/gta-6-<slug>-mission/ (index outputlag.com/guides/gta-6-chapter-4-walkthrough/); only Ocean Beach to Party Hard were read. Chapter 5: search for a source (IGN is unsupported; try outputlag, redbull, game8).
+3. District guides only where a source adds something (Chapter 1 home area, then Vice City).
+Method: scrape 4 to 6 pages per batch, add `need` text with a small script (insert before `parts:`; names must match WALKM keys, e.g. "Brother To Brother (Yago 4)"), run check_accuracy and smoke, merge origin/main, push. Pictures stay on Emma's PC.
+
 ## 5. Known gaps and open conflicts (no source settles them yet)
 - Some special-car register costs and sell values (one-guide); the **Moses +10%** basis (open, needs a third source).
 - **Garage totals**: 20 vs 22 garages and the owned-car cap.
