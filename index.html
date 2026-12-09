@@ -4106,7 +4106,8 @@ const search = q => {
     ["People and wiki", WIKI.map(w => E(sqCard(sqEsc(w[1]), `<span class="bd c">${(WKG.find(g => g[0] === w[2]) || [0, "Wiki"])[1]}</span>`, "", `<button class="jl t" data-gview="wk:${w[0]}" data-gi="0">Pictures</button>`), w[3] || 0, w[0], w[1]))],
     ["Money", EARN.map(e => E(`<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`, 0, "", e[2]))],
     ["Don't", AV.map(a => E(`<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`, a.ch, "", a.d))],
-    ["Tips", TIPS.flatMap(g => g[1].filter(tipOk).map(t => E(tipCard(t), 0, "", "")))],
+    ["Controls", TIPS.filter(g => tPageOf(g[0]) === "tips").flatMap(g => g[1].filter(tipOk).map(t => E(tipCard(t, 1), 0, "", "")))], /* 9 Dec 2026: search follows the Controls / How it works split */
+    ["How it works", TIPS.filter(g => tPageOf(g[0]) === "how").flatMap(g => g[1].filter(tipOk).map(t => E(tipCard(t), 0, "", "")))],
     ["Codes", CODES.map((c, i) => E(codeRow(c, i), 0, "", ""))],
     ["Trophies", TROPHIES.map((t, i) => E(trCard(t, i), 0, "", ""))],
     ["Robbery", ROB.map((r, i) => E(robRow(r, i), 0, "", "")).concat(FENCE.map((f, i) => E(fenceRow(f, i), f[2] || 0, "", "")))],
