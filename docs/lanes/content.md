@@ -33,3 +33,4 @@
 - 9 Dec: added Partner 'Share loot bags' guide (GTA 6 Wiki, own words). Fence guide and other general topics still to do.
 - 9 Dec: added TIPS 'Guns at a glance' + Guns menu link (e's request). Die/bust keep rule one guide.
 - 9 Dec: Guns at a glance rewritten around grey/blue/gold + green locker (RetroBroker + search-snippet guides agree; user said green, sources say blue).
+- 9 Dec: full-info audit started (e: "all info other sites have in our design, no linking out"). Done: fishing (all 35 fish by lure with hotspots, Candy Cane lure, tips; one guide, u7buy + Red Bull). Outbound links left: Sources list in the footer (credits), Google image search in photo actions, 74 style-shop links in looks.js (clothing thread). Next categories to check against sites: animals/legendary animals, hunting, disguises, safehouses, phone apps, map icon meanings, Ahol street art, robbery per-target tiers, collectible rewards.
