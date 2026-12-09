@@ -50,6 +50,15 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 - **State**: 372 exact, 111 dashed, 41 areas, about 6,800 points. Rules in `docs/ACCURACY.md` §4 (exact needs a landmark, two maps within about 50 m, or a still; log in `docs/pins-sources.json`).
 - **Next**: dashed to exact where two sources agree (`docs/PIN-CHECKS.md`); more map refs in walkthroughs (`docs/WALK-PLACES.md`); re-sync Open GTA 6 Map; second sources for the `ev` and `sf` layers; 97 unlinked `rl` leads.
 
+## 4a. Content lane pick-up (9 Dec 2026, written at 94% usage)
+Done and live: deeper mission notes (`need:` strings, labelled "one guide") for Chapter 1 (9 missions), most of Chapter 2, Chapter 3 (about 25, from gtaboss.gg per-mission pages), and choice consequences for 12 missions in Chapters 1 to 4 (Game8 choices page).
+Next, in order:
+1. Chapter 3: heist parts (Sinfrontera, Cartel Heist, Cooties, Hidden Charges, Bricked Up etc.), and add a WALKM entry for Destroy Synthetics Lab (Jason only, La Perle, $2,000, one guide).
+2. Chapter 4: 25 missions, per-mission pages at outputlag.com/guides/gta-6-<slug>-mission/ (index outputlag.com/guides/gta-6-chapter-4-walkthrough/); only Ocean Beach to Party Hard were read. Chapter 5: search for a source (IGN is unsupported; try outputlag, redbull, game8).
+3. District guides only where a source adds something (Chapter 1 home area, then Vice City).
+Method: scrape 4 to 6 pages per batch, add `need` text with a small script (insert before `parts:`; names must match WALKM keys, e.g. "Brother To Brother (Yago 4)"), run check_accuracy and smoke, merge origin/main, push. Pictures stay on Emma's PC.
+- **Quest "Show on map" (Emma, 9 Dec, not started):** quest cards with things to find (first: Missing Persons of Port Gellhorn, three bodies plus the warehouse to return to) get numbered step pins and a button that opens the map filtered to that quest, numbered in order, with a tick-off each. Exact where known, dashed areas otherwise, spoiler-safe, chapter-labelled; then other multi-location quests and side jobs. Opus UI lane. Map lane notes: `docs/lanes/map.md` (handover 9 Dec).
+
 ## 5. Known gaps and open conflicts (no source settles them yet)
 - Some special-car register costs and sell values (one-guide); the **Moses +10%** basis (open, needs a third source).
 - **Garage totals**: 20 vs 22 garages and the owned-car cap.
@@ -63,3 +72,8 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 
 ## 6. Who owns what (to avoid collisions)
 App lane: `index.html`, `sw.js`, `tools/*.js`, workflows. Data lane: all `data/*.js` rows and the docs logs (`SWEEP-SEEN`, `CONFLICTS`, `PIN-CHECKS`, `GAPS`). Pictures lane: `tools/video-stills/`, `op/y*.json`, `data/stills.js`, `COVERAGE`, `PICTURE-QUEUE`. Frame-transfer branches (`claude/frames-*`) hold capture data only: never merge. A change in another lane's files goes in your Log line as a request.
+
+## Research lane next steps (9 Dec)
+- Tattoo who for ~220 blank rows; 4 blank clothes pieces; 22 blank car spawn spots.
+- IGN pages not yet compared: book swaps, meditations, drones, illegal operations.
+- Partial clothes brands, shops depth, new finds; see docs/lanes/content.md handover.
