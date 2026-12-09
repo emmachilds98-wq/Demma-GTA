@@ -57,6 +57,7 @@ Next, in order:
 2. Chapter 4: 25 missions, per-mission pages at outputlag.com/guides/gta-6-<slug>-mission/ (index outputlag.com/guides/gta-6-chapter-4-walkthrough/); only Ocean Beach to Party Hard were read. Chapter 5: search for a source (IGN is unsupported; try outputlag, redbull, game8).
 3. District guides only where a source adds something (Chapter 1 home area, then Vice City).
 Method: scrape 4 to 6 pages per batch, add `need` text with a small script (insert before `parts:`; names must match WALKM keys, e.g. "Brother To Brother (Yago 4)"), run check_accuracy and smoke, merge origin/main, push. Pictures stay on Emma's PC.
+- **Quest "Show on map" (Emma, 9 Dec, not started):** quest cards with things to find (first: Missing Persons of Port Gellhorn, three bodies plus the warehouse to return to) get numbered step pins and a button that opens the map filtered to that quest, numbered in order, with a tick-off each. Exact where known, dashed areas otherwise, spoiler-safe, chapter-labelled; then other multi-location quests and side jobs. Opus UI lane. Map lane notes: `docs/lanes/map.md` (handover 9 Dec).
 
 ## 5. Known gaps and open conflicts (no source settles them yet)
 - Some special-car register costs and sell values (one-guide); the **Moses +10%** basis (open, needs a third source).
