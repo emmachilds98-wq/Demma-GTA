@@ -11,8 +11,8 @@ Emma (9 Dec): "make sure our long term update plan with gaps and things like thi
 ## Lanes: now, next, gaps
 
 ### UI (app lane)
-- **Now/done (9 Dec)**: My items (Owned and Wanted) replaced Salon trips; tattoo catalogue as cards; Controls holds buttons only (each control leads with a button box); new How it works page for mechanics; Clothes and Jewellery as picture cards in Your look with "Buy at" shop links (Clothes shops tab removed); tabs reordered; side menu splits Controls and How it works topics per area; sticky Jump to rows on long pages; Who's who by chapter; map pins with own symbols, fewer small clusters, chosen pin dims the rest with a Show all pins bar.
-- **Next**: map filter walk and "Near: map centre" chip; one page per thing; small-card option remembered per tab; tattoo pictures as the pictures lane adds them; small-card option remembered per tab.
+- **Now/done (9 Dec)**: app updates itself on open and on return (build stamp + version.json, "Updated" note); Small/Big cards remembered per Your look tab; My items (Owned and Wanted) replaced Salon trips; tattoo catalogue as cards; Controls holds buttons only (each control leads with a button box); new How it works page for mechanics; Clothes and Jewellery as picture cards in Your look with "Buy at" shop links (Clothes shops tab removed); tabs reordered; side menu splits Controls and How it works topics per area; sticky Jump to rows on long pages; Who's who by chapter; map pins with own symbols, fewer small clusters, chosen pin dims the rest with a Show all pins bar.
+- **Next**: map filter walk (Near here on the map centre already exists); one page per thing; tattoo pictures as the pictures lane adds them.
 - **Gap**: remaining outbound links are the credits list, the Google image search on photo actions and the style-shop links in `looks.js`; remove each as our own version covers it.
 
 ### Depth and guides (content lane, this thread)
