@@ -63,3 +63,8 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 
 ## 6. Who owns what (to avoid collisions)
 App lane: `index.html`, `sw.js`, `tools/*.js`, workflows. Data lane: all `data/*.js` rows and the docs logs (`SWEEP-SEEN`, `CONFLICTS`, `PIN-CHECKS`, `GAPS`). Pictures lane: `tools/video-stills/`, `op/y*.json`, `data/stills.js`, `COVERAGE`, `PICTURE-QUEUE`. Frame-transfer branches (`claude/frames-*`) hold capture data only: never merge. A change in another lane's files goes in your Log line as a request.
+
+## Research lane next steps (9 Dec)
+- Tattoo who for ~220 blank rows; 4 blank clothes pieces; 22 blank car spawn spots.
+- IGN pages not yet compared: book swaps, meditations, drones, illegal operations.
+- Partial clothes brands, shops depth, new finds; see docs/lanes/content.md handover.
