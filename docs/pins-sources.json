@@ -2218,5 +2218,17 @@
   "how": "twosrc",
   "err_m": 5,
   "date": "2026-12-08"
+ },
+ "r122": {
+  "src": "gtadb landmark \"Vetiver Minimarket\"; the card places the burglary at the store itself",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-09"
+ },
+ "e110": {
+  "src": "gtadb landmark \"Peewees (Belville)\"; the card puts the reward at the Belville Peewees",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-09"
  }
 }
