@@ -2356,5 +2356,23 @@
   "how": "twosrc",
   "err_m": 16,
   "date": "2026-12-09"
+ },
+ "mj10": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-style magazine pin (vice-dale frame, checked on named vehicles and weapons, 3 to 17 m); the two differ by 5 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "mj13": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-style magazine pin (kelly frame, checked on named vehicles and weapons, 3 to 17 m); the two differ by 17 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 17,
+  "date": "2026-12-09"
+ },
+ "ml7": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-style magazine pin (vice-dale frame, checked on named vehicles and weapons, 3 to 17 m); the two differ by 4 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
  }
 }
