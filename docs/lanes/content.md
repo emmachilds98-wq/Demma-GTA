@@ -60,3 +60,4 @@
 - 9 Dec: Coffee Break and Hit Avery Pawn tips deepened (need notes, one guide).
 - 9 Dec: Chapter 1 mission notes added from RankedBoost (choices, relationship boosts, revolver, cash-gone warning). Ch 3: RankedBoost has no Ch3 page yet; try another source.
 - 9 Dec: Dealer's Choice note added (gtaboss.gg has one page per mission; Ch3 needs scraping page by page).
+- 9 Dec: Chapter 3 notes added for 18 missions from Dealer's Choice to Ride Or Die (gtaboss.gg per-mission pages, one guide). Next: Destroy Synthetics Lab, Thrillbillies chain, Caught Slipping to Safe Word, Cartel Heist.
