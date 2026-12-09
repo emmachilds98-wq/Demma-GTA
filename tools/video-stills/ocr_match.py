@@ -20,7 +20,7 @@ for x in a.shop:
     k, b = x.split("=", 1); v, r = k.rsplit(":", 1); lo, hi = r.split("-"); shopmap.append((v, int(lo), int(hi), b))
 
 JS = r"""const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);
-vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';this.o={L:LOOKS_RAW,C:CLOTHES,J:JEWEL,P:PIERCE}',c);console.log(JSON.stringify(c.o))"""
+vm.runInContext(fs.readFileSync(process.argv[1],'utf8')+';this.o={L:LOOKS_RAW,C:CLOTHES,J:JEWEL,P:PIERCE,T:typeof TATTOOS==="undefined"?[]:TATTOOS}',c);console.log(JSON.stringify(c.o))"""
 D = json.loads(subprocess.run(["node", "-e", JS, os.path.join(ROOT, "data", "looks.js")], capture_output=True, text=True, encoding="utf8", check=True).stdout)
 exId = lambda k, parts: "x" + k + "-" + re.sub(r"[^a-z0-9]+", "-", "-".join(parts).lower())
 norm = lambda s: re.sub(r"[^A-Z0-9]", "", unicodedata.normalize("NFKD", s).upper().replace("&", "AND"))
@@ -33,8 +33,10 @@ if "clothes" in kinds:
     targets += [("clothes", exId("ci", [b, p[0]]), p[0], p[4], b) for b, rows in D["C"] for p in rows]
 if "jewel" in kinds:
     targets += [("jewel", exId("jw", [r[2], r[3]]), r[2], r[0], "") for r in D["J"]]
+if "tattoo" in kinds:
+    targets += [("tattoo", exId("tt", [b, r[0]]), r[0], r[4], b) for b, rows in D["T"] for r in rows]
 if "pierce" in kinds:
-    targets += [("pierce", exId("pc", [r[0], r[2], r[3]]), r[2], r[0], "") for r in D["P"]]
+    targets += [("pierce", exId("pc", [r[0], r[2], r[3]]), r[2], r[0], r[3]) for r in D["P"]]
 
 have = set()
 if not a.all:
@@ -63,6 +65,8 @@ ocr = json.load(open(res, encoding="utf-8-sig"))
 # the category is the menu's own second header line; never guess it from a shop name like "Hair by Clair"
 CATS = {"HAIRCOLOR": "k", "FACIALHAIRCOLOR": "k", "MAKEUP": "m", "NAILS": "n", "BEARD": "b", "FACIALHAIR": "b", "HAIRSTYLE": "hc"}
 BRANDS = {norm(b): b for b, _ in D["C"]}
+if "tattoo" in kinds:
+    BRANDS.update({norm(b): b for b, _ in D["T"] if b != "Any parlour"})
 PRICE = re.compile(r"[$S]\s?\d{1,3}(,\d{3})?|\$")
 auto, low, unmatched, seen = [], [], [], {}
 lastbrand = {}  # the shop header is often hidden by a banner: carry it forward for a minute
@@ -93,16 +97,23 @@ for p, (f, vid, t) in sorted(paths.items(), key=lambda kv: (kv[1][1], kv[1][2]))
             continue
         if kind == "clothes" and (not shopmenu or (brand and c != brand)):
             continue
+        if kind == "tattoo" and (not shopmenu or (brand and c not in (brand, "Any parlour"))):
+            continue
+        variant = norm(lines[i + 2]) if shopmenu and len(lines) > i + 2 else ""
+        if kind == "pierce" and (not shopmenu or (variant and difflib.SequenceMatcher(None, norm(c), variant).ratio() < .8)):
+            continue
         n = norm(name)
         if n.startswith("AAA"):
             n = n[3:]  # OCR drops the AAA brand mark
-        use = [norm(lines[i + 1])] if kind in ("clothes", "jewel") and shopmenu else cands
+        use = [norm(lines[i + 1])] if kind in ("clothes", "jewel", "tattoo", "pierce") and shopmenu else cands
+        if kind == "tattoo" and shopmenu:
+            use = use + [norm(lines[i + 1]) + variant]  # "EASTERN DRAGON" / "OUTLINE" = "Eastern Dragon (Outline)"
         s = max((difflib.SequenceMatcher(None, n, x).ratio() for x in use if x), default=0)
         if s > scored.get(item, (0,))[0]:
             scored[item] = (s, name, n)
     best = sorted(scored.items(), key=lambda kv: (-kv[1][0], -len(kv[1][2])))[:2]
     rec = {"video": vid, "t": t, "size": os.path.getsize(f) - (10 ** 7 if banner else 0)}
-    if shopmenu and ("clothes" in kinds or "jewel" in kinds):
+    if shopmenu and ("clothes" in kinds or "jewel" in kinds or "tattoo" in kinds):
         nm = lines[i + 1].strip()
         k = (brand or (lines[0] if lines else ""), norm(nm))
         if k not in seen and len(norm(nm)) > 5:

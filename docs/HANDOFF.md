@@ -69,6 +69,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: picture batch 63a (pictures lane)
+- 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
 ### 9 Dec 2026: card size per Your look tab (app lane)
 - Small/Big cards now remembered per tab (`st.lkSz[area]`, falls back to the old single `st.lkSm`); ROADMAP UI section updated.
 ### 9 Dec 2026: app updates itself (app lane)
