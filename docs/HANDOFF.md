@@ -68,6 +68,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: Controls page tidy (app lane)
+Emma: "Clean up the controls area too and improve its design and readability". The 44 Controls groups now sit under 8 coloured sections (TSEC in index.html, matched by group name; Moving and camera, Fighting and guns, Driving and travel, Stealth and Focus, Police and trouble, Life hobbies and people, Story and getting about, Good to know) with a sticky Jump to row and a clearer intro. Checks: accuracy and smoke 0, regress 420 266/267 (old flaky pin-sheet check).
+
 ### 9 Dec 2026: UX batch and clearer map pins (app lane)
 Emma: "learn from their design to make our pin design and how it shows better"; "clearly see what pin it selected as it's very crowded". After studying GTABase's map (ideas only, nothing copied): layer dots get our own white symbol per kind from zoom 2.8 (canvas, LYSH/LYK/gDot), pairs and threes stop clustering from zoom 2.5, rough-area dashed circles only from zoom 4.8 or on the chosen pin. A Map link now dims every other pin and the tiles (#lmap.hion) and shows a "Showing: name · Show all pins" bar (#hiBar). Same push: Secrets in app colours, folded long pages with Jump to, one-row Collect top, More as Settings and Help, Back to top. Checks: accuracy and smoke 0, regress 420 266/267 (old flaky pin-sheet check).
 
