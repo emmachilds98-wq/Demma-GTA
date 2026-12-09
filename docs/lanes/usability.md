@@ -6,7 +6,19 @@
 
 **Plan (wave 5, 7 Dec 2026)**: Whole-app review at 360/420/1280 px: bugs, confusing flows, slow views; ideas from other GTA 6 sites built our own way (no copied text, images or layouts). HANDOFF §4 lane 1 items 4–7 (map filter walk, related buttons on search rows, Near: map centre chip, desktop layout). A `regress` scenario per fix.
 
+## Handover (9 Dec 2026, 03:00 UTC): read this first
+**State**: everything is on `main` and live (last deploy green). Checks: `check_accuracy` 0 problems at Ch 2, `smoke` 0, `regress` 267/267 at 420.
+**Conventions (all in `index.html` unless noted)**
+- Side menu: one list `SNAV_CFG`, items `[address, label, chapter?, topic?, lookTab?]` grouped by area. A topic item routes to Controls or How it works via `tPageOf(topic)`; a lookTab item sets `st.lkCat`. Add entries there only.
+- Controls vs How it works: `TSEC` entries `[name, colour, regex, page]` sort TIPS groups onto `#tips` (buttons) or `#how` (mechanics, list `#hwList`, search `#hwQ`; `#howList` belongs to the Robbery page). A tip's button box comes from its `k` flag in `data/info.js` (55 hand-set) or the `TKR` regex. Buttons at a glance starts closed.
+- Your look: tabs in `LKAREA` (hair, Clothes, Jewellery, Tattoos, Makeup, Nails, Beards, Piercings, Grills, My items). Card ids via `exId(prefix,[...])` (`ci`, `jw`, `tt`); Want/Got buttons `lkBtns`; My items = `st.lkMine` got/want. Small/Big cards per tab: `lkSmall()`/`lkSmSet()` (`st.lkSz[area]`, fallback `st.lkSm`). Clothes "Buy at" links go to the shop pin (`ciBuy`). Spoilery tattoo designs only with `st.spo===1`.
+- Long pages: sticky Jump rows from `JRP` (`jrApply`); header height in `--hdrH`.
+- Map: per-layer glyphs `LYSH`/`LYK` drawn by `gDot`; chosen pin dims the rest (`#lmap.hion`, `#hiBar`, `mapHi`/`mapHiX`); `pinInView` rechecks at 350 and 600 ms.
+- Auto update: the deploy (`pages.yml`) writes `build.js` (window.BUILD = commit) and `version.json`. `verChk` runs on load, on visibility and on bfcache restore; on mismatch it refetches page and data and reloads once (not while typing, max every 5 min); the new copy toasts "Updated to the latest version" (`localStorage.lgBuild`). `sw.js`: build.js network-first, version.json never cached, a replacing worker reloads open pages. Committed `build.js` says "dev" (no checks locally). `check_live.py` skips build.js and checks version.json = HEAD. Any sw.js change makes installed copies update.
+**Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
+
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 9 Dec: Controls/How it works split, Your look cards (Clothes, Jewellery, Tattoos, My items), side menu by area, Jump rows, Who's who by chapter, auto update, card size per tab. See Handover above.
 - 9 Dec: pin symbols per layer kind, fewer tiny clusters, rough circles only zoomed in; Map links dim other pins with a Show all pins bar. Next: watch Emma's feedback on symbol choices.
 - 8 Dec 23:55 UTC, batches 15-17: Menu label, search ×, big look cards by default (st.lkSm opt-in), side menu = SNAV_CFG, iPhone top strip, home-screen icon with lettering, UX review fixes. Offered Emma 4 bigger ideas (Secrets colours, fold long pages, slimmer Collect top, More as Settings/Help); waiting on her pick.
 - 8 Dec 23:15 UTC, batch 14: side menu from the logo, refresh button, new logo and app icons, night map, #p= share links, progress page for every set, ranked tables. Next: wider UI review; the 360 search scrollWidth flag (gallery strips in search results, body clips it).
