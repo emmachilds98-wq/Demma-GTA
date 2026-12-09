@@ -17,7 +17,7 @@ Emma (9 Dec): "make sure our long term update plan with gaps and things like thi
 
 ### Depth and guides (content lane, this thread)
 - **Done**: walkthroughs for every chapter (137 entries, 56 with map spots, 43 steps with place links); optional chains; loot-bag sharing, Guns at a glance (gun colours), fishing (35 fish), map icons, police stars, collectible rewards, replays and saves, phone extras, Port Gellhorn and Key Lento district guides, finds and magazine confirmations.
-- **Next**: district guides for Grassrivers, Hamlet, Ambrosia, Leonida Keys and the rest (Port Gellhorn, Key Lento and Vice City arrival done), each chapter-labelled; fences and selling stolen goods guide; deeper mission tips (approach, hidden objectives, missables) wherever a second guide adds something; disguises and robbery outfits; safehouses and Social media detail.
+- **Next** (fences guide done 9 Dec): district guides for Grassrivers, Hamlet, Ambrosia, Leonida Keys and the rest (Port Gellhorn, Key Lento and Vice City arrival done), each chapter-labelled; fences and selling stolen goods guide; deeper mission tips (approach, hidden objectives, missables) wherever a second guide adds something; disguises and robbery outfits; safehouses and Social media detail.
 - **Method**: check each topic against the app first (many are already covered), then write only what's missing, marked "one guide" until a second agrees.
 
 ### Research
