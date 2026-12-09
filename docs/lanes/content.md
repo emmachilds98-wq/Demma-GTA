@@ -57,3 +57,4 @@
 5. Combat: a video-backed check of the counter and throw clashes when a PC session can watch YouTube.
 **How to ship:** `node tools/check_accuracy.js` and `node tools/smoke.js`, one commit, then `git fetch; git merge origin/main; git push origin HEAD:main` in a retry loop (main moves often). Regress only for UI changes.
 - 9 Dec: richer Chapter 2 mission tips (Ambulance Chaser lockout/disposal, Breakfast Run timers and two-star rule, Overnight Charges rent order); RetroBroker.
+- 9 Dec: Coffee Break and Hit Avery Pawn tips deepened (need notes, one guide).
