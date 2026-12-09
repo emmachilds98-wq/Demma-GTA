@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const mdOut = (() => { const i = process.argv.indexOf("--md"); return i > 0 ? process.argv[i + 1] : null; })();
 
-let html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+let html = fs.readFileSync(path.join(root, "index.html"), "utf8").replace(/\r\n/g, "\n"); // Windows checkouts are CRLF
 const hook = `window.__cov = () => ({
   col: COL.map(c => [c[0], c[2], c[4], picsOf(c[0]).length, c[1]]),
   sec: SECRETS.map(s => [s[0], s[1], s[2], picsOf(s[0]).length]),
