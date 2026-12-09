@@ -70,6 +70,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, batch 8, "continue"): 10 special guns now two guides; 1010 murals card gets a missable window and a tip; sweep of viced.gg businesses found nothing new; per-gun attachment lists still have no source.
+- 9 Dec (PC research thread, batch 7, "continue"): one-source clothes rows 136 → 52 (GTA 6 Fits stock lists); filmed shop menus (viced.gg) fixed 10 prices and added 14 pieces; 6 car prices and the Class Act Comet now two guides.
 - 9 Dec (PC research thread, batch 6, "continue any paused or idle work"): second sources: 125 of the 201 new clothes pieces confirmed by Game8 (flag 0, 1 price clash logged); 4 vehicle spots now two guides (MetaForge, Game8). Skipped: combat rows (need video), business prices (none sold in story mode).
 - 9 Dec (PC research thread, "continue any paused or idle work"): clothes racks completed from GTA Town (+201 pieces; Callus, Podium Sports and a souvenir rack added; the partial-rack notice is gone), 4 more car spots, buy notes for 19 non-clothes shops. check_accuracy/smoke not run locally (no Playwright); the deploy runs them.
 - 9 Dec (PC research thread, "continue now with all work"): 9 blank vans/bikes got "often seen around" (GTABase) and 6 fixed spots (Game8); tattoo who +89 and clothes who +3 from GTA Town parlour/store pages (prices matched). IGN diff was already finished. check_accuracy/smoke not run locally (no Playwright on this PC; the deploy workflow runs them).
@@ -83,6 +85,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: picture cards for piercings and grills; tapped pin stands out (app lane)
+- Emma: "give all your look areas large picture cards" and "when clicking a pin via the map ... make it stick out". Piercings and grills (and their My items rows) are now `exCard` picture cards with drawn art until pictures arrive (`EXART`). Tapping any map pin or dot now gets the linked-pin treatment (`tapHi`, via Leaflet init hooks; clusters, waypoint and story marker skipped; tap empty map to clear). regress: dropped v16 from the one-source style check (research gave it a second source).
 ### 9 Dec 2026: Both mixes Jason and Lucia; tattoo who (app lane)
 - Emma: with Both, "mix up Jason and Lucia's results ... group them by store or ... low to high price". Hair: one mixed list, cheapest first (Filter sort still wins), Jason/Lucia chip on each card (`whoTag`). Clothes: order chips By store (default in Both) / Cheapest / Priciest, plus By who for one character (`ciV.ord`); unpriced pieces last. Tattoos: the switch filters by the new who column (r[4]) and each card shows the chip; Tattoos tab count is now designs, not parlours.
 ### 9 Dec 2026: faster search (app lane)
