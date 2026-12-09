@@ -7,6 +7,7 @@
 **Plan (wave 5, 7 Dec 2026)**: Picture plan by gap (Ch 1–2 first: shop fronts, special weapons, collectible containers, entrances, then cars, clothes, hairstyles); only allowed licences (Rockstar official, CC BY video stills grabbed in the desktop app, CC BY maps). Capture runs on Emma's PC only; back frames up to `/mnt/project-files/stills/` at once.
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 9 Dec (later): batch 66 (1,291 frames, ccgta66, 274 stills: tattoos and clothes, OCR). Browser export: 60-frame form-POST slices, chain with 5 s waits, new tab if it hangs; handler in localStorage. Next: watches (xjw), salon looks (qr80v6Gz3As, 82SwXRfagFQ), then who-can-get-it for tattoos (J/L/both) from the character shown on screen. Next free ccgta67.
 ### Handover, 9 Dec (capture stopped, usage nearly out)
 - Route: pictures run only on Emma's PC, folder C:\Users\Emma\Downloads\Demma-GTA (cloud threads reach it by Remote Control; browser-pane downloads don't land).
 - Pipeline: capture job on a YouTube watch tab (IndexedDB ccgtaN) -> form-POST ~135 frames at a time from youtube.com/robots.txt to `receiver.py --chunks <dir>` on a free port (kill stale listeners) -> unpack -> `ocr_match.py <frames> <out.json> --kinds salon|clothes,jewel|pierce|tattoo` (>=0.92 auto, check one sheet) -> `register_ocr.py` -> build_stills, checks, go live.
