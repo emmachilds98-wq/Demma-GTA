@@ -938,5 +938,17 @@ const QPINS = {
   ["Body 2: the car boot", -6695, 3713, 100, "The junkyard beside the Pay 'n' Spray off Gellhorn Avenue. Rough area."],
   ["Body 3: the trailer", -6799, 3947, 100, "The trailer park under the water tower on the northern edge of Port Gellhorn. Rough area."],
   ["Back to the trophy room", -6445, 3277, 80, "The final meeting is back at the warehouse. Same place as 1."],
-  ["The abandoned mine (alone ending)", -2882, 6906, 500, "Lummox County foothills near Kalaga Reservoir and Dawson Dam. Rough area."]]}
+  ["The abandoned mine (alone ending)", -2882, 6906, 500, "Lummox County foothills near Kalaga Reservoir and Dawson Dam. Rough area."]]},
+ "sq1-1":{ch:1, pts:[
+  ["Urca de Cinco Torres (wreck)", -2598, -6803, 0, "Treasure spot on the wreck. East of Key Lento."],
+  ["Nuestra Se\u00f1ora Lujuriosa (wreck)", -2794, -6941, 0, "Treasure spot on the wreck, south-west of the hooked islet."],
+  ["Urca de Santa Sierra (wreck)", -1888, -7011, 0, "Treasure spot on the easternmost wreck."],
+  ["Nuestra Se\u00f1ora del Ocio (doubloon wreck)", -462, -5269, 0, "The Island Dreams wreck: doubloon chest, east of Key Lento past the small island off the shop."]]},
+ "sq1-0":{ch:1, pts:[
+  ["Kirk's truck (Thorpe Adventures turn-off)", -3710, -3155, 100, "Northern Pelican Valley: turn off at the Thorpe Adventures sign. At night."],
+  ["Tree effigy search circle", -3710, -3155, 600, "Search circle over Pelican Valley, Mariana County: take a boat in; you need any three of nine effigies. Rough area."],
+  ["Kirk's marker south of Cottonmouth Lake", -3480, -4788, 400, "Go at night for Mr. Mangrove. Rough area."]]},
+ "sq0-2":{ch:1, pts:[
+  ["Sisters of the Sea: the Oceanarium", 9, -1758, 100, "Meet Rosebud in the car park just south of the Vice City Oceanarium (Catalan Key). At night."],
+  ["Dodo, Rise!: Emerald Springs", -3997, 2124, 400, "As Lucia: Emerald Springs, Kelly County. Rough area."]]}
 };
