@@ -2407,6 +2407,20 @@
    "title": "GTA 6 – Dr Froogal Thrift Store | All Clothes For Lucia & Jason",
    "licence_checked": "2026-12-09",
    "licence": "youtube"
+  },
+  "ZFphmdLuICY": {
+   "creator": "EPICTREASURE",
+   "channel": "https://www.youtube.com/watch?v=ZFphmdLuICY",
+   "title": "GTA6 104 Clothing Items for Jason in this Store! Shop 001#Nifty Threads Islandwear",
+   "licence_checked": "2026-12-09",
+   "licence": "youtube"
+  },
+  "al1gZa9nfas": {
+   "creator": "Dragonsubmann",
+   "channel": "https://www.youtube.com/watch?v=al1gZa9nfas",
+   "title": "GTA 6 – ALL OUTFITS at ENDZONE! (Ocean Beach – Jason Full Clothing Showcase | PS5 Pro)",
+   "licence_checked": "2026-12-09",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -21824,6 +21838,426 @@
    "video": "S1DJ8vz9poU",
    "t": 294,
    "caption": "Del Perro Skateboards T-Shirt in White, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-us-army-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 111,
+   "caption": "US Army T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-u-s-a-m-graphic-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 114,
+   "caption": "U.S.A.M. Graphic T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-liberty-city-slogan-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 120,
+   "caption": "Liberty City Slogan T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-u-s-a-m-no-snakes-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 123,
+   "caption": "U.S.A.M. No Snakes T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-american-wrestling-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 132,
+   "caption": "American Wrestling T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-key-lento-sirens-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 138,
+   "caption": "Key Lento Sirens T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-peace-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 141,
+   "caption": "Peace T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-u-s-a-m-combat-school-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 147,
+   "caption": "U.S.A.M. Combat School T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-u-s-a-m-just-the-tip-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 153,
+   "caption": "U.S.A.M. Just the Tip T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-complete-tools-t-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 165,
+   "caption": "Complete Tools T-Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-stained-army-sweatshirt",
+   "video": "ZFphmdLuICY",
+   "t": 237,
+   "caption": "Stained Army Sweatshirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-orson-keele-polo-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 246,
+   "caption": "Orson Keele Polo Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-flying-bravo-polo-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 249,
+   "caption": "Flying Bravo Polo Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-leonida-college-polo-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 252,
+   "caption": "Leonida College Polo Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-us-army-jacket",
+   "video": "ZFphmdLuICY",
+   "t": 345,
+   "caption": "US Army Jacket in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-ls-panic-cap",
+   "video": "al1gZa9nfas",
+   "t": 189,
+   "caption": "LS Panic Cap in Violet & Yellow, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-lc-wrath-cap",
+   "video": "al1gZa9nfas",
+   "t": 204,
+   "caption": "LC Wrath Cap in Blue & Red, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-briggs-49-jersey",
+   "video": "al1gZa9nfas",
+   "t": 297,
+   "caption": "Briggs 49 Jersey in White & Blue, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-shabby-slim-fit-jeans",
+   "video": "ZFphmdLuICY",
+   "t": 12,
+   "caption": "Shabby Slim Fit Jeans in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-pre-loved-slim-fit-jeans",
+   "video": "ZFphmdLuICY",
+   "t": 33,
+   "caption": "Pre-Loved Slim Fit Jeans in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-worn-checked-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 54,
+   "caption": "Worn Checked Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-worn-checked-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 63,
+   "caption": "Worn Checked Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-old-flannel-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 186,
+   "caption": "Old Flannel Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-old-flannel-shirt",
+   "video": "ZFphmdLuICY",
+   "t": 195,
+   "caption": "Old Flannel Shirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-pre-loved-sweatshirt",
+   "video": "ZFphmdLuICY",
+   "t": 228,
+   "caption": "Pre-Loved Sweatshirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-retro-sprunk-sweatshirt",
+   "video": "ZFphmdLuICY",
+   "t": 231,
+   "caption": "Retro Sprunk Sweatshirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-pre-loved-sweatshirt",
+   "video": "ZFphmdLuICY",
+   "t": 234,
+   "caption": "Pre-Loved Sweatshirt in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-jungle-jacket",
+   "video": "ZFphmdLuICY",
+   "t": 258,
+   "caption": "Jungle Jacket in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-retro-zipped-windbreaker",
+   "video": "ZFphmdLuICY",
+   "t": 264,
+   "caption": "Retro Zipped Windbreaker in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-bargain-cap",
+   "video": "ZFphmdLuICY",
+   "t": 291,
+   "caption": "Bargain Cap in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-my-rod-cap",
+   "video": "ZFphmdLuICY",
+   "t": 294,
+   "caption": "My Rod Cap in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-weathered-canvas-high-tops",
+   "video": "ZFphmdLuICY",
+   "t": 324,
+   "caption": "Weathered Canvas High Tops in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-retro-baseball-low-tops",
+   "video": "ZFphmdLuICY",
+   "t": 327,
+   "caption": "Retro Baseball Low Tops in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-nifty-threads-island-wear-retro-baseball-low-tops",
+   "video": "ZFphmdLuICY",
+   "t": 333,
+   "caption": "Retro Baseball Low Tops in the menu at Epictreasure",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-vice-city-manatees-jacket",
+   "video": "al1gZa9nfas",
+   "t": 45,
+   "caption": "Vice City Manatees Jacket in Light Teal Zipped, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-liberty-city-swingers-jacket",
+   "video": "al1gZa9nfas",
+   "t": 48,
+   "caption": "Liberty City Swingers Jacket in Navy Zipped, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-los-santos-pounders-jacket",
+   "video": "al1gZa9nfas",
+   "t": 51,
+   "caption": "Los Santos Pounders Jacket in Black Nylon, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-eris-basketball-jersey",
+   "video": "al1gZa9nfas",
+   "t": 60,
+   "caption": "Eris Basketball Jersey in White & Red, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-san-fierro-disruptors-jacket",
+   "video": "al1gZa9nfas",
+   "t": 90,
+   "caption": "San Fierro Disruptors Jacket, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-vice-city-manatees-jacket",
+   "video": "al1gZa9nfas",
+   "t": 96,
+   "caption": "Vice City Manatees Jacket in Bright Teal & White, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-los-santos-pounders-pants",
+   "video": "al1gZa9nfas",
+   "t": 102,
+   "caption": "Los Santos Pounders Pants in Black, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-liberty-city-swingers-pants",
+   "video": "al1gZa9nfas",
+   "t": 105,
+   "caption": "Liberty City Swingers Pants in Navy, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-cuffed-joggers",
+   "video": "al1gZa9nfas",
+   "t": 117,
+   "caption": "Cuffed Joggers in Black, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-eris-rise-low",
+   "video": "al1gZa9nfas",
+   "t": 153,
+   "caption": "Eris Rise Low, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-basketball-shorts",
+   "video": "al1gZa9nfas",
+   "t": 165,
+   "caption": "Basketball Shorts in Midnight Blue, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-vc-narcos-cap",
+   "video": "al1gZa9nfas",
+   "t": 195,
+   "caption": "VC Narcos Cap in Orange & Cyan, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-vc-flamingos-cap",
+   "video": "al1gZa9nfas",
+   "t": 198,
+   "caption": "VC Flamingos Cap in Faded Black, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-velasco-2-jersey",
+   "video": "al1gZa9nfas",
+   "t": 246,
+   "caption": "Velasco 2 Jersey in White & Navy, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-cruz-11-jersey",
+   "video": "al1gZa9nfas",
+   "t": 249,
+   "caption": "Cruz 11 Jersey in Pewter & Hot Pink, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-cienfuegos-21-jersey",
+   "video": "al1gZa9nfas",
+   "t": 255,
+   "caption": "Cienfuegos 21 Jersey in Black & Hot Pink, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-ericks-23-jersey",
+   "video": "al1gZa9nfas",
+   "t": 261,
+   "caption": "Ericks 23 Jersey in Violet & Yellow, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-mack-jr-7-jersey",
+   "video": "al1gZa9nfas",
+   "t": 264,
+   "caption": "Mack Jr. 7 Jersey in Cyan & Orange, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-mack-jr-7-jersey",
+   "video": "al1gZa9nfas",
+   "t": 270,
+   "caption": "Mack Jr. 7 Jersey in White & Orange, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-richardson-35-jersey",
+   "video": "al1gZa9nfas",
+   "t": 273,
+   "caption": "Richardson 35 Jersey in Blue & Orange, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-bernard-54-jersey",
+   "video": "al1gZa9nfas",
+   "t": 276,
+   "caption": "Bernard 54 Jersey in Yellow & Violet, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-barnett-85-jersey",
+   "video": "al1gZa9nfas",
+   "t": 288,
+   "caption": "Barnett 85 Jersey in Blue & White, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-rivers-9-jersey",
+   "video": "al1gZa9nfas",
+   "t": 291,
+   "caption": "Rivers 9 Jersey, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-topolski-15-jersey",
+   "video": "al1gZa9nfas",
+   "t": 294,
+   "caption": "Topolski 15 Jersey in Black & Gray, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-classic-tennis-shoes",
+   "video": "al1gZa9nfas",
+   "t": 321,
+   "caption": "Classic Tennis Shoes in White Mono, Endzone shop menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-endzone-eris-cross-trainers",
+   "video": "al1gZa9nfas",
+   "t": 339,
+   "caption": "Eris Cross Trainers in Black Mesh & White, Endzone shop menu",
+   "who": "J"
   }
  ]
 }

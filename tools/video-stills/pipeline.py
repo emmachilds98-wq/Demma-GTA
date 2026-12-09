@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 ap = argparse.ArgumentParser()
 ap.add_argument("--chunks", required=True); ap.add_argument("--work", required=True); ap.add_argument("--kinds", default="clothes")
-ap.add_argument("--meta", required=True); ap.add_argument("--who", default=""); ap.add_argument("--shop", action="append", default=[])
+ap.add_argument("--meta", required=True); ap.add_argument("--who", default=""); ap.add_argument("--pair", action="store_true"); ap.add_argument("--shop", action="append", default=[])
 ap.add_argument("--drop-kinds", default="", help="item id prefixes to drop from auto, e.g. lkJk,lkLk")
 a = ap.parse_args()
 fr = os.path.join(a.work, "frames"); os.makedirs(fr, exist_ok=True)
@@ -19,6 +19,7 @@ print("frames", n)
 out = os.path.join(a.work, "out.json")
 cmd = [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "ocr_match.py"), fr, out, "--kinds", a.kinds]
 if a.who: cmd += ["--who", a.who]
+if a.pair: cmd += ["--pair"]
 for s in a.shop: cmd += ["--shop", s]
 subprocess.run(cmd, check=True)
 o = json.load(open(out, encoding="utf8"))
