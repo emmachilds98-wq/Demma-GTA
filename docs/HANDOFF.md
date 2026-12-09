@@ -70,6 +70,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, "continue now with all work"): 9 blank vans/bikes got "often seen around" (GTABase) and 6 fixed spots (Game8); tattoo who +89 and clothes who +3 from GTA Town parlour/store pages (prices matched). IGN diff was already finished. check_accuracy/smoke not run locally (no Playwright on this PC; the deploy workflow runs them).
 ### 9 Dec 2026: pictures wrap-up (Emma at 94% usage)
 16 salon stills, 42 tattoo who values read from the menu label, handover written in lanes/images.md and ROADMAP.
 ### 9 Dec 2026: picture batch 66 (pictures lane)
