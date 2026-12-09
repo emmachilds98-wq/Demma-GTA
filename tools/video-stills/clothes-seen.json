@@ -1,0 +1,938 @@
+[
+ {
+  "brand": "Urban Legendz",
+  "piece": "Tiger T-Shirt",
+  "price": "$52",
+  "slot": "T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0035",
+  "video": "lI-NvT5ZvQo",
+  "t": 35
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Crosstown Cap",
+  "price": "$47",
+  "slot": "Hats",
+  "still": "yt-lI-NvT5ZvQo-0062",
+  "video": "lI-NvT5ZvQo",
+  "t": 62
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Stråpz Cap",
+  "price": "$43",
+  "slot": "Hats",
+  "still": "yt-lI-NvT5ZvQo-0080",
+  "video": "lI-NvT5ZvQo",
+  "t": 80
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Crash Out Cartel Sweatshirt",
+  "price": "$79",
+  "slot": "Graphic Sweatshirts",
+  "still": "yt-lI-NvT5ZvQo-0095",
+  "video": "lI-NvT5ZvQo",
+  "t": 95
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Track Pants",
+  "price": "$64",
+  "slot": "Sweatpants",
+  "still": "yt-lI-NvT5ZvQo-0110",
+  "video": "lI-NvT5ZvQo",
+  "t": 110
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Overthot Track Pants",
+  "price": "$70",
+  "slot": "Sweatpants",
+  "still": "yt-lI-NvT5ZvQo-0113",
+  "video": "lI-NvT5ZvQo",
+  "t": 113
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Overthot Pullover Hoodie",
+  "price": "$75",
+  "slot": "Hoodies",
+  "still": "yt-lI-NvT5ZvQo-0119",
+  "video": "lI-NvT5ZvQo",
+  "t": 119
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Stråpz Crime City Hoodie",
+  "price": "$90",
+  "slot": "Hoodies",
+  "still": "yt-lI-NvT5ZvQo-0125",
+  "video": "lI-NvT5ZvQo",
+  "t": 125
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Cat T-Shirt",
+  "price": "$57",
+  "slot": "Graphic T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0146",
+  "video": "lI-NvT5ZvQo",
+  "t": 146
+ },
+ {
+  "brand": "Urban Legendz",
+  "piece": "Overthot Bricks T-Shirt",
+  "price": "$60",
+  "slot": "Graphic T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0155",
+  "video": "lI-NvT5ZvQo",
+  "t": 155
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops T-Shirt",
+  "price": "$120",
+  "slot": "T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0194",
+  "video": "lI-NvT5ZvQo",
+  "t": 194
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Cap",
+  "price": "$32",
+  "slot": "Hats",
+  "still": "yt-lI-NvT5ZvQo-0215",
+  "video": "lI-NvT5ZvQo",
+  "t": 215
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Graphic Sweatshirt",
+  "price": "$160",
+  "slot": "Graphic Sweatshirts",
+  "still": "yt-lI-NvT5ZvQo-0239",
+  "video": "lI-NvT5ZvQo",
+  "t": 239
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Track Pants",
+  "price": "$89",
+  "slot": "Sweatpants",
+  "still": "yt-lI-NvT5ZvQo-0254",
+  "video": "lI-NvT5ZvQo",
+  "t": 254
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Lips Hoodie",
+  "price": "$165",
+  "slot": "Hoodies",
+  "still": "yt-lI-NvT5ZvQo-0272",
+  "video": "lI-NvT5ZvQo",
+  "t": 272
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Tag T-Shirt",
+  "price": "$130",
+  "slot": "Graphic T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0287",
+  "video": "lI-NvT5ZvQo",
+  "t": 287
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Card T-Shirt",
+  "price": "$135",
+  "slot": "Graphic T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0290",
+  "video": "lI-NvT5ZvQo",
+  "t": 290
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Buse T-Shirt",
+  "price": "$135",
+  "slot": "Graphic T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0302",
+  "video": "lI-NvT5ZvQo",
+  "t": 302
+ },
+ {
+  "brand": "Drip Drops",
+  "piece": "Drip Drops Mascot T-Shirt",
+  "price": "$140",
+  "slot": "Graphic T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0305",
+  "video": "lI-NvT5ZvQo",
+  "t": 305
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Regular Fit Jeans",
+  "price": "$148",
+  "slot": "Straight Jeans",
+  "still": "yt-lI-NvT5ZvQo-0335",
+  "video": "lI-NvT5ZvQo",
+  "t": 335
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Straight Jeans",
+  "price": "$115",
+  "slot": "Straight Jeans",
+  "still": "yt-lI-NvT5ZvQo-0341",
+  "video": "lI-NvT5ZvQo",
+  "t": 341
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Slim Fit Jeans",
+  "price": "$89",
+  "slot": "Slim Fit Jeans",
+  "still": "yt-lI-NvT5ZvQo-0350",
+  "video": "lI-NvT5ZvQo",
+  "t": 350
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Straight Cuffed Jeans",
+  "price": "$115",
+  "slot": "Mom Jeans",
+  "still": "yt-lI-NvT5ZvQo-0356",
+  "video": "lI-NvT5ZvQo",
+  "t": 356
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Cuffed Jeans",
+  "price": "$115",
+  "slot": "Mom Jeans",
+  "still": "yt-lI-NvT5ZvQo-0362",
+  "video": "lI-NvT5ZvQo",
+  "t": 362
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Cropped Mom Jeans",
+  "price": "$139",
+  "slot": "Mom Jeans",
+  "still": "yt-lI-NvT5ZvQo-0365",
+  "video": "lI-NvT5ZvQo",
+  "t": 365
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Cutoffs",
+  "price": "$60",
+  "slot": "Denim Shorts",
+  "still": "yt-lI-NvT5ZvQo-0374",
+  "video": "lI-NvT5ZvQo",
+  "t": 374
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Wide Leg Shorts",
+  "price": "$60",
+  "slot": "Denim Shorts",
+  "still": "yt-lI-NvT5ZvQo-0377",
+  "video": "lI-NvT5ZvQo",
+  "t": 377
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Cap",
+  "price": "$40",
+  "slot": "Baseball Caps",
+  "still": "yt-lI-NvT5ZvQo-0386",
+  "video": "lI-NvT5ZvQo",
+  "t": 386
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Basic Cross Trainers",
+  "price": "$98",
+  "slot": "Sneakers",
+  "still": "yt-lI-NvT5ZvQo-0401",
+  "video": "lI-NvT5ZvQo",
+  "t": 401
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Classic Fit Shirt",
+  "price": "$65",
+  "slot": "Denim Shirts",
+  "still": "yt-lI-NvT5ZvQo-0410",
+  "video": "lI-NvT5ZvQo",
+  "t": 410
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Long Sleeve Trucker Jacket",
+  "price": "$150",
+  "slot": "Denim Jackets",
+  "still": "yt-lI-NvT5ZvQo-0425",
+  "video": "lI-NvT5ZvQo",
+  "t": 425
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Boned Corset",
+  "price": "$93",
+  "slot": "Corsets",
+  "still": "yt-lI-NvT5ZvQo-0440",
+  "video": "lI-NvT5ZvQo",
+  "t": 440
+ },
+ {
+  "brand": "Slinger",
+  "piece": "Slinger Tank",
+  "price": "$62",
+  "slot": "Tank Tops",
+  "still": "yt-lI-NvT5ZvQo-0470",
+  "video": "lI-NvT5ZvQo",
+  "t": 470
+ },
+ {
+  "brand": "This / That",
+  "piece": "Subscribe Fur Au 6 Uideas",
+  "price": "$377",
+  "slot": "Outfit",
+  "still": "yt-lI-NvT5ZvQo-0497",
+  "video": "lI-NvT5ZvQo",
+  "t": 497
+ },
+ {
+  "brand": "This / That",
+  "piece": "Subscve 6 Videos",
+  "price": "$377",
+  "slot": "Outfit",
+  "still": "yt-lI-NvT5ZvQo-0500",
+  "video": "lI-NvT5ZvQo",
+  "t": 500
+ },
+ {
+  "brand": "This / That",
+  "piece": "Wide Creased Suit Pants",
+  "price": "$370",
+  "slot": "Wide Leg Pants",
+  "still": "yt-lI-NvT5ZvQo-0506",
+  "video": "lI-NvT5ZvQo",
+  "t": 506
+ },
+ {
+  "brand": "This / That",
+  "piece": "Single Breasted Blazer",
+  "price": "$360",
+  "slot": "Linen Blazers",
+  "still": "yt-lI-NvT5ZvQo-0512",
+  "video": "lI-NvT5ZvQo",
+  "t": 512
+ },
+ {
+  "brand": "This / That",
+  "piece": "Backless Halterneck Top",
+  "price": "$68",
+  "slot": "Halter Neck Tops",
+  "still": "yt-lI-NvT5ZvQo-0524",
+  "video": "lI-NvT5ZvQo",
+  "t": 524
+ },
+ {
+  "brand": "This / That",
+  "piece": "Deep Halterneck Top",
+  "price": "$75",
+  "slot": "Halter Neck Tops",
+  "still": "yt-lI-NvT5ZvQo-0527",
+  "video": "lI-NvT5ZvQo",
+  "t": 527
+ },
+ {
+  "brand": "This / That",
+  "piece": "Oversized Linen Shirt",
+  "price": "$163",
+  "slot": "Linen Shirts",
+  "still": "yt-lI-NvT5ZvQo-0536",
+  "video": "lI-NvT5ZvQo",
+  "t": 536
+ },
+ {
+  "brand": "This / That",
+  "piece": "Beach Shorts",
+  "price": "$195",
+  "slot": "Linen Shorts",
+  "still": "yt-lI-NvT5ZvQo-0542",
+  "video": "lI-NvT5ZvQo",
+  "t": 542
+ },
+ {
+  "brand": "This / That",
+  "piece": "One Shoulder Crop Top",
+  "price": "$115",
+  "slot": "Crop Tops",
+  "still": "yt-lI-NvT5ZvQo-0554",
+  "video": "lI-NvT5ZvQo",
+  "t": 554
+ },
+ {
+  "brand": "This / That",
+  "piece": "Pressed Crease Chino Shorts",
+  "price": "$389",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0575",
+  "video": "lI-NvT5ZvQo",
+  "t": 575
+ },
+ {
+  "brand": "This / That",
+  "piece": "Studded Trucker Jacket",
+  "price": "$210",
+  "slot": "Denim Jackets",
+  "still": "yt-lI-NvT5ZvQo-0584",
+  "video": "lI-NvT5ZvQo",
+  "t": 584
+ },
+ {
+  "brand": "This / That",
+  "piece": "High Waisted Zip Cargos",
+  "price": "$140",
+  "slot": "Cargo Pants",
+  "still": "yt-lI-NvT5ZvQo-0593",
+  "video": "lI-NvT5ZvQo",
+  "t": 593
+ },
+ {
+  "brand": "This / That",
+  "piece": "Drawstring Pants",
+  "price": "$170",
+  "slot": "Cargo Pants",
+  "still": "yt-lI-NvT5ZvQo-0602",
+  "video": "lI-NvT5ZvQo",
+  "t": 602
+ },
+ {
+  "brand": "This / That",
+  "piece": "High Waisted Denim Shorts",
+  "price": "$110",
+  "slot": "Denim Shorts",
+  "still": "yt-lI-NvT5ZvQo-0608",
+  "video": "lI-NvT5ZvQo",
+  "t": 608
+ },
+ {
+  "brand": "This / That",
+  "piece": "Peep Hole Halter Mini Dress",
+  "price": "$315",
+  "slot": "Dresses",
+  "still": "yt-lI-NvT5ZvQo-0617",
+  "video": "lI-NvT5ZvQo",
+  "t": 617
+ },
+ {
+  "brand": "This / That",
+  "piece": "Single Slit Mini Dress",
+  "price": "$280",
+  "slot": "Dresses",
+  "still": "yt-lI-NvT5ZvQo-0620",
+  "video": "lI-NvT5ZvQo",
+  "t": 620
+ },
+ {
+  "brand": "This / That",
+  "piece": "Scoop Neck Side Slit Dress",
+  "price": "$375",
+  "slot": "Dresses",
+  "still": "yt-lI-NvT5ZvQo-0626",
+  "video": "lI-NvT5ZvQo",
+  "t": 626
+ },
+ {
+  "brand": "This / That",
+  "piece": "Studded Wide Leg Jeans",
+  "price": "$140",
+  "slot": "Jeans",
+  "still": "yt-lI-NvT5ZvQo-0641",
+  "video": "lI-NvT5ZvQo",
+  "t": 641
+ },
+ {
+  "brand": "This / That",
+  "piece": "Slim Metal Shades",
+  "price": "$130",
+  "slot": "Eyewear",
+  "still": "yt-lI-NvT5ZvQo-0659",
+  "video": "lI-NvT5ZvQo",
+  "t": 659
+ },
+ {
+  "brand": "This / That",
+  "piece": "Octagonal Shades",
+  "price": "$125",
+  "slot": "Eyewear",
+  "still": "yt-lI-NvT5ZvQo-0665",
+  "video": "lI-NvT5ZvQo",
+  "t": 665
+ },
+ {
+  "brand": "This / That",
+  "piece": "Square Navigators",
+  "price": "$99",
+  "slot": "Eyewear",
+  "still": "yt-lI-NvT5ZvQo-0674",
+  "video": "lI-NvT5ZvQo",
+  "t": 674
+ },
+ {
+  "brand": "This / That",
+  "piece": "Browline Shades",
+  "price": "$140",
+  "slot": "Eyewear",
+  "still": "yt-lI-NvT5ZvQo-0680",
+  "video": "lI-NvT5ZvQo",
+  "t": 680
+ },
+ {
+  "brand": "This / That",
+  "piece": "Double Back Strap Bikini Top",
+  "price": "$80",
+  "slot": "Bikinis",
+  "still": "yt-lI-NvT5ZvQo-0686",
+  "video": "lI-NvT5ZvQo",
+  "t": 686
+ },
+ {
+  "brand": "This / That",
+  "piece": "Ribbon Tie Bikini Top",
+  "price": "$65",
+  "slot": "Bikinis",
+  "still": "yt-lI-NvT5ZvQo-0692",
+  "video": "lI-NvT5ZvQo",
+  "t": 692
+ },
+ {
+  "brand": "This / That",
+  "piece": "Basic Swimsuit",
+  "price": "$130",
+  "slot": "Swimsuits",
+  "still": "yt-lI-NvT5ZvQo-0701",
+  "video": "lI-NvT5ZvQo",
+  "t": 701
+ },
+ {
+  "brand": "This / That",
+  "piece": "Thisithåt Swim Shorts",
+  "price": "$79",
+  "slot": "Swim Shorts",
+  "still": "yt-lI-NvT5ZvQo-0716",
+  "video": "lI-NvT5ZvQo",
+  "t": 716
+ },
+ {
+  "brand": "This / That",
+  "piece": "Pleated Mini Skirt",
+  "price": "$115",
+  "slot": "Skirts",
+  "still": "yt-lI-NvT5ZvQo-0725",
+  "video": "lI-NvT5ZvQo",
+  "t": 725
+ },
+ {
+  "brand": "This / That",
+  "piece": "Simple Open Hoop Earrings",
+  "price": "$220",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0743",
+  "video": "lI-NvT5ZvQo",
+  "t": 743
+ },
+ {
+  "brand": "This / That",
+  "piece": "Cuban Link Bracelet",
+  "price": "$210",
+  "slot": "Jewelry",
+  "still": "yt-lI-NvT5ZvQo-0752",
+  "video": "lI-NvT5ZvQo",
+  "t": 752
+ },
+ {
+  "brand": "This / That",
+  "piece": "Classic Curb Chain",
+  "price": "$185",
+  "slot": "Jewelry",
+  "still": "yt-lI-NvT5ZvQo-0755",
+  "video": "lI-NvT5ZvQo",
+  "t": 755
+ },
+ {
+  "brand": "This / That",
+  "piece": "Fine Curb Chain",
+  "price": "$225",
+  "slot": "Jewelry",
+  "still": "yt-lI-NvT5ZvQo-0758",
+  "video": "lI-NvT5ZvQo",
+  "t": 758
+ },
+ {
+  "brand": "This / That",
+  "piece": "Henley T-Shirt",
+  "price": "$95",
+  "slot": "Henley T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0761",
+  "video": "lI-NvT5ZvQo",
+  "t": 761
+ },
+ {
+  "brand": "This / That",
+  "piece": "Henley Top",
+  "price": "$115",
+  "slot": "Henley T-Shirts",
+  "still": "yt-lI-NvT5ZvQo-0767",
+  "video": "lI-NvT5ZvQo",
+  "t": 767
+ },
+ {
+  "brand": "This / That",
+  "piece": "Side Stripe Tuck Pants",
+  "price": "$115",
+  "slot": "Track Pants",
+  "still": "yt-lI-NvT5ZvQo-0776",
+  "video": "lI-NvT5ZvQo",
+  "t": 776
+ },
+ {
+  "brand": "This / That",
+  "piece": "Multi Buckle Sandals",
+  "price": "$120",
+  "slot": "Sandals",
+  "still": "yt-lI-NvT5ZvQo-0785",
+  "video": "lI-NvT5ZvQo",
+  "t": 785
+ },
+ {
+  "brand": "This / That",
+  "piece": "Logger Boots",
+  "price": "$180",
+  "slot": "Boots",
+  "still": "yt-lI-NvT5ZvQo-0791",
+  "video": "lI-NvT5ZvQo",
+  "t": 791
+ },
+ {
+  "brand": "This / That",
+  "piece": "Collared Bomber Jacket",
+  "price": "$320",
+  "slot": "Bomber Jackets",
+  "still": "yt-lI-NvT5ZvQo-0800",
+  "video": "lI-NvT5ZvQo",
+  "t": 800
+ },
+ {
+  "brand": "This / That",
+  "piece": "Regular Fit Jeans",
+  "price": "$154",
+  "slot": "Straight Jeans",
+  "still": "yt-lI-NvT5ZvQo-0809",
+  "video": "lI-NvT5ZvQo",
+  "t": 809
+ },
+ {
+  "brand": "This / That",
+  "piece": "Short Sleeve Shirt",
+  "price": "$120",
+  "slot": "Short Sleeve Shirts",
+  "still": "yt-lI-NvT5ZvQo-0827",
+  "video": "lI-NvT5ZvQo",
+  "t": 827
+ },
+ {
+  "brand": "This / That",
+  "piece": "Drawstring Chinos",
+  "price": "$275",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0839",
+  "video": "lI-NvT5ZvQo",
+  "t": 839
+ },
+ {
+  "brand": "This / That",
+  "piece": "Rib Knit Polo Shirt",
+  "price": "$189",
+  "slot": "Polo Shirts",
+  "still": "yt-lI-NvT5ZvQo-0842",
+  "video": "lI-NvT5ZvQo",
+  "t": 842
+ },
+ {
+  "brand": "This / That",
+  "piece": "Slim Fit Chino Shorts",
+  "price": "$89",
+  "slot": "Shorts",
+  "still": "yt-lI-NvT5ZvQo-0851",
+  "video": "lI-NvT5ZvQo",
+  "t": 851
+ },
+ {
+  "brand": "This / That",
+  "piece": "Peaked Lapel Blazer",
+  "price": "$420",
+  "slot": "Blazers",
+  "still": "yt-lI-NvT5ZvQo-0860",
+  "video": "lI-NvT5ZvQo",
+  "t": 860
+ },
+ {
+  "brand": "This / That",
+  "piece": "Long Sleeve Cuban Shirt",
+  "price": "$210",
+  "slot": "Linen Shirts",
+  "still": "yt-lI-NvT5ZvQo-0878",
+  "video": "lI-NvT5ZvQo",
+  "t": 878
+ },
+ {
+  "brand": "This / That",
+  "piece": "Double Pocket Zip Jacket",
+  "price": "$240",
+  "slot": "Shirt Jackets",
+  "still": "yt-lI-NvT5ZvQo-0887",
+  "video": "lI-NvT5ZvQo",
+  "t": 887
+ },
+ {
+  "brand": "This / That",
+  "piece": "Knitted V Neck Sweater",
+  "price": "$79",
+  "slot": "Sweatshirts",
+  "still": "yt-lI-NvT5ZvQo-0899",
+  "video": "lI-NvT5ZvQo",
+  "t": 899
+ },
+ {
+  "brand": "Mid",
+  "piece": "Cushioned High Tops",
+  "price": "$70",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0917",
+  "video": "lI-NvT5ZvQo",
+  "t": 917
+ },
+ {
+  "brand": "Mid",
+  "piece": "Thick Wide Shades",
+  "price": "$60",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0932",
+  "video": "lI-NvT5ZvQo",
+  "t": 932
+ },
+ {
+  "brand": "Mid",
+  "piece": "Cat Eye Shades",
+  "price": "$65",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0935",
+  "video": "lI-NvT5ZvQo",
+  "t": 935
+ },
+ {
+  "brand": "Mid",
+  "piece": "Large Pocket Cargos",
+  "price": "$67",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0959",
+  "video": "lI-NvT5ZvQo",
+  "t": 959
+ },
+ {
+  "brand": "Mid",
+  "piece": "Denim Chore Jacket",
+  "price": "$125",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0968",
+  "video": "lI-NvT5ZvQo",
+  "t": 968
+ },
+ {
+  "brand": "Mid",
+  "piece": "Lounge Shorts",
+  "price": "$40",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0977",
+  "video": "lI-NvT5ZvQo",
+  "t": 977
+ },
+ {
+  "brand": "Mid",
+  "piece": "Mid Logo Pullover Hoodie",
+  "price": "$60",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0986",
+  "video": "lI-NvT5ZvQo",
+  "t": 986
+ },
+ {
+  "brand": "Mid",
+  "piece": "Mid Dice Pullover Hoodie",
+  "price": "$60",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-0992",
+  "video": "lI-NvT5ZvQo",
+  "t": 992
+ },
+ {
+  "brand": "Mid",
+  "piece": "Canvas Slip-Ons",
+  "price": "$65",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1013",
+  "video": "lI-NvT5ZvQo",
+  "t": 1013
+ },
+ {
+  "brand": "Mid",
+  "piece": "Double Thick Strap Sandals",
+  "price": "$36",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1022",
+  "video": "lI-NvT5ZvQo",
+  "t": 1022
+ },
+ {
+  "brand": "Mid",
+  "piece": "Canvas Low Tops",
+  "price": "$70",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1028",
+  "video": "lI-NvT5ZvQo",
+  "t": 1028
+ },
+ {
+  "brand": "Mid",
+  "piece": "Baseball Cap",
+  "price": "$46",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1049",
+  "video": "lI-NvT5ZvQo",
+  "t": 1049
+ },
+ {
+  "brand": "Mid",
+  "piece": "Short Sleeve Shirt",
+  "price": "$60",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1061",
+  "video": "lI-NvT5ZvQo",
+  "t": 1061
+ },
+ {
+  "brand": "Mid",
+  "piece": "Cropped Denim Jacket",
+  "price": "$129",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1079",
+  "video": "lI-NvT5ZvQo",
+  "t": 1079
+ },
+ {
+  "brand": "Mid",
+  "piece": "Sovereign Pendant",
+  "price": "$105",
+  "slot": "Jewelry",
+  "still": "yt-lI-NvT5ZvQo-1106",
+  "video": "lI-NvT5ZvQo",
+  "t": 1106
+ },
+ {
+  "brand": "Mid",
+  "piece": "Square Shades",
+  "price": "$57",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1109",
+  "video": "lI-NvT5ZvQo",
+  "t": 1109
+ },
+ {
+  "brand": "Mid",
+  "piece": "Round Half-Rim Shades*",
+  "price": "$72",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1112",
+  "video": "lI-NvT5ZvQo",
+  "t": 1112
+ },
+ {
+  "brand": "Mid",
+  "piece": "Mid Strike Twice T-Shirt",
+  "price": "$49",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1124",
+  "video": "lI-NvT5ZvQo",
+  "t": 1124
+ },
+ {
+  "brand": "Mid",
+  "piece": "Loose Fit Jeans",
+  "price": "$65",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1136",
+  "video": "lI-NvT5ZvQo",
+  "t": 1136
+ },
+ {
+  "brand": "Mid",
+  "piece": "Baggy Denim Shorts",
+  "price": "$60",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1154",
+  "video": "lI-NvT5ZvQo",
+  "t": 1154
+ },
+ {
+  "brand": "Mid",
+  "piece": "Side Stripe Harrington Jacket",
+  "price": "$90",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1163",
+  "video": "lI-NvT5ZvQo",
+  "t": 1163
+ },
+ {
+  "brand": "Mid",
+  "piece": "Moth Graphic Harrington Jacket",
+  "price": "$105",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1166",
+  "video": "lI-NvT5ZvQo",
+  "t": 1166
+ },
+ {
+  "brand": "Mid",
+  "piece": "Baggy Jeans",
+  "price": "$69",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1199",
+  "video": "lI-NvT5ZvQo",
+  "t": 1199
+ },
+ {
+  "brand": "Mid",
+  "piece": "Balcony Bikini Top",
+  "price": "$49",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1286",
+  "video": "lI-NvT5ZvQo",
+  "t": 1286
+ },
+ {
+  "brand": "Mid",
+  "piece": "Flared Leggings",
+  "price": "$67",
+  "slot": "",
+  "still": "yt-lI-NvT5ZvQo-1295",
+  "video": "lI-NvT5ZvQo",
+  "t": 1295
+ }
+]

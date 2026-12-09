@@ -17,6 +17,10 @@ have = {(s["item"], s["video"], s["t"]) for s in d["stills"]}
 
 
 def caption(r):
+    if r.get("brand"):
+        col = r.get("colour", "")
+        col = col if re.fullmatch(r"[A-Za-z &'/-]{3,40}", col) and "Subsc" not in col and "Support" not in col else ""
+        return "%s%s, %s shop menu" % (r["name"], " in " + col if col else "", r["brand"])
     text = r.get("text") or []
     shop = re.sub(r"\s+[I|/]+$", "", text[0]).strip() if text else ""
     name = r.get("name") or next((x for x in text if x.isupper() and len(x) > 6), "")
