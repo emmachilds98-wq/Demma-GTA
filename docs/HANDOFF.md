@@ -43,6 +43,7 @@
 **If usage runs out**: a new thread reads §1–3, its lane file's last "next step" and any open PR, then carries on. Older lane set-ups (waves 1–5) are in `docs/archive/HISTORY.md`.
 
 ## 4. What's next (best first)
+The long-term plan with every lane's next steps and the list of gaps with no source is `docs/ROADMAP.md` (updated 9 Dec 2026): keep it current when a batch lands.
 The ranked plan is `docs/REVIEW-4.md` §4, the data gaps its §5. Each lane's exact next step is the last Progress line in its `docs/lanes/*.md`. In short:
 - **Pictures lane**: the Chapter 2 batch on Emma's PC (Pearl House menu, salon menus past the starters, Ch 2 clothes shops), then `tools/video-stills/batches/batch43-plan.json` (cars). Gaps: `docs/COVERAGE.md`; leads: `docs/PICTURE-QUEUE.md`.
 - **App lane** (Opus for UI changes; threads rotate, read `docs/lanes/usability.md` last Progress line): *Done 8 Dec*: map Focus chip, short search answers, Right / Not right on layer spots (+ nudge at 5), Collect folds, Good to know on finds/shops/salons/looks (data lane fills `GOOD`), pin strength and Peek chips, `tools/regress-all.js`. *Next, in order*: merge the two "Guns" search groups; map filter walk; one full page for finds/shops/looks (cars and guns have one); 100% page from her ticks; desktop two-pane. The "Near here" chip already exists (map middle); nothing more to do there. Checks: `node tools/regress-all.js` once before go-live (if the pin-sheet check fails at 420/1280, rerun that width alone).
