@@ -3914,7 +3914,7 @@ const m2Draw = n => { const box = $("#more2"); if (!box) return; const cur = M2T
   $("#m2s").innerHTML = M2T.filter(x => x[0] !== "ue" || !st.noUE).map(x => `<button type="button" role="tab" data-m2="${x[0]}" aria-selected="${x[0] === cur}" class="${x[0] === cur ? "on" : ""}">${x[1]}${n[x[0]] ? ` <small>${n[x[0]]}</small>` : ""}</button>`).join(""); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-m2]"); if (!b) return; st.nowTab = b.dataset.m2; save(); $("#more2").dataset.t = st.nowTab; document.querySelectorAll("#m2s button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); });
 const capList = (cards, key, n = 6) => cards.length <= n + 2 || NOWX.has(key) ? cards.join("") : cards.slice(0, n).join("") + `<div class="capm" hidden>${cards.slice(n).join("")}</div><button class="capb" type="button" data-capk="${key}">Show all ${cards.length}</button>`;
-document.addEventListener("click", e => { const b = e.target.closest(".capb"); if (!b) return; NOWX.add(b.dataset.capk); const m = b.previousElementSibling; if (m) m.hidden = false; b.remove(); });
+document.addEventListener("click", e => { const b = e.target.closest(".capb"); if (!b) return; NOWX.add(b.dataset.capk); const m = b.previousElementSibling; if (m) { if (!m.innerHTML && SQLAZY.has(b.dataset.capk)) { m.innerHTML = SQLAZY.get(b.dataset.capk)(); sync(); } m.hidden = false; } b.remove(); });
 const tracker = () => {
   $("#rel").value = st.rel; $("#sav").value = st.sav; $("#pj").value = st.pj; $("#pl").value = st.pl;
   const sav = Math.max(0, +st.sav || 0);
@@ -4111,8 +4111,9 @@ const PAGEIX = [
 const pageHits = q => { const t = q.replace(/\s+(page|list|tab)$/, ""); return PAGEIX.filter(x => x[3].test(t)); };
 /* text a search scores on: the card without its buttons rows (Map, Photos, Video, Right / Not right), so "photos" or "map" don't match every card */
 const SCHROME = ".acts,.gds,.fbw,.ci,.jls";
+const SQTX = new Map(), SQLAZY = new Map();
 const scText = el => { if (!el.querySelector(SCHROME)) return el.textContent.toLowerCase(); const c = el.cloneNode(true); c.querySelectorAll(SCHROME).forEach(n => n.remove()); return c.textContent.toLowerCase(); };
-const search = q => {
+const search = (q, warm) => {
   q = q.trim().toLowerCase();
   /* intent words (HANDOFF §4 lane 1 item 4): "where do I buy a grill", "where is Pearl House", "how do I get the Shark Knife" search for the thing itself */
   const q0 = q, qi = q.replace(/^(where (do|can) (i|you) (buy|get|find|go for)|where (to|can i) (buy|get|find)|where('?s| is| are)|how (do i|to|can i) (get|find|unlock|buy|make|earn)|i need( to find)?|find( me)?|buy)\s+((an?|the|some|my)\s+)?/, "").replace(/\?+$/, "").trim(); if (qi.length >= 2 && qi !== q) q = qi;
@@ -4148,14 +4149,20 @@ const search = q => {
     if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
     if (txt.includes(q)) return 4; if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
+  /* 9 Dec 2026 (Emma: search lagged a second or two): each card's search text is parsed once and kept (SQTX, keyed by its HTML, so a ticked or changed card is parsed again);
+     only the hits are turned back into cards, and only the first few of a long group: the rest are built when you tap Show all */
+  const mk = ([, , x, ci]) => { box.innerHTML = x.h; const el = box.children[ci]; el.classList.add("open"); el.classList.remove("next"); relAdd(el, x.id);
+      if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
+      return el.outerHTML; };
   pool.forEach(([name, list], gi) => {
     const hits = [];
-    list.forEach((x, k) => { box.innerHTML = x.h; [...box.children].forEach(el => { const s = score(x, scText(el)); if (s < 0 || !okS(x.ch, x.id)) return;
-      el.classList.add("open"); el.classList.remove("next"); relAdd(el, x.id);
-      if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
-      hits.push([s, k, el.outerHTML]); }); });
-    if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); out.push([Math.min(...hits.map(h => h[0])), gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + capList(hits.map(h => h[2]), "sq" + gi + ":" + q, 5)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
+    list.forEach((x, k) => { let T = SQTX.get(x.h); if (!T) { box.innerHTML = x.h; T = [...box.children].map(scText); if (SQTX.size > 30000) SQTX.clear(); SQTX.set(x.h, T); }
+      T.forEach((txt, ci) => { const s = score(x, txt); if (s < 0 || !okS(x.ch, x.id)) return; hits.push([s, k, x, ci]); }); });
+    if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const key = "sq" + gi + ":" + q, all = hits.length <= 7 || NOWX.has(key), top = all ? hits : hits.slice(0, 5);
+      if (!all) SQLAZY.set(key, () => hits.slice(5).map(mk).join(""));
+      out.push([hits[0][0], gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + top.map(mk).join("") + (all ? "" : `<div class="capm" hidden></div><button class="capb" type="button" data-capk="${key}">Show all ${hits.length}</button>`)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
   });
+  if (warm) return;
   out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const placeQ = SQSYN.some(x => x[0].test(q)) || /^(atms?|cash ?machines?|cash points?)$/.test(q) || PSYN.some(x => x[0] === q.replace(/s$/, "")); /* a place word ("atm", "hospital", "gun shop") puts the places first */ if (extra) out.splice(placeQ ? 0 : out.filter(o => o[0] < 2).length, 0, [9, 99, extra]); /* map spots come after groups whose names match the search at a word start */
   const res = out.map(o => o[2]);
   const pg = pageHits(q).map(x => sqCard(x[1], `<span class="bd c">Page</span>`, x[2], `<button class="jl t" data-go2="${x[0]}">Open ${x[1]}</button>`)).join("");
@@ -4499,7 +4506,10 @@ if (st.wNeed) welcome();
 let qFrom = "#now";
 $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = navHash().startsWith("#q=");
   if (v.length >= 2) { if (!onQ) qFrom = navHash(); navTo("q=" + encodeURIComponent(v), onQ); } else if (onQ) navTo(qFrom, true);
-  search(e.target.value); if (v.length >= 2) scrollTo(0, 0); /* REVIEW-3: new results start at the top, not at the old page's scroll */ });
+  clearTimeout(sqT); const val = e.target.value; sqT = setTimeout(() => { search(val); if (v.length >= 2) scrollTo(0, 0); $("#q").dispatchEvent(new Event("sqdone")); }, v.length >= 2 ? 140 : 0); /* REVIEW-3: new results start at the top; 9 Dec 2026: waits 140 ms after the last key so fast typing doesn't run a search per letter */ });
+let sqT = 0;
+/* fill the search text cache ahead of the first search: when the box gets focus, and once the app has been idle a few seconds after opening */
+{ let warmed = 0; const warm = () => { if (warmed) return; warmed = 1; try { search("qqzzxwarm", true); } catch (e) {} }; $("#q").addEventListener("focus", warm, {once:true}); addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(warm), 4000)); }
 /* Emma 8 Dec 2026: "a small x button in the search bar for clearing the search" */
 /* UX review 9 Dec 2026: long pages get a small Back to the top button once you're well down them */
 { let tt = 0; const tSync = () => { tt = 0; $("#toTop").hidden = scrollY < 1400 || document.body.dataset.view === "map"; }; addEventListener("scroll", () => { if (!tt) tt = requestAnimationFrame(tSync); }, {passive:true}); addEventListener("hashchange", () => setTimeout(tSync, 50)); $("#toTop").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"})); }
@@ -5021,7 +5031,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("#playNow").hidd
 document.addEventListener("input", e => { if (e.target.id === "lkQ") { lkV.q = e.target.value; lkV.show = 48; renderLooks(); } });
 document.addEventListener("change", e => { const t = e.target; if (t.id === "lkSal") { lkV.sal = +t.value; lkV.show = 48; renderLooks(); } else if (t.id === "lkSort") { lkV.sort = t.value; renderLooks(); } else if (t.matches && t.matches("input[data-id^=mj],input[data-id^=ml]") && t.closest("#sub-looks")) setTimeout(renderLooks, 0); });
 /* the guide's search also finds looks */
-$("#q").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); if (q.length < 2) return; const hits = LOOKS.filter(l => l.n.toLowerCase().includes(q)).slice(0, 24); if (!hits.length) return; $("#resH").textContent = "Results"; const emp = $("#resList .empty"); if (emp) emp.remove(); $("#resList").insertAdjacentHTML("beforeend", `<div class="grp">Looks</div><div class="lkgrid">${hits.map(lkCard).join("")}</div>`); });
+$("#q").addEventListener("sqdone", e => { const q = e.target.value.trim().toLowerCase(); if (q.length < 2) return; const hits = LOOKS.filter(l => l.n.toLowerCase().includes(q)).slice(0, 24); if (!hits.length) return; $("#resH").textContent = "Results"; const emp = $("#resList .empty"); if (emp) emp.remove(); $("#resList").insertAdjacentHTML("beforeend", `<div class="grp">Looks</div><div class="lkgrid">${hits.map(lkCard).join("")}</div>`); });
 if (document.body.dataset.view === "more" && st.sub === "looks") renderLooks(); /* otherwise setSub("looks") draws it when first opened (REVIEW-2 #7) */
 
 
