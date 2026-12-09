@@ -89,6 +89,7 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
 ### 9 Dec 2026: Hair as one list (app lane)
+- Opened hair card lists all the character's colours as named swatch chips (`lkHk`, `.lkcolx`); each opens that colour's card (Emma: "when opening hair cards can we see the colours available").
 - Polish 2: the picked Jason / Both / Lucia and Owned / Wanted segments are filled (`.seg2 button.on`), My items empty text covers every Your look card.
 - Polish: tattoo cards show the who pill top-left on drawn art too (not repeated in the price line); jewellery cards no longer link out to a guide.
 - Emma: "keep all hairstyles in one tab and just show what colours you can get them in ... magazines should have a filter". The four hair buttons are gone; Hair lists standard and creative cuts together; standard cuts show the character's colour swatches (`LKHK`, `lkHex`), creative cuts say colours as shown; Filter > Show: All hairstyles / Creative cuts only / Magazine styles / Hair colours (`st.lkHf`, removable pill). Old c/k/mag links map onto it. Hair tab count is styles only.
