@@ -190,3 +190,4 @@ When sources disagree, log it here (rules in `docs/ACCURACY.md`). Newest first. 
 | 2026-12-09 | Class Act Comet (`v16`): locked or not | App's guide: unlocked. MetaForge's standout-vehicle guide: needs the Key Cloner. Card shows both. |
 | 2026-12-09 | Clothes prices: Key Lento Palms Tank (Leroy's), Cheap T-Shirt (Bargain World) | Guides: $39 and $6. Viced.gg's filmed menus: $35 and $9–$11. **Settled**: filmed menus win; rows changed. |
 | 2026-12-09 | 1010 Cheetah (`c8`): registered free? | App's guide: it registers to you free when you drive it out. RareThief's 1010 guide: the Cheetah isn't registered to you. Card now says guides differ. |
+| 2026-12-09 | Clothes names: Boat Charter Cap, Swim Shorts, Swimsuit, T-Shirt, Tank (`CLOTHES`, Souvenir shops) | GTA Town: Boat Charter. GTA 6 Fits: Island Dreams (same shop, colours and slots). Kept GTA Town's names until a menu still settles it. |
