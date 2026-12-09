@@ -351,8 +351,8 @@ const srv = http.createServer((q, r) => {
     t((await chip()).pop === "0", "pin strength Auto: a map search shows pins at full strength", JSON.stringify(await chip()));
     await p.fill("#mapQ", ""); await wait(500);
     t((await chip()).pop === "2", "pin strength Auto: clearing the search fades them again", JSON.stringify(await chip()));
-    const seq = []; for (let i = 0; i < 4; i++) { await p.evaluate(() => document.querySelector('[data-mf="pop"]').click()); await wait(200); c = await chip(); seq.push(c.t.replace("Pins: ", "") + "/" + c.pop + "/" + c.s); }
-    t(seq.join(" ") === "Full/0/0 Faded/1/1 Faint/2/2 Auto/2/undefined", "pin strength: taps cycle Full, Faded, Faint, Auto", seq.join(" "));
+    const seq = []; for (let i = 0; i < 5; i++) { await p.evaluate(() => document.querySelector('[data-mf="pop"]').click()); await wait(200); c = await chip(); seq.push(c.t.replace("Pins: ", "") + "/" + c.pop + "/" + c.s); }
+    t(seq.join(" ") === "Lighter/1/3 Full/0/0 Faded/1/1 Faint/2/2 Auto/2/undefined", "pin strength: taps cycle Lighter, Full, Faded, Faint, Auto", seq.join(" "));
     t(JSON.stringify((await state()).done) === before, "pin strength: ticks untouched"); }
   // Emma 8 Dec 2026: a multi-step route shows one pin until opened; walkthrough steps with a spot have a Map button that opens it on the map
   { await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();

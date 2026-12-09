@@ -12,6 +12,7 @@ ap.add_argument("frames"); ap.add_argument("out")
 ap.add_argument("--kinds", default="salon")
 ap.add_argument("--who", default="")
 ap.add_argument("--all", action="store_true")
+ap.add_argument("--pair", action="store_true", help="with --who: skip an item only if it already has a still for THAT character (builds Jason + Lucia pairs)")
 ap.add_argument("--shop", action="append", default=[], help="VIDEOID:start-end=Brand, from the video's chapters, for frames whose shop header will not read")
 a = ap.parse_args()
 who = dict(x.split("=") for x in a.who.split(",") if x)
@@ -38,9 +39,12 @@ if "tattoo" in kinds:
 if "pierce" in kinds:
     targets += [("pierce", exId("pc", [r[0], r[2], r[3]]), r[2], r[0], r[3]) for r in D["P"]]
 
-have = set()
+have, havewho = set(), set()
 if not a.all:
-    have = {s["item"] for s in json.load(open(os.path.join(HERE, "stills.json"), encoding="utf8"))["stills"]}
+    _st = json.load(open(os.path.join(HERE, "stills.json"), encoding="utf8"))["stills"]
+    have = {s["item"] for s in _st}
+    havewho = {(s["item"], s["who"]) for s in _st if s.get("who")}
+skip = lambda r: (r["item"], r.get("who")) in havewho if a.pair and r.get("who") in ("J", "L") else r["item"] in have
 
 # crop the menu header and the name/price panel, upscale, stack: much better OCR than the full frame
 tmp = tempfile.mkdtemp(prefix="ocr")
@@ -112,7 +116,7 @@ for p, (f, vid, t) in sorted(paths.items(), key=lambda kv: (kv[1][1], kv[1][2]))
         if s > scored.get(item, (0,))[0]:
             scored[item] = (s, name, n)
     best = sorted(scored.items(), key=lambda kv: (-kv[1][0], -len(kv[1][2])))[:2]
-    rec = {"video": vid, "t": t, "size": os.path.getsize(f) - (10 ** 7 if banner else 0)}
+    rec = {"video": vid, "t": t, "who": who.get(vid, ""), "size": os.path.getsize(f) - (10 ** 7 if banner else 0)}
     if shopmenu and ("clothes" in kinds or "jewel" in kinds or "tattoo" in kinds):
         nm = lines[i + 1].strip()
         k = (brand or (lines[0] if lines else ""), norm(nm))
@@ -134,12 +138,12 @@ for p, (f, vid, t) in sorted(paths.items(), key=lambda kv: (kv[1][1], kv[1][2]))
 
 kept, n = [], {}
 for r in sorted(auto, key=lambda r: -r["size"]):
-    if r["item"] in have or n.get(r["item"], 0) >= int(os.environ.get("MAXPER", 2)):
+    if skip(r) or n.get(r["item"], 0) >= int(os.environ.get("MAXPER", 2)):
         continue
     if int(os.environ.get("MAXPER", 2)) <= 2 and any(k["item"] == r["item"] and k["video"] == r["video"] and abs(k["t"] - r["t"]) < 6 for k in kept):
         continue
     n[r["item"]] = n.get(r["item"], 0) + 1; kept.append(r)
 done = {r["item"] for r in kept}
-low = [r for r in low if r["item"] not in have and r["item"] not in done]
+low = [r for r in low if not skip(r) and r["item"] not in done]
 json.dump({"auto": sorted(kept, key=lambda r: (r["video"], r["t"])), "low": low, "unmatched": unmatched, "seen": list(seen.values())}, open(a.out, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 print("frames %d: auto %d stills on %d items, %d low to check, %d unmatched" % (len(paths), len(kept), len(done), len(low), len(unmatched)))

@@ -1,0 +1,4 @@
+# Browser capture snippets (Brave tab with Claude in Chrome; Shields block ads, so no Skip clicks)
+Store once on youtube.com (localStorage survives): `__cap2` = async (PLAN, DBN) capture (several videos in one run: {"vid":[t,...],...}; poll `__job.state`), and `__exp` = async (S, DBN) form-POST of frames S..S+60 to receiver. See docs/lanes/images.md for the full text; both are evaluated with `await eval(localStorage.__cap2)(PLAN,'ccgtaN')`.
+Receiver: `PORT=8801 python -I tools/video-stills/receiver.py --chunks <dir>` (move old chunk-*.json aside between batches). Export: navigate to https://www.youtube.com/robots.txt, `await eval(localStorage.__exp)(S,'ccgtaN')`, wait 5 s, repeat S += 60 in one browser_batch.
+Then: `python -I -X utf8 tools/video-stills/pipeline.py --chunks <dir> --work <scratch> --kinds clothes --meta meta.json`.

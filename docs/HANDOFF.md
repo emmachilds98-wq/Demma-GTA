@@ -38,6 +38,7 @@
 4. **Checks once per batch.** `node tools/check_accuracy.js` (0 at Ch 2; `--ch 1`/`--ch 5` only when chapter labels change) and `node tools/smoke.js` at the end of the batch. `node tools/regress.js` only when `index.html`, `sw.js`, the map or search changed: while fixing, re-run only what failed; one full 360/420/1280 run before go-live. Data-text-only batches skip regress. A phone-width look only at what changed.
 5. **Read little.** grep and line ranges; never read this file or `docs/archive/HISTORY.md` whole. Keep this file under about 40 KB: when the Log passes about 12 entries, move the oldest to the top of `docs/archive/HISTORY.md`.
 6. **Few chat updates.** One reply per finished batch, blocker or question; progress goes on the checklist; no status-only messages; short replies.
+7. **Idle means wait.** A lane with no input waits for it (new notes, a source, a message); no polling. Busy lanes: at most two. Sonnet for routine lanes; the Opus UI lane only on specific asks. The coordinator scrapes sites into `/mnt/project-files/sweep/` for threads. Pictures lane: one chat report every three batches, visible Brave tab, double-speed menu playback, several videos queued per run, one script for OCR matching, checks and building, spaced YouTube searches. **Detail: `docs/LOW-USAGE.md`.**
 
 **Routine per batch**: `git fetch origin main && git merge origin/main` → work → checks (item 4) → commit on your `claude/...` branch → `git push origin HEAD:main HEAD:<branch>` → `python3 tools/check_live.py --dispatch --wait` → one Log entry here and one Progress line (what changed, checks, next step) in your lane file. On a doc conflict keep both sides; in a data file keep both rows and re-run the checks.
 
@@ -70,6 +71,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, batch 10, "continue all"): Mediator foregrips from gun-shop footage in the builder; three RareThief tips (reservoir drain, alien door code, bulletproof cars); armour prices confirmed.
+- 9 Dec (PC research thread, batch 9, "keep all work running and continue the improvements"): 24 more clothes pieces confirmed (GTA 6 Fits); two secrets gained steps (RareThief); the five one-guide van spots found no second source.
 - 9 Dec (PC research thread, batch 8, "continue"): 10 special guns now two guides; 1010 murals card gets a missable window and a tip; sweep of viced.gg businesses found nothing new; per-gun attachment lists still have no source.
 - 9 Dec (PC research thread, batch 7, "continue"): one-source clothes rows 136 → 52 (GTA 6 Fits stock lists); filmed shop menus (viced.gg) fixed 10 prices and added 14 pieces; 6 car prices and the Class Act Comet now two guides.
 - 9 Dec (PC research thread, batch 6, "continue any paused or idle work"): second sources: 125 of the 201 new clothes pieces confirmed by Game8 (flag 0, 1 price clash logged); 4 vehicle spots now two guides (MetaForge, Game8). Skipped: combat rows (need video), business prices (none sold in story mode).
@@ -85,6 +88,14 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: Hair as one list (app lane)
+- Polish: tattoo cards show the who pill top-left on drawn art too (not repeated in the price line); jewellery cards no longer link out to a guide.
+- Emma: "keep all hairstyles in one tab and just show what colours you can get them in ... magazines should have a filter". The four hair buttons are gone; Hair lists standard and creative cuts together; standard cuts show the character's colour swatches (`LKHK`, `lkHex`), creative cuts say colours as shown; Filter > Show: All hairstyles / Creative cuts only / Magazine styles / Hair colours (`st.lkHf`, removable pill). Old c/k/mag links map onto it. Hair tab count is styles only.
+### 9 Dec 2026: rough-area circles only on the tapped pin; Pins: Lighter (app lane)
+- Also: Your look shop and salon links on cards are small pin chips (`.lkc .exlink`), single line with ellipsis, no underline (Emma: "not be so bulky or email looking").
+- Emma: big circles cluttered the zoomed map; wants a less-faint pin option with the default kept. Rough-area circles no longer draw at zoom 4.8+; they show only for the pin you tap (`RADS` lookup in `tapHi`) or the selected place pin, thin dashed, almost no fill. Pin strength chip cycles Auto, Lighter (`st.pinOp` 3: unchosen pins Faded, not Faint), Full, Faded, Faint; regress updated.
+### 9 Dec 2026: two photos for pieces both can wear (app lane)
+- Emma: a piece both can wear gets a photo of each wearing it, random cover, Both pill; applies to every Your look area. Agreed with the pictures lane: both stills `addTo` the same item id; `STILLS.who` (from build_stills.py) maps still key to J or L. `lkPair`/`lkCv` pick the cover (fixed per piece), pill says Both; every clothes, jewellery and tattoo card now shows the pill on photos too. Handles .webp keys. Top switch filters; the pill says who can wear it.
 ### 9 Dec 2026: picture cards for piercings and grills; tapped pin stands out (app lane)
 - Emma: "give all your look areas large picture cards" and "when clicking a pin via the map ... make it stick out". Piercings and grills (and their My items rows) are now `exCard` picture cards with drawn art until pictures arrive (`EXART`). Tapping any map pin or dot now gets the linked-pin treatment (`tapHi`, via Leaflet init hooks; clusters, waypoint and story marker skipped; tap empty map to clear). regress: dropped v16 from the one-source style check (research gave it a second source).
 ### 9 Dec 2026: Both mixes Jason and Lucia; tattoo who (app lane)

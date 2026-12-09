@@ -42,7 +42,7 @@ const hook = `window.__acc = () => ({
     const ok = a => Array.isArray(a) ? (typeof a[0] === "number" && typeof a[1] === "number") || (typeof a[0] === "string" && (gp.has(a[0]) || ids.has(a[0]))) : typeof a === "string" && (gp.has(a) || ids.has(a));
     [typeof WALK === "undefined" ? {} : WALK, typeof WALKM === "undefined" ? {} : WALKM].forEach(W => Object.keys(W).forEach(k => { const w = W[k];
       if (w.startAt && !ok(w.startAt)) bad.push(k + " startAt " + JSON.stringify(w.startAt));
-      (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
+      (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (typeof l === "string" && /^q:[0-9]+$/.test(l)) { if (!(typeof QPINS !== "undefined" && QPINS[k] && QPINS[k].pts[+l.slice(2)])) bad.push(k + " step " + l); } else if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
     return bad; })(),
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
