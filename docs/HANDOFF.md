@@ -68,6 +68,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: side menu and More review (app lane)
+Emma: "review side menu and more area and improve where needed for current version". SNAV_CFG items take a 4th entry (a Controls topic) that opens that topic: each area got a "How to" or "Good to know" group (gun colours, shooting, driving, stealing cars, fishing, hunting, Kill or spare?, Criminal Profile, police, loot bags, finding missions, people you work with); Cheats moved under Secrets and codes. More gained a Quick guides chip row. Topic links scroll clear of the sticky Jump to row. Checks: accuracy and smoke 0, regress 420 267/267.
+
 ### 9 Dec 2026: Controls lead with buttons; pin-sheet fix (app lane)
 Emma: "give clear controller instructions then with written description in short". Each control card opens with a tinted button box (TIPS flag k in data/info.js, 55 written by hand; otherwise the first button phrase in the text for the four control sections; k:"" hides it), then the name and a muted short description. Pin sheet on a small phone: after scrolling the map up, pinInView checks again 350 ms later (and once 600 ms after any sheet opens), which fixes the long-flaky regress check. Checks: accuracy and smoke 0, regress 420 267/267.
 
