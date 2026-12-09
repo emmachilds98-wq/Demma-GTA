@@ -39,3 +39,4 @@
 - 9 Dec: TIPS 'Port Gellhorn: your Chapter 2 hub' district guide (RetroBroker, one source + app cross-check). Next districts: Key Lento/Grassrivers (Ch1), Vice City, Hamlet, Leonida Keys.
 - 9 Dec: TIPS 'Key Lento: Chapter 1 hub' (RetroBroker + MetaForge); Family Savings clash logged.
 - 9 Dec: Port Gellhorn hub extended with Starlet Motel rent, free motel things, free locker, banking, Checking Out (RetroBroker Ch 2 survival guide).
+- 9 Dec: TIPS 'Vice City: Chapter 3 hub'; 2 safe codes added (Keyline 9946, Marshal's 4688), Dalton 02605 note.

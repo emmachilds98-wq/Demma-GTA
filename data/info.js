@@ -270,6 +270,14 @@ const TIPS = [
   ["Scout before a robbery","Every shop in the starting area except the bank is low security (no armed guards, few alarms) and needs only one of you. Medium and high security are easier as a pair: press Triangle / Y on the map icon to invite your partner. Carry loot in stash bags: two each, several fit a car boot, vans and trucks up to eight, bikes none.",{u:"One guide."}]]],
  /* District guide: Port Gellhorn (9 Dec 2026): RetroBroker's Port Gellhorn guide, cross-checked with the codes, gang operations and Moses rows already in the app; one source unless noted. */
  /* District guide: Key Lento and Mariana County (9 Dec 2026): RetroBroker's Key Lento starter guide and MetaForge's Chapter 1 missables; one source each unless noted. */
+ /* District guide: Vice City arrival (9 Dec 2026): RetroBroker's Meet the Heders guide and MetaForge safe codes; labelled Chapter 3 because the move to Vice City ends Chapter 2. */
+ ["Vice City: Chapter 3 hub",[
+  ["Getting there","Finish every Chapter 2 main mission and have $15,000, then start the Chapter 2 finale. It closes the Starlet Motel and opens Chapter 3 in Vice City, with free switching between Jason and Lucia and a Bayside apartment as your new safehouse.",{ch:3}],
+  ["Early Chapter 3 unlocks",["Free character switching and the Bayside apartment safehouse (and a trophy).","Pay 'n' Spray will take cars with Standard Trackers after a text from Moses.","Delivering the first drugs job pays about $1,500, plus a Professional bonus if you keep it peaceful.","The first SCOOP container mission gives you the Cut-off Tool for orange SCOOP containers in free roam.","Named map contacts appear: Tyrone in La Perle and Yasmani in Little Cuba, both better buyers for stolen goods."],{n:1,ch:3,u:"One guide."}],
+  ["Free car in your flat","The laptop in the bedroom of your first Vice City flat has a password built from clues around the flat (a dog's name, a crowned dog drawing, and the year on its back). It gives the keypad code for a garage in southern La Perle with a free pink Growler. Missable once you move on.",{ch:3,u:"Two guides agree."}],
+  ["Dinner and the dock job","At the double-date dinner, order the same dish Lucia asks for (surf and turf) for a small relationship boost. At the docks, cut the lower SCOOP container first for about $600 before the main one. The stolen car has nitrous for the police chase.",{ch:3,u:"One guide."}],
+  ["Later tools arrive later","Don't expect the dye-pack jammer or the key cloner app early: they come well into the chapter. Until then skip banks and loan shops.",{ch:3,u:"One guide."}],
+  ["More safe codes in the city","Keyline Paint Shop office 9946 and Marshal's 4688 are on the Codes page with the rest (the first is reported, so yours may differ).",{ch:3}]]],
  ["Key Lento: Chapter 1 hub",[
   ["Do the Keys first","Once the story moves you north, the drive back takes about ten minutes and several jobs expire for good. Clear the Key Lento jobs below before Tourist Trap.",{ch:1}],
   ["Gear Up at Chuck's",["Chuck's Tackle & Shot is Key Lento's gun shop (a Limited-stock Ammu-Nation).","During Gear Up the Fortune & Son Moreland 850 shotgun was half price ($350): buy it, then walk out with it drawn to handle the ambush.","Suppressors and optics only fit guns you own (blue). Jason's starting Girardi ES9 takes a suppressor right away."],{n:1,ch:1,u:"One guide for the half price."}],
@@ -642,7 +650,9 @@ const CODES = [
  ["Saber Shipping Facility safe","1122","Balsero: yellow scissor lift to the roof, then the upstairs office. The wall map there also shows the clues for Casa Guardia and Saber Shipping Yard. Sometimes the safe is already open.",3],
  ["Leonida Carrier Warehouse safe","9256","Balsero. Get in through the roof hatch; the code is on the office laptop.",3],
  ["Chatfield Storage & Logistics safe","5800","Waxman Island. The code is in an email on a laptop in an open container in the yard; the safe is up in the tower.",3],
- ["Dalton Island small safe","0260","Dalton Island (take the ferry from Waxman Island). About $1,000 and a Vice City Manatees gold card (one guide)",3],
+ ["Dalton Island small safe","0260","Dalton Island (take the ferry from Waxman Island). About $1,000 and a Vice City Manatees gold card (one guide). MetaForge lists it as five digits, 02605: try that if 0260 fails.",3],
+ ["Keyline Paint Shop office safe","9946","Vice City (one guide, reported; may differ in your game)",3],
+ ["Marshal's safe","4688","Vice City (one guide)",3],
  ["Deserted house safe","23554","Emerald Springs, Kelly County",2],
  ["Gabriella cargo ship safe","0521","The sunken freighter in Kenton's Maritime Dispute dive: back room of the ship's bridge (one guide)",1],
  ["Royal Bay Marina safe","0135","Watson Bay. May differ in your game (one guide)",1],
