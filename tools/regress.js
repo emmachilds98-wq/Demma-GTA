@@ -539,7 +539,7 @@ const srv = http.createServer((q, r) => {
       t(z[2] > 2 ? sm.includes("Ch " + z[2]) : !/Ch \d/.test(sm), `map: layer spot ${z[0]}:${z[1]} is labelled by its own chapter (${z[2]}), not the layer's (${z[3]})`, sm);
       await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
     // GAPS #5: single-source details in card text share one style
-    for (const id of ["e3", "v16"]) { await p.evaluate(id => { const x = document.createElement("button"); x.dataset.jump = id; document.body.appendChild(x); x.click(); x.remove(); }, id); await wait(900);
+    for (const id of ["e3"]) /* v16 dropped 9 Dec 2026: research gave it a second source, so it is no longer one-source */ { await p.evaluate(id => { const x = document.createElement("button"); x.dataset.jump = id; document.body.appendChild(x); x.click(); x.remove(); }, id); await wait(900);
       t(await p.evaluate(id => !!document.querySelector(`.view.on .it[data-mid="${id}"] .unc.um`), id), `card ${id}: its one-source detail is marked`); }
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     // GAPS #6: the Collectibles list says how many of its rows count towards 100%, with the 100% list a tap away
