@@ -78,6 +78,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: Both on the Your look switch; Now areas swipe row (app lane)
+- Emma: "add a both option to the your look jason and lucia top buttons" and "make the areas cards on the now page scrollable left to right". Switch is Jason / Both / Lucia (`st.lkWho="B"`; Makeup, Nails, Beards keep their character without changing the saved choice); hair groups Jason then Lucia, clothes Jason only / Lucia only / Both / Not checked, piercings and grills stacked per person, My items both. Hair lead no longer mentions salon trips. Now: Areas row snaps, fades at the right edge and says "N areas · swipe →" until the end.
 ### 9 Dec 2026: Clothes, one who control (app lane)
 - Emma: the switch at the top plus the new group buttons was confusing. Removed the Who chips; the Jason/Lucia switch alone decides: groups "<character> only", "Both can wear", "Not checked yet". Paused again.
 ### 9 Dec 2026: Clothes split by who can wear it (app lane)
