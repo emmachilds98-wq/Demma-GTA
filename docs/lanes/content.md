@@ -50,9 +50,16 @@
 **Open conflicts (CONFLICTS.md and row notes):** German suplex from behind (MetaForge, Mobalytics) vs front (Duuro); throw ends with R2 / RT again vs releasing it; sprint vs run for dropkick; mods shared or separate between Jason and Lucia; meteorite total 328 vs 335.
 **Still one-source:** v38 gold cars, s14 bunny pyjamas, v48 Ghosts Exposed wagon, Lucia against bike riders, Focus Trail Colorblind Mode, Lift slam, Hip throw, kicks list, the slap.
 **Next steps, in order:**
-1. Tattoo `who`: 455 of 594 rows still blank. Parse MeowDB (`meowdb.com/gta6/tattoos`, readable through Firecrawl) and GTA Town; match on name, finish, price; set flag 0 on a price match. Merge `tools/video-stills/clothes-seen.json` rows with slot "Tattoo" (from the pictures lane). Mementos names may be spoilers: keep behind the spoiler opt-in when the UI lists them.
+0. (9 Dec, PC thread) Done: 37 more vehicle spawn spots (GTABase pages), 10 more tattoo `who` (KeenGamer). Left: 25 vehicles with no GTABase spot (list in SWEEP-SEEN), ~220 tattoo rows with no open second list; IGN (Emma said yes, 9 Dec): weapons, curiosities, landmarks, sculptures and early-finds pages diffed, nothing new; Vitello, Blast and Ragno spots added. Next IGN pages: Book Swaps, Meditations, Top Fun Drones, Illegal Operations.
+1. Tattoo `who`: 231 of 594 rows still blank (RankedBoost + KeenGamer done; MeowDB is tool-blocked). Try GTA Town or viced.gg; match on name, finish, price; set flag 0 on a price match. Merge `tools/video-stills/clothes-seen.json` rows with slot "Tattoo" (from the pictures lane). Mementos names may be spoilers: keep behind the spoiler opt-in when the UI lists them.
 2. Vehicle spawns: 52 `VINFO` rows still lack "often seen around" (field 4). Use GTABase vehicle pages by slug, not blind guesses (large inline output).
 3. Clothes: fill the partial brands (Mid, This / That, Stock 305, souvenir shops, Callus, Podium) from clothes-seen.json; mark `CLOTHES_PARTIAL` smaller as each completes.
 4. Shops and businesses depth, then new finds; per-gun attachment lists (only the Girardi ES9 is confirmed); unread leads: Complex best secrets, SVG creepiest finds.
 5. Combat: a video-backed check of the counter and throw clashes when a PC session can watch YouTube.
 **How to ship:** `node tools/check_accuracy.js` and `node tools/smoke.js`, one commit, then `git fetch; git merge origin/main; git push origin HEAD:main` in a retry loop (main moves often). Regress only for UI changes.
+- 9 Dec: richer Chapter 2 mission tips (Ambulance Chaser lockout/disposal, Breakfast Run timers and two-star rule, Overnight Charges rent order); RetroBroker.
+- 9 Dec: Coffee Break and Hit Avery Pawn tips deepened (need notes, one guide).
+- 9 Dec: Chapter 1 mission notes added from RankedBoost (choices, relationship boosts, revolver, cash-gone warning). Ch 3: RankedBoost has no Ch3 page yet; try another source.
+- 9 Dec: Dealer's Choice note added (gtaboss.gg has one page per mission; Ch3 needs scraping page by page).
+- 9 Dec: Chapter 3 notes added for 18 missions from Dealer's Choice to Ride Or Die (gtaboss.gg per-mission pages, one guide). Next: Destroy Synthetics Lab, Thrillbillies chain, Caught Slipping to Safe Word, Cartel Heist.
+- 9 Dec: Ch3 notes for Caught Slipping, Security Expert, Company Property (gtaboss.gg). Not yet: Destroy Synthetics Lab has no WALKM entry (add one, $2,000, Jason only, La Perle), By Invitation Only, Bumper to Bumper, Brother to Brother, Cartel Heist parts, then district guides.
