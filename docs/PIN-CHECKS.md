@@ -6,6 +6,9 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 9 Dec 2026, wave 6e (map lane): MapMaster other county maps
+Calibrated the Lummox, Kelly and Leonard frames (14, 14 and 5 legendary-weapon name pairs, median error 3 to 7 m; the small scales of Kelly and Leonard are real, their frames are zoomed in). Then matched random-event names: 46 `rl`/`re` layer spots whose MapMaster pin lies 4 to 40 m away are now exact (`twosrc`); 8 within 0 to 3 m were treated as copies and left. Not promoted: duplicate-name spots (Old Lady Phone Sex, Scam Call Center) and Vice-Dale (no calibration).
+
 ## 9 Dec 2026, wave 6d (map lane): MapMaster random-event pins
 Found MapMaster, an independent survey of random events (see docs/lanes/map.md). Mariana County frame calibrated; four same-named events 9 to 32 m from ours promoted `twosrc` (`r99`, `r80`, two `rl` mini-golf spots). Now 374 exact item pins, 109 dashed.
 
