@@ -550,7 +550,26 @@ const GOOD = {
  "lkLn-tiger-print":{"buy": "At 1 salon, $85."},
  "lkLn-tiger-print-french-tips":{"buy": "At 1 salon, $108."},
  "lkLn-merlot-red-gel":{"buy": "At 1 salon, $40."},
- "lkLn-gold-tiger-print":{"buy": "At 1 salon, $85."}
+ "lkLn-gold-tiger-print":{"buy": "At 1 salon, $85."},
+ "24/7 Supermarket":{"buy":"Convenience store and gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables: 24/7-branded tees and tanks ($19–$31, mostly Jason) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Xero Gas Station":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: 24/7 and Crystal Wave graphic tees ($28–$35), an Ambrosia cap ($18) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "LTD Gas Station":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Alpha Gas Station":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: Alpha Gas tees, beanie and a vintage work shirt ($13–$25) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Globe Oil Gas":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Ron Gas":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Pawn & Gun":{"buy":"Pawn shop: body armour ($250–$275) and a parachute bag ($300) (GTA Town, one guide).","who":"Both"},
+ "Zeke's Gadgets":{"buy":"Electronics shop in Hamlet: Clef earbuds ($119–$139) and headphones ($199–$220) you can wear, plus the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "The Rusty Anchor":{"buy":"Key Lento shop: a Rusty Anchor tee ($40) and cap, plus the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Trotman's Super Market":{"buy":"Millport supermarket: local tees ($22), a Millport cap ($18) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Gellhorn Outfitters":{"buy":"Port Gellhorn outdoor and gun-culture store: slogan tees and tanks ($40–$48), caps, cargo shorts, a neck gaiter, hunting shades ($65), body armour ($250–$275) and a parachute bag ($300) (GTA Town, one guide).","who":"Both"},
+ "Vice Vinyl":{"buy":"Wraps and liveries for your car; the shop also sells Vice Vinyl merch: cap ($45), tee ($50), sweatshirt and zip hoodie ($85) (GTA Town, one guide).","who":"Both"},
+ "24/7":{"buy":"Convenience store and gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables: 24/7-branded tees and tanks ($19–$31, mostly Jason) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "24/7 Gas":{"buy":"Convenience store and gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables: 24/7-branded tees and tanks ($19–$31, mostly Jason) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Xero Food Mart":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: 24/7 and Crystal Wave graphic tees ($28–$35), an Ambrosia cap ($18) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Alpha Convenience Store":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: Alpha Gas tees, beanie and a vintage work shirt ($13–$25) and the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Globe Oil Food Center":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "RON Stop'N'Snack":{"buy":"Gas station. Fuel at the pumps; choose Services at a pump for a partial engine repair (dearer than a Pay 'n' Spray and it can't fix a wrecked engine). Wearables on the rack: the four basic shades ($10–$59) (GTA Town, one guide).","who":"Both"},
+ "Zenon's Pawn Shop":{"buy":"Pawn shop: body armour ($250–$275) and a parachute bag ($300) (GTA Town, one guide).","who":"Both"},
 };
 /* gun shops: [id, name, county, area, region, selection, unique variant] */
 const SHOPS = [

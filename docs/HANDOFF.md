@@ -70,6 +70,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, batch 6, "continue any paused or idle work"): second sources: 125 of the 201 new clothes pieces confirmed by Game8 (flag 0, 1 price clash logged); 4 vehicle spots now two guides (MetaForge, Game8). Skipped: combat rows (need video), business prices (none sold in story mode).
+- 9 Dec (PC research thread, "continue any paused or idle work"): clothes racks completed from GTA Town (+201 pieces; Callus, Podium Sports and a souvenir rack added; the partial-rack notice is gone), 4 more car spots, buy notes for 19 non-clothes shops. check_accuracy/smoke not run locally (no Playwright); the deploy runs them.
 - 9 Dec (PC research thread, "continue now with all work"): 9 blank vans/bikes got "often seen around" (GTABase) and 6 fixed spots (Game8); tattoo who +89 and clothes who +3 from GTA Town parlour/store pages (prices matched). IGN diff was already finished. check_accuracy/smoke not run locally (no Playwright on this PC; the deploy workflow runs them).
 ### 9 Dec 2026: pictures wrap-up (Emma at 94% usage)
 16 salon stills, 42 tattoo who values read from the menu label, handover written in lanes/images.md and ROADMAP.
@@ -81,6 +83,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: Both mixes Jason and Lucia; tattoo who (app lane)
+- Emma: with Both, "mix up Jason and Lucia's results ... group them by store or ... low to high price". Hair: one mixed list, cheapest first (Filter sort still wins), Jason/Lucia chip on each card (`whoTag`). Clothes: order chips By store (default in Both) / Cheapest / Priciest, plus By who for one character (`ciV.ord`); unpriced pieces last. Tattoos: the switch filters by the new who column (r[4]) and each card shows the chip; Tattoos tab count is now designs, not parlours.
 ### 9 Dec 2026: faster search (app lane)
 - Also removed the "New since" area from Now (Emma: "take out the new since area on now page"); regress check now asserts it is gone.
 - Emma: search lagged a second or two (phone and PC). Cause: every key rebuilt and parsed every card in the app. Now: card search text cached (`SQTX`, keyed by card HTML), only hits become cards, long groups build the rest on Show all (`SQLAZY`), 140 ms wait after the last key, cache warmed on focus / idle. Measured at 4x slowed CPU: 2.2 s to about 0.3 s. Looks results now hang off a `sqdone` event.

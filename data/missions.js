@@ -962,12 +962,26 @@ const QPINS = {
   ["Urca de Cinco Torres (wreck)", -2598, -6803, 0, "Treasure spot on the wreck. East of Key Lento."],
   ["Nuestra Se\u00f1ora Lujuriosa (wreck)", -2794, -6941, 0, "Treasure spot on the wreck, south-west of the hooked islet."],
   ["Urca de Santa Sierra (wreck)", -1888, -7011, 0, "Treasure spot on the easternmost wreck."],
-  ["Nuestra Se\u00f1ora del Ocio (doubloon wreck)", -462, -5269, 0, "The Island Dreams wreck: doubloon chest, east of Key Lento past the small island off the shop."]]},
+  ["Nuestra Se\u00f1ora del Ocio (doubloon wreck)", -462, -5269, 0, "The Island Dreams wreck: doubloon chest, east of Key Lento past the small island off the shop."],
+  ["Nuestra Se\u00f1ora de la Noche (wreck)", -2300, -6500, 400, "South-east of Key Lento's southern tip, the circle nearest Key Lento (7 finds). Rough area."],
+  ["Nuestra Se\u00f1ora de la \u00c9tica Laxa (wreck)", -4900, -7350, 500, "Further south, off Abismo Key (5 finds). Rough area."],
+  ["Bobcat Dive Site", -6700, -1528, 400, "West of Bobcat Key, reef only (6 finds). Rough area."]]},
  "sq1-0":{ch:1, pts:[
   ["Kirk's truck (Thorpe Adventures turn-off)", -3710, -3155, 100, "Northern Pelican Valley: turn off at the Thorpe Adventures sign. At night."],
   ["Tree effigy search circle", -3710, -3155, 600, "Search circle over Pelican Valley, Mariana County: take a boat in; you need any three of nine effigies. Rough area."],
   ["Kirk's marker south of Cottonmouth Lake", -3480, -4788, 400, "Go at night for Mr. Mangrove. Rough area."]]},
  "sq0-2":{ch:1, pts:[
   ["Sisters of the Sea: the Oceanarium", 9, -1758, 100, "Meet Rosebud in the car park just south of the Vice City Oceanarium (Catalan Key). At night."],
-  ["Dodo, Rise!: Emerald Springs", -3997, 2124, 400, "As Lucia: Emerald Springs, Kelly County. Rough area."]]}
+  ["Dodo, Rise!: Emerald Springs", -3997, 2124, 400, "As Lucia: Emerald Springs, Kelly County. Rough area."]]},
+ "sq2-2":{ch:2, pts:[
+  ["Deer and boar: round Port Gellhorn", -6570, 3785, 800, "Decks 1 and 8: whitetail deer, wild boar, black bear. Rough area."],
+  ["Swamp animals: Buckskin Swamp", -4066, 857, 900, "Decks 3, 10 and 12: cane toad, nutria, muskrat, ducks, caiman. Rough area."],
+  ["Pelican Valley", -3710, -3155, 900, "Decks 3 and 5: monitor lizard, northern black coyote, black fox. Rough area."],
+  ["Lake Leonida (west side)", -1975, 4732, 600, "Deck 7: albino raccoon after about 7:30 p.m. Rough area."],
+  ["Unique coyote: north-west of Belville", -1336, 2873, 600, "Snapmatic coyote, farmland and riverbank, Leonard County. Rough area."],
+  ["Unique white fox: Emerald Springs", -4122, 2234, 500, "Snapmatic white fox, ponds between the highway and the amusement park. Rough area."],
+  ["Bobcat Key: box turtle and bobcat", -6484, -1528, 500, "Deck 9: box turtle round the water; the black bobcat needs the Mediator. Rough area."]]},
+ "sq0-0":{ch:1, pts:[
+  ["Frank's Waffles, Tequesta", -891, -1070, 400, "At night, the man in the blue shirt in a booth by the toilets. Rough area."],
+  ["Sewage treatment plant, Gloriana Key", 617, -1629, 300, "Park on the south-west side by the shore. Rough area."]]}
 };
