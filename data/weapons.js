@@ -731,7 +731,7 @@ const VDB = [
 const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"],["coupe","Coupes"],["sedan","Saloons"],["suv","SUVs"],["offroad","Off-road"],["pickup","Pickups"],["van","Vans"],["classic","Classics"],["bike","Bikes"],["boat","Boats"],["air","Planes and helicopters"],["service","Service and work"]];
 /* Keeping, selling and modding each vehicle: id: [register cost (0 = not published), what Moses pays, tracker (n none, s standard, a advanced),
    mod-shop specialist (VSPEC in shops.js), areas guides often see it in, flags], all from Rock Paper Shotgun's class guides (5 Dec 2026); register costs without the p flag are confirmed by a second guide (SPACE4GAMES or howtovideogame WAiNK scans, gta6resell) or were never single-source.
-   Flags: s = stats from one guide, x = guides differ on its stats (the card shows the ones most agree on), p = price from one guide (25 lifted 7 Dec 2026: GTA Boss manufacturer pages agree)
+   Flags: s = stats from one guide, x = guides differ on its stats (the card shows the ones most agree on), p = price from one guide (25 lifted 7 Dec 2026: GTA Boss manufacturer pages agree; 6 more lifted 9 Dec: GTABase's story-mode price agrees)
    (otherwise GTA Master's list agrees), k = some of these are keyless (Key Cloner, Chapter 3), u = Ultimate Edition route (Wyman's jobs). */
 /* Fixed spots where guides found a car that has no find of its own (5 Dec 2026; techwiser and gtabay unless marked). Shown as "Guides found one ...". */
 const VSPOT = {
@@ -903,8 +903,8 @@ const VINFO = {
  d128:[4650,1430,"n","Off-road","Thrillbilly Mud Club",""],
  d129:[32150,7150,"s","","Thrillbilly Mud Club and Hamlet","s"],
  d130:[8150,2420,"n","Off-road","Thrillbilly Mud Club and Mount Kalaga",""],
- d131:[5000,650,"n","","Thrillbilly Mud Club","p"],
- d132:[21250,2700,"n","","Grassrivers and Thrillbilly Mud Club","p"],
+ d131:[5000,650,"n","","Thrillbilly Mud Club",""],
+ d132:[21250,2700,"n","","Grassrivers and Thrillbilly Mud Club",""],
  d133:[9000,2965,"n","Off-road","Sunbelt Highway, Waning Sands, Key Lento and Balsero",""],
  d134:[8250,2475,"n","Off-road","Gellhorn International Raceway, Key Lento, Millport and Hamlet",""],
  d135:[13500,4015,"s","Off-road","Belville and Capri","k"],
@@ -924,20 +924,20 @@ const VINFO = {
  d149:[5750,1705,"n","Off-road","Port Gellhorn, Grassrivers, Watson Bay, Balsero and Hamlet",""],
  d150:[7400,950,"n","","Vice-Dale County, Vice Beach and Balsero","p"],
  d151:[8000,2365,"n","","Leonard County, Goose Key and Tequesta",""],
- d152:[4250,550,"n","","Leonida Keys, Key Lento and Kelly County","p"],
- d153:[10750,1400,"s","","Gellhorn International Raceway, Grassrivers and Lummox County","p"],
+ d152:[4250,550,"n","","Leonida Keys, Key Lento and Kelly County",""],
+ d153:[10750,1400,"s","","Gellhorn International Raceway, Grassrivers and Lummox County",""],
  d154:[2500,770,"n","","Belville",""],
  d155:[7250,2145,"n","","Vice-Dale County, Balsero and Vice City (one guide)",""],
  d156:[6400,800,"n","","Vice City International Airport, Goose Key and Southside (one guide)",""],
  d157:[6500,1980,"n","","Ambrosia, Watson Bay and Vice City (one guide)",""],
  d158:[6750,2035,"n","","Port Vice City, Ambrosia and Mariana County",""],
  d159:[14000,4235,"s","","Waning Sands, Goose Key and Dalton Island (one guide)","s"],
- d160:[30900,7050,"n","","Gellhorn International Raceway (one guide)","p"],
+ d160:[30900,7050,"n","","Gellhorn International Raceway (one guide)",""],
  d161:[9900,2970,"n","","Southside and Balsero",""],
  d162:[5400,1595,"n","","Lummox County, Port Gellhorn and Vice City International Airport",""],
  d163:[10650,3190,"n","","Capri, Key Lento and Balsero",""],
  d164:[12500,3740,"n","Chopper","Ambrosia, Lummox County and Watson Bay (one guide)",""],
- d165:[300,250,"n","","Waning Sands, Capri and Ocean Beach (one guide)","p"],
+ d165:[300,250,"n","","Waning Sands, Capri and Ocean Beach (one guide)",""],
  d166:[900,250,"n","","Thrillbilly Mud Club","s"],
  d167:[7000,2090,"n","Chopper","Ambrosia","s"],
  d168:[8750,2640,"n","Sports bike","Gellhorn International Raceway",""],

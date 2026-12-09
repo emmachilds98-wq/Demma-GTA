@@ -44,7 +44,7 @@ const COL = [
  ["v13","v","Royal Ruby Emerus","Open garage at the Vespucci Island mansion on Neptune Circle. No tracker. About $29,900 to register.",1,0],
  ["v14","v","Purple Drank Emerus","Open container at Chatfield Storage & Logistics, Waxman Island. No key needed. About $29,900 to register (one guide).",3,0],
  ["v15","v","Anarchist Dominator","Top deck of the Dynamics Fitness car park, by day.",1,0],
- ["v16","v","Class Act Comet","Villa on the south side of Starfish Island, parked by the garage. Unlocked. About $34,250 to register (one guide).",1,0],
+ ["v16","v","Class Act Comet","Villa on the south side of Starfish Island, parked by the garage (two guides). One guide found it unlocked; another says it needs the Key Cloner (Chapter 3). About $34,250 to register (two guides).",1,0],
  ["v17","v","Randy's Wish List supercars","Most need the Key Cloner and have advanced trackers: keep moving after stealing.",3,0],
  ["v18","v","Yago's car","Reward from Brother To Brother.",3,0],
  ["v19","v","'55 Vapid Stanier (pre-order)","Outside the Ocean View Hotel, Vice Beach (Exploration task in the map index). Getting in unlocks the Shore Court Garage near Ocean Beach, with a weapon locker and a drop-off for goods to fence (Rockstar; one guide names Bonita Court instead).",3,0],
