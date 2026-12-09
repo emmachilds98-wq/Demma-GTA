@@ -40,3 +40,18 @@
 - 9 Dec: TIPS 'Key Lento: Chapter 1 hub' (RetroBroker + MetaForge); Family Savings clash logged.
 - 9 Dec: Port Gellhorn hub extended with Starlet Motel rent, free motel things, free locker, banking, Checking Out (RetroBroker Ch 2 survival guide).
 - 9 Dec: TIPS 'Vice City: Chapter 3 hub'; 2 safe codes added (Keyline 9946, Marshal's 4688), Dalton 02605 note.
+- 9 Dec: TIPS 'Selling stolen goods (fences)' (MetaForge).
+
+## Research and depth thread: handover (9 Dec 2026)
+**Done and live:** register prices for all vehicles (`VINFO`, with `vRegNote` for unregisterable ones); one-source takeovers (Focus, flying camera, Lucia's kicks, stash tips); `CLOTHES` catalogue (1,011 rows, 23 brands, Game8 racks + GTA Town for who; Your look > Clothes items); attachment-cost tips; vehicle spawn spots for most rows; melee: groups "Fighting combos" in `data/info.js` (two-source with MetaForge, Mobalytics, Duuro, space4games); `TATTOOS` in `data/looks.js` (594 rows, Game8; who filled for 139 from RankedBoost, flag 0 = price matched).
+**Sources used:** Game8, GTA Town, GTABase (via sweep files in /mnt/project-files/sweep/), Mobalytics, space4games, MetaForge, Duuro, RankedBoost, KeenGamer, Timesaver, MeowDB (facts only), gta6bible, Dexerto.
+**Blocked or unusable:** IGN (blocked to the reader), indy100 (loads empty), Fandom/ViMap/GTA Wiki (policy), YouTube (cloud can't reach it; videos need the pictures lane on Emma's PC), GTA Town store pages (only 24 pieces per brand).
+**Open conflicts (CONFLICTS.md and row notes):** German suplex from behind (MetaForge, Mobalytics) vs front (Duuro); throw ends with R2 / RT again vs releasing it; sprint vs run for dropkick; mods shared or separate between Jason and Lucia; meteorite total 328 vs 335.
+**Still one-source:** v38 gold cars, s14 bunny pyjamas, v48 Ghosts Exposed wagon, Lucia against bike riders, Focus Trail Colorblind Mode, Lift slam, Hip throw, kicks list, the slap.
+**Next steps, in order:**
+1. Tattoo `who`: 455 of 594 rows still blank. Parse MeowDB (`meowdb.com/gta6/tattoos`, readable through Firecrawl) and GTA Town; match on name, finish, price; set flag 0 on a price match. Merge `tools/video-stills/clothes-seen.json` rows with slot "Tattoo" (from the pictures lane). Mementos names may be spoilers: keep behind the spoiler opt-in when the UI lists them.
+2. Vehicle spawns: 52 `VINFO` rows still lack "often seen around" (field 4). Use GTABase vehicle pages by slug, not blind guesses (large inline output).
+3. Clothes: fill the partial brands (Mid, This / That, Stock 305, souvenir shops, Callus, Podium) from clothes-seen.json; mark `CLOTHES_PARTIAL` smaller as each completes.
+4. Shops and businesses depth, then new finds; per-gun attachment lists (only the Girardi ES9 is confirmed); unread leads: Complex best secrets, SVG creepiest finds.
+5. Combat: a video-backed check of the counter and throw clashes when a PC session can watch YouTube.
+**How to ship:** `node tools/check_accuracy.js` and `node tools/smoke.js`, one commit, then `git fetch; git merge origin/main; git push origin HEAD:main` in a retry loop (main moves often). Regress only for UI changes.
