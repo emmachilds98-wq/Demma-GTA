@@ -58,7 +58,7 @@ Next, in order:
 2. Chapter 4 (Heavy Lifting, Party Hard, Photo/Shoot, Watch It, Too Much Baggage, Cash Injections, Child's Play, Headliners, VCIA Takedown, plus choice notes done; the rest still open): 25 missions, per-mission pages at outputlag.com/guides/gta-6-<slug>-mission/ (index outputlag.com/guides/gta-6-chapter-4-walkthrough/); only Ocean Beach to Party Hard were read. Chapter 5: all 8 given a short note from outputlag.com/guides/gta-6-chapter-5-walkthrough/; per-mission pages (outputlag.com/guides/gta-6-<slug>-mission/) can deepen them.
 3. District guides only where a source adds something (Chapter 1 home area, then Vice City).
 Method: scrape 4 to 6 pages per batch, add `need` text with a small script (insert before `parts:`; names must match WALKM keys, e.g. "Brother To Brother (Yago 4)"), run check_accuracy and smoke, merge origin/main, push. Pictures stay on Emma's PC.
-- **Quest "Show on map" (Emma, 9 Dec, not started):** quest cards with things to find (first: Missing Persons of Port Gellhorn, three bodies plus the warehouse to return to) get numbered step pins and a button that opens the map filtered to that quest, numbered in order, with a tick-off each. Exact where known, dashed areas otherwise, spoiler-safe, chapter-labelled; then other multi-location quests and side jobs. Opus UI lane. Map lane notes: `docs/lanes/map.md` (handover 9 Dec).
+- **Quest "Show on map" (Emma, 9 Dec, FIRST VERSION LIVE for Missing Persons):** data is `QPINS` at the end of `data/missions.js` (key = WALK id or WALKM name; pts `[label,x,y,r,note]`); the walkthrough card shows a numbered tick list plus "Show N places on the map" (`qBlock`, `qDraw`, `qSheet` in `index.html`; ticks in `st.qtick`). To roll out: add entries to `QPINS` for other multi-location quests (exact where known, rough areas otherwise); WALKM-name keys need `qBlock` wired in `walkHtml` (already is, via the same id). Original ask: quest cards with things to find (first: Missing Persons of Port Gellhorn, three bodies plus the warehouse to return to) get numbered step pins and a button that opens the map filtered to that quest, numbered in order, with a tick-off each. Exact where known, dashed areas otherwise, spoiler-safe, chapter-labelled; then other multi-location quests and side jobs. Opus UI lane. Map lane notes: `docs/lanes/map.md` (handover 9 Dec).
 
 ## 5. Known gaps and open conflicts (no source settles them yet)
 - Some special-car register costs and sell values (one-guide); the **Moses +10%** basis (open, needs a third source).
@@ -75,6 +75,6 @@ Method: scrape 4 to 6 pages per batch, add `need` text with a small script (inse
 App lane: `index.html`, `sw.js`, `tools/*.js`, workflows. Data lane: all `data/*.js` rows and the docs logs (`SWEEP-SEEN`, `CONFLICTS`, `PIN-CHECKS`, `GAPS`). Pictures lane: `tools/video-stills/`, `op/y*.json`, `data/stills.js`, `COVERAGE`, `PICTURE-QUEUE`. Frame-transfer branches (`claude/frames-*`) hold capture data only: never merge. A change in another lane's files goes in your Log line as a request.
 
 ## Research lane next steps (9 Dec)
-- Tattoo who for ~220 blank rows; 4 blank clothes pieces; 22 blank car spawn spots.
-- IGN pages not yet compared: book swaps, meditations, drones, illegal operations.
+- Tattoo who: 7 rows left on purpose (both characters); 1 clothes piece (Eris Unitard & Runners); car spawn spots: 13 left (specials and police-only), Fan-E and Boomazoom fixed spots.
+- IGN pages: all compared (9 Dec).
 - Partial clothes brands, shops depth, new finds; see docs/lanes/content.md handover.

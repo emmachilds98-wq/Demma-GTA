@@ -502,6 +502,7 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 
 .walk h4{margin:12px 0 4px;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.walk h4 .bds{display:inline-flex;gap:6px;margin:0}.walk ol{margin:4px 0 6px;padding-left:22px}.walk li{margin:4px 0}
 .wkm{margin:6px 0}.wkm>summary{cursor:pointer;color:var(--accent,#0a7);padding:4px 0}
+.qn{width:30px;height:30px;border-radius:50%;background:#ff2e88;color:#fff;font:700 15px/26px system-ui,sans-serif;text-align:center;border:3px solid #fff;box-shadow:0 0 0 2px #1c1b2b,0 2px 8px rgba(0,0,0,.5)}.qn.d{background:#1fa36a}.qpl{margin:8px 0;padding:8px;border:1.5px solid var(--sea);border-radius:10px}.qpl ol{margin:6px 0 0;padding:0;list-style:none}.qpl li{display:flex;align-items:center;gap:8px;min-height:34px}.qpl .qt{min-width:32px;min-height:32px;border-radius:50%;border:2px solid var(--sea);background:none;font:700 14px system-ui,sans-serif;color:inherit}.qpl .qt.d{background:#1fa36a;border-color:#1fa36a;color:#fff}.qpl .qg{flex:1;text-align:left;background:none;border:0;color:inherit;font:inherit;min-height:32px}.qpl .qg small{display:block;opacity:.7}
 .wpt{border-left:3px solid var(--line);padding-left:10px;margin:8px 0}.wmap{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;min-height:32px;padding:0 9px 0 6px;margin:0 2px;border-radius:14px;border:1.5px solid var(--sea);background:none;color:var(--sea);font:700 12px Archivo,sans-serif;cursor:pointer}.wmap svg{width:14px;height:14px;fill:currentColor}.wun{border-left:3px solid var(--sun);padding-left:8px}.wsrc summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;padding:6px 0}
 .gds{margin:6px 0 2px;font-size:14px;color:var(--muted)}.gds .lnk{font-weight:700}.gds i{font-style:normal}
 #pinSheet .ps.nohero>small{display:block;padding-right:44px}#pinSheet .psb.big~.gal:has(>.gth:only-child){display:none}.ab{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;text-decoration:none;cursor:pointer}.ab.pri{background:var(--coral);border-color:var(--coral);color:#fff}
@@ -1693,7 +1694,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <div class="areas2" id="areasNow"></div>
     <div class="row pnrow"><button class="btn ghost" id="pnGo" type="button">Playing now: big text, screen stays on</button></div>
     <div id="waitBox"></div>
-    <div id="newBox"></div>
+    <!-- 9 Dec 2026 (Emma: "take out the new since area on now page"): newBox removed; renderNew does nothing without it -->
     <!-- HOME-PLAN C4 (REVIEW-3 batch 4, 6 Dec 2026): one "Before the chapter ends" block: when it ends, the in-order list, then the 3 most urgent finds -->
     <section class="endblk" id="endBlk">
     <div id="endStrip"></div>
@@ -2496,9 +2497,12 @@ const wLoc = a => { if (!a || !a.length) return ""; if (typeof a[0] === "number"
   const r = String(a[0]), k = GPL.findIndex(p => p[0] === r); return k >= 0 ? `data-mplc="${k}"` : /^[a-z]+\d+$/.test(r) ? `data-mpin="${r}"` : ""; }; /* ids are checked by check_accuracy.js; mapAll isn't ready while the first cards render */
 const wMapB = (a, lab) => { const d = wLoc(a); return d ? ` <button type="button" class="wmap" ${d} data-wn="${nEsc(String(lab || "").replace(/<[^>]*>/g, "").slice(0, 60))}" aria-label="Show this spot on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg>Map</button>` : ""; };
 const wStep = x => Array.isArray(x) ? `${x[0]}${wMapB(Array.isArray(x[1]) ? x[1] : x.slice(1), x[0])}` : x;
+const qDone = id => ((st.qtick || {})[id]) || [];
+const qBlock = id => { const Q = typeof QPINS !== "undefined" && QPINS[id]; if (!Q) return ""; const dn = qDone(id);
+  return `<div class="qpl" data-qbox="${id}"><button type="button" class="ab pri" data-qshow="${id}">Show ${Q.pts.length} places on the map</button><ol>${Q.pts.map((p, i) => `<li><button type="button" class="qt${dn.includes(i) ? " d" : ""}" data-qtick="${id}:${i}" aria-label="Tick off: ${nEsc(p[0])}">${dn.includes(i) ? "✓" : i + 1}</button><span class="qg">${p[0]}<small>${p[3] ? "Rough area" : "Exact spot"}</small></span></li>`).join("")}</ol></div>`; };
 const walkHtml = id => { const w = (typeof WALK !== "undefined" && WALK[id]) || (typeof WALKM !== "undefined" && WALKM[id]); if (!w) return "";
   const row = (lab, t) => t ? `<p><span class="lab">${lab}</span> ${t}</p>` : "";
-  return `<div class="walk">${row("How to start:", w.start && w.start + (w.startAt ? wMapB(Array.isArray(w.startAt) ? w.startAt : [w.startAt], "Start" + (typeof WALKM !== "undefined" && WALKM[id] ? ": " + id : "")) : ""))}${row("When:", w.when)}${row("Bring:", w.need)}${(w.parts || []).map((p, n) => `<div class="wpt">${p[0] ? `<h4>${w.parts.length > 1 ? `<span class="no">${n + 1}</span>` : ""}${p[0]} <span class="bds">${chB(p[1])}${p[2] && p[2] !== w.who ? wc(p[2]) : ""}</span></h4>` : ""}<ol>${(p[3] || []).map(x => `<li>${wStep(x)}</li>`).join("")}</ol>${p[4] ? `<p><span class="lab gt">You get:</span> ${p[4]}</p>` : ""}</div>`).join("")}`
+  return `<div class="walk">${row("How to start:", w.start && w.start + (w.startAt ? wMapB(Array.isArray(w.startAt) ? w.startAt : [w.startAt], "Start" + (typeof WALKM !== "undefined" && WALKM[id] ? ": " + id : "")) : ""))}${row("When:", w.when)}${row("Bring:", w.need)}${qBlock(id)}${(w.parts || []).map((p, n) => `<div class="wpt">${p[0] ? `<h4>${w.parts.length > 1 ? `<span class="no">${n + 1}</span>` : ""}${p[0]} <span class="bds">${chB(p[1])}${p[2] && p[2] !== w.who ? wc(p[2]) : ""}</span></h4>` : ""}<ol>${(p[3] || []).map(x => `<li>${wStep(x)}</li>`).join("")}</ol>${p[4] ? `<p><span class="lab gt">You get:</span> ${p[4]}</p>` : ""}</div>`).join("")}`
     + `${w.choice && w.choice.length ? `<div class="cal t"><b>Your choice</b>${w.choice.map(c => `<p><b>${c[0]}:</b> ${c[1]}</p>`).join("")}</div>` : ""}${row("If it goes wrong:", w.fail)}${row("Finished when:", w.done)}${w.reward ? `<p><span class="lab gt">Reward:</span> ${w.reward}</p>` : ""}`
     + `${w.next && w.next.length ? `<div class="cal t"><b>Leads to</b><div class="jls">${w.next.map(x => jl(x, "t")).join("")}</div></div>` : ""}${w.u ? `<p class="note wun"><b>Not confirmed:</b> ${w.u}</p>` : ""}${w.src ? `<details class="wsrc"><summary>Sources</summary><p class="note">${w.src}</p></details>` : ""}</div>`; };
 const sideCard = (s, k, i) => { const id = "sq" + k + "-" + i; const fl = s[2] || "", W = typeof WALK !== "undefined" && WALK[id]; const bds = `${chB(sqCh(id))}${wc((W && W.who) || SIDE_WHO[id] || "")}<span class="bd g">Side quest</span>${fl.includes("f") ? '<span class="bd y lo">Trophy</span>' : ""}${fl.includes("x") ? goneB(sqCh(id)) : ""}${fl.includes("u") ? '<span class="bd y">Ultimate</span>' : ""}${waitBd(waitOf(id))}`; const lk = missionLinks(id); const wt = waitCal(waitOf(id)); const wk = wkStrip(WKS[id], k, id, 1) + ""; return `<div class="it ms${isOpen(id) ? " open" : ""}" data-mid="${id}">${head(id, '<span class="no sd"></span>' + s[0], bds, 1)}<div class="bdy">${W ? (W.start ? "" : `<p>${s[1] || ""}</p>`) + walkHtml(id) : s[1] ? `<p><span class="hs">How to start:</span> ${s[1]}</p>` : ""}${lk}${wt}${wk}${acts(id, s[0].replace(/<[^>]+>/g, ""), 0, [], 1)}</div></div>`; };
@@ -3470,6 +3474,14 @@ const mapHi = (id, pts) => { mapHiX(); if (!LM || !pts.length) return; hiId = id
   pts.slice(0, 400).forEach(p => L.marker(p.ll, {icon:L.divIcon({className:"", html:`<div class="mhi${many ? " sm" : ""}${pts.length > 60 ? " xs" : ""}" style="--c:${p.c || "#ff2e88"}"><i></i><s></s>${!many && p.n ? `<b>${nEsc(String(p.n).replace(/<[^>]*>/g, ""))}</b>` : ""}</div>`, iconSize:many ? (pts.length > 60 ? [22, 22] : [30, 30]) : [50, 50]}), zIndexOffset:3000, keyboard:false, title:String(p.n || "").replace(/<[^>]*>/g, "")}).on("click", () => p.go && p.go()).addTo(LHi));
   if (!many) { const nm = String(pts[0].n || "").replace(/<[^>]*>/g, "").replace(/ \(rough spot.*$/, ""); $("#lmap").classList.add("hion"); $("#hiBarT").textContent = "Showing: " + nm; $("#hiBar").hidden = false; }
   if (id.startsWith("p:")) { const g = document.querySelector(`#mapSvg .pin[data-pin="${id.slice(2)}"]`); if (g) g.classList.add("hi"); } };
+const qDraw = (id, fit) => { const Q = QPINS[id]; if (!Q || !LM) return; mapHiX(); hiId = "q:" + id; LHi = L.layerGroup().addTo(LM); const dn = qDone(id), ll = [];
+  Q.pts.forEach((p, i) => { const g = g2ll(p[1], p[2]); ll.push(g); if (p[3]) L.circle(g, {radius:p[3] / 16, weight:1.5, dashArray:"5 5", color:"#ff2e88", fillOpacity:.1, interactive:false}).addTo(LHi);
+    L.marker(g, {icon:L.divIcon({className:"", html:`<div class="qn${dn.includes(i) ? " d" : ""}">${dn.includes(i) ? "✓" : i + 1}</div>`, iconSize:[30, 30]}), zIndexOffset:3000, keyboard:false, title:p[0]}).on("click", () => qGo(id, i)).addTo(LHi); });
+  $("#lmap").classList.add("hion"); $("#hiBarT").textContent = "Quest places: " + dn.length + " of " + Q.pts.length + " ticked"; $("#hiBar").hidden = false;
+  if (fit && ll.length) LM.fitBounds(L.latLngBounds(ll), {padding:[50, 50], maxZoom:4}); qSheet(id); };
+const qSheet = (id, cur) => { const Q = QPINS[id], dn = qDone(id); $("#mapFS").hidden = true; const sh = $("#pinSheet");
+  sh.innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small>Quest places · Ch ${Q.ch}</small><div class="qpl" style="border:0;padding:0"><ol>${Q.pts.map((p, i) => `<li><button type="button" class="qt${dn.includes(i) ? " d" : ""}" data-qtick="${id}:${i}" aria-label="Tick off: ${nEsc(p[0])}">${dn.includes(i) ? "✓" : i + 1}</button><button type="button" class="qg" data-qgo="${id}:${i}">${p[0]}<small>${p[3] ? "Rough area, within about " + p[3] + " m" : "Exact spot"}</small></button></li>`).join("")}</ol></div>${cur != null ? `<p class="note">${Q.pts[cur][4]}</p>` : ""}</div>`; sh.hidden = false; };
+const qGo = (id, i) => { const p = QPINS[id].pts[i]; if (LM) LM.setView(g2ll(p[1], p[2]), Math.max(LM.getZoom(), p[3] > 300 ? 2.5 : p[3] ? 3.2 : 4)); qSheet(id, i); };
 const openMy = id => { hiOther("m:" + id); const p = myPins().find(x => x.id === id); if (!p) return;
   $("#pinSheet").innerHTML = `<div class="ps"><button class="psx" data-pclose aria-label="Close">×</button><small style="color:#e07800">My pin · ${myNear(p.ll)}</small><h3>${nEsc(p.n)}</h3><div class="myname"><input id="myName" maxlength="40" value="${nEsc(p.n)}" aria-label="Name this pin"><button class="btn" data-mysave="${id}" type="button">Rename</button></div>${noteBox(id)}<div class="acts"><button class="ab pri" data-wpset="${p.ll.join(",")}">Set waypoint</button><button class="ab" data-near="my:${id}">What's near here</button><button class="ab" data-note="${id}">${noteOf(id) ? "Edit note" : "Add note"}</button><button class="ab" data-mydel="${id}">Delete pin</button></div><p class="note">Your own pin. It's kept on this phone and in your backup code (More → Backup). Long-press the map and use Save as my pin to add more.</p></div>`;
   $("#mapFS").hidden = true; $("#pinSheet").hidden = false; };
@@ -3902,7 +3914,7 @@ const m2Draw = n => { const box = $("#more2"); if (!box) return; const cur = M2T
   $("#m2s").innerHTML = M2T.filter(x => x[0] !== "ue" || !st.noUE).map(x => `<button type="button" role="tab" data-m2="${x[0]}" aria-selected="${x[0] === cur}" class="${x[0] === cur ? "on" : ""}">${x[1]}${n[x[0]] ? ` <small>${n[x[0]]}</small>` : ""}</button>`).join(""); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-m2]"); if (!b) return; st.nowTab = b.dataset.m2; save(); $("#more2").dataset.t = st.nowTab; document.querySelectorAll("#m2s button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); });
 const capList = (cards, key, n = 6) => cards.length <= n + 2 || NOWX.has(key) ? cards.join("") : cards.slice(0, n).join("") + `<div class="capm" hidden>${cards.slice(n).join("")}</div><button class="capb" type="button" data-capk="${key}">Show all ${cards.length}</button>`;
-document.addEventListener("click", e => { const b = e.target.closest(".capb"); if (!b) return; NOWX.add(b.dataset.capk); const m = b.previousElementSibling; if (m) m.hidden = false; b.remove(); });
+document.addEventListener("click", e => { const b = e.target.closest(".capb"); if (!b) return; NOWX.add(b.dataset.capk); const m = b.previousElementSibling; if (m) { if (!m.innerHTML && SQLAZY.has(b.dataset.capk)) { m.innerHTML = SQLAZY.get(b.dataset.capk)(); sync(); } m.hidden = false; } b.remove(); });
 const tracker = () => {
   $("#rel").value = st.rel; $("#sav").value = st.sav; $("#pj").value = st.pj; $("#pl").value = st.pl;
   const sav = Math.max(0, +st.sav || 0);
@@ -4099,8 +4111,9 @@ const PAGEIX = [
 const pageHits = q => { const t = q.replace(/\s+(page|list|tab)$/, ""); return PAGEIX.filter(x => x[3].test(t)); };
 /* text a search scores on: the card without its buttons rows (Map, Photos, Video, Right / Not right), so "photos" or "map" don't match every card */
 const SCHROME = ".acts,.gds,.fbw,.ci,.jls";
+const SQTX = new Map(), SQLAZY = new Map();
 const scText = el => { if (!el.querySelector(SCHROME)) return el.textContent.toLowerCase(); const c = el.cloneNode(true); c.querySelectorAll(SCHROME).forEach(n => n.remove()); return c.textContent.toLowerCase(); };
-const search = q => {
+const search = (q, warm) => {
   q = q.trim().toLowerCase();
   /* intent words (HANDOFF §4 lane 1 item 4): "where do I buy a grill", "where is Pearl House", "how do I get the Shark Knife" search for the thing itself */
   const q0 = q, qi = q.replace(/^(where (do|can) (i|you) (buy|get|find|go for)|where (to|can i) (buy|get|find)|where('?s| is| are)|how (do i|to|can i) (get|find|unlock|buy|make|earn)|i need( to find)?|find( me)?|buy)\s+((an?|the|some|my)\s+)?/, "").replace(/\?+$/, "").trim(); if (qi.length >= 2 && qi !== q) q = qi;
@@ -4136,14 +4149,20 @@ const search = q => {
     if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
     if (txt.includes(q)) return 4; if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
+  /* 9 Dec 2026 (Emma: search lagged a second or two): each card's search text is parsed once and kept (SQTX, keyed by its HTML, so a ticked or changed card is parsed again);
+     only the hits are turned back into cards, and only the first few of a long group: the rest are built when you tap Show all */
+  const mk = ([, , x, ci]) => { box.innerHTML = x.h; const el = box.children[ci]; el.classList.add("open"); el.classList.remove("next"); relAdd(el, x.id);
+      if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
+      return el.outerHTML; };
   pool.forEach(([name, list], gi) => {
     const hits = [];
-    list.forEach((x, k) => { box.innerHTML = x.h; [...box.children].forEach(el => { const s = score(x, scText(el)); if (s < 0 || !okS(x.ch, x.id)) return;
-      el.classList.add("open"); el.classList.remove("next"); relAdd(el, x.id);
-      if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
-      hits.push([s, k, el.outerHTML]); }); });
-    if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); out.push([Math.min(...hits.map(h => h[0])), gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + capList(hits.map(h => h[2]), "sq" + gi + ":" + q, 5)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
+    list.forEach((x, k) => { let T = SQTX.get(x.h); if (!T) { box.innerHTML = x.h; T = [...box.children].map(scText); if (SQTX.size > 30000) SQTX.clear(); SQTX.set(x.h, T); }
+      T.forEach((txt, ci) => { const s = score(x, txt); if (s < 0 || !okS(x.ch, x.id)) return; hits.push([s, k, x, ci]); }); });
+    if (hits.length) { hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const key = "sq" + gi + ":" + q, all = hits.length <= 7 || NOWX.has(key), top = all ? hits : hits.slice(0, 5);
+      if (!all) SQLAZY.set(key, () => hits.slice(5).map(mk).join(""));
+      out.push([hits[0][0], gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + top.map(mk).join("") + (all ? "" : `<div class="capm" hidden></div><button class="capb" type="button" data-capk="${key}">Show all ${hits.length}</button>`)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
   });
+  if (warm) return;
   out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const placeQ = SQSYN.some(x => x[0].test(q)) || /^(atms?|cash ?machines?|cash points?)$/.test(q) || PSYN.some(x => x[0] === q.replace(/s$/, "")); /* a place word ("atm", "hospital", "gun shop") puts the places first */ if (extra) out.splice(placeQ ? 0 : out.filter(o => o[0] < 2).length, 0, [9, 99, extra]); /* map spots come after groups whose names match the search at a word start */
   const res = out.map(o => o[2]);
   const pg = pageHits(q).map(x => sqCard(x[1], `<span class="bd c">Page</span>`, x[2], `<button class="jl t" data-go2="${x[0]}">Open ${x[1]}</button>`)).join("");
@@ -4280,6 +4299,12 @@ document.addEventListener("click", e => {
     setTimeout(() => { if (!LM) return; if (d.mpin) { const i = mapAll("all").find(x => x.id === d.mpin); if (i) LM.setView(g2ll(...placeOf(i).g), Math.max(LM.getZoom(), 3.5)); try { openPin(d.mpin); } catch (er) {} if (i) mapHi("p:" + i.id, [{ll:g2ll(...placeOf(i).g), n:i.n, c:(MTYPES.find(t => t[0] === i.t) || [0, 0, "#ff2e88"])[2], go:() => openPin(i.id)}]); } else if (d.mplc) { const k = +d.mplc, p = GPL[k]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(k); mapHi("g:" + k, [{ll:g2ll(p[2], p[3]), n:p[0], c:(PCM[placeCat(p)] || [0, 0, "#ff2e88"])[2], go:() => openPlace(k)}]); } else renderMap(); }, 250); return; }
   const gsp = e.target.closest("[data-gosp]"); if (gsp) { const w = gsp.dataset.gosp; cat = "wdb"; dbSort = "sp"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "wdb")); renderCollect(); go("collect", true); setTimeout(() => { const el = w ? $(`.it.wvc[data-wv="${w}"]`) : [...$$(".view.on .gh")].pop(); if (el) { el.scrollIntoView({block:"start"}); window.scrollBy(0, -70); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60); return; }
   const lsl = e.target.closest("[data-lksal]"); if (lsl) { lkV.sal = +lsl.dataset.lksal; lkV.show = 48; if (!["h", "c", "k", "mag", "b", "m", "n"].includes(st.lkCat)) st.lkCat = "h"; save(); if ($("#pinSheet")) $("#pinSheet").hidden = true; go("looks", true); return; }
+  const qb = e.target.closest("[data-qshow],[data-qtick],[data-qgo]"); if (qb) { const d = qb.dataset;
+    if (d.qshow) { go("map", true); setTimeout(() => qDraw(d.qshow, 1), 300); return; }
+    if (d.qtick) { const [id, n] = [d.qtick.slice(0, d.qtick.lastIndexOf(":")), +d.qtick.slice(d.qtick.lastIndexOf(":") + 1)]; st.qtick = st.qtick || {}; const a = (st.qtick[id] || []).filter(x => x !== n); if (a.length === qDone(id).length) a.push(n); st.qtick[id] = a; save();
+      document.querySelectorAll(`[data-qtick="${id}:${n}"]`).forEach(b => { const on = a.includes(n); b.classList.toggle("d", on); b.textContent = on ? "✓" : n + 1; });
+      if (hiId === "q:" + id) { const c = $("#pinSheet").querySelector(".note"); qDraw(id, 0); } return; }
+    if (d.qgo) { const k = d.qgo.lastIndexOf(":"); qGo(d.qgo.slice(0, k), +d.qgo.slice(k + 1)); return; } }
   const wpb = e.target.closest("[data-wpt]"); if (wpb) { const [x, y, r] = wpb.dataset.wpt.split(",").map(Number), nm = wpb.dataset.wn || "Walkthrough spot"; go("map", true);
     setTimeout(() => { if (!LM) return; const ll = g2ll(x, y); $("#pinSheet").hidden = true; LM.setView(ll, Math.max(LM.getZoom(), r > 300 ? 2.5 : r ? 3.2 : 4)); mapHi("w:" + x + "," + y, [{ll, n:nm + (r ? ` (rough spot, within about ${r} m)` : ""), c:"#ff2e88"}]); if (r && LHi) L.circle(ll, {radius:r / 16, weight:1.5, dashArray:"5 5", color:"#ff2e88", fillOpacity:.1, interactive:false}).addTo(LHi); }, 250); return; }
   const lyb = e.target.closest("[data-mly],[data-mlyp],[data-lytick],[data-lyreset],[data-lyall]"); if (lyb) { const d = lyb.dataset;
@@ -4481,7 +4506,10 @@ if (st.wNeed) welcome();
 let qFrom = "#now";
 $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = navHash().startsWith("#q=");
   if (v.length >= 2) { if (!onQ) qFrom = navHash(); navTo("q=" + encodeURIComponent(v), onQ); } else if (onQ) navTo(qFrom, true);
-  search(e.target.value); if (v.length >= 2) scrollTo(0, 0); /* REVIEW-3: new results start at the top, not at the old page's scroll */ });
+  clearTimeout(sqT); const val = e.target.value; sqT = setTimeout(() => { search(val); if (v.length >= 2) scrollTo(0, 0); $("#q").dispatchEvent(new Event("sqdone")); }, v.length >= 2 ? 140 : 0); /* REVIEW-3: new results start at the top; 9 Dec 2026: waits 140 ms after the last key so fast typing doesn't run a search per letter */ });
+let sqT = 0;
+/* fill the search text cache ahead of the first search: when the box gets focus, and once the app has been idle a few seconds after opening */
+{ let warmed = 0; const warm = () => { if (warmed) return; warmed = 1; try { search("qqzzxwarm", true); } catch (e) {} }; $("#q").addEventListener("focus", warm, {once:true}); addEventListener("load", () => setTimeout(() => (window.requestIdleCallback || setTimeout)(warm), 4000)); }
 /* Emma 8 Dec 2026: "a small x button in the search bar for clearing the search" */
 /* UX review 9 Dec 2026: long pages get a small Back to the top button once you're well down them */
 { let tt = 0; const tSync = () => { tt = 0; $("#toTop").hidden = scrollY < 1400 || document.body.dataset.view === "map"; }; addEventListener("scroll", () => { if (!tt) tt = requestAnimationFrame(tSync); }, {passive:true}); addEventListener("hashchange", () => setTimeout(tSync, 50)); $("#toTop").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"})); }
@@ -5003,7 +5031,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("#playNow").hidd
 document.addEventListener("input", e => { if (e.target.id === "lkQ") { lkV.q = e.target.value; lkV.show = 48; renderLooks(); } });
 document.addEventListener("change", e => { const t = e.target; if (t.id === "lkSal") { lkV.sal = +t.value; lkV.show = 48; renderLooks(); } else if (t.id === "lkSort") { lkV.sort = t.value; renderLooks(); } else if (t.matches && t.matches("input[data-id^=mj],input[data-id^=ml]") && t.closest("#sub-looks")) setTimeout(renderLooks, 0); });
 /* the guide's search also finds looks */
-$("#q").addEventListener("input", e => { const q = e.target.value.trim().toLowerCase(); if (q.length < 2) return; const hits = LOOKS.filter(l => l.n.toLowerCase().includes(q)).slice(0, 24); if (!hits.length) return; $("#resH").textContent = "Results"; const emp = $("#resList .empty"); if (emp) emp.remove(); $("#resList").insertAdjacentHTML("beforeend", `<div class="grp">Looks</div><div class="lkgrid">${hits.map(lkCard).join("")}</div>`); });
+$("#q").addEventListener("sqdone", e => { const q = e.target.value.trim().toLowerCase(); if (q.length < 2) return; const hits = LOOKS.filter(l => l.n.toLowerCase().includes(q)).slice(0, 24); if (!hits.length) return; $("#resH").textContent = "Results"; const emp = $("#resList .empty"); if (emp) emp.remove(); $("#resList").insertAdjacentHTML("beforeend", `<div class="grp">Looks</div><div class="lkgrid">${hits.map(lkCard).join("")}</div>`); });
 if (document.body.dataset.view === "more" && st.sub === "looks") renderLooks(); /* otherwise setSub("looks") draws it when first opened (REVIEW-2 #7) */
 
 

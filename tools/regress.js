@@ -249,7 +249,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "secrets"; }); await wait(500); t(await p.evaluate(() => document.querySelectorAll("#sub-secrets .it").length > 5), "Secrets list drawn when opened");
     await p.evaluate(() => { location.hash = "backup"; }); await wait(400); t(await p.evaluate(() => !!document.querySelector("#offGo") && /offline|can't keep/i.test(document.querySelector("#offN").textContent)), "Offline section shows its status"); }
   // New since your last visit (REVIEW-2 #4): a baseline exists after the first run, so nothing floods in
-  t(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("leonida-guide-seen") || "null"); return o && o.i.length > 1000 && !document.querySelector("#newBox .nwbox"); }), "New since: baseline kept and no flood of new things");
+  t(await p.evaluate(() => !document.querySelector("#newBox, .nwbox")), "New since area removed from Now (Emma, 9 Dec 2026)");
   // Looking for, Right / Not right, Playing now (REVIEW-2 #1-#3): display-only, never change ticks
   { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW(); const n0 = tickN(await state());
     const id = await p.evaluate(() => { const c = [...document.querySelectorAll("#v-now .it")].find(x => x.querySelector("[data-want]")); if (!c) return ""; c.classList.add("open"); c.querySelector("[data-want]").click(); return c.dataset.mid; });

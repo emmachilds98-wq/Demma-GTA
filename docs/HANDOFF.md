@@ -70,6 +70,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, "continue now with all work"): 9 blank vans/bikes got "often seen around" (GTABase) and 6 fixed spots (Game8); tattoo who +89 and clothes who +3 from GTA Town parlour/store pages (prices matched). IGN diff was already finished. check_accuracy/smoke not run locally (no Playwright on this PC; the deploy workflow runs them).
 ### 9 Dec 2026: pictures wrap-up (Emma at 94% usage)
 16 salon stills, 42 tattoo who values read from the menu label, handover written in lanes/images.md and ROADMAP.
 ### 9 Dec 2026: picture batch 66 (pictures lane)
@@ -80,6 +81,9 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: faster search (app lane)
+- Also removed the "New since" area from Now (Emma: "take out the new since area on now page"); regress check now asserts it is gone.
+- Emma: search lagged a second or two (phone and PC). Cause: every key rebuilt and parsed every card in the app. Now: card search text cached (`SQTX`, keyed by card HTML), only hits become cards, long groups build the rest on Show all (`SQLAZY`), 140 ms wait after the last key, cache warmed on focus / idle. Measured at 4x slowed CPU: 2.2 s to about 0.3 s. Looks results now hang off a `sqdone` event.
 ### 9 Dec 2026: Both on the Your look switch; Now areas swipe row (app lane)
 - Emma: "add a both option to the your look jason and lucia top buttons" and "make the areas cards on the now page scrollable left to right". Switch is Jason / Both / Lucia (`st.lkWho="B"`; Makeup, Nails, Beards keep their character without changing the saved choice); hair groups Jason then Lucia, clothes Jason only / Lucia only / Both / Not checked, piercings and grills stacked per person, My items both. Hair lead no longer mentions salon trips. Now: Areas row snaps, fades at the right edge and says "N areas · swipe →" until the end.
 ### 9 Dec 2026: Clothes, one who control (app lane)
