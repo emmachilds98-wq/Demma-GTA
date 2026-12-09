@@ -68,6 +68,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: Controls lead with buttons; pin-sheet fix (app lane)
+Emma: "give clear controller instructions then with written description in short". Each control card opens with a tinted button box (TIPS flag k in data/info.js, 55 written by hand; otherwise the first button phrase in the text for the four control sections; k:"" hides it), then the name and a muted short description. Pin sheet on a small phone: after scrolling the map up, pinInView checks again 350 ms later (and once 600 ms after any sheet opens), which fixes the long-flaky regress check. Checks: accuracy and smoke 0, regress 420 267/267.
+
 ### 9 Dec 2026: Controls page tidy (app lane)
 Emma: "Clean up the controls area too and improve its design and readability". The 44 Controls groups now sit under 8 coloured sections (TSEC in index.html, matched by group name; Moving and camera, Fighting and guns, Driving and travel, Stealth and Focus, Police and trouble, Life hobbies and people, Story and getting about, Good to know) with a sticky Jump to row and a clearer intro. Checks: accuracy and smoke 0, regress 420 266/267 (old flaky pin-sheet check).
 
