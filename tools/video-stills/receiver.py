@@ -37,4 +37,4 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type", "text/html"); self.cors(); self.end_headers()
         self.wfile.write(b"<!doctype html><title>saved</title><p>saved %d bytes</p>" % n)
         print("saved", dest, n, flush=True)
-http.server.ThreadingHTTPServer(("127.0.0.1", 8777), H).serve_forever()
+http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("PORT", 8777))), H).serve_forever()
