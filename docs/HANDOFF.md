@@ -88,6 +88,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: two photos for pieces both can wear (app lane)
+- Emma: a piece both can wear gets a photo of each wearing it, random cover, Both pill; applies to every Your look area. Agreed with the pictures lane: both stills `addTo` the same item id; `STILLS.who` (from build_stills.py) maps still key to J or L. `lkPair`/`lkCv` pick the cover (fixed per piece), pill says Both; every clothes, jewellery and tattoo card now shows the pill on photos too. Handles .webp keys. Top switch filters; the pill says who can wear it.
 ### 9 Dec 2026: picture cards for piercings and grills; tapped pin stands out (app lane)
 - Emma: "give all your look areas large picture cards" and "when clicking a pin via the map ... make it stick out". Piercings and grills (and their My items rows) are now `exCard` picture cards with drawn art until pictures arrive (`EXART`). Tapping any map pin or dot now gets the linked-pin treatment (`tapHi`, via Leaflet init hooks; clusters, waypoint and story marker skipped; tap empty map to clear). regress: dropped v16 from the one-source style check (research gave it a second source).
 ### 9 Dec 2026: Both mixes Jason and Lucia; tattoo who (app lane)
