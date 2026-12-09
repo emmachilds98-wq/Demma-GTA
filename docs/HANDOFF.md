@@ -70,6 +70,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, batch 10, "continue all"): Mediator foregrips from gun-shop footage in the builder; three RareThief tips (reservoir drain, alien door code, bulletproof cars); armour prices confirmed.
 - 9 Dec (PC research thread, batch 9, "keep all work running and continue the improvements"): 24 more clothes pieces confirmed (GTA 6 Fits); two secrets gained steps (RareThief); the five one-guide van spots found no second source.
 - 9 Dec (PC research thread, batch 8, "continue"): 10 special guns now two guides; 1010 murals card gets a missable window and a tip; sweep of viced.gg businesses found nothing new; per-gun attachment lists still have no source.
 - 9 Dec (PC research thread, batch 7, "continue"): one-source clothes rows 136 → 52 (GTA 6 Fits stock lists); filmed shop menus (viced.gg) fixed 10 prices and added 14 pieces; 6 car prices and the Class Act Comet now two guides.
