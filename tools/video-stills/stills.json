@@ -2400,6 +2400,13 @@
    "title": "GTA 6 Clothing Store Locations: All Clothes, Shoes & Prices",
    "licence_checked": "2026-12-09",
    "licence": "youtube"
+  },
+  "S1DJ8vz9poU": {
+   "creator": "LoveDOEKOE",
+   "channel": "https://www.youtube.com/watch?v=S1DJ8vz9poU",
+   "title": "GTA 6 – Dr Froogal Thrift Store | All Clothes For Lucia & Jason",
+   "licence_checked": "2026-12-09",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -21763,6 +21770,60 @@
    "video": "zKjyPqk8v4w",
    "t": 2005,
    "caption": "Hinterland T-Shirt in Distressed Amber, Hamlet Thrift shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-vapid-dominator-tank",
+   "video": "S1DJ8vz9poU",
+   "t": 54,
+   "caption": "Vapid Dominator Tank in Stained Gray Heather Melange, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-fitted-tank",
+   "video": "S1DJ8vz9poU",
+   "t": 99,
+   "caption": "Fitted Tank in Faded Black, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-donk-and-palms-graphic-tank",
+   "video": "S1DJ8vz9poU",
+   "t": 120,
+   "caption": "Donk and Palms Graphic Tank in Dark Teal, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-crew-neck-tank",
+   "video": "S1DJ8vz9poU",
+   "t": 159,
+   "caption": "Crew Neck Tank in Apricot, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-the-chamber-high-tops",
+   "video": "S1DJ8vz9poU",
+   "t": 186,
+   "caption": "The Chamber High Tops in Black, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-western-motorcycle-co-top",
+   "video": "S1DJ8vz9poU",
+   "t": 234,
+   "caption": "Western Motorcycle Co. Top in Black, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-stained-slim-fit-jeans",
+   "video": "S1DJ8vz9poU",
+   "t": 255,
+   "caption": "Stained Slim Fit Jeans in Light Faded Indigo, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-chepalle-slogan-t-shirt",
+   "video": "S1DJ8vz9poU",
+   "t": 288,
+   "caption": "Chepalle Slogan T-Shirt in White Heather Melange, Dr Froogal shop menu"
+  },
+  {
+   "item": "xci-dr-froogal-del-perro-skateboards-t-shirt",
+   "video": "S1DJ8vz9poU",
+   "t": 294,
+   "caption": "Del Perro Skateboards T-Shirt in White, Dr Froogal shop menu"
   }
  ]
 }
