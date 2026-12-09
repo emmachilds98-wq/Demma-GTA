@@ -11,8 +11,8 @@ Emma (9 Dec): "make sure our long term update plan with gaps and things like thi
 ## Lanes: now, next, gaps
 
 ### UI (app lane)
-- **Now/done**: side menu from the logo (config `SNAV_CFG`), Guns menu group (Gun colours link), per-step map links in walkthroughs, one pin per mission.
-- **Next**: split Controls and mechanics into separate pages; tidy Your look; clothing "Buy at" links; merge the two "Guns" search groups; map filter walk and "Near: map centre" chip; one page per thing.
+- **Now/done (9 Dec)**: Controls holds buttons only (each control leads with a button box); new How it works page for mechanics; Clothes and Jewellery as picture cards in Your look with "Buy at" shop links (Clothes shops tab removed); tabs reordered; side menu splits Controls and How it works topics per area; sticky Jump to rows on long pages; Who's who by chapter; map pins with own symbols, fewer small clusters, chosen pin dims the rest with a Show all pins bar.
+- **Next**: merge the two "Guns" search groups; map filter walk and "Near: map centre" chip; one page per thing; tattoos as picture cards like clothes; small-card option remembered per tab.
 - **Gap**: remaining outbound links are the credits list, the Google image search on photo actions and the style-shop links in `looks.js`; remove each as our own version covers it.
 
 ### Depth and guides (content lane, this thread)
