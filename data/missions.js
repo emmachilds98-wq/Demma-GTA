@@ -928,3 +928,15 @@ Object.assign(WALKM, {
  "Unfinished Business":{ch:5, who:"B", start:"No marker and no rush.",
   parts:[["",5,"B",["Read Giorgio's message after the meeting, check your phone for the payment and follow the map to the penthouse waypoint.", "Finish anything you still want to do, have $150,000 ready (one guide) and make a manual save."],""]], src:"finalboss.io, gamertagmythras"}
 });
+
+/* QPINS (map lane, 9 Dec 2026): ordered places a quest sends you to; the quest card's "Show on the map" button numbers them on the map with a tick-off each.
+   Key = WALK id or WALKM name. pts: [label, x, y, r (0 = exact spot, else rough area in metres), short note]. Plain data. */
+const QPINS = {
+ "sq2-0":{ch:2, pts:[
+  ["The locked warehouse (trophy room)", -6445, 3277, 80, "Long ivy-covered warehouse across the road from Moses' garage (Watkins Auto Parts). Rough area."],
+  ["Body 1: the sunken car", -7000, 3450, 300, "In the swamp west of the strip, towards Wild Hog Point. Rough area."],
+  ["Body 2: the car boot", -6695, 3713, 100, "The junkyard beside the Pay 'n' Spray off Gellhorn Avenue. Rough area."],
+  ["Body 3: the trailer", -6799, 3947, 100, "The trailer park under the water tower on the northern edge of Port Gellhorn. Rough area."],
+  ["Back to the trophy room", -6445, 3277, 80, "The final meeting is back at the warehouse. Same place as 1."],
+  ["The abandoned mine (alone ending)", -2882, 6906, 500, "Lummox County foothills near Kalaga Reservoir and Dawson Dam. Rough area."]]}
+};
