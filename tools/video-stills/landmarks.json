@@ -1,0 +1,442 @@
+{
+ "yt-uzmdMLyvjhE-0006": {
+  "item": "r55",
+  "landmark": "Highway junction with a low apartment block, Key Lento",
+  "minimap": "route line on minimap, no street names readable"
+ },
+ "yt-uzmdMLyvjhE-0096": {
+  "item": "r55",
+  "landmark": "The Cheeky Mutineer (waterfront bar)",
+  "minimap": ""
+ },
+ "yt-uzmdMLyvjhE-0126": {
+  "item": "r55",
+  "landmark": "The Cheeky Mutineer",
+  "minimap": ""
+ },
+ "yt-uzmdMLyvjhE-0486": {
+  "item": "r55",
+  "landmark": "Two-storey white house with a red pickup in the drive",
+  "minimap": ""
+ },
+ "yt-u5RjCqBXB3M-0186": {
+  "item": "r71",
+  "landmark": "Single-storey house with an anime-wrapped car on the lawn",
+  "minimap": ""
+ },
+ "yt-6eqWu2stsFg-0006": {
+  "item": "r72",
+  "landmark": "Open water west of the islands, airship overhead",
+  "minimap": ""
+ },
+ "yt-6eqWu2stsFg-0042": {
+  "item": "r72",
+  "landmark": "Open sea beside two small islands",
+  "minimap": "no street names, sea only"
+ },
+ "yt-1jeNrH8kBD8-0006": {
+  "item": "r116",
+  "landmark": "Residential street with a fire hydrant, Key Lento",
+  "minimap": ""
+ },
+ "yt-1jeNrH8kBD8-0016": {
+  "item": "r116",
+  "landmark": "Yellow house and white house side by side",
+  "minimap": ""
+ },
+ "yt-1jeNrH8kBD8-0026": {
+  "item": "r116",
+  "landmark": "Yellow house with a marlin plaque and white porch rail",
+  "minimap": ""
+ },
+ "yt-1jeNrH8kBD8-0061": {
+  "item": "r116",
+  "landmark": "Green door with a sun ornament and two benches",
+  "minimap": ""
+ },
+ "yt-5m4k2XeQ3AI-0030": {
+  "item": "r8",
+  "landmark": "White house with a pickup in the drive at night",
+  "minimap": ""
+ },
+ "yt-5m4k2XeQ3AI-0126": {
+  "item": "r8",
+  "landmark": "Driveway with a police car, porch lights",
+  "minimap": ""
+ },
+ "yt-5m4k2XeQ3AI-0222": {
+  "item": "r8",
+  "landmark": "Capri area, South Kelly County",
+  "minimap": "Capri Sound, Belpoint, Hamlet Island labels"
+ },
+ "yt-AqJlQ17me60-0018": {
+  "item": "r65",
+  "landmark": "Stacked shipping containers around a yellow bulldozer",
+  "minimap": ""
+ },
+ "yt-AqJlQ17me60-0174": {
+  "item": "r65",
+  "landmark": "Weathered wooden shack with a screen door",
+  "minimap": ""
+ },
+ "yt-AqJlQ17me60-0246": {
+  "item": "r65",
+  "landmark": "Yellow bulldozer by the chain-link fence",
+  "minimap": ""
+ },
+ "yt-IgTvOvjgCSE-0006": {
+  "item": "r77",
+  "landmark": "Fenced dirt lot with a blue container, red muscle car",
+  "minimap": ""
+ },
+ "yt-IgTvOvjgCSE-0030": {
+  "item": "r77",
+  "landmark": "Dirt lot with a long motel strip and a cable-stayed bridge behind",
+  "minimap": ""
+ },
+ "yt-IgTvOvjgCSE-0090": {
+  "item": "r77",
+  "landmark": "Long low motel strip, cable-stayed bridge in the distance",
+  "minimap": ""
+ },
+ "yt-IgTvOvjgCSE-0126": {
+  "item": "r77",
+  "landmark": "Dirt lot, power lines, concessions building ahead",
+  "minimap": ""
+ },
+ "yt-PH1tBwa6S1g-0006": {
+  "item": "c10",
+  "landmark": "Mariana County island strip",
+  "minimap": "Mariana County"
+ },
+ "yt-PH1tBwa6S1g-0126": {
+  "item": "c10",
+  "landmark": "Mariana County keys, runway island",
+  "minimap": "Mariana County"
+ },
+ "yt-PH1tBwa6S1g-0156": {
+  "item": "c10",
+  "landmark": "Rocky shoreline, Mariana County",
+  "minimap": ""
+ },
+ "yt-PH1tBwa6S1g-0186": {
+  "item": "c10",
+  "landmark": "Garden behind a wooden fence",
+  "minimap": ""
+ },
+ "yt-PH1tBwa6S1g-0306": {
+  "item": "c10",
+  "landmark": "Mariana County mainland",
+  "minimap": "Mariana County"
+ },
+ "yt-PH1tBwa6S1g-0516": {
+  "item": "c10",
+  "landmark": "Suburban lawn with pink flamingos",
+  "minimap": ""
+ },
+ "yt-x4-fcfWyNm8-0176": {
+  "item": "c14",
+  "landmark": "Key Lento, Mariana County",
+  "minimap": "Condado de Mariana label"
+ },
+ "yt-x4-fcfWyNm8-0186": {
+  "item": "c14",
+  "landmark": "Key Lento street grid",
+  "minimap": ""
+ },
+ "yt-x4-fcfWyNm8-0196": {
+  "item": "c14",
+  "landmark": "Crab Fest bar, Key Lento",
+  "minimap": ""
+ },
+ "yt-x4-fcfWyNm8-0216": {
+  "item": "c14",
+  "landmark": "Cabinet inside the Crab Fest bar",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0016": {
+  "item": "c19",
+  "landmark": "Halloween-decorated front yard with a book box",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0056": {
+  "item": "c19",
+  "landmark": "Key Lento / Vice City street grid",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0066": {
+  "item": "c19",
+  "landmark": "Corner with a blue book box and a golf cart",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0086": {
+  "item": "c19",
+  "landmark": "Mariana County",
+  "minimap": "Mariana County"
+ },
+ "yt-FXhhoOqhiD0-0096": {
+  "item": "c19",
+  "landmark": "Turtle-shaped book box on the roadside",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0126": {
+  "item": "c19",
+  "landmark": "South Vice-Dale County",
+  "minimap": "South Vice-Dale County"
+ },
+ "yt-FXhhoOqhiD0-0146": {
+  "item": "c19",
+  "landmark": "Yellow-roofed book box by a red-brick house",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0156": {
+  "item": "c19",
+  "landmark": "Vespucci Island",
+  "minimap": "Sutton Island label"
+ },
+ "yt-FXhhoOqhiD0-0186": {
+  "item": "c19",
+  "landmark": "Lighthouse-style book box at a crossing, red sports car",
+  "minimap": ""
+ },
+ "yt-FXhhoOqhiD0-0196": {
+  "item": "c19",
+  "landmark": "Housing estate by a pond",
+  "minimap": "Harvey Cir"
+ },
+ "yt-FXhhoOqhiD0-0226": {
+  "item": "c19",
+  "landmark": "Waning Sands / Ambrosia",
+  "minimap": "North Kelly County, Lake Leonida, Waning Sands"
+ },
+ "yt-FXhhoOqhiD0-0236": {
+  "item": "c19",
+  "landmark": "Roadside box on a quiet road",
+  "minimap": ""
+ },
+ "yt-Oz66vwL_47g-0042": {
+  "item": "c20",
+  "landmark": "Grassrivers, North Mariana County",
+  "minimap": "North Mariana County, Grassrivers"
+ },
+ "yt-Oz66vwL_47g-0048": {
+  "item": "c20",
+  "landmark": "Peewees billboard beside a highway",
+  "minimap": ""
+ },
+ "yt-Oz66vwL_47g-0054": {
+  "item": "c21",
+  "landmark": "US-10 junction, Lummox County",
+  "minimap": "US-10"
+ },
+ "yt-Oz66vwL_47g-0066": {
+  "item": "c21",
+  "landmark": "Peewees billboard beside the highway",
+  "minimap": ""
+ },
+ "yt-Oz66vwL_47g-0084": {
+  "item": "c22",
+  "landmark": "Peewees billboard in a field",
+  "minimap": ""
+ },
+ "yt-Oz66vwL_47g-0096": {
+  "item": "c22",
+  "landmark": "Billboard above the trees",
+  "minimap": ""
+ },
+ "yt-V1iRYcmGm2c-0016": {
+  "item": "g37",
+  "landmark": "Key Lento, Leonida Keys",
+  "minimap": "Key Lento"
+ },
+ "yt-V1iRYcmGm2c-0026": {
+  "item": "g37",
+  "landmark": "Between the highway and the waterfront, Key Lento",
+  "minimap": "Nifty Threads Islandwear icon"
+ },
+ "yt-V1iRYcmGm2c-0036": {
+  "item": "g37",
+  "landmark": "Badger R&D Tower base",
+  "minimap": ""
+ },
+ "yt-V1iRYcmGm2c-0066": {
+  "item": "g37",
+  "landmark": "Tower balcony over Key Lento",
+  "minimap": ""
+ },
+ "yt-XZTse0IJGnc-0042": {
+  "item": "g41",
+  "landmark": "Shooting camp by the railway",
+  "minimap": ""
+ },
+ "yt-XZTse0IJGnc-0090": {
+  "item": "g41",
+  "landmark": "Creek crossing at the camp",
+  "minimap": ""
+ },
+ "yt-XZTse0IJGnc-0222": {
+  "item": "g41",
+  "landmark": "Lummox County, east of the lake",
+  "minimap": "Lummox County"
+ },
+ "yt-fld8W1fMk94-0038": {
+  "item": "g43",
+  "landmark": "Tequesta, Vice City",
+  "minimap": "downtown Vice City streets"
+ },
+ "yt-fld8W1fMk94-0046": {
+  "item": "g43",
+  "landmark": "Tequesta block near the highway interchange",
+  "minimap": ""
+ },
+ "yt-fld8W1fMk94-0054": {
+  "item": "g43",
+  "landmark": "Garage shutter with toilet rolls on the pavement",
+  "minimap": ""
+ },
+ "yt-Lpd-x_4zDHg-0014": {
+  "item": "g46",
+  "landmark": "Saint Attaway Islands",
+  "minimap": "Okchiloha Bay, Bonanza, Feathertone Islands, East Lummox County"
+ },
+ "yt-Lpd-x_4zDHg-0026": {
+  "item": "g46",
+  "landmark": "Saint Attaway Islands",
+  "minimap": "Okchiloha Bay, Bonanza, Hyde Island, Partridge Bay, Saint Attaway Islands, Honeau River"
+ },
+ "yt-BFXRyC2cvyI-0006": {
+  "item": "g47",
+  "landmark": "Leonida State Prison area",
+  "minimap": "Leonida"
+ },
+ "yt-BFXRyC2cvyI-0010": {
+  "item": "g47",
+  "landmark": "Leonida State Prison, South Kelly County",
+  "minimap": "Emerald Springs, South Kelly County"
+ },
+ "yt-BFXRyC2cvyI-0026": {
+  "item": "g47",
+  "landmark": "Wooden barn with a tyre pile",
+  "minimap": ""
+ },
+ "yt-wIvL-U_IINQ-0006": {
+  "item": "g48",
+  "landmark": "Emerald Springs, Kelly County",
+  "minimap": "Emerald Springs"
+ },
+ "yt-wIvL-U_IINQ-0012": {
+  "item": "g48",
+  "landmark": "Emerald Springs",
+  "minimap": "Jason's Caracara 4x4"
+ },
+ "yt-wIvL-U_IINQ-0024": {
+  "item": "g48",
+  "landmark": "Selkie Hole dive-site platform",
+  "minimap": ""
+ },
+ "yt-wIvL-U_IINQ-0030": {
+  "item": "g48",
+  "landmark": "Lit staircase into the cave",
+  "minimap": ""
+ },
+ "yt-qFUo77Zip50-0006": {
+  "item": "g49",
+  "landmark": "Kalaga Reservoir",
+  "minimap": "Kalaga Reservoir"
+ },
+ "yt-qFUo77Zip50-0014": {
+  "item": "g49",
+  "landmark": "Kalaga Reservoir shore",
+  "minimap": ""
+ },
+ "yt-qFUo77Zip50-0018": {
+  "item": "g49",
+  "landmark": "Shallows by the reservoir bank",
+  "minimap": ""
+ },
+ "yt-qFUo77Zip50-0034": {
+  "item": "g49",
+  "landmark": "Reservoir shallows",
+  "minimap": ""
+ },
+ "yt-4731ufPoFs4-0006": {
+  "item": "g50",
+  "landmark": "Kalaga Reservoir, east shore",
+  "minimap": "Kalaga Reservoir"
+ },
+ "yt-4731ufPoFs4-0015": {
+  "item": "g50",
+  "landmark": "Track end by a pickup",
+  "minimap": ""
+ },
+ "yt-4731ufPoFs4-0024": {
+  "item": "g50",
+  "landmark": "Hunting platform ladder",
+  "minimap": ""
+ },
+ "yt-sS9UqwupxdI-0014": {
+  "item": "e27",
+  "landmark": "Old Goliath banyan tree park",
+  "minimap": ""
+ },
+ "yt-mLp5tyoufvg-0006": {
+  "item": "e99",
+  "landmark": "Signpost at the Permit Keys island",
+  "minimap": ""
+ },
+ "yt-mLp5tyoufvg-0046": {
+  "item": "e99",
+  "landmark": "Largest Permit Keys island beach",
+  "minimap": ""
+ },
+ "yt-mLp5tyoufvg-0086": {
+  "item": "e99",
+  "landmark": "Signpost in the mangroves",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0126": {
+  "item": "v49",
+  "landmark": "Key Lento, Dolphin Drive",
+  "minimap": "Key Lento"
+ },
+ "yt-sm3x2KG82OQ-0006": {
+  "item": "v49",
+  "landmark": "Residential street, Key Lento",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0016": {
+  "item": "v49",
+  "landmark": "Carport of the party house",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0026": {
+  "item": "v49",
+  "landmark": "Side door of the party house",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0096": {
+  "item": "v49",
+  "landmark": "Door keypad",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0116": {
+  "item": "v49",
+  "landmark": "Garage",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0136": {
+  "item": "v49",
+  "landmark": "Garage on Dolphin Drive",
+  "minimap": ""
+ },
+ "yt-sm3x2KG82OQ-0166": {
+  "item": "v49",
+  "landmark": "Waterfront parking",
+  "minimap": ""
+ },
+ "yt-b5sQEF7QKqg-0041": {
+  "item": "v33",
+  "landmark": "Impound lot, Vice City",
+  "minimap": "Search area on the map"
+ }
+}
