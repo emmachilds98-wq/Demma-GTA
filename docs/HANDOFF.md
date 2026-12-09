@@ -88,6 +88,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: our town names off by default (app lane)
+- Emma: "take off duplicate town names by default ... add another option ... county lines shown in game". Our overlay town labels are off by default; Map style > Extra town names turns them on and is remembered (`st.mapLab`). County lines NOT done: no open-licence county boundary data in the app; needs a source (research/coordinator).
 ### 9 Dec 2026: smoother map zoom (app lane)
 - Emma: zoom in/out "can lag ... pins and size should rescale properly". Each zoom used to rebuild every pin, ATM, layer and story marker and re-measure every chip row. Now a zoom runs `renderMap(true)`: pins only (last filtered list reused), only pins within 0.6 of a screen of the view (`renderMap.bb`, redrawn on a pan past it), story/ATM/layer/my pins left alone, the list under the map 300 ms later, and the chip-fade observer ignores map mutations. Long-task time per zoom about 45% of before at 4x slowed CPU.
 ### 9 Dec 2026: Hair as one list (app lane)
