@@ -64,3 +64,4 @@
 - 9 Dec: Chapter 3 notes added for 18 missions from Dealer's Choice to Ride Or Die (gtaboss.gg per-mission pages, one guide). Next: Destroy Synthetics Lab, Thrillbillies chain, Caught Slipping to Safe Word, Cartel Heist.
 - 9 Dec: Ch3 notes for Caught Slipping, Security Expert, Company Property (gtaboss.gg). Not yet: Destroy Synthetics Lab has no WALKM entry (add one, $2,000, Jason only, La Perle), By Invitation Only, Bumper to Bumper, Brother to Brother, Cartel Heist parts, then district guides.
 - 9 Dec: Ch3 Yago 2 and Yago 4 notes added. Remaining: Cartel Heist parts, district guides.
+- 9 Dec: choice consequences added to 12 missions (Ch1-4) from Game8 choices page (one guide). Ch4 mission list from outputlag.com (25 missions, per-mission pages at outputlag.com/guides/gta-6-<slug>-mission/); Ch5 not yet. gtaboss.gg stops at Ch3.
