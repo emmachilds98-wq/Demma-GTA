@@ -15,11 +15,12 @@ for f in sorted(glob.glob(os.path.join(root, "op", "*.json"))):
     if not re.fullmatch(r"[wxy]?t\d*", os.path.basename(f)[:-5]):
         continue
     for k, v in json.load(open(f, encoding="utf-8")).items():
-        if not re.fullmatch(r"[\w-]+", k) or not v.startswith("data:image/jpeg;base64,"):
+        ext = "webp" if v.startswith("data:image/webp;base64,") else "jpg"  # video stills are WebP since 9 Dec 2026
+        if not re.fullmatch(r"[\w-]+", k) or not v.startswith("data:image/%s;base64," % ("webp" if ext == "webp" else "jpeg")):
             continue
         b = base64.b64decode(v.split(",", 1)[1])
-        p = os.path.join(out, k + ".jpg")
-        keep.add(k + ".jpg")
+        p = os.path.join(out, k + "." + ext)
+        keep.add(k + "." + ext)
         if not os.path.exists(p) or open(p, "rb").read() != b:
             open(p, "wb").write(b); n += 1
 gone = [x for x in os.listdir(out) if x not in keep]

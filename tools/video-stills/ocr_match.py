@@ -112,7 +112,7 @@ for p, (f, vid, t) in sorted(paths.items(), key=lambda kv: (kv[1][1], kv[1][2]))
         if s > scored.get(item, (0,))[0]:
             scored[item] = (s, name, n)
     best = sorted(scored.items(), key=lambda kv: (-kv[1][0], -len(kv[1][2])))[:2]
-    rec = {"video": vid, "t": t, "size": os.path.getsize(f) - (10 ** 7 if banner else 0)}
+    rec = {"video": vid, "t": t, "who": who.get(vid, ""), "size": os.path.getsize(f) - (10 ** 7 if banner else 0)}
     if shopmenu and ("clothes" in kinds or "jewel" in kinds or "tattoo" in kinds):
         nm = lines[i + 1].strip()
         k = (brand or (lines[0] if lines else ""), norm(nm))

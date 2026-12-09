@@ -37,6 +37,9 @@ for r in rows:
         m = meta[r["video"]]
         d["videos"][r["video"]] = {"creator": m["author"], "channel": m["url"], "title": m["title"],
                                    "licence_checked": datetime.date.today().isoformat(), "licence": m.get("licence", "youtube")}
-    d["stills"].append({"item": r["item"], "video": r["video"], "t": r["t"], "caption": caption(r)}); n += 1
+    row = {"item": r["item"], "video": r["video"], "t": r["t"], "caption": caption(r)}
+    if r.get("who") in ("J", "L"):
+        row["who"] = r["who"]  # whose menu/character the video shows (single-character videos only)
+    d["stills"].append(row); n += 1
 json.dump(d, open(P, "w", encoding="utf8"), indent=1, ensure_ascii=False)
 print("added", n)
