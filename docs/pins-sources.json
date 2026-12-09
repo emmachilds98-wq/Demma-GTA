@@ -2242,5 +2242,119 @@
   "how": "twosrc",
   "err_m": 32,
   "date": "2026-12-09"
+ },
+ "e9": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 10 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "e41": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 10 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "e29": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 11 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-09"
+ },
+ "e55": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (leonard frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 7 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r65": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (leonard frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 40 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 40,
+  "date": "2026-12-09"
+ },
+ "e105": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (mariana frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 8 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "e109": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 15 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 15,
+  "date": "2026-12-09"
+ },
+ "e111": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 11 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-09"
+ },
+ "e113": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 14 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 14,
+  "date": "2026-12-09"
+ },
+ "e114": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 14 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 14,
+  "date": "2026-12-09"
+ },
+ "r34": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 6 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r37": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 11 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-09"
+ },
+ "r88": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 9 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r90": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 4 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r100": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 8 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r109": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (leonard frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 18 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 18,
+  "date": "2026-12-09"
+ },
+ "r115": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 12 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 12,
+  "date": "2026-12-09"
+ },
+ "v39": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-vehicle pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 9 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "v40": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-vehicle pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 16 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 16,
+  "date": "2026-12-09"
  }
 }
