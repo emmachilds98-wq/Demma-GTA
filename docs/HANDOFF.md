@@ -69,6 +69,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: Tattoo catalogue as cards (app lane)
+The Tattoos tab shows the TATTOOS catalogue (data/looks.js) as cards like clothes (ttCard): search, parlour picker, body part chips (Arms, Legs, Torso, Back, Head and neck), kind chips, Want and Got, "Get it at" links (parlour pin, or the map's tattoo search for "Any parlour"). Pictures attach by exId("tt", [parlour, name]); check_accuracy now accepts xtt- ids (one per name at a parlour). Memento designs (names can give away story moments) show only with spoilers on (st.spo). Tattoos also appear in My items. Stale branches checked: the old lane branches predate main's history reset and their work is on main; frames branches are "not for merge". Checks: accuracy and smoke 0, regress 420 267/267.
+
 ### 9 Dec 2026: My items replaces Salon trips (app lane)
 Emma: "take salon trips off your look too" and "have an owned items area ... a wanted items tab within that". Your look tab "mine" (My items) with Owned and Wanted (st.lkMine) across hair, clothes, jewellery, grills and piercings for the picked character; clothes and jewellery cards gained Want next to Got (lkBtns); Now's list links to My items. lkPlanHtml stays unused. Search splits Controls and How it works results. Checks: accuracy and smoke 0, regress 420 267/267.
 
