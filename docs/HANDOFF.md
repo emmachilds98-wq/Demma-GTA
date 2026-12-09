@@ -68,6 +68,11 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: picture batch 62, salon leftovers, and OCR auto-matching (pictures lane)
+- 40 salon stills from 4 standard-licence videos (credited). New tools/video-stills/ocr.ps1, ocr_match.py, register_ocr.py: menu frames are matched by on-screen name, no contact sheets (VIDEO-STILLS.md "Efficiency").
+- landmarks.json cut to 20 placeable entries (readable sign, street or map name by the marker, "placeable": true); r8, r77, r55, r72, r65 rechecked: r77 and r65 show nothing placeable.
+- Seen in menus but not in LOOKS_RAW: Top Tie, Silver Lines, Blonde Ash, Mid Fade Mohawk, Zig Zag Faux Hawk, Dark Chestnut Brown (facial hair).
+- Still no still: Jc 2, Jh 7, Jb 9, Jk 24, Lh 10, Lk 16, Lm 22, Ln 13 (103). Next free ccgta64 (clothes), then 63 and 65 (batches/batch65-plan.json saved).
 ### 9 Dec 2026: picture batch 61, encounters, finds, unique weapons (pictures lane)
 - 124 stills from 24 standard-licence videos (credited, Emma approved): encounters r55 Alan's wife (4), r71 VR gamer (3), r72 shark and cocaine boat (4), r116 Bert (4), r8 crooked cops (3), r65 prepper bunker (4), r77 ATV rally (4); finds c10 Cocaine Flamingos (6, Mariana County only), c14 arcade (4), c19 book swaps (12, all seven), c20/c21/c22 Peewees billboards (2/3/6), c34 fish (3); guns g37, g41, g43, g46, g47, g48, g49, g50 (map, entrance and weapon card or prompt each); secrets e27 carved tree (4), e99 signpost (3); cars v49 Spiderweb Coquette (8), v33 '74 Vamos (3, captioned as shown: tow yard and the impound-search map, spot still unconfirmed).
 - New: tools/video-stills/landmarks.json (88 location frames: item, landmark text seen, minimap names where readable) for the pins thread.
