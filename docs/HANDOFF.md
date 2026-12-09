@@ -70,6 +70,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 9 Dec (PC research thread, batch 8, "continue"): 10 special guns now two guides; 1010 murals card gets a missable window and a tip; sweep of viced.gg businesses found nothing new; per-gun attachment lists still have no source.
 - 9 Dec (PC research thread, batch 7, "continue"): one-source clothes rows 136 → 52 (GTA 6 Fits stock lists); filmed shop menus (viced.gg) fixed 10 prices and added 14 pieces; 6 car prices and the Class Act Comet now two guides.
 - 9 Dec (PC research thread, batch 6, "continue any paused or idle work"): second sources: 125 of the 201 new clothes pieces confirmed by Game8 (flag 0, 1 price clash logged); 4 vehicle spots now two guides (MetaForge, Game8). Skipped: combat rows (need video), business prices (none sold in story mode).
 - 9 Dec (PC research thread, "continue any paused or idle work"): clothes racks completed from GTA Town (+201 pieces; Callus, Podium Sports and a souvenir rack added; the partial-rack notice is gone), 4 more car spots, buy notes for 19 non-clothes shops. check_accuracy/smoke not run locally (no Playwright); the deploy runs them.

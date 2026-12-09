@@ -163,7 +163,7 @@ const WGET = {
 /* Calibre (ammo) for each shop gun: id: text. From libertycity's weapons list (21 Nov 2026); IGN agrees where it lists one (FRA, KZ-59, Duke 556, ES9, Duke 1922). Lane 1: show it on the gun card next to the magazine size. */
 const WCAL = {w7:".38",w2:"9mm",w1:"9mm",w3:".45",w41:"9mm",w42:"9mm",w43:"9mm",w4:".50",w44:".38",w45:".38",w6:".357",w5:".357",w12:"9mm",w10:"9mm",w13:"9mm",w47:"9mm",w11:"9mm",w8:"9mm",w48:"9mm",w9:"5.7x28mm",w28:"12 gauge",w49:"12 gauge",w29:"12 gauge",w30:"12 gauge",w31:"12 gauge",w50:"12 gauge",w51:"12 gauge",w33:"12 gauge",w52:"12 gauge",w53:"12 gauge",w32:"12 gauge",w16:"7.62x39mm",w14:"5.56x45mm",w17:"7.62x39mm",w18:"5.56x45mm",w19:"7.62x51mm",w15:"5.56x45mm",w21:"9mm",w20:"5.56x45mm",w22:"7.62x51mm",w54:"7.62x51mm",w57:".22 LR",w27:".308",w26:".308",w25:".308",w24:".338 Lapua",w23:".50 BMG",w55:"7.62x51mm",w34:"5.56x45mm",w35:"40mm grenade",w56:"40mm grenade",w36:"84mm rocket"};
 const WCLS = [["pistol","Pistols"],["revolver","Revolvers"],["smg","SMGs"],["rifle","Rifles"],["sniper","Snipers & marksman"],["shotgun","Shotguns"],["lmg","Machine guns"],["launcher","Launchers"],["knife","Melee"],["throw","Throwables and other"]];
-/* ===== Special (unique) weapon versions: [id, name, base gun (WDB id, "" = melee), how (s shop, f find, g gang operation, m mission or story, e encounter or stranger, u Ultimate Edition), where, chapter (0 = any: shops are never gated), link (item, shop or gang operation id), flags (1 = one guide only, x = missable)].
+/* ===== Special (unique) weapon versions: [id, name, base gun (WDB id, "" = melee), how (s shop, f find, g gang operation, m mission or story, e encounter or stranger, u Ultimate Edition), where, chapter (0 = any: shops are never gated), link (item, shop or gang operation id), flags (1 = one guide only, x = missable)]. 9 Dec 2026: Viced.gg's special-weapon pages agree on ten one-guide rows (flag lifted).
    Checked 4 Dec 2026 against two guides that list all 130 (alcasthq weapons list, MetaForge unique weapons), facts only, our own words; where they disagree the row says so (docs/CONFLICTS.md).
    Unique versions can't be modified (both guides) and stay yours for good. Chapters for finds follow the app's areas (Keys and Grassrivers 1, Kelly, Lummox, Leonard and Ambrosia 2, Vice City 3) unless a mission ties them later. ===== */
 const WUNQ = [
@@ -175,7 +175,7 @@ const WUNQ = [
  ["uv6","Russo's 1922","w3","m","Safe in a hidden bunker on Sharktooth Island, part of the President Russo bunkers trail.",3,"",""],
  ["uv7","Brainwasher 1922","w3","m","Reward at the end of Project Rumba, in the bunker under the Big Pine hatch.",3,"",""],
  ["uv8","Raul's 1922","w3","f","Raul's planning room upstairs in the Stockyard garage, on the table by his sunglasses.",5,"g53",""],
- ["uv9","Brian's 1922","w3","f","Back room of Brian's garage in Hamlet, once the story is over.",5,"","1"],
+ ["uv9","Brian's 1922","w3","f","Back room of Brian's garage in Hamlet, once the story is over.",5,"",""],
  ["uv10","Gil's Kalinga .50","w4","m","On the shelf of the practice safe in Safe Word, with the cash.",3,"g16",""],
  ["uv11","Convict Kalinga .50","w4","f","End of the collapsed escape tunnel under the Escaped Prisoners barn by Leonida State Prison.",2,"g47",""],
  ["uv12","Black Eagle Import Kalinga","w4","f","Office safe in the Black Eagle warehouse, Balsero; the code is on the office computer.",1,"g19",""],
@@ -190,7 +190,7 @@ const WUNQ = [
  ["uv21","EJ's K17","w1","f","By a body next to the railway in Manifest Canyon, Kelly County.",2,"",""],
  ["uv22","DWNPLY's K17","w1","m","Headliners: stay in the club after the break room.",4,"g54","x"],
  ["uv23","Stoner K17 MCD","w42","f","Nightstand of room 115, Big Day Motel, off US-35 north of Ambrosia.",2,"g21",""],
- ["uv24","Dumpster K17 MCD","w42","e","A gift from the man who lives in Vice City's dumpsters (one guide).",3,"r44","1"],
+ ["uv24","Dumpster K17 MCD","w42","e","A gift from the man who lives in Vice City's dumpsters (two guides; neither gives the exact spot).",3,"r44",""],
  ["uv25","Rogue Alpha DRX","w43","s","Quickscope, Downtown Vice City: about $4,410.",0,"n15",""],
  ["uv26","The Patriarch DRX","w43","f","On the bottom of Kalaga Reservoir (south-west side) beside a sunken car; luggage on the bank marks it.",2,"g49",""],
  ["uv27","Mahi Nipper .38","w7","s","Chuck's Tackle & Shot, Key Lento: about $1,160.",0,"n2",""],
@@ -213,7 +213,7 @@ const WUNQ = [
  ["uv44","Double Cross Vatra","w13","f","Seabed west of Bobcat Key, under floating bodies.",1,"",""],
  ["uv45","Kolts & Associates Vatra","w13","g","June Warehouse gang operation, Port Gellhorn: gun case on the workbench by the fridge.",2,"go5",""],
  ["uv46","Pocketblast DSG","w47","s","Griffin Shooting Range, Vice City: about $2,840.",0,"a6",""],
- ["uv47","Eris Fresh DSG","w47","g","Guides disagree: an Ultimate Edition extra, or the Illegal Goods Store gang operation in Southside.",3,"","1"],
+ ["uv47","Eris Fresh DSG","w47","g","Guides disagree: an Ultimate Edition extra (two guides), or the Illegal Goods Store gang operation in Southside (one guide).",3,"",""],
  ["uv48","Dazzler DW-9","w11","s","Iron & Oak, Stockyard: about $3,680.",0,"n18",""],
  ["uv49","Furry DW-9","w11","e","No Paws Clause: help the fox costume crew escape the police.",3,"r24",""],
  ["uv50","Crabshack VF5","w8","f","Boathouse at the Pelican Valley research outpost (door code 0212).",1,"g11",""],
@@ -225,7 +225,7 @@ const WUNQ = [
  ["uv56","Chromium W-10","w12","g","La Perle Trap House gang operation.",3,"go18",""],
  ["uv57","Bae-Luxe's W-10","w12","m","From the music video shoot at a Tequesta high-rise.",4,"g24",""],
  ["uv58","Roxy's W-10","w12","m","From the same music video shoot.",4,"g24",""],
- ["uv59","Tyrone's W-10","w12","m","A gift from Tyrone for helping take out a rival operation.",3,"","1"],
+ ["uv59","Tyrone's W-10","w12","m","A gift from Tyrone for helping take out a rival operation.",3,"",""],
  ["uv60","Neon Sunset Type 9","w10","s","Vice City Firearms, Salton: about $2,310.",0,"n10",""],
  ["uv61","Conspiracist Type 9","w10","f","Bunker under a hatch in a mobile home across from the Griffin Shooting Range, Balsero.",1,"g12",""],
  ["uv62","Marabunta Grande Type 9","w10","g","Weed Grow gang operation (M7), Lummox County.",2,"go10",""],
@@ -234,7 +234,7 @@ const WUNQ = [
  ["uv65","San4San Gorse 425","w49","g","Parlor Apartments gang operation, Rockridge.",3,"go21",""],
  ["uv66","Watcher Pro Moreland 850","w28","s","Tactical Outlet Guns, Belville: about $1,470.",0,"n20",""],
  ["uv67","Gutterball Moreland 850","w28","g","Kingpin Bowling, Port Gellhorn: gun case on the pool table.",2,"g1","x"],
- ["uv68","CPD Moreland 850","w28","e","Capri Cops (By Invitation Only): in the police car's boot at the crooked cops' house outside Capri. Grab it before you leave.",3,"","1"],
+ ["uv68","CPD Moreland 850","w28","e","Capri Cops (By Invitation Only): in the police car's boot at the crooked cops' house outside Capri. Grab it before you leave.",3,"",""],
  ["uv69","Nitepower AZ1200","w51","s","Black Eagle, Balsero: about $4,830.",0,"n16",""],
  ["uv70","Bruiser Super400","w52","s","Vice City Gun & Pawn, Rockridge: about $5,930.",0,"n13",""],
  ["uv71","Hostile Super400","w52","g","Mill Station Radar Base gang operation, Grassrivers (scoped).",1,"go28",""],
@@ -255,8 +255,8 @@ const WUNQ = [
  ["uv86","Cockroach Xtreme 556","w14","f","Behind the toilet rolls in a one-car garage at the Sunrise Motel, Tequesta.",1,"g43",""],
  ["uv87","GRX 556","w14","g","Leonida Carrier Warehouse gang operation, Balsero.",3,"go31",""],
  ["uv88","Cold War 556","w14","m","Dark room by the vehicle bay of the IAA site under the Big Pine hatch, on the President Russo bunkers trail.",3,"",""],
- ["uv89","Raul's CQB 556","w14","m","From the gun locker on Raul's yacht during Sunset.",5,"","1"],
- ["uv90","Raul's Heist 556","w14","m","From Raul's armoury on his yacht.",5,"","1"],
+ ["uv89","Raul's CQB 556","w14","m","From the gun locker on Raul's yacht during Sunset (one guide; another says Raul hands it over in his chase mission).",5,"",""],
+ ["uv90","Raul's Heist 556","w14","m","From Raul's armoury on his yacht.",5,"",""],
  ["uv91","Vice City Heathen","w18","s","Prestige Firearms, Ocean Beach: about $5,150.",0,"n19",""],
  ["uv92","Kingpin Heathen","w18","g","Vespucci Mansion gang operation, Vespucci Island.",3,"go35",""],
  ["uv93","Little Cuba Hind","w17","s","Martez Empeños, Little Cuba: about $3,570.",0,"n11",""],
@@ -272,7 +272,7 @@ const WUNQ = [
  ["uv103","Shack Attack W-14","w20","s","Richardson Hunting Supplies: about $2,940 (bank card; one guide says it unlocks after Gear Up).",0,"n4",""],
  ["uv104","Copperheads W-14","w20","f","Yellow SCOOP container of sporting goods at Millport harbour; needs the Cut-off Tool.",3,"g52",""],
  ["uv105","Island Poacher FF-50","w23","m","Take it from the hunter on Hyde Island before you escape.",2,"g2","x"],
- ["uv106","Internal Affairs FF-SR","w24","f","North-west edge of the helipad roof on the tallest tower on Northside Ave, Washington Beach, after a story mission.",4,"","1"],
+ ["uv106","Internal Affairs FF-SR","w24","f","North-west edge of the helipad roof on the tallest tower on Northside Ave, Washington Beach, after a story mission.",4,"",""],
  ["uv107","Fincredible Laird 350","w27","s","Guns Aplenty!, Watson Bay: about $2,000.",0,"n3",""],
  ["uv108","Hunter's Laird 350","w27","e","Drive the injured hunter to hospital (random event, can be missed).",1,"e44",""],
  ["uv109","Kingfishers Laird 350","w27","g","Manatee Motel gang operation, Grassrivers (the motel with the tiger).",1,"r15",""],
@@ -281,9 +281,9 @@ const WUNQ = [
  ["uv112","Firebreak SM-69","w26","s","Rusty Willis Jr. Hunting Supplies, Lummox County: about $3,890.",0,"n24",""],
  ["uv113","Killtelligence SM-69","w26","e","Bret gives it to you when his hunting jobs start (Jason).",2,"g5",""],
  ["uv114","Cruel Huntsman's SM-69","w26","f","Boardwalk of the wrecked hunter's cabin in the Pelican Valley swamp.",1,"g10",""],
- ["uv115","FIB SM-69","w26","f","Roof of a Vice Beach tower between two hospitals, after a story mission.",4,"","1"],
- ["uv116","IAA SMS-01","w25","f","Roof of the Aichi Condominiums, Northside Ave, Washington Beach, after a story mission.",4,"","1"],
- ["uv117","Gun Nut SMS-01","w25","f","Taken from a gun collector's house near Key Lento.",1,"","1"],
+ ["uv115","FIB SM-69","w26","f","Roof of a Vice Beach tower between two hospitals, after a story mission.",4,"",""],
+ ["uv116","IAA SMS-01","w25","f","Roof of the Aichi Condominiums, Northside Ave, Washington Beach, after a story mission.",4,"",""],
+ ["uv117","Gun Nut SMS-01","w25","f","Taken from a gun collector's beach house in south-east Key Lento, near The Wonder Whale: a case on the kitchen counter (the owner is armed).",1,"","1"],
  ["uv118","Kingfishers W-22","w57","g","Fishing Shacks gang operation, Wetman Bay (scope and suppressor fitted).",1,"g14",""],
  ["uv119","Redneck W-22","w57","f","Back of the yellow train carriage at the hidden shooting camp in Moreau.",1,"g41",""],
  ["uv120","Francisco's LMG 6","w55","m","Pick it up during the final fight of VCIA Takedown.",4,"g23","x"],
