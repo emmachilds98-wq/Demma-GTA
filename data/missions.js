@@ -952,7 +952,7 @@ const QPINS = {
   ["Urca de Cinco Torres (wreck)", -2598, -6803, 0, "Treasure spot on the wreck. East of Key Lento."],
   ["Nuestra Se\u00f1ora Lujuriosa (wreck)", -2794, -6941, 0, "Treasure spot on the wreck, south-west of the hooked islet."],
   ["Urca de Santa Sierra (wreck)", -1888, -7011, 0, "Treasure spot on the easternmost wreck."],
-  ["Nuestra Se\u00f1ora del Ocio (doubloon wreck)", -462, -5269, 0, "The Island Dreams wreck: doubloon chest, east of Key Lento past the small island off the shop.",
+  ["Nuestra Se\u00f1ora del Ocio (doubloon wreck)", -462, -5269, 0, "The Island Dreams wreck: doubloon chest, east of Key Lento past the small island off the shop."],
   ["Nuestra Se\u00f1ora de la Noche (wreck)", -2300, -6500, 400, "South-east of Key Lento's southern tip, the circle nearest Key Lento (7 finds). Rough area."],
   ["Nuestra Se\u00f1ora de la \u00c9tica Laxa (wreck)", -4900, -7350, 500, "Further south, off Abismo Key (5 finds). Rough area."],
   ["Bobcat Dive Site", -6700, -1528, 400, "West of Bobcat Key, reef only (6 finds). Rough area."]]},
