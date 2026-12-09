@@ -68,6 +68,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: clothes "Buy at" links; Who's who by chapter (app lane)
+Emma: "take clothes shops out of your look and just link to their map pin and card from each item of clothings card saying where you can buy it". The Clothes shops tab is gone from Your look (shop data stays: map, Collect Clothes & style); each clothing card shows "Buy at: brand" with up to two branch links (open the shop's map pin and card) and "+N more" (map search). Who's who lists sit under "From Chapter N" headings with a Jump to row when there are three or more; tall pictures no longer stretch a row. Checks: accuracy and smoke 0, regress 420 267/267.
+
 ### 9 Dec 2026: Clothes as cards in Your look; Jump to rows (app lane)
 Emma: "Where are all the clothes make sure they come up like hair does in the your look and make the design well and fit our style". Clothes is now the second Your look tab (LKAREA "ci", label "Clothes"): big cards like hair (ciCard), a drawing of the kind of piece in its first colour until a picture exists (CISH shapes, CICOL colour words), colour dots, type chips, brand picker, search, Got filter, small or big cards; tapping the drawing opens the brand's shops on the map. Slot names with a stray " |" are tidied at load. Side menu Your look: "Clothes: every piece" (SNAV item 5th entry sets the Your look tab). Also sticky Jump to rows on Money, Robbery, Activities and Radio (JRP), and sticky rows now sit under the real header height (--hdrH). Checks: accuracy and smoke 0, regress 420 267/267.
 
