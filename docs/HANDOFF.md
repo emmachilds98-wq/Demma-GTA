@@ -81,6 +81,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: Both mixes Jason and Lucia; tattoo who (app lane)
+- Emma: with Both, "mix up Jason and Lucia's results ... group them by store or ... low to high price". Hair: one mixed list, cheapest first (Filter sort still wins), Jason/Lucia chip on each card (`whoTag`). Clothes: order chips By store (default in Both) / Cheapest / Priciest, plus By who for one character (`ciV.ord`); unpriced pieces last. Tattoos: the switch filters by the new who column (r[4]) and each card shows the chip; Tattoos tab count is now designs, not parlours.
 ### 9 Dec 2026: faster search (app lane)
 - Also removed the "New since" area from Now (Emma: "take out the new since area on now page"); regress check now asserts it is gone.
 - Emma: search lagged a second or two (phone and PC). Cause: every key rebuilt and parsed every card in the app. Now: card search text cached (`SQTX`, keyed by card HTML), only hits become cards, long groups build the rest on Show all (`SQLAZY`), 140 ms wait after the last key, cache warmed on focus / idle. Measured at 4x slowed CPU: 2.2 s to about 0.3 s. Looks results now hang off a `sqdone` event.
