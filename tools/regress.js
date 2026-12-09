@@ -187,7 +187,7 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => /\((\d+)\)/.test(document.querySelector("#ivH").textContent) && !!document.querySelector("#ivList [data-plc] em")), "map: with only gas stations on, In this part of the map counts and lists them with distance", await p.evaluate(() => document.querySelector("#ivH").textContent));
     await mf("open"); await mf("reset"); await mf("close"); }
   { await p.evaluate(() => { location.hash = "now"; }); await wait(400); await p.evaluate(() => document.querySelector("[data-tipg]").click()); await wait(500);
-    t(await p.evaluate(() => location.hash === "#tips" && [...document.querySelectorAll("#tipList details[open] summary")].some(x => /Criminal Profile/.test(x.textContent))), "Ending tracker: What's this? opens Tips at Criminal Profile");
+    t(await p.evaluate(() => location.hash === "#how" && [...document.querySelectorAll("#hwList details[open] summary")].some(x => /Criminal Profile/.test(x.textContent))), "Ending tracker: What's this? opens How it works at Criminal Profile");
     t((await state()).ch === ch0, "What's this? leaves the chapter alone"); }
   let r = await srch(later); t(r.later > 0, `later-chapter "${later}" is labelled as later at Chapter 2`);
   await p.evaluate(() => document.querySelector('#resList [data-ss="cur"]').click()); await wait(300);
@@ -411,7 +411,7 @@ const srv = http.createServer((q, r) => {
   { await p.evaluate(() => { location.hash = "map"; }); await wait(300); await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(400);
     const sn = await p.evaluate(() => ({ open: !document.querySelector("#sideNav").hidden, areas: document.querySelectorAll("#sideNav .sng").length, items: document.querySelectorAll("#sideNav [data-sn]").length }));
     t(sn.open && sn.areas >= 8 && sn.items > 30, "logo opens the side menu: every area, each with its sections", JSON.stringify(sn));
-    const miss = await p.evaluate(() => ["now", "missions", "map", "collect", "collect/c", "collect/g", "collect/v", "collect/p", "collect/m", "collect/s", "collect/u", "collect/wdb", "collect/wb", "collect/vdb", "collect/cb", "collect/hunt", "secrets", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "radio", "wiki", "photos", "backup", "look", "more"].filter(h => !document.querySelector(`#sideNav [data-sn="${h}"]`)));
+    const miss = await p.evaluate(() => ["now", "missions", "map", "collect", "collect/c", "collect/g", "collect/v", "collect/p", "collect/m", "collect/s", "collect/u", "collect/wdb", "collect/wb", "collect/vdb", "collect/cb", "collect/hunt", "secrets", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "how", "radio", "wiki", "photos", "backup", "look", "more"].filter(h => !document.querySelector(`#sideNav [data-sn="${h}"]`)));
     t(!miss.length, "side menu: every page and Collect tab is in it", miss.join(", "));
     t(await p.evaluate(() => [...document.querySelectorAll("#sideNav .sng")].some(g => /Guns/.test(g.querySelector("summary").textContent) && !!g.querySelector('[data-sn="collect/wb"]'))), "side menu: Gun builder sits under Guns");
     const stB = JSON.stringify(await state()); await p.evaluate(() => document.querySelector('#sideNav [data-sn="codes"]').click()); await wait(400);
