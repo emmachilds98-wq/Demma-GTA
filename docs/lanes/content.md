@@ -50,7 +50,7 @@
 **Open conflicts (CONFLICTS.md and row notes):** German suplex from behind (MetaForge, Mobalytics) vs front (Duuro); throw ends with R2 / RT again vs releasing it; sprint vs run for dropkick; mods shared or separate between Jason and Lucia; meteorite total 328 vs 335.
 **Still one-source:** v38 gold cars, s14 bunny pyjamas, v48 Ghosts Exposed wagon, Lucia against bike riders, Focus Trail Colorblind Mode, Lift slam, Hip throw, kicks list, the slap.
 **Next steps, in order:**
-1. Tattoo `who`: 455 of 594 rows still blank. Parse MeowDB (`meowdb.com/gta6/tattoos`, readable through Firecrawl) and GTA Town; match on name, finish, price; set flag 0 on a price match. Merge `tools/video-stills/clothes-seen.json` rows with slot "Tattoo" (from the pictures lane). Mementos names may be spoilers: keep behind the spoiler opt-in when the UI lists them.
+1. Tattoo `who`: 231 of 594 rows still blank (RankedBoost + KeenGamer done; MeowDB is tool-blocked). Try GTA Town or viced.gg; match on name, finish, price; set flag 0 on a price match. Merge `tools/video-stills/clothes-seen.json` rows with slot "Tattoo" (from the pictures lane). Mementos names may be spoilers: keep behind the spoiler opt-in when the UI lists them.
 2. Vehicle spawns: 52 `VINFO` rows still lack "often seen around" (field 4). Use GTABase vehicle pages by slug, not blind guesses (large inline output).
 3. Clothes: fill the partial brands (Mid, This / That, Stock 305, souvenir shops, Callus, Podium) from clothes-seen.json; mark `CLOTHES_PARTIAL` smaller as each completes.
 4. Shops and businesses depth, then new finds; per-gun attachment lists (only the Girardi ES9 is confirmed); unread leads: Complex best secrets, SVG creepiest finds.

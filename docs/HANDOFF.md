@@ -76,6 +76,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: Clothes split by who can wear it (app lane)
+- Clothes now lists every piece in groups Both can wear (44), Jason only (77), Lucia only (93) and Not checked yet (797, wearer unknown in the data), current character first, with a Who chip row (`ciWho`, `ciV.who`). Lane paused after this until a specific UI ask (usage).
 ### 9 Dec 2026: card size per Your look tab (app lane)
 - Small/Big cards now remembered per tab (`st.lkSz[area]`, falls back to the old single `st.lkSm`); ROADMAP UI section updated.
 ### 9 Dec 2026: app updates itself (app lane)
