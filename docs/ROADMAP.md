@@ -43,6 +43,7 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 - **Gap**: sites that block tools (IGN, game8, MeowDB, Fandom, GTA Wiki): study only through pages Emma saves.
 
 ### Pictures (Emma's PC only; `docs/lanes/images.md`)
+- **State (9 Dec, 2)**: batch 66 live (274 stills) plus 16 salon stills and 42 tattoo who values pushed after. Queue: salon looks 103, watch close-ups, who fill (tattoos 179, clothes, 4 named pieces), clothes, tattoos, jewellery 23, piercings 17, grills 7, cars 106 (batch65-plan.json), finds and secrets 200. Backup frames in Downloads (66, 67); 1,017 of batch 66's 1,291 frames were unmatched, so plan tighter menu stretches. Full detail: top of `docs/lanes/images.md`.
 - **Order**: salon looks, then jewellery, then about 1,000 clothes, then cars (`tools/video-stills/batches/batch43-plan.json`). Leads in `docs/PICTURE-QUEUE.md`; gaps in `docs/COVERAGE.md` (313 finds/secrets/encounters, most salon looks, about 80 shops, many cars).
 - Needs the Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`; YouTube blocks cloud sessions. `/stills-batch` runs a batch.
 

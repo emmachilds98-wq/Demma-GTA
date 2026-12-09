@@ -134,9 +134,9 @@ for p, (f, vid, t) in sorted(paths.items(), key=lambda kv: (kv[1][1], kv[1][2]))
 
 kept, n = [], {}
 for r in sorted(auto, key=lambda r: -r["size"]):
-    if r["item"] in have or n.get(r["item"], 0) >= 2:
+    if r["item"] in have or n.get(r["item"], 0) >= int(os.environ.get("MAXPER", 2)):
         continue
-    if any(k["item"] == r["item"] and k["video"] == r["video"] and abs(k["t"] - r["t"]) < 6 for k in kept):
+    if int(os.environ.get("MAXPER", 2)) <= 2 and any(k["item"] == r["item"] and k["video"] == r["video"] and abs(k["t"] - r["t"]) < 6 for k in kept):
         continue
     n[r["item"]] = n.get(r["item"], 0) + 1; kept.append(r)
 done = {r["item"] for r in kept}

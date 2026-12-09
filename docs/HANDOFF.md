@@ -70,6 +70,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: pictures wrap-up (Emma at 94% usage)
+16 salon stills, 42 tattoo who values read from the menu label, handover written in lanes/images.md and ROADMAP.
 ### 9 Dec 2026: picture batch 66 (pictures lane)
 Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos (clothes: TJRH zKjyPqk8v4w, Mr Lawrence UuxCvTn_tpc, Dragonsubmann 0F46xHbG3lM; tattoos: DjNaky 305 2DB0jgtLvJc, Grand Theft Guides 6VmsusD1_CY, EPICTREASURE anvSEaXmxGY), matched by OCR: 274 stills (tattoos about 190, clothes about 80). Landmark notes: only 4 stay `placeable: true` (street, sign or building named on screen); area-only ones are now false. receiver.py takes PORT. Local checks not run (no Playwright on this PC); the Pages `checks` job runs them. Next: watches, salon looks, then the rest (see lanes/images.md).
 ### 9 Dec 2026: pictures lane paused (usage)
