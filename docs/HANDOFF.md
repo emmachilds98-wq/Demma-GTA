@@ -69,6 +69,9 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: My items replaces Salon trips (app lane)
+Emma: "take salon trips off your look too" and "have an owned items area ... a wanted items tab within that". Your look tab "mine" (My items) with Owned and Wanted (st.lkMine) across hair, clothes, jewellery, grills and piercings for the picked character; clothes and jewellery cards gained Want next to Got (lkBtns); Now's list links to My items. lkPlanHtml stays unused. Search splits Controls and How it works results. Checks: accuracy and smoke 0, regress 420 267/267.
+
 ### 9 Dec 2026: Controls / How it works split; Your look tidy; side menu pass (app lane)
 Emma: "close buttons at a glance by default ... split controls with button explanations to mechanics and info"; "optimise the your look area ... ensure side bar across all areas is as we would want it". Controls (sub tips) now holds only button groups in 5 sections (TSEC entries with page "tips"; groups named Fighting combos / Melee combos land under Fighting); mechanics and info moved to a new More page "How it works" (sub "how", #hwList/#hwQ; note #howList is the Robbery page's). Topic links (data-tipg, side menu 4th entry) open whichever page holds the group (tPageOf). Buttons at a glance starts closed. Your look tabs: Hair, Clothes, Jewellery, Tattoos, Makeup, Nails, Beards, Piercings, Grills, Salon trips; jewellery shows as picture cards with Buy at links and a Jump to row. Side menu: each area splits Controls and How it works topics; Your look lists its tabs; Now has Your progress. Checks: accuracy and smoke 0 (17 More pages), regress 420 267/267 (Criminal Profile check now expects How it works).
 
