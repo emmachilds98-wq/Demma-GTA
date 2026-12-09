@@ -88,6 +88,8 @@ Emma: "now continue all work", "optimise the usage". 1,291 frames from 6 videos 
 - 23 thrift-shop clothing stills (Bargain World, Nifty Threads); handover written in lanes/images.md; COVERAGE.md refreshed
 ### 9 Dec 2026: picture batch 63a (pictures lane)
 - 31 tattoo, piercing and jewellery rows pictured (first tattoo pictures), matched by menu text
+### 9 Dec 2026: Hair as one list (app lane)
+- Emma: "keep all hairstyles in one tab and just show what colours you can get them in ... magazines should have a filter". The four hair buttons are gone; Hair lists standard and creative cuts together; standard cuts show the character's colour swatches (`LKHK`, `lkHex`), creative cuts say colours as shown; Filter > Show: All hairstyles / Creative cuts only / Magazine styles / Hair colours (`st.lkHf`, removable pill). Old c/k/mag links map onto it. Hair tab count is styles only.
 ### 9 Dec 2026: rough-area circles only on the tapped pin; Pins: Lighter (app lane)
 - Also: Your look shop and salon links on cards are small pin chips (`.lkc .exlink`), single line with ellipsis, no underline (Emma: "not be so bulky or email looking").
 - Emma: big circles cluttered the zoomed map; wants a less-faint pin option with the default kept. Rough-area circles no longer draw at zoom 4.8+; they show only for the pin you tap (`RADS` lookup in `tapHi`) or the selected place pin, thin dashed, almost no fill. Pin strength chip cycles Auto, Lighter (`st.pinOp` 3: unchosen pins Faded, not Faint), Full, Faded, Faint; regress updated.
