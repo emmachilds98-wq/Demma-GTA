@@ -9,18 +9,21 @@
 const CACHE = "leonida-v2"; /* v2 (5 Dec 2026): clears tiles cached before the map icon clean-up */
 const KEEP = "leonida-keep", CAP = 300 * 1048576;
 const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "wiki", "stills"].map(n => "data/" + n + ".js");
-const CORE = ["./", "index.html", ...DATA, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
+const CORE = ["./", "index.html", "build.js", ...DATA, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+let upd = false; /* true when this worker replaces an older one: open pages then reload into the new version (9 Dec 2026) */
+self.addEventListener("install", e => { upd = !!self.registration.active; e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  .then(() => upd && self.clients.matchAll({type: "window"}).then(cs => cs.forEach(c => c.navigate(c.url).catch(() => {}))))); });
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
+  if (/\/version\.json$/.test(u.pathname)) return; /* always the network: it says which version is live */
   const page = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
-  const data = /\/data\/[\w-]+\.js$/.exec(u.pathname);
+  const data = /\/(data\/[\w-]+|build)\.js$/.exec(u.pathname);
   if (page || data) {
-    const key = page ? "index.html" : "data/" + data[0].split("/").pop();
+    const key = page ? "index.html" : data[1] + ".js";
     e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(key, c)); } return res; })
       .catch(() => caches.match(key)));
     return;

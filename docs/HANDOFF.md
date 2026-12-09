@@ -69,6 +69,21 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: app updates itself (app lane)
+- Emma: "for anyone using an old version that they wont manually refresh is there a way to force the update on next use". The deploy now writes `build.js` (window.BUILD = commit) and `version.json`; the app checks on open, on coming back to the front and on back/forward restore, fetches the new page and data fresh and reloads once (not while typing, at most every 5 min), then toasts "Updated to the latest version". sw.js: build.js network-first, version.json never cached, and a replacing worker reloads open pages, so copies already installed pick it up when the browser next checks sw.js. Committed build.js says "dev" (no checks locally). check_live.py skips build.js and checks version.json equals HEAD instead.
+### 9 Dec 2026: picture batch 64c (pictures lane)
+- clothes: Nola, Ferruccio Tucci, Endzone, Eris, The Wonder Whale, De'luge and souvenir shops (about 87 rows pictured)
+### 9 Dec 2026: picture batch 64b (pictures lane)
+- 54 clothing rows pictured: Suburban, Alpha Sports and more Mid
+### 9 Dec 2026: Tattoo catalogue as cards (app lane)
+The Tattoos tab shows the TATTOOS catalogue (data/looks.js) as cards like clothes (ttCard): search, parlour picker, body part chips (Arms, Legs, Torso, Back, Head and neck), kind chips, Want and Got, "Get it at" links (parlour pin, or the map's tattoo search for "Any parlour"). Pictures attach by exId("tt", [parlour, name]); check_accuracy now accepts xtt- ids (one per name at a parlour). Memento designs (names can give away story moments) show only with spoilers on (st.spo). Tattoos also appear in My items. Stale branches checked: the old lane branches predate main's history reset and their work is on main; frames branches are "not for merge". Checks: accuracy and smoke 0, regress 420 267/267.
+
+### 9 Dec 2026: picture batch 64a, clothes (pictures lane)
+- 98 stills on 80 clothing, glasses and jewellery rows (Urban Legendz, Drip Drops, Slinger, This / That, Mid) from LaazrGaming's shop tour (lI-NvT5ZvQo, standard licence, credited), all OCR-matched. A few This / That frames carry the video's "subscribe" banner above the piece.
+- New tools/video-stills/clothes-seen.json: 104 pieces read off menus (brand, piece, price, slot, still key, t), including ones not in CLOTHES. check_accuracy now knows CLOTHES and TATTOOS ids.
+### 9 Dec 2026: My items replaces Salon trips (app lane)
+Emma: "take salon trips off your look too" and "have an owned items area ... a wanted items tab within that". Your look tab "mine" (My items) with Owned and Wanted (st.lkMine) across hair, clothes, jewellery, grills and piercings for the picked character; clothes and jewellery cards gained Want next to Got (lkBtns); Now's list links to My items. lkPlanHtml stays unused. Search splits Controls and How it works results. Checks: accuracy and smoke 0, regress 420 267/267.
+
 ### 9 Dec 2026: Controls / How it works split; Your look tidy; side menu pass (app lane)
 Emma: "close buttons at a glance by default ... split controls with button explanations to mechanics and info"; "optimise the your look area ... ensure side bar across all areas is as we would want it". Controls (sub tips) now holds only button groups in 5 sections (TSEC entries with page "tips"; groups named Fighting combos / Melee combos land under Fighting); mechanics and info moved to a new More page "How it works" (sub "how", #hwList/#hwQ; note #howList is the Robbery page's). Topic links (data-tipg, side menu 4th entry) open whichever page holds the group (tPageOf). Buttons at a glance starts closed. Your look tabs: Hair, Clothes, Jewellery, Tattoos, Makeup, Nails, Beards, Piercings, Grills, Salon trips; jewellery shows as picture cards with Buy at links and a Jump to row. Side menu: each area splits Controls and How it works topics; Your look lists its tabs; Now has Your progress. Checks: accuracy and smoke 0 (17 More pages), regress 420 267/267 (Criminal Profile check now expects How it works).
 

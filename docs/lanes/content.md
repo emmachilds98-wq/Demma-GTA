@@ -37,3 +37,4 @@
 - 9 Dec: added TIPS groups Map icons, Police stars and icons, What collectibles unlock (GTABase+GTABites legends, Leonida Verse/RPS/Red Bull). Legendary animals already covered (c25-c33). Left: safehouses, phone apps, disguises, robbery targets.
 - 9 Dec: TIPS 'Replays, medals and saves' (no story gold medals, one guide), phone extras (taxi, workout window, wasted fee). Phone apps, legendary animals, safehouses already covered.
 - 9 Dec: TIPS 'Port Gellhorn: your Chapter 2 hub' district guide (RetroBroker, one source + app cross-check). Next districts: Key Lento/Grassrivers (Ch1), Vice City, Hamlet, Leonida Keys.
+- 9 Dec: TIPS 'Key Lento: Chapter 1 hub' (RetroBroker + MetaForge); Family Savings clash logged.
