@@ -73,6 +73,9 @@ jobs:
             --exclude=./.gitignore --exclude=./CLAUDE.md --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
           test -f _site/index.html && test -f _site/sw.js && test -d _site/data
           ! test -e _site/docs && ! test -e _site/tools
+          # stamp this version: the app compares build.js (its own copy) with version.json (always fetched fresh) and reloads when they differ
+          printf '/* written by the deploy */\nwindow.BUILD = "%s";\n' "$GITHUB_SHA" > _site/build.js
+          printf '{"v":"%s"}\n' "$GITHUB_SHA" > _site/version.json
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:

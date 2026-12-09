@@ -69,6 +69,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+### 9 Dec 2026: app updates itself (app lane)
+- Emma: "for anyone using an old version that they wont manually refresh is there a way to force the update on next use". The deploy now writes `build.js` (window.BUILD = commit) and `version.json`; the app checks on open, on coming back to the front and on back/forward restore, fetches the new page and data fresh and reloads once (not while typing, at most every 5 min), then toasts "Updated to the latest version". sw.js: build.js network-first, version.json never cached, and a replacing worker reloads open pages, so copies already installed pick it up when the browser next checks sw.js. Committed build.js says "dev" (no checks locally). check_live.py skips build.js and checks version.json equals HEAD instead.
 ### 9 Dec 2026: picture batch 64c (pictures lane)
 - clothes: Nola, Ferruccio Tucci, Endzone, Eris, The Wonder Whale, De'luge and souvenir shops (about 87 rows pictured)
 ### 9 Dec 2026: picture batch 64b (pictures lane)

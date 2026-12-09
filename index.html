@@ -2061,6 +2061,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 </div></nav>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="build.js"></script>
 <script src="data/missions.js"></script>
 <script src="data/finds.js"></script>
 <script src="data/info.js"></script>
@@ -2163,6 +2164,18 @@ Object.keys(COL_LINK).forEach(cid => { const [t, rel] = COL_LINK[cid]; const mid
 const COLN = {}; COL.forEach(c => { COLN[c[0]] = c; });
 /* offline cache (sw.js); "Check for update" below clears it and reloads */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+/* Auto update (9 Dec 2026, Emma: "force the update on next use"): on open and whenever the app comes back to the front, compare this
+   copy's BUILD (build.js) with the live version.json (both written by the deploy). If they differ, fetch the new page and data fresh
+   and reload once (not while typing; at most once every 5 minutes), then say "Updated" on the new copy. */
+const verChk = async () => { const b = window.BUILD; if (!b || b === "dev" || !navigator.onLine || document.visibilityState === "hidden") return;
+  try { const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) return; const v = (await r.json()).v; if (!v || v === b) return;
+    if (Date.now() - (+sessionStorage.getItem("lgAuto") || 0) < 300000) return; const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    sessionStorage.setItem("lgAuto", Date.now());
+    await Promise.all([location.pathname, "build.js", ...[...document.querySelectorAll('script[src^="data/"]')].map(x => x.getAttribute("src"))].map(u => fetch(u, {cache: "reload"}).catch(() => {})));
+    location.reload(); } catch (e) {} };
+window.addEventListener("load", () => setTimeout(verChk, 2500));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") verChk(); });
+window.addEventListener("pageshow", e => { if (e.persisted) verChk(); });
 const SECN = {}; const appUpdate = async () => { const b = $("#appUpd"); b.disabled = true; b.textContent = "Checking…"; try { if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); } if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.filter(k => k !== "leonida-keep").map(k => caches.delete(k))); } await fetch(location.pathname + "?v=" + Date.now(), {cache: "reload"}); await Promise.all([...document.querySelectorAll('script[src^="data/"]')].map(x => fetch(x.getAttribute("src"), {cache: "reload"}))); } catch (e) {} const u = new URL(location.href); u.searchParams.set("v", Date.now()); location.replace(u.toString()); };
 const appVer = () => { const el = $("#appVer"); if (!el) return; const d = new Date(document.lastModified); if (!isNaN(d)) el.textContent = "This copy: " + d.toLocaleString("en-GB", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); };
 setTimeout(appVer, 0);
@@ -3671,6 +3684,7 @@ const lbOpen = (id, i) => { const l = picsOf(id); if (!l.length) return; i = (i 
     else if (dy > 70 && Math.abs(dy) > Math.abs(dx)) lb.hidden = true; });
   lb.addEventListener("click", e => { if (e.target.matches(".lbin img")) lb.hidden = true; }); }
 const toast = t => { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); };
+{ const b = window.BUILD, was = localStorage.getItem("lgBuild"); if (b && b !== "dev") { if (was && was !== b) setTimeout(() => toast("Updated to the latest version"), 600); localStorage.setItem("lgBuild", b); } }
 try { if (sessionStorage.getItem("rfDone")) { sessionStorage.removeItem("rfDone"); setTimeout(() => toast("Up to date: you have the latest version"), 700); } } catch (er) {}
 
 
