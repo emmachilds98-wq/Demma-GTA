@@ -736,6 +736,8 @@ const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"
 /* Fixed spots where guides found a car that has no find of its own (5 Dec 2026; techwiser and gtabay unless marked). Shown as "Guides found one ...". */
 const VSPOT = {
  d26:"on level 7 of the Crosstown police station car park, NW 9th St, Vice City (follow an officer through the gate; heavily guarded)",
+ d127:"under an awning in a corn maze in eastern Capri (one guide: a one-off look there)",
+ d179:"in the bushes beside the beach path from the Sands of Time care home, Vinewood Beach (one guide: a one-off look there)",
  d28:"in the garage beside a villa on Flamingo Pkwy, Waning Sands, Leonard County",
  d25:"in the garage of a guarded mansion on Palladia Ln, Peacock Estates (go over the hedge and along the strip by the water)",
  d27:"in the south car park of Boone Speedway, Hamlet, sometimes on a trailer behind a pickup (one guide; it doesn't always spawn)",
@@ -793,7 +795,7 @@ const VINFO = {
  d25:[66250,23045,"a","Luxury","Gellhorn International Raceway, Downtown and Gloriana Key",""],
  d26:[34750,17160,"a","Luxury","Ambrosia, Gloriana Key and Vice City",""],
  d27:[100000,23375,"a","Luxury","Gloriana Key and Vice City",""],
- d28:[43750,18865,"a","Luxury","",""],
+ d28:[43750,18865,"a","Luxury","Capri, the Rialto Islands, Starfish Island and Tequesta Retreat (one guide)",""],
  d30:[24500,7315,"s","Luxury","Gellhorn International Raceway, Peacock Bay and Lummox County","k"],
  d31:[28300,9845,"a","Luxury","Tequesta Retreat, Gloriana Key, Ocean Beach, Stockyard and Downtown",""],
  d32:[24000,7205,"s","Luxury","Dalton Island, Catalan Key and Bayside",""],
