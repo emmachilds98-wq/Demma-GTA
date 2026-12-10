@@ -33601,6 +33601,30 @@
    "t": 138,
    "caption": "Vice City Stylized Tank in Black & Green, Leroy's shop menu",
    "who": "J"
+  },
+  {
+   "item": "xci-gun-shops-neck-gaiter",
+   "video": "GukIQDQIH2k",
+   "t": 27,
+   "caption": "Neck Gaiter, Gun shops shop menu"
+  },
+  {
+   "item": "xci-gun-shops-body-armor",
+   "video": "GukIQDQIH2k",
+   "t": 342,
+   "caption": "Body Armor, Gun shops shop menu"
+  },
+  {
+   "item": "xci-gun-shops-short-cargo-shorts",
+   "video": "i14ImX-XvbY",
+   "t": 51,
+   "caption": "Short Cargo Shorts, Gun shops shop menu"
+  },
+  {
+   "item": "xci-gun-shops-parachute-bag",
+   "video": "i14ImX-XvbY",
+   "t": 174,
+   "caption": "Parachute Bag, Gun shops shop menu"
   }
  ]
 }
