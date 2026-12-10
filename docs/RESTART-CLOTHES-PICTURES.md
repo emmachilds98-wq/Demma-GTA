@@ -1,0 +1,25 @@
+# Restart plan: clothes, tattoos and Your look pictures (10 Dec 2026, end of clothes thread)
+
+Emma (10 Dec): "finish clothes, tattoos and all Your look item pictures"; at 90% usage she asked for a clear plan for a new team. Rules: `docs/HANDOFF.md` §1–3 and `docs/LOW-USAGE.md` (Sonnet for routine work, one push per batch, few chat replies). Emma never takes screenshots.
+
+## Done today
+- Edition-exclusive check: Stock 305 (83 pieces) and the other Ultimate extras were already in. Only gap was Goodtime Gear (Wonder Whale, Macca the Gator pieces, blue tab); shop note added. No guide names the individual pieces (needs footage).
+- Jewellery audit (`docs/JEWELLERY-FIXES.md`): 10 rows set to both characters, 24 bad pictures detached.
+- 7 car tips (SWEEP-SEEN has the unread leads).
+
+## Not started: new capture
+No capture ran. The PC repo is current (pulled to ebb575b6 earlier); the Browser pane asked for YouTube access and was interrupted, so ask again (`request_access` site https://www.youtube.com).
+Counts: 268 clothes pieces without a picture (`docs/CLOTHES-NO-PICTURE.md`), salon looks 35 of 414 pictured at last count, tattoos about 360 bare (263 "Any parlour") per `docs/lanes/images.md`; rerun `node tools/coverage.js --md docs/COVERAGE.md` for live numbers.
+Footage searches on 10 Dec (batches 97-98) found no new CC BY videos; search again for new uploads first (`find_cc_videos.js`, spaced queries), then follow `.claude/skills/stills-batch`.
+
+## Rules learned (apply before any new batch)
+1. Before registering a still, read the menu overlay: it names the shop AND the character ("STORE - JASON"). Set `who` on every still (`pipeline.py --who VID=J|L`). Today's audit found 10 items labelled for the wrong character.
+2. Reject frames that are website screenshots or other creators' map/guide pages, blank or dark frames, street scenes, subscribe or caption overlays, in-game map screens with no item, and the wrong colourway or print.
+3. A still must show the named item on screen or directly after its menu frame; a spot check by contact sheet of the overlay area catches most errors.
+4. If a still shows the other character from the row's label, set the row to both (on-screen evidence wins), log it, never delete the item.
+
+## Other sources for pictures (Emma OK'd Reddit, X and social media)
+Facts and names only are safe. Images from Reddit, X, Facebook, Instagram, TikTok or guide sites are NOT licensed for reuse; use them as leads to find the item name and then a CC BY video. Only official Rockstar media, CC BY stills and the approved CC map sources are used as pictures (HANDOFF §1).
+
+## Leads left
+Videos: VzIIbgwlbYg (75 min, special clothes, masks, bikinis), UuxCvTn_tpc (Mr Lawrence, all items J+L), SO_JLt1pJNg. Goodtime Gear: find any footage of the Wonder Whale mannequins. Unread car-trick sources: see SWEEP-SEEN.
