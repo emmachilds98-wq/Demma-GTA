@@ -1,6 +1,6 @@
 # Clothes with no picture yet (10 Dec 2026)
 
-Generated from the catalogue and the stills registry. "name seen in other footage" means the same name showed up in captured menu text, usually at another shop (not used, so pictures stay in the right shop); the rest have no footage found so far.
+Generated from the catalogue and the stills registry. Last footage searches done 10 Dec (batches 97-98): treat these as unfilmed until new videos appear. "name seen in other footage" means the same name showed up in captured menu text, usually at another shop (not used, so pictures stay in the right shop); the rest have no footage found so far.
 
 ## Drip Drops (6)
 
@@ -60,14 +60,13 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - LS Corkers Cap (name seen in other footage)
 - LS Pounders Cap (name seen in other footage)
 
-## Hamlet Thrift (6)
+## Hamlet Thrift (5)
 
 - Stained HVY T-Shirt
 - McClane Cap (name seen in other footage)
 - Palmer Gator Cap (name seen in other footage)
 - Rattlers Tavern Cap (name seen in other footage)
 - Flannel Shirt (name seen in other footage)
-- Scuffed Canvas Low Tops
 
 ## Flip Flop House (1)
 
@@ -309,16 +308,13 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Barracho Graphic T-Shirt
 - Bocadillos Flip Flops
 
-## Phil's Ammu-Nation (8)
+## Phil's Ammu-Nation (5)
 
 - Phil's Ammu-Nation T-Shirt
-- Flannel Shirt (name seen in other footage)
 - CMD+CTRL Graphic T-Shirt (name seen in other footage)
 - CMD+CTRL Tank
 - Cuffed Utility Cargos (name seen in other footage)
-- Kneepad Utility Cargos
-- Phil's Ammu-Nation Tank
-- Regular Cargo Shorts (name seen in other footage)
+- Kneepad Utility Cargos (name seen in other footage)
 
 ## Dirt Merchants (5)
 
@@ -378,7 +374,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 ## Poppers Convenience (2)
 
-- Watson Bay Cap
+- Watson Bay Cap (name seen in other footage)
 - Watson Bay Crawfish T-Shirt
 
 ## Prestige Firearms (3)
@@ -402,8 +398,8 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Disheveled Ranch Logo Tank
 - Old VC Super Raceway Tank
 - Pre-Loved Pussycat Tank
-- Ranch Cap
-- Redwood Racing Cap
+- Ranch Cap (name seen in other footage)
+- Redwood Racing Cap (name seen in other footage)
 - Retro Redwood Racing Tank
 - Second-Hand LCU Logo Tank
 - Worn Lazer Force Tank
@@ -432,7 +428,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 ## Xero Food Mart (4)
 
-- Ambrosia Cap
+- Ambrosia Cap (name seen in other footage)
 - Crystal Wave Graphic T-Shirt
 - 247 Logo Tank (name seen in other footage)
 - 247 Truck T-Shirt
