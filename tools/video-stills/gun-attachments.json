@@ -2,36 +2,213 @@
   "_about": "Gun Modify-menu attachments as shown on screen in gun-shop footage. Facts read from frames (OCR plus eyeballing); prices are the shop price at the time of the video. Still keys are video@seconds; frames are in the scratch folder, not registered as app stills yet. One source = one video each.",
   "sources": {
     "AimLOsgUSC8": "vAnother Level, Every GTA 6 Gun Mod's REAL Price (standard licence), gun shop Modify menu",
-    "GWgbnvkcmE0": "GTA Gentleman, How Weapon Customization Works in GTA 6 (standard licence)"
+    "GWgbnvkcmE0": "GTA Gentleman, How Weapon Customization Works in GTA 6 (standard licence)",
+    "vanotherlevel.com/gta-6-every-weapon": "vAnother Level web guide (10 Dec read): Moreland 850 Modify menu read from MELOO and Ben-Gun launch streams"
   },
   "guns": [
     {
       "gun": "Hawk & Little Mediator",
       "class": "Tactical Rifle",
       "shop_seen": "Ammu-Nation menu (Longarms > Tactical Rifles)",
-      "attachment_slots": ["Barrels", "Foregrips", "Handguards", "Lights", "Magazines", "Muzzles & Suppressors", "Optics", "Pistol Grips", "(10 slots shown in total: slot counter reads x / 10; Stocks sit under Cosmetics-style list)"],
+      "attachment_slots": [
+        "Barrels",
+        "Foregrips",
+        "Handguards",
+        "Lights",
+        "Magazines",
+        "Muzzles & Suppressors",
+        "Optics",
+        "Pistol Grips",
+        "(10 slots shown in total: slot counter reads x / 10; Stocks sit under Cosmetics-style list)"
+      ],
       "cosmetics_tab": "Separate COSMETICS tab (looks only)",
       "options": {
-        "Muzzles & Suppressors": {"still": "AimLOsgUSC8@213", "items": [["Thread Cap", "default"], ["Flash Hider", 160], ["Deever Tech Brake", 175], ["Aftermath Brake", 195], ["Lab Compensator", 205], ["Deever Tech Suppressor", 720], ["Aftermath Suppressor", 730]], "note": "7 options; suppressors reduce recoil and noise"},
-        "Foregrips": {"still": "AimLOsgUSC8@258", "items": [["Treadbound Compact", 215], ["Alpha Defense Compact", 235], ["Treadbound Tactical", 260], ["Aftermath Tactical", 280]]},
-        "Magazines": {"still": "AimLOsgUSC8@285", "items": [["17-round", "default"], ["24-round", "55 (was 110)"], ["33-round", 130]]},
-        "Lights": {"still": "AimLOsgUSC8@309", "items": [["Brighthour Compact", 110], ["Convert Compact", 130]], "note": "Lights 3 and 4 not shown in the video"},
-        "Optics": {"still": "AimLOsgUSC8@117", "items": [["Stiff Tip Micro", 130], ["Stiff Tip Red Dot", 220], ["Flexor Micro", 140], ["Flexor 2x Fixed Zoom", 490], ["Aftermath 3-9x Scope", 725]], "note": "Aftermath 3-9x price is from the video's on-screen summary card, not the shop row"},
-        "Barrels": {"still": "GWgbnvkcmE0@99", "items": [["14\" Carbine", 320]]}
+        "Muzzles & Suppressors": {
+          "still": "AimLOsgUSC8@213",
+          "items": [
+            [
+              "Thread Cap",
+              "default"
+            ],
+            [
+              "Flash Hider",
+              160
+            ],
+            [
+              "Deever Tech Brake",
+              175
+            ],
+            [
+              "Aftermath Brake",
+              195
+            ],
+            [
+              "Lab Compensator",
+              205
+            ],
+            [
+              "Deever Tech Suppressor",
+              720
+            ],
+            [
+              "Aftermath Suppressor",
+              730
+            ]
+          ],
+          "note": "7 options; suppressors reduce recoil and noise"
+        },
+        "Foregrips": {
+          "still": "AimLOsgUSC8@258",
+          "items": [
+            [
+              "Treadbound Compact",
+              215
+            ],
+            [
+              "Alpha Defense Compact",
+              235
+            ],
+            [
+              "Treadbound Tactical",
+              260
+            ],
+            [
+              "Aftermath Tactical",
+              280
+            ]
+          ]
+        },
+        "Magazines": {
+          "still": "AimLOsgUSC8@285",
+          "items": [
+            [
+              "17-round",
+              "default"
+            ],
+            [
+              "24-round",
+              "55 (was 110)"
+            ],
+            [
+              "33-round",
+              130
+            ]
+          ]
+        },
+        "Lights": {
+          "still": "AimLOsgUSC8@309",
+          "items": [
+            [
+              "Brighthour Compact",
+              110
+            ],
+            [
+              "Convert Compact",
+              130
+            ]
+          ],
+          "note": "Lights 3 and 4 not shown in the video"
+        },
+        "Optics": {
+          "still": "AimLOsgUSC8@117",
+          "items": [
+            [
+              "Stiff Tip Micro",
+              130
+            ],
+            [
+              "Stiff Tip Red Dot",
+              220
+            ],
+            [
+              "Flexor Micro",
+              140
+            ],
+            [
+              "Flexor 2x Fixed Zoom",
+              490
+            ],
+            [
+              "Aftermath 3-9x Scope",
+              725
+            ]
+          ],
+          "note": "Aftermath 3-9x price is from the video's on-screen summary card, not the shop row"
+        },
+        "Barrels": {
+          "still": "GWgbnvkcmE0@99",
+          "items": [
+            [
+              "14\" Carbine",
+              320
+            ]
+          ]
+        }
       }
     },
     {
       "gun": "Fortune & Son Moreland 850",
       "class": "Pump Action Shotgun",
       "shop_seen": "Ammu-Nation menu (Longarms > Shotguns)",
-      "attachment_slots": ["Barrels", "Foregrips", "Forends", "Iron Sights", "Lights", "Magazines", "Muzzles & Suppressors", "Optics"],
-      "cosmetics_tab": "Looks only: Pistol Grips, Saddles, Stocks (11 slots in total, x / 11)",
-      "options": {},
+      "attachment_slots": [
+        "Barrels",
+        "Foregrips",
+        "Forends",
+        "Iron Sights",
+        "Lights",
+        "Magazines",
+        "Muzzles & Suppressors",
+        "Optics",
+        "Pistol Grips",
+        "Saddles",
+        "Stocks"
+      ],
+      "cosmetics_tab": "Separate COSMETICS tab; the web guide lists Pistol Grips, Saddles and Stocks under Attachments (11 / 11)",
+      "options": {
+        "Barrels": {
+          "items": [
+            [
+              "18\" Standard",
+              "default (1 of 2)"
+            ]
+          ]
+        },
+        "Foregrips": {
+          "items": [
+            [
+              "Treadbound Compact",
+              250
+            ],
+            [
+              "Treadbound Tactical",
+              "price not read"
+            ]
+          ],
+          "note": "4 foregrips listed; Compact +0.3 acc -0.3 handling, Tactical +0.5/-0.5 (stat preview on the Moreland)"
+        }
+      },
       "still": "AimLOsgUSC8@54",
       "note": "Slot names read from the Modify menu; option lists and prices not shown in the footage captured"
     }
   ],
   "other_seen": [
-    {"item": "Body armour (Gellhorn Outfitters)", "options": [["Black", 250], ["Earthy Green", 250], ["Brown Camo", 275]], "still": "AimLOsgUSC8@450"}
+    {
+      "item": "Body armour (Gellhorn Outfitters)",
+      "options": [
+        [
+          "Black",
+          250
+        ],
+        [
+          "Earthy Green",
+          250
+        ],
+        [
+          "Brown Camo",
+          275
+        ]
+      ],
+      "still": "AimLOsgUSC8@450"
+    }
   ]
 }
