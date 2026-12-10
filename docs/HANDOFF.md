@@ -58,7 +58,8 @@
 | 5 | Clothes, tattoo and Your look pictures (jewellery fix is live) | Pictures (her PC) | Sonnet | `docs/RESTART-CLOTHES-PICTURES.md`, `docs/CLOTHES-NO-PICTURE.md`, `docs/lanes/images.md` |
 | 6 | Goodtime Gear pieces (Ultimate, The Wonder Whale) | Data, then pictures | Sonnet | no source names them yet: search new CC BY videos and Reddit first; then the Ultimate button in Your look hides them like Stock 305 |
 | 7 | Share-progress link and separate playthroughs (`docs/GAPS-SITES.md` tools 1, 2) | App | Opus | Open GTA 6 Map's share-progress idea; our backup code `LFG1` |
-| 8 | Second free picture site once the live site nears 800 MB (now ~555 MB) | App | Opus | ask Emma first; Cloudflare Pages (20,000 files, she has an account) or a second GitHub repo |
+| 8 | Free garages (Emma 10 Dec: "add the free garages I've seen online and include ones that come with vehicles"): every no-cost garage or property, with the vehicles that come with it, exact pins and chapter | Data (lane 2) | Sonnet | bulk first: gtadb, GTA 6 Wiki, Game8 (Garage Locations, Safe House Locations), Open GTA 6 Map garages layer |
+| 9 | Second free picture site once the live site nears 800 MB (now ~555 MB) | App | Opus | ask Emma first; Cloudflare Pages (20,000 files, she has an account) or a second GitHub repo |
 
 Done in this session and live: pictures as files + WebP (site 792 → 555 MB, 950 MB guard), handover trim, inventory protects 4,361 items, old branches deleted, Ultimate on/off in Your look, vehicle Found / Owned ticks with a Garage filter, `docs/GAPS-SITES.md`.
 - **Waiting on Emma**: scene-only encounters with no reward (don't add yet); the second picture site (item 8).
