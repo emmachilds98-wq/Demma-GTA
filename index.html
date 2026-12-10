@@ -34,6 +34,8 @@ b{font-weight:700}
 @media(min-width:1000px) and (min-height:640px){body[data-view="map"] .app{max-width:1280px}body #lmap{height:max(480px,calc(100vh - 250px))}}
 /* desktop: Collect uses the width, its lists in two columns (8 Dec 2026); Missions keep their single timeline */
 @media(min-width:1100px) and (min-height:640px){body[data-view="looks"] .app{max-width:1280px}}
+/* PC (Emma 10 Dec 2026 UI review): every page uses more of a wide screen; the top bar, chapter bar and tab bar line up with it */
+@media(min-width:1100px){.app{max-width:1080px}header.top .topin,.chbar,.tabsin{max-width:1080px}}
 @media(min-width:1100px) and (min-height:640px){body[data-view="collect"] .app{max-width:1280px}body[data-view="collect"] #colList .gc{column-count:2;column-gap:0}body[data-view="collect"] #colList .gc>.it{break-inside:avoid}}
 /* desktop two-pane (REVIEW-4 #13, 8 Dec 2026): the map on the left, "In this part of the map" and the deadline line beside it; phones and narrow windows are unchanged */
 @media(min-width:1100px) and (min-height:640px){#v-map.on{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:16px;align-items:start}#v-map.on>.ph2{grid-column:1/-1}#v-map.on>.lfwrap{grid-column:1;grid-row:2/span 6}#v-map.on>.jumps,#v-map.on>.mdue,#v-map.on>.inview{grid-column:2}#v-map.on>.inview{max-height:calc(100vh - 330px);overflow-y:auto}#v-map.on>#sketchBox,#v-map.on>.mcred{grid-column:1/-1}}
