@@ -44,7 +44,7 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 
 ### Pictures (Emma's PC only; `docs/lanes/images.md`)
 - **State (9 Dec, 2)**: batch 66 live (274 stills) plus 16 salon stills and 42 tattoo who values pushed after. Queue: salon looks 103, watch close-ups, who fill (tattoos 179, clothes, 4 named pieces), clothes, tattoos, jewellery 23, piercings 17, grills 7, cars 106 (batch65-plan.json), finds and secrets 200. Backup frames in Downloads (66, 67); 1,017 of batch 66's 1,291 frames were unmatched, so plan tighter menu stretches. Full detail: top of `docs/lanes/images.md`.
-- **Order**: salon looks, then jewellery, then about 1,000 clothes, then cars (`tools/video-stills/batches/batch43-plan.json`). Leads in `docs/PICTURE-QUEUE.md`; gaps in `docs/COVERAGE.md` (313 finds/secrets/encounters, most salon looks, about 80 shops, many cars).
+- **Where it stands (10 Dec 17:10 UTC)**: clothes 268 of 1,531 bare, 108 of 419 shared pieces show both Jason and Lucia; tattoos 286 of 573 bare; jewellery 3 of 75; piercings 4 of 39. Next: remaining clothes and pairs (unfilmed list docs/CLOTHES-NO-PICTURE.md), Lucia tattoos, grills, cars (batch65-plan.json), finds. Handover at the top of the Progress list in `docs/lanes/images.md`.
 - Needs the Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`; YouTube blocks cloud sessions. `/stills-batch` runs a batch.
 
 ### Pins and map (`docs/lanes/map.md`)
