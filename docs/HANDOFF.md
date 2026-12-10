@@ -71,6 +71,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 10 Dec (app lane, "make sure clothes that both jason and lucia can wear appear in their solo tabs ... say both"; "take by who row of buttons off and just have a sort filter"; "add a sort instead of buttons for other your look areas"): shared pieces were already in Jason, Lucia, All and Shared; their pill now reads "Jason + Lucia" (grills too). Clothes order buttons replaced by one Sort menu (suggested, price low/high, by store); Tattoos got a Sort menu; Hair sort wording matches.
 - 10 Dec (app lane, "do we need to have the show x of x bit at the bottom of your look pages, all displayed in one would be ideal"): Your look Show more buttons hidden; the next 80 to 96 cards load on their own as you scroll near the end (hair, clothes, tattoos).
 - 10 Dec (PC research thread, batch 13, "what other work do we have planned or needs continuing, usage has reset again so get more moving"): fighting clashes settled, 10 vehicle spots, 6 step places, punching bag tip.
 - 10 Dec (PC research thread, batch 12, "Do more research to make sure clothes full catalogue is complete for both characters too"): +305 clothes rows (271 new pieces), 7 wearer tags settled, new-piece list in docs/CLOTHES-NEW.md.
