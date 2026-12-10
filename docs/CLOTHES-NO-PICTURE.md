@@ -93,13 +93,12 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Leonida Marine Center T-Shirt (name seen in other footage)
 - Skinny Thong Flip Flops (name seen in other footage)
 
-## Mid (12)
+## Mid (11)
 
 - Baddie Athletics T-Shirt
 - Baddie Cropped Denim Jacket
 - Baddie Zipped Hoodie
 - Hawaiian Shirt (name seen in other footage)
-- Leopard Star T-Shirt (name seen in other footage)
 - Mid Disco Ball T-Shirt (name seen in other footage)
 - Pair of Cherries T-Shirt (name seen in other footage)
 - MID Apparel
@@ -130,12 +129,11 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 - Rimless Metal Shades (name seen in other footage)
 
-## WHS (5)
+## WHS (4)
 
 - Leather Sneakers
 - Moc Toe Boots (name seen in other footage)
 - Suede & Net Sneakers
-- Thick Strap Sandals (name seen in other footage)
 - Leather Low Tops (name seen in other footage)
 
 ## Key Lento Kahuna (8)
