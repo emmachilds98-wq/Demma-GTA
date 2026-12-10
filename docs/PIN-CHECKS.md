@@ -6,6 +6,9 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 10 Dec 2026, wave 6k (map lane): MapMaster collectible cards
+17 MapMaster card-set guides (261 pins) against our `cd` layer (601). Matched by card name first (a MapMaster name contained in our label), nearest spot of that name, 4 to 40 m apart, 0 to 3 m skipped as copies, not Vice-Dale: 129 `cd` spots now exact (`twosrc`). 179 name matches sit more than 40 m apart (a name shared by several cards, or the two maps disagree); they stay dashed and need a look. Cards not matched by name stay dashed too: MapMaster has about 260 of our 601.
+
 ## 10 Dec 2026, wave 6j (map lane): MapMaster hoops and arcades
 Same rule as 6h and 6i: `bh` basketball hoops and `ar` arcade machines made exact by mutual nearest MapMaster pins 4 to 40 m apart (see the apply counts in the commit). Skipped on purpose: fishing hotspots (our spots are zones by design), sculptures and meditation spots (mostly exact already). Still to test: Bar, Safehouse, Souvenir & Swimwear, Mission Item, Pawn Shop, Gas Station, Cafes, Clothing Store, Mod Shop, Pay 'n' Spray.
 
