@@ -1456,6 +1456,8 @@ img.pcard{object-fit:cover}
 .lkb .lkbw[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}.lkb .lkbw[aria-pressed=true] svg{fill:currentColor}
 .lkb .lkbg[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
 #lkMore{display:block;margin:4px auto 16px}
+/* Emma 10 Dec 2026 ("do we need to have the show x of x bit ... all displayed in one would be ideal"): no Show more buttons in Your look; the next cards load on their own before you reach the end */
+#lkMore,#ciMore,#ttMore{visibility:hidden;height:2px;min-height:0;margin:0 auto;padding:0;border:0;overflow:hidden}
 .lkwears{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 .lkwear{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
 .lkwear .note{font-size:13px;margin:4px 0 0}
@@ -4604,6 +4606,8 @@ if (!history.state) try { history.replaceState({app:1, d:0}, "", location.href);
     if (keep || Math.abs(d) > 6) ly = y; };
   addEventListener("scroll", () => { if (!hr) hr = requestAnimationFrame(hdAuto); }, {passive:true}); const hdShow = () => { hold = Date.now() + 700; document.body.classList.remove("hdhid"); }; addEventListener("hashchange", hdShow); addEventListener("popstate", hdShow); }
 bkSync(); document.getElementById("bkBtn").addEventListener("click", () => history.back());
+{ let ar = 0; const autoMore = () => { ar = 0; if (document.body.dataset.view !== "more" && document.body.dataset.view !== "looks") return; for (const id of ["lkMore", "ciMore", "ttMore"]) { const b = document.getElementById(id); if (!b || b.hidden || !b.offsetParent) continue; if (b.getBoundingClientRect().top < innerHeight + 1600) { b.click(); setTimeout(() => { if (!ar) ar = requestAnimationFrame(autoMore); }, 120); return; } } };
+  addEventListener("scroll", () => { if (!ar) ar = requestAnimationFrame(autoMore); }, {passive:true}); document.addEventListener("click", () => setTimeout(() => { if (!ar) ar = requestAnimationFrame(autoMore); }, 200)); document.addEventListener("input", () => setTimeout(() => { if (!ar) ar = requestAnimationFrame(autoMore); }, 400)); }
 /* REVIEW 7: fade the edge of a scrolling chip row only where there is more to see */
 const fadeUp = el => { const m = el.scrollWidth - el.clientWidth; el.classList.toggle("fl", el.scrollLeft > 4); el.classList.toggle("fr", m - el.scrollLeft > 4); };
 let fadeRaf = 0; const fadeAll = () => { if (fadeRaf) return; fadeRaf = requestAnimationFrame(() => { fadeRaf = 0; $$(".chips,.jumps").forEach(fadeUp); }); };
@@ -4994,7 +4998,7 @@ ${sid || (lk && lk[0] && CLOTHES_PARTIAL.includes(ciV.brand)) ? `<div class="jls
 <p class="note">Chain stores sell the same rack at every branch. Prices are a range where colours differ. A drawing stands in until a piece has its own picture; tap it for the brand's shops on the map.</p>`; };
 document.addEventListener("input", e => { if (e.target.id === "ciQ") { ciV.q = e.target.value; ciV.show = 40; ciGrid(st.lkWho === "S" ? "B" : st.lkWho || "J"); } });
 document.addEventListener("change", e => { if (e.target.id === "ciB") { ciV.brand = e.target.value; ciV.show = 40; renderLooks(); } });
-document.addEventListener("click", e => { const t = e.target; if (t.closest("[data-ciord]")) { ciV.ord = t.closest("[data-ciord]").dataset.ciord; ciV.show = 40; renderLooks(); } else if (t.closest("[data-cis]")) { ciV.slot = t.closest("[data-cis]").dataset.cis; ciV.show = 40; renderLooks(); } else if (t.closest("[data-cig]")) { ciV.got = ciV.got ? 0 : 1; ciV.show = 40; renderLooks(); } else if (t.closest("[data-cimore]")) { ciV.show += 40; ciGrid(st.lkWho === "S" ? "B" : st.lkWho || "J"); } else if (t.closest("[data-cisz]")) { lkSmSet(); renderLooks(); } });
+document.addEventListener("click", e => { const t = e.target; if (t.closest("[data-ciord]")) { ciV.ord = t.closest("[data-ciord]").dataset.ciord; ciV.show = 40; renderLooks(); } else if (t.closest("[data-cis]")) { ciV.slot = t.closest("[data-cis]").dataset.cis; ciV.show = 40; renderLooks(); } else if (t.closest("[data-cig]")) { ciV.got = ciV.got ? 0 : 1; ciV.show = 40; renderLooks(); } else if (t.closest("[data-cimore]")) { ciV.show += 80; ciGrid(st.lkWho === "S" ? "B" : st.lkWho || "J"); } else if (t.closest("[data-cisz]")) { lkSmSet(); renderLooks(); } });
 /* My items (Emma 9 Dec 2026: "we can have an owned items area but salon doesnt sound right. have a wanted items tab within that for things i dont own but want"): replaces Salon trips. Owned = everything ticked Got, Wanted = everything ticked Want, across hair, clothes, jewellery, grills and piercings, for the character picked above; each card keeps its price and where to get it. */
 var jwCard = x => { const id = exId("jw", [x[2], x[3]]), m = lkMark(id), g = m === 2, p = picsOf(id), r = [x[2] + " " + x[1], "Accessories", x[4], x[3], x[0]], who = lkPair(p) ? "Shared" : x[0] === "J" ? "Jason" : x[0] === "L" ? "Lucia" : "Shared", cs = ciCols(r);
   const pill = `<span class="lkfl"><span class="bd${who === "Shared" ? " shr" : who === "Jason" ? " t" : " c"}">${who}</span></span>`, cv = lkCv(id, who === "Shared", p);
@@ -5034,7 +5038,7 @@ var ttHtml = () => { const parts = ["Arms", "Legs", "Torso", "Back", "Head and n
 <p class="note">Sit in a parlour's chair and talk to the artist. "Any parlour" designs are on every parlour's menu; the others only at that parlour. Prices can differ between Jason and Lucia. The list comes from one guide so far (unconfirmed).${hidM ? ` ${hidM} Memento designs are hidden because their names can give away story moments; turn on spoilers in More, Look to see them.` : ""}</p>`; };
 document.addEventListener("input", e => { if (e.target.id === "ttQ") { ttV.q = e.target.value; ttV.show = 40; ttGrid(); } });
 document.addEventListener("change", e => { if (e.target.id === "ttP") { ttV.par = e.target.value; ttV.show = 40; renderLooks(); } });
-document.addEventListener("click", e => { const t = e.target; if (t.closest("[data-ttp]")) { ttV.part = t.closest("[data-ttp]").dataset.ttp; ttV.show = 40; renderLooks(); } else if (t.closest("[data-ttc]")) { ttV.cat = t.closest("[data-ttc]").dataset.ttc; ttV.show = 40; renderLooks(); } else if (t.closest("[data-ttmore]")) { ttV.show += 40; ttGrid(); } });
+document.addEventListener("click", e => { const t = e.target; if (t.closest("[data-ttp]")) { ttV.part = t.closest("[data-ttp]").dataset.ttp; ttV.show = 40; renderLooks(); } else if (t.closest("[data-ttc]")) { ttV.cat = t.closest("[data-ttc]").dataset.ttc; ttV.show = 40; renderLooks(); } else if (t.closest("[data-ttmore]")) { ttV.show += 80; ttGrid(); } });
 var exHtml = (k, w) => {
   if (w === "B" && (k === "pc" || k === "gz")) return ["J", "L"].map(x => `<h3 class="cigh">${x === "J" ? "Jason" : "Lucia"}</h3>` + exHtml(k, x)).join("");
   const who = w === "J" ? "Jason" : w === "L" ? "Lucia" : "Jason or Lucia";
@@ -5111,7 +5115,7 @@ document.addEventListener("click", e => {
   const mp = t.closest("[data-lkmap]"); if (mp) { $("#lkSheet").hidden = true; const id = mp.dataset.lkmap; go("map", true); setTimeout(() => { try { openPin(id); } catch (er) {} if ($("#pinSheet").hidden) toast("Set the map chapter filter to All to see this place"); }, 250); return; }
   if (t.closest("[data-lkx]") || t.id === "lkSheet") { $("#lkSheet").hidden = true; return; }
   if (t.closest("[data-lkclr]")) { const b = t.closest("[data-lkclr]"); if (b.dataset.sure) { Object.keys(st.lk || {}).forEach(k => { if (st.lk[k] === 1) delete st.lk[k]; }); save(); renderLooks(); } else { b.dataset.sure = 1; b.textContent = "Tap again to clear"; } return; }
-  if (t.id === "lkMore") { lkV.show += 48; renderLooks(); return; }
+  if (t.id === "lkMore") { lkV.show += 96; renderLooks(); return; }
   if (t.id === "lkNow") { st.lkNow = !st.lkNow; save(); renderLooks(); return; }
   if (t.id === "lkFb") { const fp = $("#lkFp"), op = fp.hidden; fp.hidden = !op; t.setAttribute("aria-expanded", op); return; }
   if (t.id === "lkSz") { lkSmSet(); delete st.lkBig; renderLooks(); return; }

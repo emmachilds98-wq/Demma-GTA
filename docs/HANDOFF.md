@@ -71,6 +71,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
+- 10 Dec (app lane, "do we need to have the show x of x bit at the bottom of your look pages, all displayed in one would be ideal"): Your look Show more buttons hidden; the next 80 to 96 cards load on their own as you scroll near the end (hair, clothes, tattoos).
 - 10 Dec (PC research thread, batch 13, "what other work do we have planned or needs continuing, usage has reset again so get more moving"): fighting clashes settled, 10 vehicle spots, 6 step places, punching bag tip.
 - 10 Dec (PC research thread, batch 12, "Do more research to make sure clothes full catalogue is complete for both characters too"): +305 clothes rows (271 new pieces), 7 wearer tags settled, new-piece list in docs/CLOTHES-NEW.md.
 - 10 Dec (app lane, "does the search work for everything we have now"; "make the top fade effect ... stop a bit higher"): search audit against every data file; added clothes (1,226), tattoos (594, story ones behind the spoiler switch), salons, radio stations, crime how-tos, car builder parts and fish; clothes/tattoo/salon results open Your look on that piece (data-lkq, data-lkw, data-lksal); piercing results name the spot. Phone top bar content starts 10 px lower so the phone top-edge fade ends above the logo and search. Note: FISH data is not shown on any page, only in search.
