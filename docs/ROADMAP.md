@@ -69,6 +69,11 @@ Method: scrape 4 to 6 pages per batch, add `need` text with a small script (inse
 - **Gaps at 10 Dec (of 137)**: no `need` ch1 19/30, ch2 16/27, ch3 11/33, ch4 14/38; fewer than 4 steps ch1 24, ch2 11, ch3 17, ch4 32, ch5 4; no `fail` almost everywhere; no start pin ch1 24, ch2 19, ch3 12, ch4 19, ch5 7.
 - **Order**: Chapter 1, then 2 (Emma is there), then 3, 4, 5. Per batch: 8 to 12 missions from one per-mission source (gtaboss.gg ch1-3, outputlag ch4-5), run `dedupe_tips.js`, check, push, one Log line.
 
+### 4b handover (10 Dec 2026, at 97% usage)
+**Depth state** (entries with fewer than 4 steps / without a `need` note): Ch1 8 / 6, Ch2 7 / 4, Ch3 18 / 16, Ch4 33 / 15, Ch5 4 / 1. Done in depth: all Ch1 main story, Ch2 motel/Moses/Kyle/Billy/Bret/Coffee Break, Ch3 Kitty/Boobie/Car Service/First Impressions. District hubs added: Ambrosia, Hamlet warehouse.
+**Next, in order**: (1) Ch3 thin ones (Caught Slipping, Security Expert, Missing Link, Hidden Charges, Bumper to Bumper, Yago 1/3, Mall Rats, Kyle 3, Yasmani's Jewelry Jobs, Lorena sends, heist parts); (2) Ch2 leftovers with no per-mission page (Impounded Vehicle, Pick Up A Gun, Painkiller Supplier, How Do I Look?, New Look, Avery Pawn, Kingpin Bowling): use outputlag or gtabase; (3) Ch4/Ch5 steps from outputlag (most have a `need` already but 1 to 3 steps); (4) district hubs Grassrivers, Leonida Keys.
+**Method that works**: gtaboss.gg `/gta-6/guides/gta-6-mission-<slug>` (Ch1-3; slugs in `/gta-6/story-missions` links; app names differ: Take Care of Jason = Got Pills?, Clean Up After Donnie = Find Donnie's Package), outputlag.com `/guides/gta-6-<slug>-mission/` (Ch2 side strands, Ch4-5). Write with a small script that replaces a mission's `parts` and `need`, then `node tools/dedupe_tips.js --fix`, `check_accuracy.js`, `smoke.js`, push. Pictures stay with the PC lane.
+
 ## 5. Known gaps and open conflicts (no source settles them yet)
 - Some special-car register costs and sell values (one-guide); the **Moses +10%** basis (open, needs a third source).
 - **Garage totals**: 20 vs 22 garages and the owned-car cap.
