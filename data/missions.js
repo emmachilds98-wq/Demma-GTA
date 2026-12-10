@@ -1003,5 +1003,21 @@ const QPINS = {
   ["Sewage treatment plant, Gloriana Key", 617, -1629, 300, "Park on the south-west side by the shore. Rough area."]]}
 };
 
+/* WALKM: phone and waiting steps in chapters 3 and 4 (research thread, 10 Dec 2026). */
+Object.assign(WALKM, {
+ "Send Money to Lorena":{ch:3, who:"L", start:"After Lorena calls following Mami Knows Best: it sits under Story on the map, no marker.",
+  parts:[["",3,"L",["Have at least $5,000 in checking.","Open BuckMe on the phone (the Story entry has a shortcut), go to Checking Account, Pay Someone, pick Lorena's payment and confirm. Nothing to collect afterwards."],""]], src:"gtaboom, PowerPyx"},
+ "Send More Money to Lorena":{ch:3, who:"B", start:"A few in-game days after the first payment, once Lorena texts photos: it is a required story step.",
+  parts:[["",3,"B",["Send another $5,000 through BuckMe, the same way as before; either of you can pay.","Later she calls to say not to send any more."],""]], src:"PowerPyx, GTABase, gtaboom"},
+ "Encrypted Hard Drive":{ch:3, who:"B", start:"After Cal can't open the drive.",
+  parts:[["",3,"B",["Nothing to do but wait for Brian's call; carry on with other jobs meanwhile."],""]], src:"PowerPyx (one guide)"},
+ "Raul's Next Job":{ch:3, who:"B", start:"A waiting step with no map marker.",
+  parts:[["",3,"B",["Wait for Raul to get in touch: doing other jobs, sleeping or passing time helps."],""]], src:"PowerPyx, player reports"},
+ "Heist Planning":{ch:3, who:"B", start:"The card just says to complete the prep work.",
+  parts:[["",3,"B",["Do each prep job as it appears on the map (the planning room upstairs at Raul's shows what is next).","Once every prep job is done, Raul calls to start the heist. If nothing turns up, do other jobs or pass time; players say a save and reload can help."],""]], src:"GTABase, player reports"},
+ "Dre'Quan's Gift":{ch:4, who:"B", start:"A few in-game days after Photo/Shoot, Dre'Quan messages you about a gift in La Perle.", startAt:[-1248,1187,150],
+  parts:[["",4,"B",["Go to the alley behind the La Perle Pay 'n' Spray and take the race bike he left you.","Keep it or sell it: it is very fast once upgraded."],""]], src:"PowerPyx (one guide)"}
+});
+
 const QALIAS = {e3:"sq2-0"}; /* a secret or item pin id that opens another quest's places */
-const QPLACE = {"Dalton Island":[1738,-1355,400],"Peacock Bay Condominiums":[-1196,-1905,300],"La Perle multi-storey car park":[-924,1449,300],"Papa Audacity's tent, south Ocean Beach":[1727,500,400]}; /* rough areas for STEPS place names that GPL lacks: town or island centres from GLOC/TOWNS (map lane, 10 Dec 2026) */
+const QPLACE = {"Dalton Island":[1738,-1355,400],"Peacock Bay Condominiums":[-1196,-1905,300],"La Perle multi-storey car park":[-924,1449,300],"Papa Audacity's tent, south Ocean Beach":[1727,500,400],"Wyman's World Auto Salvage":[-7429,607,500]}; /* Wyman: one guide (duuro.net) puts the yard on the edge of Capri and Open GTA 6 Map has a Wyman project car there (content lane, 10 Dec) */ /* rough areas for STEPS place names that GPL lacks: town or island centres from GLOC/TOWNS (map lane, 10 Dec 2026) */

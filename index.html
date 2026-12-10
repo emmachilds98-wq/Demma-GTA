@@ -3011,7 +3011,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-cmp]
 { const mo = new MutationObserver(() => { if ($("#itemPg").hidden) ipCmp = ""; cmpBar(); }); mo.observe($("#itemPg"), {attributes:true, attributeFilter:["hidden"]}); mo.observe(document.body, {attributes:true, attributeFilter:["data-view"]}); }
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
-   Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); its part names and prices were checked on screen in gun-shop footage on 9 Dec (tools/video-stills/gun-attachments.json: muzzles, optics, lights, magazines and the 14-inch barrel all match; two more foregrips added); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
+   Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); its part names and prices were checked on screen in gun-shop footage on 9 Dec (tools/video-stills/gun-attachments.json: muzzles, optics, lights, magazines and the 14-inch barrel all match; two more foregrips added); the Treadbound foregrips' effects were read again on the Moreland 850 (vAnother Level, launch streams, 10 Dec); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
 const GSLOT = [["optic","Optic"],["muzzle","Muzzle"],["mag","Magazine"],["barrel","Barrel"],["bolt","Bolt"],["hguard","Handguard"],["fgrip","Foregrip"],["light","Light"],["grip","Grip"],["stock","Stock"],["trig","Trigger"]];
 /* parts: key: [slot, name, usual price, accuracy, handling, range, sure (2 = two guides agree, 1 = one guide, 0 = effect not published, counted as no change), note] */
 const GPART = {
@@ -3041,7 +3041,7 @@ const GPART = {
  hg:["hguard","Tactical handguard",130,0,0,0,0,"opens the foregrip and light slots"],
  hgm:["hguard","Tactical Midlength handguard",250,0,0,0,0,"opens the foregrip and light slots"],
  hgp:["hguard","Tactical Pistol handguard",800,0,0,0,0,"opens the foregrip and light slots"],
- tbc:["fgrip","Treadbound Compact foregrip",215,0.3,-0.3,0,1],
+ tbc:["fgrip","Treadbound Compact foregrip",215,0.3,-0.3,0,2],
  aft:["fgrip","Aftermath Tactical foregrip",280,0.5,-0.5,0,1],
  bhc:["light","Brighthour Compact light",110,0,-0.2,0,1],
  cvc:["light","Convert Compact light",130,0,-0.3,0,1],
@@ -3058,7 +3058,7 @@ const GPART = {
  b165:["barrel","16.5-inch short barrel",320,0,0.4,-0.4,1],
  tb:["bolt","Tactical bolt",125,0,0.1,0,1],
  adc:["fgrip","Alpha Defense Compact foregrip",125,0,0,0,0],
- tbt:["fgrip","Treadbound Tactical foregrip",260,0,0,0,0],
+ tbt:["fgrip","Treadbound Tactical foregrip",260,0.5,-0.5,0,1],
  c412:["optic","Convert 4-12x Variable Zoom",1020,0,-0.1,0.1,1],
  spl:["stock","Standard polymer stock",170,-0.3,0.3,0,1]
 };
@@ -3073,14 +3073,14 @@ const GKIT = {
  w14:{optic:GALL("optic"), muzzle:["dtb","amb","lab","ams","dts"], mag:1, barrel:["b7","b10","b14","b18"], bolt:["tb"], hguard:["hgm","hgp"], fgrip:["tbc","adc","aft"], light:["bht"], grip:["pg"], trig:["ct"]},
  w9:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, barrel:["b16"], fgrip:["aft"]},
  w19:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, stock:["sh"]},
- w28:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, light:GALL("light"), fgrip:["tbc","aft"]},
+ w28:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, light:GALL("light"), fgrip:["tbc","tbt","aft"]},
  w2:{optic:["ai", ...GALL("optic")], muzzle:["dts","ams"], mag:1, light:GALL("light"), grip:["pg"]},
  w27:{optic:[...GALL("optic"), "c412"], muzzle:["dts","ams"], barrel:["b165"], stock:["spl"]},
  w26:{optic:GALL("optic"), muzzle:["dtb","dts","ams"], barrel:["b26"]}
 };
 const GKIT_CLS = {pistol:["optic","muzzle","mag","light"], smg:["optic","muzzle","mag","light","fgrip","stock"], rifle:["optic","muzzle","mag","barrel","hguard","fgrip","light","grip","stock","trig"], sniper:["optic","muzzle"], shotgun:["optic","muzzle","mag","light","fgrip"]};
 /* prices seen on a particular gun, where they differ from the usual one */
-const GPRICE = {w21:{adc:235}, w14:{ams:900, dts:1050, lab:240, tbc:100, bht:130, pg:100, b14:450, aft:175, dtb:205, amb:230, ct:175}, w27:{ams:765, dts:895}, w2:{dts:765}, w26:{dtb:240}};
+const GPRICE = {w21:{adc:235}, w28:{tbc:250}, w14:{ams:900, dts:1050, lab:240, tbc:100, bht:130, pg:100, b14:450, aft:175, dtb:205, amb:230, ct:175}, w27:{ams:765, dts:895}, w2:{dts:765}, w26:{dtb:240}};
 /* guides that disagree about a gun's own numbers (logged in docs/CONFLICTS.md) */
 const GNOTE = {
  w3:"IGN spells it Duke 1992. Its price is disputed.",

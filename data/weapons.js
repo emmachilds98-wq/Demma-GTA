@@ -822,7 +822,7 @@ const VINFO = {
  d47:[21750,6490,"s","Lowrider","Mount Kalaga, Waning Sands and Key Lento",""],
  d48:[28400,10120,"s","Muscle","Gellhorn International Raceway, Ocean Beach and Hamlet",""],
  d49:[23750,7095,"s","Muscle","Thrillbilly Mud Club, Lummox County, Rockridge and Casanova Island",""],
- d50:[21650,6435,"s","Hot rod","",""],
+ d50:[21650,6435,"s","Hot rod","On a trailer beside a yellow shipping container at Boone Speedway (one guide: GTABase)",""],
  d51:[4900,1430,"n","Lowrider","Southside, Crosstown and Hamlet",""],
  d52:[11900,3575,"s","Muscle","Port Gellhorn, Ambrosia, Bayside and Balsero",""],
  d53:[9900,2970,"n","Muscle","Rockridge, Ambrosia and Hamlet",""],
@@ -832,7 +832,7 @@ const VINFO = {
  d57:[6000,1760,"n","Muscle","Lummox County, Ambrosia and Capri",""],
  d58:[28750,11110,"a","Muscle","Ocean Beach, Key Lento and Salton",""],
  d59:[6250,1870,"n","Muscle","Kelly County",""],
- d60:[7400,0,"n","Muscle","","u"],
+ d60:[7400,5200,"n","Muscle","Part of Wyman's classic car collection (Ultimate Edition); no street spot published. Sells for $950 to $5,200 depending on condition (GTABase)","u"],
  d61:[21500,6060,"n","Muscle","Not seen on the street: Wyman's rebuild reward once you scan all three Transgressor wrecks (Ultimate Edition)","u"],
  d62:[5250,1595,"n","Tuner","Port Gellhorn, Hamlet, Capri, Ambrosia and Sunbelt Highway",""],
  d63:[6000,1760,"s","Tuner","Lummox County, Lake Tallaloko, Southside, Key Lento and La Perle",""],
@@ -957,7 +957,7 @@ const VINFO = {
  d182:[6150,1815,"n","Chopper","Lummox County and Ambrosia (one guide)",""],
  d183:[4650,1300,"n","Dirt bike","Hamlet and Thrillbilly Mud Club",""],
  d184:[3500,950,"n","Dirt bike","Thrillbilly Mud Club, Hamlet and Port Gellhorn",""],
- d282:[0,0,"","Luxury","Parked outside a motel in Salton (one fan map)","s"],
- d283:[0,0,"","","Gift from Berserker for doing stunt jumps (one fan map)","sq"],
+ d282:[0,0,"","Luxury","Parked outside a motel in Salton; GTABase says throwing the egg from the bird's nest on the South Vice-Dale cell tower triggers its scene (two guides)","s"],
+ d283:[0,0,"","","Gift from Berserker for doing stunt jumps; collect it in Waning Sands (two guides)","sq"],
  d284:[0,0,"","","Allied Crystal, Ambrosia area (one fan map)","sq"]
 };
