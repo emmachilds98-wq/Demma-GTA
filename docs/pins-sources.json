@@ -2374,5 +2374,17 @@
   "how": "twosrc",
   "err_m": 10,
   "date": "2026-12-09"
+ },
+ "mt12": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-name tattoo magazine pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 13 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 13,
+  "date": "2026-12-10"
+ },
+ "mt13": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-name tattoo magazine pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 8 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-10"
  }
 }
