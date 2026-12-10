@@ -3011,7 +3011,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-cmp]
 { const mo = new MutationObserver(() => { if ($("#itemPg").hidden) ipCmp = ""; cmpBar(); }); mo.observe($("#itemPg"), {attributes:true, attributeFilter:["hidden"]}); mo.observe(document.body, {attributes:true, attributeFilter:["data-view"]}); }
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
-   Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); its part names and prices were checked on screen in gun-shop footage on 9 Dec (tools/video-stills/gun-attachments.json: muzzles, optics, lights, magazines and the 14-inch barrel all match; two more foregrips added); the Treadbound foregrips' effects were read again on the Moreland 850 (vAnother Level, launch streams, 10 Dec); the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
+   Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); its part names and prices were checked on screen in gun-shop footage on 9 Dec (tools/video-stills/gun-attachments.json: muzzles, optics, lights, magazines and the 14-inch barrel all match; two more foregrips added); the Treadbound foregrips' effects were read again on the Moreland 850 (vAnother Level, launch streams, 10 Dec); the Duke 556's menu at Phil's Ammu-Nation (Solo Supra, 10 Dec) adds its Treadbound Tactical foregrip, aftermarket iron sight and stocks; the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */
 const GSLOT = [["optic","Optic"],["muzzle","Muzzle"],["mag","Magazine"],["barrel","Barrel"],["bolt","Bolt"],["hguard","Handguard"],["fgrip","Foregrip"],["light","Light"],["grip","Grip"],["stock","Stock"],["trig","Trigger"]];
 /* parts: key: [slot, name, usual price, accuracy, handling, range, sure (2 = two guides agree, 1 = one guide, 0 = effect not published, counted as no change), note] */
 const GPART = {
@@ -3070,7 +3070,7 @@ const GMAG = {w21:[[24,110],[33,130]], w14:[[20,110],[30,180],[40,235]], w28:[[8
 /* parts named in that gun's own Modify menu by a guide; other guns get their class's usual slots, marked as a guess */
 const GKIT = {
  w21:{optic:GALL("optic").filter(k => k !== "ir"), muzzle:GALL("muzzle"), mag:1, barrel:["b14"], hguard:["hg"], fgrip:["tbc","adc","tbt","aft"], light:GALL("light"), grip:["pg"], stock:["sm","sl"], trig:["ct"]},
- w14:{optic:GALL("optic"), muzzle:["dtb","amb","lab","ams","dts"], mag:1, barrel:["b7","b10","b14","b18"], bolt:["tb"], hguard:["hgm","hgp"], fgrip:["tbc","adc","aft"], light:["bht"], grip:["pg"], trig:["ct"]},
+ w14:{optic:["ai", ...GALL("optic")], muzzle:["dtb","amb","lab","ams","dts"], mag:1, barrel:["b7","b10","b14","b18"], bolt:["tb"], hguard:["hgm","hgp"], fgrip:["tbc","adc","tbt","aft"], light:["bht"], grip:["pg"], stock:GALL("stock"), trig:["ct"]},
  w9:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, barrel:["b16"], fgrip:["aft"]},
  w19:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, stock:["sh"]},
  w28:{optic:GALL("optic"), muzzle:["dts","ams"], mag:1, light:GALL("light"), fgrip:["tbc","tbt","aft"]},
