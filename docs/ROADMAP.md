@@ -2,6 +2,15 @@
 
 **Start here if you are a new thread or team.** Read this file, then `CLAUDE.md`, `docs/HANDOFF.md` §1–3, and your lane's last Progress line in `docs/lanes/`. Emma (9 Dec): "make sure our long term update plan with gaps … are up to date", "merge everything to live soon and write a handover". Every lane edits its own section here when a batch lands; the newest dated line wins.
 
+## 0. Resume here (10 Dec 2026, 17:10 UTC, weekly usage at 97%; the other account picks up from 7pm)
+Everything below is pushed and live on main. Each lane's own pick-up note:
+- **Pictures** (Emma's PC only): `docs/lanes/images.md`, top of Progress ("Pictures handover, 10 Dec 17:10"); counts in §4 Pictures below.
+- **Research**: `docs/lanes/content.md` / `looks.md` latest Progress line ("Research handover for 7pm account").
+- **Walkthrough depth** (content): §4b handover below, next = Chapter 3 thin entries, then Ch2 leftovers, Ch4, Ch5.
+- **Pins and map**: §4 Pins below and `docs/PIN-CHECKS.md`; county lines are being hand-traced from the official map by the pins thread (no open data).
+- **UI**: §4 UI below and the Handover section in `docs/lanes/usability.md`.
+Rules unchanged: push to main once checks pass, spoiler-free reports (Emma is in Chapter 2), use less (Sonnet for routine, one reply per batch).
+
 ## 1. What the app is
 A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK English, **she is in Chapter 2**). One page, `index.html` (vanilla JS), data in `data/*.js` (plain globals, no functions), served by GitHub Pages from `main`: https://emmachilds98-wq.github.io/Demma-GTA/ . State is in her browser (`localStorage` key `leonida-guide`); routing is by URL hash. Not affiliated with Rockstar; `noindex`.
 - **Data files** (`CLAUDE.md` Layout has the full map): `missions.js` (M, SIDE, WALK, WALKM walkthroughs), `finds.js`, `secrets.js` (encounters, ENC, GOPS, ROB), `info.js` (TIPS groups, CODES, CHEATS, TROPHIES), `shops.js`, `weapons.js`, `map.js` (GPL places, layers), `looks.js`, `wiki.js`, `stills.js` (generated).
@@ -29,6 +38,8 @@ A private, phone-first GTA VI story companion for Emma (Ultimate Edition, UK Eng
 ## 4. Lanes: state, next steps, gaps
 
 ### UI (app lane, Opus; file `docs/lanes/usability.md`)
+- **10 Dec, all live**: ‹ Back chip in the top bar (history.state keeps depth `d` and previous address `p`; new pushState calls must keep them via `navSt`); phone top bar tucks away on scroll down and starts 10 px lower to clear the phone's top fade; pages 1080 px wide on PC; Your look switch Jason · Lucia · All · Shared (Shared = both can wear; pill "Jason + Lucia", two-tone); Clothes All is one shuffled mix; Sort menus replace order buttons (Clothes, Tattoos, Hair); Your look loads more cards on scroll (no Show more); search covers clothes, tattoos, salons, radio, crime how-tos, car parts and fish.
+- **UI next**: a page for the 35 fish (`FISH` is only in search); jewellery sort if it grows; check the phone top fade on a real phone (Emma's word); wire county lines when the pins thread hands over the traced data (switch next to "Extra town names").
 - **State**: side menu from the logo (`SNAV_CFG`), Guns menu group, per-step map links and one pin per mission, pin symbols per layer kind, Good to know on finds and shops, Hunt list, compare, search groups, progress pages.
 - **Next**: split Controls and mechanics into separate pages; tidy Your look; clothing "Buy at" links; merge the two "Guns" search groups; map filter walk and "Near: map centre" chip; one page per thing; keep the side menu in step with new Tips groups (add a row per page).
 - **Gaps**: outbound links listed in §2 item 3; Tips is now long, so consider an in-page index or search jump for groups.
