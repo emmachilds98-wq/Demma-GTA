@@ -58,7 +58,7 @@ const GOOD = {
  "n5":{"buy": "Expanded selection of guns, mods and ammo.", "tip": "Sells Woodhatch Longshot (a special version)."},
  "n6":{"buy": "Expanded selection of guns, mods and ammo.", "tip": "Sells The Silver 1922, Sand Storm ES9 (special versions)."},
  "n7":{"buy": "Standard selection of guns, mods and ammo."},
- "n8":{"buy": "Expanded selection of guns, mods and ammo.", "tip": "Sells Honky Tonk Mustang .357, Star Spangled 556 (special versions)."},
+ "n8":{"buy": "Expanded selection of guns, mods and ammo.", "tip": "Sells Honky Tonk Mustang .357, Star Spangled 556 (special versions). One visit counted 8 pistols, 5 revolvers, 8 SMGs, 11 shotguns, 6 assault rifles, 4 tactical rifles, 5 sniper rifles, a machine gun and a launcher, plus a Bundles tab (one guide)."},
  "n9":{"buy": "Standard selection of guns, mods and ammo.", "tip": "Sells Moneymaker W-10 (a special version)."},
  "n10":{"buy": "Standard selection of guns, mods and ammo.", "tip": "Sells Neon Sunset Type 9 (a special version)."},
  "n11":{"buy": "Standard selection of guns, mods and ammo.", "tip": "Sells Little Cuba Hind (a special version)."},
