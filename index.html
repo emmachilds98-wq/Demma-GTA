@@ -109,6 +109,7 @@ select:focus,input[type=number]:focus,button:focus-visible,.hd input:focus-visib
 .it.open>.bdy{display:block}
 .bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.tx{min-width:0}.bds .bd.lo{white-space:normal;max-width:100%;overflow-wrap:anywhere}.it:has(> .rel){flex-wrap:wrap}.it > .rel{flex:1 0 100%;margin-top:6px}
 .bd{font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.it.bug p{margin:4px 0}.bgf{margin:2px 0 6px;padding-left:20px}.bgf li{margin:2px 0}.lkbug{margin:4px 2px 8px;font-size:13px}.tlnk{background:none;border:0;padding:0;color:var(--sea);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .bd.r{background:color-mix(in srgb,var(--coral) 16%,var(--card));color:var(--coral)}
 .bd.g{background:color-mix(in srgb,var(--sea) 16%,var(--card));color:var(--sea)}
 .bd.y{background:color-mix(in srgb,var(--sun) 16%,var(--card));color:var(--sun)}
@@ -1795,8 +1796,8 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
   <section class="view" id="v-more" data-name="More">
     <h1 id="moreH">More</h1>
     <p class="appupd"><button class="btn ghost sm" id="appUpd" type="button">Get the latest version</button> <small id="appVer"></small></p>
-    <div class="chips" id="subTabs"><button data-sub="home" class="suball">All</button><button data-sub="photos">Photos</button><button data-sub="looks">Your look</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="how">How it works</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
-    <div class="sub" id="sub-home"><!-- 9 Dec 2026 (Emma: "action all"): More is a short Settings and Help page; the side menu from the logo reaches everything --><h2 class="mth">Settings</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div><h2 class="mth">Help</h2><div class="mtiles"><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Which button does what</small></button><button type="button" class="mtile" data-sub="how"><b>How it works</b><small>Rules, Focus, police, people</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>What counts for 100%</small></button></div><h2 class="mth">Quick guides</h2><div class="chips mqg"><button type="button" data-sub="tips" data-tipg="Fishing">Fishing</button><button type="button" data-sub="tips" data-tipg="Kill or spare? Each method and your profile">Kill or spare?</button><button type="button" data-sub="tips" data-tipg="Criminal Profile">Criminal Profile</button><button type="button" data-sub="tips" data-tipg="Busted or wasted">Loot bags</button><button type="button" data-sub="tips" data-tipg="Guns and gun shops">Gun colours</button><button type="button" data-sub="tips" data-tipg="Waiting or stuck">Waiting or stuck</button><button type="button" data-sub="tips" data-tipg="Who's who: people you work with">People you work with</button></div><h2 class="mth">Everything else</h2><div class="mlnks"><button type="button" class="mlnk" data-sub="money">Money<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="play">Activities<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="crime">Robbery and police<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="trophies">Trophies<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="cheats">Cheats<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="radio">Radio<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="wiki">Who's who<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="photos">Photos<span aria-hidden="true">›</span></button></div><p class="note mtip">Tip: tap the logo at the top left for every area of the guide.</p></div>
+    <div class="chips" id="subTabs"><button data-sub="home" class="suball">All</button><button data-sub="photos">Photos</button><button data-sub="looks">Your look</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="bugs">Bugs</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="how">How it works</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
+    <div class="sub" id="sub-home"><!-- 9 Dec 2026 (Emma: "action all"): More is a short Settings and Help page; the side menu from the logo reaches everything --><h2 class="mth">Settings</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div><h2 class="mth">Help</h2><div class="mtiles"><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Which button does what</small></button><button type="button" class="mtile" data-sub="how"><b>How it works</b><small>Rules, Focus, police, people</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>What counts for 100%</small></button><button type="button" class="mtile" data-sub="bugs"><b>Known bugs</b><small>Game bugs, fixes, patches</small></button></div><h2 class="mth">Quick guides</h2><div class="chips mqg"><button type="button" data-sub="tips" data-tipg="Fishing">Fishing</button><button type="button" data-sub="tips" data-tipg="Kill or spare? Each method and your profile">Kill or spare?</button><button type="button" data-sub="tips" data-tipg="Criminal Profile">Criminal Profile</button><button type="button" data-sub="tips" data-tipg="Busted or wasted">Loot bags</button><button type="button" data-sub="tips" data-tipg="Guns and gun shops">Gun colours</button><button type="button" data-sub="tips" data-tipg="Waiting or stuck">Waiting or stuck</button><button type="button" data-sub="tips" data-tipg="Who's who: people you work with">People you work with</button></div><h2 class="mth">Everything else</h2><div class="mlnks"><button type="button" class="mlnk" data-sub="money">Money<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="play">Activities<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="crime">Robbery and police<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="trophies">Trophies<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="cheats">Cheats<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="radio">Radio<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="wiki">Who's who<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="photos">Photos<span aria-hidden="true">›</span></button></div><p class="note mtip">Tip: tap the logo at the top left for every area of the guide.</p></div>
     <div class="sub" id="sub-photos">
       <p class="lead">Official shots, plus your own.</p>
       <div class="chips" id="galTabs"></div>
@@ -1804,6 +1805,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     </div>
     <div class="sub" id="sub-looks">
       <div class="lkbar"><div class="seg2" id="lkWho" role="group" aria-label="Character"></div><button type="button" class="lktg lkue" id="lkUE" aria-pressed="true"></button><p class="lead lklead" id="lkLead"></p></div>
+      <p class="note lkbug">Bought or Ultimate Edition clothes missing? <button type="button" class="tlnk" data-sub="bugs">Known bugs and fixes</button></p>
       <nav class="lkareas" id="lkCats" aria-label="What to change"></nav>
       <div class="chips lkcats lksub" id="lkSub"></div>
       <div class="lktools" id="lkTools">
@@ -1932,6 +1934,10 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <h2 style="margin:18px 0 4px">Random encounters with rewards</h2>
       <p class="note" style="margin:0 0 8px">No map icon: listen for shouting, sirens or gunfire and use Focus to find the source. Once finished they don't come back.</p>
       <div id="encList"></div>
+    </div>
+    <div class="sub" id="sub-bugs"><!-- 10 Dec 2026 (Emma: "shows bugs like this and current update on them as well as any fixes"): data/bugs.js -->
+      <p class="lead">Game bugs players hit, what the patches fixed, and what to do meanwhile.</p>
+      <div id="bugList"></div>
     </div>
     <div class="sub" id="sub-codes">
       <p class="lead">Some are player-reported.</p>
@@ -2102,6 +2108,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 <script src="data/wiki.js"></script>
 <script src="data/steps.js"></script>
 <script src="data/stills.js"></script>
+<script src="data/bugs.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -2807,6 +2814,18 @@ const renderAvoid = () => {
   const groups = f === "all" ? [0,2,3,4,5] : [0, f];
   $("#avoidList").innerHTML = groups.map(k => { const g = AV.filter(a => a.ch === k); return g.length ? `<h2>${cn(k)}</h2>` + g.map(a => `<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${k ? "Ch " + k : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`).join("") : ""; }).join("") || '<p class="empty">Nothing extra for this chapter.</p>';
 };
+/* Known bugs (10 Dec 2026, data/bugs.js): her chapter and earlier by default, later-chapter bugs counted; the chapter bar shows the rest, labelled. */
+const BUGST = {open:["r","Not fixed"], partly:["y","Partly fixed"], fixed:["g","Fixed"], design:["","Not a bug"]};
+const bugRow = b => { const s = BUGST[b.st] || BUGST.open;
+  return `<div class="it bug" id="${b.id}"><div class="nm">${b.t}</div><div class="bds" style="margin:4px 0">${b.ch ? chB(b.ch) || `<span class="bd">Ch ${b.ch}</span>` : '<span class="bd">Any chapter</span>'}<span class="bd ${s[0]}">${s[1]}</span></div>`
+    + `<p class="bgp"><b>Patch:</b> ${b.p}</p><p>${b.w}</p>${b.fix && b.fix.length ? `<p class="bgh"><b>What to do</b></p><ol class="bgf">${b.fix.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}`
+    + `<p class="note">Last checked ${b.chk}. Sources: ${[...new Set((b.src || []).map(x => x[0]))].join(", ")}.</p></div>`; };
+const renderBugs = () => { if (typeof BUGS === "undefined") return; const f = F(), me = st.ch || 1;
+  const show = BUGS.filter(b => f === "all" ? true : (b.ch || 0) <= f), later = f === "all" ? 0 : BUGS.length - show.length;
+  let html = [["Not fixed yet", b => b.st === "open" || b.st === "partly"], ["Not a bug", b => b.st === "design"], ["Fixed by a patch", b => b.st === "fixed"]].map(([h, t]) => { const g = show.filter(t); return g.length ? `<div class="gh"><i class="dot t"></i><b>${h}</b><span class="ct">${g.length}</span></div><div class="gc">${g.map(bugRow).join("")}</div>` : ""; }).join("");
+  if (later) html += `<p class="note">${later} more bugs are from later chapters: pick a chapter or All on the chapter bar to see them.</p>`;
+  if (typeof GPATCH !== "undefined") html += `<div class="gh"><i class="dot t"></i><b>Game updates</b><span class="ct">${GPATCH.length}</span></div><div class="gc">${GPATCH.map(u => `<div class="it"><div class="nm">${u[0]} <small>(${u[1]})</small></div><p>${u[2]}</p></div>`).join("")}</div>`;
+  $("#bugList").innerHTML = html; };
 const codeRow = c => `<div class="it code"><div class="cx"><div class="nm">${c[0]}</div><div class="wh">${c[2]}</div><div class="bds">${chB(c[3])}${c[4] ? '<span class="bd r">Missable</span>' : ""}</div></div><div class="cv">${c[1]}</div></div>`;
 const renderCodes = () => {
   const f = F();
@@ -3989,14 +4008,14 @@ const tracker = () => {
 
 /* navigation */
 const VIEWS = ["now","missions","map","collect","more"];
-const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","how","backup","look"];
-const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",how:"How it works",backup:"Backup"};
+const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","how","backup","look","bugs"];
+const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",how:"How it works",backup:"Backup",bugs:"Known game bugs and fixes"};
 let moreLast = "";
 const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = snaps();
   el.innerHTML = a.length ? a.map((c, i) => { let n = 0, ch = ""; try { const o = JSON.parse(c.s); n = Object.keys(o.done || {}).filter(k => o.done[k]).length; ch = o.ch ? ` · Ch ${o.ch}` : ""; } catch (e) {}
     return `<div class="row bkc"><span><b>${new Date(c.at).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}</b><br><small>${c.why} · ${n} ticks${ch}</small></span><button type="button" class="btn ghost" data-bkcopy="${i}">Restore</button></div>`; }).join("") : `<p class="note">None yet.</p>`; };
 /* REVIEW-2 item 7 (Emma, 5 Dec 2026: loading got slow): More pages are drawn when first opened, not all at start; a chapter change marks them to draw again */
-const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats()}, SUBD = new Set();
+const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats(), bugs:() => renderBugs()}, SUBD = new Set();
 const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset.view === "more" && st.sub === k) SUBR[k](); else SUBD.add(k); });
 /* Long pages fold (Emma 9 Dec 2026, "action all"): on Secrets, Challenges and Cheats each group (.gh + its .gc) folds, the first stays open,
    and a "Jump to" row at the top opens a group and scrolls to it. Open/closed is display only for the session; re-applied when a page re-renders. */
@@ -4069,7 +4088,7 @@ const SNAV_CFG = [ /* an item is [address, label, chapter?, Controls or How it w
   ["Your look", "#c2409f", "looks", [["", [["looks", "Hair", 0, 0, "h"], ["looks", "Clothes: every piece", 0, 0, "ci"], ["looks", "Jewellery, watches and glasses", 0, 0, "jw"], ["looks", "Tattoos", 0, 0, "tt"], ["looks", "My items: owned and wanted", 0, 0, "mine"]]], ["Shops", [["collect/s", "Clothes and style shops"]]]]],
   ["Secrets and codes", "#8d73ff", "secrets", [["", [["secrets", "Secrets and easter eggs"], ["codes", "Safe, door and computer codes"], ["cheats", "Cheats"], ["collect/u", "Ultimate Edition extras"]]]]],
   ["Money and crime", "#1fa36a", "more", [["", [["money", "Money and savings"], ["crime", "Robbery and police"]]], ["How it works", [["tips", "Criminal Profile", 0, "Criminal Profile"], ["tips", "Police and wanted stars", 0, "Police"], ["tips", "Busted or wasted: loot bags", 0, "Busted or wasted"]]]]],
-  ["Help", "#0a9bb8", "more", [["", [["tips", "Controls: which button does what"], ["how", "How it works: rules and mechanics"], ["tips", "First hours", 0, "First hours and efficiency"]]], ["World", [["wiki", "Who's who"], ["radio", "Radio"], ["photos", "Photos"]]]]],
+  ["Help", "#0a9bb8", "more", [["", [["tips", "Controls: which button does what"], ["how", "How it works: rules and mechanics"], ["tips", "First hours", 0, "First hours and efficiency"], ["bugs", "Known game bugs and fixes"]]], ["World", [["wiki", "Who's who"], ["radio", "Radio"], ["photos", "Photos"]]]]],
   ["Settings", "#6b7a8a", "more", [["", [["backup", "Story progress and backup"], ["look", "Look, text size and credits"], ["more", "Everything in More"]]]]]];
 const snOpen = () => { const cur = location.hash.slice(1) || "now", has = a => a[3].some(g => g[1].some(x => x[0] === cur));
   $("#sideNav .snp").innerHTML = `<div class="snh"><b>Go to</b><button type="button" class="psx" data-snx aria-label="Close the menu">×</button></div>` + SNAV_CFG.map(a => `<details class="sng"${has(a) ? " open" : ""}><summary style="--c:${a[1]}"><i></i>${a[0]}<span class="cgx"></span></summary><div>${a[3].map(g => (g[0] ? `<p class="sngh">${g[0]}</p>` : "") + g[1].map(x => { const c = x[2] === "me" ? st.ch || 1 : x[2]; return `<button type="button" data-sn="${x[3] ? tPageOf(x[3]) : x[0]}"${c ? ` data-snch="${c}"` : ""}${x[3] ? ` data-sntg="${x[3]}"` : ""}${x[4] ? ` data-snlk="${x[4]}"` : ""}${x[0] === cur && !c && !x[3] ? ' aria-current="page"' : ""}>${x[1]}${x[2] === "me" ? ` <small>(${st.ch || 1})</small>` : ""}</button>`; }).join("")).join("")}</div></details>`).join("");
@@ -4173,6 +4192,7 @@ const PAGEIX = [
   ["chal", "Challenges and 100%", "What counts towards 100%", /^(challenges?|100 ?%?|100 percent|completion(ist)?|hundred percent)$/],
   ["cheats", "Cheats", "After the story", /^(cheats?|cheat codes?)$/],
   ["avoid", "Don't", "Mistakes you can't undo", /^(don'?t|dont|do not|mistakes?|avoid|don'?ts)$/],
+  ["bugs", "Known bugs", "Game bugs, patches and fixes", /^(bugs?|glitch(es)?|known bugs?|patch(es)?|patch notes|updates?|fix(es)?|missing (clothes|outfits?)|outfits? (gone|missing|disappeared))$/],
   ["codes", "Codes", "Safes, doors and computers", /^(codes?|safe codes?|door codes?|keypads?|passwords?|combinations?|safe combinations?)$/],
   ["trophies", "Trophies", "Every trophy and how to get it", /^(trophies|trophy|achievements?|platinum)$/],
   ["tips", "Controls", "Which button does what", /^(controls?|buttons?|button layout|controller|moves|how to play)$/],
