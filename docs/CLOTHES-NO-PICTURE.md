@@ -27,9 +27,8 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Striped Crop Tank
 - To Hell With Me Tank (name seen in other footage)
 
-## Leroy's (2)
+## Leroy's (1)
 
-- Vice City Outline Tank (name seen in other footage)
 - Vice City Top (name seen in other footage)
 
 ## The Wonder Whale (3)
@@ -70,14 +69,9 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Flannel Shirt (name seen in other footage)
 - Scuffed Canvas Low Tops
 
-## Flip Flop House (6)
+## Flip Flop House (1)
 
 - Canvas Slip-Ons (name seen in other footage)
-- Eris Cross Trainers (name seen in other footage)
-- Espadrilles (name seen in other footage)
-- Running Sneakers (name seen in other footage)
-- Slab Skinny Thong Flip Flops (name seen in other footage)
-- Thick Strap Sandals (name seen in other footage)
 
 ## Nifty Threads Island Wear (6)
 
@@ -102,7 +96,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - No. 13 Raglan Top (name seen in other footage)
 - Slim Classic Cargos (name seen in other footage)
 
-## Eris (15)
+## Eris (14)
 
 - Eris Basics Cutout Top (name seen in other footage)
 - Eris Origins Cutout Top (name seen in other footage)
@@ -110,7 +104,6 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Unitard & Runners
 - Eris Basics Slides (name seen in other footage)
 - Eris Rise Low Basics (name seen in other footage)
-- Eris Rook 1 High Basics
 - VC Narcos Cap (name seen in other footage)
 - VC Narcos Headband (name seen in other footage)
 - Eris Basics Track Shorts (name seen in other footage)
@@ -118,7 +111,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Eris Strife 360 Basics (name seen in other footage)
 - Goodwin Tank (name seen in other footage)
 - Let's Get Loaded Tank (name seen in other footage)
-- DWNPLY x Eris High Tops
+- DWNPLY x Eris High Tops (name seen in other footage)
 
 ## Suburban (1)
 
@@ -131,13 +124,12 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Suede & Net Sneakers (name seen in other footage)
 - Leather Low Tops (name seen in other footage)
 
-## Key Lento Kahuna (8)
+## Key Lento Kahuna (7)
 
 - Leonida Cocktail Top (name seen in other footage)
-- Vice Beach Top (name seen in other footage)
+- Vice City Graphic Sweatshirt (name seen in other footage)
 - Vice City Graphic Top (name seen in other footage)
-- Vice City Outline Tank (name seen in other footage)
-- Vice City Stylized Top (name seen in other footage)
+- Vice City Stylized T-Shirt (name seen in other footage)
 - Vice City Top (name seen in other footage)
 - Slab Skinny Thong Flip Flops (name seen in other footage)
 - Basic Swimsuit (name seen in other footage)
@@ -210,10 +202,9 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Heat Raceback Top
 - High Waist Bike Shorts (name seen in other footage)
 
-## Stock 305 (10)
+## Stock 305 (9)
 
 - 777 Hoodie (name seen in other footage)
-- 1 Hole Ski Mask (name seen in other footage)
 - FAILE Tank (name seen in other footage)
 - Rectangle Shades (name seen in other footage)
 - Sports Wrap Shades (name seen in other footage)
@@ -258,11 +249,11 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - 247 Emblem Tank
 - 247 Retro Emblem T-Shirt
 - 247 Truck Tank
-- 247 Big Chug Tank
+- 247 Big Chug Tank (name seen in other footage)
 - 247 Graphic Tank
-- 247 Chuggernaut T-Shirt
+- 247 Chuggernaut T-Shirt (name seen in other footage)
 - 247 Retro Emblem Tank
-- 247 Chuggernaut Tank
+- 247 Chuggernaut Tank (name seen in other footage)
 
 ## Ajax Gym (4)
 
@@ -437,13 +428,13 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Vice Vinyl Cap
 - Vice Vinyl Sweatshirt
 - Vice Vinyl T-Shirt
-- Vice Vinyl Zipped Hoodie
+- Vice Vinyl Zipped Hoodie (name seen in other footage)
 
 ## Xero Food Mart (4)
 
 - Ambrosia Cap
 - Crystal Wave Graphic T-Shirt
-- 247 Logo Tank
+- 247 Logo Tank (name seen in other footage)
 - 247 Truck T-Shirt
 
 ## XYZ Market (2)
