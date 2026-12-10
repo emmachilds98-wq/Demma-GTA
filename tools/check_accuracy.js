@@ -171,8 +171,10 @@ const srv = http.createServer((q, r) => {
   errors.forEach(e => out.push("console error: " + e));
   // site size (REVIEW-2 #14): GitHub Pages sites are limited to 1 GB; warn past 800 MB so pictures can move out before it bites
   const du = dir => fs.readdirSync(dir, { withFileTypes: true }).reduce((t, e) => { if ([".git", "node_modules"].includes(e.name)) return t; const f = path.join(dir, e.name); return t + (e.isDirectory() ? du(f) : e.isFile() ? fs.statSync(f).size : 0); }, 0);
-  const siteMB = Math.round(du(root) / 1048576);
-  if (siteMB > 800) out.push(`site is ${siteMB} MB: GitHub Pages stops at 1 GB, move picture packs to a second site (docs/archive/REVIEW-2.md #14)`);
+  /* the deploy turns the op/*.json packs into plain files (tools/split_full.py), about three quarters of their size */
+  const packB = fs.readdirSync(path.join(root, "op")).filter(f => f.endsWith(".json")).reduce((t, f) => t + fs.statSync(path.join(root, "op", f)).size, 0);
+  const siteMB = Math.round((du(root) - packB * 0.25) / 1048576);
+  if (siteMB > 800) out.push(`site is ${siteMB} MB: GitHub Pages stops at 1 GB, move pictures to a second site (docs/archive/REVIEW-2.md #14)`);
   await b.close(); srv.close();
   const flagged = out.filter(x => !x.includes("(info)"));
   console.log(out.length ? out.join("\n") : "OK");

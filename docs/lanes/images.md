@@ -9,6 +9,7 @@
 **Low-usage method (9 Dec 2026): `docs/LOW-USAGE.md`**: visible Brave tab, double-speed menu playback, several videos per run, one script for OCR matching, checks and building, spaced YouTube searches, one chat report every three batches.
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 10 Dec 20:15 UTC (app lane): the deploy now splits the `op/*.json` packs into one file per picture (`op/f/`), so the live site is ~650 MB instead of ~800. Keep building packs as before; `check_accuracy.js` now reports the deployed size. Room for roughly 10 more batches before the 800 MB warning; a second picture site is Emma's call (asked 10 Dec).
 ### Handover, 10 Dec 17:10 UTC (Emma at 97% weekly usage; next account picks up from 19:00)
 - Live on main up to batch 97 (c3db33c); the PC session paused on the usage limit mid-way through the last clothes capture. On resume: pull, check Downloads for the newest gta-cc-frames-N.json / ccgtaN chunks, run tools/video-stills/pipeline.py on them, go live. Next free name = one above the highest ccgtaN in Downloads.
 - Clothes: 268 of 1,531 bare; Jason+Lucia pairs 108 of 419 shared (311 still need the second character). Unfilmed list: docs/CLOTHES-NO-PICTURE.md (mostly small sellers: convenience stores, gun shops, gyms, yard sales). New footage only from new creators, non-English videos, try-on/haul videos; check near-miss names on one contact sheet per shop.

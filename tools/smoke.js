@@ -9,7 +9,7 @@
 // `npm i playwright` once on Emma's PC).
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
-const root = path.resolve(__dirname, "..");
+const root = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : path.resolve(__dirname, ".."); /* SITE_ROOT: test a built site, e.g. the deploy's _site after tools/split_full.py */
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? +process.argv[i + 1] : d; };
 const CH = arg("--ch", 2), W = arg("--width", 420);
 

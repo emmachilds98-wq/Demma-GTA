@@ -26,7 +26,7 @@ Elsewhere:
 Exit codes: 0 live and matching; 2 not pushed; 3 no deploy run;
             4 deploy failed; 5 live site doesn't match.
 """
-import argparse
+import re, argparse
 import json
 import subprocess
 import sys
@@ -159,7 +159,7 @@ def main():
     if run("git", "rev-parse", "--verify", "--quiet", base, check=False) == "":
         base = run("git", "rev-list", "--max-parents=0", "HEAD").splitlines()[0]
     changed = run("git", "diff", "--name-only", "--diff-filter=AM", base, "HEAD").splitlines()
-    paths = ["index.html"] + [f for f in changed if f != "index.html" and f not in STAMPED and not f.startswith(NOT_SERVED)]
+    paths = ["index.html"] + [f for f in changed if f != "index.html" and f not in STAMPED and not f.startswith(NOT_SERVED) and not re.fullmatch(r"op/[^/]+\.json", f)]  # packs become op/f/ files at deploy (split_full.py)
     want = {f: run("git", "show", f"HEAD:{f}", raw=True) for f in paths}
     deadline = time.time() + a.live_timeout
     while True:
