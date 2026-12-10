@@ -1002,3 +1002,4 @@ const QPINS = {
 };
 
 const QALIAS = {e3:"sq2-0"}; /* a secret or item pin id that opens another quest's places */
+const QPLACE = {"Dalton Island":[1738,-1355,400],"Peacock Bay Condominiums":[-1196,-1905,300],"La Perle multi-storey car park":[-924,1449,300],"Papa Audacity's tent, south Ocean Beach":[1727,500,400]}; /* rough areas for STEPS place names that GPL lacks: town or island centres from GLOC/TOWNS (map lane, 10 Dec 2026) */

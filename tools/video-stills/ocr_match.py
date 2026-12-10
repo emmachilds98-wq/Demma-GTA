@@ -47,24 +47,35 @@ if not a.all:
 skip = lambda r: (r["item"], r.get("who")) in havewho if a.pair and r.get("who") in ("J", "L") else r["item"] in have
 
 # crop the menu header and the name/price panel, upscale, stack: much better OCR than the full frame
-tmp = tempfile.mkdtemp(prefix="ocr")
-paths = {}
-for f in sorted(glob.glob(os.path.join(a.frames, "*.jpg"))):
-    m = re.match(r"(.+)-(\d{4})\.jpg$", os.path.basename(f))
-    if not m:
-        continue
-    im = Image.open(f).convert("L"); W, H = im.size
-    head = im.crop((0, 0, int(W * .80), int(H * .12)))
-    body = im.crop((0, int(H * .50), int(W * .52), int(H * .84)))
-    canvas = Image.new("L", (max(head.width, body.width), head.height + body.height + 20), 0)
-    canvas.paste(head, (0, 0)); canvas.paste(body, (0, head.height + 20))
-    canvas = canvas.resize((canvas.width * 2, canvas.height * 2), Image.LANCZOS)
-    p = os.path.join(tmp, os.path.basename(f)[:-4] + ".png"); canvas.save(p)
-    paths[p] = (f, m.group(1), int(m.group(2)))
-lst = os.path.join(tmp, "list.txt"); res = os.path.join(tmp, "ocr.json")
-open(lst, "w", encoding="utf8").write("\n".join(paths))
-subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "ocr.ps1"), "-List", lst, "-Out", res], check=True)
-ocr = json.load(open(res, encoding="utf-8-sig"))
+# re-match from saved OCR (no OCR run): <framesdir> = a .json listing earlier out.json files; each keeps the text it read
+if a.frames.endswith(".json"):
+    paths, ocr = {}, {}
+    for oj in json.load(open(a.frames, encoding="utf8")):
+        fd = os.path.join(os.path.dirname(oj), "frames")
+        d = json.load(open(oj, encoding="utf8"))
+        for r in d["unmatched"] + d["low"] + d["auto"]:
+            f = os.path.join(fd, "%s-%04d.jpg" % (r["video"], r["t"]))
+            if os.path.exists(f) and r.get("text"):
+                paths[f] = (f, r["video"], r["t"]); ocr[f] = r["text"]
+else:
+    tmp = tempfile.mkdtemp(prefix="ocr")
+    paths = {}
+    for f in sorted(glob.glob(os.path.join(a.frames, "*.jpg"))):
+        m = re.match(r"(.+)-(\d{4})\.jpg$", os.path.basename(f))
+        if not m:
+            continue
+        im = Image.open(f).convert("L"); W, H = im.size
+        head = im.crop((0, 0, int(W * .80), int(H * .12)))
+        body = im.crop((0, int(H * .50), int(W * .52), int(H * .84)))
+        canvas = Image.new("L", (max(head.width, body.width), head.height + body.height + 20), 0)
+        canvas.paste(head, (0, 0)); canvas.paste(body, (0, head.height + 20))
+        canvas = canvas.resize((canvas.width * 2, canvas.height * 2), Image.LANCZOS)
+        p = os.path.join(tmp, os.path.basename(f)[:-4] + ".png"); canvas.save(p)
+        paths[p] = (f, m.group(1), int(m.group(2)))
+    lst = os.path.join(tmp, "list.txt"); res = os.path.join(tmp, "ocr.json")
+    open(lst, "w", encoding="utf8").write("\n".join(paths))
+    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(HERE, "ocr.ps1"), "-List", lst, "-Out", res], check=True)
+    ocr = json.load(open(res, encoding="utf-8-sig"))
 
 # the category is the menu's own second header line; never guess it from a shop name like "Hair by Clair"
 CATS = {"HAIRCOLOR": "k", "FACIALHAIRCOLOR": "k", "MAKEUP": "m", "NAILS": "n", "BEARD": "b", "FACIALHAIR": "b", "HAIRSTYLE": "hc"}
