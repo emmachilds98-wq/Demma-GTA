@@ -3,7 +3,7 @@
    key: a SIDE quest id (sq<chapter>-<index>, as in WALK/QPINS) or a WALKM mission name.
    place: [x, y, r] in game coordinates, copied from a pin already in the app (r as on that pin, 0 = exact, 30-80 = spot, 100+ = rough area; Freddie uses his bunker car pin widened to 80 for the compound),
           or a place-name string where no pin exists yet (match it to GPL by name before drawing).
-   src: "pin" (an existing app map pin), "gpl" (GPL place), "start" (the side-quest start layer, rough), "name" (not pinned yet).
+   src: "pin" (an existing app map pin), "gpl" (GPL place), "start" (the side-quest start layer, rough), "name" (not pinned yet), "ogm" (Open GTA 6 Map place, converted to game coordinates; r 300+ = the area only, the exact stop isn't marked).
         A trailing " 1g" means the stop rests on one guide. Wording is our own, from the quest cards in missions.js. */
 var STEPS = {
  "sq2-1": {ch:2, who:"E", name:"Moses: Steal Vehicles for Moses", pts:[
@@ -36,8 +36,8 @@ var STEPS = {
   ["Ch 3 · Kit Car wreck 5: mansion garage, north-west Capri", [-7433,598,40], "pin"],
   ["Collect each rebuilt car at Wyman's World Auto Salvage", "Wyman's World Auto Salvage", "name"]]},
  "Get Shirley's Rum": {ch:1, who:"J", name:"Shirley: rum, then the scooter", pts:[
-  ["Buy rum at Three Sheets Liquor", "Three Sheets Liquor", "name"],
-  ["Take it back to Shirley", "Shirley's house, beside her Penumbra", "name"],
+  ["Buy rum at Three Sheets Liquor", [-2477,-5974,40], "ogm"],
+  ["Take it back to Shirley", [-2291,-5526,40], "ogm"],
   ["Steal the Scooter: Peggy's scooter by the stairs across the water", "Peggy's House", "gpl"],
   ["Ride it back and park it inside Shirley's gate", [-2290,-5529,40], "pin"]]},
  "Check Out McKittrick Farm (Kyle 1)": {ch:2, who:"E", name:"Kyle: farm, chemicals, Buddy?", pts:[
@@ -58,7 +58,7 @@ var STEPS = {
   ["Talk on the intercom by the bunker door", [-2441,5426,80], "pin"],
   ["After his text: up the water tower in the north-east corner, then the bunker door", [-2441,5426,80], "pin"]]},
  "sq1-2": {ch:1, who:"J", name:"Cal: Catch a Bigger Fish", pts:[
-  ["Fishing circle in Gambit Bay, west of Key Lento by the Shoeless Keys", "Gambit Bay", "name"]]},
+  ["Fishing circle in Gambit Bay, west of Key Lento by the Shoeless Keys", [-2781,-5238,400], "ogm"]]},
  "Join a Street Race (Yago 1)": {ch:3, who:"J", name:"Yago: four street races", pts:[
   ["Join a Street Race: the Salton meetup", [-1320,-286,250], "start"],
   ["Bumper to Bumper: the restaurant, Little Cuba", [-1166,145,250], "start"],
@@ -66,7 +66,7 @@ var STEPS = {
   ["Brother To Brother: El Rincón Notorio, back door", "El Rincón Notorio", "gpl"]]},
  "sq3-0": {ch:3, who:"L", name:"Andy (Lucia only)", pts:[
   ["Andy's new house, Belville", [-1132,2786,250], "start"],
-  ["Package 1: back-garden table, Lake Bonner estates", "Lake Bonner", "name"],
+  ["Package 1: back-garden table, Lake Bonner estates", [48,3510,400], "ogm"],
   ["Package 2: the Cellerica market stall, north Vice City", "Cellerica stall, north Vice City market", "name"],
   ["Peach!: the bench in Belville, then the compound", [-1132,2786,250], "start"],
   ["Read the Label: the stolen van, north Vice City", [-445,2394,250], "start"],
@@ -77,10 +77,10 @@ var STEPS = {
   ["The Unknown Stuntman: black and pink tent, south end of Ocean Beach", "Papa Audacity's tent, south Ocean Beach", "name"],
   ["Trial by Tire: multi-storey car park, La Perle", "La Perle multi-storey car park", "name"],
   ["Quit Your Job, Sell Your House: helipad, Peacock Bay Condominiums", "Peacock Bay Condominiums", "name"],
-  ["AudaCity Stunts: gold statue, Dalton Island", "Dalton Island", "name"],
+  ["AudaCity Stunts: gold statue, Dalton Island", [1872,-1338,300], "ogm"],
   ["AudaCity Stunts: river ramp at Leonida Power and Light", [-2512,1091,30], "pin"],
   ["AudaCity Stunts: Ocean Beach Parking roof", [1430,1312,40], "pin"],
-  ["AudaCity Stunts: St. Vitus Medical Center car-park roof", "St. Vitus Medical Center", "name"],
+  ["AudaCity Stunts: St. Vitus Medical Center car-park roof", [1366,2246,150], "ogm"],
   ["AudaCity Stunts: sign at Mastadon Sand Mill", "Mastadon Sand Mill", "name"],
   ["Catching a Whale: Sundown Private Airfield", "Sundown Private Airfield", "gpl"],
   ["The Audacity: launch party, Neo Paloma Apartments", "Neo Paloma Apartments", "gpl"]]},
