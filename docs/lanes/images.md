@@ -63,3 +63,11 @@
 - Browser batches over ~2 min time out: keep waits to ~50 s per browser_batch. After a form-POST export the tab is on the receiver: navigate to robots.txt before each slice.
 - Deploys queue and take 6-15 min; push once per batch, then check_live. A flaky "no artifact" deploy failure is fixed by the next push.
 - Leads left: VzIIbgwlbYg (75 min, special clothes/masks/bikinis), UuxCvTn_tpc (Mr Lawrence, all items J+L), SO_JLt1pJNg, PGETcspL2j0 done, IKWIytOgz3Q done.
+
+### 10 Dec (batches 83-91, clothes pictures)
+- Pipeline needs a store hint for any single-store video whose menu header isn't the brand (souvenir shops, Mud Club): `--shop=VID:0-9999=Brand`. Use the `--shop=` form (ids can start with "-").
+- New catalogue rows: re-match saved OCR without re-running OCR: pass a `.json` list of earlier `out.json` files as ocr_match's frames argument. It found 198 stills for 305 new rows in 90 seconds.
+- Export 200 frames per post (`__exp2` in youtube.com localStorage). Video length: fetch the watch page and read `lengthSeconds`.
+- Yield: single-character, single-store tours (Dragonsubmann, EPICTREASURE) give 20-57 stills each; mixed all-store videos give very few.
+- Last capture database used: ccgta92.
+
