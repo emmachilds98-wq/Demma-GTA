@@ -10857,19 +10857,22 @@
    "item": "xjw-heavy-cuban-link-bracelet-silver-black-steel-gold",
    "video": "Rj2alOXiKqA",
    "t": 280,
-   "caption": "Heavy Cuban Link Bracelet in silver"
+   "caption": "Heavy Cuban Link Bracelet in silver",
+   "who": "J"
   },
   {
    "item": "xjw-heavy-skull-link-bracelet-silver-black-obsidian-gold",
    "video": "Rj2alOXiKqA",
    "t": 288,
-   "caption": "Heavy Skull Link Bracelet in silver"
+   "caption": "Heavy Skull Link Bracelet in silver",
+   "who": "J"
   },
   {
    "item": "xjw-heavy-skull-link-bracelet-silver-black-obsidian-gold",
    "video": "Rj2alOXiKqA",
    "t": 296,
-   "caption": "Heavy Skull Link Bracelet in black obsidian"
+   "caption": "Heavy Skull Link Bracelet in black obsidian",
+   "who": "J"
   },
   {
    "item": "xjw-woven-cord-bracelet-tan",
@@ -11479,20 +11482,8 @@
   {
    "item": "xjw-triple-chronograph-watch-gold-brown-leather-gold-chestnut-leather",
    "video": "CkmRZ2tIa4I",
-   "t": 118,
-   "caption": "Bargain World on the map: Port Gellhorn, watches $19 to $24"
-  },
-  {
-   "item": "xjw-triple-chronograph-watch-gold-brown-leather-gold-chestnut-leather",
-   "video": "CkmRZ2tIa4I",
    "t": 128,
    "caption": "Triple Chronograph Watch in gold and brown leather, $19, on the shop menu"
-  },
-  {
-   "item": "xjw-takio-digital-watch-black-silver-red",
-   "video": "CkmRZ2tIa4I",
-   "t": 144,
-   "caption": "Hamlet Thrift shop front"
   },
   {
    "item": "xjw-takio-digital-watch-black-silver-red",
@@ -11509,20 +11500,8 @@
   {
    "item": "xjw-takio-digital-watch-pink-silver-lime-green-or-lavender-black-red",
    "video": "CkmRZ2tIa4I",
-   "t": 172,
-   "caption": "MID, Ocean Beach on the map: watches $60 to $75"
-  },
-  {
-   "item": "xjw-takio-digital-watch-pink-silver-lime-green-or-lavender-black-red",
-   "video": "CkmRZ2tIa4I",
    "t": 184,
    "caption": "Takio Digital Watch in black, $60, at MID"
-  },
-  {
-   "item": "xjw-triple-chronograph-watch-gunmetal-chainlink",
-   "video": "CkmRZ2tIa4I",
-   "t": 226,
-   "caption": "Ferruccio Tucci, Ocean Beach on the map (also Decor District, Waning Sands)"
   },
   {
    "item": "xjw-triple-chronograph-watch-gunmetal-chainlink",
@@ -11558,37 +11537,43 @@
    "item": "xjw-vice-beach-cap-twelve-colours",
    "video": "SZc3SxyH9OA",
    "t": 117,
-   "caption": "Vice Beach Cap in olive camo at Billie's Key Lento Gift Shop"
+   "caption": "Vice Beach Cap in olive camo at Billie's Key Lento Gift Shop",
+   "who": "J"
   },
   {
    "item": "xjw-vice-beach-cap-twelve-colours",
    "video": "SZc3SxyH9OA",
    "t": 123,
-   "caption": "Vice Beach Cap in black and orange, $36, at Billie's"
+   "caption": "Vice Beach Cap in black and orange, $36, at Billie's",
+   "who": "J"
   },
   {
    "item": "xjw-vice-beach-cap-twelve-colours",
    "video": "SZc3SxyH9OA",
    "t": 153,
-   "caption": "Vice Beach Cap in turquoise and white at Coastal Souvenirs"
+   "caption": "Vice Beach Cap in turquoise and white at Coastal Souvenirs",
+   "who": "J"
   },
   {
    "item": "xjw-vice-beach-cap-twelve-colours",
    "video": "SZc3SxyH9OA",
    "t": 183,
-   "caption": "Vice Beach Cap in neon red and white at Lost Mines Souvenirs"
+   "caption": "Vice Beach Cap in neon red and white at Lost Mines Souvenirs",
+   "who": "J"
   },
   {
    "item": "xjw-three-sheets-hat-beige",
    "video": "SZc3SxyH9OA",
    "t": 201,
-   "caption": "Three Sheets Hat in beige, $35, at The Wonder Whale"
+   "caption": "Three Sheets Hat in beige, $35, at The Wonder Whale",
+   "who": "J"
   },
   {
    "item": "xjw-mid-modern-cap-three-colours",
    "video": "SZc3SxyH9OA",
    "t": 315,
-   "caption": "MID Modern Cap in black at MID"
+   "caption": "MID Modern Cap in black at MID",
+   "who": "J"
   },
   {
    "item": "xjw-always-late-cap-four-colours",
@@ -12149,12 +12134,6 @@
    "caption": "Gold & burgundy pair at Nola, Peacock Bay"
   },
   {
-   "item": "xjw-double-bar-aviators-three-colours",
-   "video": "eRM5rkptS8Y",
-   "t": 18,
-   "caption": "Nola's shop front in Peacock Bay"
-  },
-  {
    "item": "xjw-cat-eye-shades-four-colours",
    "video": "eRM5rkptS8Y",
    "t": 308,
@@ -12170,7 +12149,8 @@
    "item": "xjw-rimless-metal-shades-platinum-teal-pale-gold-pink-or-silver-brown",
    "video": "eRM5rkptS8Y",
    "t": 353,
-   "caption": "Gold & clear pair (shown here at Stock 305)"
+   "caption": "Gold & clear pair (shown here at Stock 305)",
+   "who": "J"
   },
   {
    "item": "xjw-edgy-cat-eye-shades-rhinestone-black",
@@ -12189,12 +12169,6 @@
    "video": "eRM5rkptS8Y",
    "t": 428,
    "caption": "Tortoiseshell & purple pair at Nola, Peacock Bay"
-  },
-  {
-   "item": "xjw-fur-bucket-hat-snow-leopard-and-more",
-   "video": "TE-krTd3hLo",
-   "t": 90,
-   "caption": "Worn on Lucia at Stock 305 (Ultimate Edition)"
   },
   {
    "item": "w72",
@@ -12465,18 +12439,6 @@
    "video": "wShQdOyKf60",
    "t": 82,
    "caption": "Flash grenade prompt in a car boot"
-  },
-  {
-   "item": "xjw-silk-headscarf-leopard-print-and-more",
-   "video": "qSd9CJG17-Q",
-   "t": 51,
-   "caption": "Silk headscarf, black and orange, worn on Lucia"
-  },
-  {
-   "item": "xjw-silk-headscarf-leopard-print-and-more",
-   "video": "qSd9CJG17-Q",
-   "t": 56,
-   "caption": "Silk headscarf, white and teal tie-dye"
   },
   {
    "item": "c25",
@@ -16559,7 +16521,8 @@
    "item": "xjw-eris-elite-cap-black-and-one-more",
    "video": "zKjyPqk8v4w",
    "t": 1233,
-   "caption": "Eris Elite Cap in Deep Gray & Black, Eris shop menu"
+   "caption": "Eris Elite Cap in Deep Gray & Black, Eris shop menu",
+   "who": "J"
   },
   {
    "item": "xci-eris-eris-elite-cap",
@@ -20652,66 +20615,6 @@
    "video": "d2x25qqsI_k",
    "t": 528,
    "caption": "Rounded Square Shades in Guy Tortoiseshell & Yellow, Dr Froogal shop menu"
-  },
-  {
-   "item": "xjw-bead-choker-monochrome-or-white-green-pink",
-   "video": "wFmJgl9I5og",
-   "t": 276,
-   "caption": "Bead Choker in the menu"
-  },
-  {
-   "item": "xjw-bead-choker-monochrome-or-white-green-pink",
-   "video": "wFmJgl9I5og",
-   "t": 300,
-   "caption": "Bead Choker in the menu"
-  },
-  {
-   "item": "xjw-double-chain-necklace-gold",
-   "video": "wFmJgl9I5og",
-   "t": 804,
-   "caption": "Double Chain Necklace in the menu at Double Chain Identity"
-  },
-  {
-   "item": "xjw-double-chain-necklace-gold",
-   "video": "wFmJgl9I5og",
-   "t": 816,
-   "caption": "Double Chain Necklace in the menu at Double Chain Identity"
-  },
-  {
-   "item": "xjw-drop-earrings-yellow-topaz-diamond",
-   "video": "wFmJgl9I5og",
-   "t": 848,
-   "caption": "Drop Earrings in the menu"
-  },
-  {
-   "item": "xjw-drop-earrings-yellow-topaz-diamond",
-   "video": "wFmJgl9I5og",
-   "t": 856,
-   "caption": "Drop Earrings in the menu"
-  },
-  {
-   "item": "xjw-geometric-drop-earrings-silver-embossed",
-   "video": "wFmJgl9I5og",
-   "t": 908,
-   "caption": "Geometric Drop Earrings in the menu at Fishbone Choker (Silver)"
-  },
-  {
-   "item": "xjw-interlocking-chain-bracelet-gold",
-   "video": "wFmJgl9I5og",
-   "t": 936,
-   "caption": "Interlocking Chain Bracelet in the menu at I"
-  },
-  {
-   "item": "xjw-interlocking-chain-bracelet-gold",
-   "video": "wFmJgl9I5og",
-   "t": 976,
-   "caption": "Interlocking Chain Bracelet in the menu at I"
-  },
-  {
-   "item": "xjw-signet-ring-silver-gold",
-   "video": "wFmJgl9I5og",
-   "t": 1064,
-   "caption": "Signet Ring in the menu"
   },
   {
    "item": "xgz-l-full-grill-set-gold-window-frame",
@@ -33767,20 +33670,6 @@
    "caption": "Double Chain Identity Bracelet in Silver, Stock 305 shop menu"
   },
   {
-   "item": "xjw-round-shades-black-or-gold-black-silver-gray",
-   "video": "1QxlF0CI9u0",
-   "t": 399,
-   "caption": "Round Shades in the menu",
-   "who": "J"
-  },
-  {
-   "item": "xjw-round-shades-black-or-gold-black-silver-gray",
-   "video": "1QxlF0CI9u0",
-   "t": 405,
-   "caption": "Round Shades in the menu",
-   "who": "J"
-  },
-  {
    "item": "xjw-drop-earrings-yellow-topaz-diamond",
    "video": "2H0M2Kl7uFY",
    "t": 207,
@@ -34077,25 +33966,29 @@
    "item": "xjw-silicone-wristband-no-cap-bro-love-is-love-us-flag",
    "video": "YSb5z0nQtPM",
    "t": 615,
-   "caption": "Silicone Wristband in the menu at Aline's Thrift Store"
+   "caption": "Silicone Wristband in the menu at Aline's Thrift Store",
+   "who": "J"
   },
   {
    "item": "xjw-chunky-wood-bead-bracelet-dark-brown-light-brown-or-red-brown",
    "video": "YSb5z0nQtPM",
    "t": 755,
-   "caption": "Chunky Wood Bead Bracelet in Red, Aline's Thrift Store shop menu"
+   "caption": "Chunky Wood Bead Bracelet in Red, Aline's Thrift Store shop menu",
+   "who": "J"
   },
   {
    "item": "xjw-silicone-wristband-no-cap-bro-love-is-love-us-flag",
    "video": "YSb5z0nQtPM",
    "t": 790,
-   "caption": "Silicone Wristband in the menu at Aline's Thrift Store"
+   "caption": "Silicone Wristband in the menu at Aline's Thrift Store",
+   "who": "L"
   },
   {
    "item": "xjw-chunky-wood-bead-bracelet-dark-brown-light-brown-or-red-brown",
    "video": "YSb5z0nQtPM",
    "t": 925,
-   "caption": "Chunky Wood Bead Bracelet in Light Brown, Aline's Thrift Store shop menu"
+   "caption": "Chunky Wood Bead Bracelet in Light Brown, Aline's Thrift Store shop menu",
+   "who": "L"
   },
   {
    "item": "xjw-lion-signet-ring-silver-gold",
@@ -34306,20 +34199,15 @@
    "item": "xjw-raffia-panama-hat-light-with-navy-band",
    "video": "nGlzZEGr0iU",
    "t": 1311,
-   "caption": "Raffia Panama Hat in the menu at Billie's Gift Shop"
+   "caption": "Raffia Panama Hat in the menu at Billie's Gift Shop",
+   "who": "J"
   },
   {
    "item": "xjw-raffia-panama-hat-light-with-navy-band",
    "video": "nGlzZEGr0iU",
    "t": 1323,
-   "caption": "Raffia Panama Hat in the menu at Little Cuba Souvenirs"
-  },
-  {
-   "item": "xjw-takio-digital-watch-pink-silver-lime-green-or-lavender-black-red",
-   "video": "oY_1Gl_8dbE",
-   "t": 503,
-   "caption": "Takio Digital Watch in the menu at Epictreasure",
-   "who": "L"
+   "caption": "Raffia Panama Hat in the menu at Little Cuba Souvenirs",
+   "who": "J"
   },
   {
    "item": "xjw-cuban-link-bracelet-silver-gold",
@@ -34333,12 +34221,6 @@
    "video": "sVUijdZ_LlM",
    "t": 1851,
    "caption": "Bucket Hat in the menu at Dr Froogål"
-  },
-  {
-   "item": "xjw-bucket-hat-white-green-420-print",
-   "video": "sVUijdZ_LlM",
-   "t": 1871,
-   "caption": "Bucket Hat in the menu at Hats"
   },
   {
    "item": "xjw-mid-modern-cap-three-colours",
@@ -36271,20 +36153,6 @@
    "video": "xrts_j3395A",
    "t": 192,
    "caption": "Basic Slides in Black & White Checked, Flip Flop House shop menu",
-   "who": "J"
-  },
-  {
-   "item": "xjw-bucket-hat-white-green-420-print",
-   "video": "9I--m8oBxdY",
-   "t": 275,
-   "caption": "Bucket Hat in the menu",
-   "who": "J"
-  },
-  {
-   "item": "xjw-bucket-hat-white-green-420-print",
-   "video": "9I--m8oBxdY",
-   "t": 303,
-   "caption": "Bucket Hat in the menu",
    "who": "J"
   },
   {
