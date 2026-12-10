@@ -6,6 +6,9 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 10 Dec 2026, wave 6m (map lane): MapMaster curiosities and underwater finds; card clashes explained
+Curiosity guide (44 pins) against `wn`, Underwater Discovery (30) against `ud`: mutual nearest pairs 4 to 40 m apart made the matching spots exact (counts in the commit). Looked at the 179 card name clashes from 6k: 161 are over 1 km apart, so they are the same card name printed at different places (not disagreements); only 8 sit 40 to 100 m apart (Angel 42 m, Great Uncle Sam 44 m, Captain Kreuks 45 m, Reggie Pierce 51 m and similar) and are left dashed under the 40 m rule. ATM guide against the towable ATM layer: only 14 near pairs, and MapMaster lists every ATM, so no promotion. Mission Item guide has too few matches for the weapon and clothing pickup layers.
+
 ## 10 Dec 2026, wave 6l (map lane): MapMaster safes and more vehicles
 Safe guide (129 pins) against `fs`: 71 safes exact (mutual nearest, 4 to 40 m, not Vice-Dale). Car, Bike, Watercraft, Aircraft and Service Vehicle guides (75 new pins) against `sv` by name: only 4 more vehicle spots (the standout list was already covered). Counts of exact layer spots are now 1,844 of 6,453 (was 303 on 8 Dec).
 
