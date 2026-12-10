@@ -98,3 +98,4 @@
 - 10 Dec: Ch2 depth batch 3 (Kyle 1 and 2 via outputlag/gtabase). Remaining Ch2 thin: Impounded Vehicle, Pick Up A Gun, Billy 2, Painkiller Supplier, How Do I Look?, New Look, Coffee Break, Avery Pawn, Kingpin Bowling. Then Ch3.
 - 10 Dec: Ch2 batch 4 (Billy 2, Coffee Break). Ch2 left thin: Impounded Vehicle, Pick Up A Gun, Painkiller Supplier, How Do I Look?, New Look, Avery Pawn, Kingpin Bowling (no per-mission pages found). Moving to Ch3 (gtaboss slugs known).
 - 10 Dec (PC research thread, batch 19): one clothes tip (which shops share stock, which were shut early). Small batch: Emma's weekly usage was at 92%. Next: the 14 mod shops video and the gun-store price list video.
+- 10 Dec: Ch3 depth batch 1 (Here Kitty Kitty, Boobie Time, Car Service, First Impressions). Next Ch3 thin: Caught Slipping, Security Expert, Missing Link, Hidden Charges, Bumper to Bumper, Yago 1/3, Mall Rats, Kyle 3, Yasmani's Jewelry Jobs, Lorena sends, heist parts.
