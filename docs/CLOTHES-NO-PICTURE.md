@@ -74,12 +74,13 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Scuffed Canvas Low Tops
 - Ankle Work Boots (name seen in other footage)
 
-## Flip Flop House (5)
+## Flip Flop House (6)
 
 - Canvas Slip-Ons (name seen in other footage)
 - Eris Cross Trainers (name seen in other footage)
 - Espadrilles (name seen in other footage)
 - Running Sneakers (name seen in other footage)
+- Slab Skinny Thong Flip Flops (name seen in other footage)
 - Thick Strap Sandals (name seen in other footage)
 
 ## Nifty Threads Island Wear (7)
@@ -148,16 +149,19 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Slab Skinny Thong Flip Flops (name seen in other footage)
 - Basic Swimsuit (name seen in other footage)
 
-## De'luge Swimwear (14)
+## De'luge Swimwear (17)
 
 - Crochet Long Sleeve Shirt (name seen in other footage)
 - Crochet Tank (name seen in other footage)
 - Cross Strap Bikini Top (name seen in other footage)
 - Strapless Tube Top
 - Drawstring Chinos (name seen in other footage)
+- Drawstring Pants (name seen in other footage)
+- Skimpy Hike Bikini Bottoms (name seen in other footage)
 - String Thong Bikini Bottoms
 - Thong Bikini Bottoms (name seen in other footage)
 - Tied Thong Bikini Bottoms (name seen in other footage)
+- Scoop Neck Side Slit Dress (name seen in other footage)
 - Cushioned Buckle Sandals (name seen in other footage)
 - Cross Strap Plunge Swimsuit
 - Hard-On Briefs
