@@ -33,6 +33,7 @@ b{font-weight:700}
 /* review 7 Dec 2026 (UX-TEST P3 #9): on a desktop screen the map uses the room: wider page and the map as tall as the window allows */
 @media(min-width:1000px) and (min-height:640px){body[data-view="map"] .app{max-width:1280px}body #lmap{height:max(480px,calc(100vh - 250px))}}
 /* desktop: Collect uses the width, its lists in two columns (8 Dec 2026); Missions keep their single timeline */
+@media(min-width:1100px) and (min-height:640px){body[data-view="looks"] .app{max-width:1280px}}
 @media(min-width:1100px) and (min-height:640px){body[data-view="collect"] .app{max-width:1280px}body[data-view="collect"] #colList .gc{column-count:2;column-gap:0}body[data-view="collect"] #colList .gc>.it{break-inside:avoid}}
 /* desktop two-pane (REVIEW-4 #13, 8 Dec 2026): the map on the left, "In this part of the map" and the deadline line beside it; phones and narrow windows are unchanged */
 @media(min-width:1100px) and (min-height:640px){#v-map.on{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:16px;align-items:start}#v-map.on>.ph2{grid-column:1/-1}#v-map.on>.lfwrap{grid-column:1;grid-row:2/span 6}#v-map.on>.jumps,#v-map.on>.mdue,#v-map.on>.inview{grid-column:2}#v-map.on>.inview{max-height:calc(100vh - 330px);overflow-y:auto}#v-map.on>#sketchBox,#v-map.on>.mcred{grid-column:1/-1}}
@@ -53,6 +54,7 @@ button.brand:focus:not(:focus-visible){outline:none}
 .q svg{position:absolute;left:14px;top:13px;width:18px;height:18px;stroke:var(--muted);pointer-events:none}.qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:700 18px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}.qx[hidden]{display:none}.q input{padding-right:42px}.q input:placeholder-shown{padding-right:12px}.exlink{padding-block:6px;margin-block:-6px}.q input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 header.top,header.top *{-webkit-tap-highlight-color:transparent}
 .prog{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.bkb{flex:none;display:inline-flex;align-items:center;gap:3px;height:36px;max-width:150px;padding:0 12px 0 8px;margin-right:-4px;border-radius:18px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 12.5px Archivo,sans-serif;cursor:pointer}.bkb[hidden]{display:none}.bkb svg{flex:none;width:18px;height:18px}.bkb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:600px){.bkb{width:36px;padding:0;justify-content:center}.bkb span{display:none}}
 .prog b{display:block;color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
 h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,7vw,46px)}
@@ -150,7 +152,9 @@ select:focus,input[type=number]:focus,button:focus-visible,.hd input:focus-visib
 .chbar button{height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer;position:relative}
 .chbar button.on{background:var(--coral);border-color:var(--coral);color:#fff}
 .chbar button.cur::after{content:"";position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--sea);border:1.5px solid var(--card)}
-body[data-view=more][data-sub=looks] .chbar,body[data-view=now] .chbar,body[data-view=res] .chbar,body[data-view=more][data-sub=tips] .chbar,body[data-view=more][data-sub=backup] .chbar,body[data-view=more][data-sub=look] .chbar,body[data-view=more][data-sub=chal] .chbar,body[data-view=more][data-sub=photos] .chbar,body[data-view=map] .chbar{display:none}
+body[data-view=more][data-sub=looks] .chbar,body[data-view=now] .chbar,body[data-view=res] .chbar,body[data-view=more][data-sub=tips] .chbar,body[data-view=more][data-sub=backup] .chbar,body[data-view=more][data-sub=look] .chbar,body[data-view=more][data-sub=chal] .chbar,body[data-view=more][data-sub=photos] .chbar,body[data-view=map] .chbar,body[data-view=more][data-sub=home] .chbar{display:none}
+/* Top bar tucks away while scrolling down on a phone and comes back on the first scroll up (UI review, 10 Dec 2026) */
+@media(max-width:600px){header.top{transition:transform .22s ease}body.hdhid header.top{transform:translateY(-110%)}body.hdhid .fdj{top:0}}
 .code{display:flex;align-items:center;gap:10px;padding:8px 10px}
 .code .cx{flex:1}
 .code .cv{font:800 20px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.04em;color:var(--coral);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1681,6 +1685,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 <body>
 <header class="top"><div class="topin">
   <button class="brand" id="brandBtn" type="button" aria-label="Menu: every area of the guide" aria-controls="sideNav" aria-expanded="false"><span class="blw"><svg class="blogo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1458"/><stop offset=".55" stop-color="#8b3fb8"/><stop offset="1" stop-color="#f472b6"/></linearGradient><linearGradient id="lgU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".6" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient><clipPath id="lgO"><circle cx="35" cy="40" r="17"/></clipPath><clipPath id="lgC"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#lgC)"><rect width="64" height="64" fill="url(#lgS)"/><circle cx="35" cy="40" r="17" fill="url(#lgU)"/><g fill="#7a2f9e" clip-path="url(#lgO)"><rect x="14" y="36" width="44" height="1.6"/><rect x="14" y="40" width="44" height="2"/><rect x="14" y="44.5" width="44" height="2.4"/></g><rect y="47" width="64" height="17" fill="#1a0d33"/><g stroke="#f472b6" stroke-width="1.4" stroke-linecap="round" opacity=".75"><path d="M24 51h22M20 55h30M15 59.5h40"/></g><g fill="#12081f"><path d="M17.5 64c.4-9 1.6-19 5.6-31l1.9.7c-3.2 11.6-4.3 21.2-4.4 30.3z"/><path d="M24.6 33c-4.2-4.6-10-5.6-15-3.6 4.6-.4 8.8.8 12.2 4z"/><path d="M24.6 33c-2.4-5.6-7.6-8.6-13-8.4 4.4 1 8 3.8 10.4 7.6z"/><path d="M24.6 33c.4-6 4-10.4 9.4-11.4-3.8 2.2-6.4 6-7.4 10.6z"/><path d="M24.6 33c4.4-3.4 10.2-3.6 14.6-.8-4.2-.8-8.6 0-12.4 2.4z"/><path d="M24.6 33c3.4 1.2 6 4.6 6.4 9-1.8-3.2-4.4-5.6-7.6-6.8z"/><path d="M24.6 33c-3.6.2-6.8 2.8-8.2 6.8 2.2-2.6 5-4.2 8.2-4.6z"/></g></g></svg><em class="bml" aria-hidden="true">Menu</em></span><span class="bwm">GTA VI <span class="bw2">Guide</span></span></button>
+  <button type="button" class="bkb" id="bkBtn" hidden aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
   <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button type="button" class="qx" id="qx" aria-label="Clear the search" hidden>×</button></div>
   <div class="prog"><b id="pc">0/0</b>missions done</div>
   <button class="rfb" id="rfBtn" type="button" aria-label="Get the latest version of the guide" title="Get the latest version"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Update</span></button>
@@ -2706,7 +2711,17 @@ let cat = "all";
    scrollMem keeps where you were on each address so Back and the tabs put you back there. */
 const scrollMem = {}; let navLast = location.hash || "#now", navCur = null;
 const navHash = () => location.hash || "#now";
-function navTo(h, replace, y) { h = "#" + String(h).replace(/^#/, ""); if (h === navHash()) return; scrollMem[navHash()] = y ?? window.scrollY; try { history[replace ? "replaceState" : "pushState"]({app:1}, "", h); } catch (e) {} navCur = history.state; navLast = h; }
+/* Back chip (Emma 10 Dec 2026: "a way to return to previous page or where we were without overfilling the screen"): every app step keeps
+   its depth (d) and the address it came from (p), so a small ‹ in the top bar shows only when there is somewhere to go back to. */
+const navDepth = () => (history.state && history.state.d) || 0;
+const navSt = x => Object.assign({app:1, d:navDepth(), p:(history.state || {}).p}, x);
+function navTo(h, replace, y) { h = "#" + String(h).replace(/^#/, ""); if (h === navHash()) return; const from = navHash(); scrollMem[from] = y ?? window.scrollY; try { if (replace) history.replaceState(navSt({}), "", h); else history.pushState({app:1, d:navDepth() + 1, p:from}, "", h); } catch (e) {} navCur = history.state; navLast = h; bkSync(); }
+function navName(h) { h = String(h || "").replace(/^#/, "") || "now"; if (/^q=/.test(h)) return "search";
+  if (/^(now|missions|collect|map|looks|more)$/.test(h)) return document.getElementById("v-" + h)?.dataset.name || (h === "looks" ? "Your look" : h);
+  try { for (const a of SNAV_CFG) for (const g of a[3]) for (const it of g[1]) if (it[0] === h && it.length < 4) return it[1]; } catch (e) {}
+  const el = document.getElementById("v-" + h.split(/[\/?=&]/)[0]); return el ? el.dataset.name : h.split(/[\/?=&]/)[0].replace(/^./, c => c.toUpperCase()); }
+function bkSync() { const b = document.getElementById("bkBtn"); if (!b) return; const s0 = history.state || {}, on = navDepth() > 0 && !s0.ov;
+  b.hidden = !on; const q = document.getElementById("q"); if (q) q.placeholder = on && innerWidth < 600 ? "Search" : "Search the guide"; if (on) { const n = navName(s0.p); b.setAttribute("aria-label", "Back to " + n); b.title = "Back to " + n; b.querySelector("span").textContent = n; } }
 /* Collect tools have their own address: #collect/wdb, #collect/wdb/sp, #collect/cb … */
 /* pictures and lazy lists can still be growing, so set the old scroll position twice */
 const scrollBack = h => { const y = scrollMem[h] || 0; window.scrollTo(0, y); [60, 250].forEach(t => setTimeout(() => { if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, y); }, t)); };
@@ -4551,13 +4566,23 @@ $("#qx").addEventListener("click", () => { const q = $("#q"); q.value = ""; q.di
 const OVS = ["#lightbox", "#itemPg", "#lkSheet", "#pinSheet", "#mapFS"];
 const ovAny = () => OVS.some(k => { const el = $(k); return el && !el.hidden; }) || document.body.classList.contains("mapfs") || (!$("#welcome").hidden && !st.wNeed);
 const ovClose = () => { for (const k of OVS) { const el = $(k); if (el && !el.hidden) { el.hidden = true; return true; } } if (document.body.classList.contains("mapfs")) { mapFull(false); return true; } if (!$("#welcome").hidden && !st.wNeed) { wClose(); return true; } return false; };
-{ const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState({app:1, ov:1}, "", location.href); navCur = history.state; } else if (!o && s0.ov) { history.replaceState({app:1, dead:1}, "", location.href); navCur = history.state; } } catch (er) {} });
+{ const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState(navSt({ov:1}), "", location.href); navCur = history.state; } else if (!o && s0.ov) { history.replaceState(navSt({dead:1}), "", location.href); navCur = history.state; } bkSync(); } catch (er) {} });
   OVS.concat("#welcome").forEach(k => { const el = $(k); if (el) mo.observe(el, {attributes:true, attributeFilter:["hidden"]}); }); mo.observe(document.body, {attributes:true, attributeFilter:["class"]}); }
-window.addEventListener("popstate", () => { const left = navCur, h = navHash(); navCur = history.state;
+window.addEventListener("popstate", () => { const left = navCur, h = navHash();
+  /* a plain #link makes a new entry with no state: count it as one step on from where she was */
+  if (!history.state && h !== navLast) { try { history.replaceState({app:1, d:((left && left.d) || 0) + 1, p:navLast}, "", location.href); } catch (e) {} }
+  navCur = history.state; bkSync();
   if (ovClose()) { if (h === navLast) return; }
   else if (h === navLast && left && (left.dead || left.ov)) { history.back(); return; }
   if (h === navLast) return;
   navLast = h; fromHash(); scrollBack(h); });
+if (!history.state) try { history.replaceState({app:1, d:0}, "", location.href); navCur = history.state; } catch (e) {}
+{ let ly = scrollY, hr = 0, hold = 0; const hdAuto = () => { hr = 0; const y = scrollY, d = y - ly, b = document.body, ae = document.activeElement;
+    const keep = innerWidth > 600 || y < 140 || Date.now() < hold || b.dataset.view === "map" || b.classList.contains("mapfs") || (ae && ae.id === "q") || !document.getElementById("sideNav").hidden;
+    if (keep) b.classList.remove("hdhid"); else if (d > 10) b.classList.add("hdhid"); else if (d < -6) b.classList.remove("hdhid");
+    if (keep || Math.abs(d) > 6) ly = y; };
+  addEventListener("scroll", () => { if (!hr) hr = requestAnimationFrame(hdAuto); }, {passive:true}); const hdShow = () => { hold = Date.now() + 700; document.body.classList.remove("hdhid"); }; addEventListener("hashchange", hdShow); addEventListener("popstate", hdShow); }
+bkSync(); document.getElementById("bkBtn").addEventListener("click", () => history.back());
 /* REVIEW 7: fade the edge of a scrolling chip row only where there is more to see */
 const fadeUp = el => { const m = el.scrollWidth - el.clientWidth; el.classList.toggle("fl", el.scrollLeft > 4); el.classList.toggle("fr", m - el.scrollLeft > 4); };
 let fadeRaf = 0; const fadeAll = () => { if (fadeRaf) return; fadeRaf = requestAnimationFrame(() => { fadeRaf = 0; $$(".chips,.jumps").forEach(fadeUp); }); };
