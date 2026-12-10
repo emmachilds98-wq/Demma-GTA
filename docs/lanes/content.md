@@ -97,3 +97,4 @@
 - 10 Dec (PC research thread, batch 18): new tip on what the gun stat bars really do (one player's tests); two one-guide car spots get a fan-map spot. Build-showcase videos with no narration give little; narrated guides are the transcripts worth paying for.
 - 10 Dec: Ch2 depth batch 3 (Kyle 1 and 2 via outputlag/gtabase). Remaining Ch2 thin: Impounded Vehicle, Pick Up A Gun, Billy 2, Painkiller Supplier, How Do I Look?, New Look, Coffee Break, Avery Pawn, Kingpin Bowling. Then Ch3.
 - 10 Dec: Ch2 batch 4 (Billy 2, Coffee Break). Ch2 left thin: Impounded Vehicle, Pick Up A Gun, Painkiller Supplier, How Do I Look?, New Look, Avery Pawn, Kingpin Bowling (no per-mission pages found). Moving to Ch3 (gtaboss slugs known).
+- 10 Dec (PC research thread, batch 19): one clothes tip (which shops share stock, which were shut early). Small batch: Emma's weekly usage was at 92%. Next: the 14 mod shops video and the gun-store price list video.
