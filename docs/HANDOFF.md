@@ -71,7 +71,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch)
-- 10 Dec (app lane, "add a way to return to previous page or where we were without overfilling the screen, do a full review of our design and ui"): small ‹ Back chip in the top bar (only when there is a step to go back to; names the page on PC; puts you back where you were); phone top bar tucks away while scrolling down and returns on scroll up; no chapter bar on the More home; Your look uses the full width on PC.
+- 10 Dec (app lane, "add a way to return to previous page or where we were without overfilling the screen, do a full review of our design and ui"): small ‹ Back chip in the top bar (only when there is a step to go back to; names the page on PC; puts you back where you were); phone top bar tucks away while scrolling down and returns on scroll up; no chapter bar on the More home; Your look uses the full width on PC. Then: bigger shop chips on Your look cards (26 px tall) and 12 px labels on info pages.
 - 9 Dec (PC research thread, batch 11, coordinator's step-pins job): new `data/steps.js` with ordered quest stops for the map lane to draw; no UI yet.
 - 9 Dec (PC research thread, batch 10, "continue all"): Mediator foregrips from gun-shop footage in the builder; three RareThief tips (reservoir drain, alien door code, bulletproof cars); armour prices confirmed.
 - 9 Dec (PC research thread, batch 9, "keep all work running and continue the improvements"): 24 more clothes pieces confirmed (GTA 6 Fits); two secrets gained steps (RareThief); the five one-guide van spots found no second source.
