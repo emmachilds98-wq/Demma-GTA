@@ -11,13 +11,12 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Square Shades (name seen in other footage)
 - Thick Wrap Shades (name seen in other footage)
 
-## Aline's Thrift Store (3)
+## Aline's Thrift Store (2)
 
 - Orson Keele Crop Top (name seen in other footage)
 - Lézard Cap
-- Canvas Slip-Ons (name seen in other footage)
 
-## Dr Froogal (9)
+## Dr Froogal (8)
 
 - Bahama Mamas Denim Jacket
 - Dolls of Destruction (name seen in other footage)
@@ -27,7 +26,6 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Nagakasi Racer Jacket
 - Striped Crop Tank
 - To Hell With Me Tank (name seen in other footage)
-- Steel Horse Motorcycles Tank
 
 ## Leroy's (2)
 
@@ -40,10 +38,9 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Vice City Leonida Crop Top (name seen in other footage)
 - Vice City Leonida T-Shirt (name seen in other footage)
 
-## Urban Legendz (12)
+## Urban Legendz (11)
 
 - AA Don't Make Me T-Shirt
-- AAA Don't Make Me T-Shirt
 - COC Snake T-Shirt (name seen in other footage)
 - Overhot Bricks T-Shirt
 - Real Dimez Photoshoot T-Shirt
@@ -64,7 +61,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - LS Corkers Cap (name seen in other footage)
 - LS Pounders Cap (name seen in other footage)
 
-## Hamlet Thrift (7)
+## Hamlet Thrift (6)
 
 - Stained HVY T-Shirt
 - McClane Cap (name seen in other footage)
@@ -72,7 +69,6 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Rattlers Tavern Cap (name seen in other footage)
 - Flannel Shirt (name seen in other footage)
 - Scuffed Canvas Low Tops
-- Ankle Work Boots (name seen in other footage)
 
 ## Flip Flop House (6)
 
@@ -83,12 +79,11 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Slab Skinny Thong Flip Flops (name seen in other footage)
 - Thick Strap Sandals (name seen in other footage)
 
-## Nifty Threads Island Wear (7)
+## Nifty Threads Island Wear (6)
 
 - Disheveled Fitted Tank (name seen in other footage)
 - Old Fitted Tank (name seen in other footage)
 - Thick Strap Sandals (name seen in other footage)
-- Army Sweatshirt (name seen in other footage)
 - Brian's Marina Cap (name seen in other footage)
 - Leonida Marine Center T-Shirt (name seen in other footage)
 - Skinny Thong Flip Flops (name seen in other footage)
@@ -101,7 +96,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Hawaiian Shirt (name seen in other footage)
 - Mid Disco Ball T-Shirt (name seen in other footage)
 - Pair of Cherries T-Shirt (name seen in other footage)
-- MID Apparel
+- MID Apparel (name seen in other footage)
 - MID Mascot Canvas Low Tops (name seen in other footage)
 - No. 04 Raglan Top (name seen in other footage)
 - No. 13 Raglan Top (name seen in other footage)
@@ -133,7 +128,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 - Leather Sneakers
 - Moc Toe Boots (name seen in other footage)
-- Suede & Net Sneakers
+- Suede & Net Sneakers (name seen in other footage)
 - Leather Low Tops (name seen in other footage)
 
 ## Key Lento Kahuna (8)
@@ -147,21 +142,17 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Slab Skinny Thong Flip Flops (name seen in other footage)
 - Basic Swimsuit (name seen in other footage)
 
-## De'luge Swimwear (17)
+## De'luge Swimwear (13)
 
 - Crochet Long Sleeve Shirt (name seen in other footage)
 - Crochet Tank (name seen in other footage)
 - Cross Strap Bikini Top (name seen in other footage)
-- Strapless Tube Top
 - Drawstring Chinos (name seen in other footage)
 - Drawstring Pants (name seen in other footage)
 - Skimpy Hike Bikini Bottoms (name seen in other footage)
 - String Thong Bikini Bottoms
 - Thong Bikini Bottoms (name seen in other footage)
 - Tied Thong Bikini Bottoms (name seen in other footage)
-- Scoop Neck Side Slit Dress (name seen in other footage)
-- Cushioned Buckle Sandals (name seen in other footage)
-- Cross Strap Plunge Swimsuit
 - Hard-On Briefs
 - Meat Shield Briefs
 - Phil's Ammu-Nation T-Shirt
@@ -171,16 +162,13 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 - Ferruccio Tucci Blouse (name seen in other footage)
 
-## Nola (6)
+## Nola (3)
 
-- Crew Neck T-Shirt (name seen in other footage)
 - Long Sleeve Bra (name seen in other footage)
 - Stud Outline Cropped T-Shirt (name seen in other footage)
 - Presssed Crease Chino Shorts
-- Double Strap Sandals (name seen in other footage)
-- Eris Rise Low (name seen in other footage)
 
-## Bargain World (17)
+## Bargain World (16)
 
 - Faded Flamingos T-Shirt (name seen in other footage)
 - Gil Joy Baggy Board Shorts
@@ -194,7 +182,6 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Leonida College Cap (name seen in other footage)
 - Lure and Reel Boonie Hat
 - PG Raceway Cap (name seen in other footage)
-- Pilot Aviators
 - Small Pendant Choker (name seen in other footage)
 - Swig Baseball Cap (name seen in other footage)
 - Bargain World Ensemble (name seen in other footage)
@@ -207,7 +194,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Sports Wrap Shades (name seen in other footage)
 - Square Shades (name seen in other footage)
 - Thick Wrap Shades (name seen in other footage)
-- This/That Apparel
+- This/That Apparel (name seen in other footage)
 
 ## Slinger (6)
 
@@ -231,7 +218,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 - Rectangle Shades (name seen in other footage)
 - Sports Wrap Shades (name seen in other footage)
 - Square Shades (name seen in other footage)
-- Stock 305 Fit
+- Stock 305 Fit (name seen in other footage)
 - Thick Wrap Shades (name seen in other footage)
 - Zkee Bandana (name seen in other footage)
 - FAILE Crop Top
@@ -280,9 +267,9 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 ## Ajax Gym (4)
 
 - Ajax Gym Tank
-- Ajax Gym T-Shirt
+- Ajax Gym T-Shirt (name seen in other footage)
 - Ajax Gym Twist Crop Top
-- Ajax Sports T-Shirt
+- Ajax Sports T-Shirt (name seen in other footage)
 
 ## Alpha Convenience Store (5)
 
@@ -299,7 +286,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 ## Port Gellhorn Yard Sale (3)
 
 - Delights Cap (name seen in other footage)
-- Classic Sneakers
+- Classic Sneakers (name seen in other footage)
 - Genuine Cowboy Hat (name seen in other footage)
 
 ## Gun shops (1)
@@ -309,10 +296,10 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 ## Chuck's Tackle & Shot (5)
 
 - Gill Joy Graphic Tank
-- Leonida Anglers T-Shirt
+- Leonida Anglers T-Shirt (name seen in other footage)
 - Lure & Reel Shark T-Shirt
 - REEL1 Long Sleeve Top
-- Reel T-Shirt
+- Reel T-Shirt (name seen in other footage)
 
 ## Thrillbilly Mud Club (4)
 
@@ -335,9 +322,9 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 - Phil's Ammu-Nation T-Shirt
 - Flannel Shirt (name seen in other footage)
-- CMD+CTRL Graphic T-Shirt
+- CMD+CTRL Graphic T-Shirt (name seen in other footage)
 - CMD+CTRL Tank
-- Cuffed Utility Cargos
+- Cuffed Utility Cargos (name seen in other footage)
 - Kneepad Utility Cargos
 - Phil's Ammu-Nation Tank
 - Regular Cargo Shorts (name seen in other footage)
@@ -346,7 +333,7 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 
 - BodyCheck T-Shirt
 - Day Dot T-Shirt
-- Rod's Racing Cap
+- Rod's Racing Cap (name seen in other footage)
 - Shunt T-Shirt
 - Track Marks Tank
 
@@ -377,11 +364,11 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 ## Iron & Oak (7)
 
 - CMD+CTRL Cap (name seen in other footage)
-- Ghosts & Glory T-Shirt
-- Lightweight Tactical Boots
+- Ghosts & Glory T-Shirt (name seen in other footage)
+- Lightweight Tactical Boots (name seen in other footage)
 - Pißtol Pack'n Graphic T-Shirt
-- Quarter Zip Tactical Shirt
-- Tactical Cargos
+- Quarter Zip Tactical Shirt (name seen in other footage)
+- Tactical Cargos (name seen in other footage)
 - Wrap Shades (name seen in other footage)
 
 ## Vice City Firearms (2)
@@ -406,13 +393,13 @@ Generated from the catalogue and the stills registry. "name seen in other footag
 ## Prestige Firearms (3)
 
 - Ammotional Support Tank
-- Don't PMO Cap
-- Handgun Diversity T-Shirt
+- Don't PMO Cap (name seen in other footage)
+- Handgun Diversity T-Shirt (name seen in other footage)
 
 ## Quickscope (2)
 
 - 3 Hole Ski Mask (name seen in other footage)
-- Quickscope T-Shirt
+- Quickscope T-Shirt (name seen in other footage)
 
 ## Rico's Convenience Store (2)
 
