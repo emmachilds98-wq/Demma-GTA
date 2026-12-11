@@ -1999,6 +1999,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <div class="sub" id="sub-backup">
       <p class="lead"><button class="btn ghost" id="wOpen" type="button">Change where I am in the story</button></p>
       <p class="lead">Ticks live only on this phone. Save a backup file (or a code) somewhere safe now and then.</p>
+      <div id="syBox" hidden><h2>Keep your devices in step</h2><div id="syUI"></div></div>
       <h2>Back up</h2>
       <p class="note">A file holds your ticks, notes, own pins and your own photos. Save it to Files or send it to yourself, and restore it on any phone.</p>
       <div class="row"><button class="btn" id="bkFile" type="button">Save backup file</button></div>
@@ -2185,7 +2186,8 @@ if (st.noUE) { for (let i = COL.length - 1; i >= 0; i--) if (COL[i][7]) COL.spli
 if (st.spo === 1 && typeof STROPHIES !== "undefined") TROPHIES.push(...STROPHIES);
 const setSpo = (on, noReload) => { if (!!on === (st.spo === 1) && st.spo !== undefined) return; st.spo = on ? 1 : 0; if (st.mapf) st.mapf.nsp = on ? 0 : 1; save(); if (!noReload) location.reload(); };
 const setUE = on => { if (!on === !!st.noUE) return; st.noUE = !on; save(); location.reload(); };
-const save = () => { const v = JSON.stringify(st); try { localStorage.setItem("leonida-guide", v); } catch (e) {
+let syQ = null; /* cross-device sync: set further down, called after each save */
+const save = () => { const v = JSON.stringify(st); try { localStorage.setItem("leonida-guide", v); if (syQ) syQ(); } catch (e) {
   try { localStorage.removeItem(SNAPK); localStorage.setItem("leonida-guide", v); } catch (e2) { try { toast("This phone's storage is full: your last change wasn't saved. Make a backup code."); } catch (e3) {} } } };
 const PROFILES = ["Professional","Hardened","Violent","Psycho","Irredeemable"];
 const REL = ["","Running on Empty","Partners in Crime","Crazy in Love","Hot Together"];
@@ -4265,7 +4267,7 @@ const jrWatch = sub => { if (jrObs[sub]) return; const el = document.getElementB
 document.addEventListener("click", e => { const b = e.target.closest("[data-jr]"); if (!b) return; const h = document.getElementById(b.dataset.jr); if (h) h.scrollIntoView({block:"start"}); });
 const jOff = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdrH")) || 56) + 58;
 const hdrSync = () => { const h = document.querySelector("header.top"); if (h) document.documentElement.style.setProperty("--hdrH", h.getBoundingClientRect().height + "px"); }; addEventListener("resize", hdrSync);
-const setSub = s => { setTimeout(hdrSync, 40); if (FOLDP.includes(s)) setTimeout(() => { fdWatch(s); fdApply(s); }, 30); if (JRP[s]) setTimeout(() => { jrWatch(s); jrApply(s); }, 30); st.sub = s; document.body.dataset.sub = s; if (s === "secrets") { setTimeout(lzRun, 0); if (!st.secSeen) { st.secSeen = 1; save(); } } document.body.dataset.secseen = st.secSeen ? 1 : ""; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { if (/github\.io$/.test(location.hostname)) { const r = $("#bkMoveRow"), n = $("#bkMoveNote"); if (r) r.hidden = false; if (n) n.hidden = false; } runDraw(); bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
+const setSub = s => { setTimeout(hdrSync, 40); if (FOLDP.includes(s)) setTimeout(() => { fdWatch(s); fdApply(s); }, 30); if (JRP[s]) setTimeout(() => { jrWatch(s); jrApply(s); }, 30); st.sub = s; document.body.dataset.sub = s; if (s === "secrets") { setTimeout(lzRun, 0); if (!st.secSeen) { st.secSeen = 1; save(); } } document.body.dataset.secseen = st.secSeen ? 1 : ""; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { syDraw(); if (/github\.io$/.test(location.hostname)) { const r = $("#bkMoveRow"), n = $("#bkMoveNote"); if (r) r.hidden = false; if (n) n.hidden = false; } runDraw(); bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; lzRun(); setTimeout(() => nlinkOpen($("#v-" + v)), 0); if (v !== "map") mapHiX(); if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); /* REVIEW-3 #8 (Emma, 6 Dec 2026: option A): Your look has its own bottom tab; Secrets lives in Collect (its page and address stay) */
   const act = v === "more" && st.sub === "looks" ? "looks" : v === "more" && st.sub === "secrets" ? "collect" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = ["secrets", "home", "looks"].includes(st.sub); };
 let mapFrom = null;
@@ -4316,6 +4318,7 @@ const snClose = () => { $("#sideNav").hidden = true; document.body.classList.rem
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sideNav").hidden) snClose(); });
 const route = (h, push) => {
   if (h.startsWith("b=")) { const c = h.slice(2); wPend = decodeURIComponent(c); wChk = null; if (!$("#welcome").hidden) wDraw(); go("backup", false); setTimeout(() => { const i = $("#bkIn"); if (i) i.value = decodeURIComponent(c); const m = $("#rsMsg"); if (m) { m.className = "msg"; m.textContent = "Progress from a link is in the box below. Tap Restore from code to load it: what you have now is kept under Copies on this phone."; } const r = $("#bkIn"); if (r) r.scrollIntoView({block:"center"}); }, 60); return; }
+  if (h.startsWith("sync=")) { syPend = syNorm(decodeURIComponent(h.slice(5))); go("backup", false); setTimeout(() => { syDraw(); const i = $("#syIn"); if (i) i.scrollIntoView({block:"center"}); else if (st.sync && syNorm(st.sync.c) !== syPend) { const m = $("#syM"); if (m) { m.className = "msg"; m.textContent = "This device already syncs with another code. Tap Stop syncing first to join the new one."; } } }, 60); return; }
   if (h.startsWith("p=")) { const v = decodeURIComponent(h.slice(2)), b = document.createElement("button"), m = /^l:(\w+):(\d+)$/.exec(v), g = /^g:(\d+)$/.exec(v);
     if (m) b.dataset.mlyp = m[1] + ":" + m[2]; else if (g) b.dataset.mplc = g[1]; else b.dataset.mpin = v; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
   if (h.startsWith("i=")) { const id = decodeURIComponent(h.slice(2)); jumpTo(id); if (/^[wd]\d+$/.test(id)) ipOpen(id); return; }
@@ -4562,6 +4565,62 @@ const zip = async (txt, un) => { const cs = un ? new DecompressionStream("deflat
 const makeLink = async () => { let c = makeCode(); try { if (typeof CompressionStream !== "undefined") c = "LFG2." + b64u(await zip(JSON.stringify(bkObj()))); } catch (e) {} return location.href.split("#")[0] + "#b=" + c; };
 const anyCode = async s => { s = (s || "").trim(); const m = /#b=(LFG[12]\..+)$/.exec(s); if (m) s = decodeURIComponent(m[1]); if (!s.startsWith("LFG2.")) return s;
   try { const t = new TextDecoder().decode(await zip(u8b64(s.slice(5)), 1)); return "LFG1." + btoa(unescape(encodeURIComponent(t))); } catch (e) { return ""; } };
+/* Cross-device sync (private site only; Emma 11 Dec 2026: "how can we make keeping between devices easier").
+   Each person makes their own sync code here (friends with the same share link keep separate progress). The server
+   (functions/api/sync.js, Workers KV) keeps one copy per code; the app sends only a hash of the code. Every sync is a
+   three-way merge, item by item: base = what both had at the last sync (localStorage "leonida-guide-sb:<id>"), local, remote.
+   A value changed here since the base wins, otherwise the other device's; when both changed and one side removed it, the side
+   that kept it wins, so a tick is never lost. Joining an existing code keeps everything on both sides (the other device wins
+   only where both have a value). Device-only settings (map style, text size and the like) never travel. st.sync = {c, id, v, at}
+   lives in the playthrough, so each playthrough syncs (or not) on its own. A copy goes to "Copies on this phone" before
+   anything from the other device is applied. Syncs on open, on coming back to the app, and 4 s after a change. */
+const SY_DEV = new Set(["sync", "mapStyle", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run"]);
+const syJ = x => JSON.stringify(x), syIsM = x => !!x && typeof x === "object" && !Array.isArray(x);
+const syData = o => { const d = {}; Object.keys(o).forEach(k => { if (!SY_DEV.has(k) && o[k] !== undefined) d[k] = o[k]; }); return JSON.parse(syJ(d)); };
+const syPick = (b, l, r, join) => { const jb = syJ(b), jl = syJ(l), jr = syJ(r); if (join) return r !== undefined ? r : l; if (jl === jr) return l; if (jl !== jb && jr !== jb) return l === undefined ? r : l; return jl !== jb ? l : r; };
+const syMerge = (B, L, R, join) => { const o = {}; new Set([...Object.keys(B), ...Object.keys(L), ...Object.keys(R)]).forEach(k => { const b = B[k], l = L[k], r = R[k];
+  if (syIsM(l) && syIsM(r)) { const bb = syIsM(b) ? b : {}, ll = syIsM(l) ? l : {}, rr = syIsM(r) ? r : {}, m = {};
+    new Set([...Object.keys(bb), ...Object.keys(ll), ...Object.keys(rr)]).forEach(j => { const v = syPick(bb[j], ll[j], rr[j], join); if (v !== undefined) m[j] = v; }); o[k] = m; }
+  else { const v = syPick(b, l, r, join); if (v !== undefined) o[k] = v; } }); return o; };
+const SYA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", syNorm = c => (c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[01IOL]/g, ""), syFmt = c => c.replace(/(.{4})(?=.)/g, "$1-");
+const syNew = () => { const a = crypto.getRandomValues(new Uint8Array(16)); return [...a].map(x => SYA[x % SYA.length]).join(""); };
+const syId = async c => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("demma-sync:" + c)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const syBK = id => "leonida-guide-sb:" + id.slice(0, 16), syBase = id => { try { return JSON.parse(localStorage.getItem(syBK(id)) || "null"); } catch (e) { return null; } };
+let syBusy = false, syMsg = "", syOff = false, syT = 0, syApplying = false, syPend = "";
+const syNow = async (join) => { clearTimeout(syT); const S = st.sync; if (!PRIV || !S || !S.id || syBusy) return; syBusy = true; syMsg = "Syncing…"; syDraw();
+  try { for (let i = 0; i < 4; i++) {
+    const r = await fetch("api/sync?id=" + S.id, {cache:"no-store"}); if (r.status === 503) { syOff = true; syMsg = ""; return; } if (!r.ok) throw new Error("HTTP " + r.status); syOff = false;
+    const R = await r.json(), L = syData(st), B = syBase(S.id), J = join || !B;
+    const M = R.v ? syMerge(J ? {} : B, L, R.data || {}, J) : L;
+    let v = R.v | 0; if (!R.v || syJ(M) !== syJ(R.data)) { const p = await fetch("api/sync?id=" + S.id, {method:"PUT", headers:{"content-type":"application/json"}, body:syJ({base:v, data:M})}); if (p.status === 409) continue; if (!p.ok) throw new Error("HTTP " + p.status); v = (await p.json()).v; }
+    try { localStorage.setItem(syBK(S.id), syJ(M)); } catch (e) {}
+    const changed = syJ(M) !== syJ(L), rl = changed && (syJ(M.noUE) !== syJ(L.noUE) || syJ(M.spo) !== syJ(L.spo));
+    if (changed) { snap("before sync from another device"); const keep = {}; Object.keys(st).forEach(k => { if (SY_DEV.has(k)) keep[k] = st[k]; }); st = migrate(Object.assign(keep, M)); }
+    st.sync = Object.assign(S, {v, at:Date.now()}); syApplying = true; save(); syApplying = false;
+    if (rl) { location.reload(); return; } if (changed) { try { tracker(); renderFiltered(); } catch (e) {} toast("Updated from your other device"); }
+    syMsg = ""; return; }
+    throw new Error("busy"); } catch (e) { syMsg = navigator.onLine === false ? "Offline: will sync when you're back online." : "Couldn't sync just now (" + e.message + "). It tries again on its own."; }
+  finally { syBusy = false; syDraw(); } };
+syQ = () => { if (syApplying || !st.sync || !PRIV) return; clearTimeout(syT); syT = setTimeout(() => syNow(), 4000); };
+const syAgo = t => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : new Date(t).toLocaleDateString("en-GB", {day:"numeric", month:"short"}); };
+const syDraw = () => { const box = $("#syBox"), ui = $("#syUI"); if (!box || !ui) return; box.hidden = !PRIV; if (!PRIV) return; const S = st.sync;
+  ui.innerHTML = syOff ? `<p class="note">Sync isn't switched on for the private site yet. Your progress is safe on this device; use a backup file or progress link meanwhile.</p>`
+  : S ? `<p class="note">This device syncs with code <b class="sycode">${syFmt(S.c)}</b>. Last synced: ${syAgo(S.at)}.${syMsg ? " " + nEsc(syMsg) : ""}</p>
+<div class="row"><button class="btn" type="button" data-sy="now">Sync now</button><button class="btn ghost" type="button" data-sy="link">Copy link for my other device</button></div>
+<p class="note">On your other phone, tablet or PC, open that link (or type the code below "Join"), and its ticks, notes, pins and wish list join these. Keep the code to yourself: anyone with it and the site link can see and change your progress. Your own photos stay on each device.</p>
+<div class="row"><button class="btn ghost" type="button" data-sy="stop">Stop syncing this device</button></div><div class="msg" id="syM"></div>`
+  : `<p class="note">Ticks, notes, your own pins, wish list and story progress can follow you between phone, tablet and PC. Each person makes their own sync code, so friends using the same site link keep their own progress.</p>
+<div class="row"><button class="btn" type="button" data-sy="start">Start syncing this device</button></div>
+<p class="note">Already syncing on another device? Type its code, or open the link it gives you:</p>
+<div class="row"><input id="syIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Sync code" value="${nEsc(syPend ? syFmt(syPend) : "")}"><button class="btn" type="button" data-sy="join">Join</button></div><div class="msg" id="syM"></div>`; };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-sy]"); if (!b) return; const a = b.dataset.sy, m = () => $("#syM");
+  if (a === "start" || a === "join") { const c = a === "start" ? syNew() : syNorm(($("#syIn") || {}).value); if (c.length < 12) { if (m()) { m().className = "msg err"; m().textContent = "That code looks too short. It has 16 letters and numbers."; } return; }
+    snap(a === "start" ? "before starting sync" : "before joining sync"); st.sync = {c, id:await syId(c), v:0, at:0}; syPend = ""; save(); syDraw(); await syNow(a === "join"); if (m() && !syMsg) { m().className = "msg"; m().textContent = a === "start" ? "Syncing. Now tap Copy link for my other device." : "Joined. Ticks from both devices are now on each."; } }
+  else if (a === "now") syNow();
+  else if (a === "link" && st.sync) { const u = location.href.split("#")[0].split("?")[0] + "#sync=" + syFmt(st.sync.c); try { await navigator.clipboard.writeText(u); if (m()) { m().className = "msg"; m().textContent = "Link copied. Send it to yourself and open it on the other device."; } } catch (er) { if (m()) { m().className = "msg"; m().textContent = u; } } }
+  else if (a === "stop" && st.sync) { delete st.sync; save(); syDraw(); } });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && st.sync) syNow(); });
+if (PRIV) setTimeout(() => { if (st.sync) syNow(); }, 1500);
 const RUNK = "leonida-guide-runs", RUN_KEEP = ["noUE", "spo", "look", "style", "mapStyle", "mapLab", "mapNight", "reduce", "a2hs", "persistAsk", "secSeen", "lookTouched", "lkNoUE", "pinOp"];
 const runsGet = () => { try { const a = JSON.parse(localStorage.getItem(RUNK) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
 const runName = () => st.run || "Playthrough 1";

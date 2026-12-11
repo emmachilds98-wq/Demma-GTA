@@ -18,7 +18,7 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
   .then(() => upd && self.clients.matchAll({type: "window"}).then(cs => cs.forEach(c => c.navigate(c.url).catch(() => {}))))); });
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET" || u.origin !== location.origin) return;
+  if (r.method !== "GET" || u.origin !== location.origin || u.pathname.includes("/api/")) return; /* api/sync (cross-device sync) always goes to the network */
   if (u.pathname.startsWith("/cdn-cgi/")) return; /* 11 Dec 2026: Cloudflare Access sign-in pages, never cached as the app */
   if (/\/version\.json$/.test(u.pathname)) return; /* always the network: it says which version is live */
   const page = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);

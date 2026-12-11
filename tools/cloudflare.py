@@ -88,6 +88,30 @@ def setup():
     if not r.get("success"):
         sys.exit("couldn't store SITE_KEY on the Pages project: " + errs(r))
     print("share key stored on the Pages project")
+    sync_kv(acct)
+
+
+KV_NAME = "demma-gta-sync"
+
+
+def sync_kv(acct):
+    """Cross-device sync (Emma 11 Dec 2026): a Workers KV namespace bound to the Pages project as SYNC (functions/api/sync.js).
+    Never fatal: if the token lacks "Workers KV Storage: Edit", say so and the app shows sync as not switched on yet."""
+    r = call("GET", "/accounts/%s/storage/kv/namespaces?per_page=100" % acct)
+    if not r.get("success"):
+        print("::warning::sync off: this Cloudflare token can't use Workers KV (%s). Add the permission Account > Workers KV Storage > Edit to the token." % errs(r))
+        return
+    ns = next((x["id"] for x in r["result"] if x.get("title") == KV_NAME), None)
+    if not ns:
+        c = call("POST", "/accounts/%s/storage/kv/namespaces" % acct, {"title": KV_NAME})
+        if not c.get("success"):
+            print("::warning::sync off: couldn't create the KV namespace (%s)" % errs(c))
+            return
+        ns = c["result"]["id"]
+        print("created KV namespace", KV_NAME)
+    b = {"kv_namespaces": {"SYNC": {"namespace_id": ns}}}
+    r = call("PATCH", "/accounts/%s/pages/projects/%s" % (acct, PROJECT), {"deployment_configs": {"production": b, "preview": b}})
+    print("sync store bound to the Pages project" if r.get("success") else "::warning::sync off: couldn't bind the KV namespace (%s)" % errs(r))
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
