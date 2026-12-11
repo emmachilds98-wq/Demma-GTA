@@ -84,6 +84,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch; older entries in `docs/archive/HISTORY.md`)
+- 11 Dec (lane 1, Emma "encounters and easily missed side quest lines need somewhere clear to look through them ... more easily findable"): new More page **Side quests and encounters** (`#side`, in the More menu under Missions, the More tiles and tabs, search "side quests"/"encounters"): all 181 side quests, side missions and encounters as the existing cards (walkthrough, You get, chapter, Gone after Ch N, Show on map), filters Open now / Goes after this chapter / Later chapters / Done / All (`st.sdF`). Fill-in list for the content lane: `docs/SIDE-GAPS.md` (9 quests with no reward, 42 thin encounters, 34 encounters with no reward, missable flags on only 9 of 181). Checks: accuracy 0, smoke 0, regress 266/266 at 360/420/1280.
 
 - 11 Dec (Sonnet): garage capacity wording fixed (Emma: some hold more than one). Buyable 8 = one car each; Station 1, Thompson Court 2, NE 15th 2, Pegassi 3 (Red Bull + Vice agree); reward/bonus garages' sizes not stated by guides, so no longer called 'one car'. Edited the Garages note (index.html), p9/p12/p15/p16, Homes and garages tips.
 
