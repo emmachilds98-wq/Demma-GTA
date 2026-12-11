@@ -29,3 +29,6 @@ All by How to Everything (https://www.youtube.com/@HowtoEverything01): bOqnezOBg
 Free garages (item 8) done: see Log 11 Dec.
 
 Capture note (11 Dec): this cloud thread's built-in browser pane is small (800x609), shows YouTube's consent dialog and ads, and has no stored `__cap2` / `__exp` scripts, so a run from here would be slow and costly. Run the three leads from a PC session in the Claude desktop app (Brave tab, receiver, `pipeline.py`) with `/stills-batch`.
+
+## Update 11 Dec (end of pictures run, stopped at 86% usage)
+Live (f0ec913): 3 mask stills (Luchador, Half Respirator, Surgical Mask). Next targets, in order: (1) bare cars and guns with CC BY footage, e.g. x1SViO6Ec48 (Vapid Aleutian review), then `find_cc_videos.js` searches for single-store tours; (2) unchecked CC BY leads hdZVmO2EMrU, OIyROBcroVE, 9gA9_1zW_qk, KaJSiq7q9l4; (3) tattoos (~360 bare) and salon looks via single-character tours. Capture in the Brave tab with `__cap2`/receiver; use a fresh DB name (next ccgta95); post only your own keys on export. See docs/lanes/images.md batch 99-100.
