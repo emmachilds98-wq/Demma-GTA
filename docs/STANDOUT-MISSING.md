@@ -66,3 +66,5 @@ Checked 11 Dec 2026: GTA6Bible's vehicle list has 256 Standout and one-off cars;
 - Western Sandblasted Cliffhanger · set: All-Terrain · Motorcycle › Dirt Bike
 - Wyman’s Rapid ’67 Dominator Buggy · set: Mudder
 - Yago’s Elegy · set: Street Racer
+
+**11 Dec (lane 2, from `docs/sweep/gta6bible-standouts.md`):** 3 placed on the `sv` layer with a named spawn and a landmark pin (one source): Avalanche Supervolito (Neo Paloma helipad), Annis Drifter Elegy (Gellhorn Raceway garage), Canis Black Moth Kamacho (house north of Watson Bay; its $6,700 register cost agrees with ours, so the Kamacho clash is only the plain Kamacho's $2,250 vs $22,250). The other ~50 have a region only (no coordinates), so no pin was invented: they stay a fill-in list, with stats and costs in the sweep file. A region-ring layer would need an app change (LYHOW key).
