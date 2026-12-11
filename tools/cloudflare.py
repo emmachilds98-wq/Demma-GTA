@@ -51,7 +51,10 @@ def account():
         return a
     r = call("GET", "/accounts?per_page=5")
     if not r.get("success") or not r.get("result"):
-        sys.exit("can't list Cloudflare accounts with this token: " + errs(r))
+        v = call("GET", "/user/tokens/verify")
+        sys.exit("this token can't list its Cloudflare account (success=%s, %d accounts; token check: %s). Add the repo secret "
+                 "CLOUDFLARE_ACCOUNT_ID (the long id in the dashboard address after dash.cloudflare.com/)."
+                 % (r.get("success"), len(r.get("result") or []), (v.get("result") or {}).get("status") or errs(v)))
     return r["result"][0]["id"]
 
 
