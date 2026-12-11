@@ -4,7 +4,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 
 | List | Entries | Can open the map | Missing |
 |---|---|---|---|
-| Main missions | 119 | 74 | 45 |
+| Main missions | 119 | 75 | 44 |
 | Side jobs | 27 | 16 | 11 |
 | Finds (Collect) | 226 | 154 | 72 |
 | Secrets | 120 | 112 | 8 |
@@ -15,9 +15,9 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 | Style shops | 113 | 113 | 0 |
 | Mod shops | 14 | 14 | 0 |
 | Pay 'n' Sprays | 19 | 19 | 0 |
-| **All** | 859 | 713 | 146 |
+| **All** | 859 | 714 | 145 |
 
-## Main missions: 45 without a map link
+## Main missions: 44 without a map link
 
 - m1-0 Prologue
 - m1-1 Gone Fishing
@@ -35,7 +35,6 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - m1-25 Don Gone
 - m1-26 Donnie's Lost Drugs
 - m1-28 Tourist Trap
-- m1-30 Discharge Time
 - m2-9 Painkiller Supplier
 - m2-13 Slam Dunk
 - m2-17 Coffee Break
