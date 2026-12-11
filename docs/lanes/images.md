@@ -88,5 +88,6 @@
 ### 11 Dec (batch 100, search + two more CC BY videos, no stills added)
 - Search (7 queries, 1.5 s apart) found 3 unseen CC BY videos worth a look; captured 6n_NmMcxu-8 (DPJ secret masks, 137 frames) and vIQZcSbh4gU (Red eye D-pad ch.1, Jason barber/clothes, 120 frames). Every matchable frame (17 hair, beard, colour, hockey mask, bandana, ski mask) was already pictured, so nothing registered.
 - CATALOGUE GAP for the data lane: 6n_NmMcxu-8 shows mask menus with names that have no row in the app: Half Respirator (Black Paint Stained, both characters), Luchador Mask (Navy, Red & Silver; "For Jason Only", found at the B.A.M. trailer in Hamlet), Surgical Mask (Light Blue), plus Respirators and Ski Masks sections. Add rows (Masks) first, then re-capture 6n_NmMcxu-8 at t=9-15, 21, 90, 96, 150-170 for pictures.
+- Masks pictured (3 stills: Luchador t=21 J, Half Respirator t=30, Surgical t=90) after the rows were added.
 - Unseen CC BY, not yet checked: hdZVmO2EMrU, OIyROBcroVE (Lucia glitch), 9gA9_1zW_qk, fhkMLg_elEI (GTA 5 mod, reject), x1SViO6Ec48 (Aleutian car review: capture for the car if bare), KaJSiq7q9l4 (parachute locations).
 - Yield is now low: ~390 videos are registered and most searches return already-used ones. Better value: gaps where footage exists (cars, guns) rather than more clothes search.
