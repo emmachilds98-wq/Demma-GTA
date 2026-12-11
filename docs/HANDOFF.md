@@ -75,6 +75,11 @@ Done in this session and live: pictures as files + WebP (site 792 → 555 MB, 95
 - **Not recommended**: true 3D (models can't be extracted, AI-made 3D looks off) and AI image or video generation (inaccurate, costly).
 - **New-sites sweep** is the next data task: see the 12:50 entry in the Log (gta6bible.com, gta6wiki.io, gta6-wiki.org, other new sites, old sources).
 
+## 4b. Picture needs from lane 2 (for the pictures thread; newest first, tick off when captured)
+- 12 Dec garages batch: outside shots of Southside Storage (p17, Salton), Shore Court (p18), Paradise Garage (p19, Watson Bay), McClane Garage (p20, Hamlet), Del Rio Boulevard (p21); the eight Real Estate garages p1-p8 have none either.
+- 12 Dec rob list (Money page, ROBS): teddy bear factory (e21), Hamlet warehouse / Apollo Aggregates (g39), Belpoint wreck safe (e81), Donnie's SBW hangar stash (e80), Mount Hailes Country Club safe (e85).
+- Ultimate extras: Stock 305, Electric Fang and Sara's Unisex Salon storefronts (s3), Goodtime Gear mannequins at The Wonder Whale (s18).
+
 ## 5. Checks before every go-live
 §3 item 4. The Pages workflow runs `check_accuracy.js` and `smoke.js` itself (job `checks`) and only deploys when both pass: a red `checks` job means fix and push again. If only the deploy step fails, don't re-run failed jobs: dispatch a fresh run (`gh api -X POST repos/emmachilds98-wq/Demma-GTA/actions/workflows/pages.yml/dispatches -f ref=main`), wait ~45 s, repeat once if needed.
 
@@ -88,6 +93,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch; older entries in `docs/archive/HISTORY.md`)
+- 12 Dec 00:45Z lane 2: Garages and Ultimate pages. Five more garages (Southside Storage, Shore Court, Paradise, McClane, Del Rio Boulevard: p17-p21), one-car note and how to buy on p1-p8, Sara's/Stock 305/Electric Fang chapters fixed on s3 (from Ch 1, Signature styles Ch 2; three guides). Ultimate list checked against Vice's 16 extras: all covered. Picture needs in §4b.
 - 12 Dec 00:10Z lane 2: Emma asked for a chapter-aware list of the best places to rob and loot spots "like the teddy bear factory near Hamlet". New ROBS (data/info.js, 21 rob targets with the map Index take ranges, 12 loot spots) shown on More, Money under Best earners, best take first, later chapters counted; every row has Show on map (pin, layer point or whole layer). Not yet in search (lane 1).
 - 11 Dec 23:40Z lane 2: mission start pins. 12 main missions got MSPOT starts (Gear Up, Just a Scratch, Unwanted Attention, Island Dreams, Buck Me, Don Gone, Coffee Break, Welcome to Vice City, Car Service, Security Expert, Sunset, VC Baby) and 4 side jobs got ss start pins (Shirley's Rum, Pick Up A Gun, Bad Driver!, Dre'Quan's Gift). The other 27 main missions are phone/wait/automatic steps or have no sourced start: listed in the comment after MSPOT in index.html. Map links 748 of 873.
 - 11 Dec, lane 1 (Emma: "keeping between devices easier"): private-site sync in More → Backup (own code per person, `#sync=` link, Join); `functions/api/sync.js` + Workers KV (`SYNC`), three-way per-item merge (`syMerge`, never drops a tick, device-only settings stay), copy saved before applying, syncs on open, on return and 4 s after a change; `sw.js` skips `/api/`. Tested with two browsers on a mock server (join unions ticks, untick travels, map style stays). Needs the KV permission on the Cloudflare token (docs/CLOUDFLARE.md). Checks 0/0, regress 266 at 420.
