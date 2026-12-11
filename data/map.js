@@ -274,3 +274,6 @@ LAYERS.so = {"name": "Standout cars", "kind": "vehicle", "ch": 1, "items": [], "
 /* Garage spots p9-p16 (11 Dec 2026, MAP-LINKS fill-in): Open GTA 6 Map garage points (one map; each agrees with the area in our own entry) */
 Object.assign(GMAN, {v46:[-2345,-3429], p9:[1667,442], p10:[-6627,3654], p11:[-1816,442], p12:[-1359,-379], p13:[-336,1709], p14:[3,-1002], p15:[-2418,-5812], p16:[-676,1384]});
 Object.assign(COL_REG, {v46:"GR", p9:"VC", p10:"PG", p11:"VC", p12:"VC", p13:"VC", p14:"VC", p15:"KY", p16:"VC"});
+/* Legendary animals c25-c33 as areas (11 Dec 2026): GTA VI Field Guide map (from GTABase) areas, each matching the area in our own entry; one map, so shown as a ring, not a point */
+Object.assign(GMAN, {c25:[-4131,-4844,400], c26:[730,2316,350], c27:[-5050,3383,400], c28:[-7388,3347,350], c29:[-1401,2860,450], c30:[-7985,-501,400], c31:[-4052,1498,450], c32:[-2905,-3154,400], c33:[-4776,7443,250]});
+Object.assign(COL_REG, {c25:"GR", c26:"VC", c27:"PG", c28:"PG", c29:"LE", c30:"PG", c31:"PG", c32:"GR", c33:"LX"});

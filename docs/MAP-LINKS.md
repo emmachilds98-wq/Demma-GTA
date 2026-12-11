@@ -4,9 +4,9 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 
 | List | Entries | Can open the map | Missing |
 |---|---|---|---|
-| Main missions | 119 | 75 | 44 |
+| Main missions | 119 | 80 | 39 |
 | Side jobs | 27 | 16 | 11 |
-| Finds (Collect) | 226 | 154 | 72 |
+| Finds (Collect) | 226 | 164 | 62 |
 | Secrets | 120 | 112 | 8 |
 | Encounters | 132 | 132 | 0 |
 | Activities | 26 | 16 | 10 |
@@ -15,28 +15,24 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 | Style shops | 113 | 113 | 0 |
 | Mod shops | 14 | 14 | 0 |
 | Pay 'n' Sprays | 19 | 19 | 0 |
-| **All** | 859 | 714 | 145 |
+| **All** | 859 | 729 | 130 |
 
-## Main missions: 44 without a map link
+## Main missions: 39 without a map link
 
 - m1-0 Prologue
 - m1-1 Gone Fishing
 - m1-2 Gear Up
 - m1-4 Just a Scratch
 - m1-5 Unwanted Attention
-- m1-9 Hey Arnold!
 - m1-10 Island Dreams
-- m1-13 Coming Home
 - m1-14 Clean Up After Donnie
 - m1-15 Buck Me
 - m1-17 Deposit Cash Into BuckMe
 - m1-18 Save for the Future
-- m1-22 Clear Skies
 - m1-25 Don Gone
 - m1-26 Donnie's Lost Drugs
 - m1-28 Tourist Trap
 - m2-9 Painkiller Supplier
-- m2-13 Slam Dunk
 - m2-17 Coffee Break
 - m3-0 Welcome to Vice City
 - m3-7 Send Money to Lorena
@@ -45,7 +41,6 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - m3-22 Raul's Next Job
 - m3-25 Security Expert
 - m3-27 Heist Planning
-- m3-35 Bricked Up
 - m4-1 Another Life
 - m4-5 Heavy Lifting
 - m4-8 Pay Abe's Fee
@@ -78,7 +73,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - m4-11 Attend Eddie Acosta's Party
 - m4-12 Dre'Quan's Gift
 
-## Finds (Collect): 72 without a map link
+## Finds (Collect): 62 without a map link
 
 - g5 Killtelligence SM-69
 - g16 Gil's Kalinga .50
@@ -134,15 +129,6 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - s15 Socks (Plain Sports Socks)
 - s16 Changing clothes: where and what's in each slot
 - s17 Clothes shops: what each brand sells
-- c25 Legendary animal: Crocodile
-- c26 Legendary animal: Golf course alligator
-- c27 Legendary animal: White fox
-- c28 Legendary animal: Wild boar
-- c29 Legendary animal: Coyote
-- c30 Legendary animal: Panther
-- c31 Legendary animal: Swamp alligator
-- c32 Legendary animal: Black bear
-- c33 Legendary animal: Buck
 - c34 Fish: all 35 species
 - ml4 Lucia's magazine: Gothic Garnet
 - v43 Standout rides: Port Gellhorn and Kelly County
@@ -151,7 +137,6 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - g59 Pete's KZ-59
 - s13 Nola outfit from Watch It
 - v51 Pixel Elegy in a Capri building-site container
-- v46 Jason's '70 Ganado and McClane Garage
 
 ## Secrets: 8 without a map link
 
