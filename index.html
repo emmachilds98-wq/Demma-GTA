@@ -108,7 +108,7 @@ select:focus,input[type=number]:focus,button:focus-visible,.hd input:focus-visib
 .it>.bdy{display:none}
 .it.open>.bdy{display:block}
 .bds{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.tx{min-width:0}.bds .bd.lo{white-space:normal;max-width:100%;overflow-wrap:anywhere}.it:has(> .rel){flex-wrap:wrap}.it > .rel{flex:1 0 100%;margin-top:6px}
-.bd{font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.bd{font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap;max-width:100%}.bds .bd{white-space:normal}
 .it.bug p{margin:4px 0}.bgf{margin:2px 0 6px;padding-left:20px}.bgf li{margin:2px 0}.lkbug{margin:4px 2px 8px;font-size:13px}.tlnk{background:none;border:0;padding:0;color:var(--sea);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .bd.r{background:color-mix(in srgb,var(--coral) 16%,var(--card));color:var(--coral)}
 .bd.g{background:color-mix(in srgb,var(--sea) 16%,var(--card));color:var(--sea)}
@@ -3037,10 +3037,10 @@ const rankIn = (arr, idx, v) => v ? 1 + arr.filter(x => x[idx] > v).length : 0;
 const DBK = {top:[4,"Damage"], a:[5,"Accuracy"], h:[6,"Handling"], r:[7,"Range"]};
 const wCard = w => { const sameCls = WDB.filter(x => x[2] === w[2]); const has = w[4] || w[5] || w[6] || w[7]; return `<div class="it ms db" data-mid="${w[0]}">${head(w[0], w[1], `${DBK[dbSort] && w[DBK[dbSort][0]] ? `<span class="bd g">${DBK[dbSort][1]} ${w[DBK[dbSort][0]].toFixed(1)}</span>` : ""}<span class="bd">${w[3]}</span>${wvOf(w[0]).length ? `<span class="bd y">+${wvOf(w[0]).length} special</span>` : ""}<span class="bd lo">${w[9]}</span>`, 1)}<div class="bdy"><div class="dbtop">${silo(w[2], ...wvPics(w))}<div><b>${w[9]}</b><small>${w[3]}${w[8] ? ` · ${w[8]} rounds` : ""}${w[11] ? ` · ${w[11]}` : ""}</small></div></div><div class="ipbs">${ipBtn(w[0])}${cmpBtn(w[0])}</div>${has ? `<div class="sbs">${bar("Damage", w[4], rankIn(sameCls, 4, w[4]))}${bar("Accuracy", w[5])}${bar("Handling", w[6])}${bar("Range", w[7])}</div>` : /knife|throw/.test(w[2]) ? "" : '<p class="note">Stats not published yet.</p>'}${/bank/.test(w[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[w[0]] ? `<p class="note">${GNOTE[w[0]]}</p>` : ""}${wGet(w)}${wvWays(w)}${acts(w[0], w[1], 1)}</div></div>`; };
 /* keeping, selling and modding a vehicle (VINFO in data/weapons.js) */
-const VTRK = {n:"No tracker: Moses buys it, and any Pay 'n' Spray registers it.", s:"Standard tracker: register it at a Pay 'n' Spray (from Chapter 3) before you can mod it.", a:"Advanced tracker: the police can follow it while you drive slowly. Keeping or selling one opens later in the story.", m:"Military tracker: the army and police follow it; guides don't know of a way to keep one."};
+const VTRK = {n:"No tracker: Moses buys it, and any Pay 'n' Spray registers it.", s:"Standard tracker: register it at a Pay 'n' Spray (from Chapter 3) before you can mod it.", a:"Advanced tracker: the police can follow it while you drive slowly. Keeping or selling one opens later in the story.", m:"Military tracker: the army and police follow it; guides don't know of a way to keep one.", v:"Tracker varies: the same model can turn up with a standard or an advanced tracker, so scan it first (WAiNK)."};
 /* "Can I keep it?" (Emma 11 Dec 2026, "all" on the database-sites list): the four answers first, as chips, from VINFO
    [register $, Moses $, tracker n/s/a/m, specialist, where seen, flags (k = keyless: Key Cloner; p one guide; q no price known), seats?, storage?] */
-const VTRN = {n:["No tracker", "g"], s:["Standard tracker", "lo"], a:["Advanced tracker", "c"], m:["Military tracker", "c"]};
+const VTRN = {n:["No tracker", "g"], s:["Standard tracker", "lo"], a:["Advanced tracker", "c"], m:["Military tracker", "c"], v:["Tracker varies: scan it", "lo"]};
 const vKeepQ = (v, i) => { const f = i[5] || "", t = VTRN[i[2]];
   const c = [t ? `<span class="bd ${t[1]}">${t[0]}</span>` : `<span class="bd">Tracker not known</span>`,
     `<span class="bd${/k/.test(f) ? " c" : ""}">${/k/.test(f) ? "Keyless: Key Cloner (Ch 3)" : "Uses a key"}</span>`,
