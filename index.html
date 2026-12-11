@@ -1767,6 +1767,13 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 
   <section class="view" id="v-missions" data-name="Missions">
     <h1>Missions</h1>
+    <div class="chips" id="msTabs" role="tablist" aria-label="Missions"><button type="button" data-go="missions" role="tab">Story missions</button><button type="button" data-go="side" role="tab">Side quests and encounters</button></div>
+    <div id="msSide" hidden><!-- 11 Dec 2026 (Emma: "encounters and easily missed side quest lines need somewhere clear to look through them"; then "can side quests and encounters go in the missions area as another tab"): the same cards as Missions and Secrets, gathered in one place -->
+      <p class="lead">Every side quest, side mission and encounter in one place: how to do it, what you get, when it opens and whether it goes away.</p>
+      <div class="chips sdf" id="sdF" role="group" aria-label="Show"></div>
+      <div id="sdList"></div>
+    </div>
+    <div id="msStory">
     <p class="lead">In play order. Tap for tips.</p>
     <details class="find" id="findBox"><summary>Can't find a mission?</summary>
       <div class="lg">
@@ -1786,6 +1793,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     </details>
     <div class="row"><button class="btn ghost" id="hdBtn">Show done</button><button class="btn ghost" id="expBtn">Expand all</button></div>
     <div id="chPanels" class="hidedone"></div>
+    </div>
   </section>
 
   <section class="view" id="v-collect" data-name="Collect">
@@ -1803,8 +1811,8 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
   <section class="view" id="v-more" data-name="More">
     <h1 id="moreH">More</h1>
     <p class="appupd"><button class="btn ghost sm" id="appUpd" type="button">Get the latest version</button> <small id="appVer"></small></p>
-    <div class="chips" id="subTabs"><button data-sub="home" class="suball">All</button><button data-sub="photos">Photos</button><button data-sub="looks">Your look</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="side">Side quests</button><button data-sub="bugs">Bugs</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="how">How it works</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
-    <div class="sub" id="sub-home"><!-- 9 Dec 2026 (Emma: "action all"): More is a short Settings and Help page; the side menu from the logo reaches everything --><h2 class="mth">Settings</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div><h2 class="mth">Help</h2><div class="mtiles"><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Which button does what</small></button><button type="button" class="mtile" data-sub="how"><b>How it works</b><small>Rules, Focus, police, people</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>What counts for 100%</small></button><button type="button" class="mtile" data-sub="side"><b>Side quests and encounters</b><small>Walkthroughs, rewards, missable</small></button><button type="button" class="mtile" data-sub="bugs"><b>Known bugs</b><small>Game bugs, fixes, patches</small></button></div><h2 class="mth">Quick guides</h2><div class="chips mqg"><button type="button" data-sub="tips" data-tipg="Fishing">Fishing</button><button type="button" data-sub="tips" data-tipg="Kill or spare? Each method and your profile">Kill or spare?</button><button type="button" data-sub="tips" data-tipg="Criminal Profile">Criminal Profile</button><button type="button" data-sub="tips" data-tipg="Busted or wasted">Loot bags</button><button type="button" data-sub="tips" data-tipg="Guns and gun shops">Gun colours</button><button type="button" data-sub="tips" data-tipg="Waiting or stuck">Waiting or stuck</button><button type="button" data-sub="tips" data-tipg="Who's who: people you work with">People you work with</button></div><h2 class="mth">Everything else</h2><div class="mlnks"><button type="button" class="mlnk" data-sub="money">Money<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="play">Activities<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="crime">Robbery and police<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="trophies">Trophies<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="cheats">Cheats<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="radio">Radio<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="wiki">Who's who<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="photos">Photos<span aria-hidden="true">›</span></button></div><p class="note mtip">Tip: tap the logo at the top left for every area of the guide.</p></div>
+    <div class="chips" id="subTabs"><button data-sub="home" class="suball">All</button><button data-sub="photos">Photos</button><button data-sub="looks">Your look</button><button data-sub="money">Money</button><button data-sub="play">Activities</button><button data-sub="radio">Radio</button><button data-sub="wiki">Wiki</button><button data-sub="crime">Robbery</button><button data-sub="chal">Challenges</button><button data-sub="cheats">Cheats</button><button data-sub="avoid">Don't</button><button data-sub="bugs">Bugs</button><button data-sub="codes">Codes</button><button data-sub="trophies">Trophies</button><button data-sub="tips">Controls</button><button data-sub="how">How it works</button><button data-sub="backup">Backup</button><button data-sub="look">Look</button></div>
+    <div class="sub" id="sub-home"><!-- 9 Dec 2026 (Emma: "action all"): More is a short Settings and Help page; the side menu from the logo reaches everything --><h2 class="mth">Settings</h2><div class="mtiles"><button type="button" class="mtile" data-sub="backup"><b>Story and backup</b><small>Change chapter, save a backup</small></button><button type="button" class="mtile" data-sub="look"><b>Look</b><small>Theme, text size, credits</small></button></div><h2 class="mth">Help</h2><div class="mtiles"><button type="button" class="mtile" data-sub="tips"><b>Controls</b><small>Which button does what</small></button><button type="button" class="mtile" data-sub="how"><b>How it works</b><small>Rules, Focus, police, people</small></button><button type="button" class="mtile" data-sub="avoid"><b>Don't</b><small>Mistakes you can't undo</small></button><button type="button" class="mtile" data-sub="codes"><b>Codes</b><small>Safes, doors, computers</small></button><button type="button" class="mtile" data-sub="chal"><b>Challenges</b><small>What counts for 100%</small></button><button type="button" class="mtile" data-go="side"><b>Side quests and encounters</b><small>Walkthroughs, rewards, missable</small></button><button type="button" class="mtile" data-sub="bugs"><b>Known bugs</b><small>Game bugs, fixes, patches</small></button></div><h2 class="mth">Quick guides</h2><div class="chips mqg"><button type="button" data-sub="tips" data-tipg="Fishing">Fishing</button><button type="button" data-sub="tips" data-tipg="Kill or spare? Each method and your profile">Kill or spare?</button><button type="button" data-sub="tips" data-tipg="Criminal Profile">Criminal Profile</button><button type="button" data-sub="tips" data-tipg="Busted or wasted">Loot bags</button><button type="button" data-sub="tips" data-tipg="Guns and gun shops">Gun colours</button><button type="button" data-sub="tips" data-tipg="Waiting or stuck">Waiting or stuck</button><button type="button" data-sub="tips" data-tipg="Who's who: people you work with">People you work with</button></div><h2 class="mth">Everything else</h2><div class="mlnks"><button type="button" class="mlnk" data-sub="money">Money<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="play">Activities<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="crime">Robbery and police<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="trophies">Trophies<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="cheats">Cheats<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="radio">Radio<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="wiki">Who's who<span aria-hidden="true">›</span></button><button type="button" class="mlnk" data-sub="photos">Photos<span aria-hidden="true">›</span></button></div><p class="note mtip">Tip: tap the logo at the top left for every area of the guide.</p></div>
     <div class="sub" id="sub-photos">
       <p class="lead">Official shots, plus your own.</p>
       <div class="chips" id="galTabs"></div>
@@ -1941,11 +1949,6 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <h2 style="margin:18px 0 4px">Random encounters with rewards</h2>
       <p class="note" style="margin:0 0 8px">No map icon: listen for shouting, sirens or gunfire and use Focus to find the source. Once finished they don't come back.</p>
       <div id="encList"></div>
-    </div>
-    <div class="sub" id="sub-side"><!-- 11 Dec 2026 (Emma: "encounters and easily missed side quest lines need somewhere clear to look through them ... more easily findable"): the same cards as Missions and Secrets, gathered in one place -->
-      <p class="lead">Every side quest, side mission and encounter in one place: how to do it, what you get, when it opens and whether it goes away.</p>
-      <div class="chips sdf" id="sdF" role="group" aria-label="Show"></div>
-      <div id="sdList"></div>
     </div>
     <div class="sub" id="sub-bugs"><!-- 10 Dec 2026 (Emma: "shows bugs like this and current update on them as well as any fixes"): data/bugs.js -->
       <p class="lead">Game bugs players hit, what the patches fixed, and what to do meanwhile.</p>
@@ -2858,6 +2861,8 @@ const sdItems = () => { const out = [];
   return out; };
 const SDF = [["open", "Open now"], ["soon", "Goes after this chapter"], ["later", "Later chapters"], ["done", "Done"], ["all", "All"]];
 const sdIn = (x, f, me) => f === "all" ? true : f === "done" ? !!st.done[x.id] : f === "later" ? x.ch > me : f === "soon" ? !st.done[x.id] && x.gone === me && x.ch <= me : !st.done[x.id] && x.ch <= me && !(x.gone && x.gone < me); /* gone before her chapter: only under All */
+/* Missions tabs: Story missions (the chapter panels) or Side quests and encounters (#side) */
+const msTab = sd => { $("#msSide").hidden = !sd; $("#msStory").hidden = sd; $$("#msTabs button").forEach(b => { const on = (b.dataset.go === "side") === sd; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); if (sd) renderSide(); };
 const renderSide = () => { const el = $("#sdList"); if (!el) return; const me = st.ch || 1, f = SDF.some(x => x[0] === st.sdF) ? st.sdF : "open", A = sdItems();
   $("#sdF").innerHTML = SDF.map(x => `<button type="button" data-sdf="${x[0]}" class="${f === x[0] ? "on" : ""}" aria-pressed="${f === x[0]}">${x[1]} <span class="n">${A.filter(y => sdIn(y, x[0], me)).length}</span></button>`).join("");
   const soon = x => x.gone === me && !st.done[x.id] ? 1 : 0, L = A.filter(x => sdIn(x, f, me)).sort((a, b) => soon(b) - soon(a) || a.ch - b.ch);
@@ -4100,14 +4105,14 @@ const tracker = () => {
 
 /* navigation */
 const VIEWS = ["now","missions","map","collect","more"];
-const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","how","backup","look","bugs","side"];
-const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",how:"How it works",backup:"Backup",bugs:"Known game bugs and fixes",side:"Side quests and encounters"};
+const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","how","backup","look","bugs"];
+const SUBN = {home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",how:"How it works",backup:"Backup",bugs:"Known game bugs and fixes"};
 let moreLast = "";
 const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = snaps();
   el.innerHTML = a.length ? a.map((c, i) => { let n = 0, ch = ""; try { const o = JSON.parse(c.s); n = Object.keys(o.done || {}).filter(k => o.done[k]).length; ch = o.ch ? ` · Ch ${o.ch}` : ""; } catch (e) {}
     return `<div class="row bkc"><span><b>${new Date(c.at).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}</b><br><small>${c.why} · ${n} ticks${ch}</small></span><button type="button" class="btn ghost" data-bkcopy="${i}">Restore</button></div>`; }).join("") : `<p class="note">None yet.</p>`; };
 /* REVIEW-2 item 7 (Emma, 5 Dec 2026: loading got slow): More pages are drawn when first opened, not all at start; a chapter change marks them to draw again */
-const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats(), bugs:() => renderBugs(), side:() => renderSide()}, SUBD = new Set();
+const SUBR = {money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats(), bugs:() => renderBugs()}, SUBD = new Set();
 const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset.view === "more" && st.sub === k) SUBR[k](); else SUBD.add(k); });
 /* Long pages fold (Emma 9 Dec 2026, "action all"): on Secrets, Challenges and Cheats each group (.gh + its .gc) folds, the first stays open,
    and a "Jump to" row at the top opens a group and scrolls to it. Open/closed is display only for the session; re-applied when a page re-renders. */
@@ -4152,6 +4157,7 @@ const go = (v, push) => {
   if (/^collect\//.test(v) || (v === "collect" && !push)) { const p = v.split("/"); cat = CATS.some(c => c[0] === p[1]) ? p[1] : "all"; if (cat === "wdb" || cat === "vdb") dbSort = p[2] || "class"; if (cat === "hunt") { huK = p[2] && isHu(p[2]) ? p[2] : ""; huA = ""; } $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); v = "collect"; renderCollect(); }
   if (/^ch[1-5]$/.test(v)) { ch = +v.slice(2); v = "missions"; st.fch = ch; save(); renderFiltered(); }
   if (v === "story") v = "missions";
+  const msSd = v === "side"; if (msSd) v = "missions"; if (v === "missions") msTab(msSd);
   if (v === "ultimate") v = "collect";
   if (v === "more") { setSub("home"); moreLast = "home"; }
   const sub = SUBS.includes(v) ? v : null;
@@ -4160,9 +4166,9 @@ const go = (v, push) => {
   $("#q").value = "";
   if (v === "map" && push && prev && prev !== "map") mapFrom = {h:prevH, label:prevL};
   setView(v);
-  if (push) { navTo(ch ? "ch" + ch : sub && sub !== "home" ? sub : v === "collect" ? colHash() : v, false, y0); window.scrollTo(0, 0); }
+  if (push) { navTo(ch ? "ch" + ch : msSd ? "side" : sub && sub !== "home" ? sub : v === "collect" ? colHash() : v, false, y0); window.scrollTo(0, 0); }
   mapBackDraw();
-  if (v === "missions" && push) { const n = $(".panel.on .ms.next"); if (n) setTimeout(() => n.scrollIntoView({block:"center"}), 30); }
+  if (v === "missions" && push && !msSd) { const n = $(".panel.on .ms.next"); if (n) setTimeout(() => n.scrollIntoView({block:"center"}), 30); }
 };
 /* one place that turns an address into a screen: #q=... (search), #i=... (an item), #collect/..., a view or a More page */
 /* Side menu from the logo (Emma 8 Dec 2026: "make the top left icon functional to open a side menu that goes through all our areas with drop down menus"):
