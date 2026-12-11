@@ -3303,6 +3303,13 @@
    "title": "GTA 6 Jason Swimwear: All Swim Shorts, Prices & Store Locations",
    "licence_checked": "2026-12-10",
    "licence": "youtube"
+  },
+  "6n_NmMcxu-8": {
+   "creator": "DPJ",
+   "channel": "https://www.youtube.com/watch?v=6n_NmMcxu-8",
+   "title": "GTA 6 - How To Get 30+ SECRET & HIDDEN MASKS! (All Locations)",
+   "licence_checked": "2026-12-11",
+   "licence": "youtube"
   }
  },
  "stills": [
@@ -36291,6 +36298,25 @@
    "t": 240,
    "caption": "Split Hem Swim Shorts, Key Lento Kahuna shop menu",
    "who": "J"
+  },
+  {
+   "item": "xci-masks-seen-in-footage-shop-unknown-luchador-mask",
+   "video": "6n_NmMcxu-8",
+   "t": 21,
+   "caption": "Luchador Mask in Navy, Red & Silver, masks menu",
+   "who": "J"
+  },
+  {
+   "item": "xci-masks-seen-in-footage-shop-unknown-half-respirator",
+   "video": "6n_NmMcxu-8",
+   "t": 30,
+   "caption": "Half Respirator in Black Paint Stained, masks menu"
+  },
+  {
+   "item": "xci-masks-seen-in-footage-shop-unknown-surgical-mask",
+   "video": "6n_NmMcxu-8",
+   "t": 90,
+   "caption": "Surgical Mask in Light Blue, masks menu"
   }
  ]
 }
