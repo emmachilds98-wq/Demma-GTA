@@ -276,7 +276,7 @@ const srv = http.createServer((q, r) => {
     await p.fill("#q", "klose"); await p.dispatchEvent("#q", "input"); await wait(700);
     t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] .rel [data-mq="Ammu-Nation"]')), "search: a shop gun row offers Gun shops on the map");
     await p.fill("#q", "hit avery pawn"); await p.dispatchEvent("#q", "input"); await wait(700);
-    t(await p.evaluate(() => { const b = document.querySelector("#resList .rel [data-mlyp]"); if (!b) return false; b.click(); return true; }) && (await wait(700), await p.evaluate(() => document.body.dataset.view === "map")), "search: Related Start on the map opens the map");
+    t(await p.evaluate(() => { const b = document.querySelector("#resList .rel [data-mlyp]") || document.querySelector("#resList [data-mlyp]"); if (!b) return false; /* 11 Dec 2026: cards with a start pin now carry Show start on map themselves */ b.click(); return true; }) && (await wait(700), await p.evaluate(() => document.body.dataset.view === "map")), "search: Related Start on the map opens the map");
     await p.evaluate(() => { location.hash = "now"; }); await wait(400);
     await p.fill("#q", "pay 'n' spray"); await p.dispatchEvent("#q", "input"); await wait(700);
     t(await p.evaluate(() => [...document.querySelectorAll("#resList .rel")].every(r => r.querySelectorAll("button").length <= 3) && document.querySelectorAll("#resList .rel").length > 0), "search: plain rows get up to three Related buttons from the names in their text");
