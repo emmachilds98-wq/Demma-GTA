@@ -315,7 +315,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "collect"; }); await wait(400);
     t(await p.evaluate(() => { const c = document.querySelector("#colTabs .cfsec"); return !!c && c.getBoundingClientRect().right <= innerWidth && !document.querySelector('#tabs [data-v="secrets"]'); }), "Collect: a Secrets chip on screen, no Secrets tab in the bottom bar");
     await p.click("#colTabs .cfsec"); await wait(400);
-    t(await on() === "collect" && await p.evaluate(() => location.hash === "#secrets" && document.querySelectorAll("#sub-secrets .it").length > 5 && !!document.querySelector('#sub-secrets .crumb [data-v="collect"]')), "Secrets opens under the Collect tab with a way back", await on());
+    t(await on() === "missions" && await p.evaluate(() => location.hash === "#side" && document.querySelector('#sdT [data-sdt="sec"]').classList.contains("on") && document.querySelectorAll("#sdList .it").length > 5), "Secrets chip opens Missions, Side missions and encounters, on Secrets (Emma 11 Dec)", await on());
     await p.click('#tabs [data-v="looks"]'); await wait(600);
     t(await on() === "looks" && await p.evaluate(() => location.hash === "#looks" && document.querySelector("#subTabs").hidden && document.querySelectorAll("#sub-looks .lkcard, #sub-looks .it, #sub-looks [data-lkopen]").length > 5), "Your look tab opens Your look, no More sub-tab row", await on());
     await p.click('#tabs [data-v="more"]'); await wait(400); t(await p.evaluate(() => location.hash === "#more"), "More tab from Your look goes to More");
