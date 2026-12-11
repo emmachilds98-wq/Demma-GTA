@@ -62,11 +62,33 @@ A good run prints `share key stored`, `private pictures: <n>`, `private site fil
 - **A share link has leaked:** change `SITE_KEY` in GitHub and go live; every old link and cookie stops working. Send the new link to whoever should keep access.
 
 ## Private pictures (Demma-GTA-pics)
-- Private repo, working copy on Emma's PC. Layout and build: docstring of `tools/private_pics.py` (`pics.json`, `credits.json`, `raw/`, `site/`).
-- Keys start `px-`; `data/extra.js` (`EXTRA = {cap, src, add, credits}`) attaches them with `addTo` and adds credit lines on the private site only.
-- `tools/px_extract.py` (PC) pulls files that the desktop app's built-in browser saved with `pxPut()` out of its IndexedDB blob folder.
-- Cloud threads can't read Demma-GTA-pics unless Emma adds it to the project's repositories; until then picture work on it happens on her PC.
-- Status 11 Dec 2026: 1,939 picture files deployed (HANDOFF log: batches 1-3, 539 pictures for 668 items). Left: ~200 finds/secrets/encounters, 20 shops, 4 guns, 24 vehicles, 19 clothes, 9 tattoos.
+Private repo `emmachilds98-wq/Demma-GTA-pics` (about 90 MB; working copy on Emma's PC; added to the project's repositories
+11 Dec 2026, so cloud threads can attach it with `add_repo` and clone it with `--depth 1`). Keep it private.
+
+**What's in it**
+- `pics.json`: one entry per picture: `{"key": "px-...", "items": ["<app item id>", ...], "cap": "In the game: ...", "src": "<credit name>",
+  "file": "raw/<file>", "page": "<where it was found; our record only, never shown>"}`. Keys are `px-` plus a source tag
+  (`px-gtb-` GTABase, `gb-` files GTA 6 Bible, and so on); `items` are ids from the app's data files (`w77` = a gun in WDB, etc.).
+- `credits.json`: one credit sentence per `src` name. A picture whose `src` has no line here stops the build.
+- `raw/`: the pictures as found. `site/`: generated (`data/extra.js`, `op/f/<key>.webp` up to 1280 px, `op/t/<key>.webp` 400 px thumbs only
+  for pictures wider than 600 px). `tools/`: copies of `private_pics.py` and `px_extract.py` (same as this repo's on 11 Dec; this repo's are the ones to edit).
+- 11 Dec 2026: 1,939 pictures (GTA 6 Fits 1,570 renders; Viced.gg 215 tattoos; GTA 6 Bible 92 vehicles; GTABase 62 encounter spots,
+  vehicles and guns), batches 1-5 in its commit log. Gaps left: see HANDOFF log (finds, secrets, encounters, shops, a few guns, vehicles, clothes, tattoos).
+
+**Adding pictures (one batch)**
+1. Save the picture into `raw/` (on the PC, files the built-in browser saved with `pxPut()` come out with
+   `python -I -X utf8 tools/px_extract.py <origin, e.g. https_gtafits.com_0> <out dir>`).
+2. Add its entry to `pics.json` (new key, the app item ids, caption, `src`, `file`, `page`); add a `credits.json` line for a new source.
+3. `python3 tools/private_pics.py build <path to Demma-GTA-pics>` (needs Pillow): rebuilds `site/`, re-making only changed pictures and
+   deleting files whose entry was removed. Check the printed count.
+4. Commit and push Demma-GTA-pics (`raw/`, `site/`, both json files).
+5. **A push to Demma-GTA-pics does not deploy anything.** Go live from this repo: push here, or dispatch
+   `gh api -X POST repos/emmachilds98-wq/Demma-GTA/actions/workflows/pages.yml/dispatches -f ref=main`, then read the private step's
+   `private pictures: <n>` line in the log (it should match the new count).
+- In the app, `data/extra.js` sets `EXTRA = {cap, src, add, credits, th}`; the app attaches `add` with `addTo`, shows `src` as the lightbox credit,
+  adds `credits` to More → Look → Credits, and uses `op/t/` only for keys in `th`. On the public site `EXTRA` is empty, so nothing shows.
+- Rules: these pictures never go into this public repo (check_accuracy fails on any `px-` file or a non-empty `data/extra.js`); sources are
+  the ones Emma approved for the private copy (credits.json). Sites that block tools stay off-limits here too (CLAUDE.md).
 
 ## Moving Emma over (open steps)
 1. Emma opens her share link on her phone and checks it works (not yet confirmed).
