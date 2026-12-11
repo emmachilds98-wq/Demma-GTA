@@ -5,7 +5,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 | List | Entries | Can open the map | Missing |
 |---|---|---|---|
 | Main missions | 119 | 80 | 39 |
-| Side jobs | 27 | 16 | 11 |
+| Side jobs | 27 | 19 | 8 |
 | Finds (Collect) | 226 | 164 | 62 |
 | Secrets | 120 | 112 | 8 |
 | Encounters | 132 | 132 | 0 |
@@ -15,7 +15,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 | Style shops | 113 | 113 | 0 |
 | Mod shops | 14 | 14 | 0 |
 | Pay 'n' Sprays | 19 | 19 | 0 |
-| **All** | 859 | 729 | 130 |
+| **All** | 859 | 732 | 127 |
 
 ## Main missions: 39 without a map link
 
@@ -59,14 +59,11 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - m5-7 Pay Abe's Fee (again)
 - m5-9 The End of the Road
 
-## Side jobs: 11 without a map link
+## Side jobs: 8 without a map link
 
 - m1-7 Get Shirley's Rum
-- m1-8 Steal the Scooter
 - m1-19 Find the Lost Drugs
-- m1-21 Clock Out
 - m2-5 Pick Up A Gun
-- m2-11 Check Out McKittrick Farm (Kyle 1)
 - m2-22 Impounded Vehicle
 - m3-4 Get Your Wheels
 - m4-10 Bad Driver!

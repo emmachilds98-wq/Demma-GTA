@@ -271,9 +271,11 @@ LAYERS.so = {"name": "Standout cars", "kind": "vehicle", "ch": 1, "items": [], "
 (function () { var re = /^Set: |from the [A-Z][\w'&\- ]+? set|standout/i, seen = {}, keep = [];
   LAYERS.sv.pts.forEach(function (p) { if (!re.test((p[4] || "") + " " + p[3])) { keep.push(p); return; } var k = p[3] + "|" + p[0] + "|" + p[1]; if (!seen[k]) { seen[k] = 1; LAYERS.so.pts.push(p); } });
   LAYERS.sv.pts = keep; })();
-/* Garage spots p9-p16 (11 Dec 2026, MAP-LINKS fill-in): Open GTA 6 Map garage points (one map; each agrees with the area in our own entry) */
-Object.assign(GMAN, {v46:[-2345,-3429], p9:[1667,442], p10:[-6627,3654], p11:[-1816,442], p12:[-1359,-379], p13:[-336,1709], p14:[3,-1002], p15:[-2418,-5812], p16:[-676,1384]});
+/* Garage spots p9-p16 (11 Dec 2026, MAP-LINKS fill-in): Open GTA 6 Map garage points (one map, so a 40 m ring; each agrees with the area in our own entry) */
+Object.assign(GMAN, {v46:[-2345,-3429,40], p9:[1667,442,40], p10:[-6627,3654,40], p11:[-1816,442,40], p12:[-1359,-379,40], p13:[-336,1709,40], p14:[3,-1002,40], p15:[-2418,-5812,40], p16:[-676,1384,40]});
 Object.assign(COL_REG, {v46:"GR", p9:"VC", p10:"PG", p11:"VC", p12:"VC", p13:"VC", p14:"VC", p15:"KY", p16:"VC"});
 /* Legendary animals c25-c33 as areas (11 Dec 2026): GTA VI Field Guide map (from GTABase) areas, each matching the area in our own entry; one map, so shown as a ring, not a point */
 Object.assign(GMAN, {c25:[-4131,-4844,400], c26:[730,2316,350], c27:[-5050,3383,400], c28:[-7388,3347,350], c29:[-1401,2860,450], c30:[-7985,-501,400], c31:[-4052,1498,450], c32:[-2905,-3154,400], c33:[-4776,7443,250]});
 Object.assign(COL_REG, {c25:"GR", c26:"VC", c27:"PG", c28:"PG", c29:"LE", c30:"PG", c31:"PG", c32:"GR", c33:"LX"});
+/* More side-job starts (11 Dec 2026, MAP-LINKS fill-in): named community-map places that the GTA 6 Wiki mission location names */
+LAYERS.ss.pts.push([-4040,4061,100,"Ch 2 · Check Out McKittrick Farm (Kyle 1)","McKittrick Farm, northern Kelly County (rough). Gone after Chapter 2.","fanmap","m2-11",2], [-2124,-5360,40,"Ch 1 · Clock Out","Pick Lucia up at the Key Lento community centre before 4 p.m.","fanmap","m1-21",1], [-2318,-5489,40,"Ch 1 · Steal the Scooter","Peggy's house on Peach Palm Drive, across the water from Shirley's porch.","fanmap","m1-8",1]);
