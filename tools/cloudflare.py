@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""The private copy of the guide on Cloudflare Pages, behind Cloudflare Access (Emma, 11 Dec 2026: "yes" to
-making the app private to her so more third-party pictures can be used with lower risk).
+"""The private copy of the guide on Cloudflare Pages (Emma, 11 Dec 2026: "yes" to making the app private, then
+"I want to be able to share with a friend without knowing their email").
+
+The gate is a share link, not a sign-in: functions/_middleware.js lets a browser in once it has opened
+https://<site>/?key=<SITE_KEY> (a long-lived cookie), and shows a locked page otherwise.
 
 Run by the deploy workflow (.github/workflows/pages.yml); standard library only. Needs the repo secrets
-CLOUDFLARE_API_TOKEN (a custom token with Account: Cloudflare Pages Edit and Account: Access: Apps and Policies
-Edit) and ACCESS_EMAIL: the emails allowed in, separated by commas (Emma 11 Dec: friends and family may use it
-too; Zero Trust Free allows 50 people). Every deploy makes the sign-in list match ACCESS_EMAIL exactly, so adding
-or removing someone = edit that secret and go live. Neither secret is ever printed: the workflow logs are public.
+CLOUDFLARE_API_TOKEN (custom token, Account: Cloudflare Pages Edit) and SITE_KEY (any long phrase; the share
+link's key). Changing SITE_KEY and going live cuts off every old link. Neither secret is ever printed: the
+workflow logs are public.
 
-  python3 tools/cloudflare.py account   prints the account id (for wrangler)
-  python3 tools/cloudflare.py setup     makes sure the Pages project and the Access sign-in exist; exits 1 if
-                                        the sign-in can't be confirmed, so the deploy step never runs without it
-  python3 tools/cloudflare.py verify SHA  after the deploy: the newest production deployment is SHA, it
-                                        succeeded, and the site sends a visitor without sign-in to Access
+  python3 tools/cloudflare.py account     prints the account id (for wrangler)
+  python3 tools/cloudflare.py setup       makes sure the Pages project exists and holds SITE_KEY
+  python3 tools/cloudflare.py verify SHA  after the deploy: the newest production deployment is SHA, a visitor
+                                          without the key gets the locked page, and the key opens SHA's version
 
 Exit 0 = fine, 1 = something needs a look (the message says what).
 """
@@ -20,8 +21,6 @@ import json, os, sys, urllib.error, urllib.request
 
 API = "https://api.cloudflare.com/client/v4"
 PROJECT = "demma-gta"
-APP_NAME = "GTA VI guide (private)"
-POLICY_NAME = "Friends and family"
 
 
 def call(method, path, body=None):
@@ -69,86 +68,44 @@ def project(acct, create):
     return r["result"]
 
 
-def domains_of(app):
-    d = set(app.get("self_hosted_domains") or [])
-    d.update(x.get("uri", "") for x in app.get("destinations") or [])
-    if app.get("domain"):
-        d.add(app["domain"])
-    return d
-
-
-def find_app(acct, host):
-    r = call("GET", "/accounts/%s/access/apps?per_page=100" % acct)
-    if not r.get("success"):
-        sys.exit("can't read Access apps (is Zero Trust set up, and does the token have Access: Apps and Policies Edit?): " + errs(r))
-    for a in r["result"] or []:
-        if host in domains_of(a):
-            return a
-    return None
+def site_key():
+    k = os.environ.get("SITE_KEY", "").strip()
+    if len(k) < 8:
+        sys.exit("SITE_KEY is missing or shorter than 8 characters")
+    return k
 
 
 def setup():
-    emails = sorted({e.strip().lower() for e in os.environ.get("ACCESS_EMAIL", "").replace(";", ",").replace("\n", ",").split(",") if "@" in e})
-    if not emails:
-        sys.exit("ACCESS_EMAIL is not set")
-    include = [{"email": {"email": e}} for e in emails]
+    key = site_key()
     acct = account()
-    host = project(acct, True)["subdomain"]
-    app = find_app(acct, host)
-    if not app:
-        r = call("POST", "/accounts/%s/access/policies" % acct, {"name": POLICY_NAME, "decision": "allow",
-                 "include": include, "session_duration": "720h"})
-        if not r.get("success"):
-            sys.exit("couldn't create the Access policy: " + errs(r))
-        pid = r["result"]["id"]
-        r = call("POST", "/accounts/%s/access/apps" % acct, {
-            "name": APP_NAME, "type": "self_hosted", "domain": host,
-            "destinations": [{"type": "public", "uri": host}, {"type": "public", "uri": "*." + host}],
-            "session_duration": "720h", "app_launcher_visible": False, "auto_redirect_to_identity": False,
-            "policies": [{"id": pid, "precedence": 1}]})
-        if not r.get("success"):
-            sys.exit("couldn't create the Access app: " + errs(r))
-        app = r["result"]
-        print("created the Access sign-in for", host)
-    # keep the allow-list in step with ACCESS_EMAIL
-    pols = app.get("policies") or []
-    for p in pols:
-        if p.get("name") == POLICY_NAME and p.get("id"):
-            have = sorted((i.get("email") or {}).get("email", "").lower() for i in p.get("include") or [])
-            if have != emails:
-                r = call("PUT", "/accounts/%s/access/policies/%s" % (acct, p["id"]), {"name": POLICY_NAME, "decision": "allow",
-                         "include": include, "session_duration": "720h"})
-                if not r.get("success"):
-                    sys.exit("couldn't update the sign-in list: " + errs(r))
-                p["include"] = include
-            print("sign-in list: %d email(s)" % len(emails))
-    # the app must have at least one allow policy, and none that lets everyone in
-    if not pols:
-        sys.exit("the Access app for %s has no policy: nobody could sign in" % host)
-    for p in pols:
-        for inc in p.get("include") or []:
-            if "everyone" in inc and p.get("decision") in ("allow", "bypass"):
-                sys.exit("an Access policy lets everyone in: fix it in Zero Trust → Access → Applications")
-    if "*." + host not in domains_of(app):
-        print("::warning::the Access app doesn't cover *.%s (one-off deployment links)" % host)
-    print("Access sign-in in place for", host)
+    project(acct, True)
+    r = call("PATCH", "/accounts/%s/pages/projects/%s" % (acct, PROJECT), {"deployment_configs": {
+        "production": {"env_vars": {"SITE_KEY": {"type": "secret_text", "value": key}}},
+        "preview": {"env_vars": {"SITE_KEY": {"type": "secret_text", "value": key}}}}})
+    if not r.get("success"):
+        sys.exit("couldn't store SITE_KEY on the Pages project: " + errs(r))
+    print("share key stored on the Pages project")
 
 
-def gate(host):
-    """True if a visitor without a sign-in is sent to Cloudflare Access."""
-    class NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, *a, **k):
-            return None
-    op = urllib.request.build_opener(NoRedirect)
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def get(url, cookie=None):
+    h = {"User-Agent": "demma-deploy-check"}
+    if cookie:
+        h["Cookie"] = cookie
     try:
-        r = op.open(urllib.request.Request("https://%s/" % host, headers={"User-Agent": "demma-deploy-check"}), timeout=30)
-        return False, "HTTP %s with no sign-in" % r.status
+        r = urllib.request.build_opener(NoRedirect).open(urllib.request.Request(url, headers=h), timeout=30)
+        return r.status, r.headers, r.read()
     except urllib.error.HTTPError as e:
-        loc = e.headers.get("Location", "")
-        return ("cloudflareaccess.com" in loc), "HTTP %s -> %s" % (e.code, loc.split("?")[0])
+        return e.code, e.headers, e.read()
 
 
 def verify(sha):
+    import time, urllib.parse
+    key = site_key()
     acct = account()
     host = project(acct, False)["subdomain"]
     r = call("GET", "/accounts/%s/pages/projects/%s/deployments?env=production&per_page=1" % (acct, PROJECT))
@@ -163,16 +120,34 @@ def verify(sha):
         bad.append("newest deployment is %s, not %s" % (got[:12], sha[:12]))
     if stage.get("status") != "success":
         bad.append("deployment stage %s is %s" % (stage.get("name"), stage.get("status")))
-    for h in (host, d.get("url", "").replace("https://", "").strip("/")):
-        if not h:
-            continue
-        ok, why = gate(h)
-        print("sign-in gate on %s: %s" % (h, why))
-        if not ok:
-            bad.append("%s doesn't ask for a sign-in (%s)" % (h, why))
+    base = "https://%s/" % host
+    for path in ("", "index.html", "data/missions.js", "version.json"):
+        c, _, body = get(base + path)
+        if c != 403 or b"This guide is private" not in body:
+            bad.append("/%s without the key: HTTP %s, not the locked page" % (path, c))
+    c, _, _ = get(base + "?key=wrong-" + "x" * 12)
+    if c != 403:
+        bad.append("a wrong key gave HTTP %s" % c)
+    for i in range(6):  # the edge can take a moment to serve the new deployment
+        c, h, _ = get(base + "?key=" + urllib.parse.quote(key))
+        ck = (h.get("Set-Cookie") or "").split(";")[0]
+        c2, _, body = get(base + "version.json?t=%d" % time.time(), ck) if ck else (0, None, b"")
+        live = ""
+        try:
+            live = json.loads(body).get("v", "")
+        except Exception:
+            pass
+        if c == 302 and live == sha:
+            break
+        time.sleep(10)
+    print("with the key: HTTP %s, cookie %s, version.json %s" % (c, "set" if ck else "missing", live[:12] or c2))
+    if c != 302 or not ck:
+        bad.append("the share link didn't set the cookie (HTTP %s)" % c)
+    elif live != sha:
+        bad.append("with the key, version.json is %s, not %s" % (live[:12] or c2, sha[:12]))
     if bad:
         sys.exit("; ".join(bad))
-    print("private site is live at https://%s/" % host)
+    print("private site is live at %s (share link = that address + ?key=<SITE_KEY>)" % base)
 
 
 if __name__ == "__main__":
