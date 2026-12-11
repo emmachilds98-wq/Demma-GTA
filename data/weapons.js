@@ -299,7 +299,8 @@ const WUNQ = [
  ["uv127","Soldier's Combat Knife","","f","Hatch of a half-sunken tank on the shore between Bobcat Bight and Bobcat Key; easiest at low tide.",1,"",""],
  ["uv128","Tallaloko Knife","","f","Locked upstairs room of the Evergreen cabin, west side of Lake Tallaloko.",2,"",""],
  ["uv129","Cursed Knife","","f","End of the lighthouse ghosts mystery on Little Hardin Island: follow the trail at night to a sunken wreck.",1,"e36",""],
- ["uv130", "Donnie's Knife", "", "f", "On the wooden table by the pig pen at the Big Pine farm, north Mariana County, where Donnie's story ends. Donnie's hat is in the pen. Come in from the north side: the people there turn hostile if you hang about.", 2, "", ""]
+ ["uv130", "Donnie's Knife", "", "f", "On the wooden table by the pig pen at the Big Pine farm, north Mariana County, where Donnie's story ends. Donnie's hat is in the pen. Come in from the north side: the people there turn hostile if you hang about.", 2, "", ""],
+ ["uv131", "Arras Bullhead Speargun", "", "f", "A throwable spear. In SCOOP shipping containers, or left behind by Jimmy the Drunk Sailor, a random character in Key Lento (one guide, GTABase).", 1, "", ""],
 ];
 const WHOW = {s:["Shop","g"], f:["Find","t"], g:["Gang hideout","r"], m:["Mission","y"], e:["Encounter","y"], u:["Ultimate","y"]};
 /* 11 Dec 2026: d290-d299 added from GTA6Bible's 608-vehicle list (facts only, one source; the other 311 base models it lists were already here). The rest of its 608 are Standout cars (layer so in data/map.js) and variants.
