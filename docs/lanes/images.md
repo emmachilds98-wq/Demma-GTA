@@ -77,7 +77,7 @@
 - New catalogue rows: re-match saved OCR without re-running OCR: pass a `.json` list of earlier `out.json` files as ocr_match's frames argument. It found 198 stills for 305 new rows in 90 seconds.
 - Export 200 frames per post (`__exp2` in youtube.com localStorage). Video length: fetch the watch page and read `lengthSeconds`.
 - Yield: single-character, single-store tours (Dragonsubmann, EPICTREASURE) give 20-57 stills each; mixed all-store videos give very few.
-- Last capture database used: ccgta94 (ALWAYS use a fresh name, next free ccgta95, or filter your keys on export).
+- Capture DB names: ccgta95 already exists in Brave IndexedDB (3500+ old frames); names are NOT reliable. Use a unique name such as ccgta-YYYYMMDD-HHMM and post only your own keys on export.
 
 
 ### 11 Dec (batch 99, clothes leads, no stills added)
@@ -91,3 +91,9 @@
 - Masks pictured (3 stills: Luchador t=21 J, Half Respirator t=30, Surgical t=90) after the rows were added.
 - Unseen CC BY, not yet checked: hdZVmO2EMrU, OIyROBcroVE (Lucia glitch), 9gA9_1zW_qk, fhkMLg_elEI (GTA 5 mod, reject), x1SViO6Ec48 (Aleutian car review: capture for the car if bare), KaJSiq7q9l4 (parachute locations).
 - Yield is now low: ~390 videos are registered and most searches return already-used ones. Better value: gaps where footage exists (cars, guns) rather than more clothes search.
+
+### 11 Dec 07:00 (restart, no stills added)
+- 11 searches (cars, encounters, easter eggs, tattoos, weapons, boats); 106 unseen videos, ~40 CC BY, all but ~12 not GTA 6. Sampled How to Everything "All Random Encounters In <region>" (6-pjR7bJUGc; same series: _4Nqm_jNWBI Capri, nry5ziEJA-Y Vice City, s_oxyutrM-g Keys, 2xg0XW2vEl0 32 min, 6rxqbzhUcnM strangers): text-panel slideshows over a little gameplay, REJECT all (as batch 43/44). Also reject y_gVt2Q52Pk if same format.
+- Unchecked, GTA 6 CC BY: k_fpkdNaH_0 (LunarGaming tracker cars), 5IAL9lWCN-A (bank robbery), W8gvC9CoVAA, CbRd9AtKRV8 (Porsche, H4Community), 51JkHKbOMY4 (jobs concept, likely not real footage).
+- Bare cars left (106) are mostly utility/emergency/industrial vehicles and trains; no CC BY footage found. Pictures are now limited by what exists: wait for new CC BY uploads, then search again.
+- 11 Dec 07:10: the five leads sampled (35 frames, DB ccgta-20261211-a): 51JkHKbOMY4 = AI concept art (reject); CbRd9AtKRV8 = a Porsche 911 drive, no matching item (reject); k_fpkdNaH_0, 5IAL9lWCN-A, W8gvC9CoVAA = general gameplay and guide footage, cars in motion with no name on screen, nothing that pictures a bare item. Nothing registered. PICTURES PAUSED.
