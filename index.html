@@ -2814,7 +2814,7 @@ const renderCollect = () => { LZ.delete("collect");
     if (later) html += `<p class="note">${later} more unlock in later chapters. Pick a later chapter or All to see them.</p>`;
   }
   if (cat === "g") html = `<p class="note">Shop guns next to their special versions and custom builds: <button class="lnk" data-dbsp>Shop vs special</button>.</p><details class="find"><summary>Gun buying guide</summary>${GEAR.map(g => `<p><b>${g[0]}:</b> ${g[1]}</p>`).join("")}</details>` + html;
-  if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each holds one car. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
+  if (cat === "p") html = `<p class="note">All 8 cost $200,000 at full price, or $160,000 with the 20% discount, and earn Little Boxes. Buy in the Vice City Real Estate app or in person. Each of the 8 you buy holds one car; the free story garages hold more (Thompson Court and NE 15th Street two, Pegassi Residences three), and reward garages are noted on their own cards. The discount comes from depositing $100,000 in Family Savings (BuckMe Gold; that money can't be taken out again), so buy only what you need before then. Many guides quote only the discounted prices.</p>` + html;
   if (html && !/<details class="cgrp[^>]*\bopen\b/.test(html)) html = html.replace('<details class="cgrp', '<details open class="cgrp'); /* never everything folded */
   $("#colList").innerHTML = html || '<p class="empty">Nothing in this group.</p>';
   hfBar(); cOpt = {};
