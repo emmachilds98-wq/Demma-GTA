@@ -24,7 +24,7 @@ Facts and names only are safe. Images from Reddit, X, Facebook, Instagram, TikTo
 ## Leads left
 Videos: VzIIbgwlbYg (75 min, special clothes, masks, bikinis), UuxCvTn_tpc (Mr Lawrence, all items J+L), SO_JLt1pJNg. Goodtime Gear: find any footage of the Wonder Whale mannequins. Unread car-trick sources: see SWEEP-SEEN.
 
-## New CC BY leads found 11 Dec (licence line confirmed on the watch pages, not yet in stills.json)
+## New CC BY leads found 11 Dec (licence line confirmed on the watch pages, not yet in stills.json) (CAPTURED 11 Dec: all three rejected, see lanes/images.md batch 99; do not retry)
 All by How to Everything (https://www.youtube.com/@HowtoEverything01): bOqnezOBgFM "EVERY CLOTHING ITEM In GTA 6 (Jason & Lucia)" (1:57), w0qTrXQVBW0 "ALL Discovered STYLES (79 Outfits & Watches)" (8:11), cnXXa356kEA "How To Collect Lucia's Clothes From ANDY" (1:17). Watch the first two for menus that show names; the other new-looking hits from the same search (Stock 305, tattoos, hairstyles, barbers, secret Lucia hairstyles, skirts) are already registered. Search used 7 queries on 11 Dec in the Browser pane (YouTube access now allowed on the PC).
 Free garages (item 8) done: see Log 11 Dec.
 

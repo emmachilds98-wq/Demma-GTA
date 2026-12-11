@@ -77,5 +77,10 @@
 - New catalogue rows: re-match saved OCR without re-running OCR: pass a `.json` list of earlier `out.json` files as ocr_match's frames argument. It found 198 stills for 305 new rows in 90 seconds.
 - Export 200 frames per post (`__exp2` in youtube.com localStorage). Video length: fetch the watch page and read `lengthSeconds`.
 - Yield: single-character, single-store tours (Dragonsubmann, EPICTREASURE) give 20-57 stills each; mixed all-store videos give very few.
-- Last capture database used: ccgta92.
+- Last capture database used: ccgta93 (it already held 1380 old frames; ALWAYS use a fresh name, next free ccgta94, or filter your keys on export).
 
+
+### 11 Dec (batch 99, clothes leads, no stills added)
+- Captured and inspected the three How to Everything leads (256 frames, Brave tab, receiver on port 8801; Brave is the fastest route: Shields block ads, ~1 frame/s, no Skip clicks). All three rejected, nothing registered: bOqnezOBgFM = one static Jason Vice City T-shirt menu (as batch 43/44 found); w0qTrXQVBW0 = almost entirely a guide-site screen recording (rule 2), game footage only at the very start and end; cnXXa356kEA = Lucia/Andy intro story scenes and map screens, no clothing menu. Do not capture these again.
+- Export tip: blobs in IndexedDB store `f`; if the DB already holds other frames, post only your video-id keys (FileReader data URLs, 128 per POST).
+- Next: leads VzIIbgwlbYg (75 min), UuxCvTn_tpc (Mr Lawrence), SO_JLt1pJNg; search for new CC BY single-store tours (those give 20-57 stills each).
