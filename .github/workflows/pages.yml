@@ -129,6 +129,9 @@ jobs:
           fi
           # zoom-7 map tiles (private only; tools/tiles_z7.py, workflow tiles-z7.yml, release map-z7). Missing = the app stops at zoom 6.
           for s in mt pt; do curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/download/map-z7/${s}7.tar" | tar -xf - -C _cf && echo "${s}/7: $(ls _cf/${s}/7 | wc -l) tiles" || echo "no ${s}7 tiles yet"; done
+          # flat zoom-7 tiles (open sea, blank edges, under 12 KB) add nothing over zoom 6: drop them to save Cloudflare's file budget.
+          # 404.html stops Cloudflare answering a missing tile with the whole app page (its single-page fallback).
+          find _cf/mt/7 _cf/pt/7 -name '*.webp' -size -12k -delete 2>/dev/null || true; [ -f _cf/404.html ] || printf 'Not found' > _cf/404.html
           # Cloudflare Pages takes at most 20,000 files per deployment
           n="$(find _cf -type f | wc -l)"; echo "private site files: $n"; test "$n" -lt 19500 || { echo "::error::private site near Cloudflare's 20,000-file limit"; exit 1; }
           npx --yes wrangler@4 pages deploy _cf --project-name=demma-gta --branch=main \

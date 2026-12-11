@@ -8,7 +8,7 @@ repo emmachilds98-wq/Demma-GTA-pics, never in this public repo or on GitHub Page
   credits.json {"<credit name>": "one sentence for More -> Look -> Credits"}
   text.json   optional private text: {"more": {"<item id>": "extra card text"}, "tips": [["<Tips topic>", [[q, a], ...]]]}
   raw/        the pictures as found
-  site/       made by this script: data/extra.js, op/f/<key>.webp (full, up to 1280 px wide), op/t/<key>.webp (400 px, only for pictures wider than 600 px; smaller ones are their own thumbnail)
+  site/       made by this script: data/extra.js, op/f/<key>.webp (full, up to 1280 px wide), op/t/<key>.webp (400 px, only for pictures wider than 600 px that are an item's first picture; others use the full picture)
 The deploy (pages.yml, private step) copies site/ over a hard-linked copy of the built site, so data/extra.js replaces
 the empty public stub. Usage:  python3 tools/private_pics.py build <path to Demma-GTA-pics>
 """
@@ -53,6 +53,17 @@ def build(root):
         cap[k], src[k] = p["cap"], p["src"]
         for i in p.get("items", []):
             add.setdefault(i, []).append(k)
+    # Cloudflare Pages allows 20,000 files: keep a 400 px thumb only where a card shows it (the first picture of an item);
+    # galleries and the lightbox fall back to the full picture (11 Dec 2026, site was at 19,465 files)
+    first = {ks[0] for ks in add.values()}
+    for k in [k for k in thumbs if k not in first]:
+        os.remove(os.path.join(t_dir, k + ".webp"))
+    thumbs = [k for k in thumbs if k in first]
+    for k in sorted(first - set(thumbs)):  # a picture that has just become first: make its thumb from the full file
+        im = Image.open(os.path.join(f_dir, k + ".webp"))
+        if im.width > 600:
+            im.resize((THUMB_W, round(im.height * THUMB_W / im.width)), Image.LANCZOS).save(os.path.join(t_dir, k + ".webp"), "WEBP", quality=72, method=6)
+            thumbs.append(k)
     for d in (f_dir, t_dir):  # drop files whose entry was removed
         for f in os.listdir(d):
             if f[:-5] not in seen:
