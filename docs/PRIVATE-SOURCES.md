@@ -17,7 +17,7 @@ Facts were always allowed in our own words, so the text gap is small. Privacy ma
 | viced.gg | salon and parlour shots | done: 128 shots |
 | Game8 | images (403 on direct open), full piece lists | the lists we linked out to: every piece, colour and price is already in CLOTHES from GTA Town and gtafits, so nothing is lost when the links are hidden |
 | GTA Town (gtatown.com) | piece pictures | pictures: next for the pictures thread |
-| GTABase | no page-by-page pull of the vehicle database | per-vehicle register cost, sell value, tracker and seats for the cars that lack them (VDB is lane 1's; offer it to them). Map data stays off limits: it's obfuscated, don't decode |
+| GTABase | no page-by-page pull of the vehicle database | per-vehicle register cost, sell value, tracker and seats for the cars that lack them (VDB is in data/weapons.js, lane 2; next step for lane 2, private text.json only). Map data stays off limits: it's obfuscated, don't decode |
 | MapGenie, MapMaster | second source only, no bulk copy | still only a position check: our layers already match or beat their counts (cards 601, hidden packages 289, flamingos 123, doubloons 84, street art 114) |
 | Open GTA 6 Map | its screenshots | screenshots for finds that have no picture (pictures thread) |
 | Reddit, X | images | pictures for clothes and hair where no CC BY video exists (pictures thread) |
