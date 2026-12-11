@@ -77,10 +77,16 @@
 - New catalogue rows: re-match saved OCR without re-running OCR: pass a `.json` list of earlier `out.json` files as ocr_match's frames argument. It found 198 stills for 305 new rows in 90 seconds.
 - Export 200 frames per post (`__exp2` in youtube.com localStorage). Video length: fetch the watch page and read `lengthSeconds`.
 - Yield: single-character, single-store tours (Dragonsubmann, EPICTREASURE) give 20-57 stills each; mixed all-store videos give very few.
-- Last capture database used: ccgta93 (it already held 1380 old frames; ALWAYS use a fresh name, next free ccgta94, or filter your keys on export).
+- Last capture database used: ccgta94 (ALWAYS use a fresh name, next free ccgta95, or filter your keys on export).
 
 
 ### 11 Dec (batch 99, clothes leads, no stills added)
 - Captured and inspected the three How to Everything leads (256 frames, Brave tab, receiver on port 8801; Brave is the fastest route: Shields block ads, ~1 frame/s, no Skip clicks). All three rejected, nothing registered: bOqnezOBgFM = one static Jason Vice City T-shirt menu (as batch 43/44 found); w0qTrXQVBW0 = almost entirely a guide-site screen recording (rule 2), game footage only at the very start and end; cnXXa356kEA = Lucia/Andy intro story scenes and map screens, no clothing menu. Do not capture these again.
 - Export tip: blobs in IndexedDB store `f`; if the DB already holds other frames, post only your video-id keys (FileReader data URLs, 128 per POST).
 - Next: leads VzIIbgwlbYg (75 min), UuxCvTn_tpc (Mr Lawrence), SO_JLt1pJNg; search for new CC BY single-store tours (those give 20-57 stills each).
+
+### 11 Dec (batch 100, search + two more CC BY videos, no stills added)
+- Search (7 queries, 1.5 s apart) found 3 unseen CC BY videos worth a look; captured 6n_NmMcxu-8 (DPJ secret masks, 137 frames) and vIQZcSbh4gU (Red eye D-pad ch.1, Jason barber/clothes, 120 frames). Every matchable frame (17 hair, beard, colour, hockey mask, bandana, ski mask) was already pictured, so nothing registered.
+- CATALOGUE GAP for the data lane: 6n_NmMcxu-8 shows mask menus with names that have no row in the app: Half Respirator (Black Paint Stained, both characters), Luchador Mask (Navy, Red & Silver; "For Jason Only", found at the B.A.M. trailer in Hamlet), Surgical Mask (Light Blue), plus Respirators and Ski Masks sections. Add rows (Masks) first, then re-capture 6n_NmMcxu-8 at t=9-15, 21, 90, 96, 150-170 for pictures.
+- Unseen CC BY, not yet checked: hdZVmO2EMrU, OIyROBcroVE (Lucia glitch), 9gA9_1zW_qk, fhkMLg_elEI (GTA 5 mod, reject), x1SViO6Ec48 (Aleutian car review: capture for the car if bare), KaJSiq7q9l4 (parachute locations).
+- Yield is now low: ~390 videos are registered and most searches return already-used ones. Better value: gaps where footage exists (cars, guns) rather than more clothes search.
