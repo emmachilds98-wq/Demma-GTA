@@ -94,3 +94,10 @@ Private repo `emmachilds98-wq/Demma-GTA-pics` (about 90 MB; working copy on Emma
 1. Emma opens her share link on her phone and checks it works (not yet confirmed).
 2. On the old site (github.io only) More → Backup → **Move my progress to the private site** opens the private site with her backup code in the address; she pastes her link there if asked, then taps Restore from code.
 3. **Only with Emma's go-ahead:** cut the GitHub Pages copy down to a page that points to the private site.
+
+## Zoom-7 map tiles (private only, 11 Dec 2026)
+Emma: "increase zoom definition now in cloudflare". `tools/tiles_z7.py` makes one 2048 px tile per zoom-6 tile (`mt/6`, `pt/6`) with
+Real-ESRGAN realesr-general-x4v3 (32 px neighbour border, so no seams). It runs in Actions: **Map zoom 7 tiles** (`tiles-z7.yml`, run by
+hand, 20 shards, ~30 min) and publishes release `map-z7` (`mt7.tar`, `pt7.tar`). The Cloudflare step unpacks them into `_cf` (about
+1,800 files; mind the 19,500 guard). The app adds the layers only when `PRIV` and a HEAD check finds `mt/7/18_17.webp`, then allows zoom 7.
+Re-run the workflow whenever `mt/6` or `pt/6` change. GitHub Pages never gets these files.

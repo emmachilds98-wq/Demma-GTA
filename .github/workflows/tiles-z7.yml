@@ -1,0 +1,64 @@
+# Zoom-7 map tiles for the PRIVATE site only (Emma, 11 Dec 2026: "increase zoom definition now in cloudflare").
+# Run by hand (Actions -> "Map zoom 7 tiles" -> Run workflow) after mt/6 or pt/6 change. tools/tiles_z7.py makes one
+# 2048 px tile per zoom-6 tile; the result is published as release "map-z7" (mt7.tar, pt7.tar), which the Cloudflare
+# step in pages.yml unpacks. Nothing is committed and GitHub Pages never gets these files (1 GB limit).
+name: Map zoom 7 tiles
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tiles-z7
+  cancel-in-progress: false
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            mt/6
+            pt/6
+            tools/tiles_z7.py
+          sparse-checkout-cone-mode: false
+      - name: Torch (CPU) and the model
+        run: |
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q numpy pillow
+          curl -fsSL -o rx4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
+          echo "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292  rx4.pth" | sha256sum -c
+      - name: Upscale this shard
+        run: python3 tools/tiles_z7.py rx4.pth z7 ${{ matrix.shard }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z7-${{ matrix.shard }}
+          path: z7
+          retention-days: 3
+  publish:
+    needs: upscale
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: z7-*
+          path: z7
+          merge-multiple: true
+      - name: Publish release map-z7
+        run: |
+          cd z7
+          echo "mt: $(ls mt/7 | wc -l) tiles, pt: $(ls pt/7 | wc -l) tiles"; du -sh mt pt
+          test "$(ls mt/7 | wc -l)" -gt 700 && test "$(ls pt/7 | wc -l)" -gt 900
+          tar -cf ../mt7.tar mt; tar -cf ../pt7.tar pt; cd ..
+          if gh release view map-z7 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload map-z7 mt7.tar pt7.tar --clobber -R "$GITHUB_REPOSITORY"
+          else
+            gh release create map-z7 mt7.tar pt7.tar -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Map zoom 7 tiles (private site)" \
+              --notes "2048 px zoom-7 tiles for the private Cloudflare site, made by tools/tiles_z7.py. Not app code; unpacked by pages.yml."
+          fi

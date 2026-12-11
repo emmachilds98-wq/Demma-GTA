@@ -4038,7 +4038,7 @@ const placeOf0 = i => { if (gPlace.has(i.id)) return gPlace.get(i.id);
   for (let k = 0; k < 80; k++) { const a = (h % 6283) / 1000, d = Math.sqrt(((h >>> 13) % 1000) / 1000) * rad * (1 + k / 8); h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const x = at[0] + Math.cos(a) * d, y = at[1] + Math.sin(a) * d; if (onLand(x, y)) { out = [x, y]; break; } }
   const r = {g:out, how, near, pk}; gPlace.set(i.id, r); return r; };
 /* moved to data/map.js: TOWNS, JUMPS */
-let LM = null, LPins = null, LPlaces = null, LTowns = null, mapPlaces = 0, mapLabels = st.mapLab ? 1 : 0, mapSel = null, LBase = {};
+let LZ7 = null, LM = null, LPins = null, LPlaces = null, LTowns = null, mapPlaces = 0, mapLabels = st.mapLab ? 1 : 0, mapSel = null, LBase = {};
 /* moved to data/map.js: PPI */
 const PPC = {}, PPL = {};
 const plPic = k => GPL[k] && GPL[k][7] && PPI[GPL[k][7]] !== undefined ? GPL[k][7] : "";
@@ -4052,13 +4052,17 @@ const itShp = i => i.t === "act" ? "hex" : i.t === "gop" || i.kind === "Fence" ?
 const sdKind = i => { if (!SD_MT.includes(i.t)) return ""; const x = sdMap()[i.id]; return !x ? "" : x.boost ? "bst" : !x.rew && !x.unk ? "nrw" : ""; };
 const pinHtml = i => { const d = st.done[i.id], late = i.dl && !d && i.dl < st.ch, sk = sdKind(i); const col = sk === "bst" ? "#2fa65a" : (MTYPES.find(t => t[0] === i.t) || [0, 0, "#888"])[2]; const gl = KGL[i.kind] || (i.t === "act" && AGL[i.ak]) || PIC[i.t]; const tx = d ? "✓" : i.ue ? "U" : i.kind === "Fence" ? "$" : gl ? `<svg viewBox="0 0 24 24" class="pg">${gl}</svg>` : ""; return `<div${i.ch > st.ch ? ` data-ch="${i.ch}"` : ""} class="mp s-${itShp(i)}${wantSet.has(i.id) ? " wnt" : ""}${i.ch > st.ch ? " lt" : ""}${placeOf(i).how === "rand" ? " ap rnd" : placeOf(i).how !== "spot" ? " ap" : ""}${d ? " dn" : ""}${i.dl && !d ? (late ? " late" : " dl") : ""}${mapSel === i.id ? " hit" : ""}${sk && !d ? " " + sk : ""}" style="--c:${col}">${sk === "bst" && !d ? `<svg viewBox="0 0 24 24" class="pg"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>` : tx}<b class="mpl">${nEsc(String(i.n || "").replace(/<[^>]*>/g, "").slice(0, 24))}</b></div>`; };
 /* Deepest zoom: the detailed tiles are real down to zoom 5 (1 px per metre); zoom 6 is an AI 2x upscale of 5 (5 Dec 2026). The poster (default style since 5 Dec 2026) was re-aligned to the detailed map (about 4 m off on average, was 10 to 28 m) and AI-upscaled 4x from its zoom 4, so it is real to 4 and upscaled at 5 and 6. */
-const MAXZ = 6;
+const MAXZ = 6; /* 7 on the private site once its zoom-7 tiles load (LZ7, below) */
 const initLeaflet = () => {
   if (LM || typeof L === "undefined") return !!LM;
   const tb = [[-9180 / 16, 0], [0, 6600 / 16]];
   LM = L.map("lmap", {crs:L.CRS.Simple, minZoom:-1, maxZoom:MAXZ, zoomSnap:0, zoomDelta:0.5, wheelPxPerZoomLevel:90, wheelDebounceTime:20, bounceAtZoomLimits:false, maxBounds:[[-9180 / 16 - 60, -60], [60, 6600 / 16 + 60]], attributionControl:false, zoomControl:true});
-  const tlo = {tileSize:1024, minZoom:-2, maxZoom:MAXZ, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
+  const tlo = {tileSize:1024, minZoom:-2, maxZoom:7, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
   LBase.det = L.tileLayer("mt/{z}/{x}_{y}." + TEXT + "?v=8", {...tlo, maxNativeZoom:6}); LBase.off = L.tileLayer("pt/{z}/{x}_{y}." + TEXT + "?v=2", {...tlo, maxNativeZoom:6}); LBase[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1;
+  /* 11 Dec 2026 (Emma: "increase zoom definition now in cloudflare"): the private site also has zoom-7 tiles (tools/tiles_z7.py: one 2048 px AI-sharpened tile per zoom-6 tile, release map-z7, unpacked by pages.yml).
+     They sit over the base layer from zoom 5.5 on sharp (retina) screens, 6.3 otherwise, and the map zooms one level deeper. Only once a HEAD check finds them; the public site never has them. LZ7 holds the two layers. */
+  const hiLay = p => L.tileLayer(p + "/7/{x}_{y}.webp?v=1", {tileSize:2048, minZoom:devicePixelRatio > 1.4 ? 5.5 : 6.3, maxZoom:7, minNativeZoom:7, maxNativeZoom:7, bounds:tb, noWrap:true, keepBuffer:1, errorTileUrl:tlo.errorTileUrl, attribution:""});
+  if (PRIV) fetch("mt/7/18_17.webp", {method:"HEAD"}).then(r => { if (!r.ok || !/image/.test(r.headers.get("content-type") || "")) return; LZ7 = {det:hiLay("mt"), off:hiLay("pt")}; LM.setMaxZoom(7); LZ7[mapStyle()].addTo(LM); }).catch(() => {});
     LM.zoomControl.setPosition("bottomright");
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
   LPlaces.addTo(LM);
@@ -4703,7 +4707,7 @@ document.addEventListener("click", e => {
     else if (k.startsWith("k:")) { const sk = k.slice(2); kSet(sk, !ixOn(k)); }
     else if (k.startsWith("who:")) mapWho = k.slice(4);
     else if (k.startsWith("reg:")) { mapReg = k.slice(4); if (LM) { const j = JUMPS.find(x => x[0] === mapReg); if (j) LM.flyTo(g2ll(j[2], j[3]), j[4] + 0.5, {duration:0.6}); else LM.fitBounds([[-9180 / 16, 0], [0, 6600 / 16]]); } }
-    else if (k.startsWith("sty:")) { if (LM && mapStyle() !== k.slice(4)) { LBase[mapStyle()].remove(); st.mapStyle = k.slice(4); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } }
+    else if (k.startsWith("sty:")) { if (LM && mapStyle() !== k.slice(4)) { LBase[mapStyle()].remove(); if (LZ7) LZ7[mapStyle()].remove(); st.mapStyle = k.slice(4); LBase[mapStyle()].addTo(LM); LBase[mapStyle()].bringToBack(); if (LZ7) LZ7[mapStyle()].addTo(LM); $("#lmap").classList.toggle("poster", mapStyle() === "off"); mapLabels = mapStyle() === "det" ? 0 : 1; } }
     else if (k === "ue") mapUE = !mapUE;
     else if (k === "night") { st.mapNight = st.mapNight ? 0 : 1; save(); } else if (k === "pop") { /* cycle: Auto, Auto lighter, Full, Faded, Faint */ if (popMan()) { if (st.pinOp === 2) delete st.pinOp; else st.pinOp++; } else st.pinOp = st.pinOp === 3 ? 0 : 3; save(); } else if (k === "want") mapWant = !mapWant; else if (k === "focus") { mapFocus = !mapFocus; if (mapFocus) { mapOff = false; mapWant = false; mapDue = false; } else mapFocusC = null; renderMap(); return; }
     else if (k === "mstory") mapMS = !mapMS;
