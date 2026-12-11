@@ -267,3 +267,6 @@ LAYERS.so = {"name": "Standout cars", "kind": "vehicle", "ch": 1, "items": [], "
 (function () { var re = /^Set: |from the [A-Z][\w'&\- ]+? set|standout/i, seen = {}, keep = [];
   LAYERS.sv.pts.forEach(function (p) { if (!re.test((p[4] || "") + " " + p[3])) { keep.push(p); return; } var k = p[3] + "|" + p[0] + "|" + p[1]; if (!seen[k]) { seen[k] = 1; LAYERS.so.pts.push(p); } });
   LAYERS.sv.pts = keep; })();
+/* Garage spots p9-p16 (11 Dec 2026, MAP-LINKS fill-in): Open GTA 6 Map garage points (one map; each agrees with the area in our own entry) */
+Object.assign(GMAN, {p9:[1667,442], p10:[-6627,3654], p11:[-1816,442], p12:[-1359,-379], p13:[-336,1709], p14:[3,-1002], p15:[-2418,-5812], p16:[-676,1384]});
+Object.assign(COL_REG, {p9:"VC", p10:"PG", p11:"VC", p12:"VC", p13:"VC", p14:"VC", p15:"KY", p16:"VC"});
