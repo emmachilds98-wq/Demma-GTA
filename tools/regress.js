@@ -593,6 +593,29 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "collect/c"; }); await wait(700);
     t(await p.evaluate(() => { const c = document.querySelector('#colList .it[data-mid="c10"]'); return !!c && /Hunt list · 2 of/.test(c.textContent) && /for 100%/.test(c.textContent); }), "hunt: the Flamingos card links its Hunt list with the found count");
   }
+  // 11 Dec 2026 (Emma: "make sure all the info they want to transfer will definitely work"): every saved key moves with a share link, other playthroughs too,
+  // through the welcome screen's "Bringing your progress over?" (fresh device, check first, replace only on the confirm tap)
+  { await p.evaluate(() => { location.hash = "now"; }); await wait(300);
+    await p.evaluate(() => { const o = JSON.parse(localStorage.getItem("leonida-guide")); Object.assign(o, {zzEvery:{a:[1, "two", {three:3}]}, mv:Object.assign({}, o.mv, {"e52":[100, 200]}), vown:Object.assign({}, o.vown, {zzCar:1}), lk:Object.assign({}, o.lk, {zzLook:2}), notes:Object.assign({}, o.notes, {zzN:"note é ✓"}), wp:[12, 34], run:"Main run"}); localStorage.setItem("leonida-guide", JSON.stringify(o));
+      localStorage.setItem("leonida-guide-runs", JSON.stringify([{name:"Second run", at:1, s:JSON.stringify({done:{e52:1}, ch:3, run:"Second run"})}])); });
+    await p.reload(); await wait(1200); await closeW();
+    const ref = await state();
+    await p.evaluate(() => { window.__clip = ""; try { Object.defineProperty(navigator, "clipboard", {value:{writeText:v => { window.__clip = v; return Promise.resolve(); }}, configurable:true}); } catch (e) {} location.hash = "backup"; }); await wait(500);
+    await p.evaluate(() => document.querySelector("#bkLink").click()); await wait(800);
+    const link = await p.evaluate(() => window.__clip || (document.querySelector("#bkLinkOut") || {}).value || "");
+    t(/#b=LFG[12]\./.test(link), "share link made for the move", link.slice(0, 60));
+    await p.evaluate(() => localStorage.clear()); await p.goto(base + "index.html"); await wait(1500);
+    t(await p.evaluate(() => { const w = document.querySelector("#welcome"); return !w.hidden && !!w.querySelector(".wmove") && w.querySelector(".wmove").compareDocumentPosition(w.querySelector("#wWhere")) & 4; }), "fresh device: welcome opens with Bringing your progress over? at the top");
+    await p.fill("#wCode", link); await p.evaluate(() => document.querySelector("#wChk").click()); await wait(600);
+    t(await p.evaluate(() => /ticks, Chapter/.test(document.querySelector(".wmove").innerText) && /1 other playthrough/.test(document.querySelector(".wmove").innerText) && !!document.querySelector("#wLoad")), "Check it shows what the link holds before anything is replaced", await p.evaluate(() => document.querySelector(".wmove").innerText.slice(0, 160)));
+    t(await p.evaluate(() => !JSON.parse(localStorage.getItem("leonida-guide") || "{}").zzEvery), "nothing replaced before the confirm tap");
+    await p.evaluate(() => document.querySelector("#wLoad").click()); await wait(800);
+    const got = await state(), skip = new Set(["wNeed", "v2", "bkAt", "lnkAt", "sub"]), keys = new Set([...Object.keys(ref), ...Object.keys(got)].filter(k => !skip.has(k)));
+    const diff = [...keys].filter(k => JSON.stringify(ref[k]) !== JSON.stringify(got[k]));
+    t(!diff.length && got.zzEvery && got.wp && got.notes.zzN === "note é ✓", "every saved key arrives unchanged (ticks, notes, pins, filters, settings, look, Found/Owned, unknown keys)", diff.join(", "));
+    t(await p.evaluate(() => { const r = JSON.parse(localStorage.getItem("leonida-guide-runs") || "[]"); return r.length === 1 && r[0].name === "Second run" && JSON.parse(r[0].s).ch === 3; }), "other playthroughs arrive too");
+    t(await p.evaluate(() => document.querySelector("#welcome").hidden), "welcome closes after the move");
+  }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
