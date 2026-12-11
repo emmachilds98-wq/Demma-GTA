@@ -88,6 +88,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log (newest first; one short entry per batch; older entries in `docs/archive/HISTORY.md`)
+- 11 Dec, data lane batch 5 (Emma: items 8, 1-3): VDB 297 to 618 and VINFO to 613 rows from the GTA6Bible vehicle list (item 8 done, item 3 done for every listed car); controls audit; bugs 16-18. Checks 0/0, regress 266. Next: gangs page (item 1), food and medical (item 2).
 - 11 Dec, data lane batch 4: 24 region-only Standout cars on `sv` (how "region", GLOC centre and radius; stats, tracker, costs in the text) + Speargun row; check_accuracy now accepts how "region" (one-word fix in the app lane's tools file). 10 cars with no usable region still unplaced. Checks 0/0.
 - 11 Dec, lane 1 (region rings): layer spots with how `"region"` = row `[GLOC centre x, y, GLOC radius, name, text, "region"]` draw as a dot in a dashed ring (spread around the centre when several share a region, `lyLL`), sheet says "Region only, unconfirmed: somewhere in the dashed circle", tap shows the region circle. For the data lane: the ~50 region-only Standouts in `docs/sweep/gta6bible-standouts.md` can now go on `sv` this way (stats and costs in the text). Checks 0/0, regress 266 at 360/420/1280.
 - 11 Dec, data lane batch 3: 3 more Standout spots placed from the PC thread's GTA6Bible read; ~50 are region-only (not pinned, STANDOUT-MISSING.md). Kamacho clash narrowed to the plain Kamacho. Checks 0/0.
