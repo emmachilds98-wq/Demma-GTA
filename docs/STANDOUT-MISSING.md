@@ -1,0 +1,66 @@
+---
+name: standout-missing
+description: Standout cars GTA6Bible lists that our map layer so lacks (11 Dec 2026)
+---
+# Standout cars not yet on our map (fill-in list for the data lane)
+
+Checked 11 Dec 2026: GTA6Bible's vehicle list has 256 Standout and one-off cars; 198 of them match a spot on our `so` layer, these 58 don't. Add each with a spot from a map source (two maps for exact) and "Set: <name>." at the start of its text (`data/map.js`, see the `so` comment). Names only here; no positions copied.
+
+- 1010 Cheetah · set: Ultra Luxe
+- Albany Cereza Manana (Scarface Car)
+- Annis Drifter Elegy · set: Street Racer · Coupes
+- Avalanche Supervolito · set: Ultra Luxe
+- Beast Chino · set: Retro · Muscle
+- Benefactor Gilded Dubsta · set: Blinged Up · SUV
+- Benefactor Nightlight Schafter · set: Street Racer · Sedan
+- BF Beer Buggy Bandito · set: Patriot · Off-Road
+- Bravado Alpha Bison
+- Bravado Gator Shack Bison · set: Swamp Style · Pickup
+- Buckingham Gold Scarab Windsor · set: Blinged Up · Sedan
+- Buckingham Lacewing Maverick · set: Law and Order · Helicopter
+- Bullion Gauntlet · set: Ripped & Shredded
+- Canis Black Moth Kamacho · set: All-Terrain · Off-Road
+- Cellerica Caddy · set: Leonida Man
+- Cuban Hermes (Umberto Robina Car) · set: Throwback · Muscle
+- Declasse Mud Crasher Rancher · set: Mudder · Pickup
+- Declasse Twinstripe Vigero · set: Street Racer · Muscle
+- Del Perro Candyman Scorcher · set: Pedal Power
+- Dinka Donk Verus · set: Leonida Man
+- Dinka She’s All That Blista · set: Girlypop
+- Flipside Enduro · set: All-Terrain
+- Gallivanter Pink Sunset Baller · set: Blinged Up
+- Invetero Spiderweb Coquette · set: Retro · Muscle
+- Karin Bret’s Rebel
+- Karin Cheshire Rebel
+- KD’s SFB 1000 · set: Race Bikes
+- Lagoon Schafter · set: Street Racer · Sedan
+- Lapwing Blazing Mallard · set: Hot Rods · Plane
+- Maibatsu AudaCity Sanchez · set: Leonida Man
+- Maibatsu Highwayman Sanchez · set: Race Bikes
+- Maibatsu Independence Boomazoom · set: Patriot · Motorcycle
+- Maibatsu Pacific Manchez · set: Race Bikes
+- Maibatsu Partytime Caddy · set: Leonida Man
+- Maibatsu Yesteryear Boomazoom · set: Leonida Man · Scooter
+- Mer-Can Love Buggy Outlaw · set: Mudder · Off-Road
+- Muckspreader Bandito · set: All-Terrain
+- Nagasaki Hung Carbon RS · set: Fine Art · Motorcycle
+- Pfister Hornet Growler · set: Street Racer · Sports
+- Pfister Vanessa’s Growler · set: Girlypop · Sports
+- Piccia Big Cat Furia · set: Leonida Man · Super
+- Principe Emilio’s Lectro · set: Race Bikes
+- Raul’s Coquette Classic · set: Retro · Muscle
+- Revenant Gauntlet · set: Ripped & Shredded
+- Royal Sanchez · set: Race Bikes
+- Schyster Flower Child Woodland · set: Fine Art · Sedan
+- Seashark Revolutionary Azure · set: Patriot · Boat
+- Smokescreen Carbon RS · set: Race Bikes
+- Sunset Sanchez · set: Mudder · Motorcycle
+- Tormentor Street Blazer · set: Mudder · Motorcycle
+- Übermacht Burning Cypher · set: Stock Car · Sedan
+- Übermacht Dogfight FCR · set: Retro · Motorcycle
+- Vapid AudaCity Sandking · set: Leonida Man · Pickup
+- Vapid DriveShaft Marshall · set: DriveShaft Famous · Off-Road
+- Western Peacock Sovereign · set: Retro · Motorcycle › Chopper
+- Western Sandblasted Cliffhanger · set: All-Terrain · Motorcycle › Dirt Bike
+- Wyman’s Rapid ’67 Dominator Buggy · set: Mudder
+- Yago’s Elegy · set: Street Racer

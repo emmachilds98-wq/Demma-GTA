@@ -302,7 +302,8 @@ const WUNQ = [
  ["uv130", "Donnie's Knife", "", "f", "On the wooden table by the pig pen at the Big Pine farm, north Mariana County, where Donnie's story ends. Donnie's hat is in the pen. Come in from the north side: the people there turn hostile if you hang about.", 2, "", ""]
 ];
 const WHOW = {s:["Shop","g"], f:["Find","t"], g:["Gang hideout","r"], m:["Mission","y"], e:["Encounter","y"], u:["Ultimate","y"]};
-/* VDB grew on 5 Dec 2026 from 24 to 182 rows: the base models from Rock Paper Shotgun's class guides, each checked against
+/* 11 Dec 2026: d290-d299 added from GTA6Bible's 608-vehicle list (facts only, one source; the other 311 base models it lists were already here). The rest of its 608 are Standout cars (layer so in data/map.js) and variants.
+   VDB grew on 5 Dec 2026 from 24 to 182 rows: the base models from Rock Paper Shotgun's class guides, each checked against
    GTA Master's vehicle list, HTH Gaming's database and Lootmapped (facts only, our own words). Stats from two or more guides
    unless VINFO says otherwise. ids d29 and d37 are unused (they matched d5 and d19).
    Off-road for d20 d129 d159 d166 d167 d169 d170 d173-d175 and all of the Sanchez (d21) from tracker.gg's list (5 Dec 2026, one guide; it agrees with 145 of the 175 rows it shares with us). */
@@ -729,7 +730,17 @@ const VDB = [
  ["d286","Metromule","service","Vice City metro train; scenery, no stats published",0.0,0.0,0.0,0.0,0.0,""],
  ["d287","Freight Train","service","Freight train on the rail network; one guide lists it rear-wheel drive, no stats published",0.0,0.0,0.0,0.0,0.0,""],
  ["d288","Blimp","air","Airship, four seats; two guides list it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
- ["d289","Reef Clipper II","boat","Boat; two guides list it, no stats published",0.0,0.0,0.0,0.0,0.0,""]
+ ["d289","Reef Clipper II","boat","Boat; two guides list it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d290","Bravado Buffalo STX","muscle","Muscle saloon, four seats, rear-wheel drive; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d291","Bravado Gauntlet Interceptor","service","Police muscle car, two seats; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d292","Bravado Buffalo STX Pursuit","service","Police saloon, four seats; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d293","Dinka Blista Compact","coupe","Compact hatchback, front-wheel drive; one guide lists it, stats not confirmed by a second guide",0.0,0.0,0.0,0.0,0.0,""],
+ ["d294","Enus Paragon R","sports","Sports coupe, two seats, all-wheel drive; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d295","Endurex Race Bike","bike","Bicycle (road racing bike); one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d296","Nagasaki Blazer","offroad","Quad bike, one seat (not the Street Blazer); one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d297","Pegassi Faggio","bike","Scooter, two seats; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d298","Buckingham Police Maverick","air","Police helicopter, four seats; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""],
+ ["d299","Zirconium Journey II","van","Motorhome, six seats; one guide lists it, no stats published",0.0,0.0,0.0,0.0,0.0,""]
 ];
 const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"],["coupe","Coupes"],["sedan","Saloons"],["suv","SUVs"],["offroad","Off-road"],["pickup","Pickups"],["van","Vans"],["classic","Classics"],["bike","Bikes"],["boat","Boats"],["air","Planes and helicopters"],["service","Service and work"]];
 /* Keeping, selling and modding each vehicle: id: [register cost (0 = not published), what Moses pays, tracker (n none, s standard, a advanced),
