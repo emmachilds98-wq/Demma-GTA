@@ -20,6 +20,8 @@ For the content lane (Sonnet). More → Side quests and encounters shows everyth
 
 ## Encounters with a thin description (under 80 characters): 42
 
+11 Dec update: the 9 side-quest rewards are done; 14 of these encounters got more detail (r14, r27, r28, r43, r44, r45, r47, r49, r51, r74, r79, r96, r100, r127). The rest need a second source that describes the same event.
+
 - r14: Hunter's accident (Ch 2)
 - r22: Contraband in the boot (Ch 1)
 - r27: Bayside Lombank robbery (Ch 3)
