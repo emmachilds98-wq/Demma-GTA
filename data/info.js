@@ -201,6 +201,7 @@ const TIPS = [
   ["Lights and ducking","Tap Circle / B for the headlights. Hold it to duck down: police are less likely to see you, and you take fewer bullets.",{k:"Tap Circle / B lights \u00b7 hold to duck",h:1}],
   ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren."],
   ["Indicators","Tap D-pad Left or D-pad Right. They switch off by themselves.",{n:1,h:1}],
+  ["Swing the car door","Square / X while sitting in a car swings the door open and shut. Just for show.",{k:"Square / X: swing the door",n:1,h:1,u:"One guide (Player One, 11 Dec 2026)."}],
   ["Auto-drive speed","While your character drives you to a waypoint, L2 / LT and R2 / RT pick one of three speeds (it starts on the middle one). Boats can auto-drive too and stop at the shore.",{k:"L2 / LT or R2 / RT"}],
   ["Auto-drive won't start?","It's off during police chases and limited by default. Settings, Gameplay, Auto Drive: Unrestricted lets it run in more places. It still keeps to traffic rules and uses fuel, so it isn't fast travel."],
   ["Melee weapons in the boot","Your own car's boot can hold a bat, shovel or similar, so you needn't carry it.",{h:1,u:"One guide so far."}],
