@@ -346,13 +346,13 @@ const srv = http.createServer((q, r) => {
   { await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
     const chip = () => p.evaluate(() => { const b = document.querySelector('[data-mf="pop"]'); return { t: b && b.textContent.trim(), pop: document.querySelector("#lmap").dataset.pop, s: JSON.parse(localStorage.getItem("leonida-guide")).pinOp }; });
     const before = JSON.stringify((await state()).done); let c = await chip();
-    t(c.t === "Pins: Auto" && c.s === undefined && c.pop === "2", "pin strength: Auto by default, pins faint", JSON.stringify(c));
+    t(c.t === "Pins: Auto" && c.s === undefined && c.pop === "0", "pin strength: Auto by default, pins full (Emma 11 Dec: no fading when zoomed out)", JSON.stringify(c));
     await p.fill("#mapQ", "Ammu-Nation"); await wait(500);
     t((await chip()).pop === "0", "pin strength Auto: a map search shows pins at full strength", JSON.stringify(await chip()));
     await p.fill("#mapQ", ""); await wait(500);
-    t((await chip()).pop === "2", "pin strength Auto: clearing the search fades them again", JSON.stringify(await chip()));
+    t((await chip()).pop === "0", "pin strength Auto: clearing the search keeps them full", JSON.stringify(await chip()));
     const seq = []; for (let i = 0; i < 5; i++) { await p.evaluate(() => document.querySelector('[data-mf="pop"]').click()); await wait(200); c = await chip(); seq.push(c.t.replace("Pins: ", "") + "/" + c.pop + "/" + c.s); }
-    t(seq.join(" ") === "Lighter/1/3 Full/0/0 Faded/1/1 Faint/2/2 Auto/2/undefined", "pin strength: taps cycle Lighter, Full, Faded, Faint, Auto", seq.join(" "));
+    t(seq.join(" ") === "Lighter/1/3 Full/0/0 Faded/1/1 Faint/2/2 Auto/0/undefined", "pin strength: taps cycle Lighter, Full, Faded, Faint, Auto", seq.join(" "));
     t(JSON.stringify((await state()).done) === before, "pin strength: ticks untouched"); }
   // Emma 8 Dec 2026: a multi-step route shows one pin until opened; walkthrough steps with a spot have a Map button that opens it on the map
   { await p.evaluate(() => { location.hash = "map"; }); await wait(700); await closeW();
