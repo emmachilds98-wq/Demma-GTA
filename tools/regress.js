@@ -118,9 +118,9 @@ const srv = http.createServer((q, r) => {
   // search
   const later = await p.evaluate(() => M[4][0][0]);
   // Focus view (REVIEW-4 #2): fewer pins on, everything back off; never saved
-  { await mf("reset"); await mf("close"); const all = await pins(); await p.evaluate(() => document.querySelector('#mapT [data-mf="focus"]').click()); await wait(500); const foc = await pins();
+  { await mf("reset"); await mf("close"); const all = await pins(); await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); const foc = await pins();
     t(foc > 0 && foc < all, "map Focus shows fewer pins than everything", `${foc} of ${all}`);
-    await p.evaluate(() => document.querySelector('#mapT [data-mf="focus"]').click()); await wait(500); t((await pins()) === all, "map Focus off brings every pin back"); }
+    await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); t((await pins()) === all, "map Focus off brings every pin back"); }
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
     return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText })); };
   for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
@@ -325,7 +325,7 @@ const srv = http.createServer((q, r) => {
   { await p.evaluate(() => { location.hash = "map"; }); await wait(900); await closeW();
     const top = await p.evaluate(() => { const q = document.querySelector("#mapQ").getBoundingClientRect(), f = [...document.querySelectorAll("#mapF button")], fb = f[0] && f[0].getBoundingClientRect(), t = document.querySelector("#mapT button");
       return { f: f.map(b => b.dataset.mf).join(","), row: !!fb && fb.top >= q.top - 2 && fb.bottom <= q.bottom + 2, first: t && t.dataset.mf, story: !!document.querySelector('#mapT [data-mf="story"]') && /Next mission/.test(document.querySelector('#mapT [data-mf="story"]').textContent) }; });
-    t(top.f === "open" && top.row, "map top: one Filters button, on the search row", JSON.stringify(top));
+    t(top.f === "open,more" && top.row, "map top: one Filters button and the More tools button (11 Dec), on the search row", JSON.stringify(top));
     t(top.first === "alloff" && top.story, "map top: Clear all pins leads the chip row; My next mission is labelled", JSON.stringify(top));
     await p.evaluate(() => document.querySelector('#mapT [data-mf="alloff"]').click()); await wait(300);
     t(await pins() === 0 && await p.evaluate(() => !!document.querySelector('#mapT [data-mf="allon"]')), "Clear all pins hides every pin and offers Show all pins");
