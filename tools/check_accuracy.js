@@ -85,6 +85,9 @@ const srv = http.createServer((q, r) => {
   const vm = require("vm"), ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
   for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8"), { filename: f + ".js" }).runInContext(ctx); }
     catch (e) { out.push(`data/${f}.js doesn't run on its own (it must be plain data, loaded before the app): ${e.message}`); } }
+  // private-site pictures (11 Dec 2026): the public repo's data/extra.js must stay the empty stub; the real one lives only in the private repo
+  { const x = vm.runInContext("typeof EXTRA === 'undefined' ? null : EXTRA", ctx); if (!x || Object.keys(x.cap || {}).length || (x.add || []).length) out.push("data/extra.js must stay the EMPTY stub in this public repo (private pictures belong in Demma-GTA-pics only)"); }
+  if (fs.existsSync(path.join(root, "op", "f")) || fs.readdirSync(path.join(root, "op", "t")).some(f => f.startsWith("px-"))) out.push("private px- pictures found in this public repo: remove them (they belong in Demma-GTA-pics only)");
   const seen = new Map();
   for (const [arr, id] of d.items) { if (!id) continue; const k = String(id);
     if (seen.has(k) && seen.get(k) !== arr + ":" + id) out.push(`duplicate id ${k} (${seen.get(k)} and ${arr})`);

@@ -63,6 +63,7 @@ jobs:
       SITE_KEY: ${{ secrets.SITE_KEY }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       PICS_TOKEN: ${{ secrets.PICS_TOKEN }}
+      PICS_KEY: ${{ secrets.PICS_KEY }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -109,10 +110,18 @@ jobs:
           export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(python3 tools/cloudflare.py account)}"
           echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
           # private-only pictures (Emma 11 Dec 2026): pulled from the PRIVATE repo Demma-GTA-pics into a separate copy (_cf),
-          # so they never reach GitHub Pages or this public repo. Without the PICS_TOKEN secret the private site is the public one.
+          # so they never reach GitHub Pages or this public repo. Without the PICS_KEY or PICS_TOKEN secret the private site is the public one.
           cp -al _site _cf
-          if [ -n "$PICS_TOKEN" ]; then
+          # PICS_KEY = read-only deploy key on Demma-GTA-pics (preferred); PICS_TOKEN = a read-only token, as a fallback
+          if [ -n "$PICS_KEY" ]; then
+            install -m 600 /dev/null ~/pics_key && printf '%s\n' "$PICS_KEY" > ~/pics_key
+            GIT_SSH_COMMAND="ssh -i ~/pics_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git clone --quiet --depth 1 git@github.com:emmachilds98-wq/Demma-GTA-pics.git _pics
+            rm -f ~/pics_key
+          elif [ -n "$PICS_TOKEN" ]; then
             git clone --quiet --depth 1 "https://x-access-token:${PICS_TOKEN}@github.com/emmachilds98-wq/Demma-GTA-pics.git" _pics
+          fi
+          if [ -d _pics ]; then
             test -f _pics/site/data/extra.js
             rm -f _cf/data/extra.js
             cp -r _pics/site/. _cf/

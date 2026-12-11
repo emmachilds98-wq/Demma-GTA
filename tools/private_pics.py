@@ -3,7 +3,7 @@
 
 The pictures (in-game images from other sites, wikis and videos, not licensed for public reuse) live in the PRIVATE
 repo emmachilds98-wq/Demma-GTA-pics, never in this public repo or on GitHub Pages. That repo holds:
-  pics.json   [{"key": "px-...", "item": "<app item id>", "cap": "caption", "src": "credit name", "file": "raw/...",
+  pics.json   [{"key": "px-...", "items": ["<app item id>", ...], "cap": "caption", "src": "credit name", "file": "raw/...",
                 "page": "where it was found (our record only, never shown)"}, ...]
   credits.json {"<credit name>": "one sentence for More -> Look -> Credits"}
   raw/        the pictures as found
@@ -45,8 +45,8 @@ def build(root):
             im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(th, "WEBP", quality=72, method=6)
             made += 1
         cap[k], src[k] = p["cap"], p["src"]
-        if p.get("item"):
-            add.setdefault(p["item"], []).append(k)
+        for i in p.get("items", []):
+            add.setdefault(i, []).append(k)
     for d in (f_dir, t_dir):  # drop files whose entry was removed
         for f in os.listdir(d):
             if f[:-5] not in seen:
