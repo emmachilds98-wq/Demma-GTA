@@ -101,3 +101,11 @@ Real-ESRGAN realesr-general-x4v3 (32 px neighbour border, so no seams). It runs 
 hand, 20 shards, ~30 min) and publishes release `map-z7` (`mt7.tar`, `pt7.tar`). The Cloudflare step unpacks them into `_cf` (about
 1,800 files; mind the 19,500 guard). The app adds the layers only when `PRIV` and a HEAD check finds `mt/7/18_17.webp`, then allows zoom 7.
 Re-run the workflow whenever `mt/6` or `pt/6` change. GitHub Pages never gets these files.
+
+## Cross-device sync (private only, 11 Dec 2026)
+Emma: "how can we make keeping between devices easier". More → Backup → "Keep your devices in step": each person makes a 16-character
+sync code (or opens `#sync=<code>` from their other device and taps Join). `functions/api/sync.js` stores one copy per hashed code in Workers
+KV (binding `SYNC`, namespace `demma-gta-sync`, made and bound by `tools/cloudflare.py setup`; every overwritten copy kept 60 days as
+`b:<id>:<v>`). The app does a three-way, item-by-item merge (`syMerge`: base = last synced copy) so ticks are never lost; device-only settings
+(`SY_DEV`) never travel. **Needs** the Cloudflare token to have Account → Workers KV Storage → Edit; without it the deploy log warns
+"sync off" and the app says sync isn't switched on yet. `sw.js` never caches `/api/`.
