@@ -8,7 +8,7 @@ const hex = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", 
 const locked = () => new Response(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Private</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0912;color:#eee;font:16px system-ui,sans-serif}main{max-width:340px;padding:24px;text-align:center}input{width:100%;box-sizing:border-box;padding:12px;margin:12px 0;border-radius:10px;border:1px solid #555;background:#1a1626;color:#eee;font-size:16px}button{padding:12px 20px;border:0;border-radius:10px;background:#ff3d7f;color:#fff;font-weight:700;font-size:16px}</style></head>
 <body><main><h1>This guide is private</h1><p>Open the link you were sent, or paste it (or just the key) here.</p>
-<form onsubmit="var v=this.k.value.trim(),m=/[?&]key=([^&#]+)/.exec(v);location.href='/?key='+(m?m[1]:encodeURIComponent(v));return false"><input name="k" autocomplete="off" aria-label="Link or key"><button>Open</button></form></main></body></html>`,
+<form onsubmit="var v=this.k.value.trim(),m=/[?&]key=([^&#]+)/.exec(v);location.href='/?key='+(m?m[1]:encodeURIComponent(v))+location.hash;return false"><input name="k" autocomplete="off" aria-label="Link or key"><button>Open</button></form></main></body></html>`,
   {status: 403, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow"}});
 
 export async function onRequest(ctx) {
