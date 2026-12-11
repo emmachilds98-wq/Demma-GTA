@@ -1862,6 +1862,10 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <div id="bigList"></div>
     <h2 id="earnH">Best earners</h2>
     <div id="mnList"></div>
+    <h2 id="robH">Best places to rob</h2>
+    <div id="robList"></div>
+    <h2 id="lootH">Loot to just go and grab</h2>
+    <div id="lootList"></div>
     <h2>How money works</h2>
     <div id="mnRules"></div>
       </div>
@@ -2896,6 +2900,13 @@ const renderMoney = () => {
   const earn = EARN.filter(e => f === "all" || e[0] <= f);
   $("#earnH").textContent = f === "all" ? "Best earners" : `Earners open in Chapter ${f}`;
   $("#mnList").innerHTML = earn.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join("") || '<p class="empty">Nothing worth farming yet.</p>';
+  /* Best places to rob and loot (11 Dec 2026, ROBS in data/info.js): open at the chosen chapter, best first; later ones counted, shown with a label under All */
+  const robMap = t => { if (!t) return ""; let a = ""; if (t.startsWith("mly:")) a = `data-mly="${t.slice(4)}"`; else if (t.startsWith("ly:")) { const [, k, ...r] = t.split(":"), nm = r.join(":"), L = typeof LAYERS !== "undefined" && LAYERS[k], i = L ? L.pts.findIndex(q => q[3] === nm) : -1; if (i >= 0) a = `data-mlyp="${k}:${i}"`; else a = `data-mq="${nm.replace(/"/g, "&quot;")}"`; } else a = `data-mpin="${t}"`; return `<button class="ab sm" type="button" ${a}>${t.startsWith("mly:") ? "Show them on the map" : "Show on map"}</button>`; };
+  const robRows = g => { const all = ROBS.filter(r => r[1] === g), top = r => { const m = String(r[3]).match(/\$([\d,]+)(?!.*\$)/); return m ? +m[1].replace(/,/g, "") : 0; }, open = all.filter(r => f === "all" || r[0] <= f).sort((a, b) => g === "rob" ? top(b) - top(a) : 0), later = all.length - open.length;
+    return open.map(r => `<div class="it mn"><div class="row1"><b>${r[2]}</b><span class="pay">${r[3]}</span></div><div class="bds"><span class="bd c">${f === "all" || r[0] > (st.ch || 1) ? "Ch " + r[0] : "Open now"}</span></div><p>${r[4]}</p><div class="acts">${robMap(r[5])}</div></div>`).join("") + (later ? `<p class="note">${later} more open in later chapters: pick All on the chapter bar to see them.</p>` : ""); };
+  $("#robH").textContent = f === "all" ? "Best places to rob" : `Best places to rob in Chapter ${f}`;
+  $("#robList").innerHTML = robRows("rob") + '<p class="note">Take is the range the game\'s map Index gives. Sell loot at a fence that takes it, and bank the cash straight away.</p>';
+  $("#lootList").innerHTML = robRows("loot");
 };
 const renderAvoid = () => {
   const f = F();

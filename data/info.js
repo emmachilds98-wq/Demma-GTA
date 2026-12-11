@@ -814,3 +814,41 @@ const STROPHIES = [
  ["s12","You Gotta Know When to Get Off","Gold","Complete the final mission.",5],
  ["s13","Vice Got a Price!","Platinum","Earn every other trophy: you're a Leonida Legend.",1]
 ];
+
+/* Best places to rob and loot (11 Dec 2026, Emma: "a list ... that looks at your chapter and tells you best places to rob and maybe places just to find on the map with lots of loot").
+   [chapter it opens, "rob" | "loot", name, take, what to know, map target]. Map target: a pin id (gang operation "goN", secret, find), "ly:<layer>:<point name>" for one layer point, or "mly:<layer>" to switch a whole layer on.
+   Take ranges are the in-game map Index ranges as listed by Open GTA 6 Map (one map); chapters follow EARN and GOPS. Best first inside each chapter. Non-story places, so not spoilers. */
+const ROBS = [
+ [1,"rob","Sunrise RV Park (Kingfishers)","$23,800–$42,200","The best early score, in the Gone Fishing camp. Dock warehouse safe code 6769. High security: go as a pair.","go2"],
+ [1,"rob","Fishing Shacks (Kingfishers)","$4,000–$16,000","Your first gang hideout, north-west of Key Lento. Search every body and bag every stash.","go1"],
+ [1,"rob","Exotic Animals Front","$5,000–$7,000","Behind Three Sheets Liquor, Key Lento. Medium security. The parrot points to about $1,300 more in a vent.","go27"],
+ [2,"rob","La Cascara Motel (Kolts)","$21,600–$47,200","Highest take in Port Gellhorn. Safe code 6969. The Dominator out front is your getaway: break a window.","go6"],
+ [2,"rob","Brooks Boatworks (Kolts)","$30,100–$42,600","Upstairs safe 6823. The wall map in its office shows the codes for La Cascara and Kingpin too, so do this one first.","go7"],
+ [2,"rob","Kingpin Bowling (Kolts)","$15,100–$25,600","Watch, shotgun and safe (0300 reported) all in the north-east rooms. Near Moses' garage.","go4"],
+ [2,"rob","Gas Station Meth Front","$8,100–$14,400","Low security, north-east of Emerald Springs. Good solo job.","go36"],
+ [2,"rob","Backroom Weed Front","$7,000–$13,500","Behind Pearl House Hair Salon. The easiest hideout of all: blow the safe.","go38"],
+ [2,"rob","June Warehouse (Kolts)","$5,800–$10,200","Heavily guarded for what it pays. The notepad by the TV marks La Cascara.","go5"],
+ [2,"rob","Hamlet Pawn","$4,500–$12,000","Low security pawn shop: display cases and the back-room safe. Pawn shops also buy cards, doubloons and meteorites.","ly:sg:Hamlet Pawn"],
+ [2,"rob","Avery Pawn and Buck's Jewelry & Pawn","$1,000–$10,000 each","Low security, both in Port Gellhorn. Quick money close to the motel.","ly:sg:Avery Pawn"],
+ [3,"rob","Payday Loans Store, Little Cuba","$15,000–$25,000","After Credit Check. High security; take the Dye Pack Jammer.","ly:bk:Payday Loans Store - Little Cuba"],
+ [3,"rob","Ayoka Jewelers","$14,000–$25,000","Large high-end jeweller in Vice Beach. Rococo Rich and Legendary Custom Jewelry nearby pay the same: hit several fast.","ly:sg:Ayoka Jewelers"],
+ [3,"rob","Donovan Banks & Co.","$14,000–$25,000","High-end jeweller in Vice City. Open the back-room safe too.","ly:sg:Donovan Banks & Co."],
+ [3,"rob","Sound4Sound Studio (San4San)","$8,000–$18,900","Stockyard, under the highway interchange.","go17"],
+ [3,"rob","Leonida Carrier Warehouse","$12,000–$13,600","Safe code 9256 on the office laptop. Skip the gate: ladder round the right-hand corner to a roof hatch.","go31"],
+ [3,"rob","Cigar Import Front","$9,500–$10,500","Low security, behind Palmis Liquor. The cashier gives the door code (1426) if threatened.","go32"],
+ [3,"rob","Fleeca, Washington Beach","$10,000–$30,000","A small bank. Banks open after Credit Check; without the Dye Pack Jammer the bills explode.","ly:bk:Fleeca - Washington Beach"],
+ [3,"rob","Quick Buck, Hamlet","$5,000–$15,000","Medium security payday loan shop.","ly:bk:Quick Buck - Hamlet"],
+ [4,"rob","Lombank, Downtown (vault)","$135,000–$205,000","End of Chapter 4: follow the armoured van and slip into the vault while the guard carries cash in. Instant 4 stars.","ly:bk:Lombank - Downtown"],
+ [4,"rob","Fleeca, VCIA (vault)","$100,000–$150,000","The next best vault. Escape on a fast bike, then swap vehicles.","ly:bk:Fleeca - VCIA"],
+ [1,"loot","Teddy bear factory","about $20,000","South-east of Hamlet. In through the grey side door: drugs, cash and a card.","e21"],
+ [1,"loot","Hamlet warehouse full of loot","stash bag, cash machine, safe","Apollo Aggregates, east of Hamlet. Everyone inside is already dead: stash bag, Type 9 SMG, cocaine, a safe and a card.","g39"],
+ [1,"loot","Donnie's secret stash","about $2,590","SBW boat hangar, Southwind. Flip the Flight Schedule note in Donnie's trailer during Don Gone first.","e80"],
+ [1,"loot","Mount Hailes Country Club safe","cash and valuables","Waning Sands. Code 1818 (two framed 18s on the wall).","e85"],
+ [1,"loot","Domestobot's stash","stash","Levelheaded Machining Co., Salton, Vice City.","e79"],
+ [1,"loot","Talking parrot","about $1,300 plus loot","Three Sheets Liquor yard, after Shirley's rum errand.","e23"],
+ [1,"loot","Yellow loot boxes","small cash and items","Unguarded boxes all over the map: switch the layer on and grab the ones on your way.","mly:yl"],
+ [1,"loot","Luxury watches","high value to a fence","45 watches lying in houses and hideouts, each with a note on where.","mly:lw"],
+ [2,"loot","Belpoint wreck safe","cash and a luxury watch","The yacht on Belpoint, west of Capri. Code 731997 behind the painting. The watch is reported as worth over a million.","e81"],
+ [2,"loot","Rainy Day Fund","$5,000","Lockbox at Jason's burned house, Key Lento, as Lucia.","e24"],
+ [2,"loot","Abandoned laundromat wall safe","cash and a card","North-west Belville. Code 62412 is under the card on the top floor.","e82"]
+];
