@@ -33,6 +33,7 @@ const srv = http.createServer((q, r) => {
   const vm = require("vm"), ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(root, "data/missions.js"), "utf8") + ";this.M = M;", ctx);
   const done1 = Object.fromEntries(ctx.M[1].map((m, i) => ["m1-" + i, 1]));
   const SEED = { done: { ...done1, c1: 1 }, ch: 2, fch: 2, v2: 1, notes: { "m2-0": "test note", my1: "pin note" }, myPins: [{ id: "my1", ll: [-200, 200], n: "My test pin" }] };
+  await p.addInitScript(() => { window.__noBrief = 1; }); /* 11 Dec 2026: map pin sheets open as a short brief; the older tests read the full card (the brief has its own test below) */
   await p.addInitScript(s => { if (!sessionStorage.getItem("rg")) { sessionStorage.setItem("rg", 1); localStorage.setItem("leonida-guide", JSON.stringify(s)); } }, SEED);
   const wait = (ms = 250) => p.waitForTimeout(ms);
   const closeW = () => p.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } });
@@ -567,6 +568,10 @@ const srv = http.createServer((q, r) => {
     const nx = await p.evaluate(() => { const b = document.querySelector("#pinSheet .nxn [data-mpin]"); const c = b && COL.find(x => x[0] === b.dataset.mpin); return b ? { id: b.dataset.mpin, ck: c && c[1], n: c && c[2] } : null; });
     if (nx) { await p.click("#pinSheet .nxn [data-mpin]"); await wait(1300); }
     t(nx && nx.ck === "g" && nx.id !== "g1" && await p.evaluate(n => !document.querySelector("#pinSheet").hidden && document.querySelector("#pinSheet h3").textContent.toLowerCase() === n.toLowerCase(), nx.n), "map: Next nearby on a gun pin names another gun and opens it", JSON.stringify(nx));
+    await p.evaluate(() => { window.__noBrief = 0; const b = document.querySelector("#pinSheet .nxn [data-mpin]"); if (b) b.click(); }); await wait(900);
+    t(await p.evaluate(() => { const ps = document.querySelector("#pinSheet .ps"); return !!ps && ps.classList.contains("brief") && !!ps.querySelector("[data-psmore]") && !ps.querySelector(".acts .ab:not(.pri):not(.wpb2):not(.psmore):not([hidden])")?.offsetParent; }), "map: a pin opens as a short brief with More details (11 Dec)");
+    await p.evaluate(() => { const m = document.querySelector("[data-psmore]"); if (m) m.click(); window.__noBrief = 1; }); await wait(200);
+    t(await p.evaluate(() => !document.querySelector("#pinSheet .ps.brief") && !!document.querySelector("#pinSheet .nxn")), "map: More details opens the full card");
     await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(200); }
   // collectible hunt (wave 3 UX lane, 7 Dec 2026): Hunt list with Needed for 100%, area filter with found counts, a Found tick,
   // Next nearby, ticks saved on their own, other progress untouched
