@@ -125,7 +125,11 @@ def verify(sha):
         bad.append("deployment stage %s is %s" % (stage.get("name"), stage.get("status")))
     base = "https://%s/" % host
     for path in ("", "index.html", "data/missions.js", "version.json"):
-        c, _, body = get(base + path)
+        for i in range(5):  # a brand-new deployment can answer 52x for a few seconds
+            c, _, body = get(base + path)
+            if c < 500:
+                break
+            time.sleep(6)
         if c != 403 or b"This guide is private" not in body:
             bad.append("/%s without the key: HTTP %s, not the locked page" % (path, c))
     c, _, _ = get(base + "?key=wrong-" + "x" * 12)
