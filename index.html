@@ -2901,13 +2901,14 @@ const renderMoney = () => {
   $("#earnH").textContent = f === "all" ? "Best earners" : `Earners open in Chapter ${f}`;
   $("#mnList").innerHTML = earn.map(e => `<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`).join("") || '<p class="empty">Nothing worth farming yet.</p>';
   /* Best places to rob and loot (11 Dec 2026, ROBS in data/info.js): open at the chosen chapter, best first; later ones counted, shown with a label under All */
-  const robMap = t => { if (!t) return ""; let a = ""; if (t.startsWith("mly:")) a = `data-mly="${t.slice(4)}"`; else if (t.startsWith("ly:")) { const [, k, ...r] = t.split(":"), nm = r.join(":"), L = typeof LAYERS !== "undefined" && LAYERS[k], i = L ? L.pts.findIndex(q => q[3] === nm) : -1; if (i >= 0) a = `data-mlyp="${k}:${i}"`; else a = `data-mq="${nm.replace(/"/g, "&quot;")}"`; } else a = `data-mpin="${t}"`; return `<button class="ab sm" type="button" ${a}>${t.startsWith("mly:") ? "Show them on the map" : "Show on map"}</button>`; };
+  const robMap = robMapBtn;
   const robRows = g => { const all = ROBS.filter(r => r[1] === g), top = r => { const m = String(r[3]).match(/\$([\d,]+)(?!.*\$)/); return m ? +m[1].replace(/,/g, "") : 0; }, open = all.filter(r => f === "all" || r[0] <= f).sort((a, b) => g === "rob" ? top(b) - top(a) : 0), later = all.length - open.length;
     return open.map(r => `<div class="it mn"><div class="row1"><b>${r[2]}</b><span class="pay">${r[3]}</span></div><div class="bds"><span class="bd c">${f === "all" || r[0] > (st.ch || 1) ? "Ch " + r[0] : "Open now"}</span></div><p>${r[4]}</p><div class="acts">${robMap(r[5])}</div></div>`).join("") + (later ? `<p class="note">${later} more open in later chapters: pick All on the chapter bar to see them.</p>` : ""); };
   $("#robH").textContent = f === "all" ? "Best places to rob" : `Best places to rob in Chapter ${f}`;
   $("#robList").innerHTML = robRows("rob") + '<p class="note">Take is the range the game\'s map Index gives. Sell loot at a fence that takes it, and bank the cash straight away.</p>';
   $("#lootList").innerHTML = robRows("loot");
 };
+const robMapBtn = t => { if (!t) return ""; let a = ""; if (t.startsWith("mly:")) a = `data-mly="${t.slice(4)}"`; else if (t.startsWith("ly:")) { const [, k, ...r] = t.split(":"), nm = r.join(":"), L = typeof LAYERS !== "undefined" && LAYERS[k], i = L ? L.pts.findIndex(q => q[3] === nm) : -1; if (i >= 0) a = `data-mlyp="${k}:${i}"`; else a = `data-mq="${nm.replace(/"/g, "&quot;")}"`; } else a = `data-mpin="${t}"`; return `<button class="ab sm" type="button" ${a}>${t.startsWith("mly:") ? "Show them on the map" : "Show on map"}</button>`; }; /* Show on map button for a ROBS row (money page and search) */
 const renderAvoid = () => {
   const f = F();
   const groups = f === "all" ? [0,2,3,4,5] : [0, f];
@@ -4486,7 +4487,11 @@ const search = (q, warm) => {
     ["Trophies", TROPHIES.map((t, i) => E(trCard(t, i), 0, "", ""))],
     ["Robbery", ROB.map((r, i) => E(robRow(r, i), 0, "", "")).concat(FENCE.map((f, i) => E(fenceRow(f, i), f[2] || 0, "", "")))],
     ["Challenges", CHAL.flatMap(g => g[4].map((c, i) => E(chalCard(g, c, i), 0, "", "")))],
-    ["Cheats", CHEATS.map((c, i) => E(cheatRow(c, i), 0, "", ""))]];
+    ["Cheats", CHEATS.map((c, i) => E(cheatRow(c, i), 0, "", ""))],
+    /* 12 Dec 2026 search review: the newer pages' rows are searchable too (rob and loot list, known bugs and updates, healing, food and gear) */
+    ["Rob and loot", (typeof ROBS !== "undefined" ? ROBS : []).map(r => E(`<div class="it mn"><div class="row1"><b>${r[2]}</b><span class="pay">${r[3]}</span></div><div class="bds"><span class="bd c">${r[1] === "rob" ? "Place to rob" : "Loot to grab"}</span></div><p>${r[4]}</p><div class="acts">${robMapBtn(r[5])}<button class="ab sm" type="button" data-go2="money">Money page</button></div></div>`, r[0], "", r[2]))],
+    ["Known bugs", (typeof BUGS !== "undefined" ? BUGS.map(b => E(bugRow(b), b.ch || 0, "", b.n || b.t || "")) : []).concat((typeof GPATCH !== "undefined" ? GPATCH : []).map(u => E(`<div class="it"><div class="nm">${u[0]} <small>(${u[1]})</small></div><p>${u[2]}</p></div>`, 0, "", u[0])))],
+    ["Healing, food and gear", (typeof CONS !== "undefined" ? CONS.map(c => E(`<div class="it"><div class="nm">${c.n}</div><p><small>${[c.p, c.w].filter(Boolean).join(" · ")}</small></p><p>${c.e}</p><div class="acts"><button class="ab sm" type="button" data-go2="gear">Healing, food and gear</button></div></div>`, 0, "", c.n)).concat(EQUIP.map(e => E(`<div class="it"><div class="nm">${e.n}</div><p>${e.use}</p><div class="acts"><button class="ab sm" type="button" data-go2="gear">Healing, food and gear</button></div></div>`, e.ch || 0, "", e.n)), CARRY.map(c => E(`<div class="it"><div class="nm">${c[0]}</div><p>${c[1]}</p></div>`, 0, "", c[0]))) : [])]];
   /* rank: exact name, name starts with, name contains, alias / clue word, every word somewhere, text contains */
   const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div"), wre = new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), wordAt = n => wre.test(n);
   const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
