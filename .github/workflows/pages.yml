@@ -58,6 +58,9 @@ jobs:
     needs: checks
     if: ${{ always() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && inputs.skip_checks)) }}
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      SITE_KEY: ${{ secrets.SITE_KEY }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -70,7 +73,7 @@ jobs:
         run: |
           mkdir _site
           tar --exclude=./.git --exclude=./.github --exclude=./.claude --exclude=./docs --exclude=./tools \
-            --exclude=./.gitignore --exclude=./CLAUDE.md --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
+            --exclude=./functions --exclude=./.gitignore --exclude=./CLAUDE.md --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
           test -f _site/index.html && test -f _site/sw.js && test -d _site/data
           ! test -e _site/docs && ! test -e _site/tools
           # stamp this version: the app compares build.js (its own copy) with version.json (always fetched fresh) and reloads when they differ
@@ -92,3 +95,15 @@ jobs:
         with:
           # 13,700 files take Pages longer than the 10-minute default (10 Dec 2026)
           timeout: 1800000
+      # 11 Dec 2026 (Emma): the private copy on Cloudflare Pages, opened only by the share link
+      # (functions/_middleware.js + tools/cloudflare.py). Skipped until both secrets exist; `setup` stores the key on
+      # the project before the upload, and `verify` proves the deploy, the locked page and the share link.
+      - name: Private site (Cloudflare Pages, share-link gate)
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.SITE_KEY != ''
+        run: |
+          python3 tools/cloudflare.py setup
+          export CLOUDFLARE_ACCOUNT_ID="$(python3 tools/cloudflare.py account)"
+          echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4 pages deploy _site --project-name=demma-gta --branch=main \
+            --commit-hash="$GITHUB_SHA" --commit-message="${GITHUB_SHA::12}" --commit-dirty=true
+          python3 tools/cloudflare.py verify "$GITHUB_SHA"

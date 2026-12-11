@@ -37,7 +37,7 @@ SITE = "https://emmachilds98-wq.github.io/Demma-GTA/"
 WORKFLOW = "pages.yml"
 # Repo paths that are not part of the app itself; changes there aren't checked live.
 STAMPED = ("build.js",)  # rewritten by the deploy with the commit id; version.json is checked instead
-NOT_SERVED = (".github/", ".claude/", "docs/", "tools/", ".gitignore", "CLAUDE.md", "README.md")
+NOT_SERVED = (".github/", ".claude/", "docs/", "tools/", "functions/", ".gitignore", "CLAUDE.md", "README.md")
 
 
 def run(*cmd, check=True, raw=False):
