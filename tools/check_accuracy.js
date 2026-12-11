@@ -31,7 +31,7 @@ const hook = `window.__acc = () => ({
   ],
   /* REVIEW-3 #1: how many place, shop and mission names in card text become links, and shop-like names that match nothing (lane 2: fix the spelling or add the shop) */
   names: (() => { const ix = nameIx(), tx = [...COL.map(c => c[3]), ...ENC.flatMap(e => [e[4], e[5]]), ...SECRETS.flatMap(x => [x[3], ...(x[4] || [])]), ...ALL.flatMap(m => [m.o, m.tip, m.hs, m.get]), ...Object.values(SIDE).flatMap(l => l.map(x => x[1])),
-      ...(typeof WALK === "undefined" ? [] : Object.values(WALK).flatMap(w => [w.start, w.need, w.fail, w.done, ...(w.parts || []).flatMap(p => p[3] || [])]))].filter(Boolean).map(String);
+      ...(typeof WALK === "undefined" ? [] : Object.values(WALK).flatMap(w => [w.start, w.need, w.fail, w.done, ...(w.parts || []).flatMap(p => (p[3] || []).map(x => x && x.t ? x.t : x))]))].filter(Boolean).map(String);
     let n = 0; const miss = new Set(), shopRe = /\\b((?:[A-Z][\\w'&.-]*\\s){1,4}(?:Salon|Barbers?|Hair|Clothing|Outfitters|Boutique|Apparel|Tattoos?|Ink|Customs|Auto\\s\\w+|Garage|Gun\\s\\w+|Supply|Firearms|Pawn|Diner|Mart|Market|Liquor|Motel))\\b/g;
     tx.forEach(t => { const m = t.match(ix.re); n += m ? m.length : 0; (t.match(shopRe) || []).forEach(x => { const y = x.trim(); if (![...ix.m.keys()].some(k => y.endsWith(k) || k.endsWith(y))) miss.add(y); }); });
     return {n, names:ix.m.size, miss:[...miss].sort()}; })(),
@@ -42,7 +42,7 @@ const hook = `window.__acc = () => ({
     const ok = a => Array.isArray(a) ? (typeof a[0] === "number" && typeof a[1] === "number") || (typeof a[0] === "string" && (gp.has(a[0]) || ids.has(a[0]))) : typeof a === "string" && (gp.has(a) || ids.has(a));
     [typeof WALK === "undefined" ? {} : WALK, typeof WALKM === "undefined" ? {} : WALKM].forEach(W => Object.keys(W).forEach(k => { const w = W[k];
       if (w.startAt && !ok(w.startAt)) bad.push(k + " startAt " + JSON.stringify(w.startAt));
-      (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (typeof l === "string" && /^q:[0-9]+$/.test(l)) { if (!(typeof QPINS !== "undefined" && QPINS[k] && QPINS[k].pts[+l.slice(2)])) bad.push(k + " step " + l); } else if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
+      (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (x && typeof x === "object" && !Array.isArray(x)) { if (!x.t) bad.push(k + " guide step without text"); if (x.at && !ok(x.at)) bad.push(k + " step " + JSON.stringify(x.at)); if (x.pic && typeof OPI !== "undefined" && OPI[x.pic] === undefined && !require("fs").existsSync("img/o/" + x.pic + ".jpg")) bad.push(k + " step picture " + x.pic); } else if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (typeof l === "string" && /^q:[0-9]+$/.test(l)) { if (!(typeof QPINS !== "undefined" && QPINS[k] && QPINS[k].pts[+l.slice(2)])) bad.push(k + " step " + l); } else if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
     return bad; })(),
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
