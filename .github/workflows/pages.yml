@@ -62,6 +62,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       SITE_KEY: ${{ secrets.SITE_KEY }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PICS_TOKEN: ${{ secrets.PICS_TOKEN }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -107,6 +108,18 @@ jobs:
           python3 tools/cloudflare.py setup
           export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(python3 tools/cloudflare.py account)}"
           echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
-          npx --yes wrangler@4 pages deploy _site --project-name=demma-gta --branch=main \
+          # private-only pictures (Emma 11 Dec 2026): pulled from the PRIVATE repo Demma-GTA-pics into a separate copy (_cf),
+          # so they never reach GitHub Pages or this public repo. Without the PICS_TOKEN secret the private site is the public one.
+          cp -al _site _cf
+          if [ -n "$PICS_TOKEN" ]; then
+            git clone --quiet --depth 1 "https://x-access-token:${PICS_TOKEN}@github.com/emmachilds98-wq/Demma-GTA-pics.git" _pics
+            test -f _pics/site/data/extra.js
+            rm -f _cf/data/extra.js
+            cp -r _pics/site/. _cf/
+            echo "private pictures: $(ls _pics/site/op/f | wc -l)"
+          fi
+          # Cloudflare Pages takes at most 20,000 files per deployment
+          n="$(find _cf -type f | wc -l)"; echo "private site files: $n"; test "$n" -lt 19500 || { echo "::error::private site near Cloudflare's 20,000-file limit"; exit 1; }
+          npx --yes wrangler@4 pages deploy _cf --project-name=demma-gta --branch=main \
             --commit-hash="$GITHUB_SHA" --commit-message="${GITHUB_SHA::12}" --commit-dirty=true
           python3 tools/cloudflare.py verify "$GITHUB_SHA"
