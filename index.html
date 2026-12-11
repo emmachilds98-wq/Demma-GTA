@@ -1996,11 +1996,18 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <div class="row"><button class="btn ghost" id="bkMake">Make backup code</button><button class="btn ghost" id="bkCopy">Copy code</button></div>
       <textarea id="bkOut" readonly aria-label="Backup code"></textarea>
       <div class="msg" id="bkMsg"></div>
+      <h3 class="bkf">Or a progress link</h3>
+      <p class="note">A link that carries your ticks (no photos). Open it on another phone, check, then tap Restore. It never replaces anything by itself.</p>
+      <div class="row"><button class="btn ghost" id="bkLink" type="button">Share progress link</button></div>
+      <div class="msg" id="bkLinkMsg"></div>
       <h2>Restore</h2>
-      <textarea id="bkIn" aria-label="Paste a backup code" placeholder="Paste a backup code here"></textarea>
+      <textarea id="bkIn" aria-label="Paste a backup code" placeholder="Paste a backup code or progress link here"></textarea>
       <div class="row"><button class="btn" id="bkLoad">Restore from code</button></div>
       <div class="row"><label class="btn ghost" for="bkFileIn">Restore from a backup file</label><input type="file" id="bkFileIn" accept=".json,application/json" hidden></div>
       <div class="msg" id="rsMsg"></div>
+      <h2>Playthroughs</h2>
+      <p class="note">Keep more than one game on this phone, each with its own ticks, notes and pins. Switching keeps a copy of the one you leave. Your own photos and display settings are shared.</p>
+      <div id="runBox"></div>
       <h2>Your reports</h2>
       <p class="note">What you marked ✓ Right or ✗ Not right in your game. Send them in the project chat and the guide gets fixed.</p>
       <p class="note" id="fbN"></p>
@@ -4185,7 +4192,7 @@ const jrWatch = sub => { if (jrObs[sub]) return; const el = document.getElementB
 document.addEventListener("click", e => { const b = e.target.closest("[data-jr]"); if (!b) return; const h = document.getElementById(b.dataset.jr); if (h) h.scrollIntoView({block:"start"}); });
 const jOff = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdrH")) || 56) + 58;
 const hdrSync = () => { const h = document.querySelector("header.top"); if (h) document.documentElement.style.setProperty("--hdrH", h.getBoundingClientRect().height + "px"); }; addEventListener("resize", hdrSync);
-const setSub = s => { setTimeout(hdrSync, 40); if (FOLDP.includes(s)) setTimeout(() => { fdWatch(s); fdApply(s); }, 30); if (JRP[s]) setTimeout(() => { jrWatch(s); jrApply(s); }, 30); st.sub = s; document.body.dataset.sub = s; if (s === "secrets") { setTimeout(lzRun, 0); if (!st.secSeen) { st.secSeen = 1; save(); } } document.body.dataset.secseen = st.secSeen ? 1 : ""; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
+const setSub = s => { setTimeout(hdrSync, 40); if (FOLDP.includes(s)) setTimeout(() => { fdWatch(s); fdApply(s); }, 30); if (JRP[s]) setTimeout(() => { jrWatch(s); jrApply(s); }, 30); st.sub = s; document.body.dataset.sub = s; if (s === "secrets") { setTimeout(lzRun, 0); if (!st.secSeen) { st.secSeen = 1; save(); } } document.body.dataset.secseen = st.secSeen ? 1 : ""; if (SUBD.has(s)) { SUBD.delete(s); SUBR[s](); } if (s === "backup") { runDraw(); bkCopies(); fbCount(); offInfo(); setTimeout(() => bkFileInfo(), 0); } if (s === "photos") renderGallery(); if (s === "looks" && typeof renderLooks === "function") renderLooks(); $$(".sub").forEach(x => x.classList.toggle("on", x.id === "sub-" + s)); $$("#subTabs button").forEach(b => b.classList.toggle("on", b.dataset.sub === s)); $("#moreH").textContent = SUBN[s]; };
 const setView = v => { document.body.dataset.view = v; lzRun(); setTimeout(() => nlinkOpen($("#v-" + v)), 0); if (v !== "map") mapHiX(); if (v !== "map" && $("#pinSheet")) { $("#pinSheet").hidden = true; $("#mapFS").hidden = true; } if (v === "map" && typeof showMap === "function") showMap(); /* REVIEW-3 #8 (Emma, 6 Dec 2026: option A): Your look has its own bottom tab; Secrets lives in Collect (its page and address stay) */
   const act = v === "more" && st.sub === "looks" ? "looks" : v === "more" && st.sub === "secrets" ? "collect" : v; $$(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $$("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.v === act); b.setAttribute("aria-current", b.dataset.v === act ? "page" : "false"); }); $("#subTabs").hidden = ["secrets", "home", "looks"].includes(st.sub); };
 let mapFrom = null;
@@ -4235,6 +4242,7 @@ const snOpen = () => { const cur = location.hash.slice(1) || "now", has = a => a
 const snClose = () => { $("#sideNav").hidden = true; document.body.classList.remove("snon"); $("#brandBtn").setAttribute("aria-expanded", "false"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sideNav").hidden) snClose(); });
 const route = (h, push) => {
+  if (h.startsWith("b=")) { const c = h.slice(2); go("backup", false); setTimeout(() => { const i = $("#bkIn"); if (i) i.value = decodeURIComponent(c); const m = $("#rsMsg"); if (m) { m.className = "msg"; m.textContent = "Progress from a link is in the box below. Tap Restore from code to load it: what you have now is kept under Copies on this phone."; } const r = $("#bkIn"); if (r) r.scrollIntoView({block:"center"}); }, 60); return; }
   if (h.startsWith("p=")) { const v = decodeURIComponent(h.slice(2)), b = document.createElement("button"), m = /^l:(\w+):(\d+)$/.exec(v), g = /^g:(\d+)$/.exec(v);
     if (m) b.dataset.mlyp = m[1] + ":" + m[2]; else if (g) b.dataset.mplc = g[1]; else b.dataset.mpin = v; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); return; }
   if (h.startsWith("i=")) { const id = decodeURIComponent(h.slice(2)); jumpTo(id); if (/^[wd]\d+$/.test(id)) ipOpen(id); return; }
@@ -4466,6 +4474,30 @@ const nlinkify = el => { if (!el || el.dataset.nl) return 0; el.dataset.nl = 1; 
   return n; };
 const nlinkOpen = root => (root || document).querySelectorAll(".it.open > .bdy:not([data-nl])").forEach(nlinkify);
 const makeCode = () => "LFG1." + btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+/* Share-progress link and separate playthroughs (11 Dec 2026, HANDOFF §4 item 7; GAPS-SITES tools 1 and 2).
+   Link: #b=LFG2.<deflate, base64url> (LFG1 where the browser can't compress). Opening one only fills the Restore box: nothing is replaced until she taps Restore,
+   and Restore keeps a copy first (snap) as before. Playthroughs: other runs sit in localStorage["leonida-guide-runs"] as whole saved states;
+   switching or starting one first snaps the current save, stores it under its name, then loads the other and reloads. Nothing here deletes a run. */
+const b64u = u8 => { let b = ""; for (let i = 0; i < u8.length; i += 32768) b += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const u8b64 = t => { const b = atob(t.replace(/-/g, "+").replace(/_/g, "/")); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const zip = async (txt, un) => { const cs = un ? new DecompressionStream("deflate-raw") : new CompressionStream("deflate-raw"); const w = new Blob([txt]).stream().pipeThrough(cs); return new Uint8Array(await new Response(w).arrayBuffer()); };
+const makeLink = async () => { let c = makeCode(); try { if (typeof CompressionStream !== "undefined") c = "LFG2." + b64u(await zip(JSON.stringify(st))); } catch (e) {} return location.href.split("#")[0] + "#b=" + c; };
+const anyCode = async s => { s = (s || "").trim(); const m = /#b=(LFG[12]\..+)$/.exec(s); if (m) s = decodeURIComponent(m[1]); if (!s.startsWith("LFG2.")) return s;
+  try { const t = new TextDecoder().decode(await zip(u8b64(s.slice(5)), 1)); return "LFG1." + btoa(unescape(encodeURIComponent(t))); } catch (e) { return ""; } };
+const RUNK = "leonida-guide-runs", RUN_KEEP = ["noUE", "spo", "look", "style", "mapStyle", "mapLab", "mapNight", "reduce", "a2hs", "persistAsk", "secSeen", "lookTouched", "lkNoUE", "pinOp"];
+const runsGet = () => { try { const a = JSON.parse(localStorage.getItem(RUNK) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const runName = () => st.run || "Playthrough 1";
+const runStoreCur = a => { const nm = runName(); a = a.filter(r => r.name !== nm); a.push({name:nm, at:Date.now(), s:JSON.stringify(st)}); return a; };
+const runPut = (a, next) => { try { localStorage.setItem(RUNK, JSON.stringify(a)); localStorage.setItem("leonida-guide", next); return true; } catch (e) { toast("This phone's storage is full: nothing was switched. Make a backup file first."); return false; } };
+const runSwitch = nm => { const a0 = runsGet(), r = a0.find(x => x.name === nm); if (!r || nm === runName()) return; snap("before switching playthrough"); const a = runStoreCur(a0).filter(x => x.name !== nm); if (runPut(a, r.s)) location.reload(); };
+const runNew = nm => { nm = String(nm || "").trim().slice(0, 40) || "Playthrough " + (runsGet().length + 2); if (nm === runName() || runsGet().some(r => r.name === nm)) { toast("That name is taken: pick another."); return; }
+  snap("before starting a new playthrough"); const fresh = {done:{}, ch:1, rel:3, sav:5000, pj:"Professional", pl:"Professional", reveal:{}, shield:true, v2:1, run:nm}; RUN_KEEP.forEach(k => { if (st[k] !== undefined) fresh[k] = st[k]; });
+  if (runPut(runStoreCur(runsGet()), JSON.stringify(fresh))) location.reload(); };
+const runDraw = () => { const el = $("#runBox"); if (!el) return; const a = runsGet().filter(r => r.name !== runName()), ago = t => new Date(t).toLocaleDateString("en-GB", {day:"numeric", month:"short"});
+  const cnt = r => { try { return Object.values(JSON.parse(r.s).done || {}).filter(Boolean).length; } catch (e) { return 0; } };
+  el.innerHTML = `<p><b>Now playing:</b> ${nEsc(runName())} · ${Object.values(st.done).filter(Boolean).length} ticks</p>`
+    + (a.length ? `<div class="gc">${a.map(r => `<div class="it"><div class="nm">${nEsc(r.name)}</div><p class="note">${cnt(r)} ticks · left ${ago(r.at)}</p><div class="row"><button class="btn ghost" type="button" data-runsw="${nEsc(r.name)}">Switch to this one</button></div></div>`).join("")}</div>` : "")
+    + `<div class="row"><input type="text" id="runNm" maxlength="40" placeholder="Name, e.g. Second run" aria-label="Name for a new playthrough"><button class="btn ghost" type="button" id="runNewB">Start a new playthrough</button></div>`; };
 /* REVIEW-2 items 5 and 6 (Emma, 5 Dec 20:59): a backup FILE with the save and her own photos; restoring keeps a copy first and only ADDS photos (never deletes) */
 const b64 = blob => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => res(""); r.readAsDataURL(blob); });
 const fmtMB = n => n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + " KB" : (n / 1e6).toFixed(1) + " MB";
@@ -4536,6 +4568,10 @@ document.addEventListener("click", e => {
   const mpi = e.target.closest("[data-mpin],[data-mplc],[data-matm],[data-mq]"); if (mpi) { const d = mpi.dataset; if (d.matm !== undefined) { mapATM = true; mfSave(); } if (d.mq) { mapQ = d.mq; const mi = $("#mapQ"); if (mi) mi.value = d.mq; } go("map", true);
     setTimeout(() => { if (!LM) return; if (d.mpin) { const i = mapAll("all").find(x => x.id === d.mpin); if (i) LM.setView(g2ll(...placeOf(i).g), Math.max(LM.getZoom(), 3.5)); try { openPin(d.mpin); } catch (er) {} if (i) mapHi("p:" + i.id, [{ll:g2ll(...placeOf(i).g), n:i.n, c:(MTYPES.find(t => t[0] === i.t) || [0, 0, "#ff2e88"])[2], go:() => openPin(i.id)}]); } else if (d.mplc) { const k = +d.mplc, p = GPL[k]; LM.setView(g2ll(p[2], p[3]), 4); openPlace(k); mapHi("g:" + k, [{ll:g2ll(p[2], p[3]), n:p[0], c:(PCM[placeCat(p)] || [0, 0, "#ff2e88"])[2], go:() => openPlace(k)}]); } else renderMap(); }, 250); return; }
   const sdb = e.target.closest("[data-sdf]"); if (sdb) { st.sdF = sdb.dataset.sdf; save(); renderSide(); return; }
+  const rsw = e.target.closest("[data-runsw]"); if (rsw) { runSwitch(rsw.dataset.runsw); return; }
+  if (e.target.closest("#runNewB")) { runNew(($("#runNm") || {}).value); return; }
+  if (e.target.closest("#bkLink")) { makeLink().then(u => { const m = $("#bkLinkMsg"); const done = t => { if (m) { m.className = "msg"; m.textContent = t; } };
+    if (navigator.share) navigator.share({title:"GTA VI guide progress", url:u}).then(() => done("Link shared.")).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => done(`Link copied (${Math.round(u.length / 1000) || 1} KB).`)).catch(() => done(u)); else done(u); }); return; }
   const sdt = e.target.closest("[data-sdt]"); if (sdt) { st.sdT = sdt.dataset.sdt; save(); renderSide(); return; }
   const msm = e.target.closest("[data-msmap]"); if (msm) { const m = ALL.find(x => x.id === msm.dataset.msmap), sp = m && msSpot(m); if (!sp) return; go("map", true); setTimeout(() => { if (!LM) return; const ll = g2ll(sp.g[0], sp.g[1]); LM.setView(ll, Math.max(LM.getZoom(), 3.5)); mapHi("ms:" + m.id, [{ll, n:m.n, c:"#ff2e88", go:() => { if (m === nextMain()) openStory(); }}]); }, 250); return; }
   const gsp = e.target.closest("[data-gosp]"); if (gsp) { const w = gsp.dataset.gosp; cat = "wdb"; dbSort = "sp"; $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === "wdb")); renderCollect(); go("collect", true); setTimeout(() => { const el = w ? $(`.it.wvc[data-wv="${w}"]`) : [...$$(".view.on .gh")].pop(); if (el) { el.scrollIntoView({block:"start"}); window.scrollBy(0, -70); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } }, 60); return; }
@@ -4668,7 +4704,7 @@ document.addEventListener("click", e => {
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to restore"; return; }
     let o = null; try { o = JSON.parse(c.s); } catch (e) {} if (!o || typeof o.done !== "object") { toast("That copy can't be read."); return; }
     snap("before restoring a copy"); st = migrate(o); st.sub = "backup"; save(); tracker(); renderFiltered(); bkCopies(); toast("Restored the copy from " + new Date(c.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})); }
-  else if (b.id === "bkLoad") { const r = readCode($("#bkIn").value); bkCopies(); $("#rsMsg").className = r ? "msg" : "msg err"; $("#rsMsg").textContent = r ? "Restored. Your ticks and tracker are back." : "That code didn't work. Check it was copied in full."; }
+  else if (b.id === "bkLoad") { anyCode($("#bkIn").value).then(cd => { const r = readCode(cd); bkCopies(); $("#rsMsg").className = r ? "msg" : "msg err"; $("#rsMsg").textContent = r ? "Restored. Your ticks and tracker are back." : "That code didn't work. Check it was copied in full."; }); }
   else if (b.id === "rsAsk") { $("#rsYes").hidden = false; $("#rsNo").hidden = false; $("#rsAsk").hidden = true; }
   else if (b.id === "rsNo") { $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; }
   else if (b.id === "rsYes") { snap("before reset"); st = {done:{}, ch:2, rel:3, sav:0, pj:"Professional", pl:"Professional", v2:1, fch:2, sub:"backup"}; save(); bkCopies(); tracker(); renderFiltered(); $("#rsYes").hidden = true; $("#rsNo").hidden = true; $("#rsAsk").hidden = false; $("#rsMsg").className = "msg"; $("#rsMsg").textContent = "Everything cleared."; }

@@ -364,7 +364,7 @@ const srv = http.createServer((q, r) => {
       const all = await p.evaluate(k => ({ n: [...document.querySelectorAll("#lmap .lyd:not(.lyr)")].filter(e => /^\d+$|✓/.test(e.textContent.trim())).length, want: LAYERS[k].pts.length }), rk);
       t(all.n >= all.want - 2, "route: Show all stops draws every stop", JSON.stringify(all));
       await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); }
-    const wm = await p.evaluate(() => { const w = Object.keys(WALKM).find(k => WALKM[k].ch <= 2 && (WALKM[k].parts || []).some(q => (q[3] || []).some(x => Array.isArray(x) && Array.isArray(x[1])))); return w; });
+    const wm = await p.evaluate(() => { const w = Object.keys(WALKM).find(k => WALKM[k].ch <= 2 && (WALKM[k].parts || []).some(q => (q[3] || []).some(x => (Array.isArray(x) && Array.isArray(x[1])) || (x && !Array.isArray(x) && Array.isArray(x.at))))); return w; });
     t(!!wm, "walkthrough: at least one step carries a map spot");
     if (wm) { const before = JSON.stringify((await state()).done); await p.evaluate(() => { location.hash = "missions"; }); await wait(900);
       const ok = await p.evaluate(() => { const b = document.querySelector(".view.on .wmap[data-wpt]"); if (!b) return false; b.click(); return true; }); await wait(1300);
