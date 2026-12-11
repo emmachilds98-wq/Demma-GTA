@@ -4,7 +4,9 @@ making the app private to her so more third-party pictures can be used with lowe
 
 Run by the deploy workflow (.github/workflows/pages.yml); standard library only. Needs the repo secrets
 CLOUDFLARE_API_TOKEN (a custom token with Account: Cloudflare Pages Edit and Account: Access: Apps and Policies
-Edit) and ACCESS_EMAIL (the one email allowed in). Neither is ever printed: the workflow logs are public.
+Edit) and ACCESS_EMAIL: the emails allowed in, separated by commas (Emma 11 Dec: friends and family may use it
+too; Zero Trust Free allows 50 people). Every deploy makes the sign-in list match ACCESS_EMAIL exactly, so adding
+or removing someone = edit that secret and go live. Neither secret is ever printed: the workflow logs are public.
 
   python3 tools/cloudflare.py account   prints the account id (for wrangler)
   python3 tools/cloudflare.py setup     makes sure the Pages project and the Access sign-in exist; exits 1 if
@@ -19,7 +21,7 @@ import json, os, sys, urllib.error, urllib.request
 API = "https://api.cloudflare.com/client/v4"
 PROJECT = "demma-gta"
 APP_NAME = "GTA VI guide (private)"
-POLICY_NAME = "Only Emma"
+POLICY_NAME = "Friends and family"
 
 
 def call(method, path, body=None):
@@ -86,15 +88,16 @@ def find_app(acct, host):
 
 
 def setup():
-    email = os.environ.get("ACCESS_EMAIL", "").strip()
-    if "@" not in email:
+    emails = sorted({e.strip().lower() for e in os.environ.get("ACCESS_EMAIL", "").replace(";", ",").replace("\n", ",").split(",") if "@" in e})
+    if not emails:
         sys.exit("ACCESS_EMAIL is not set")
+    include = [{"email": {"email": e}} for e in emails]
     acct = account()
     host = project(acct, True)["subdomain"]
     app = find_app(acct, host)
     if not app:
         r = call("POST", "/accounts/%s/access/policies" % acct, {"name": POLICY_NAME, "decision": "allow",
-                 "include": [{"email": {"email": email}}], "session_duration": "720h"})
+                 "include": include, "session_duration": "720h"})
         if not r.get("success"):
             sys.exit("couldn't create the Access policy: " + errs(r))
         pid = r["result"]["id"]
@@ -107,8 +110,19 @@ def setup():
             sys.exit("couldn't create the Access app: " + errs(r))
         app = r["result"]
         print("created the Access sign-in for", host)
-    # the app must have at least one allow policy, and none that lets everyone in
+    # keep the allow-list in step with ACCESS_EMAIL
     pols = app.get("policies") or []
+    for p in pols:
+        if p.get("name") == POLICY_NAME and p.get("id"):
+            have = sorted((i.get("email") or {}).get("email", "").lower() for i in p.get("include") or [])
+            if have != emails:
+                r = call("PUT", "/accounts/%s/access/policies/%s" % (acct, p["id"]), {"name": POLICY_NAME, "decision": "allow",
+                         "include": include, "session_duration": "720h"})
+                if not r.get("success"):
+                    sys.exit("couldn't update the sign-in list: " + errs(r))
+                p["include"] = include
+            print("sign-in list: %d email(s)" % len(emails))
+    # the app must have at least one allow policy, and none that lets everyone in
     if not pols:
         sys.exit("the Access app for %s has no policy: nobody could sign in" % host)
     for p in pols:
