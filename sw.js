@@ -8,7 +8,7 @@
    everything else that gets cached as you browse is capped at about 300 MB (oldest dropped first). */
 const CACHE = "leonida-v2"; /* v2 (5 Dec 2026): clears tiles cached before the map icon clean-up */
 const KEEP = "leonida-keep", CAP = 300 * 1048576;
-const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "wiki", "stills", "steps", "bugs"].map(n => "data/" + n + ".js");
+const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "wiki", "stills", "steps", "bugs", "gear"].map(n => "data/" + n + ".js");
 const CORE = ["./", "index.html", "build.js", ...DATA, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
