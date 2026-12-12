@@ -18,6 +18,7 @@
 **Since handover**: Clothes grouped by wearer (one control: the switch, now Jason / Both / Lucia via `st.lkWho="B"`), Now Areas swipe row with hint `#areasHint`. **Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 12 Dec 23:00 UTC: progress move checked end to end (regress "move" block, github.io → pages.dev), own-pin count and photo note fixed; pinch zoom already live. Next: nothing queued; ask Emma (paused items stay paused).
 - 12 Dec: compact restore + new-user welcome on the first screen; search part 2 (any-order words, Garages / deadlines / sync pages). Next: once Emma adds the KV permission, test sync live between two devices; tattoo designs sharing one Jason/Lucia id (pictures lane request) need a recorded id split only if Emma wants separate cards.
 - 9 Dec: Controls/How it works split, Your look cards (Clothes, Jewellery, Tattoos, My items), side menu by area, Jump rows, Who's who by chapter, auto update, card size per tab. See Handover above.
 - 9 Dec: pin symbols per layer kind, fewer tiny clusters, rough circles only zoomed in; Map links dim other pins with a Show all pins bar. Next: watch Emma's feedback on symbol choices.

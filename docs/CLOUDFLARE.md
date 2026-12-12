@@ -92,7 +92,7 @@ Private repo `emmachilds98-wq/Demma-GTA-pics` (about 90 MB; working copy on Emma
 
 ## Moving Emma over (open steps)
 1. Emma opens her share link on her phone and checks it works (not yet confirmed).
-2. On the old site (github.io only) More → Backup → **Move my progress to the private site** opens the private site with her backup code in the address; she pastes her link there if asked, then taps Restore from code.
+2. On the old site (github.io only) More → Backup → **Move my progress to the private site** opens the private site with her backup code in the address; she taps Check it, then Replace with this (Restore from code if it opens on Backup), then taps Restore from code.
 3. **Only with Emma's go-ahead:** cut the GitHub Pages copy down to a page that points to the private site.
 
 ## Zoom-7 map tiles (private only, 11 Dec 2026)
