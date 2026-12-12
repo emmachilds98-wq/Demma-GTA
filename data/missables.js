@@ -17,6 +17,7 @@ const MISS = [
  ["m1-8", 1, "Shirley's scooter favour: her Penumbra with paw-print decals. Gone once the chapter ends.", "", ""],
  ["m1-11", 1, "Lucia's necklace from The Siren's Chest: buy it before she comes home.", "", "m"],
  ["m1-12", 1, "Groceries, flowers, necklace, the chop and Lucia's clothes: all gone once the release call comes.", "", "m"],
+ ["m1-13", 1, "Coming Home: get Lucia home before about 2:20 pm in-game or she takes the bus and the relationship drops.", "one guide", "t"],
  ["m1-19", 1, "The four lost drug packages: find and sell them before the chapter ends.", "", ""],
  ["m1-21", 1, "Clock Out: pick Lucia up from the Community Center at the time shown. Miss it and the story carries on without the relationship boost.", "", "t"],
  ["m1-22", 1, "Sell anything you're holding to Donnie first: his drop-off closes around here (guides differ on exactly when; selling now is safe).", "", "m"],
@@ -41,6 +42,7 @@ const MISS = [
  ["m3-29", 3, "Safe Word: finish all three safecracking stages to get Gil's Kalinga .50.", "one guide", "m"],
  ["m3-10", 3, "Buddy?: one guide says killing Kyle here removes the Red Hulk easter egg for good. Sparing him keeps it.", "one guide", "m"],
  // Chapter 4 (ends at Sunset)
+ ["m4-2", 4, "Pool Day: an optional mission that can close for good. Do it before the chapter moves on.", "one guide", ""],
  ["m4-10", 4, "Bad Driver!: after Party Hard and before Power Play starts.", "", ""],
  ["m4-26", 4, "Shayna's call: go the moment it arrives. It expires.", "", "t"],
  ["m4-36", 4, "Bank vaults are easiest to farm now, before the finale.", "", ""],
