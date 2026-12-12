@@ -848,7 +848,7 @@ const ROBS = [
  [1,"easy","Plane crash sites and a motel safe","about $1,000 of product a crash site; a motel safe over $1,000","Plane crashes in Grassrivers carry about $1,000 of illegal products (sell to a fence). The motel safe south of Hamlet holds more than $1,000 (a lower bound only). One guide; unconfirmed.",""],
  [1,"easy","Warehouse stash and baseball card","about $13,000 plus a card worth about $6,000","South Vice-Dale County warehouse: cash, product and a baseball card a pawn shop buys for about $6,000. One guide; unconfirmed.",""],
  [1,"easy","Family Savings first goal","$2,000 interest","Deposit up to the first $5,000 goal: it pays $2,000 and lifts your checking limit from $15,000 to $100,000. Cash is wiped at the end of Chapter 1, savings carry over. One guide; unconfirmed.",""],
- [1,"easy","Luxury watches","high value to a fence","45 watches lying in houses and hideouts. Tyrone and Yasmani are the fences with the best rates; no dollar figure is published (one guide calls the Belpoint watch worth over a million: unconfirmed).","mly:lw"],
+ [1,"easy","Luxury watches","no cash: wear them (fences won't buy watches)","45 watches lying in houses and hideouts. They can NOT be sold: no fence buys them, and each one unlocks as a wardrobe accessory (Vice, GamesRadar, OutputLag agree). Sell loose jewellery and marked bills to Yasmani and narcotics to Tyrone instead (both from Ch 3; Dunk in Port Gellhorn before that).","mly:lw"],
  [1,"easy","Safes with a known code","about $1,000–$13,000","Hideout and house safes whose codes are in the guide: take the cash and walk out. Amounts vary by safe; one guide.","mly:fs"],
  [2,"easy","Steal cars for Moses","$1,000–$20,000 a car","Drive an untracked car to Moses at Watkins Auto Parts in Port Gellhorn. No fight, just a quiet theft. The best-condition cars pay most. One guide for the range.",""],
  [3,"easy","SCOOP containers","free loot; one dock job cuts about $600","Open them with the Chapter 3 Cut-Off Tool: guns, ammo, sticky bombs, cash. A few sit inside guarded areas, so pick the unguarded ones. Value varies; unconfirmed.","mly:sp"],
@@ -861,8 +861,8 @@ const ROBS = [
  [1,"loot","Domestobot's stash","stash","Levelheaded Machining Co., Salton, Vice City.","e79"],
  [1,"loot","Talking parrot","about $1,300 plus loot","Three Sheets Liquor yard, after Shirley's rum errand.","e23"],
  [1,"loot","Yellow loot boxes","small cash and items","Unguarded boxes all over the map: switch the layer on and grab the ones on your way.","mly:yl"],
- [1,"loot","Luxury watches","high value to a fence","45 watches lying in houses and hideouts, each with a note on where.","mly:lw"],
- [2,"loot","Belpoint wreck safe","$153 cash and a luxury watch","The yacht on Belpoint, west of Capri. Code 731997 behind the painting. The watch is reported as worth over a million.","e81"],
+ [1,"loot","Luxury watches","no cash: wear them (fences won't buy watches)","45 watches lying in houses and hideouts, each with a note on where.","mly:lw"],
+ [2,"loot","Belpoint wreck safe","$153 cash and a luxury watch","The yacht on Belpoint, west of Capri. Code 731997 behind the painting. The watch is a wardrobe accessory only: no fence buys watches.","e81"],
  [2,"loot","Rainy Day Fund","$5,000","Lockbox at Jason's burned house, Key Lento, as Lucia.","e24"],
  [2,"loot","Abandoned laundromat wall safe","cash and a card","North-west Belville. Code 62412 is under the card on the top floor.","e82"]
 ];

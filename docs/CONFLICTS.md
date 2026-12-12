@@ -202,3 +202,7 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - 12 Dec 2026, Standout set size: GTABoss's overview lists Street Racer at 16 (280 set slots, 282 cars); our `STO_SETS` and GTA6Bible/GTABase give 17 (281). Left at 17 until a third source; the other 24 set totals match.
 
 - 12 Dec 2026, e21 Teddy bear factory: our text said "South-east of Hamlet" and the app drew it at Hamlet centre; Emma says it is north-east of the city. The g39 Apollo Aggregates warehouse (vans with a teddy-bear design) is at gtadb landmark L2453, north-east of Hamlet. Pinned g39 exact, e21 as a ring (same place, identity one source).
+
+- 12 Dec 2026, uv44 Double Cross Vatra: Open GTA 6 Map puts it under the Cocaine Yacht at (-7172, -2420); MapGenie (our affine fit, median 2 m) puts it west of Bobcat Key at (-7510, -2418), about 340 m apart. Our pin said "twosrc" with no pins-sources row. Downgraded to a 200 m dashed area between the two until a still or third source settles it.
+
+- 12 Dec 2026, luxury watches: our money rows and the `lw` layer said to sell watches to a fence (Tyrone/Yasmani). Vice, GamesRadar, OutputLag and two YouTube guides all say watches can't be sold; they unlock as wardrobe accessories. Fixed in ROBS, `lw` about text, Belpoint notes. Fences: Yasmani pays most for jewellery and marked bills, Tyrone for narcotics (Ch 3), Dunk before that.
