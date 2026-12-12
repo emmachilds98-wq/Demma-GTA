@@ -1721,6 +1721,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 @media(max-width:380px){#mapF .mfo .t{display:none}#mapF .mfo{gap:4px}}
 @media(max-width:400px){#mapF .mseg svg{display:none}#mapF .mseg button{padding:0 10px;gap:4px}#mapF button{padding:0 10px}}
 .xmore{margin:6px 0;padding:6px 9px;border-left:3px solid #c9a227;background:rgba(201,162,39,.08);border-radius:4px}
+/* Missables page (12 Dec 2026) */.misch>summary{font-weight:800}.misch .tgn{margin-left:auto}.mise{border:1px solid color-mix(in srgb,var(--coral,#e0447c) 40%,var(--line));border-radius:14px;padding:10px 12px;margin:6px 0 10px}.mise p,.mise ul{margin:6px 0 0}.mise ul{padding-left:20px}.misr{display:flex;align-items:flex-start;gap:8px;padding:10px 12px}.misr label{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0;cursor:pointer}.misr input{margin-top:3px;flex:none;width:20px;height:20px}.misr small{display:block;margin-top:3px;line-height:1.4}.misr .bds{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}.misr.done .nm{text-decoration:line-through;opacity:.7}.misr .lnk{flex:none}.misdot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral,#e0447c);margin:7px 5px 0}
 </style>
 </head>
 <body>
@@ -1986,6 +1987,11 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       <p class="lead">What heals you, what food and drink do, the tools you unlock, and how many guns you can carry.</p>
       <div id="gearList"></div>
     </div>
+    <div class="sub" id="sub-missables"><!-- 12 Dec 2026 (Emma: "anything at all that can be missed when leaving a chapter"): data/missables.js + COL deadlines + ENDS -->
+      <h2>Missables <span class="ct" id="misN"></span></h2>
+      <p class="lead">Everything that can be missed, chapter by chapter: what you lose when each chapter ends, and what goes during a mission. Your chapter is open; later chapters are folded and labelled.</p>
+      <div id="missList"></div>
+    </div>
     <div class="sub" id="sub-bugs"><!-- 10 Dec 2026 (Emma: "shows bugs like this and current update on them as well as any fixes"): data/bugs.js -->
       <p class="lead">Game bugs players hit, what the patches fixed, and what to do meanwhile.</p>
       <div id="bugList"></div>
@@ -2170,6 +2176,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 <script src="data/stills.js"></script>
 <script src="data/extra.js"></script>
 <script src="data/bugs.js"></script>
+<script src="data/missables.js"></script>
 <script src="data/gear.js"></script>
 <script>
 {
@@ -2325,7 +2332,7 @@ const isOpen = id => openSet.has(id);
 /* GAPS #5 (wave 3): single-source details read the same everywhere: "(one guide …)", "(one source)", "(unconfirmed)" in card text get one amber italic style.
    The card-level "Unconfirmed" badge stays only for rows flagged r (the whole thing unconfirmed). */
 const UNC_RE = /\((?:one (?:source|guide|report)|unconfirmed|single source)[^)]*\)|\bOne guide only\b/gi, unc = t => String(t == null ? "" : t).replace(UNC_RE, m => `<span class="unc um">${m}</span>`);
-const head = (id, name, bds, has) => `<div class="hd"><input type="checkbox" data-id="${id}" aria-label="Done: ${name.replace(/<[^>]+>|"/g,"")}"><button class="tg" type="button" aria-expanded="${isOpen(id)}"${has ? "" : " disabled"}><span class="tx"><span class="nm">${name}</span>${bds ? `<span class="bds">${bds}</span>` : ""}</span></button></div>`;
+const head = (id, name, bds, has) => { bds = (bds || "") + missB(id); return `<div class="hd"><input type="checkbox" data-id="${id}" aria-label="Done: ${name.replace(/<[^>]+>|"/g,"")}"><button class="tg" type="button" aria-expanded="${isOpen(id)}"${has ? "" : " disabled"}><span class="tx"><span class="nm">${name}</span>${bds ? `<span class="bds">${bds}</span>` : ""}</span></button></div>`; };
 const mNo = m => ALL.filter(x => x.ch === m.ch).indexOf(m) + 1;
 
 
@@ -2651,6 +2658,29 @@ const sideCard = (s, k, i) => { const id = "sq" + k + "-" + i; const fl = s[2] |
    Open now (her chapter or earlier): no chapter badge. Later: "Ch N". Red "Gone after Ch N": can't be got after that chapter (c[6]).
    Amber "Easiest in Ch N": best grabbed then, but it turns up again later (c[5] without c[6]); a tip, never counted as a deadline. */
 const chB = k => k > (st.ch || 1) ? `<span class="bd c">Ch ${k}</span>` : "";
+/* 12 Dec 2026 (Emma: "Make sure it's clear anything at all that can be missed when leaving a chapter"): finds keep their own flag (dlOf); MISS rows (data/missables.js)
+   flag missions, side jobs, encounters, secrets and activities. Every card with a MISS row gets one badge from head(); More → Missables lists everything per chapter. */
+const MISSM = typeof MISS !== "undefined" ? Object.fromEntries(MISS.filter(r => r[0]).map(r => [r[0], r])) : {};
+const MISW = {"": "Gone after Ch ", m: "Missable: grab it during", t: "Timed: goes if you wait", w: "Leaves for a while"};
+const missB = id => { const r = id && MISSM[id]; if (!r || COLN[id]) return ""; const tt = r[2].replace(/"/g, "&quot;"); return `<span class="bd ${r[4] === "w" ? "y" : "r"}" title="${tt}">${r[4] ? MISW[r[4]] : MISW[""] + r[1]}</span>`; };
+const missKind = id => !id ? "" : COLN[id] ? "Find" : /^m\d/.test(id) ? "Mission" : /^sq/.test(id) ? "Side job" : /^r\d/.test(id) ? "Encounter" : /^e\d/.test(id) ? "Secret" : /^a\d/.test(id) ? "Activity" : /^uv/.test(id) ? "Gun" : /^t\d/.test(id) ? "Trophy" : "";
+const missIn = k => { const E = ENDS[k] || {}, L = [];
+  COL.filter(c => dlOf(c) === k).forEach(c => L.push({id:c[0], n:c[2], t:`Get it before ${E.m || "the chapter ends"}. ${c[3]}`.slice(0, 260), w:"", s:""}));
+  (typeof MISS !== "undefined" ? MISS : []).filter(r => r[1] === k).forEach(r => L.push({id:r[0], n:r[0] ? nameOf(r[0]) : r[5], t:r[2], w:r[4] || "", s:r[3]}));
+  (typeof CODES !== "undefined" ? CODES : []).filter(c => c[4] && c[3] === k).forEach(c => L.push({id:"", n:"Code: " + c[0], t:`${c[1]}. ${c[2]}`, w:"", s:""}));
+  (typeof TROPHIES !== "undefined" ? TROPHIES : []).filter(t => t[5] && t[4] === k).forEach(t => L.push({id:t[0], n:t[1] + " trophy", t:t[3], w:"", s:"possibly missable"}));
+  return L; };
+const missRow = (x, k) => { const dn = x.id && st.done[x.id], kd = missKind(x.id);
+  return `<div class="it misr${dn ? " done" : ""}"><label>${x.id ? `<input type="checkbox" data-id="${x.id}"${dn ? " checked" : ""}>` : '<i class="misdot" aria-hidden="true"></i>'}<span><b class="nm">${x.n}</b> <span class="bds">${kd ? `<span class="bd">${kd}</span>` : ""}<span class="bd ${x.w === "w" ? "y" : "r"}">${x.w ? MISW[x.w] : "Gone after Ch " + k}</span>${x.s ? `<span class="bd lo">${x.s}</span>` : ""}</span><small>${x.t}</small></span></label>${x.id ? `<button class="lnk" type="button" data-jump="${x.id}">Open</button>` : ""}</div>`; };
+const missLeft = k => missIn(k).filter(x => x.id ? !st.done[x.id] : 1).length;
+const renderMiss = () => { const el = $("#missList"); if (!el) return; const me = st.ch || 1;
+  el.innerHTML = [1, 2, 3, 4, 5].map(k => { const E = ENDS[k] || {}, L = missIn(k), left = L.filter(x => x.id && !st.done[x.id]).length, past = k < me;
+    const ord = {m:0, t:1, "":2, w:3}, srt = L.slice().sort((a, b) => (ord[a.w] - ord[b.w]) || ((a.id && st.done[a.id] ? 1 : 0) - (b.id && st.done[b.id] ? 1 : 0)));
+    return `<details class="find misch" data-misch="${k}"${k === me ? " open" : ""}><summary>${k === me ? "Your chapter: " : ""}Chapter ${k}${k > me ? ' <span class="bd c">Later</span>' : ""}<span class="tgn">${past ? "ended" : left + " to do"}</span></summary>
+    ${past ? `<p class="note">Chapter ${k} has ended: anything left here is probably gone. Check in game before you hunt for it.</p>` : ""}
+    ${E.m ? `<div class="mise"><b>Chapter ${k} ends when ${E.m} starts.</b> ${k < 5 ? "Starting it is a point of no return: make a manual save first." : ""}${E.lose && E.lose.length ? `<p>You lose:</p><ul>${E.lose.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${E.note ? `<p>${E.note}</p>` : ""}</div>` : ""}
+    <div class="gc">${srt.map(x => missRow(x, k)).join("") || '<p class="empty">Nothing else to miss.</p>'}</div></details>`; }).join("")
+    + `<p class="note">Red "Gone after Ch N" means it can't be done once that chapter ends. "Grab it during" means it goes as soon as that mission or moment is over. Finds also show these badges in Collect.</p>`; };
 const goneB = k => `<span class="bd r" title="You can't get it after Chapter ${k} ends">Gone after Ch ${k}</span>`;
 const easyB = k => `<span class="bd y" title="Easiest in Chapter ${k}; it turns up again later">Easiest in Ch ${k}</span>`;
 const dlOf = c => c[6] ? (c[5] || c[4]) : 0, easyOf = c => c[6] ? 0 : c[5] || 0;
@@ -2685,7 +2715,7 @@ const leftIn = k => {
   return {items, opt, secs};
 };
 const endBanner = k => { const e = ENDS[k]; return `<div class="endb" data-endch="${k}"><h4>Chapter ${k} ends at ${e.m}</h4><p>Starting it is a point of no return. Before you do:</p><ul>${e.lose.map(x => `<li>${x}</li>`).join("")}</ul>${e.note ? `<p>${e.note}</p>` : ""}<div class="left" id="left${k}"></div></div>`; };
-const leftBtns = k => { const l = leftIn(k); return (l.items ? `<button data-go2="collect/all" data-ch2="${k}">${l.items} item${l.items > 1 ? "s" : ""} to grab</button>` : `<button class="ok" data-go2="collect/all" data-ch2="${k}">Items all grabbed</button>`) + (l.opt ? `<button data-go2="missions" data-ch2="${k}">${l.opt} optional job${l.opt > 1 ? "s" : ""} open</button>` : "") + (l.secs ? `<button data-go2="secrets" data-ch2="${k}">${l.secs} secret${l.secs > 1 ? "s" : ""}</button>` : "") + `<button class="ok" data-go2="backup">Make a manual save</button>`; };
+const leftBtns = k => { const l = leftIn(k); return (l.items ? `<button data-go2="collect/all" data-ch2="${k}">${l.items} item${l.items > 1 ? "s" : ""} to grab</button>` : `<button class="ok" data-go2="collect/all" data-ch2="${k}">Items all grabbed</button>`) + (l.opt ? `<button data-go2="missions" data-ch2="${k}">${l.opt} optional job${l.opt > 1 ? "s" : ""} open</button>` : "") + (l.secs ? `<button data-go2="secrets" data-ch2="${k}">${l.secs} secret${l.secs > 1 ? "s" : ""}</button>` : "") + `<button data-go2="missables">${missLeft(k)} missable${missLeft(k) === 1 ? "" : "s"} in Ch ${k}</button><button class="ok" data-go2="backup">Make a manual save</button>`; };
 let lastNext = null, expAll = false;
 const nextMain = () => ALL.find(m => m.t === "m" && !st.done[m.id]);
 /* chapter-tagged data */
@@ -4276,7 +4306,7 @@ const renderNow = nx => { setTimeout(areasNow, 0);
   $("#secNow").innerHTML = capList(secNow.map(secCard), "sec", 5) || '<p class="empty">No new secrets this chapter.</p>';
   $("#secNowH").innerHTML = `New secrets in Chapter ${ch} <span class="ct">${secNow.length}</span>`;
   $("#dueAll").dataset.ch2 = ch; /* HOME-PLAN D: See all opens Collect, All, at this chapter, where "Gone after …" is the first group */
-  $("#dueBox").innerHTML = (capList(due.map(cCard), "due", 3) || '<p class="empty">Nothing time-sensitive left in this chapter.</p>') + (easyNow.length ? `<details class="find easyn"><summary>Easiest in Ch ${ch} (${easyNow.length}): best grabbed now, but they turn up again later</summary><div class="gc">${easyNow.map(cCard).join("")}</div></details>` : "");
+  $("#dueBox").innerHTML = (capList(due.map(cCard), "due", 3) || '<p class="empty">No finds to grab before this chapter ends.</p>') + (() => { const n = missLeft(ch), o = n - due.length; return `<button class="btn ghost misnow" type="button" data-go2="missables">${o > 0 ? `${o} more you can miss in Chapter ${ch} (missions, jobs, moments)` : `Everything you can miss in Chapter ${ch}`} ›</button>`; })() + (easyNow.length ? `<details class="find easyn"><summary>Easiest in Ch ${ch} (${easyNow.length}): best grabbed now, but they turn up again later</summary><div class="gc">${easyNow.map(cCard).join("")}</div></details>` : "");
   const ue = COL.filter(c => c[7] && !st.done[c[0]] && c[4] <= ch && c[5] !== ch).sort((a, b) => (a[5] || 9) - (b[5] || 9)), ueL = COL.filter(c => c[7] && !st.done[c[0]] && c[4] > ch).length, ueDue = due.filter(c => c[7]).length;
   $("#ueH").innerHTML = `Ultimate Edition extras <span class="ct">${ue.length}</span>`;
   $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (capList(ue.map(cCard), "ue", 5) || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more in later chapters.</p>` : "");
@@ -4311,14 +4341,14 @@ const tracker = () => {
 
 /* navigation */
 const VIEWS = ["now","missions","map","collect","more"];
-const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","how","backup","look","bugs","gear"];
+const SUBS = ["home","radio","wiki","secrets","photos","looks","money","play","crime","chal","cheats","avoid","codes","trophies","tips","how","backup","look","bugs","gear","missables"];
 const SUBN = {gear:"Healing, food and gear",home:"More",radio:"Radio",wiki:"Wiki",secrets:"Secrets",photos:"Photos",looks:"Your look",money:"Money: $2M is the target",play:"Activities",crime:"Robbery and police",chal:"Challenges and 100%",cheats:"Cheats (after the story)",avoid:"Definitely don't",look:"Look",codes:"Codes",trophies:"Trophies",tips:"Controls",how:"How it works",backup:"Backup",bugs:"Known game bugs and fixes"};
 let moreLast = "";
 const bkCopies = () => { const el = $("#bkCopies"); if (!el) return; const a = snaps();
   el.innerHTML = a.length ? a.map((c, i) => { let n = 0, ch = ""; try { const o = JSON.parse(c.s); n = Object.keys(o.done || {}).filter(k => o.done[k]).length; ch = o.ch ? ` · Ch ${o.ch}` : ""; } catch (e) {}
     return `<div class="row bkc"><span><b>${new Date(c.at).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}</b><br><small>${c.why} · ${n} ticks${ch}</small></span><button type="button" class="btn ghost" data-bkcopy="${i}">Restore</button></div>`; }).join("") : `<p class="note">None yet.</p>`; };
 /* REVIEW-2 item 7 (Emma, 5 Dec 2026: loading got slow): More pages are drawn when first opened, not all at start; a chapter change marks them to draw again */
-const SUBR = {gear:() => renderGear(), money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats(), bugs:() => renderBugs()}, SUBD = new Set();
+const SUBR = {gear:() => renderGear(), money:() => renderMoney(), avoid:() => renderAvoid(), codes:() => renderCodes(), trophies:() => renderTrophies(), play:() => renderPlay(), radio:() => renderRadio(), wiki:() => renderWiki(), crime:() => renderCrime(), chal:() => renderChal(), cheats:() => renderCheats(), bugs:() => renderBugs(), missables:() => renderMiss()}, SUBD = new Set();
 const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset.view === "more" && st.sub === k) SUBR[k](); else SUBD.add(k); });
 /* Long pages fold (Emma 9 Dec 2026, "action all"): on Secrets, Challenges and Cheats each group (.gh + its .gc) folds, the first stays open,
    and a "Jump to" row at the top opens a group and scrolls to it. Open/closed is display only for the session; re-applied when a page re-renders. */
@@ -4383,8 +4413,8 @@ const go = (v, push) => {
    the menu is this one list. Each area: [title, colour, view that opens it, [[group title or "", [[address, label, chapter?], ...]], ...]].
    To add a page, add one [address, label] row where it belongs; an address is anything the URL hash takes (a view, collect/<tab>, a More page). */
 const SNAV_CFG = [ /* an item is [address, label, chapter?, Controls or How it works topic?, Your look tab?, element id to scroll to?]; a topic opens on whichever page holds it */
-  ["Now", "#e0447c", "now", [["", [["now", "What's next in your story"], ["collect/hunt", "Your progress"]]]]],
-  ["Missions", "#f59e0b", "missions", [["", [["missions", "Your chapter", "me"], ["missions", "Every chapter", "all"], ["side", "Side missions and encounters"], ["side/boost", "Permanent boosts"], ["side/sec", "Secrets"], ["side/rew", "Rewards"]]], ["By chapter", [1, 2, 3, 4, 5].map(k => ["missions", "Chapter " + k, k])], ["Help", [["tips", "Finding missions", 0, "Finding missions"], ["tips", "Jason, Lucia or both", 0, "Jason, Lucia or both"], ["tips", "Waiting or stuck", 0, "Waiting or stuck"], ["avoid", "Don't: mistakes you can't undo"]]]]],
+  ["Now", "#e0447c", "now", [["", [["now", "What's next in your story"], ["missables", "Missables: before each chapter ends"], ["collect/hunt", "Your progress"]]]]],
+  ["Missions", "#f59e0b", "missions", [["", [["missions", "Your chapter", "me"], ["missions", "Every chapter", "all"], ["side", "Side missions and encounters"], ["side/boost", "Permanent boosts"], ["side/sec", "Secrets"], ["side/rew", "Rewards"]]], ["By chapter", [1, 2, 3, 4, 5].map(k => ["missions", "Chapter " + k, k])], ["Help", [["tips", "Finding missions", 0, "Finding missions"], ["tips", "Jason, Lucia or both", 0, "Jason, Lucia or both"], ["tips", "Waiting or stuck", 0, "Waiting or stuck"], ["missables", "Missables, chapter by chapter"], ["avoid", "Don't: mistakes you can't undo"]]]]],
   ["Map", "#3d6fd6", "map", [["", [["map", "Whole map"], ["tips", "Map and time", 0, "Map and time"]]]]],
   ["Guns", "#d64545", "collect", [["", [["collect/g", "Guns and special versions"], ["collect/wdb", "Gun stats and rankings"], ["collect/wb", "Gun builder"]]], ["Controls", [["tips", "Shooting", 0, "Fighting with guns"], ["tips", "Fist fights and takedowns", 0, "Fist fights and takedowns"]]], ["How it works", [["tips", "Gun colours and gun shops", 0, "Guns and gun shops"], ["tips", "Kill or spare?", 0, "Kill or spare? Each method and your profile"]]]]],
   ["Vehicles", "#5d6475", "collect", [["", [["collect/v", "Vehicles to find"], ["collect/hunt/so", "Standout cars by set"], ["collect/vdb", "Car stats and rankings"], ["collect/cb", "Car builder"]]], ["Garages and shops", [["collect/p", "Garages and properties"], ["collect/m", "Mods and paint"]]], ["Controls", [["tips", "Driving", 0, "Driving"], ["tips", "Stealing cars", 0, "Stealing cars"], ["tips", "Boats and parachutes", 0, "Boats and parachutes"], ["tips", "Flying", 0, "Flying"]]], ["How it works", [["tips", "Fuel and repairs", 0, "Fuel and repairs"], ["tips", "Cars", 0, "Cars"]]]]],
@@ -4506,6 +4536,7 @@ const PAGEIX = [
   ["cheats", "Cheats", "After the story", /^(cheats?|cheat codes?)$/],
   ["avoid", "Don't", "Mistakes you can't undo", /^(don'?t|dont|do not|mistakes?|avoid|don'?ts)$/],
   ["collect/hunt/so", "Standout cars by set", "281 one-off cars in 25 sets, with Found ticks", /^(standouts?( (cars?|vehicles?|sets?))?|unique cars?|car sets?|one.off cars?)$/],
+  ["missables", "Missables", "Everything you can miss, chapter by chapter", /^(missables?|missable (items?|things|finds|stuff|missions?|quests?|jobs?)|what can i miss|can i miss( anything)?|points? of no return|no return|lost (at|after) (the )?chapter( end)?)$/],
   ["now", "Before the chapter ends", "Deadlines, missables and the in-order list for your chapter (on Now)", /^(deadlines?|missables?|missable (items?|things|finds|stuff)|before (the )?chapter ends?|chapter (prep|end|ending)|prep( list)?|point of no return|what (can|could|will) i miss)$/],
   ["collect/p", "Garages", "Free and bought garages, prices and the cars that come with them", /^(garages?|free garages?|propert(y|ies)|safe ?houses?|car storage|where to (keep|store|save) (my )?cars?)$/],
   ["side", "Side missions and encounters", "Side quests, encounters, gang ops and secrets: walkthroughs, rewards, missable", /^(side ?(quests?|jobs?|missions?|stories|content)|encounters?|random (events?|encounters?)|strangers?( (and|&) freaks)?|missable side( quests?)?)$/],

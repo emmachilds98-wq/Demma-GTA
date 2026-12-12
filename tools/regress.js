@@ -131,7 +131,7 @@ const srv = http.createServer((q, r) => {
     r = await srch("where to buy guns"); t(await p.evaluate(() => document.querySelectorAll("#resList .capb").length > 0 && document.querySelector("#resList").innerText.length < 40000), "search: a long group folds behind Show all");
     r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
     /* 12 Dec 2026 search review part 2: several-word searches match in any order; pages for garages, deadlines and device sync */
-    for (const [w, go] of [["garages", "collect/p"], ["deadlines", "now"], ["sync", "backup"]]) { r = await srch(w); t(await p.evaluate(g => !!document.querySelector(`#resList [data-go2="${g}"]`), go), `search: "${w}" offers its page`); }
+    for (const [w, go] of [["garages", "collect/p"], ["deadlines", "now"], ["sync", "backup"], ["missables", "missables"], ["what can i miss", "missables"]]) { r = await srch(w); t(await p.evaluate(g => !!document.querySelector(`#resList [data-go2="${g}"]`), go), `search: "${w}" offers its page`); }
     r = await srch("rose tattoo"); t(/Tattoo/.test(r.txt) && /Rose/.test(r.txt), 'search: "rose tattoo" finds the Rose tattoo (words in any order)');
     r = await srch("red hoodie"); t(/hoodie/i.test(r.txt), 'search: "red hoodie" finds clothes');
     r = await srch("how to make money"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="money"]')), "search: how to make money offers the Money page");
@@ -624,6 +624,18 @@ const srv = http.createServer((q, r) => {
     t(!diff.length && got.zzEvery && got.wp && got.notes.zzN === "note é ✓", "every saved key arrives unchanged (ticks, notes, pins, filters, settings, look, Found/Owned, unknown keys)", diff.join(", "));
     t(await p.evaluate(() => { const r = JSON.parse(localStorage.getItem("leonida-guide-runs") || "[]"); return r.length === 1 && r[0].name === "Second run" && JSON.parse(r[0].s).ch === 3; }), "other playthroughs arrive too");
     t(await p.evaluate(() => document.querySelector("#welcome").hidden), "welcome closes after the move");
+  }
+  // 12 Dec 2026 (Emma: "anything at all that can be missed when leaving a chapter"): Missables page, badges on non-find cards, ticking there keeps progress safe
+  { await p.evaluate(() => { location.hash = "missables"; }); await wait(600); await closeW();
+    const m = await p.evaluate(() => { const d = [...document.querySelectorAll(".misch")]; return { n: d.length, open: d.filter(x => x.open).map(x => x.dataset.misch), later: d.filter(x => +x.dataset.misch > 2).every(x => /Later/.test(x.querySelector("summary").textContent)), rows: document.querySelectorAll('.misch[data-misch="2"] .misr').length, ends: /Checking Out/.test((document.querySelector('.misch[data-misch="2"] .mise') || {}).textContent || "") }; });
+    t(m.n === 5 && m.open.join() === "2" && m.later && m.rows >= 10 && m.ends, "missables: five chapters, hers open, later ones labelled, chapter-end losses and rows shown", JSON.stringify(m));
+    const ch0 = (await state()).ch;
+    await p.evaluate(() => document.querySelector('.misch[data-misch="2"] input[data-id="m2-11"]').click()); await wait(300);
+    const s3 = await state(); t(s3.done["m2-11"] && s3.ch === ch0, "missables: ticking a row saves the tick and leaves the chapter alone");
+    await p.evaluate(() => document.querySelector('.misch[data-misch="2"] input[data-id="m2-11"]').click()); await wait(200);
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(600);
+    t(await p.evaluate(() => { const c = document.querySelector('[data-mid="m2-13"]'); return !!c && /Missable: grab it during/.test(c.textContent); }), "missables: a mission card carries its missable badge");
+    t(await p.evaluate(() => { location.hash = "now"; return new Promise(r => setTimeout(() => r(!!document.querySelector('#dueBox [data-go2="missables"]')), 600)); }), "Now: the chapter's deadline list links to every missable");
   }
   // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
   // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key

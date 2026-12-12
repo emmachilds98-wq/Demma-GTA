@@ -1,0 +1,54 @@
+/* MISS: everything that can be missed, apart from finds (12 Dec 2026, Emma: "Make sure it's clear anything at all that can be missed when leaving a chapter").
+   Finds (COL) keep their own flag (c[5] chapter, c[6] missable); ENDS in missions.js keeps the chapter-end list in words. This file adds the rest:
+   missions, side jobs, encounters, secrets and activities that close, plus a few things with no card of their own.
+   Row: [id, chapter, what to do (own words), source note, when, name]
+     id      an item id (mission m<ch>-<i>, side job sq<k>-<i>, encounter r…, secret e…, activity a…, unique gun uv…), or "" for something with no card
+     chapter the chapter it belongs to: gone when that chapter ends, or earlier when `when` says so
+     source  "" = two or more guides agree; otherwise how many (shown as not confirmed)
+     when    "" = when the chapter ends; "m" = gone once this mission or moment is over (grab it during); "t" = timed, goes if you wait; "w" = only gone for a while
+     name    only for rows with no id
+   Facts come from our own cards (their sources are on those cards) and missables lists already logged in docs/SWEEP-SEEN.md, plus
+   gamertweak "points of no return" and fandomwire "all missables checklist" (12 Dec 2026). Plain data: no app code here. */
+const MISS = [
+ // Chapter 1 (ends at Tourist Trap)
+ ["m1-1", 1, "Trailer cash: if Donnie mentions it, go into the white-and-red trailer and take the cash before you fly off. It also gives a Professional boost.", "", "m"],
+ ["m1-6", 1, "Pick up the free box of Macizo cigars Mandy throws by her mailbox before you drive off (the Key Lento Mini-Mart sells them too).", "", "m"],
+ ["m1-7", 1, "Shirley's rum: a permanent Focus boost and her next favour. Her errands are gone once the chapter ends.", "", ""],
+ ["m1-8", 1, "Shirley's scooter favour: her Penumbra with paw-print decals. Gone once the chapter ends.", "", ""],
+ ["m1-11", 1, "Lucia's necklace from The Siren's Chest: buy it before she comes home.", "", "m"],
+ ["m1-12", 1, "Groceries, flowers, necklace, the chop and Lucia's clothes: all gone once the release call comes.", "", "m"],
+ ["m1-19", 1, "The four lost drug packages: find and sell them before the chapter ends.", "", ""],
+ ["m1-21", 1, "Clock Out: pick Lucia up from the Community Center at the time shown. Miss it and the story carries on without the relationship boost.", "", "t"],
+ ["m1-22", 1, "Sell anything you're holding to Donnie first: his drop-off closes around here (guides differ on exactly when; selling now is safe).", "", "m"],
+ ["e51", 1, "Michael's boat and the house nods: you can't go back into Jason's house after this chapter.", "", ""],
+ ["r84", 1, "This scene is gone once Lucia is out.", "one guide", "m"],
+ ["", 1, "Meditation on the balcony of Jason's house: do it before you lose the house.", "one guide", "", "Balcony meditation at Jason's house"],
+ ["", 1, "Move spare cash into Family Savings (BuckMe) before the chapter ends: wallet money, checking and the floor stash don't carry over (up to $5,000 in Family Savings does).", "", "", "Your Chapter 1 money"],
+ // Chapter 2 (ends at Checking Out)
+ ["m2-11", 2, "Kyle's farm jobs: do them before the chapter ends. Save in a spare slot first: if Kyle dies or the plane crashes, his later jobs and the Strangers and Freaks trophy are blocked.", "", ""],
+ ["m2-14", 2, "Kyle's second job: part of the farm jobs that close when the chapter ends.", "", ""],
+ ["m2-13", 2, "Slam Dunk: search the airstrip for extra cash before you leave.", "one guide", "m"],
+ ["sq2-0", 2, "Alvan's missing tourists: best finished this chapter; one guide says it can get stuck if you finish it in Chapter 3. Save first.", "one guide", ""],
+ ["sq2-3", 2, "Wyman's cars: the Ultimate Edition buggy task goes when the chapter ends.", "", ""],
+ ["e3", 2, "Serial killer finale: loot the body and the guns before you leave the scene.", "", "m"],
+ ["a8", 2, "The pool player at Delights leaves when the chapter ends (back later).", "one guide", "w"],
+ ["", 2, "Vicki's private dance at Delights: go right after Girls' Trip, before she quits.", "one guide", "m", "Vicki's dance at Delights"],
+ // Chapter 3 (ends at The Cartel Heist)
+ ["m3-2", 3, "Dubious Provenance: parts 2 and 3 (Halifax's follow-ups) need the statue handed over and close when the chapter ends.", "", ""],
+ ["m3-23", 3, "Race Against Yago: start it the moment the hourglass shows. Missing it ends Yago's chain (no Brother To Brother, no Yago's car).", "", "t"],
+ ["m3-32", 3, "Brother To Brother: only reachable if you didn't miss Race Against Yago; closes with the chapter.", "", ""],
+ ["m3-15", 3, "Lorena's payments have no map marker: send both before the chapter ends.", "one video", ""],
+ ["m3-29", 3, "Safe Word: finish all three safecracking stages to get Gil's Kalinga .50.", "one guide", "m"],
+ ["m3-10", 3, "Buddy?: one guide says killing Kyle here removes the Red Hulk easter egg for good. Sparing him keeps it.", "one guide", "m"],
+ // Chapter 4 (ends at Sunset)
+ ["m4-10", 4, "Bad Driver!: after Party Hard and before Power Play starts.", "", ""],
+ ["m4-26", 4, "Shayna's call: go the moment it arrives. It expires.", "", "t"],
+ ["m4-36", 4, "Bank vaults are easiest to farm now, before the finale.", "", ""],
+ ["m4-12", 4, "Dre'Quan's bike: one guide says it goes when the chapter ends.", "one guide", ""],
+ ["sq4-0", 4, "Pilot Pete's flights: one guide says they go when the chapter ends.", "one guide", ""],
+ ["sq3-2", 4, "Randy's last wish-list cars: one guide says they go when Chapter 4 ends.", "one guide", ""],
+ ["uv34", 4, "Jack Sheepe H&L .38 at Biff's Gun Supply: one guide says it leaves the shop when Chapter 4 ends.", "one guide", ""],
+ ["", 4, "Kordell's Three Plate Club at Ajax Gym: shut once the airport heist starts.", "", "", "Three Plate Club at Ajax Gym"],
+ // Chapter 5
+ ["", 5, "Your relationship level is locked once the finale starts, even if you load an older save.", "", "", "Relationship level"]
+];
