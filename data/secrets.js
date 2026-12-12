@@ -408,3 +408,23 @@ const ALIAS = {
  r63:["alligator","gator","hot dog","jumbo","gas station","alpha gas"], r64:["banana","robbery","fake gun","ma tucker's"], r65:["prepper","doomsday","bunker","mines","container"],
  r66:["robbers","robbery","rival crew","store robbery","bank","armoured truck","armored truck","cash van","jewelry store"], r67:["influencer","streamer","overpass","bridge"], r68:["valet","the y","hotel","keys","furia","supercar"],
 };
+
+/* Perm boosts: who can get each one (12 Dec 2026, Emma: "Which perm boosts can both characters get and what ones do you have to choose, this should be clear").
+   id -> [kind, note]. kind: "both" = Jason and Lucia can each get it; "one" = only one of them, so choose who; "J" / "L" = that character only.
+   Sources: BltzZ's stat-boost video (tested with both characters, Chapter 2) and Caspahz's; where only one says it, the note says so. */
+const BOOSTWHO = {
+ e2:["both","Bring both of them to the lab at the end: both get the health, stamina and Focus boost only if both are there (two videos)."],
+ e59:["both","Bring both of them to the lab: both get the boost only if both are there (two videos)."],
+ e43:["one","One syringe, one use: only the character who injects it gets the health boost."],
+ e4:["one","Only the character who jumps into the chamber gets the stamina boost."],
+ "sq0-0":["one","Only the character who jumps into the chamber gets the stamina boost."],
+ e9:["one","Only the character who eats it gets the stamina boost; the other can't come in."],
+ "m2-14":["one","Only the first character to eat Kyle's strawberry gets the stamina boost; the other gets nothing from a second one."],
+ e32:["one","Go alone; no guide has seen it run a second time for the other character."],
+ "sq2-4":["one","Go alone; no guide has seen it run a second time for the other character."],
+ e41:["one","One video says the ecologists don't come back for the other character."],
+ e7:["one","Only the character in the chair gets the Focus boost (one video)."],
+ e44:["one","Only the character who drives Todd to hospital gets the small Focus boost (not tested for both)."],
+ "m1-7":["J","Jason only, and only in Chapter 1."],
+ e104:["both","Both together: a relationship boost, not a stat."]
+};
