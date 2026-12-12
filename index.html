@@ -1872,6 +1872,8 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <div id="lootList"></div>
     <h2 id="easyH" hidden>Easy money, no fight</h2>
     <div id="easyList"></div>
+    <h2 id="glH">Money glitches</h2>
+    <div id="glList"></div>
     <h2>How money works</h2>
     <div id="mnRules"></div>
       </div>
@@ -2921,6 +2923,11 @@ const renderMoney = () => {
   $("#robList").innerHTML = sbar + robRows("rob") + '<p class="note">Take is the range the game\'s map Index gives. Sell loot at a fence that takes it, and bank the cash straight away.</p>';
   $("#lootList").innerHTML = robRows("loot");
   const easy = ROBS.some(r => r[1] === "easy"); $("#easyH").hidden = !easy; $("#easyList").innerHTML = easy ? robRows("easy") : "";
+  /* Money glitches (12 Dec 2026, GLITCH in data/bugs.js): working first, then unverified, then patched; a weekly check updates st/last/chk */
+  if (typeof GLITCH !== "undefined") { const GS = {working:["g", "Works now"], unverified:["y", "Not confirmed"], patched:["r", "Patched"]}, ord = {working:0, unverified:1, patched:2};
+    const gl = GLITCH.slice().sort((a, b) => ord[a.st] - ord[b.st]);
+    $("#glList").innerHTML = `<p class="note">Story mode only. Make a manual save before trying one. Each is re-checked against the latest patch every week.</p><div class="mnl">${gl.map(g => { const s = GS[g.st] || GS.unverified;
+      return `<details class="mnr"><summary><span class="mnn">${g.t}<small>${g.st === "patched" ? g.last : "Last seen working: " + g.last}</small></span>${chB(g.ch)}<span class="bd ${s[0]}">${s[1]}</span></summary><p>${g.w}</p>${g.steps.length ? `<ol class="bgf">${g.steps.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}${g.risk ? `<p><b>Watch out:</b> ${g.risk}</p>` : ""}<p class="note">Checked ${g.chk}.<span class="lbcr"> Sources: ${g.src.map(x => x[0]).join(", ")}.</span></p></details>`; }).join("")}</div>`; }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-mnsort]"); if (!b) return; st.mnSort = b.dataset.mnsort; save(); renderMoney(); });
 const robMapBtn = t => { if (!t) return ""; let a = ""; if (t.startsWith("mly:")) a = `data-mly="${t.slice(4)}"`; else if (t.startsWith("ly:")) { const [, k, ...r] = t.split(":"), nm = r.join(":"), L = typeof LAYERS !== "undefined" && LAYERS[k], i = L ? L.pts.findIndex(q => q[3] === nm) : -1; if (i >= 0) a = `data-mlyp="${k}:${i}"`; else a = `data-mq="${nm.replace(/"/g, "&quot;")}"`; } else a = `data-mpin="${t}"`; return `<button class="ab sm" type="button" ${a}>${t.startsWith("mly:") ? "Show them on the map" : "Show on map"}</button>`; }; /* Show on map button for a ROBS row (money page and search) */
