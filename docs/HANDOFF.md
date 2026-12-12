@@ -219,3 +219,4 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - 12 Dec (app lane): nail card photos now frame the left hand and its nails (.lkc.nl object-position + 1.35 zoom) instead of the gap between the hands.
 - 12 Dec (app lane): checked every Your look card with the private pictures: all items that have pictures show one in the list; 56 have none anywhere (49 clothes, 3 piercings, 4 grills) and show a drawing; list in docs/lanes/images.md.
 - 12 Dec (app lane): ANIMALS shown: grouped list under the Animals card (c35, anList), search hits (Animals group), On the map via LAYERS.hu name match (19 of 26 with spots; the other 7 counts match only other variants' spot names, e.g. albino, so no button).
+- 12 Dec (app lane): look card picture buttons replaced by small dots over the bottom of the picture (J/L letters for a Jason/Lucia pair), swipe the picture to step through (lkVar, .lkdots); regress 360/420 280/280.
