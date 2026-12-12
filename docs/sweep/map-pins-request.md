@@ -108,3 +108,11 @@ Cloud check: VGC's safe-codes page and the GTA6SafeCode dataset (safes.json) giv
 - gta6safecode.com safe pages (each may list the contents).
 - gtaboss / gta6bible pages for hideouts, fishing shacks, jewellers, banks, vaults, Illegal Operations stashes, Randy's cars and the warehouse stash.
 Write one line each: name, exact amount or "random $a–$b", source.
+
+## More sites to read on the PC (found 12 Dec; cloud can't reach or they truncate)
+- gtabase.com/gta-6/map/?feature=random-event (random event points, each with a nearby place name): top priority for the guessed random events.
+- gtaboom.com/gta-6-map-9f3a (interactive map, tracker view) and rankedboost.com/gta/map.
+- meowdb.com/gta6/bank-vaults and /safe-codes/banks (exact bank and vault takes).
+- gfinityesports.com robbery economy article (cash, fences, dynamic heists) and beebom.com/gta-6-safe-codes, roonby.com safe codes, alcasthq.com safe/codes, dexerto.com/wikis/gta-6/safe-codes-and-locations (each may state what a safe pays).
+- Picture gaps: please also save the image galleries on gtabase.com (cars, clothes) only if Emma wants them; private site only (docs/lanes/images.md has the gap lists).
+Please bundle everything into ONE ZIP/file under docs/sweep/.
