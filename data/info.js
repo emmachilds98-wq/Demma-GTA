@@ -375,6 +375,7 @@ const TIPS = [
   ["Free a beached boat or jet ski","Same shove from the land side. Fails if too heavy, low stamina or on a slope."]]],
  ["Looking and camera",[
   ["First-person look",["Stand still.","Hold L2 / LT and click R3 / RS.","Keep holding L2 / LT; R2 / RT zooms. Moving ends it."],{k:"Hold L2 / LT + click R3 / RS",n:1,h:1}],
+  ["First-person glitch (may be patched)",["Settings, Controller: change the Touch Pad (PS5) or View (Xbox) button from Map to Camera.","Sit in any vehicle's driver seat and pull out the phone with D-pad Up.","Put it away (reports say Circle / B; one says D-pad Up) and spam the Touch Pad / View button until the view flips; it can take several tries.","Make a manual save first: some reports say you must reload to get third person back."],{u:"Press reports (Kotaku, Dexerto, TweakTown) via GTA6Wiki.io; they differ on the put-away button, Lucia and Xbox. Not confirmed after patches."}],
   ["Other first-person views","Down a scope (R3 / RS while aiming) and holding your phone in a car. There's no full first-person mode.",{k:"R3 / RS while aiming"}],
   ["Focus","Press L3 and R3 together. In a fight it slows time; shooting ranges build the bar. In a shop it lights up what you can take, and doors show white (no alarm) or red (alarm).",{k:"Click L3 + R3",n:1,h:1}],
   ["Binoculars",["Pick them from the item wheel.","D-pad Up zooms.","Hold R1 / RB on an animal to study it: 100 species count towards 100%, no hunting needed."],{k:"D-pad Up zoom \u00b7 hold R1 / RB to study",n:1}],
