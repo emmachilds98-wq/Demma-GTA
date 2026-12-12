@@ -47,6 +47,19 @@
 
 **If usage runs out**: a new thread reads §1–3, its lane file's last "next step" and any open PR, then carries on. Older lane set-ups (waves 1–5) are in `docs/archive/HISTORY.md`.
 
+## 4. Takeover plan (12 Dec 2026, 03:30 UTC; Emma at 82%: "make sure another team could takeover everything properly in the right way with correct priorities")
+Start: `git pull`, read §1–3, this list, the newest Log entries, and your lane file. The older restart plan and backlog table follow below; this list wins where they differ.
+**Priorities, in order:**
+1. **Map upgrade** (one piece of work; app lane = lane 1 owns base map, alignment, pin display and controls; data lane = lane 2 owns pin accuracy).
+   - Done and live: one base map `mt/0-6` from gtadb's label-free day set (`tools/day_tiles.py`; same grid, pins unchanged), poster style gone, town names optional (off), see-through group bubbles, off-screen icons hidden, one redraw per zoom.
+   - Running at handover: workflow "Map zoom 7 tiles" (run 48924558635) rebuilding private zoom 7 from the day map; once green, dispatch `pages.yml` so the Cloudflare step unpacks it (the app only uses zoom 7 when `mt/7/day.txt` exists). If it failed, re-run it from Actions.
+   - In progress (lane 1, branch `claude/project-thread-rrp5rb`, commit "WIP map top row"): top row with plain labels (Hide all pins / Show all pins), Hide found as an on/off switch, "N filters on" chip plus Reset, chips answer at once with the pin redraw a frame later. **Don't change the left-hand button column** (Emma). Saved filter keys (`st.mapf`) must stay. Finish, run regress at 360/420/1280, merge, go live.
+   - Lane 2: pins at 100% accuracy. Every exact pin needs its `docs/pins-sources.json` record and must pass `check_accuracy.js`; add a checker rule that fails an "exact" pin without one. Only suggest a location ("(suggested)", dashed) after every source in CLAUDE.md is exhausted.
+2. **Money** (lane 2 data, lane 1 display): exact figures on every ROBS/EARN row where sources agree, and the "Easy money, no fight" list as ROBS rows of kind `"easy"` (`[chapter, "easy", name, take, what to know, map target]`). The compact Money page already shows them.
+3. **The rest of the queue**: backlog table below (items 6, 9, 13 left), lane files' "next step", picture gaps in `docs/lanes/images.md` (PC lane only).
+**Paused by Emma (don't start without her):** mission info line, goal start screen, saved hunt routes; scene-only encounters with no reward.
+**Live state to know:** private-site sync is ON (KV `demma-gta-sync`); public site about 560 MB after dropping `pt/`.
+
 ## 4. Restart plan (10 Dec 2026, 22:40 UTC; Emma at 90% usage: "make all this work and any remaining into a clear plan to restart with the right rules with another team")
 **Rules** (Emma confirmed 10 Dec; §1 and §3 hold the detail): at most 2 lane threads plus pictures on her PC; Sonnet for routine data, pins and pictures, Opus for reviews, UI and tricky fixes; bulk sources first, grep `docs/SWEEP-SEEN.md` before reading a source; push each finished piece live straight away (check_accuracy + smoke, regress only when UI/map/search changed), no asking; few chat replies, spoiler-free (she is in Chapter 2: counts, never later names); no outbound "see more" links; never delete ids, ticks or saved progress (st.done keys stay; add a "moved" entry with a reason). She never takes screenshots.
 
