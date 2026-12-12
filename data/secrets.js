@@ -25,7 +25,7 @@ const SECRETS = [
  ["e18", "Giant crab", 1, "Research outpost in the Pelican Valley swamp", ["Turn on the fuse box, read the journal on the computer (password CLEAVES).", "Look away from the screen.", "Later, as Jason, after Bret's first hunt: the crab (Karkinos) lives on a small island in Wetman Bay, north of Key Lento and south of the Fishing Shacks hideout. Shoot it cleanly (the SM-69 works), then photograph it and send the picture to Bret."], "A crab cutscene, plus the safe and Crabshack VF5 (codes tab). Bret pays $11,500 to $20,250 for the crab, the top price for a Pristine one.", ""],
  ["e19", "Cool Dog (jet ski dog)", 1, "Open water well away from land and boats, e.g. Gambit Bay or Leonida Bay", ["Leave your boat, swim away from it and from land, and tread water alone for a few minutes until you hear barking.", "A dog in goggles on a jet ski picks you up: stay on until it stops at an island full of dogs.", "Play fetch with the dogs, then follow Cool Dog: he digs up a wallet by a beached boat, and a metal box in the sand holds sunglasses."], "About $1,200 in a wallet and a pair of sunglasses.", ""],
  ["e20", "BURG underwater labs", 1, "Five yellow buoys with labs on the seabed: east of Key Lento (5), west of Mile Zero Air Station (1), north of Mile Zero (4), east of Little Hardin Island (2), west of Wild Hog Point (3)", ["Bring scuba gear (Island Dreams, Key Lento) and a boat. At each buoy, dive and swim up through the hatch under the station.", "East of Key Lento: read the chats on the computer to start Locate Underwater Meteorite.", "West of Mile Zero (Facility 1): the shelf safe opens with 80085 (also in the chat on that room's PC) and holds a Meteorite.", "East of Little Hardin Island: photograph Zanda Burg's email: it's one half of the Evergreen Cabin code. An Ancient Bracelet lies on the seabed below."], "Meteorites (sell to Kenton at Island Dreams), cash and an Ancient Bracelet; the stations count towards Underwater Discoveries.", ""],
- ["e21","Teddy bear factory",1,"South-east of Hamlet, grey side door",["Go in through the side door."],"About $20,000 in drugs and cash, plus a card.",""],
+ ["e21","Teddy bear factory",1,"North-east of Hamlet (Apollo Aggregates warehouse), grey side door",["Go in through the side door."],"About $20,000 in drugs and cash, plus a card.",""],
  ["e22","Backyard wrestling",1,"Trailer in Hamlet, by B.A.M., the backyard wrestling ring in the middle of town (the B.A.M. sign and a sofa face the ring)",["Knock and beat him in the match."],"Luchador mask and stat items.",""],
  ["e23","Talking parrot",1,"Three Sheets liquor store yard (after Shirley's rum errand)",["Jump the side fence and deal with the thugs; the parrot points you to the stash."],"About $1,300 plus loot.",""],
  ["e24","Rainy Day Fund ($5,000)",2,"Lockbox at Jason's burned house, Key Lento",["Go back as Lucia. The fire destroyed the floorboard cash, but an envelope marked Rainy Day Fund survives in the lockbox next to family photos.","Reported from the start of Chapter 2; one older guide said after Chapter 3."],"$5,000.",""],
@@ -407,4 +407,24 @@ const ALIAS = {
  r60:["stilt house","stiltsville","shootout","floorboard"], r61:["airboat","fan boat","brick","cocaine brick","swamp chase"], r62:["kolts","ambush","run off the road","hit squad"],
  r63:["alligator","gator","hot dog","jumbo","gas station","alpha gas"], r64:["banana","robbery","fake gun","ma tucker's"], r65:["prepper","doomsday","bunker","mines","container"],
  r66:["robbers","robbery","rival crew","store robbery","bank","armoured truck","armored truck","cash van","jewelry store"], r67:["influencer","streamer","overpass","bridge"], r68:["valet","the y","hotel","keys","furia","supercar"],
+};
+
+/* Perm boosts: who can get each one (12 Dec 2026, Emma: "Which perm boosts can both characters get and what ones do you have to choose, this should be clear").
+   id -> [kind, note]. kind: "both" = Jason and Lucia can each get it; "one" = only one of them, so choose who; "J" / "L" = that character only.
+   Sources: BltzZ's stat-boost video (tested with both characters, Chapter 2) and Caspahz's; where only one says it, the note says so. */
+const BOOSTWHO = {
+ e2:["both","Bring both of them to the lab at the end: both get the health, stamina and Focus boost only if both are there (two videos)."],
+ e59:["both","Bring both of them to the lab: both get the boost only if both are there (two videos)."],
+ e43:["one","One syringe, one use: only the character who injects it gets the health boost."],
+ e4:["one","Only the character who jumps into the chamber gets the stamina boost."],
+ "sq0-0":["one","Only the character who jumps into the chamber gets the stamina boost."],
+ e9:["one","Only the character who eats it gets the stamina boost; the other can't come in."],
+ "m2-14":["one","Only the first character to eat Kyle's strawberry gets the stamina boost; the other gets nothing from a second one."],
+ e32:["one","Go alone; no guide has seen it run a second time for the other character."],
+ "sq2-4":["one","Go alone; no guide has seen it run a second time for the other character."],
+ e41:["one","One video says the ecologists don't come back for the other character."],
+ e7:["one","Only the character in the chair gets the Focus boost (one video)."],
+ e44:["one","Only the character who drives Todd to hospital gets the small Focus boost (not tested for both)."],
+ "m1-7":["J","Jason only, and only in Chapter 1."],
+ e104:["both","Both together: a relationship boost, not a stat."]
 };
