@@ -101,3 +101,10 @@ Emma wants 100% map accuracy. These 90 items have no real pin yet (`docs/PIN-GUE
 - mt10 Tattoo magazine: Humanatee & Seductive Mermaid: town (Catalan Key)
 
 Many are repeated random events with several map points (Beefslap, Bud, Zeke Pimple, drunk man, couch trap, van in the mud, sobriety test). For those, note the nearest town or landmark of each point so the right one can be picked from the card text.
+
+## Also: exact safe and money figures (Emma 12 Dec: "exact figures as often as we can")
+Cloud check: VGC's safe-codes page and the GTA6SafeCode dataset (safes.json) give codes and places but NO dollar amounts. Please read on the PC and save what each safe or money spot actually paid (exact $ where stated):
+- meowdb.com/gta6/safe-codes and /safe-codes/banks (Emma has MeowDB permission for her own use; read it in the browser).
+- gta6safecode.com safe pages (each may list the contents).
+- gtaboss / gta6bible pages for hideouts, fishing shacks, jewellers, banks, vaults, Illegal Operations stashes, Randy's cars and the warehouse stash.
+Write one line each: name, exact amount or "random $a–$b", source.
