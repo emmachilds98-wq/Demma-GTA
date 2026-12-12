@@ -202,7 +202,7 @@ const TIPS = [
  ["Driving",[
   ["Pedals and handbrake","R2 / RT accelerates, L2 / LT brakes and reverses, Cross / A is the handbrake.",{k:"R2 / RT go \u00b7 L2 / LT brake \u00b7 Cross / A handbrake"}],
   ["Lights and ducking","Tap Circle / B for the headlights; tap again to cycle the options (one guide). Hold it to duck down: police are less likely to see you, and you take fewer bullets.",{k:"Tap Circle / B lights \u00b7 hold to duck",h:1}],
-  ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren."],
+  ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren, or hold L3 / LS and push up to cycle the siren tones.",{u:"Tones from one guide (Rockstar Intel)."}],
   ["Indicators","Tap D-pad Left or D-pad Right. They switch off by themselves.",{n:1,h:1}],
   ["Brake, turn, then gas","Brake before the bend, turn in, then ease onto the gas. Braking or flooring it while turning is what sends most cars off the road. With the Adaptive Speed Limiter on you feel the limit through the trigger.",{u:"One guide (Maxim)."}],
   ["Change guns inside your car","In a car you own that you have equipped, you can swap weapons from the wheel while sitting in it.",{h:1,u:"One guide (Insider Gaming)."}],
@@ -237,6 +237,7 @@ const TIPS = [
   ["Boat trailers","Reverse straight into a trailer and it hitches by itself. Back it down a slipway until the trailer is under water, then press Circle / B to float the boat or jet ski off. Jason's jet ski trailer waits at his Key Lento house.",{k:"",n:1,u:"The release button and the jet ski trailer are from one guide."}],
   ["Towing","Unhitch with D-pad Right or the car menu. Sports and super cars can't tow; other cars can be given a hitch at a mod shop. You can't take a trailer into a Pay 'n' Spray. A tow truck's arm hooks a car when you reverse into it.",{u:"One guide so far."}],
   ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels."],
+  ["Parachute cost and backup chute",["Buy a parachute at Ammu-Nation for $250 (one guide).","Boarding any plane or helicopter also gives you a backup chute if you bail out, so you can BASE jump on foot afterwards (one guide)."],{u:"Rockstar Intel, one guide."}],
   ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing.","Steer with the left stick; L2 / LT and R2 / RT brake the left and right side; Triangle / Y lets go of it."],{k:"Hold L1 / LB, then R1 / RB",h:1}]]],
  /* Fishing (7 Dec 2026, mechanics lane): KeenGamer fishing guide and The Droid Guy (citing Shacknews and GTA Base). */
  /* Flying, stealth and Focus (8 Dec 2026, mechanics lane): Output Lag flying guide, GTABase combat and stealth guide, GTA BOOM Focus and stealth guide. One source unless noted. */
@@ -361,6 +362,12 @@ const TIPS = [
   ["One clean shot","A single shot to the head or heart gives a pristine carcass, which pays most. Every extra shot lowers the price. Aim with Focus to slow time and see the vital spots in red."],
   ["Right gun, right animal","W-22 for small game (rabbits, turkeys, skunks, snakes), the Mediator for foxes, coyotes and bobcats, the SM-69 for deer, boar, bears and alligators.",{u:"One guide gives this split."}],
   ["Getting paid","Put the carcass in your boot (a pickup bed holds more) and drive it to Killtelligence Provisions, Bret's place in Mount Kalaga National Park. Anything bigger than a deer: send Bret the location and he collects it."]]],
+ ["World physics and small details",[
+  ["Boats take on water","Holes below a boat's waterline sink it, even a big one, just more slowly.",{u:"One guide (Everything Edinburgh)."}],
+  ["Loads spill","Shooting through a truck's cargo straps makes the load spill out in a rollover.",{u:"One guide (Everything Edinburgh)."}],
+  ["Trains and scrap cars","Trains can be stopped, derailed or robbed. Abandoned scrap cars with four wheels and an engine block can be towed to a garage and restored. You can tow a car that is towing a car.",{u:"One guide (Everything Edinburgh)."}],
+  ["Lucia's seat","Seats and steering wheels adjust on their own for Lucia, who is shorter than Jason.",{u:"One guide."}],
+  ["Prologue failure ending","Failing the section where Lucia returns to the cafe gives a different ending: she goes in an ambulance instead of a police car (Chapter 1 spoiler, one guide).",{ch:1,u:"One guide."}]]],
  ["Pushing and flipping",[
   ["Push a car (no fuel, stuck)","Stand at the front or back and keep walking into it until you start pushing.",{n:1}],
   ["Shove hard","While braced against it, hold Square / X."],
@@ -420,6 +427,8 @@ const TIPS = [
  ["Little extras",[
   ["Swap drink hands","D-pad Left while carrying a drink.",{h:1}],
   ["Flick a cigarette","Hold R2 / RT while smoking. It can light spilled petrol.",{h:1}],
+  ["Slide over a bonnet","Sprint at a car with L3 / LS and tap Cross / A at the bonnet to slide across it.",{h:1,u:"One guide (Rockstar Intel)."}],
+  ["Smoke at the wheel","Inside a car, hold L1 / LB and pick cigarettes from the item wheel.",{h:1,u:"One guide (Rockstar Intel)."}],
   ["Cap backwards, hat off","Hold L1 / LB, go to Items, highlight the cap and use Wear Style. Hats and sunglasses come off there too.",{n:1,h:1}],
   ["Radio on foot","Buy headphones at an electronics shop and wear them from the item wheel. Then hold D-pad Left for stations, or double-tap it to switch on and off.",{n:1,h:1}],
   ["Feed a dog or cat","Buy pet food first. Hold L2 / LT on the animal and praise it until Feed appears.",{n:1,h:1}],
