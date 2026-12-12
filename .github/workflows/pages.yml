@@ -58,6 +58,12 @@ jobs:
     needs: checks
     if: ${{ always() && (needs.checks.result == 'success' || (needs.checks.result == 'skipped' && inputs.skip_checks)) }}
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      SITE_KEY: ${{ secrets.SITE_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PICS_TOKEN: ${{ secrets.PICS_TOKEN }}
+      PICS_KEY: ${{ secrets.PICS_KEY }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -67,15 +73,67 @@ jobs:
       # REVIEW-2 #11 (Emma, 6 Dec 2026: yes): only the app goes live. Notes, tools and the repo's own files stay in the repo.
       # Keep this list in step with NOT_SERVED in tools/check_live.py.
       - name: Gather the app files only
+        id: gather
         run: |
           mkdir _site
           tar --exclude=./.git --exclude=./.github --exclude=./.claude --exclude=./docs --exclude=./tools \
-            --exclude=./.gitignore --exclude=./CLAUDE.md --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
+            --exclude=./functions --exclude=./.gitignore --exclude=./CLAUDE.md --exclude=./README.md --exclude=./_site -cf - . | tar -xf - -C _site
           test -f _site/index.html && test -f _site/sw.js && test -d _site/data
           ! test -e _site/docs && ! test -e _site/tools
-          du -sh _site
+          # stamp this version: the app compares build.js (its own copy) with version.json (always fetched fresh) and reloads when they differ
+          # pictures as plain files, packs left out (tools/split_full.py; 10 Dec 2026, the site was near the 1 GB limit); OPF tells the app
+          python3 tools/split_full.py _site
+          # JPEG pictures, map tiles and place photos re-saved as WebP in _site only (tools/shrink_site.py; the app reads .webp when OPF is set)
+          python3 -m pip install --quiet pillow
+          python3 tools/shrink_site.py _site
+          printf '/* written by the deploy */\nwindow.BUILD = "%s";\nwindow.OPF = 1;\n' "$GITHUB_SHA" > _site/build.js
+          printf '{"v":"%s"}\n' "$GITHUB_SHA" > _site/version.json
+          du -sh _site; find _site -type f | wc -l
+          # stay well under GitHub Pages' 1 GB site limit
+          test "$(du -sm _site | cut -f1)" -lt 950 || { echo "::error::site over 950 MB: move pictures to a second site"; exit 1; }
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # 13,700 files take Pages longer than the 10-minute default (10 Dec 2026)
+          timeout: 1800000
+      # 11 Dec 2026 (Emma): the private copy on Cloudflare Pages, opened only by the share link
+      # (functions/_middleware.js + tools/cloudflare.py). Skipped until both secrets exist; `setup` stores the key on
+      # the project before the upload, and `verify` proves the deploy, the locked page and the share link.
+      - name: Private site (Cloudflare Pages, share-link gate)
+        # runs even if the GitHub Pages upload above failed (it does now and then), as long as the site was gathered
+        if: ${{ !cancelled() && steps.gather.outcome == 'success' && env.CLOUDFLARE_API_TOKEN != '' && env.SITE_KEY != '' }}
+        run: |
+          python3 tools/cloudflare.py setup
+          export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(python3 tools/cloudflare.py account)}"
+          echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
+          # private-only pictures (Emma 11 Dec 2026): pulled from the PRIVATE repo Demma-GTA-pics into a separate copy (_cf),
+          # so they never reach GitHub Pages or this public repo. Without the PICS_KEY or PICS_TOKEN secret the private site is the public one.
+          cp -al _site _cf
+          # PICS_KEY = read-only deploy key on Demma-GTA-pics (preferred); PICS_TOKEN = a read-only token, as a fallback
+          if [ -n "$PICS_KEY" ]; then
+            install -m 600 /dev/null ~/pics_key && printf '%s\n' "$PICS_KEY" > ~/pics_key
+            GIT_SSH_COMMAND="ssh -i ~/pics_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git clone --quiet --depth 1 git@github.com:emmachilds98-wq/Demma-GTA-pics.git _pics
+            rm -f ~/pics_key
+          elif [ -n "$PICS_TOKEN" ]; then
+            git clone --quiet --depth 1 "https://x-access-token:${PICS_TOKEN}@github.com/emmachilds98-wq/Demma-GTA-pics.git" _pics
+          fi
+          if [ -d _pics ]; then
+            test -f _pics/site/data/extra.js
+            rm -f _cf/data/extra.js
+            cp -r _pics/site/. _cf/
+            echo "private pictures: $(ls _pics/site/op/f | wc -l)"
+          fi
+          # zoom-7 map tiles (private only; tools/tiles_z7.py, workflow tiles-z7.yml, release map-z7). Missing = the app stops at zoom 6.
+          for s in mt pt; do curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/download/map-z7/${s}7.tar" | tar -xf - -C _cf && echo "${s}/7: $(ls _cf/${s}/7 | wc -l) tiles" || echo "no ${s}7 tiles yet"; done
+          # flat zoom-7 tiles (open sea, blank edges, under 12 KB) add nothing over zoom 6: drop them to save Cloudflare's file budget.
+          # 404.html stops Cloudflare answering a missing tile with the whole app page (its single-page fallback).
+          find _cf/mt/7 _cf/pt/7 -name '*.webp' -size -12k -delete 2>/dev/null || true; [ -f _cf/404.html ] || printf 'Not found' > _cf/404.html
+          # Cloudflare Pages takes at most 20,000 files per deployment
+          n="$(find _cf -type f | wc -l)"; echo "private site files: $n"; test "$n" -lt 19500 || { echo "::error::private site near Cloudflare's 20,000-file limit"; exit 1; }
+          npx --yes wrangler@4 pages deploy _cf --project-name=demma-gta --branch=main \
+            --commit-hash="$GITHUB_SHA" --commit-message="${GITHUB_SHA::12}" --commit-dirty=true
+          python3 tools/cloudflare.py verify "$GITHUB_SHA"

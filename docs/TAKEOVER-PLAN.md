@@ -1,6 +1,6 @@
 # Takeover plan (for the next Claude instance)
 
-Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLAUDE.md`, then `docs/HANDOFF.md` (the handover; history in `docs/HISTORY.md`) and `docs/VIDEO-STILLS.md` (the method).
+Written 3 Dec 2026, at the end of the stills session. Read this first, then `CLAUDE.md`, then `docs/HANDOFF.md` (the handover; history in `docs/archive/HISTORY.md`) and `docs/VIDEO-STILLS.md` (the method).
 
 ## 1. Where things stand
 - **The app**: `index.html` in this repo, deployed to https://emmachilds98-wq.github.io/Demma-GTA/ by `.github/workflows/pages.yml` on every push to `main`. That's the only copy kept up to date. The old Claude artifact copy is frozen (Emma's decision, 3 Dec 2026). Don't sync it.

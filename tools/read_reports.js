@@ -15,7 +15,7 @@ const o = JSON.parse(decodeURIComponent(escape(Buffer.from(m[1], "base64").toStr
 const tags = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/<script src="data\/([\w-]+)\.js"><\/script>/g)].map(x => x[1]);
 const ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
 for (const f of tags) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8")).runInContext(ctx); } catch (e) { console.error(`data/${f}.js: ${e.message}`); } }
-const D = new vm.Script(`({M:typeof M!=="undefined"?M:{}, SIDE:typeof SIDE!=="undefined"?SIDE:{}, COL:typeof COL!=="undefined"?COL:[], SECRETS:typeof SECRETS!=="undefined"?SECRETS:[], ENC:typeof ENC!=="undefined"?ENC:[], ACT:typeof ACT!=="undefined"?ACT:[], WDB:typeof WDB!=="undefined"?WDB:[], VDB:typeof VDB!=="undefined"?VDB:[], WUNQ:typeof WUNQ!=="undefined"?WUNQ:[], SHOPS:typeof SHOPS!=="undefined"?SHOPS:[], STY:typeof STY!=="undefined"?STY:[], MODS:typeof MODS!=="undefined"?MODS:[], PNS:typeof PNS!=="undefined"?PNS:[], GMAN:typeof GMAN!=="undefined"?GMAN:{}, GRAND:typeof GRAND!=="undefined"?[...GRAND]:[]})`).runInContext(ctx);
+const D = new vm.Script(`({M:typeof M!=="undefined"?M:{}, SIDE:typeof SIDE!=="undefined"?SIDE:{}, COL:typeof COL!=="undefined"?COL:[], SECRETS:typeof SECRETS!=="undefined"?SECRETS:[], ENC:typeof ENC!=="undefined"?ENC:[], ACT:typeof ACT!=="undefined"?ACT:[], WDB:typeof WDB!=="undefined"?WDB:[], VDB:typeof VDB!=="undefined"?VDB:[], WUNQ:typeof WUNQ!=="undefined"?WUNQ:[], SHOPS:typeof SHOPS!=="undefined"?SHOPS:[], STY:typeof STY!=="undefined"?STY:[], MODS:typeof MODS!=="undefined"?MODS:[], PNS:typeof PNS!=="undefined"?PNS:[], LAYERS:typeof LAYERS!=="undefined"?LAYERS:{}, GMAN:typeof GMAN!=="undefined"?GMAN:{}, GRAND:typeof GRAND!=="undefined"?[...GRAND]:[]})`).runInContext(ctx);
 
 const info = {};
 Object.keys(D.M).forEach(k => (D.M[k] || []).forEach((x, i) => { info["m" + k + "-" + i] = { arr: "M", n: x.n || x[0], ch: +k, file: "missions.js" }; }));
@@ -34,7 +34,8 @@ const R = Object.entries(o.r || {}).sort((a, b) => (a[1].ok - b[1].ok) || (a[1].
 const day = t => new Date(t).toISOString().slice(0, 10);
 console.log(`${R.length} report${R.length === 1 ? "" : "s"} from Chapter ${o.ch}, sent ${day(o.at)}: ${R.filter(r => !r[1].ok).length} not right, ${R.filter(r => r[1].ok).length} right.\n`);
 for (const [id, r] of R) {
-  const i = info[id] || { n: "(id not in the data: own pin, place or layer spot?)" };
+  const lm = /^ly:([^:]+):(-?[\d.]+),(-?[\d.]+)$/.exec(id), lp = lm && D.LAYERS && D.LAYERS[lm[1]] && D.LAYERS[lm[1]].pts.find(p => p[0] === +lm[2] && p[1] === +lm[3]);
+  const i = lp ? { n: `${D.LAYERS[lm[1]].name}: ${lp[3]}`, where: lp[4], arr: "LAYERS." + lm[1], file: "map.js" } : info[id] || { n: "(id not in the data: own pin, place or layer spot?)" };
   console.log(`${r.ok ? "RIGHT    " : "NOT RIGHT"} ${id}  ${i.n}${i.ch ? "  (Ch " + i.ch + ")" : ""}  [${i.arr || "?"} in data/${i.file || "?"}, ${pin(id)}]  ${day(r.at)}, she was in Ch ${r.ch}`);
   if (r.n) console.log(`          her note: ${r.n}`);
   if (i.where) console.log(`          our text: ${String(i.where).replace(/<[^>]+>/g, "").slice(0, 220)}`);

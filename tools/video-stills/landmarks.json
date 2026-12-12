@@ -1,0 +1,122 @@
+{
+ "yt-uzmdMLyvjhE-0096": {
+  "item": "r55",
+  "landmark": "The Cheeky Mutineer (business name on the loading frame)",
+  "minimap": "",
+  "placeable": true
+ },
+ "yt-uzmdMLyvjhE-0126": {
+  "item": "r55",
+  "landmark": "The Cheeky Mutineer sign",
+  "minimap": "",
+  "placeable": true
+ },
+ "yt-5m4k2XeQ3AI-0222": {
+  "item": "r8",
+  "landmark": "Player marker on the north edge of Capri, South Kelly County",
+  "minimap": "Capri, Tortoise Lake, South Kelly County",
+  "placeable": false
+ },
+ "yt-x4-fcfWyNm8-0196": {
+  "item": "c14",
+  "landmark": "Crab Fest banner on the bar porch",
+  "minimap": "",
+  "placeable": true
+ },
+ "yt-FXhhoOqhiD0-0156": {
+  "item": "c19",
+  "landmark": "",
+  "minimap": "Sutton Island",
+  "placeable": false
+ },
+ "yt-FXhhoOqhiD0-0196": {
+  "item": "c19",
+  "landmark": "",
+  "minimap": "Harvey Cir",
+  "placeable": false
+ },
+ "yt-FXhhoOqhiD0-0226": {
+  "item": "c19",
+  "landmark": "",
+  "minimap": "Waning Sands, Lake Leonida",
+  "placeable": false
+ },
+ "yt-Oz66vwL_47g-0042": {
+  "item": "c20",
+  "landmark": "",
+  "minimap": "Grassrivers, North Mariana County",
+  "placeable": false
+ },
+ "yt-Oz66vwL_47g-0054": {
+  "item": "c21",
+  "landmark": "",
+  "minimap": "US-10",
+  "placeable": false
+ },
+ "yt-V1iRYcmGm2c-0016": {
+  "item": "g37",
+  "landmark": "",
+  "minimap": "Key Lento",
+  "placeable": false
+ },
+ "yt-V1iRYcmGm2c-0026": {
+  "item": "g37",
+  "landmark": "Nifty Threads Islandwear icon beside the marker",
+  "minimap": "Key Lento",
+  "placeable": true
+ },
+ "yt-Lpd-x_4zDHg-0014": {
+  "item": "g46",
+  "landmark": "",
+  "minimap": "Okchiloha Bay, Feathertone Islands, Bonanza (East Lummox County)",
+  "placeable": false
+ },
+ "yt-Lpd-x_4zDHg-0026": {
+  "item": "g46",
+  "landmark": "",
+  "minimap": "Saint Attaway Islands, Hyde Island, Partridge Bay, Honeau River",
+  "placeable": false
+ },
+ "yt-BFXRyC2cvyI-0010": {
+  "item": "g47",
+  "landmark": "",
+  "minimap": "Emerald Springs, South Kelly County",
+  "placeable": false
+ },
+ "yt-wIvL-U_IINQ-0006": {
+  "item": "g48",
+  "landmark": "",
+  "minimap": "Emerald Springs",
+  "placeable": false
+ },
+ "yt-wIvL-U_IINQ-0012": {
+  "item": "g48",
+  "landmark": "",
+  "minimap": "Emerald Springs",
+  "placeable": false
+ },
+ "yt-qFUo77Zip50-0006": {
+  "item": "g49",
+  "landmark": "",
+  "minimap": "Kalaga Reservoir",
+  "placeable": false
+ },
+ "yt-4731ufPoFs4-0006": {
+  "item": "g50",
+  "landmark": "",
+  "minimap": "Kalaga Reservoir",
+  "placeable": false
+ },
+ "yt-sm3x2KG82OQ-0126": {
+  "item": "v49",
+  "landmark": "Marker at the north-east tip of Key Lento",
+  "minimap": "Key Lento, Gambit Bay, Shoeless Keys",
+  "placeable": false
+ },
+ "yt-6eqWu2stsFg-0066": {
+  "item": "r72",
+  "landmark": "",
+  "minimap": "Leonida Bay (area name above the minimap; frame not published)",
+  "placeable": false
+ }
+}

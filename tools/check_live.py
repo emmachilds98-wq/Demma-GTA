@@ -26,7 +26,7 @@ Elsewhere:
 Exit codes: 0 live and matching; 2 not pushed; 3 no deploy run;
             4 deploy failed; 5 live site doesn't match.
 """
-import argparse
+import re, argparse
 import json
 import subprocess
 import sys
@@ -36,7 +36,8 @@ import urllib.request
 SITE = "https://emmachilds98-wq.github.io/Demma-GTA/"
 WORKFLOW = "pages.yml"
 # Repo paths that are not part of the app itself; changes there aren't checked live.
-NOT_SERVED = (".github/", ".claude/", "docs/", "tools/", ".gitignore", "CLAUDE.md", "README.md")
+STAMPED = ("build.js",)  # rewritten by the deploy with the commit id; version.json is checked instead
+NOT_SERVED = (".github/", ".claude/", "docs/", "tools/", "functions/", ".gitignore", "CLAUDE.md", "README.md")
 
 
 def run(*cmd, check=True, raw=False):
@@ -158,7 +159,7 @@ def main():
     if run("git", "rev-parse", "--verify", "--quiet", base, check=False) == "":
         base = run("git", "rev-list", "--max-parents=0", "HEAD").splitlines()[0]
     changed = run("git", "diff", "--name-only", "--diff-filter=AM", base, "HEAD").splitlines()
-    paths = ["index.html"] + [f for f in changed if f != "index.html" and not f.startswith(NOT_SERVED)]
+    paths = ["index.html"] + [f for f in changed if f != "index.html" and f not in STAMPED and not f.startswith(NOT_SERVED) and not re.fullmatch(r"op/[^/]+\.json", f)]  # packs become op/f/ files at deploy (split_full.py)
     want = {f: run("git", "show", f"HEAD:{f}", raw=True) for f in paths}
     deadline = time.time() + a.live_timeout
     while True:
@@ -169,6 +170,11 @@ def main():
                     bad.append(f)
             except Exception as e:  # noqa: BLE001
                 bad.append(f"{f} ({e})")
+        try:
+            if json.loads(fetch("version.json")).get("v") != head:
+                bad.append("version.json (not this commit)")
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"version.json ({e})")
         if not bad or time.time() > deadline:
             break
         time.sleep(20)

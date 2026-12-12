@@ -6,6 +6,133 @@ Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), G
 
 **5 Dec, second-map batch**: 39 rings went solid because the GTA VI Field Guide map (spots from GTABase) agrees with Open GTA 6 Map or a gtadb landmark within 50 m (rows removed below; sources in `pins-sources.json`, how `twosrc`). Now 284 solid, 42 rings, 42 shaded areas. Every ring left below was also checked against the Field Guide map that day: none has a matching point spot within 50 m (closest misses: `v10` murals lock-up 58 m, `v13` only a gang hideout nearby, `e1`/`e82`/`v8`/`v49` only an area-level `rough` pin there). Earlier summary: 238 solid, 81 rings, 42 shaded areas. Of the rings: 61 one-source spots, 10 sources-disagree (logged in CONFLICTS), 10 that can't be a point.
 
+## 10 Dec 2026, audit of the MapMaster promotions (lane 2): kept, MapMaster is an independent survey
+Checked because the 7 Dec sweep (SWEEP-SEEN batch 11) called MapMaster a copy of Open GTA 6 Map. What was promoted with MapMaster as the second map (waves 6d to 6m): 1,325 layer spots (`yl` 324, `mt` 206, `cd` 129, `sp` 121, `ub` 124, `sv` 116, `sj` 71, `fs` 71, `rl` 48, `bh` 43, `sf` 37, `ud` 13, `ar` 11, `wn` 8, `pl` 3) and 26 item pins (the MapMaster rows in `pins-sources.json`). Tests, on MapMaster's Yellow Loot Boxes (451 pins) and Random Event (442) guides against Open GTA 6 Map:
+- **Positions are not a numeric copy.** After refitting each county frame on the matched pairs themselves, the leave-one-out error stays 4 to 9 m (median); a local fit on the 8 nearest pairs still leaves 4 to 5 m of random scatter. Copied coordinates pushed through any map transform would collapse to about 0 m under a local fit; these don't. Only 1 to 5% of pairs sit within 1 m.
+- **Own survey material:** every MapMaster spot has its own screenshot and its own description (no shared wording with Open GTA 6 Map's text), and 36 of 449 loot boxes have no Open GTA 6 Map box within 60 m.
+- **What is shared is naming:** 230 of MapMaster's 408 event names match Open GTA 6 Map's exactly (community names); 178 don't. That is the basis of the 7 Dec "copy" note, and names alone don't make positions a copy.
+Verdict: MapMaster counts as an independent second map for positions (Vice-Dale excepted: no frame fitted on independent pairs). No spot reverted. The "0 to 3 m skipped as copies" rule was over-cautious (frame error alone is 4 m or more) but harmless. Ambiguity check: 25 promoted unnamed spots (`yl` 16, `sf` 3, `sp` 2, `ar` 2, `mt` 1, `ud` 1) have another spot of the same layer within 15 m; the pair is close enough that the find is there either way. Scripts and figures were kept in `/tmp` only.
+
+## 10 Dec 2026, wave 6m (map lane): MapMaster curiosities and underwater finds; card clashes explained
+Curiosity guide (44 pins) against `wn`, Underwater Discovery (30) against `ud`: mutual nearest pairs 4 to 40 m apart made the matching spots exact (counts in the commit). Looked at the 179 card name clashes from 6k: 161 are over 1 km apart, so they are the same card name printed at different places (not disagreements); only 8 sit 40 to 100 m apart (Angel 42 m, Great Uncle Sam 44 m, Captain Kreuks 45 m, Reggie Pierce 51 m and similar) and are left dashed under the 40 m rule. ATM guide against the towable ATM layer: only 14 near pairs, and MapMaster lists every ATM, so no promotion. Mission Item guide has too few matches for the weapon and clothing pickup layers.
+
+## 10 Dec 2026, wave 6l (map lane): MapMaster safes and more vehicles
+Safe guide (129 pins) against `fs`: 71 safes exact (mutual nearest, 4 to 40 m, not Vice-Dale). Car, Bike, Watercraft, Aircraft and Service Vehicle guides (75 new pins) against `sv` by name: only 4 more vehicle spots (the standout list was already covered). Counts of exact layer spots are now 1,844 of 6,453 (was 303 on 8 Dec).
+
+## 10 Dec 2026, wave 6k (map lane): MapMaster collectible cards
+17 MapMaster card-set guides (261 pins) against our `cd` layer (601). Matched by card name first (a MapMaster name contained in our label), nearest spot of that name, 4 to 40 m apart, 0 to 3 m skipped as copies, not Vice-Dale: 129 `cd` spots now exact (`twosrc`). 179 name matches sit more than 40 m apart (a name shared by several cards, or the two maps disagree); they stay dashed and need a look. Cards not matched by name stay dashed too: MapMaster has about 260 of our 601.
+
+## 10 Dec 2026, wave 6j (map lane): MapMaster hoops and arcades
+Same rule as 6h and 6i: `bh` basketball hoops and `ar` arcade machines made exact by mutual nearest MapMaster pins 4 to 40 m apart (see the apply counts in the commit). Skipped on purpose: fishing hotspots (our spots are zones by design), sculptures and meditation spots (mostly exact already). Still to test: Bar, Safehouse, Souvenir & Swimwear, Mission Item, Pawn Shop, Gas Station, Cafes, Clothing Store, Mod Shop, Pay 'n' Spray.
+
+## 10 Dec 2026, wave 6i (map lane): MapMaster batch (SCOOP, meteorites, under the bridge, stunt jumps, street food, tattoo magazines)
+Guides listed on MapMaster's home page. Same rule as 6h (mutual nearest pair 4 to 40 m, 0 to 3 m skipped as copies, not Vice-Dale): 121 `sp` SCOOP containers, 206 `mt` meteorites, 124 `ub` under-the-bridge flights, 71 `sj` stunt jumps and 37 `sf` street food spots now exact (`twosrc`). MapMaster's Magazine Tattoo guide (18 pins) made `mt12` (13 m) and `mt13` (8 m) exact. **Clashes, left dashed:** `mt4` Home Street Home (71 m), `mt16` Graffiti Point (909 m, probably a different place). The meteorite distances are spread evenly out to 40 m, so those spots are exact to the nearest rock, not to the metre. Other guides not yet tested: Arcade Machine, Basketball Hoop, Bar, Safehouse, Souvenir & Swimwear, Sculpture, Fishing Hotspot, Mission Item, Pawn Shop, Gas Station.
+
+## 10 Dec 2026, wave 6h (map lane): MapMaster yellow loot boxes
+MapMaster's Yellow Loot Boxes guide (451 pins) against our `yl` layer (885). Independence test: of our boxes with a MapMaster pin within 40 m, only 45 sit 0 to 3 m away (copies) and the rest peak at 5 to 10 m, which is the calibration error, so it is a separate survey. Rule: mutual nearest pair, 4 to 40 m apart, not Vice-Dale (that frame is fitted on vehicles). 324 `yl` spots now exact (`twosrc`). Loose Cash guide (233 pins) is too sparse against our layers (median nearest 560 m), so no promotion. Next: other MapMaster guides with many pins (Bar, Safehouse, Arcade, Souvenir) only after the same distance test.
+
+## 9 Dec 2026, wave 6g (map lane): MapMaster style magazines and pool tables
+MapMaster has per-style guides for Jason's and Lucia's magazines (13 and 15 pins). Vice-Dale frame checked on them (the already-exact Vice magazine pins agree 4 to 19 m, so the fit is sound). Now exact (`twosrc`): `mj10` (5 m), `mj13` (17 m), `ml7` (4 m); three `pl` pool spots (Sands Of Time 6 m, Dalton Island 20 m, Watson Bay 19 m, same venue name). Still dashed: `mj3` (204 m clash), `ml11` (57 m), `ml13` (149 m), `ml12` (108 m, already exact, worth a look), `mj5`, `mj7`, `ml5`, `ml14`, `mt4` (no same-name MapMaster pin). Not used: Legendary Weapon (the calibration set, so circular), ATM (MapMaster lists every ATM, not just towable ones, and the layer is a mirror of Open GTA 6 Map), Tattoo Studio not yet pulled.
+
+## 9 Dec 2026, wave 6f (map lane): MapMaster events by description, vehicles
+Matched the still-dashed `e`/`r` item pins against MapMaster events by meaning (names differ): 17 now exact (`twosrc`, MapMaster spot 4 to 40 m from our ring centre; `e9`, `e29`, `e41`, `e55`, `e105`, `e109`, `e111`, `e113`, `e114`, `r34`, `r37`, `r65`, `r88`, `r90`, `r100`, `r109`, `r115`). Left alone: copies at 0 to 3 m (`r8`, `r62`, `r77`, `e101`) and looser matches (`e88` Gary the Gator vs Sharleen and the Gator, `e60`, `e100` 66 m). MapMaster's Standout Vehicle guide (189 pins): 112 `sv` layer spots exact in the same way (20 within 3 m skipped as copies; Vice-Dale vehicles not used, that frame is fitted on them so it can't be a check), and item pins `v39`, `v40` exact. **Conflict:** `v8` Cuban Hermes: MapMaster's pin is 841 m from ours, so one of the two is a different car; left dashed. MapMaster's "Magazine" guide is books and comics, not the Jason/Lucia style magazines, so `mj`/`ml`/`mt` have no second map there. Vice-Dale frame: fitted on 21 same-name vehicles (`/tmp` only; max 17 m) but only 2 random events live there and neither matches ours.
+
+## 9 Dec 2026, wave 6e (map lane): MapMaster other county maps
+Calibrated the Lummox, Kelly and Leonard frames (14, 14 and 5 legendary-weapon name pairs, median error 3 to 7 m; the small scales of Kelly and Leonard are real, their frames are zoomed in). Then matched random-event names: 46 `rl`/`re` layer spots whose MapMaster pin lies 4 to 40 m away are now exact (`twosrc`); 8 within 0 to 3 m were treated as copies and left. Not promoted: duplicate-name spots (Old Lady Phone Sex, Scam Call Center) and Vice-Dale (no calibration).
+
+## 9 Dec 2026, wave 6d (map lane): MapMaster random-event pins
+Found MapMaster, an independent survey of random events (see docs/lanes/map.md). Mariana County frame calibrated; four same-named events 9 to 32 m from ours promoted `twosrc` (`r99`, `r80`, two `rl` mini-golf spots). Now 374 exact item pins, 109 dashed.
+
+## 9 Dec 2026, wave 6c (map lane): pins checked against card text and still captions
+Emma (9 Dec): "hand check pins other ways and make them definite spots where possible". Method: for every dashed item pin, searched the card text and the captions of its video stills for a gtadb place name (`GPL`) within 300 m. 16 pins had a name; only 2 say the event is AT the place (not "near" it): `r122` (store burglary, Vetiver Minimarket) and `e110` (Peewees reward, Belville). Both now sit on the landmark and are exact (`landmark`). Left: `r79`, `r55` (card says near a shop), `r109` (two same-name gas stations), generic names (restaurant, train station) and areas. GTABase's map was not used (its data is scrambled and the page hides its map object; reading it by eye can't hold 50 m). Now 372 exact pins, 111 dashed at Ch 2.
+
+## 8 Dec 2026, wave 6b (map lane): MapGenie as the second map, with a copy guard
+Emma (8 Dec 21:08): "go ahead". MapGenie's GTA 6 map (mapgenie.io, 4,162 points) was read in the built-in browser; positions only, nothing copied into the app, no bulk export (matching ran in the page against our own points). Calibrated on 23 WAiNK landmarks by name against Open GTA 6 Map (max error 2 m). **Independence test:** for EV chargers, towable ATMs, hoops, arcades, murals, labs, fishing spots, under the bridge, stunt jumps and magazines, MapGenie's spots sit 0 to 3 m from ours (median 1 m): it mirrors Open GTA 6 Map there, so those layers were NOT promoted. Flamingos, doubloons, Kenton's treasures, watches and the style/tattoo magazines, unique weapons and cars differ by a median 4 to 12 m (up to 40 m), so they are separate placements. Rule used: a same-item MapGenie spot 4 to 40 m away (item pins up to 50 m) makes it `twosrc`; 0 to 3 m is treated as a possible copy and left dashed. Result: **14 item pins** and **209 layer spots** (flamingos, doubloons, Kenton's treasures, watches). Left dashed: `mj3`, `ml11`, `ml13`, `mt4` (MapGenie 57 to 140 m away), `mj7` (MapGenie says Walrus Mustache, we say Hipster Mustache). Now 370 exact pins, 113 dashed at Ch 2. Random events and encounters have no MapGenie category.
+
+## 8 Dec 2026, wave 6 (map lane): layer spots made exact by gtadb landmark name
+Question from Emma: "are pins all verified now and getting exact locations whenever possible". Honest state before: 6,150 of 6,453 layer spots and 129 item pins were single-map rings. No other independent open map is reachable: the fan maps on GitHub (vicecompass, leonida-companion, VI-map and others) all load Open GTA 6 Map's catalogue or gtadb tiles, so they are not a second source. Method: every dashed layer spot whose own label names a gtadb landmark (`GPL`, 1,778 names) within 50 m (26 spots went exact, `landmark`; the same-name match was reviewed by hand and generic names such as Bridge, Bus Stop, Water Tower, cards beside a building and spots 43 m or more from a big tower were left out), plus two item pins whose card names the house itself (`e118` Mandy's House, `r116` Bert's House, rows in pins-sources.json). Layers: sp 2, rl 1, sj 12, sv 1, yl 5, ub 1, rc 1, sg 2, mb 1, ss 1, fs 1. Now 356 exact pins, 127 dashed at Ch 2 and 331 exact / 6,122 dashed layer spots. The rest need a second independent map: random events and encounters are areas by nature.
+
+## 7 Dec 2026, wave 5 batch 3 (map lane): new encounter and easter-egg leads
+127 spots Open GTA 6 Map added up to 0ff2177 (95 random events, 27 easter eggs, 5 side missions/strangers) appended to `rl` as dashed 60 m leads. Linked to their card (pts[6], card's chapter in pts[7] and the label): Dumpster Lawyer ×13 → `r44` (Ch 3; it had no pin, now has its spots), `r45` choke-out, `r20` old sailor, `r88` bear in a dumpster, `r128` drive-by, `r62` Kolts ambush, `r2` Caleb, `r123` Zeke and Pimple, `r94` sobriety test, `r96` nudist camp, `r12` bear attack, `r50` thieving dog, `r113` influencer photo, `e6` Jose Bermudez (Russo bunkers), `e1` UFO abduction ×2 (Ch 2). Sisters of the Sea labelled Ch 3 (story side job). Left unlinked for the content lane (no card, or the match is unsure): Taser mishap, autonomous Schafter, tyre-throwing teens, bus fire, goat and chicken walkers, hungover man ×2, bag thief, banana robbery, Gloriana's dog, mariachi vagrant, bears fighting, whales, "Hitman" Herbert, Terrible Tim, Friday the 13th machete, Platypus sister ship, mine entrance, scam call centre, Skunk Apeology flyer and the rest. Ride 'Em Chihuahua skipped (already `e92`, 39 m).
+
+## 7 Dec 2026, wave 5 batch 2 (map lane): layer spots made exact with the Field Guide map
+Emma (22:57): "all pins should be verified with exact spots wherever we can". The GTA VI Field Guide map (read in the built-in browser, 7 Dec 23:15 UTC) still has the same 696 dots as on 7 Dec 01:35, and every one-source ring was compared against them then, so this batch checked the **dashed layer spots** (about 5,900) instead. A spot went exact (radius 0) only when a non-rough Field Guide dot within 50 m is the same thing (`twosrc`) or the very place its label names (`landmark`, ACCURACY §4). Rejected: matches on a building that merely holds something else (cards next to a safe, items near a dive site), generic labels ("Safe: Downtown #4", "Pawn Stash", "Pawn City"), big areas (Mount Kalaga, Aqua Stadium, Sahara Arena), the open egg-nest conflict (`e64`), and weapons whose names differ (556 Shortcut / Clunker 556).
+
+| Layer | Spot | How | Field Guide dot | Apart |
+|---|---|---|---|---|
+| `lw` | Luxury watch | twosrc | Luxury watch: Crowex Octane ‘Orca’ | 5 m |
+| `wp` | Scraper VF5C | twosrc | Scrapper VF5C | 40 m |
+| `sp` | SCOOP container · Pawn & Gun | landmark | Pawn & Gun - Port Gellhorn | 6 m |
+| `hp` | Easter Egg: Beeping Bed (observatory) | landmark | Hoffman Observatory | 4 m |
+| `hp` | Jason's Rainy Day Funds | landmark | Jason's House | 10 m |
+| `hp` | Donnie's Stash | twosrc | Follow the hangar photo to Donnie’s secret stash | 7 m |
+| `hp` | Secret Bunker (tank) | twosrc | President’s bunkers: second bunker hatch | 4 m |
+| `hp` | Stash Bag (June Warehouse) | landmark | June Warehouse | 8 m |
+| `hp` | Cocaine (Vespucci Mansion table) | landmark | Vespucci Mansion | 13 m |
+| `hp` | Ecstasy (pawn shop garage) | landmark | Salton Pawn Shop | 19 m |
+| `hp` | Easter Egg: Giant Grab | twosrc | Karkinos, the giant crab | 14 m |
+| `sj` | Parachute (Badger R&D Tower) | landmark | Badger R&D tower | 19 m |
+| `wn` | QR Code (The Thirsty Wolf) | landmark | Thirsty Wolf biker clubhouse | 13 m |
+| `wn` | The Vault Poster | twosrc | Scan a nightclub poster to unlock a hidden station | 11 m |
+| `sv` | Pegassi Tempesta (Gold) | twosrc | Gold Rush Tempesta | 6 m |
+| `sv` | Pegassi Lustrous Toros | twosrc | Lustrous Toros | 6 m |
+| `sv` | Emperor Moses' Sultan | landmark | Moses (fence) | 15 m |
+| `mt` | Meteorite Fragments (Selkie Hole) | landmark | Selkie Hole | 28 m |
+| `yl` | Yellow Loot Box (Jack of Hearts roof) | landmark | Jack of Hearts | 7 m |
+| `yl` | Yellow Loot Box (gun store roof) | landmark | Pawn & Gun - Crosstown | 5 m |
+| `yl` | Yellow Loot Box (behind Brian's lockup) | landmark | Brian’s Lockup | 9 m |
+| `yl` | Yellow Loot Box (Payday Loans roof) | landmark | Payline Loans 247 | 24 m |
+| `yl` | Yellow Loot Box (roof, by Dexter's apartment) | landmark | Trinity Apartments (Dexter’s kill kit) | 6 m |
+| `yl` | Yellow Loot Box (Lombank roof) | landmark | Lombank - Bayside | 8 m |
+| `sg` | Hamlet Pawn | landmark | Hamlet Pawn | 7 m |
+| `sg` | Vice City Pawn | landmark | Vice City Pawn | 6 m |
+| `cp` | The Sniper of La Perle 4 | twosrc | The Sniper of La Perle 4 | 6 m |
+| `cp` | The Sniper of La Perle 3 | twosrc | The Sniper of La Perle flyer: Twa Ponya Tattoo | 4 m |
+| `cp` | The Sniper of La Perle 2 | twosrc | The Sniper of La Perle 2 | 5 m |
+| `cp` | The Sniper of La Perle 1 | twosrc | The Sniper of La Perle 1 | 5 m |
+| `cp` | The Vault Radio 1 | twosrc | The Vault Radio | 11 m |
+| `cp` | Arthur Morgan's Hat (yard sale) | twosrc | Find Arthur Morgan’s hat | 31 m |
+| `mb` | Mermaid Tattoo Book | landmark | Mermaid Display | 6 m |
+| `mb` | Magazine (behind Neptune Rises) | landmark | Neptune Rises | 14 m |
+| `ss` | Ch 2 · Hit Kingpin Bowling | landmark | Kingpin Bowling | 7 m |
+| `fs` | Locked Safe - Carter Mining Boathouse | landmark | Carter Mining Boathouse | 13 m |
+| `fs` | Warehouse Safe - Brooks Boatworks | twosrc | Brooks Boatworks warehouse office safe | 39 m |
+| `fs` | Locked Safe - Walker Farm | landmark | Walker Farm | 16 m |
+| `fs` | Office Safe - Hog Stars Garage | landmark | Hog Stars Garage | 3 m |
+| `fs` | Safe - Irons Building Supply | landmark | Irons Building Supply | 5 m |
+| `fs` | Safe - Biker Hideout | twosrc | Thirsty Wolf biker clubhouse safe | 19 m |
+| `fs` | Safe - June Warehouse | landmark | June Warehouse | 3 m |
+| `fs` | Locked Safe - Backroom Weed Front | landmark | Backroom Weed Front | 1 m |
+| `fs` | Safe - Sound4Sound Studio | landmark | Sound4Sound Studio | 12 m |
+| `fs` | Armory Safe - Vespucci Mansion | landmark | Vespucci Mansion | 5 m |
+| `fs` | Armory Safe 2 - Vespucci Mansion | landmark | Vespucci Mansion | 10 m |
+| `fs` | Safe - Leonida Carrier Warehouse | twosrc | Leonida Carrier Warehouse back-office safe | 6 m |
+| `fs` | Safe - Ocean Beach Lab | landmark | Ocean Beach Lab | 3 m |
+| `fs` | Safe - Saber Shipping Facility | twosrc | Saber Shipping Facility warehouse safe | 5 m |
+| `fs` | Office Safe - Chatfield Storage & Logistics | twosrc | Chatfield Storage & Logistics upstairs safe | 7 m |
+| `fs` | Safe - Slator Towing Inc | landmark | Slator Towing Inc | 7 m |
+| `fs` | Safe - Illegal Goods Store | landmark | Illegal Goods Store | 22 m |
+| `fs` | Locked Safe - Mill Station Radar Base | landmark | Mill Station Radar Base | 10 m |
+| `fs` | Safe - Manatee Motel | landmark | Manatee Motel | 7 m |
+| `fs` | Office Safe - Sunrise RV Park | landmark | Sunrise RV Park | 25 m |
+| `fs` | Safe - Exotic Animal Front | landmark | Exotic Animals Front | 7 m |
+| `fs` | Exotic Animals Front: Hidden Stash | landmark | Exotic Animals Front | 2 m |
+| `fs` | Safe - Fleeca Bank (Key Lento) | landmark | Fleeca - Key Lento | 18 m |
+| `fs` | Safe - Stormy | twosrc | Stormy back-room safe | 6 m |
+| `fs` | Safe (slum house) | twosrc | Slum House safe | 7 m |
+| `fs` | Safe - Abandoned Research Lab | twosrc | Crab research outpost safe | 18 m |
+| `fs` | Safe (Pawn & Gun - Port Gellhorn) | landmark | Pawn & Gun - Port Gellhorn | 2 m |
+| `fs` | Safe (Payline Loans) | landmark | Payline Loans 247 | 14 m |
+| `fs` | Safe (pawn shop back room) | landmark | La Perle Pawn Shop | 7 m |
+| `fs` | Safe (Quick Buck Loan) | landmark | Quick Buck - Hamlet | 10 m |
+
+## 7 Dec 2026, wave 5 (map lane): Open GTA 6 Map sync to 0ff2177
+Diffed `locations.json` b281536 (6 Dec 17:13 UTC, 8,073 points) → 0ff2177 (7 Dec 21:59 UTC, 8,555): 486 added, 4 removed, 1 moved, 2 renamed, 56 retyped. Unlike before, the map now **corrects** points from player reports (its e52838b, 1acac79), so each sync must check removals and moves too.
+- **Appended** (dashed, one map): 303 new spots in sets we already show: `yl` 85, `sv` 85, `hp` 37, `wp` 23, `cp` 20 (scuba gear, Arthur Morgan's hats, Big Bucks Cap, Final Chapter Helmet), `hu` 14, `sp` 13, `sj` 8 (parachuting), `mb` 6, `mt` 6, `lw` 2, `fs` 2, `cf` 1, `fi` 1. The cocaine-flamingo bonfire (easter egg) is not a flamingo and was left out.
+- **Moved hp → cf**: 55 cocaine flamingos the map had filed as hidden packages (same spots; inventory "moved").
+- **Fixed**: the Kelly County petrol-station-roof "Collectible Card" (`cd`) is a yellow loot box (`yl`); "Ed Comics Universe card: Great Uncle Sam" moved 1.5 km to the Albany Driveshaft Devanity workbench and renamed "Right Wing: America's Hero card: Great Uncle Sam (Blue)"; "Shrooms" at [-2703,7403] removed (gone from GTABase); `uv99` Pete's KZ-59 ring 150 → 40 m (the second spot was removed; the one left is our point). The removed "IAA's Friends of Freedom" landmark copy had no pin of ours.
+- **Not added here**: 95 new random events, 28 easter eggs and 5 side missions (encounter leads, next batch); services (bars, cafés, bus stops) still not wanted.
+
 ## 7 Dec 2026, wave 3 (map lane): per-point chapters and treasures
 **Per-point chapters** (`pts[7]`, agreed with the merge thread for the UX lane's Hide spoilers and labels): 357 layer spots in 11 layers now carry the chapter they first open in, set at the end of `data/map.js` (`LPCH`, keyed by layer and "x,y"). A spot without `pts[7]` uses its layer's `ch` (open world: Ch 1). Rules used:
 - Spots linked to an item (`pts[6]`: `uw` 14, `re` 86, `mu` 5, `ss` 26, `hp` 1, `rl` 2): the item's chapter. `uw` matters most: the layer is Ch 1 but holds Ch 2–5 weapons (Pete's KZ-59 Ch 4, Brian's 1922 Ch 5).
@@ -121,10 +248,8 @@ Every pin and layer point accounted for: **335 exact pins, 104 dashed pins, 42 s
 | `mt5` | Tattoo magazine: The Bridge to Enlightenment | Ch 2 | 80 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: The Bridge to Enlightenment" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
 | `e41` | Iguana target practice | Ch 2 | 200 m | One source | Sits on the Open GTA 6 Map spot "Iguana Target Practice" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
 | `e95` | We Came Together | Ch 2 | 60 m | One source | Placed from our guide text; Open GTA 6 Map has no spot of that name nearby (nearest point "Game Horde", 0 m). Rechecked 6 Dec. |
-| `e12` | Orchard barn garage | Ch 2 | 300 m | Checked, can't be exact | Pin is on the orchard itself: gtadb Red Apple Orchard and Open GTA 6 Map's Farmer Scrumpy's Apple Orchard agree within 1 m, but the item is one barn on the farm, so the 300 m ring stays until a still shows the barn. Rechecked 6 Dec. |
 | `mt9` | Tattoo magazine: Backyard Wrestler Belt & Luchadora | Ch 1 | 60 m | One source | Sits on the Open GTA 6 Map spot "Tattoo Magazine: Backyard Wrestling Belt & Luchadora" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
 | `e22` | Backyard wrestling | Ch 1 | 150 m | One source | Sits on the Open GTA 6 Map spot "Backyard Wrestling card: Chico Bonez" (7 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
-| `e43` | Mill Station Radar Base drug | Ch 1 | 200 m | One source | Sits on the Open GTA 6 Map spot "Criminals: Mill Station Radar Base" (3 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
 | `ml5` | Lucia's magazine: Black Ear Web Buzz Cut | Ch 1 | 300 m | Checked, can't be exact | Area pin (300 m): our text names a place, not a spot. Nearest Open GTA 6 Map point is "Palmetto Ave - B" 7 m away. Rechecked 6 Dec. |
 | `e88` | Gary the Gator | Ch 1 | 100 m | One source | Sits on the Open GTA 6 Map spot "Yard Sale (Gary the alligator)" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
 | `r55` | Alan's missing wife | Ch 1 | 120 m | One source | Sits on the Open GTA 6 Map spot "Missing Wife" (0 m). No gtadb landmark of that name within 50 m; the GTA VI Field Guide map (the usual second map) can't be read from the cloud. Rechecked 6 Dec. |
@@ -207,3 +332,9 @@ Every pin and layer point accounted for: **335 exact pins, 104 dashed pins, 42 s
 | `e115` | "I knew you would do this" note | Ch 1 | 40 m | One source | New 6 Dec: Open GTA 6 Map easter-egg-175, same name and description; no gtadb landmark of that name, no second map reachable from the cloud. |
 | `e116` | Influencer garage gyms | Ch 3 | 40 m | One source | New 6 Dec: Open GTA 6 Map easter-egg-177, same name and description; no gtadb landmark of that name, no second map reachable from the cloud. Second gym (Millport) is easter-egg-154, not pinned. |
 | `e117` | Caged puma | Ch 3 | 40 m | One source | New 6 Dec: Open GTA 6 Map easter-egg-180, same name and description; no gtadb landmark of that name, no second map reachable from the cloud. |
+
+## 8 Dec 2026 (data lane): today's new layer spots against the Field Guide dots (docs/fieldguide-dots.json, 580 non-rough)
+Checked the 66 spots added today (`sv`, `hp`, `rl`, `mb`, `ss`, `cp`, new `sr` and `pl`). Made exact in place (radius 0), by `landmark` (the Field Guide dot is the place the label or card text names): `rl` Wishing Well (Lovers Lookout, 21 m), `pl` Pool Jacob's Tavern (22 m), `pl` Pool Delights (8 m), `pl` Pool Pegassi Residences (28 m), `ss` Missing Persons poster (Starlet Motel landmark, 17 m). Not promoted (a dot of a different thing nearby): Grotti Itali RSX and Bison 900 (31/37 m, safe and mission dots), Camp with Dead Bodies (5 m from Belpoint Lighthouse), Ride 'Em Chihuahua (39 m, Arthur Morgan chihuahua egg: possibly the same, left dashed because the spot is "approximate"), Cashier Asks to Hold Your Gun (16 m from a Pay 'n' Spray dot), Scuba Gear (46 m, Kenton), the other pool tables. No spot moved. The 131 dashed rings and the earlier layers were compared against the same 696 dots on 7 Dec, so they are unchanged.
+
+## 8 Dec 2026 (data lane): dashed pins against the saved Field Guide dots
+Compared every dashed pin and layer spot with `docs/fieldguide-dots.json` (580 non-rough dots, 50 m, name overlap). Now exact: rings `e43` (Mill Station Radar Base drug: Open GTA 6 Map 3 m and Field Guide 2 m agree) and `e12` (Orchard barn garage: the Field Guide's "garage keypad" dot is the barn garage, 8 m from the old ring centre; moved to the keypad spot, rows removed above, `pins-sources.json`). Layer spots exact in place: `sc` Red Apple orchard garage, Biker Hideout safe, IAA black site hatch and Sundown hangar safe (same safe on both maps, 0 m, `twosrc`); `kt` Urca de Santa Sierra, Urca de Cinco Torres and Nuestra Señora Lujuriosa treasures (wreck dots 5–9 m, `landmark`); `cf` lighthouse flamingo (10 m from the Belpoint Lighthouse dot); `wp` Girardi ES9 in the Key Lento Pay 'n' Spray office (3 m from that dot). Looked at and left dashed: stadium, garage and area dots whose name only shares a place with a bigger spot (Aqua Stadium stashes, Atlantic Court garage, Decor District flamingo, Mount Kalaga), `e100` radome (area text), `g53`, `v49`, `r17`, `e68`.

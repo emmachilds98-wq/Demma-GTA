@@ -27,16 +27,23 @@ const hook = `window.__acc = () => ({
     ...GOPS.map(g => ["GOPS", "go" + g[0], g[1], g[4]]),
     ...STY.map(s => ["STY", s[0], s[1], SHOP_CH[s[5]] || 0]), ...SHOPS.map(s => ["SHOPS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
-    ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
+    ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...RADIO.map(r => ["RADIO", r[0], r[1], 0]), ...JEWEL.map(x => ["JEWEL", exId("jw", [x[2], x[3]]), x[2], 0]), ...["J", "L"].flatMap(w => [...GRILLZ.map(g => ["GRILLZ", exId("gz", [w, g[0], g[1]]), g[1], 0]), ...PIERCE.filter(x => x[0] === w).map(x => ["PIERCE", exId("pc", [w, x[2], x[3]]), x[2], 0])]), ...new Map([...(typeof CLOTHES !== "undefined" ? CLOTHES.flatMap(([b, rows]) => rows.map(r => ["CLOTHES", exId("ci", [b, r[0]]), r[0], 0])) : []), ...(typeof TATTOOS !== "undefined" ? TATTOOS.flatMap(([b, rows]) => rows.map(r => ["TATTOOS", exId("tt", [b, r[0]]), r[0], 0])) : [])].map(x => [x[1], x])).values(), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
   ],
   /* REVIEW-3 #1: how many place, shop and mission names in card text become links, and shop-like names that match nothing (lane 2: fix the spelling or add the shop) */
   names: (() => { const ix = nameIx(), tx = [...COL.map(c => c[3]), ...ENC.flatMap(e => [e[4], e[5]]), ...SECRETS.flatMap(x => [x[3], ...(x[4] || [])]), ...ALL.flatMap(m => [m.o, m.tip, m.hs, m.get]), ...Object.values(SIDE).flatMap(l => l.map(x => x[1])),
-      ...(typeof WALK === "undefined" ? [] : Object.values(WALK).flatMap(w => [w.start, w.need, w.fail, w.done, ...(w.parts || []).flatMap(p => p[3] || [])]))].filter(Boolean).map(String);
+      ...(typeof WALK === "undefined" ? [] : Object.values(WALK).flatMap(w => [w.start, w.need, w.fail, w.done, ...(w.parts || []).flatMap(p => (p[3] || []).map(x => x && x.t ? x.t : x))]))].filter(Boolean).map(String);
     let n = 0; const miss = new Set(), shopRe = /\\b((?:[A-Z][\\w'&.-]*\\s){1,4}(?:Salon|Barbers?|Hair|Clothing|Outfitters|Boutique|Apparel|Tattoos?|Ink|Customs|Auto\\s\\w+|Garage|Gun\\s\\w+|Supply|Firearms|Pawn|Diner|Mart|Market|Liquor|Motel))\\b/g;
     tx.forEach(t => { const m = t.match(ix.re); n += m ? m.length : 0; (t.match(shopRe) || []).forEach(x => { const y = x.trim(); if (![...ix.m.keys()].some(k => y.endsWith(k) || k.endsWith(y))) miss.add(y); }); });
     return {n, names:ix.m.size, miss:[...miss].sort()}; })(),
   /* map place and layer names are open-world labels (shown from Ch 1): text matching them isn't a later item's name (7 Dec 2026) */
   openNames: [...GPL.map(g => g[0]), ...TOWNS.map(t => t[0]), ...Object.values(typeof LAYERS === "undefined" ? {} : LAYERS).flatMap(l => [l.name, ...(l.ch > 1 ? [] : (l.pts || []).map(q => q[3]))])],
+  /* walkthrough map links (8 Dec 2026): every startAt and step spot must resolve to coordinates, a GPL place name or an item with a map pin */
+  wrefs: (() => { const ids = new Set(mapAll("all").map(i => i.id)), gp = new Set(GPL.map(g => g[0])), bad = [];
+    const ok = a => Array.isArray(a) ? (typeof a[0] === "number" && typeof a[1] === "number") || (typeof a[0] === "string" && (gp.has(a[0]) || ids.has(a[0]))) : typeof a === "string" && (gp.has(a) || ids.has(a));
+    [typeof WALK === "undefined" ? {} : WALK, typeof WALKM === "undefined" ? {} : WALKM].forEach(W => Object.keys(W).forEach(k => { const w = W[k];
+      if (w.startAt && !ok(w.startAt)) bad.push(k + " startAt " + JSON.stringify(w.startAt));
+      (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (x && typeof x === "object" && !Array.isArray(x)) { if (!x.t) bad.push(k + " guide step without text"); if (x.at && !ok(x.at)) bad.push(k + " step " + JSON.stringify(x.at)); if (x.pic && typeof OPI !== "undefined" && OPI[x.pic] === undefined && !require("fs").existsSync("img/o/" + x.pic + ".jpg")) bad.push(k + " step picture " + x.pic); } else if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (typeof l === "string" && /^q:[0-9]+$/.test(l)) { if (!(typeof QPINS !== "undefined" && QPINS[k] && QPINS[k].pts[+l.slice(2)])) bad.push(k + " step " + l); } else if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
+    return bad; })(),
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
@@ -78,6 +85,9 @@ const srv = http.createServer((q, r) => {
   const vm = require("vm"), ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
   for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8"), { filename: f + ".js" }).runInContext(ctx); }
     catch (e) { out.push(`data/${f}.js doesn't run on its own (it must be plain data, loaded before the app): ${e.message}`); } }
+  // private-site pictures (11 Dec 2026): the public repo's data/extra.js must stay the empty stub; the real one lives only in the private repo
+  { const x = vm.runInContext("typeof EXTRA === 'undefined' ? null : EXTRA", ctx); if (!x || Object.keys(x.cap || {}).length || (x.add || []).length) out.push("data/extra.js must stay the EMPTY stub in this public repo (private pictures belong in Demma-GTA-pics only)"); }
+  if (fs.existsSync(path.join(root, "op", "f")) || fs.readdirSync(path.join(root, "op", "t")).some(f => f.startsWith("px-"))) out.push("private px- pictures found in this public repo: remove them (they belong in Demma-GTA-pics only)");
   const seen = new Map();
   for (const [arr, id] of d.items) { if (!id) continue; const k = String(id);
     if (seen.has(k) && seen.get(k) !== arr + ":" + id) out.push(`duplicate id ${k} (${seen.get(k)} and ${arr})`);
@@ -88,7 +98,7 @@ const srv = http.createServer((q, r) => {
   Object.entries(d.layers).forEach(([k, l]) => {
     if (!l.name || !(l.ch >= 0) || !l.src || !Array.isArray(l.pts) || !l.pts.length) out.push(`LAYERS ${k}: needs name, ch, src and points`);
     (l.items || []).filter(i => !ids.has(i)).forEach(i => out.push(`LAYERS ${k}: linked item ${i} doesn't exist`));
-    l.pts.forEach((q, n) => { if (q.length < 6 || q.length > 8 || (q.length >= 7 && q[6] !== "" && !ids.has(q[6])) || (q.length === 7 && q[6] === "") || (q.length === 8 && ![1, 2, 3, 4, 5].includes(q[7])) || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !(q[2] >= 0) || !q[3] || !["landmark", "twosrc", "still", "overlay", "fanmap"].includes(q[5])) out.push(`LAYERS ${k} point ${n + 1}: needs [x, y, r, label, note, how, item?, chapter?]`);
+    l.pts.forEach((q, n) => { if (q.length < 6 || q.length > 8 || (q.length >= 7 && q[6] !== "" && !ids.has(q[6])) || (q.length === 7 && q[6] === "") || (q.length === 8 && ![1, 2, 3, 4, 5].includes(q[7])) || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !(q[2] >= 0) || !q[3] || !["landmark", "twosrc", "still", "overlay", "fanmap", "region"].includes(q[5])) out.push(`LAYERS ${k} point ${n + 1}: needs [x, y, r, label, note, how, item?, chapter?]`);
       else if (q[2] === 0 && q[5] === "fanmap") out.push(`LAYERS ${k} point ${n + 1}: one fan map alone can't be exact (ACCURACY §4)`); });
   });
   d.grand.filter(k => !ids.has(k)).forEach(k => out.push(`GRAND area ${k}: no item with that id`));
@@ -127,7 +137,7 @@ const srv = http.createServer((q, r) => {
   const earlierNames = new Set(earlier);
   const label = (txt, i, n, ch) => { const win = txt.slice(Math.max(0, i - 90), i + n.length + 90); const m = [...win.matchAll(/\b(?:ch|chapter)\s?([1-5])\b/g)].map(x => +x[1]);
     return m.includes(ch) ? "ok" : m.some(k => k > CH) ? "ok" : m.length ? "wrong:" + m.join("/") : "none"; };
-  const pages = ["landing", "now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "look"];
+  const pages = ["landing", "now", "missions", "collect", "map", "home", "radio", "wiki", "secrets", "photos", "looks", "money", "play", "crime", "chal", "cheats", "avoid", "codes", "trophies", "tips", "how", "look"];
   for (const pg of pages) {
     if (pg === "landing") await p.evaluate(() => { location.hash = "now"; document.querySelector("#nowHB").click(); }); // the "Where you are" sheet (tap the chapter title on Now; the brand button now goes to Now)
     else await p.evaluate(h => { const w = document.querySelector("#welcome"); if (w && !w.hidden) w.querySelector("[data-wclose]").click(); location.hash = h; }, pg);
@@ -159,12 +169,15 @@ const srv = http.createServer((q, r) => {
     if ((await prog()) !== before) out.push(`browse: picking other chapters changed saved progress: ${before} -> ${await prog()}`);
     if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
     if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
+  if (d.wrefs && d.wrefs.length) out.push(`walkthrough map links that point at nothing (${d.wrefs.length}): ${d.wrefs.slice(0, 12).join("; ")}`);
   if (d.names) out.push(`names (info): ${d.names.n} mentions of ${d.names.names} place, shop and mission names link in card text` + (d.names.miss.length ? `; shop-like names with no match (${d.names.miss.length}): ${d.names.miss.join("; ")}` : ""));
   errors.forEach(e => out.push("console error: " + e));
   // site size (REVIEW-2 #14): GitHub Pages sites are limited to 1 GB; warn past 800 MB so pictures can move out before it bites
   const du = dir => fs.readdirSync(dir, { withFileTypes: true }).reduce((t, e) => { if ([".git", "node_modules"].includes(e.name)) return t; const f = path.join(dir, e.name); return t + (e.isDirectory() ? du(f) : e.isFile() ? fs.statSync(f).size : 0); }, 0);
-  const siteMB = Math.round(du(root) / 1048576);
-  if (siteMB > 800) out.push(`site is ${siteMB} MB: GitHub Pages stops at 1 GB, move picture packs to a second site (docs/REVIEW-2.md #14)`);
+  /* the deploy turns the op/*.json packs into plain files (tools/split_full.py), about three quarters of their size */
+  const packB = fs.readdirSync(path.join(root, "op")).filter(f => f.endsWith(".json")).reduce((t, f) => t + fs.statSync(path.join(root, "op", f)).size, 0);
+  const siteMB = Math.round((du(root) - packB * 0.25) / 1048576);
+  if (siteMB > 800) out.push(`site is ${siteMB} MB: GitHub Pages stops at 1 GB, move pictures to a second site (docs/archive/REVIEW-2.md #14)`);
   await b.close(); srv.close();
   const flagged = out.filter(x => !x.includes("(info)"));
   console.log(out.length ? out.join("\n") : "OK");

@@ -2110,5 +2110,281 @@
   "how": "landmark",
   "err_m": 10,
   "date": "2026-12-07"
+ },
+ "e43": {
+  "src": "Open GTA 6 Map spot \"Criminals: Mill Station Radar Base\" (3 m) and the GTA VI Field Guide dot \"Criminals: Mill Station Radar Base\" (2 m) agree",
+  "how": "twosrc",
+  "err_m": 3,
+  "date": "2026-12-08"
+ },
+ "e12": {
+  "src": "Open GTA 6 Map safe-code spot \"Red Apple orchard garage\" (0 m) and the GTA VI Field Guide \"Father Scrumpy's Red Apple Orchard, garage keypad\" dot (8 m from the old ring centre) agree: the garage keypad is the barn garage",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-08"
+ },
+ "e118": {
+  "src": "gtadb landmark \"Mandy's House\" (Peach Palm Dr, Key Lento); the card names the same house",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-08"
+ },
+ "r116": {
+  "src": "gtadb landmark \"Bert's House\" (Peach Palm Dr, Key Lento); the card names the same house",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-08"
+ },
+ "v49": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-08"
+ },
+ "g47": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-08"
+ },
+ "mt17": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 17,
+  "date": "2026-12-08"
+ },
+ "mj9": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-08"
+ },
+ "mj6": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-08"
+ },
+ "mj1": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 14,
+  "date": "2026-12-08"
+ },
+ "mj2": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 33,
+  "date": "2026-12-08"
+ },
+ "ml2": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 18,
+  "date": "2026-12-08"
+ },
+ "ml9": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 17,
+  "date": "2026-12-08"
+ },
+ "mt5": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-08"
+ },
+ "mt9": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-08"
+ },
+ "mt15": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2026-12-08"
+ },
+ "e75": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2026-12-08"
+ },
+ "v15": {
+  "src": "Open GTA 6 Map spot and a MapGenie spot for the same item agree; the two maps differ by more than 3 m, so MapGenie's spot is a separate placement (calibrated on 23 WAiNK landmarks, max 2 m error)",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2026-12-08"
+ },
+ "r122": {
+  "src": "gtadb landmark \"Vetiver Minimarket\"; the card places the burglary at the store itself",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-09"
+ },
+ "e110": {
+  "src": "gtadb landmark \"Peewees (Belville)\"; the card puts the reward at the Belville Peewees",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-09"
+ },
+ "r99": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-named event pin (calibrated on 5 legendary-weapon spots, max 6 m); the two differ by more than 3 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2026-12-09"
+ },
+ "r80": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-named event pin (calibrated on 5 legendary-weapon spots, max 6 m); the two differ by more than 3 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 32,
+  "date": "2026-12-09"
+ },
+ "e9": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 10 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "e41": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 10 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "e29": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 11 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-09"
+ },
+ "e55": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (leonard frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 7 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r65": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (leonard frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 40 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 40,
+  "date": "2026-12-09"
+ },
+ "e105": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (mariana frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 8 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "e109": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 15 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 15,
+  "date": "2026-12-09"
+ },
+ "e111": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 11 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-09"
+ },
+ "e113": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 14 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 14,
+  "date": "2026-12-09"
+ },
+ "e114": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 14 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 14,
+  "date": "2026-12-09"
+ },
+ "r34": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 6 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r37": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 11 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2026-12-09"
+ },
+ "r88": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 9 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r90": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 4 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r100": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 8 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "r109": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (leonard frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 18 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 18,
+  "date": "2026-12-09"
+ },
+ "r115": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-event pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 12 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 12,
+  "date": "2026-12-09"
+ },
+ "v39": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-vehicle pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 9 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "v40": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-vehicle pin (kelly frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 16 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 16,
+  "date": "2026-12-09"
+ },
+ "mj10": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-style magazine pin (vice-dale frame, checked on named vehicles and weapons, 3 to 17 m); the two differ by 5 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "mj13": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-style magazine pin (kelly frame, checked on named vehicles and weapons, 3 to 17 m); the two differ by 17 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 17,
+  "date": "2026-12-09"
+ },
+ "ml7": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-style magazine pin (vice-dale frame, checked on named vehicles and weapons, 3 to 17 m); the two differ by 4 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-09"
+ },
+ "mt12": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-name tattoo magazine pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 13 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 13,
+  "date": "2026-12-10"
+ },
+ "mt13": {
+  "src": "Open GTA 6 Map spot and MapMaster's same-name tattoo magazine pin (lummox frame, calibrated on named legendary-weapon spots, 3 to 9 m); the two differ by 8 m so MapMaster is a separate placement",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-10"
  }
 }
