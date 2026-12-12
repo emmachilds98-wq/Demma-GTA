@@ -2755,7 +2755,7 @@ const STILLS = {
 ["xci-phil-s-ammu-nation-regular-cargo-shorts", ["yt-gbICPBSeeNU-0055"]],
 ["xci-phil-s-ammu-nation-flannel-shirt", ["yt-gbICPBSeeNU-0075"]],
 ["xci-phil-s-ammu-nation-phil-s-ammu-nation-tank", ["yt-gbICPBSeeNU-0127"]],
-["xci-masks-seen-in-footage-shop-unknown-luchador-mask", ["yt-6n_NmMcxu-8-0021"]],
-["xci-masks-seen-in-footage-shop-unknown-half-respirator", ["yt-6n_NmMcxu-8-0030"]],
-["xci-masks-seen-in-footage-shop-unknown-surgical-mask", ["yt-6n_NmMcxu-8-0090"]]
+["xci-free-masks-to-pick-up-luchador-mask", ["yt-6n_NmMcxu-8-0021"]],
+["xci-free-masks-to-pick-up-half-respirator", ["yt-6n_NmMcxu-8-0030"]],
+["xci-free-masks-to-pick-up-surgical-mask", ["yt-6n_NmMcxu-8-0090"]]
 ]};
