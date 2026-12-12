@@ -130,6 +130,10 @@ const srv = http.createServer((q, r) => {
     /* review 7 Dec 2026: page names offer the page first; button labels don't count as matches; place words put places first */
     r = await srch("where to buy guns"); t(await p.evaluate(() => document.querySelectorAll("#resList .capb").length > 0 && document.querySelector("#resList").innerText.length < 40000), "search: a long group folds behind Show all");
     r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
+    /* 12 Dec 2026 search review part 2: several-word searches match in any order; pages for garages, deadlines and device sync */
+    for (const [w, go] of [["garages", "collect/p"], ["deadlines", "now"], ["sync", "backup"]]) { r = await srch(w); t(await p.evaluate(g => !!document.querySelector(`#resList [data-go2="${g}"]`), go), `search: "${w}" offers its page`); }
+    r = await srch("rose tattoo"); t(/Tattoo/.test(r.txt) && /Rose/.test(r.txt), 'search: "rose tattoo" finds the Rose tattoo (words in any order)');
+    r = await srch("red hoodie"); t(/hoodie/i.test(r.txt), 'search: "red hoodie" finds clothes');
     r = await srch("how to make money"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="money"]')), "search: how to make money offers the Money page");
     r = await srch("dont"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="avoid"]')), "search: dont (no apostrophe) offers the Don't page");
     r = await srch("photos"); t(r.n < 120, "search: photos doesn't match every card's Photos link", r.n);
@@ -611,7 +615,7 @@ const srv = http.createServer((q, r) => {
     t(/#b=LFG[12]\./.test(link), "share link made for the move", link.slice(0, 60));
     await p.evaluate(() => localStorage.clear()); await p.goto(base + "index.html"); await wait(1500);
     t(await p.evaluate(() => { const w = document.querySelector("#welcome"); return !w.hidden && !!w.querySelector(".wmove") && w.querySelector(".wmove").compareDocumentPosition(w.querySelector("#wWhere")) & 4; }), "fresh device: welcome opens with Bringing your progress over? at the top");
-    await p.fill("#wCode", link); await p.evaluate(() => document.querySelector("#wChk").click()); await wait(600);
+    await p.evaluate(() => { document.querySelector(".wmove").open = true; }); await p.fill("#wCode", link); await p.evaluate(() => document.querySelector("#wChk").click()); await wait(600);
     t(await p.evaluate(() => /ticks, Chapter/.test(document.querySelector(".wmove").innerText) && /1 other playthrough/.test(document.querySelector(".wmove").innerText) && !!document.querySelector("#wLoad")), "Check it shows what the link holds before anything is replaced", await p.evaluate(() => document.querySelector(".wmove").innerText.slice(0, 160)));
     t(await p.evaluate(() => !JSON.parse(localStorage.getItem("leonida-guide") || "{}").zzEvery), "nothing replaced before the confirm tap");
     await p.evaluate(() => document.querySelector("#wLoad").click()); await wait(800);

@@ -24,7 +24,7 @@ Checked 11 Dec 2026: GTA6Bible's vehicle list has 256 Standout and one-off cars;
 - Buckingham Lacewing Maverick · set: Law and Order · Helicopter
 - Bullion Gauntlet · set: Ripped & Shredded
 - Canis Black Moth Kamacho · set: All-Terrain · Off-Road
-- Cellerica Caddy · set: Leonida Man
+- Cellerica Caddy · set: Leonida Man (12 Dec: added as a Belville region ring)
 - Cuban Hermes (Umberto Robina Car) · set: Throwback · Muscle
 - Declasse Mud Crasher Rancher · set: Mudder · Pickup
 - Declasse Twinstripe Vigero · set: Street Racer · Muscle
