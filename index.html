@@ -1199,7 +1199,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 #lmap{height:min(64vh,620px);border-radius:18px;border:1px solid var(--line);background:#2f90b0;overflow:hidden;z-index:0}
 .leaflet-container{font:inherit;background:#2c68a6}
-.lfwrap{position:relative}
+.lfwrap{position:relative;touch-action:pan-x pan-y}
 .lfwrap .mtop{position:absolute;z-index:500;left:8px;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .lfwrap .mtop>*{pointer-events:auto}
 .lfwrap .mq{margin:0;box-shadow:0 4px 14px rgba(0,0,0,.18)}
@@ -4115,6 +4115,11 @@ const itShp = i => i.t === "act" ? "hex" : i.t === "gop" || i.kind === "Fence" ?
 const sdKind = i => { if (!SD_MT.includes(i.t)) return ""; const x = sdMap()[i.id]; return !x ? "" : x.boost ? "bst" : !x.rew && !x.unk ? "nrw" : ""; };
 const pinHtml = i => { const d = st.done[i.id], late = i.dl && !d && i.dl < st.ch, sk = sdKind(i); const col = sk === "bst" ? "#2fa65a" : (MTYPES.find(t => t[0] === i.t) || [0, 0, "#888"])[2]; const gl = KGL[i.kind] || (i.t === "act" && AGL[i.ak]) || PIC[i.t]; const tx = d ? "✓" : i.ue ? "U" : i.kind === "Fence" ? "$" : gl ? `<svg viewBox="0 0 24 24" class="pg">${gl}</svg>` : ""; return `<div${i.ch > st.ch ? ` data-ch="${i.ch}"` : ""} class="mp s-${itShp(i)}${wantSet.has(i.id) ? " wnt" : ""}${i.ch > st.ch ? " lt" : ""}${placeOf(i).how === "rand" ? " ap rnd" : placeOf(i).how !== "spot" ? " ap" : ""}${d ? " dn" : ""}${i.dl && !d ? (late ? " late" : " dl") : ""}${mapSel === i.id ? " hit" : ""}${sk && !d ? " " + sk : ""}" style="--c:${col}">${sk === "bst" && !d ? `<svg viewBox="0 0 24 24" class="pg"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>` : tx}<b class="mpl">${nEsc(String(i.n || "").replace(/<[^>]*>/g, "").slice(0, 24))}</b></div>`; };
 /* Deepest zoom: the detailed tiles are real down to zoom 5 (1 px per metre); zoom 6 is an AI 2x upscale of 5 (5 Dec 2026). The poster (default style since 5 Dec 2026) was re-aligned to the detailed map (about 4 m off on average, was 10 to 28 m) and AI-upscaled 4x from its zoom 4, so it is real to 4 and upscaled at 5 and 6. */
+/* 12 Dec 2026 (Emma: pinch zoom "on the map screen when not on full screen ... bugs the screen"): a two-finger pinch anywhere on the map box (map, top row, left buttons) zooms only the map, never the page.
+   Pictures, look cards and the lightbox keep the normal page pinch. */
+{ const noPage = e => { if (e.target.closest && e.target.closest(".lfwrap")) e.preventDefault(); };
+  document.addEventListener("gesturestart", noPage, {passive:false}); document.addEventListener("gesturechange", noPage, {passive:false});
+  document.addEventListener("touchmove", e => { if (e.touches.length > 1) noPage(e); }, {passive:false}); }
 let cullMap = () => {}; const MAXZ = 6; /* 7 on the private site once its zoom-7 tiles load (LZ7, below) */
 const initLeaflet = () => {
   if (LM || typeof L === "undefined") return !!LM;
