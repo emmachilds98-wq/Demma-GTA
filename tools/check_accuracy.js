@@ -85,6 +85,11 @@ const srv = http.createServer((q, r) => {
   const vm = require("vm"), ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
   for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8"), { filename: f + ".js" }).runInContext(ctx); }
     catch (e) { out.push(`data/${f}.js doesn't run on its own (it must be plain data, loaded before the app): ${e.message}`); } }
+  // missables (12 Dec 2026, data/missables.js): every MISS row names a real item (or has a name), a chapter 1-5, text and a known "when"
+  { const r = vm.runInContext(`(() => { if (typeof MISS === "undefined") return ["MISS missing"]; const ids = new Set(); for (const k in M) M[k].forEach((m, i) => ids.add("m" + k + "-" + i)); for (const k in SIDE) SIDE[k].forEach((m, i) => ids.add("sq" + k + "-" + i));
+      [SECRETS, ENC, ACT, WUNQ, COL, TROPHIES].forEach(a => a.forEach(x => ids.add(x[0])));
+      return MISS.filter(x => !(x[0] ? ids.has(x[0]) : x[5]) || !(x[1] >= 1 && x[1] <= 5) || !x[2] || !["", "m", "t", "w"].includes(x[4] || "")).map(x => JSON.stringify(x).slice(0, 80)); })()`, ctx);
+    r.forEach(x => out.push("data/missables.js: bad MISS row (unknown id, chapter, text or when): " + x)); }
   // private-site pictures (11 Dec 2026): the public repo's data/extra.js must stay the empty stub; the real one lives only in the private repo
   { const x = vm.runInContext("typeof EXTRA === 'undefined' ? null : EXTRA", ctx); if (!x || Object.keys(x.cap || {}).length || (x.add || []).length) out.push("data/extra.js must stay the EMPTY stub in this public repo (private pictures belong in Demma-GTA-pics only)"); }
   if (fs.existsSync(path.join(root, "op", "f")) || fs.readdirSync(path.join(root, "op", "t")).some(f => f.startsWith("px-"))) out.push("private px- pictures found in this public repo: remove them (they belong in Demma-GTA-pics only)");

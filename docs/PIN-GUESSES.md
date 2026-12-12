@@ -4,17 +4,12 @@ Run `node tools/pin_audit.js --md docs/PIN-GUESSES.md`. Each needs a real pin (G
 
 - e11 Manifest Canyon cell tower: town (Manifest Canyon)
 - e49 Undead Nightmare painting: town (Rialto Islands)
-- e56 Pineapple bus stop: town (Bluegrass)
 - e58 Tank: near (Mile Zero Air Station)
 - e63 Sniper nests over Washington Beach: town (Washington Beach)
-- e71 The painted tunnel: town (Decor District)
 - e83 Joel's guitar in the mushroom house: region (Lummox County)
-- e93 Belpoint massacre and Max Manhours: town (Capri)
 - e98 Wilson's grave (Cast Away nod): town (Hamlet)
 - r30 Scared Shit storage unit: town (Crosstown)
 - r47 Patrol car to a Kitty Litter lab: town (Crosstown)
-- r48 Deal under the overpass: region
-- r52 Gunman in the passenger seat: town (Little Cuba)
 - r54 Plane crash or burning boat: region
 - r59 Home film studio: town (Key Lento)
 - r60 Stilt house after a shootout: region

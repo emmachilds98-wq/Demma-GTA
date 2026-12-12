@@ -202,7 +202,7 @@ const TIPS = [
  ["Driving",[
   ["Pedals and handbrake","R2 / RT accelerates, L2 / LT brakes and reverses, Cross / A is the handbrake.",{k:"R2 / RT go \u00b7 L2 / LT brake \u00b7 Cross / A handbrake"}],
   ["Lights and ducking","Tap Circle / B for the headlights; tap again to cycle the options (one guide). Hold it to duck down: police are less likely to see you, and you take fewer bullets.",{k:"Tap Circle / B lights \u00b7 hold to duck",h:1}],
-  ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren."],
+  ["Horn, nitrous, siren","L3 / LS sounds the horn, or fires nitrous where fitted. In an emergency vehicle, push the left stick up for the siren, or hold L3 / LS and push up to cycle the siren tones.",{u:"Tones from one guide (Rockstar Intel)."}],
   ["Indicators","Tap D-pad Left or D-pad Right. They switch off by themselves.",{n:1,h:1}],
   ["Brake, turn, then gas","Brake before the bend, turn in, then ease onto the gas. Braking or flooring it while turning is what sends most cars off the road. With the Adaptive Speed Limiter on you feel the limit through the trigger.",{u:"One guide (Maxim)."}],
   ["Change guns inside your car","In a car you own that you have equipped, you can swap weapons from the wheel while sitting in it.",{h:1,u:"One guide (Insider Gaming)."}],
@@ -237,6 +237,7 @@ const TIPS = [
   ["Boat trailers","Reverse straight into a trailer and it hitches by itself. Back it down a slipway until the trailer is under water, then press Circle / B to float the boat or jet ski off. Jason's jet ski trailer waits at his Key Lento house.",{k:"",n:1,u:"The release button and the jet ski trailer are from one guide."}],
   ["Towing","Unhitch with D-pad Right or the car menu. Sports and super cars can't tow; other cars can be given a hitch at a mod shop. You can't take a trailer into a Pay 'n' Spray. A tow truck's arm hooks a car when you reverse into it.",{u:"One guide so far."}],
   ["Landing gear","In a plane, click L3 / LS to raise or lower the wheels."],
+  ["Parachute cost and backup chute",["Buy a parachute at Ammu-Nation for $250 (one guide).","Boarding any plane or helicopter also gives you a backup chute if you bail out, so you can BASE jump on foot afterwards (one guide)."],{u:"Rockstar Intel, one guide."}],
   ["Parachute",["Hold L1 / LB for the loadout wheel, then R1 / RB for items.","Body armour and the parachute share one slot: pick the parachute and press Cross / A. It may not show on your back.","Jump from real height and press the button on screen to open it, well above trees and wires.","Put your armour back on after landing.","Steer with the left stick; L2 / LT and R2 / RT brake the left and right side; Triangle / Y lets go of it."],{k:"Hold L1 / LB, then R1 / RB",h:1}]]],
  /* Fishing (7 Dec 2026, mechanics lane): KeenGamer fishing guide and The Droid Guy (citing Shacknews and GTA Base). */
  /* Flying, stealth and Focus (8 Dec 2026, mechanics lane): Output Lag flying guide, GTABase combat and stealth guide, GTA BOOM Focus and stealth guide. One source unless noted. */
@@ -361,6 +362,12 @@ const TIPS = [
   ["One clean shot","A single shot to the head or heart gives a pristine carcass, which pays most. Every extra shot lowers the price. Aim with Focus to slow time and see the vital spots in red."],
   ["Right gun, right animal","W-22 for small game (rabbits, turkeys, skunks, snakes), the Mediator for foxes, coyotes and bobcats, the SM-69 for deer, boar, bears and alligators.",{u:"One guide gives this split."}],
   ["Getting paid","Put the carcass in your boot (a pickup bed holds more) and drive it to Killtelligence Provisions, Bret's place in Mount Kalaga National Park. Anything bigger than a deer: send Bret the location and he collects it."]]],
+ ["World physics and small details",[
+  ["Boats take on water","Holes below a boat's waterline sink it, even a big one, just more slowly.",{u:"One guide (Everything Edinburgh)."}],
+  ["Loads spill","Shooting through a truck's cargo straps makes the load spill out in a rollover.",{u:"One guide (Everything Edinburgh)."}],
+  ["Trains and scrap cars","Trains can be stopped, derailed or robbed. Abandoned scrap cars with four wheels and an engine block can be towed to a garage and restored. You can tow a car that is towing a car.",{u:"One guide (Everything Edinburgh)."}],
+  ["Lucia's seat","Seats and steering wheels adjust on their own for Lucia, who is shorter than Jason.",{u:"One guide."}],
+  ["Prologue failure ending","Failing the section where Lucia returns to the cafe gives a different ending: she goes in an ambulance instead of a police car (Chapter 1 spoiler, one guide).",{ch:1,u:"One guide."}]]],
  ["Pushing and flipping",[
   ["Push a car (no fuel, stuck)","Stand at the front or back and keep walking into it until you start pushing.",{n:1}],
   ["Shove hard","While braced against it, hold Square / X."],
@@ -368,6 +375,7 @@ const TIPS = [
   ["Free a beached boat or jet ski","Same shove from the land side. Fails if too heavy, low stamina or on a slope."]]],
  ["Looking and camera",[
   ["First-person look",["Stand still.","Hold L2 / LT and click R3 / RS.","Keep holding L2 / LT; R2 / RT zooms. Moving ends it."],{k:"Hold L2 / LT + click R3 / RS",n:1,h:1}],
+  ["First-person glitch (may be patched)",["Settings, Controller: change the Touch Pad (PS5) or View (Xbox) button from Map to Camera.","Sit in any vehicle's driver seat and pull out the phone with D-pad Up.","Put it away (reports say Circle / B; one says D-pad Up) and spam the Touch Pad / View button until the view flips; it can take several tries.","Make a manual save first: some reports say you must reload to get third person back."],{u:"Press reports (Kotaku, Dexerto, TweakTown) via GTA6Wiki.io; they differ on the put-away button, Lucia and Xbox. Not confirmed after patches."}],
   ["Other first-person views","Down a scope (R3 / RS while aiming) and holding your phone in a car. There's no full first-person mode.",{k:"R3 / RS while aiming"}],
   ["Focus","Press L3 and R3 together. In a fight it slows time; shooting ranges build the bar. In a shop it lights up what you can take, and doors show white (no alarm) or red (alarm).",{k:"Click L3 + R3",n:1,h:1}],
   ["Binoculars",["Pick them from the item wheel.","D-pad Up zooms.","Hold R1 / RB on an animal to study it: 100 species count towards 100%, no hunting needed."],{k:"D-pad Up zoom \u00b7 hold R1 / RB to study",n:1}],
@@ -409,6 +417,8 @@ const TIPS = [
   ["Texts","Check in when apart (hold D-pad Right) and reply quickly."],
   ["Together time","Sleep at the safehouse together; gym, basketball, pool, dancing, gifts."],
   ["Both sides","Play both characters and treat each well: Hot Together needs effort from both of them."],
+  ["Relationship and the endings","One guide (a choices list): the relationship level decides which ending you can reach. Level 3 of 4 or higher opens the Bridge ending; level 2 of 4 opens Witness Protection. Accepting the Mendez deal in Protective Custody forces the Swamp ending, and a Professional profile makes Jason turn it down on his own. Unconfirmed: these come from one guide. Chapter 5 spoiler.",{ch:5,u:"One guide (beatcopgame choices page)."}],
+  ["Be home before about 2:20 pm","Before Coming Home: if you get Lucia home after about 2:20 pm in-game she takes the bus and the relationship drops (a guide's reading; mission start time). Do the errands first and arrive early.",{ch:1,u:"One guide (beatcopgame)."}],
   ["The four levels","Running on Empty, Partners in Crime, Crazy in Love and Hot Together (the top). It never falls below Running on Empty. Check it in the Jason and Lucia page of the pause menu or by holding D-pad Right; a chime and a heart show when something raises it."],
   ["What raises it most","Main missions together count most. Robberies, escaping the police together, gym, basketball, pool, mini golf, scuba, parachuting and kayaking help too, as do the small things: holding hands, a hug, buying them food, a drink or clothes, and complimenting a new look."],
   ["What lowers it","Mostly neglect: long stretches apart, ignored texts and calls, and walking off during an outing. Running your partner over drops it fast, and some story choices they dislike cost a little. The game warns you before it slips.",{u:"The running-over and story-choice points are from one guide."}],
@@ -422,6 +432,8 @@ const TIPS = [
   ["Hold to loot everything","Hold Triangle / Y instead of tapping it and your character takes everything in reach in one go. It's the same button you hold to sip a coffee mid-robbery.",{h:1,u:"One Reddit clip, 12 Dec 2026."}],
   ["Swap drink hands","D-pad Left while carrying a drink.",{h:1}],
   ["Flick a cigarette","Hold R2 / RT while smoking. It can light spilled petrol.",{h:1}],
+  ["Slide over a bonnet","Sprint at a car with L3 / LS and tap Cross / A at the bonnet to slide across it.",{h:1,u:"One guide (Rockstar Intel)."}],
+  ["Smoke at the wheel","Inside a car, hold L1 / LB and pick cigarettes from the item wheel.",{h:1,u:"One guide (Rockstar Intel)."}],
   ["Cap backwards, hat off","Hold L1 / LB, go to Items, highlight the cap and use Wear Style. Hats and sunglasses come off there too.",{n:1,h:1}],
   ["Radio on foot","Buy headphones at an electronics shop and wear them from the item wheel. Then hold D-pad Left for stations, or double-tap it to switch on and off.",{n:1,h:1}],
   ["Feed a dog or cat","Buy pet food first. Hold L2 / LT on the animal and praise it until Feed appears.",{n:1,h:1}],

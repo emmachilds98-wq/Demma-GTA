@@ -6,6 +6,7 @@
      p: patch status in words, w: what happens, fix: [workaround steps, best first], chk: date last checked, src: [[name, url]], rel: related item or page ids} */
 const GPATCH = [
  ["01.003.001", "8 Dec 2026", "Power Play photos and whiteboard (Ch 4), Fully Catered showing twice and crashing (Ch 4), missing explosive bags after dying in The Cartel Heist (Ch 3), autosaves, getting stuck in Joey's mod shop, falling through the map while using the phone, wanted levels, invisible or merged player models, heat haze and pop-in. Players say it also quietly stopped the stash-bag money trick."],
+ ["01.002.002", "23 Nov 2026", "First update after launch (reported via GamingBible; Rockstar's notes cite seven fixes): crashes, weather that stopped changing, autosave not working, phone calls that did not trigger (including some that unlock story missions), a wanted level that would not clear, the unusable gym deadlift bar, and partners not handing over bags so you could not sell to fences. Sizes (about 604 MB on PS5, 1.6 GB on Xbox) are from a data miner, not Rockstar. Not fixed then: being stuck as Lucia after the Chapter 3 Missing Persons case."],
  ["01.003.000", "30 Nov 2026", "Rockstar's notes (title update 930.087.001) list fixes for owned clothing disappearing and missing Ultimate Edition content, the Chapter 3 softlock with Jason greyed out, and the Fully Catered crash (Ch 4), among others."]
 ];
 const BUGS = [
