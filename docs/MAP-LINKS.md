@@ -6,7 +6,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 |---|---|---|---|
 | Main missions | 119 | 92 | 27 |
 | Side jobs | 27 | 23 | 4 |
-| Finds (Collect) | 237 | 164 | 73 |
+| Finds (Collect) | 242 | 205 | 37 |
 | Secrets | 123 | 112 | 11 |
 | Encounters | 132 | 132 | 0 |
 | Activities | 26 | 16 | 10 |
@@ -15,7 +15,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 | Style shops | 113 | 113 | 0 |
 | Mod shops | 14 | 14 | 0 |
 | Pay 'n' Sprays | 19 | 19 | 0 |
-| **All** | 873 | 748 | 125 |
+| **All** | 878 | 789 | 89 |
 
 ## Main missions: 27 without a map link
 
@@ -54,7 +54,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - m3-4 Get Your Wheels
 - m4-11 Attend Eddie Acosta's Party
 
-## Finds (Collect): 73 without a map link
+## Finds (Collect): 37 without a map link
 
 - g5 Killtelligence SM-69
 - g16 Gil's Kalinga .50
@@ -75,59 +75,23 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - v29 More supercars: Vice City
 - v30 Toppers
 - v31 Donks: Vice City
-- m1 Best shop for each job
-- m2 Wraps and liveries
-- m3 Glitter paint
-- m4 Underglow
-- m5 Free nitrous
-- m6 Winch for ATM jobs
-- m8 Undo a Pay 'n' Spray colour
-- m9 How a mod shop works
-- m10 Mod shops open early
-- m11 What the performance parts do
-- m12 Make a car tougher
-- m13 Tow hitch
-- m14 Tron look (Cyberlines livery)
-- s1 Story looks
-- s2 Find every shop
-- s4 Pre-order Vice City outfits
-- s5 Vice City Styles
-- c1 Magazines: Port Gellhorn
-- c3 Magazines: Millport and Manifest Canyon
-- c4 Magazines: Vice City
-- c6 Magazines: Keys, Hamlet, Capri, Belville
-- c7 Collectible cards
-- c9 WAiNK scans
-- c10 Cocaine Flamingos
-- c11 Kenton's treasures
-- c12 Luxury watches
-- c13 Meditation spots
-- c14 Arcade machines
-- c15 Stunts
 - g27 Keys and Grassrivers: hidden guns and cars
 - g28 Shotguns outside Vice City
 - g29 Shotguns: Vice City
 - v32 Jason's own rides after Chapter 1
-- s8 Tactical gear: army caps, camo and body armour
-- s9 Lucia's yacht sunglasses
-- s7 Secret Lucia hairstyles
-- s6 Outfits for escapes
-- s14 Lucia's bunny pyjamas
-- s15 Socks (Plain Sports Socks)
-- s16 Changing clothes: where and what's in each slot
-- s17 Clothes shops: what each brand sells
+- p17 Southside Storage (reward, one car)
+- p18 Shore Court Garage (pre-order bonus)
+- p19 Paradise Garage (Ultimate)
+- p20 McClane Garage (after the story)
+- p21 Del Rio Boulevard Garage (reward, one car)
 - c34 Fish: all 35 species
-- ml4 Lucia's magazine: Gothic Garnet
 - v43 Standout rides: Port Gellhorn and Kelly County
 - v44 Standout rides: Lummox and Leonard counties
 - v45 Key Cloner cars outside Vice City
 - g59 Pete's KZ-59
-- s13 Nola outfit from Watch It
 - v51 Pixel Elegy in a Capri building-site container
 - v52 Jason's Dinka Enduro and Crest kayak (Ultimate)
 - v53 Ganado retro build (Ultimate)
-- s18 Goodtime Gear (Ultimate)
-- s19 Extra Sara's Salon styles (Ultimate)
 - g60 PTT Youngin$ compound (Ultimate)
 
 ## Secrets: 11 without a map link
