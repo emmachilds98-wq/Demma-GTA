@@ -57,3 +57,22 @@ Our counts for comparison: VDB 287 vehicles, WDB 78 guns + 130 special versions,
 
 ### Suggested order
 1 and 2 together (one Sonnet data batch, GTABase list + second source), then 5 and 6 (small pages, Sonnet), then 4 (Opus UI), then 3 and 7 as bulk fills.
+
+## Third pass: design and data re-review (12 Dec 2026, lane 1)
+Emma: "review the top gta6 database and wiki guide type sites again too and expand sources to review how they may have improved their design, ui and what info theyre holding". Review only; nothing built.
+Read (Firecrawl summaries and heading/link lists, cheap): GTABase map (97 map categories with counts), PowerPyx "Progress Database" (updated 10 Dec), RPS 100% checklist, and two new sites: **gta6onliner.com/wiki** (map plus vehicle, weapon, character, radio, animal and activity modules; 576 vehicles; no walkthroughs) and **leonidaverse.com** (official-map base, 615+ collectibles, region filters, crowdsourced, AI companion). Search also found (not read): gta6map.io, conquestcapped (436 guide places), lostgamer.io, shackmaps, IGN map, mobalytics gamebase, a Reddit "GTA 6 checklist 100%" tracker (3,000+ items). Our counts for comparison: 43 map layers, 1,778 places, 7,077 pins, VDB 618, CHAL 80, CHEATS 61.
+
+### Design and UI ideas (app lane; each needs Emma's OK)
+1. **Mirror the in-game Progress menu** (PowerPyx's layout, RPS's 100% checklist): one page with the game's own tabs (Vehicles, Weapons, Animals, Equipment, Collections, Activities, Contacts, Gangs, Robberies, Challenges, Cheats) and "N of M" for each, so what she sees in the pause menu matches the app one to one. We have the counts spread over Hunt lists, Challenges and Collect.
+2. **Counts on every map filter chip** (GTABase shows "Safes 324", "Bus Stops 307" on each). Our filter sheet shows layer sizes in places but not on every chip.
+3. **Per-region filter for every category** (leonidaverse, GTABase): show only one region's spots of a kind. We have a region picker for pins; layer spots don't follow it everywhere.
+Not worth it: AI chat companions, crowdsourced submissions, news feeds, ratings (same as earlier passes).
+
+### Data gaps (data lane)
+1. **Animals**: PowerPyx lists 255 (the game's Progress tab counts studies). We have hunting and fishing spots and 35 fish, but no animal list. Needs: name, type, region, how to study.
+2. **Stunts**: PowerPyx counts 397; GTABase splits Stunt Jumps 130, BASE Jumps 25, Knife Flights 40. Our layer has 247.
+3. **Food and drink places**: GTABase Bars 143, Cafes & Takeout 115, Convenience Stores 72, Fast Food 36 (plus Street Food 167, which we match). Our "Shop or food" places total 192. Note: Emma paused the food/medical *page*; map places are separate.
+4. **Transport**: Bus Stops 307, Helipads 56, Train & Metro 25, Airports & Airfields 12, Marinas 18, Ferry Terminals 2. Our transport places total 163.
+5. **Vehicles on the map**: Vehicle Spawns 420 (where normal models appear), Vehicle Requests 26, Rentals 8, Car Washes 6, Dealerships 5.
+6. **Smaller sets**: Kenton's dive sites 12, Golf 3, Mini Golf 3, Gym 9, Racing missions 40 and Race challenges 13 (we have 131 races and drone races together), Contacts 10 (a who-to-call list), Safes 324 vs our 302.
+Every count is from one site; cross-check under ACCURACY.md before marking spots exact.

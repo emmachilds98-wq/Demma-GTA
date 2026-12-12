@@ -23,7 +23,6 @@ jobs:
         with:
           sparse-checkout: |
             mt/6
-            pt/6
             tools/tiles_z7.py
           sparse-checkout-cone-mode: false
       - name: Torch (CPU) and the model
@@ -33,7 +32,7 @@ jobs:
           curl -fsSL -o rx4.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
           echo "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292  rx4.pth" | sha256sum -c
       - name: Upscale this shard
-        run: python3 tools/tiles_z7.py rx4.pth z7 ${{ matrix.shard }} 20
+        run: python3 tools/tiles_z7.py rx4.pth z7 ${{ matrix.shard }} 20 mt
       - uses: actions/upload-artifact@v4
         with:
           name: z7-${{ matrix.shard }}
@@ -53,12 +52,13 @@ jobs:
       - name: Publish release map-z7
         run: |
           cd z7
-          echo "mt: $(ls mt/7 | wc -l) tiles, pt: $(ls pt/7 | wc -l) tiles"; du -sh mt pt
-          test "$(ls mt/7 | wc -l)" -gt 700 && test "$(ls pt/7 | wc -l)" -gt 900
-          tar -cf ../mt7.tar mt; tar -cf ../pt7.tar pt; cd ..
+          echo "mt: $(ls mt/7 | wc -l) tiles"; du -sh mt
+          test "$(ls mt/7 | wc -l)" -gt 800
+          echo "day map, $(date -u +%F)" > mt/7/day.txt  # the app only uses zoom 7 when this marker is there (12 Dec 2026 map upgrade)
+          tar -cf ../mt7.tar mt; cd ..
           if gh release view map-z7 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload map-z7 mt7.tar pt7.tar --clobber -R "$GITHUB_REPOSITORY"
+            gh release upload map-z7 mt7.tar --clobber -R "$GITHUB_REPOSITORY"
           else
-            gh release create map-z7 mt7.tar pt7.tar -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Map zoom 7 tiles (private site)" \
+            gh release create map-z7 mt7.tar -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Map zoom 7 tiles (private site)" \
               --notes "2048 px zoom-7 tiles for the private Cloudflare site, made by tools/tiles_z7.py. Not app code; unpacked by pages.yml."
           fi

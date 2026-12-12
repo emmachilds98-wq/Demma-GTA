@@ -629,6 +629,33 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => { const r = JSON.parse(localStorage.getItem("leonida-guide-runs") || "[]"); return r.length === 1 && r[0].name === "Second run" && JSON.parse(r[0].s).ch === 3; }), "other playthroughs arrive too");
     t(await p.evaluate(() => document.querySelector("#welcome").hidden), "welcome closes after the move");
   }
+  // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
+  // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key
+  { const ctx2 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });
+    await ctx2.route(/^https:\/\/(emmachilds98-wq\.github\.io\/Demma-GTA|demma-gta\.pages\.dev)\//, async rt => { let u = new URL(rt.request().url()).pathname.replace(/^\/Demma-GTA/, ""); if (u === "/") u = "/index.html";
+      const f = path.join(root, decodeURIComponent(u)); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return rt.fulfill({ status: 404, body: "" });
+      rt.fulfill({ status: 200, contentType: types[path.extname(f)] || "application/octet-stream", body: fs.readFileSync(f) }); });
+    const q = await ctx2.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("move: page error: " + e.message));
+    const OLD = { ...SEED, notes: { ...SEED.notes, zzN: "note é ✓" }, myPins: [...SEED.myPins, { id: "my2", ll: [-300, 250], n: "Second pin" }], mapf: { atm: 1 }, zzEvery: [1, { two: 2 }] };
+    await q.addInitScript(s => { if (location.hostname.endsWith("github.io") && !localStorage.getItem("leonida-guide")) localStorage.setItem("leonida-guide", JSON.stringify(s)); window.__noBrief = 1; }, OLD);
+    await q.goto("https://emmachilds98-wq.github.io/Demma-GTA/#backup"); await q.waitForTimeout(1500);
+    await q.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } location.hash = "now"; }); await q.waitForTimeout(200);
+    await q.evaluate(() => new Promise(res => { const r = indexedDB.open("lfg-photos", 1); r.onupgradeneeded = () => { const s2 = r.result.createObjectStore("p", {keyPath:"k", autoIncrement:true}); s2.createIndex("item", "item"); };
+      r.onsuccess = () => { const tx = r.result.transaction("p", "readwrite"); tx.objectStore("p").add({item:"m2-0", name:"t.jpg", blob:new Blob([new Uint8Array([255, 216, 255, 217])], {type:"image/jpeg"}), at:1}); tx.oncomplete = res; }; }));
+    await q.evaluate(() => { location.hash = "backup"; }); await q.waitForTimeout(600);
+    t(await q.evaluate(() => !document.querySelector("#bkMoveRow").hidden && /1 own photo can't go in a link/.test(document.querySelector("#bkMoveNote").textContent)), "old site: Move my progress shows, and says how own photos move");
+    const ref = await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")));
+    await Promise.all([q.waitForURL(/demma-gta\.pages\.dev\/#b=LFG[12]\./), q.evaluate(() => document.querySelector("#bkMove").click())]); await q.waitForTimeout(1800);
+    t(await q.evaluate(() => { const w = document.querySelector("#welcome"), m = w && w.querySelector(".wmove"); return !w.hidden && m && m.open && /LFG[12]\./.test(document.querySelector("#wCode").value); }), "private site: the link lands in Bringing your progress over, filled in");
+    await q.evaluate(() => document.querySelector("#wChk").click()); await q.waitForTimeout(600);
+    t(await q.evaluate(() => /2 own pins/.test(document.querySelector(".wmove").innerText) && /2 notes|3 notes/.test(document.querySelector(".wmove").innerText)), "Check it counts the notes and own pins", await q.evaluate(() => document.querySelector(".wmove").innerText.slice(0, 160)));
+    await q.evaluate(() => document.querySelector("#wLoad").click()); await q.waitForTimeout(800);
+    const got = await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide"))), skip = new Set(["wNeed", "v2", "bkAt", "lnkAt", "sub"]);
+    const diff = [...new Set([...Object.keys(ref), ...Object.keys(got)])].filter(k => !skip.has(k) && JSON.stringify(ref[k]) !== JSON.stringify(got[k]));
+    t(!diff.length && got.myPins.length === 2 && got.notes.zzN === "note é ✓", "private site: every saved key arrives from the Move button", diff.join(", "));
+    await q.goto("https://emmachilds98-wq.github.io/Demma-GTA/#now"); await q.waitForTimeout(1000);
+    t(JSON.stringify(await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).done)) === JSON.stringify(ref.done), "old site keeps its progress after the move");
+    await ctx2.close(); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

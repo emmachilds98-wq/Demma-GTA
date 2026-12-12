@@ -100,3 +100,23 @@ const BUGS = [
   fix:["Make manual saves often, and save before long missions. No fix reported."],
   chk:"11 Dec 2026", src:[["Noobfeed", "https://www.noobfeed.com/news/gta-6-patch-2-bugs-missing-outfits-crashes"]]}
 ];
+
+/* Money glitches (12 Dec 2026, Emma: "Check for real working money glitches and each week we will see what has been patched").
+   Story mode only; no bans reported (no online mode yet). A glitch is "working" only when two or more sources say it works on the current patch.
+   st: "working" | "patched" | "unverified". last: newest patch it was reported working on (or the patch that stopped it). chk: date last checked.
+   A weekly check (scheduled task "Weekly GTA 6 glitch patch check") re-reads the patch notes and these sources and updates st, last and chk. */
+const GLITCH = [
+ {id:"gl1", t:"Stash bag doubling by handing it to your partner", st:"working", last:"01.003.001 (8 Dec)", chk:"12 Dec 2026", ch:2,
+  w:"Doubles the value of a stash bag each time it works, up to about $118,800 a bag on the item wheel. Needs Jason and Lucia together, so from Coffee Break in Chapter 2. You still have to sell the bag at a fence (or hand it to your partner to sell) before the money is yours.",
+  steps:["Make a manual save first.","Fill a stash bag with stolen goods (drugs, jewellery or marked bills). The partner taking it needs a free bag slot: each of you carries two at most.","Stand next to your partner beside a parked car or a low wall.","Hold D-pad Right to open the partner menu and pick Hand Over Bag (Circle / B).","Straight away press R1 / RB to take cover against the car or wall.","The moment the bag starts sliding off your shoulder, open the partner menu again and pick Hand Over Bag a second time.","Switch to your partner and check the bag's value on the item wheel. Hand it back and repeat."],
+  risk:"The timing is a split second. If the bag just moves across without doubling, your second press came too early. Some players say the fence paid less than the item wheel showed, so sell one bag first to check. Expect Rockstar to patch it.",
+  src:[["RetroBroker (10 Dec)", "https://retrobroker.com/en-US/us/blog/gta-6-money-glitch-after-patch-1003001"], ["r/GTA6Glitches post with video (10 Dec)", "https://www.reddit.com/r/GTA6Glitches/comments/1yhft69/gta_6_working_stash_bag_duplication_glitch_after/"]]},
+ {id:"gl2", t:"Stash bag doubling by crouching and dropping it", st:"patched", last:"stopped by 01.003.001 (8 Dec)", chk:"12 Dec 2026", ch:1,
+  w:"The launch-month trick (crouch, then drop and pick up the bag from the item wheel) no longer adds value. The patch notes don't mention it, but testers on PS5 and Xbox agree it stopped on 8 Dec.",
+  steps:[], risk:"",
+  src:[["Vice", "https://www.vice.com/en/article/gta-6-update-1-003-001-money-glitch/"], ["RetroBroker patch check", "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"]]},
+ {id:"gl3", t:"Apollo Aggregates warehouse loot refill", st:"unverified", last:"switching characters stopped by 01.003.000 (30 Nov)", chk:"12 Dec 2026", ch:1,
+  w:"The Hamlet warehouse full of loot (Money page, Loot list) used to refill when you switched characters; that stopped on 30 Nov. Refilling it by saving and reloading, or by driving about half a mile away, was still listed on 3 Dec but nobody has confirmed it on the 8 Dec patch.",
+  steps:["Take the loot, put it in a registered car or van boot, then save and reload (or drive well away and come back) and see if it is back."], risk:"Unconfirmed on the current patch: try it once before planning around it.",
+  src:[["RetroBroker patch check", "https://retrobroker.com/en-US/us/blog/gta-6-patch-1003001-glitch-status"]]}
+];

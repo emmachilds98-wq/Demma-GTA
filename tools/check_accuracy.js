@@ -112,7 +112,9 @@ const srv = http.createServer((q, r) => {
   const pf = path.join(root, "docs/pins-sources.json");
   if (fs.existsSync(pf)) { const ps = JSON.parse(fs.readFileSync(pf, "utf8"));
     const miss = d.gexact.filter(k => !ps[k]); // dashed [x, y, r] pins are estimates and need no row
-    if (miss.length) out.push(`${miss.length} exact pins have no row in docs/pins-sources.json (info): ${miss.join(" ")}`);
+    if (miss.length) out.push(`${miss.length} exact pins have no row in docs/pins-sources.json: ${miss.join(" ")}`);
+    // 12 Dec 2026 (Emma: 100% accuracy): every exact pin's row must name a real source point and a valid method
+    d.gexact.filter(k => ps[k] && (!/^(landmark|twosrc|still|overlay|fanmap)$/.test(ps[k].how) || !ps[k].src)).forEach(k => out.push(`exact pin ${k}: its pins-sources.json row needs a source and how = landmark/twosrc/still/overlay/fanmap`));
     Object.keys(ps).filter(k => !d.gman.includes(k)).forEach(k => out.push(`pins-sources.json row ${k}: no pin with that id (info)`)); }
 
   // 1b. Inventory: no item, pin or area may disappear without a migration (Emma, 5 Dec 17:49: "do not remove or merge items, pins, notes or user progress without documenting the reason and preserving old IDs").
