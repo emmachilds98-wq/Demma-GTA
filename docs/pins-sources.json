@@ -2386,5 +2386,11 @@
   "how": "twosrc",
   "err_m": 10,
   "date": "2026-12-10"
+ },
+ "g39": {
+  "src": "gtadb landmark \"Apollo Aggregates, Peregrine Bay\" (L2453); guide text names Apollo Aggregates",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-12"
  }
 }

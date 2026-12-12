@@ -852,7 +852,7 @@ const ROBS = [
  [3,"easy","SCOOP containers","free loot; one dock job cuts about $600","Open them with the Chapter 3 Cut-Off Tool: guns, ammo, sticky bombs, cash. A few sit inside guarded areas, so pick the unguarded ones. Value varies; unconfirmed.","mly:sp"],
  [3,"easy","Randy's Wish List cars","$30,000 or more a car","Chapter 3, after Clonin' Keys, Makin' Gs: deliver the listed high-end cars to Randy at Leonida Auto World, undamaged. Stealing and driving, no shooting needed. Two guides ($20,000 to $30,000+).",""],
  [3,"easy","Sell drugs to Tyrone","best narcotics rate","Tyrone in La Perle pays the top tier for narcotics (no dollar figure published); Donnie and Dunk pay less, Brian least. No fight needed to sell.",""],
- [1,"loot","Teddy bear factory","about $20,000","South-east of Hamlet. In through the grey side door: drugs, cash and a card.","e21"],
+ [1,"loot","Teddy bear factory","about $20,000","North-east of Hamlet, at Apollo Aggregates. In through the grey side door: drugs, cash and a card.","e21"],
  [1,"loot","Hamlet warehouse full of loot","stash bag, cash machine, safe","Apollo Aggregates, east of Hamlet. Everyone inside is already dead: stash bag, Type 9 SMG, cocaine, a safe and a card.","g39"],
  [1,"loot","Donnie's secret stash","about $2,590","SBW boat hangar, Southwind. Flip the Flight Schedule note in Donnie's trailer during Don Gone first.","e80"],
  [1,"loot","Mount Hailes Country Club safe","cash and valuables","Waning Sands. Code 1818 (two framed 18s on the wall).","e85"],

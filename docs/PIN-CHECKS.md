@@ -341,3 +341,6 @@ Compared every dashed pin and layer spot with `docs/fieldguide-dots.json` (580 n
 
 ## 12 Dec 2026, map review (lane 2): name checks of `GPL` against Open GTA 6 Map
 177 of our places share a name with an Open GTA 6 Map point. 44 are over 50 m apart; chain stores (Xero, Arrow, Shorefront, Cluckin' Bell, Liquor Store) match the wrong branch by name, so they prove nothing. Leads to look at with a still or a second map (nothing changed; `GPL` comes from gtadb landmarks): Vice Beach Marina (ours 1,357,-112; OGM 960,1734: probably different marinas), Spaceship House (3.7 km), Thicc Herbie (600 m), Courtland Park Tennis Complex (360 m), Paradise Garage (310 m; OGM -4042,-2730), Thrillbilly Mud Club (300 m), Mile Zero Air Station (260 m).
+
+## 12 Dec 2026: guess-placed items
+Sources tried so far for the 90 items in `docs/PIN-GUESSES.md`: Open GTA 6 Map (full 8,797 points, by name), gtadb landmarks (GPL), GTA6Help (shares OGM points), Field Guide dots (8 Dec file), GTA 6 Wiki text. Names that match several OGM points (random events repeated around the map, e.g. Beefslap, Bud, Zeke Pimple, Drunk man) were NOT pinned: which instance is meant is unknown. Next: PC reads of MapGenie, gtaboss and gta6bible map pages. The 61 `fanmap` exact pins are single-source (one OGM point, conversion verified on landmarks); keep an eye out for a second map.
