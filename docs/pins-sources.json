@@ -2392,5 +2392,71 @@
   "how": "landmark",
   "err_m": 0,
   "date": "2026-12-12"
+ },
+ "e99": {
+  "src": "Open GTA 6 Map WAiNK curiosity \"Fingerpost\" and MapGenie \"Fingerpost\" (Permit Keys) within 3 m",
+  "how": "twosrc",
+  "err_m": 3,
+  "date": "2026-12-12"
+ },
+ "mj8": {
+  "src": "Open GTA 6 Map \"Styling Magazine: Light Blonde Wavy Spikes\" and MapGenie same magazine within 4 m",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-12"
+ },
+ "mt10": {
+  "src": "Open GTA 6 Map \"Mermaid Tattoo Book\" and MapGenie \"Tattoo - Humanatee & Seductive Mermaid\" within 8 m",
+  "how": "twosrc",
+  "err_m": 8,
+  "date": "2026-12-12"
+ },
+ "c5": {
+  "src": "Open GTA 6 Map \"Endowed 3\" and MapGenie \"Endowed 3\" (Leaf Links pool couch) within 2 m",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2026-12-12"
+ },
+ "c17": {
+  "src": "Open GTA 6 Map \"Book Swap 1\" (Killer Prom) and MapGenie \"Book Swap 2\" within 2 m",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2026-12-12"
+ },
+ "c19": {
+  "src": "Open GTA 6 Map \"Book Swap 5\" and MapGenie \"Book Swap 6\" (Vespucci Island) within 4 m",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2026-12-12"
+ },
+ "c21": {
+  "src": "Open GTA 6 Map \"Pee Wee's Billboard (Lummox County)\" and MapGenie \"Lummox County Billboard\" within 21 m",
+  "how": "twosrc",
+  "err_m": 21,
+  "date": "2026-12-12"
+ },
+ "g42": {
+  "src": "Open GTA 6 Map \"Stoner K17 MCD\" (Big Day Motel room 115) and MapGenie same within 10 m",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2026-12-12"
+ },
+ "a26": {
+  "src": "Open GTA 6 Map nightclub \"NINE1NINE\" and MapGenie club \"NINE1NINE\" within 1 m",
+  "how": "twosrc",
+  "err_m": 1,
+  "date": "2026-12-12"
+ },
+ "c23": {
+  "src": "existing landmark pin \"Tequesta on the Water Apartments Knife Flight\" (sj layer)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-12"
+ },
+ "s3": {
+  "src": "existing landmark pin \"Tattoo Magazine (Electric Fang Tattoo)\" (mb layer), inside Electric Fang; Stock 305 is 80 m south-west",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-12"
  }
 }
