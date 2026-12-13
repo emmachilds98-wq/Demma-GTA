@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **13 Dec (data lane): Dubious Provenance choices rebuilt (Emma: what happens to the statue).** CHOICES now has all three decisions (give or reject the statue, trust or don't trust at the motel, spare or shoot): giving keeps the watch and the statue comes back in the lockup on every route; rejecting loses the watch and risks losing the whole strand if you never call Halifax before Chapter 3 ends. Walk card parts match. **Still to sweep:** the other 30 choices for items, cash and people (pay/cost/later exist but items-returned wording is thin).
+
 - **13 Dec (data lane): Who's who +8.** Andrea, Felipe, Karim, Nicole Park, Benedict Halifax, Gil, Monty and Lori Heder added to Who's who: people you work with (it already had 41 rows plus 9 gangs, so the 10 People figure may be the gallery page). Facts come from the walkthroughs already used. Accuracy and smoke 0 problems. Still to do: Buddy?, Caught Slipping, Clonin' Keys, South Leonida Real Estate, Brother To Brother guides.
 
 - **13 Dec (data lane): Activities and 'not in the game' answers.** Seven new Activities rows (The Rusty Anchor pool, Dino Golf, stunts, meditation, diving for Kenton, Bret's decks, Hit Kingpin Bowling is a robbery not bowling); Good to know now has Darts and bowling, extended Tennis, and Lockpicking (Slim Jim, Snap Gun, Key Cloner). **No source found** for briefcase, gloves, flight school, bounty hunting or wedding, so those still need a 'Not in GTA 6' answer only if someone finds one. Accuracy and smoke 0 problems. Still to do: People rows, remaining thin guides (Buddy?, Caught Slipping, Clonin' Keys, South Leonida Real Estate, Brother To Brother).
