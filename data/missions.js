@@ -376,6 +376,8 @@ const START = {
 const WHO_FIX = {"Thrillbillies (Billy 1)":"E","Twist Wrist, Smash, Grab (Billy 2)":"E","Hit Avery Pawn":"E","Hit Kingpin Bowling":"E","Dubious Provenance":"B","Meet the Heders":"B","Clonin' Keys, Makin' GS":"B","Security Expert":"B","Company Property":"B","Bricked Up":"B","Get Your Wheels":"E","Buddy? (Kyle 3)":"E","Mall Rats (Billy 3)":"E","Yasmani's Jewelry Jobs":"E","Ocean Beach":"B","Company Cars":"B","Lawyer Up":"B","Party Hard":"B","Photo/Shoot":"B","Dirty Work":"B","Child's Play":"B","Headliners":"B","Fully Catered":"B","Sunset":"B","Bad Driver!":"E","Attend Eddie Acosta's Party":"A","Bird in the Hand":"B","Protective Custody":"B"};
 /* ===== Playthrough style (st.style: g good, n neutral, e evil). It only steers: every option stays on the card, the one that fits is highlighted.
    CHOICES: mission name → {u: 1 if single-source (shown as unconfirmed), n: note under the options, o: [[styles that fit, option, what it does]]}.
+   13 Dec 2026 (app lane): keys may also be a side job, encounter or secret name (as in SIDE, ENC, SECRETS). Ticking that card then asks which option she took
+   (saved as st.pick). An option may add a 4th field {only: [ids]}: cards that only happen on that path; picking another option marks them "Not on your path".
    Sources (facts in our own words): GTA 6 Wiki (criminal-profile, endings-guide, bad-driver, afternoon-delight, starting-from-zero), MetaForge choices list, game8 choices list, Radio Times, space4games; plus picks already in M. ===== */
 const PSTYLE = {g:["Good", "Spare people, talk things down, keep the Criminal Profile clean."], n:["Neutral", "No lean either way: whatever pays or plays best."], e:["Evil", "Ruthless: take the violent options."]};
 const CHOICES = {

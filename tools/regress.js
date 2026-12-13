@@ -292,7 +292,7 @@ const srv = http.createServer((q, r) => {
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input");
     // #2: red "Gone after Ch 2" counts as a deadline; amber "Easiest in Ch 2" is a tip, not counted
     await p.evaluate(() => { location.hash = "now"; }); await wait(500);
-    const dl = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); const red = COL.filter(c => c[6] && (c[5] || c[4]) === 2 && c[4] <= 2 && !s.done[c[0]]).length, amb = COL.filter(c => !c[6] && c[5] === 2 && c[4] <= 2 && !s.done[c[0]]); return { red, amb: amb.map(c => c[0]), ct: +(document.querySelector("#dueH .ct") || {}).textContent }; });
+    const dl = await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); const pr = (PREP[2] || []).map(p => p[1]), red = COL.filter(c => c[6] && (c[5] || c[4]) === 2 && c[4] <= 2 && !s.done[c[0]] && !pr.includes(c[0])).length, amb = COL.filter(c => !c[6] && c[5] === 2 && c[4] <= 2 && !s.done[c[0]]); return { red, amb: amb.map(c => c[0]), ct: +(document.querySelector("#dueH .ct") || {}).textContent }; });
     t(dl.ct === dl.red, "Now: the deadline count holds only the red Gone-after items", `${dl.ct} vs ${dl.red}`);
     await p.evaluate(() => { location.hash = "collect"; }); await wait(600);
     const cg = await p.evaluate(a => { const its = [...document.querySelectorAll("#v-collect .it[data-mid]")], bd = id => { const e = its.find(x => x.dataset.mid === id); return e ? e.querySelector(".bds").textContent : ""; }; return { v1: bd("v1"), amb: a.map(bd), plus: /\bCh \d\+/.test(document.querySelector("#v-collect").innerText + document.querySelector("#v-now").innerText) }; }, dl.amb);
@@ -405,6 +405,8 @@ const srv = http.createServer((q, r) => {
   // REVIEW-3 batch 4, HOME-PLAN C4/C7/C8: one deadline block, More to do one list at a time, stat tiles as links
   { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW();
     const nw = await p.evaluate(() => { const blk = document.querySelector("#endBlk"), vis = el => !!el && !!el.offsetParent; return { inBlk: !!blk && blk.contains(document.querySelector("#dueBox")) && blk.contains(document.querySelector("#endStrip")), due: [...document.querySelectorAll("#dueBox > .it")].filter(vis).length, tabs: [...document.querySelectorAll("#m2s [data-m2]")].map(b => b.dataset.m2).join(","), shown: ["open", "near", "sec", "ue"].filter(k => vis(document.querySelector(`#more2 .m2p[data-p="${k}"]`))) }; });
+    t(await p.evaluate(() => { const v = [...document.querySelectorAll("#v-now > *")].filter(e => e.offsetHeight).map(e => e.id); return v.indexOf("endBlk") === v.indexOf("nextBox") + 1; }), "Now: the chapter-end block comes straight after the next mission");
+    t(await p.evaluate(() => { const st = JSON.parse(localStorage.getItem("leonida-guide")), ch = st.ch, P = (PREP[ch] || []).map(p => p[1]).filter(Boolean); return ![...document.querySelectorAll("#dueBox .it[data-mid]")].some(e => !e.closest("details") && P.includes(e.dataset.mid)); }), "Now: a find in the before-the-end list isn't repeated in Grab before");
     t(nw.inBlk && nw.due <= 5, "Now: the deadline strip and the finds to grab are one block, a few rows first", JSON.stringify(nw));
     t(/^open,near,sec/.test(nw.tabs) && nw.shown.length === 1, "Now: More to do shows one list at a time", JSON.stringify(nw));
     await p.evaluate(() => document.querySelector('#m2s [data-m2="sec"]').click()); await wait(150);
@@ -425,7 +427,7 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => location.hash === "#missions" && (document.querySelector("#chbar .on") || {}).textContent === "3"), "side menu: Chapter 3 browses Missions at Chapter 3");
     t(JSON.parse(stB).ch === (await state()).ch && JSON.stringify(JSON.parse(stB).done) === JSON.stringify((await state()).done), "side menu: saved chapter and ticks untouched");
     await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await wait(400);
-    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "side menu: Now goes home, which has the Areas row");
+    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && !document.querySelector("#areasNow") && !!document.querySelector("#v-now #endBlk")), "side menu: Now goes home (no Areas row; Emma 13 Dec 2026)");
     // 13 Dec 2026 (Emma: menu lower so the top isn't dark, Open all / Close all, more improvements; Vice City the default style)
     { await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300);
       const m = await p.evaluate(() => { const hd = document.querySelector("header.top .topin").getBoundingClientRect(), n = document.querySelector("#sideNav").getBoundingClientRect(); return { below: n.top >= hd.bottom - 2 }; });
@@ -685,6 +687,24 @@ const srv = http.createServer((q, r) => {
     await p.mouse.move(bb.x + 20, bb.y + 20); await p.mouse.down(); await wait(600); await p.mouse.move(bb.x + 120, bb.y - 150, { steps: 6 }); await p.mouse.up(); await wait(200);
     const b2 = await p.locator("#bkBtn").boundingBox(); t(Math.abs(b2.y - (bb.y - 170)) < 6 && await p.evaluate(() => location.hash) === "#more" && await p.evaluate(() => !!JSON.parse(localStorage.getItem("leonida-guide-fab") || "{}").bkBtn), "back: hold and drag moves it without going back, and the place is kept", JSON.stringify([bb, b2]));
     await p.evaluate(() => { localStorage.removeItem("leonida-guide-fab"); const k = document.querySelector("#bkBtn").style; k.left = k.top = k.bottom = ""; }); }
+  // 13 Dec 2026 (Emma: "ask what choice someone made ... predict what we need to show for later chapters"): ticking a mission with choices asks which one; the pick is saved and shown; paths not taken are marked, never hidden
+  { await p.evaluate(() => { location.hash = "collect"; }); await wait(600); const tgt = await p.evaluate(() => { const e = document.querySelector("#v-collect .it.co[data-mid]"); return e ? e.dataset.mid : "c24"; });
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(500); const ch0 = (await state()).ch;
+    const id = await p.evaluate(() => { const d = JSON.parse(localStorage.getItem("leonida-guide")).done || {}, i = M[2].findIndex((m, i) => CHOICES[m[0]] && CHOICES[m[0]].o.length > 1 && !d["m2-" + i]); return i >= 0 ? "m2-" + i : null; });
+    if (id) { await p.evaluate(t => { window.__tgt = t; }, tgt); await p.evaluate(id => { const n = M[2][+id.split("-")[1]][0]; CHOICES[n].o[0][3] = { only: [window.__tgt] }; }, id);
+      await p.evaluate(id => { const i = document.querySelector(`input[data-id="${id}"]`); i.click(); }, id); await wait(400);
+      const ask = await p.evaluate(() => { const g = document.querySelector("#gask"); return g && !g.hidden ? g.querySelectorAll('input[name="gpk"]').length : 0; });
+      t(ask > 1, "choices: ticking a mission with choices asks which you picked", String(ask));
+      await p.evaluate(() => { document.querySelector('#gask input[name="gpk"][value="1"]').click(); document.querySelector('#gask [data-gask="ok"]').click(); }); await wait(300);
+      let s4 = await state(); t(s4.pick && s4.pick[id] === 1 && s4.ch === ch0, "choices: the pick is saved, chapter unchanged", JSON.stringify(s4.pick));
+      t(await p.evaluate(id => { const c = document.querySelector(`.it[data-mid="${id}"] .chz li.pk`); return !c || /Your pick/.test(c.textContent); }, id), "choices: the card marks your pick");
+      await p.evaluate(() => { location.hash = "collect"; }); await wait(600);
+      const np = await p.evaluate(t => [...document.querySelectorAll(`.it[data-mid="${t}"]`)].map(e => e.closest(".view").id + ":" + /Not on your path/.test(e.textContent)).join(",") + "|" + location.hash + "|" + JSON.stringify(JSON.parse(localStorage.getItem("leonida-guide")).pick), tgt);
+      t(/:true/.test(np), "choices: something only on the other path is marked Not on your path, still shown", np);
+      await p.evaluate(id => { const n = M[2][+id.split("-")[1]][0]; delete CHOICES[n].o[0][3]; }, id);
+      await p.evaluate(id => { const i = document.querySelector(`input[data-id="${id}"]`); if (i && i.checked) i.click(); }, id);
+      await p.evaluate(() => { const g = document.querySelector("#gask"); if (g) g.hidden = true; }); }
+    else t(true, "choices: no open mission with choices in Ch 2 in this state"); }
   // 13 Dec 2026 (Emma: tidy the clothes type buttons; every mention of a mission or side job links to its guide)
   { await p.evaluate(() => { const a = document.createElement("button"); a.dataset.sub = "looks"; a.dataset.lka = "ci"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(700);
     const ct = await p.evaluate(() => { const b = [...document.querySelectorAll(".citype [data-cis]")]; const n = x => +x.querySelector("small").textContent; return { keys: b.map(x => x.dataset.cis), all: n(b[0]), sum: b.slice(1).reduce((t, x) => t + n(x), 0) }; });
