@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **13 Dec (data lane): Who's who +8.** Andrea, Felipe, Karim, Nicole Park, Benedict Halifax, Gil, Monty and Lori Heder added to Who's who: people you work with (it already had 41 rows plus 9 gangs, so the 10 People figure may be the gallery page). Facts come from the walkthroughs already used. Accuracy and smoke 0 problems. Still to do: Buddy?, Caught Slipping, Clonin' Keys, South Leonida Real Estate, Brother To Brother guides.
+
 - **13 Dec (data lane): Activities and 'not in the game' answers.** Seven new Activities rows (The Rusty Anchor pool, Dino Golf, stunts, meditation, diving for Kenton, Bret's decks, Hit Kingpin Bowling is a robbery not bowling); Good to know now has Darts and bowling, extended Tennis, and Lockpicking (Slim Jim, Snap Gun, Key Cloner). **No source found** for briefcase, gloves, flight school, bounty hunting or wedding, so those still need a 'Not in GTA 6' answer only if someone finds one. Accuracy and smoke 0 problems. Still to do: People rows, remaining thin guides (Buddy?, Caught Slipping, Clonin' Keys, South Leonida Real Estate, Brother To Brother).
 
 - 13 Dec 2026, 21:50 UTC, app lane: review round 2 (Emma "continue"). Search shows each thing once: the second "Cars" group from searchExtra is gone (the main Cars group has stats, Full page and Compare), and map-layer spots named like a Collect find aren't repeated; an empty search offers "Search the map". Regress: the "Back from a result" test now resets the chapter bar to 2 afterwards (the result it opens can be a Chapter 1 card, which left later Collect tests looking at Chapter 1). Merged data lane PR 68 (five Ch 3 guides, ENCX for 39 Ch 3 encounters).
