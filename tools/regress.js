@@ -705,6 +705,18 @@ const srv = http.createServer((q, r) => {
       await p.evaluate(id => { const i = document.querySelector(`input[data-id="${id}"]`); if (i && i.checked) i.click(); }, id);
       await p.evaluate(() => { const g = document.querySelector("#gask"); if (g) g.hidden = true; }); }
     else t(true, "choices: no open mission with choices in Ch 2 in this state"); }
+  // 13 Dec 2026 (Emma: "when I mark off an earlier mission section it only then shows me the next parts"): side job chains tick part by part
+  { await p.goto(base + "#i=sq0-2"); await wait(1200); await closeW(); const ch0 = (await state()).ch; const it = '#v-missions .it[data-mid="sq0-2"]';
+    await p.evaluate(it => { const e = document.querySelector(it); if (e && !e.classList.contains("open")) e.querySelector(".hd").click(); }, it); await wait(400);
+    const a = await p.evaluate(it => [...document.querySelectorAll(it + " .wpp")].map(d => (d.open ? "o" : "c") + (d.classList.contains("wnx") ? "n" : "")).join(""), it);
+    t(/^on(c)+$/.test(a), "parts: only the first part is open and marked up next", a);
+    await p.evaluate(it => document.querySelector(it + " .wpp .ptck").click(), it); await wait(400);
+    const b2 = await p.evaluate(it => [...document.querySelectorAll(it + " .wpp")].map(d => (d.open ? "o" : "c") + (d.classList.contains("pdn") ? "d" : "") + (d.classList.contains("wnx") ? "n" : "")).join(""), it);
+    t(/^cdon/.test(b2), "parts: ticking part 1 folds it and opens part 2", b2);
+    for (let i = 0; i < 6; i++) await p.evaluate(it => { const c = [...document.querySelectorAll(it + " .wpp .ptck")].find(c => !c.checked); if (c) c.click(); }, it);
+    await wait(300); let s5 = await state(); t(s5.done["sq0-2"] && s5.ch === ch0, "parts: ticking every part ticks the card, chapter unchanged");
+    await p.evaluate(it => document.querySelector(it + " .wpp .ptck").click(), it); await wait(300); s5 = await state(); t(!s5.done["sq0-2"], "parts: unticking a part unticks the card");
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); Object.keys(s.done).filter(k => k.startsWith("sq0-2")).forEach(k => delete s.done[k]); localStorage.setItem("leonida-guide", JSON.stringify(s)); }); }
   // 13 Dec 2026 (Emma: tidy the clothes type buttons; every mention of a mission or side job links to its guide)
   { await p.evaluate(() => { const a = document.createElement("button"); a.dataset.sub = "looks"; a.dataset.lka = "ci"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(700);
     const ct = await p.evaluate(() => { const b = [...document.querySelectorAll(".citype [data-cis]")]; const n = x => +x.querySelector("small").textContent; return { keys: b.map(x => x.dataset.cis), all: n(b[0]), sum: b.slice(1).reduce((t, x) => t + n(x), 0) }; });
