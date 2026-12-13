@@ -110,6 +110,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- 13 Dec 2026 (pictures, PC, Emma "continue"): 121 private tattoo pictures from GamingWithOva (4h_15-wnzyo, 84) and LaazrGaming (dE5oicmcD0Y, 37), private pictures only; on-body tattoo gaps 222 -> 101 (mostly Shaded styles, which neither video shows much). Captures ccgta103 and ccgta104 used; next free ccgta105.
 - 13 Dec 2026 (app, Emma: "Make the page back up button come up sooner"): Back to top shows after min(600 px, 70% of the screen) instead of 1400 px. PR 67 (data lane: Bumper to Bumper, Heist Planning) merged and live. Checks: regress 332, accuracy 0, smoke 0.
 - **13 Dec (data lane): Bumper to Bumper and Heist Planning deepened.** Bumper to Bumper now has seven numbered steps (Euroform mod shop, nitrous, race, police chase, meetup, $500); Heist Planning has two parts (the four prep jobs, then the wait for Raul) with the heist clock and take figures. Accuracy and smoke 0 problems. Still thin: Get Your Wheels, Send Money to Lorena, Raul's Next Job, Encrypted Hard Drive.
 
