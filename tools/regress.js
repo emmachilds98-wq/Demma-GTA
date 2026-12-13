@@ -284,6 +284,15 @@ const srv = http.createServer((q, r) => {
     await p.fill("#q", "clothes shop"); await p.dispatchEvent("#q", "input"); await wait(900);
     t(await p.evaluate(() => { const c = [...document.querySelectorAll("#resList .it.sq")].filter(x => /^Slinger$/.test(x.querySelector("b").textContent.trim())); return c.length === 1 && /\d+ shops/.test(c[0].textContent) && c[0].querySelectorAll("[data-mpin]").length > 1; }), "search: a chain of shops is one row listing its areas");
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input"); await wait(200); }
+  { // 13 Dec 2026: a mission with several decisions (Dubious Provenance) shows a heading per decision and keeps one pick per decision
+    await p.evaluate(() => { location.hash = "i=m3-2"; }); await wait(1200);
+    const dz = await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); if (!z) return null; return { h: z.querySelectorAll("li.chgh").length, pre: /Choice \d:/.test(z.textContent) }; });
+    t(dz && dz.h === 3 && !dz.pre, "choices: three decisions get three headings, no Choice N: prefix", JSON.stringify(dz));
+    const pb = () => p.evaluate(k => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] .pkbtn')].filter(x => x.offsetParent)[k].click(), 0);
+    await pb(); await wait(700); await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] .pkbtn')].filter(x => x.offsetParent)[4].click()); await wait(700);
+    t(await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); return z && z.querySelectorAll("li.pk").length === 2; }), "choices: a pick in decision 3 doesn't clear the pick in decision 1");
+    await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] li.pk .pkbtn')].filter(x => x.offsetParent).forEach(b => b.click())); await wait(500);
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); }
   // REVIEW-3 batch 1, clearer cards and pins (6 Dec 2026)
   { // #7: a new search starts at the top, even after scrolling the Now page
     await p.evaluate(() => { location.hash = "now"; }); await wait(400); await closeW(); await p.evaluate(() => window.scrollTo(0, 2500)); await wait(150);

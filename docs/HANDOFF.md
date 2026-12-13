@@ -110,6 +110,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- 13 Dec 2026, 22:40 UTC, app lane: merged data PRs 69 (Activities rows, darts/bowling/tennis/lockpicking answers), 70 (eight Ch 3 people) and 71 (Dubious Provenance: three decisions, six options). choiceBox: options named "Choice N: …" are grouped under "Decision N" headings with the prefix dropped, and each decision keeps its own pick (`st.pick["<id>:N"]`; pickSet re-renders by the id before the colon). Regress 337.
 - **13 Dec (data lane): Dubious Provenance choices rebuilt (Emma: what happens to the statue).** CHOICES now has all three decisions (give or reject the statue, trust or don't trust at the motel, spare or shoot): giving keeps the watch and the statue comes back in the lockup on every route; rejecting loses the watch and risks losing the whole strand if you never call Halifax before Chapter 3 ends. Walk card parts match. **Still to sweep:** the other 30 choices for items, cash and people (pay/cost/later exist but items-returned wording is thin).
 
 - **13 Dec (data lane): Who's who +8.** Andrea, Felipe, Karim, Nicole Park, Benedict Halifax, Gil, Monty and Lori Heder added to Who's who: people you work with (it already had 41 rows plus 9 gangs, so the 10 People figure may be the gallery page). Facts come from the walkthroughs already used. Accuracy and smoke 0 problems. Still to do: Buddy?, Caught Slipping, Clonin' Keys, South Leonida Real Estate, Brother To Brother guides.
