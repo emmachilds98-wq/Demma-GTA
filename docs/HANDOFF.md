@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **13 Dec (data lane): CHOICES `later` rewritten.** `later` now says only what changes after the mission (later missions, profile, relationship, ending, items); "Nothing changes later." where nothing does. Accuracy and smoke 0 problems.
+
 - 13 Dec 2026 (app, Emma: "Make it clear in choices for missions what I'll get for each choice cash value or of mission changes"): each CHOICES option's 4th field holds pay ("none ..." shows as No cash), cost and later; the choice box shows a green You get chip, a red Costs chip and a Changes later line (plus "Only on this path:" from only). A later line that mostly repeats What happens (half its words) is hidden (`chSame`). Data lane filled all 31 (PR 65, merged). Checks: regress 332, accuracy 0, smoke 0.
 - **13 Dec (data lane): CHOICES pay/cost/later.** All 31 CHOICES entries now carry a 4th-field object per option with `pay`, `later` and (where cash is spent) `cost`, from guides (Hey Arnold $10,000 in Ch 4, Bad Driver $20,000 vs Impaler, Child's Play $30,000, Bricked Up $3,500, Dealer's Choice ~$1,500, Dubious Provenance, Headliners up to ~$50,000, others). One-source amounts say so in the text. Checks: accuracy 0 problems, smoke 0 problems. Regress left to the app lane (UI reads the new keys). (newest first; one short entry per batch; older entries in `docs/archive/HISTORY.md`)
 - 13 Dec 2026 (data lane): ENC text as numbered step arrays for r56 (insurance fraud), r136, r137, r139. Other encounters still hold strings; convert when a source gives steps. Checks: accuracy 0, smoke 0.
