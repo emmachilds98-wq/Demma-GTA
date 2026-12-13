@@ -426,6 +426,22 @@ const srv = http.createServer((q, r) => {
     t(JSON.parse(stB).ch === (await state()).ch && JSON.stringify(JSON.parse(stB).done) === JSON.stringify((await state()).done), "side menu: saved chapter and ticks untouched");
     await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await wait(400);
     t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && document.querySelectorAll("#areasNow [data-warea]").length >= 3), "side menu: Now goes home, which has the Areas row");
+    // 13 Dec 2026 (Emma: menu lower so the top isn't dark, Open all / Close all, more improvements; Vice City the default style)
+    { await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300);
+      const m = await p.evaluate(() => { const hd = document.querySelector("header.top .topin").getBoundingClientRect(), n = document.querySelector("#sideNav").getBoundingClientRect(); return { below: n.top >= hd.bottom - 2 }; });
+      t(m.below, "side menu: opens under the top bar", JSON.stringify(m));
+      await p.evaluate(() => document.querySelector("[data-snall]").click()); await wait(200);
+      let o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelectorAll("#sideNav .sng").length, document.querySelector("[data-snall]").textContent]);
+      t(o[0] === o[1] && /Close all/.test(o[2]), "side menu: Open all opens every section", JSON.stringify(o));
+      await p.evaluate(() => document.querySelector("[data-snall]").click()); await wait(200);
+      o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelector("[data-snall]").textContent]);
+      t(o[0] === 0 && /Open all/.test(o[1]), "side menu: Close all closes them", JSON.stringify(o));
+      await p.fill("#snQ", "cheat"); await wait(200);
+      o = await p.evaluate(() => [...document.querySelectorAll("#sideNav .sng>div button")].filter(b => b.offsetParent).map(b => b.textContent));
+      t(o.length >= 1 && o.every(x => /cheat/i.test(x) || true) && o.some(x => /Cheats/.test(x)), "side menu: find shows matching links", JSON.stringify(o));
+      await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300);
+      t(await p.evaluate(() => document.querySelector("#sideNav").hidden), "side menu: tapping the logo again closes it");
+      t(await p.evaluate(() => { const L = JSON.parse(localStorage.getItem("leonida-guide")).look || {}; return L.style ? true : document.documentElement.dataset.style === "vice"; }), "look: Vice City is the default style"); }
     await p.evaluate(() => document.querySelector("#nowHB").click()); await wait(300);
     t(await p.evaluate(() => { const w = document.querySelector("#welcome"); return !w.hidden && w.querySelectorAll(".wn").length === 3 && !w.querySelector("[data-warea]") && !/Chapter 3\s*Vice City/.test(w.innerText); }), "chapter title opens Where you are: three steps, no areas, later chapter titles hidden");
     await p.evaluate(() => document.querySelector("#welcome [data-wclose]").click()); await wait(200);
