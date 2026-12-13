@@ -110,6 +110,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- 13 Dec 2026 (app, Emma: "Default back to top and back buttons to right side"): `.totop` sits right (was left), under the Back circle; fabPlace clears/sets `right` with a dragged place; saved places (`leonida-guide-fab`) reset once (flag `leonida-guide-fab-r`) so both start on the right. Checks: regress 332, accuracy 0, smoke 0.
 - **13 Dec (data lane): CHOICES `later` rewritten.** `later` now says only what changes after the mission (later missions, profile, relationship, ending, items); "Nothing changes later." where nothing does. Accuracy and smoke 0 problems.
 
 - 13 Dec 2026 (app, Emma: "Make it clear in choices for missions what I'll get for each choice cash value or of mission changes"): each CHOICES option's 4th field holds pay ("none ..." shows as No cash), cost and later; the choice box shows a green You get chip, a red Costs chip and a Changes later line (plus "Only on this path:" from only). A later line that mostly repeats What happens (half its words) is hidden (`chSame`). Data lane filled all 31 (PR 65, merged). Checks: regress 332, accuracy 0, smoke 0.
