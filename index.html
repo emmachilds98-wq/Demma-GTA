@@ -1364,7 +1364,7 @@ ul.anl{list-style:none;margin:6px 0;padding:0}ul.anl li{display:flex;align-items
 :root:not([data-style=classic]):not([data-style=vice]) .hero2 .ht{font-size:38px;font-weight:800;letter-spacing:.01em}
 :root:not([data-style=classic]):not([data-style=vice]) .hero2 a,:root:not([data-style=classic]):not([data-style=vice]) .hero2 .lnk{color:#67e8f9}
 :root:not([data-style=classic]):not([data-style=vice]) .hero2 .htp,:root:not([data-style=classic]):not([data-style=vice]) .hero2 .hp{color:#fff}
-:root:not([data-style=classic]):not([data-style=vice]) .nowban::after{background:linear-gradient(0deg,var(--bg),color-mix(in srgb,#7c3aed 35%,transparent) 70%,transparent)}
+/* 13 Dec 2026 (Emma: Now and Missions "seem dark ... check we're not unnecessarily darkening pages"): no purple wash over the chapter picture, only a short fade into the page; the Chapter 2 picture is a night shot, so it is lifted where it is a banner */:root:not([data-style=classic]):not([data-style=vice]) .nowban::after{background:linear-gradient(0deg,var(--bg),transparent 45%)}.nowban img[src*="pg01"],.ph img.phimg[src*="pg01"]{filter:brightness(1.7) saturate(1.1)}
 :root:not([data-style=classic]):not([data-style=vice]) nav.tabs{background:light-dark(#ffffffeb,#0b0912f0);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 :root:not([data-style=classic]):not([data-style=vice]) nav.tabs::before{display:none}
 :root:not([data-style=classic]):not([data-style=vice]) .tabsin button{color:var(--muted);font-weight:600}
@@ -2332,7 +2332,7 @@ const isOpen = id => openSet.has(id);
 /* GAPS #5 (wave 3): single-source details read the same everywhere: "(one guide …)", "(one source)", "(unconfirmed)" in card text get one amber italic style.
    The card-level "Unconfirmed" badge stays only for rows flagged r (the whole thing unconfirmed). */
 const UNC_RE = /\((?:one (?:source|guide|report)|unconfirmed|single source)[^)]*\)|\bOne guide only\b/gi, unc = t => String(t == null ? "" : t).replace(UNC_RE, m => `<span class="unc um">${m}</span>`);
-const head = (id, name, bds, has) => { bds = (bds || "") + missB(id); return `<div class="hd"><input type="checkbox" data-id="${id}" aria-label="Done: ${name.replace(/<[^>]+>|"/g,"")}"><button class="tg" type="button" aria-expanded="${isOpen(id)}"${has ? "" : " disabled"}><span class="tx"><span class="nm">${name}</span>${bds ? `<span class="bds">${bds}</span>` : ""}</span></button></div>`; };
+const head = (id, name, bds, has) => { bds = bds || ""; if (!/>(Gone after|Timed)/.test(bds)) bds += missB(id); /* 13 Dec 2026: no second badge where the card already flags it */ return `<div class="hd"><input type="checkbox" data-id="${id}" aria-label="Done: ${name.replace(/<[^>]+>|"/g,"")}"><button class="tg" type="button" aria-expanded="${isOpen(id)}"${has ? "" : " disabled"}><span class="tx"><span class="nm">${name}</span>${bds ? `<span class="bds">${bds}</span>` : ""}</span></button></div>`; };
 const mNo = m => ALL.filter(x => x.ch === m.ch).indexOf(m) + 1;
 
 
@@ -2667,6 +2667,11 @@ const missKind = id => !id ? "" : COLN[id] ? "Find" : /^m\d/.test(id) ? "Mission
 const missIn = k => { const E = ENDS[k] || {}, L = [];
   COL.filter(c => dlOf(c) === k).forEach(c => L.push({id:c[0], n:c[2], t:`Get it before ${E.m || "the chapter ends"}. ${c[3]}`.slice(0, 260), w:"", s:""}));
   (typeof MISS !== "undefined" ? MISS : []).filter(r => r[1] === k).forEach(r => L.push({id:r[0], n:r[0] ? nameOf(r[0]) : r[5], t:r[2], w:r[4] || "", s:r[3]}));
+  /* 13 Dec 2026: cards already flagged gone or timed in their own data (M, SIDE and SECRETS flag "x", M flag "t") join the list too */
+  const has = new Set(L.map(x => x.id)), one = t => (t || "").replace(/^([\s\S]*?\.)\s[\s\S]*$/, "$1");
+  ALL.filter(m => m.ch === k && /[xt]/.test(m.fl || "") && !has.has(m.id)).forEach(m => L.push({id:m.id, n:m.n, t:one(m.tip || m.o) || `Gone once Chapter ${k} ends.`, w:/t/.test(m.fl) ? "t" : "", s:""}));
+  Object.keys(SIDE).forEach(q => SIDE[q].forEach((x, i) => { const id = "sq" + q + "-" + i; if ((x[2] || "").includes("x") && sqCh(id) === k && !has.has(id)) L.push({id, n:x[0].split(":")[0], t:one(x[1]), w:"", s:""}); }));
+  SECRETS.filter(x => x[2] === k && (x[6] || "").includes("x") && !has.has(x[0])).forEach(x => L.push({id:x[0], n:x[1], t:`Gone once Chapter ${k} ends.`, w:"", s:""}));
   (typeof CODES !== "undefined" ? CODES : []).filter(c => c[4] && c[3] === k).forEach(c => L.push({id:"", n:"Code: " + c[0], t:`${c[1]}. ${c[2]}`, w:"", s:""}));
   (typeof TROPHIES !== "undefined" ? TROPHIES : []).filter(t => t[5] && t[4] === k).forEach(t => L.push({id:t[0], n:t[1] + " trophy", t:t[3], w:"", s:"possibly missable"}));
   return L; };
