@@ -685,6 +685,16 @@ const srv = http.createServer((q, r) => {
     await p.mouse.move(bb.x + 20, bb.y + 20); await p.mouse.down(); await wait(600); await p.mouse.move(bb.x + 120, bb.y - 150, { steps: 6 }); await p.mouse.up(); await wait(200);
     const b2 = await p.locator("#bkBtn").boundingBox(); t(Math.abs(b2.y - (bb.y - 170)) < 6 && await p.evaluate(() => location.hash) === "#more" && await p.evaluate(() => !!JSON.parse(localStorage.getItem("leonida-guide-fab") || "{}").bkBtn), "back: hold and drag moves it without going back, and the place is kept", JSON.stringify([bb, b2]));
     await p.evaluate(() => { localStorage.removeItem("leonida-guide-fab"); const k = document.querySelector("#bkBtn").style; k.left = k.top = k.bottom = ""; }); }
+  // 13 Dec 2026 (Emma: tidy the clothes type buttons; every mention of a mission or side job links to its guide)
+  { await p.evaluate(() => { const a = document.createElement("button"); a.dataset.sub = "looks"; a.dataset.lka = "ci"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(700);
+    const ct = await p.evaluate(() => { const b = [...document.querySelectorAll(".citype [data-cis]")]; const n = x => +x.querySelector("small").textContent; return { keys: b.map(x => x.dataset.cis), all: n(b[0]), sum: b.slice(1).reduce((t, x) => t + n(x), 0) }; });
+    t(ct.keys[0] === "all" && ct.keys.slice(1).every(k => ["Tops", "Bottoms", "Footwear", "Accessories", "Outfits", "Other"].includes(k)) && ct.all === ct.sum, "clothes: six tidy types with counts that add up to All", JSON.stringify(ct));
+    await p.evaluate(() => document.querySelector('.citype [data-cis="Tops"]').click()); await wait(400);
+    t(await p.evaluate(() => /pieces/.test(document.querySelector("#ciN").textContent) && document.querySelector('.citype [data-cis="Tops"]').classList.contains("on")), "clothes: a type filters the list");
+    await p.evaluate(() => document.querySelector('.citype [data-cis="all"]').click()); await wait(300);
+    await p.evaluate(() => { const a = document.createElement("button"); a.dataset.ipg = "g1"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(600);
+    t(await p.evaluate(() => [...document.querySelectorAll("#itemPg .nlk[data-jump]")].some(b => /^m\d/.test(b.dataset.jump))), "links: mission names on an item page open their guide");
+    await p.evaluate(() => { const i = document.querySelector("#itemPg"); if (i && !i.hidden) history.back(); }); await wait(400); }
   // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
   // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key
   { const ctx2 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });

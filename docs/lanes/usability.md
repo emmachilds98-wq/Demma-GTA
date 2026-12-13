@@ -18,6 +18,7 @@
 **Since handover**: Clothes grouped by wearer (one control: the switch, now Jason / Both / Lucia via `st.lkWho="B"`), Now Areas swipe row with hint `#areasHint`. **Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 13 Dec: side menu (under top bar, Open/Close all, find, counts, remembered), Vice City default, name links on item pages/Now/Missables, clothes type grid. regress 313.
 - 13 Dec: Home button + floating draggable Back/Top circles (Emma). regress 304. Next: ask Emma.
 - 13 Dec: joined duplicate records (SAMEG, one tick) + "which finds did you get?" sheet on mission ticks; regress 298. Next: Home button with floating Back/top circles.
 - 12 Dec 23:40 UTC: Missables page plus badges on every card kind (data/missables.js MISS, checker rule). Next: nothing queued; ask Emma.

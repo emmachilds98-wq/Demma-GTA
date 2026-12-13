@@ -210,6 +210,44 @@ Format: name (slot) where you get it [linked card id]. Save as `px/clothes/<slug
 - Crowex Ambassador Watch (Accessories): Free · Ch 3 · Casa Guardia [go25]
 - Crowex Octane Midas Watch (Accessories): Free · Ch 3 · Leonida Carrier Warehouse [go31]
 
+### App ids for these pictures (app lane, 13 Dec 2026)
+Every clothes card already has a picture slot: it shows the drawing until `pics.json` has a picture whose `items` holds the card's id, then shows the picture (tap for the lightbox). The id is `exId("ci", [brand, name])` in index.html: `xci-` + brand and name, lower-case, every run of other characters turned into one dash. For the 32 above the brand is "Found, earned and given (not sold)":
+
+- Alvan's Reward Glasses: `xci-found-earned-and-given-not-sold-alvan-s-reward-glasses`
+- Mind Maze Leg Tattoo: `xci-found-earned-and-given-not-sold-mind-maze-leg-tattoo`
+- Circles of Hell Tattoo Design: `xci-found-earned-and-given-not-sold-circles-of-hell-tattoo-design`
+- Fairyland Forest Gnome Tattoo Design: `xci-found-earned-and-given-not-sold-fairyland-forest-gnome-tattoo-design`
+- Matching Hand Tattoos: `xci-found-earned-and-given-not-sold-matching-hand-tattoos`
+- Cherry Popper T-Shirt: `xci-found-earned-and-given-not-sold-cherry-popper-t-shirt`
+- Luchador Mask: `xci-found-earned-and-given-not-sold-luchador-mask`
+- Genuine Cowboy Hat: `xci-found-earned-and-given-not-sold-genuine-cowboy-hat`
+- American Flag Aviators: `xci-found-earned-and-given-not-sold-american-flag-aviators`
+- Red Tiger Print Shirt: `xci-found-earned-and-given-not-sold-red-tiger-print-shirt`
+- Tommy Vercetti Hawaiian Shirt: `xci-found-earned-and-given-not-sold-tommy-vercetti-hawaiian-shirt`
+- Crowex Submerge Watch: `xci-found-earned-and-given-not-sold-crowex-submerge-watch`
+- Flat Earther's Hat: `xci-found-earned-and-given-not-sold-flat-earther-s-hat`
+- Stanley Engines Cap: `xci-found-earned-and-given-not-sold-stanley-engines-cap`
+- Sahara Mirage Cap: `xci-found-earned-and-given-not-sold-sahara-mirage-cap`
+- Hollow Earth T-Shirt: `xci-found-earned-and-given-not-sold-hollow-earth-t-shirt`
+- Taco Bomb Hat: `xci-found-earned-and-given-not-sold-taco-bomb-hat`
+- President Mask: `xci-found-earned-and-given-not-sold-president-mask`
+- Old People Masks or Caricature Masks: `xci-found-earned-and-given-not-sold-old-people-masks-or-caricature-masks`
+- Unique Ski Mask: `xci-found-earned-and-given-not-sold-unique-ski-mask`
+- Camo Hunting Outfit: `xci-found-earned-and-given-not-sold-camo-hunting-outfit`
+- Cellerica Cap: `xci-found-earned-and-given-not-sold-cellerica-cap`
+- Lucia's Free Sunglasses: `xci-found-earned-and-given-not-sold-lucia-s-free-sunglasses`
+- Mr Enigma x Peewees Cap and T-Shirt: `xci-found-earned-and-given-not-sold-mr-enigma-x-peewees-cap-and-t-shirt`
+- Circles of Hell Shirt: `xci-found-earned-and-given-not-sold-circles-of-hell-shirt`
+- Nola Relaxed Attire / Nola Refined Attire: `xci-found-earned-and-given-not-sold-nola-relaxed-attire-nola-refined-attire`
+- Crowex Octane Elite Watch: `xci-found-earned-and-given-not-sold-crowex-octane-elite-watch`
+- B&G Ark Royal Quantum Watch: `xci-found-earned-and-given-not-sold-b-g-ark-royal-quantum-watch`
+- B&G Ark Royal Ashore Watch: `xci-found-earned-and-given-not-sold-b-g-ark-royal-ashore-watch`
+- Novak Laurent Argonaut Watch: `xci-found-earned-and-given-not-sold-novak-laurent-argonaut-watch`
+- Crowex Ambassador Watch: `xci-found-earned-and-given-not-sold-crowex-ambassador-watch`
+- Crowex Octane Midas Watch: `xci-found-earned-and-given-not-sold-crowex-octane-midas-watch`
+
+For a shop piece (section B) it is `xci-<brand>-<name>` the same way, e.g. Brase "La Perle Tee" → `xci-brase-la-perle-tee`.
+
 ## B. Other newly added clothes
 `docs/CLOTHES-NEW.md` lists the 305 catalogue pieces added on 10 Dec (brand, slot, who). Only start these after A; a clean shop-display or character shot of each piece (Game8 and GTA 6 Fits pages show them).
 
