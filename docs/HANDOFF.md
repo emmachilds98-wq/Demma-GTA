@@ -110,6 +110,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- 13 Dec 2026 (app, Emma: "Make the page back up button come up sooner"): Back to top shows after min(600 px, 70% of the screen) instead of 1400 px. PR 67 (data lane: Bumper to Bumper, Heist Planning) merged and live. Checks: regress 332, accuracy 0, smoke 0.
 - **13 Dec (data lane): Bumper to Bumper and Heist Planning deepened.** Bumper to Bumper now has seven numbered steps (Euroform mod shop, nitrous, race, police chase, meetup, $500); Heist Planning has two parts (the four prep jobs, then the wait for Raul) with the heist clock and take figures. Accuracy and smoke 0 problems. Still thin: Get Your Wheels, Send Money to Lorena, Raul's Next Job, Encrypted Hard Drive.
 
 - 13 Dec 2026 (app, Emma: "Default back to top and back buttons to right side"): `.totop` sits right (was left), under the Back circle; fabPlace clears/sets `right` with a dragged place; saved places (`leonida-guide-fab`) reset once (flag `leonida-guide-fab-r`) so both start on the right. Checks: regress 332, accuracy 0, smoke 0.
