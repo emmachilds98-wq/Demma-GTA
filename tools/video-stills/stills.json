@@ -3310,6 +3310,18 @@
    "title": "GTA 6 - How To Get 30+ SECRET & HIDDEN MASKS! (All Locations)",
    "licence_checked": "2026-12-11",
    "licence": "youtube"
+  },
+  "B1PGgVT4yyc": {
+   "creator": "How to Everything",
+   "channel": "https://www.youtube.com/watch?v=B1PGgVT4yyc",
+   "title": "GTA 6 - SECRET PORTAL To The ORIGINAL VICE CITY (EASTER EGG)",
+   "licence_checked": "2026-12-13"
+  },
+  "Sm4cRpXbh50": {
+   "creator": "Dead Man Downunder",
+   "channel": "https://www.youtube.com/watch?v=Sm4cRpXbh50",
+   "title": "GTA 6 HAS A SECRET PORTAL TO THE ORIGINAL VICE CITY!",
+   "licence_checked": "2026-12-13"
   }
  },
  "stills": [
@@ -36633,6 +36645,54 @@
    "t": 251,
    "caption": "On Jason: Partial Grill Set, Gold Canine Panels",
    "who": "J"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 35,
+   "caption": "The radio tower building where the portal hunt starts"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 75,
+   "caption": "Flip the power switch at the tower"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 85,
+   "caption": "Then press the button"
+  },
+  {
+   "item": "e8",
+   "video": "Sm4cRpXbh50",
+   "t": 145,
+   "caption": "Look for the taped letter above the switch (here: PRESS W)"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 255,
+   "caption": "One of the LPL substation huts"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 555,
+   "caption": "Map: T.H. Power Station, the finish"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 575,
+   "caption": "The portal opening at the reactor"
+  },
+  {
+   "item": "e8",
+   "video": "B1PGgVT4yyc",
+   "t": 615,
+   "caption": "Through the portal: old Vice City"
   }
  ]
 }
