@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **13 Dec 2026, 23:55 UTC (fences thread): every fence reviewed.** `FENCE` rows now carry rate tiers per goods (drugs, jewellery, marked bills), how you're paid, first meeting, whether you can use them earlier (no guide finds a way before each story mission), rate raises (Tyrone Highest after Spin On This; Yasmani Highest after enough paid tips, end Ch 4; Randy's Dale Mamba opens advanced trackers) and when each stops. `fenceRow` renders them; the Who buys what list says how many open later; `FENCE_PNS` covers Pay 'n' Spray. Tips fixed (Medium cross-rates, raises). Sources in SWEEP-SEEN; clashes in CONFLICTS.
+
 - **13 Dec (data lane): eight more mission choices in CHOICES (now 39).** Island Dreams (Dobbs), Making Gainz (steroids), Eddie Acosta's party ($50,000 NFT), Company Property (crates, charges, grenade launcher vs LMG), Home Sweet Home (Andy's jacket, missable), Dirty Work, Company Cars, What's in the Bag? (necklace collateral). Dubious Provenance note records that two guides say trusting Halifax opens Part 3 while four say it doesn't. Accuracy and smoke 0 problems. Not done: Mr. Mangrove (a side job, no CHOICES key), Ride Or Die haggle and Here, Kitty Kitty bribe (cash saved, need a check of the mission names).
 
 - 13 Dec 2026, 22:40 UTC, app lane: merged data PRs 69 (Activities rows, darts/bowling/tennis/lockpicking answers), 70 (eight Ch 3 people) and 71 (Dubious Provenance: three decisions, six options). choiceBox: options named "Choice N: …" are grouped under "Decision N" headings with the prefix dropped, and each decision keeps its own pick (`st.pick["<id>:N"]`; pickSet re-renders by the id before the colon). Regress 337.
