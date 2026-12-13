@@ -1,4 +1,4 @@
-> **Latest (10 Dec 2026, Emma at 90% usage)**: restart from `docs/HANDOFF.md` §4 (rules and ranked backlog with lane, model and sources for each item). Rules: 2 lanes + pictures, Sonnet routine / Opus UI and reviews, bulk sources first, push each finished piece live without asking, few spoiler-free replies (she is in Chapter 2), no outbound see-more links, never lose ids or ticks. Older prompts: `docs/archive/HISTORY.md`.
+> **Latest (13 Dec 2026, Emma in Chapter 3, Ultimate Edition)**: two cloud lanes (app on Opus, data on Sonnet) plus pictures on her PC. Pull main, read CLAUDE.md, the newest `docs/HANDOFF.md` Log entry and `git log -20`, and continue from there. Done 13 Dec: private map layer icons and filters, PR 60. Open: map clash check (data), Chapter 3 guides with pictures, parts and waits, thin menu pages, no duplicates anywhere. Checks once per batch: check_accuracy.js, smoke.js, regress.js, then /go-live.
 
 # Starter prompts
 
