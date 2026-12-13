@@ -656,6 +656,19 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { for (const id of ["m2-21", "g1"]) { const i = document.querySelector(`input[data-id="${id}"]`); if (i && i.checked) i.click(); } }); await wait(300);
     s4 = await state(); t(!s4.done["m2-21"] && !s4.done.go4, "joined records: unticking one unticks both");
     await p.evaluate(() => { const g = document.querySelector("#gask"); if (g) g.hidden = true; }); }
+  // 13 Dec 2026 (Emma: a Home button that goes to the start; Back as a floating circle that also closes popped-up pages; hold and drag to move)
+  { const before = JSON.stringify(await state()); await p.evaluate(() => { location.hash = "missions"; }); await wait(400); await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
+    const vis = () => p.evaluate(() => ({ h: location.hash, bk: !document.querySelector("#bkBtn").hidden, ip: !document.querySelector("#itemPg").hidden }));
+    t((await vis()).bk, "back: the floating Back circle shows after moving between pages");
+    await p.evaluate(() => { const a = document.createElement("button"); a.dataset.ipg = "w1"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(500);
+    let v = await vis(); t(v.ip && v.bk, "back: shows on a popped-up page", JSON.stringify(v));
+    await p.click("#bkBtn"); await wait(500); v = await vis(); t(!v.ip && v.h === "#collect", "back: closes the popped-up page first", JSON.stringify(v));
+    await p.click("#homeBtn"); await wait(600); v = await vis(); t(v.h === "#now" && !v.bk && await p.evaluate(() => document.body.dataset.view === "now" && scrollY === 0), "home: goes to the start of Now and clears the Back trail", JSON.stringify(v));
+    t(JSON.stringify(await state()) === before, "home: changes no ticks or chapter");
+    await p.evaluate(() => { location.hash = "more"; }); await wait(500); const bb = await p.locator("#bkBtn").boundingBox();
+    await p.mouse.move(bb.x + 20, bb.y + 20); await p.mouse.down(); await wait(600); await p.mouse.move(bb.x + 120, bb.y - 150, { steps: 6 }); await p.mouse.up(); await wait(200);
+    const b2 = await p.locator("#bkBtn").boundingBox(); t(Math.abs(b2.y - (bb.y - 170)) < 6 && await p.evaluate(() => location.hash) === "#more" && await p.evaluate(() => !!JSON.parse(localStorage.getItem("leonida-guide-fab") || "{}").bkBtn), "back: hold and drag moves it without going back, and the place is kept", JSON.stringify([bb, b2]));
+    await p.evaluate(() => { localStorage.removeItem("leonida-guide-fab"); const k = document.querySelector("#bkBtn").style; k.left = k.top = k.bottom = ""; }); }
   // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
   // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key
   { const ctx2 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });
