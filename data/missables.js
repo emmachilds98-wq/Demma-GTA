@@ -54,3 +54,12 @@ const MISS = [
  // Chapter 5
  ["", 5, "Your relationship level is locked once the finale starts, even if you load an older save.", "", "", "Relationship level"]
 ];
+
+/* SAME: one thing kept under two records (13 Dec 2026, Emma: "Align pages better so we don't have duplicate records of quests and side missions and collects").
+   Ticking either id ticks both, everywhere; both ids stay (old ticks keep working). Unique guns (WUNQ uv… with a COL id) and SQ_SEC pairs are joined by the app
+   automatically; list only the other pairs here: [id, id]. */
+const SAME = [
+ ["m2-21", "go4"],   // Hit Kingpin Bowling: optional mission and gang operation card
+ ["a25", "c35"],     // Study animals: activity and collectible set
+ ["sq3-6", "e14"]    // Capri Cops, By Invitation Only: side job and secret with the full steps
+];

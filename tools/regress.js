@@ -645,6 +645,17 @@ const srv = http.createServer((q, r) => {
       const y = [...document.querySelectorAll(".chz[data-cn]")].find(c => c.dataset.cn === n); const li = [...y.querySelectorAll("li")]; return { on: y.querySelector(".chzt .on").dataset.chzt, ok: li.every(l => l.classList.contains("none") || l.querySelector(".cs.ps-e")), what: li.every(l => l.classList.contains("none") || /What happens:/.test(l.textContent)) }; });
     t(r && r.on === "e" && r.ok && r.what, "choices: the Evil tab shows only Evil options, each with what happens", JSON.stringify(r));
     t(JSON.stringify(await state()) === before, "choices: switching tabs saves nothing"); }
+  // 13 Dec 2026 (Emma: no duplicate records; "ask when I tick it which did I collect"): joined ids share one tick; ticking a mission asks about its finds
+  { await p.evaluate(() => { location.hash = "missions"; }); await wait(600); const ch0 = (await state()).ch;
+    await p.evaluate(() => { const i = document.querySelector('input[data-id="m2-21"]'); i.click(); }); await wait(400);
+    const ask = await p.evaluate(() => { const g = document.querySelector("#gask"); return g && !g.hidden ? [...g.querySelectorAll("input")].map(i => i.value) : null; });
+    let s4 = await state(); t(s4.done["m2-21"] && s4.done.go4, "joined records: ticking Hit Kingpin Bowling also ticks its gang operation card");
+    t(ask && ask.includes("g1") && !s4.done.g1, "tick prompt: lists the shotgun grabbed in that mission and ticks nothing yet", JSON.stringify(ask));
+    await p.evaluate(() => { document.querySelector('#gask input[value="g1"]').click(); document.querySelector('#gask [data-gask="ok"]').click(); }); await wait(300);
+    s4 = await state(); t(s4.done.g1 && s4.done.uv67 && s4.ch === ch0 && await p.evaluate(() => document.querySelector("#gask").hidden), "tick prompt: the picked find is ticked in Collect and the gun list, chapter unchanged");
+    await p.evaluate(() => { for (const id of ["m2-21", "g1"]) { const i = document.querySelector(`input[data-id="${id}"]`); if (i && i.checked) i.click(); } }); await wait(300);
+    s4 = await state(); t(!s4.done["m2-21"] && !s4.done.go4, "joined records: unticking one unticks both");
+    await p.evaluate(() => { const g = document.querySelector("#gask"); if (g) g.hidden = true; }); }
   // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
   // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key
   { const ctx2 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });
