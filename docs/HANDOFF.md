@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **13 Dec (data lane): eight more mission choices in CHOICES (now 39).** Island Dreams (Dobbs), Making Gainz (steroids), Eddie Acosta's party ($50,000 NFT), Company Property (crates, charges, grenade launcher vs LMG), Home Sweet Home (Andy's jacket, missable), Dirty Work, Company Cars, What's in the Bag? (necklace collateral). Dubious Provenance note records that two guides say trusting Halifax opens Part 3 while four say it doesn't. Accuracy and smoke 0 problems. Not done: Mr. Mangrove (a side job, no CHOICES key), Ride Or Die haggle and Here, Kitty Kitty bribe (cash saved, need a check of the mission names).
+
 - 13 Dec 2026, 22:40 UTC, app lane: merged data PRs 69 (Activities rows, darts/bowling/tennis/lockpicking answers), 70 (eight Ch 3 people) and 71 (Dubious Provenance: three decisions, six options). choiceBox: options named "Choice N: …" are grouped under "Decision N" headings with the prefix dropped, and each decision keeps its own pick (`st.pick["<id>:N"]`; pickSet re-renders by the id before the colon). Regress 337.
 - **13 Dec (data lane): Dubious Provenance choices rebuilt (Emma: what happens to the statue).** CHOICES now has all three decisions (give or reject the statue, trust or don't trust at the motel, spare or shoot): giving keeps the watch and the statue comes back in the lockup on every route; rejecting loses the watch and risks losing the whole strand if you never call Halifax before Chapter 3 ends. Walk card parts match. **Still to sweep:** the other 30 choices for items, cash and people (pay/cost/later exist but items-returned wording is thin).
 
