@@ -639,6 +639,12 @@ const srv = http.createServer((q, r) => {
   }
   // 13 Dec 2026 (Emma: dark fade from the left on Now and Missions): the playthrough-style pill row must not carry the photo strip's dark overlay
   t(await p.evaluate(() => [...document.querySelectorAll('.psb[role=group]')].every(e => ["none", "normal"].includes(getComputedStyle(e, "::after").content))), "no dark overlay from the Good/Neutral/Evil pill row");
+  // 13 Dec 2026 (Emma: "tab between the good neutral and evil choices ... And their consequences"): tabs only change the view
+  { await p.evaluate(() => { location.hash = "missions"; }); await wait(600); const before = JSON.stringify(await state());
+    const r = await p.evaluate(() => { const x = [...document.querySelectorAll(".chz[data-cn]")].find(c => c.querySelector('[data-chzt="e"]')); if (!x) return null; const n = x.dataset.cn; x.querySelector('[data-chzt="e"]').click();
+      const y = [...document.querySelectorAll(".chz[data-cn]")].find(c => c.dataset.cn === n); const li = [...y.querySelectorAll("li")]; return { on: y.querySelector(".chzt .on").dataset.chzt, ok: li.every(l => l.classList.contains("none") || l.querySelector(".cs.ps-e")), what: li.every(l => l.classList.contains("none") || /What happens:/.test(l.textContent)) }; });
+    t(r && r.on === "e" && r.ok && r.what, "choices: the Evil tab shows only Evil options, each with what happens", JSON.stringify(r));
+    t(JSON.stringify(await state()) === before, "choices: switching tabs saves nothing"); }
   // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
   // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key
   { const ctx2 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });
