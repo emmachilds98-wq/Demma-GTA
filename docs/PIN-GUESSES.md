@@ -23,3 +23,19 @@ Run `node tools/pin_audit.js --md docs/PIN-GUESSES.md`. Each needs a real pin (G
 - v36 Emerus on a car transporter: region
 - v38 Gold cars and more: Vice City: town (Vice City)
 - s12 Andy's jacket for Lucia: town (Key Lento)
+
+## Map clash audit, 13 Dec 2026 (`node tools/dump_pins.js /tmp/ours.json && python3 tools/pin_clash.py /tmp/ours.json`)
+9,055 pins checked against the day-map water, each other and the place list.
+
+**Fixed from the sources (gtadb place list wins over a fan map, ACCURACY §1):** 7 `mp` rows that repeated a place already in the place list 63 to 356 m away (Ambrosia Raceway Park, Thrillbilly Mud Club, Marshland Animal Park, Lake Tallaloko, Kowaachobee Hotel & Casino, Courtland Park Tennis Complex, Paradise Garage) removed; 9 `rl` leads at exactly the same spot and item as a `re` random-event spot (Dumpster Lawyer x4, Choke-Out Challenge, Bear in a Dumpster and the like) dropped by a rule at the end of data/map.js.
+
+**Checked and fine:** most "same name far apart" pairs are vehicles (a standout car's find spot against where the model spawns) or chains with many branches (Cluckin Bell, Joyeria Empeños); stacked pins are a find lying at a landmark (cards, safes, loot boxes at GPL places); pins in water that are boats, dives, piers, ships, lakes or bridges.
+
+**Needs a PC map reading (sources can't settle):**
+- GPL "Liberty State? spot" (1523, -7073): gtadb's own point, 3 km out in open sea on the day map. Probably the real-world name leaking through; check in game or drop it.
+- Spaceship House: our WAiNK scan pin (-3194, 4074) against the place list (-5681, 6858), 3.7 km apart. One is wrong.
+- Vice Beach Marina: transport pin (960, 1734) against the place list (1357, -112), 1.9 km apart.
+- Thicc Herbie: scan pin -4915,-7171 against GPL -4427,-6810 (607 m; another scan pin sits 56 m from GPL).
+- Mile Zero Air Station: transport pin 256 m from the GPL one. Mason's Shrimp Shack (82 m) and The Atoll (143 m): food pin against GPL.
+- Rugger Henshaw Rhode (standout car, -2169, 4419): 295 m out in Lake Leonida. Drug Mule KZ-59 (-7471, -5339) 202 m offshore; Nudist Gathering and Terrible Tim (leads) 59 and 202 m offshore; Yellow Loot Box (garage shelf) at 837, -2173 is 89 m offshore.
+- Walrus Mailbox is in two layers 98 m apart (hp -2906,-6181; yl -2854,-6264): one point is wrong.
