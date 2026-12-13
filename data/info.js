@@ -91,7 +91,6 @@ const TIPS = [
  ["On foot",[
   ["Run and sprint","Click L3 to run, click it again to sprint. Tapping Cross / A no longer sprints on foot (it still does on a bicycle).",{k:"Click L3, click again to sprint",n:1}],
   ["Jump and climb","Cross / A jumps and climbs. Press it again just as you reach the top to jump straight on without losing speed.",{h:1}],
-  ["Slide over a bonnet","Sprint at a car and press Cross / A as you reach it.",{h:1}],
   ["Crouch","Circle / B. You're harder to spot and quieter when you move slowly."],
   ["Rest, lean, sit",["Stand right next to a railing, wall or car.","Hold Circle / B.","At the edge of a dock or pool you sit and dangle your feet."],{n:1,h:1}],
   ["Trick dive","Hold Cross / A at the edge of a dock or the water.",{n:1,h:1}],
@@ -385,7 +384,6 @@ const TIPS = [
   ["Phone and map","Phone: D-pad Up. Map: Touchpad / View. Pause: Options / Menu."],
   ["Quick Navigation",["Hold D-pad Down: nearby shops and activities with distances.","Highlight one and click R3 / RS to set a waypoint."],{n:1,h:1}],
   ["Save your game",["Leave any mission first.","Options / Menu, then Game, then Save Game.","Saving doesn't move the clock, unlike sleeping. There are 15 slots: keep a spare save before big choices."]],
-  ["Story diary","Map, then D-pad Right, then the pink Story diary."],
   ["Scroll Snapmatic","Posts on your phone's Snapmatic feed can mark new places and start side jobs; some pin themselves on your map. Locals also post about gyms and meditation spots. The news app, the radio and notice boards point to things to do too.",{h:1}]]],
  /* Phone apps (7 Dec 2026, mechanics lane): GTA Boom and Of Zen and Computing app lists agree unless marked u. */
  ["Phone apps",[
@@ -877,7 +875,6 @@ const ROBS = [
  [1,"loot","Domestobot's stash","stash","Levelheaded Machining Co., Salton, Vice City.","e79"],
  [1,"loot","Talking parrot","about $1,300 plus loot","Three Sheets Liquor yard, after Shirley's rum errand.","e23"],
  [1,"loot","Yellow loot boxes","small cash and items","Unguarded boxes all over the map: switch the layer on and grab the ones on your way.","mly:yl"],
- [1,"loot","Luxury watches","no cash: wear them (fences won't buy watches)","45 watches lying in houses and hideouts, each with a note on where.","mly:lw"],
  [2,"loot","Belpoint wreck safe","$153 cash and a luxury watch","The yacht on Belpoint, west of Capri. Code 731997 behind the painting. The watch is a wardrobe accessory only: no fence buys watches.","e81"],
  [2,"loot","Rainy Day Fund","$5,000","Lockbox at Jason's burned house, Key Lento, as Lucia.","e24"],
  [2,"loot","Abandoned laundromat wall safe","cash and a card","North-west Belville. Code 62412 is under the card on the top floor.","e82"]
