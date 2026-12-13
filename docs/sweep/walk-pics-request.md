@@ -255,3 +255,6 @@ For a shop piece (section B) it is `xci-<brand>-<name>` the same way, e.g. Brase
 - Finds, secrets and encounters: 229 of 505 have no picture. The list by chapter is `docs/COVERAGE.md` (Chapter 2 and 3 first, as Emma is there). Many are random encounters with no fixed spot, so only save a picture if a guide shows the actual scene.
 - Guns and melee: 4 without a picture. Shops: 20 without. Cars: 437 of 618 without; the ones with image URLs already found are in `docs/sweep/picture-queue.md` and `docs/sweep/gaps-with-private-pics.json`.
 - Salon looks: 41 of 414 still show the drawing.
+
+## Chapter 3 first (13 Dec 2026, Emma is in Chapter 3)
+Do these before anything else: Dealer's Choice (12 steps), The Missing Link (13), Yasmani's Jewelry Jobs (6; the sq3-4 card part 1 too), Join a Street Race (Yago 1), Race Against Yago (Yago 3), Security Expert, Buddy? (Kyle 3), Send Money to Lorena and Send More Money to Lorena (BuckMe screen), Encrypted Hard Drive, Heist Planning and Raul's Next Job (planning room, only if a guide shows it). Then the Chapter 3 side cards sq3-0 to sq3-5 still missing steps (see walk-pics-done.md). Dubious Provenance is now three parts but steps still count 1 to 4 across the card, so existing pictures stay valid.
