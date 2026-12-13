@@ -118,3 +118,7 @@ Picture key on the private site: `px-walk-<card>-<step>` (registered in pics.jso
 
 - Cars: 394 of the 437 on the coverage list already had a private picture. Added d159 and d425 (PowerPyx in-game menu, key `px-pp-car-<id>`). d87 has no picture: PowerPyx shows the '80 Impaler, not the '20.
 - Standout cars: 177 "where it is parked" map pictures added to their car items (PowerPyx standout pages, key `px-pp-stmap-<id>`).
+- Magazines and style magazines: scene and map pictures for mt1-mt17, mj1-mj13 and the Lucia set (ml), keys `px-pp-spot-<id>` / `px-pp-map-<id>` (PowerPyx).
+- Magazine groups c1, c3, c4, c5, c6: in-scene rack pictures, keys `px-pp-mag<n>` (PowerPyx).
+- Watches: Crowex Octane Elite, Octane Midas, Submerge and B&G Ark Royal Quantum (the other watch variants could not be matched safely).
+- 1010 murals (c8): five mural pictures, keys `px-pp-mural<n>`.
