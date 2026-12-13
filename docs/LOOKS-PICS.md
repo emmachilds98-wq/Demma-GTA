@@ -243,22 +243,15 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | id | design (style) | parlour |
 |-|-|-|
 
-## Piercings (4 missing)
+## Piercings (0 missing)
 
 | id | piercing | needs | who can have it |
 |-|-|-|-|
-| xpc-j-right-brow-hoop-silver | Right Brow Hoop (Silver) | Jason | Jason only |
-| xpc-j-nose-ring-silver | Nose Ring (Silver) | Jason | Jason only |
-| xpc-l-nose-ring-gold-diamond | Nose Ring (Gold & Diamond) | Lucia | Lucia only |
-| xpc-l-nose-ring-stud-gold-diamond | Nose Ring & Stud (Gold & Diamond) | Lucia | Lucia only |
 
-## Grills (6 missing)
+## Grills (3 missing)
 
 | id | set | needs |
 |-|-|-|
 | xgz-j-partial-grill-set-gold-canine-panels | Gold Canine Panels | Jason |
-| xgz-l-full-grill-set-gold-window-frame | Gold Window Frame | Lucia |
 | xgz-j-full-grill-set-gold-panels | Gold Panels | Jason |
-| xgz-l-full-grill-set-gold-panels | Gold Panels | Lucia |
 | xgz-j-full-grill-set-gold-pink-bejewelled | Gold & Pink Bejewelled | Jason |
-| xgz-l-full-grill-set-gold-diamond-bejewelled | Gold & Diamond Bejewelled | Lucia |
