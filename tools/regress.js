@@ -102,6 +102,10 @@ const srv = http.createServer((q, r) => {
     const s3 = await state(); t(!(s3.route || {}).vp && JSON.stringify(s3.done) === doneBefore, "layers: Reset route clears the stops and leaves ticks alone");
     await p.evaluate(() => document.querySelector("[data-pclose]").click());
     await mf("open"); await mf("alloff"); t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll(".lyd").length), "layers: Clear all turns them off");
+    /* review 7 Dec 2026: Deadlines only hides layer spots, ATMs and places so the deadline pins aren't buried; the header says so */
+    await mf("reset"); await mf("due"); await wait(300);
+    t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll("#lmap .atmd").length && /layers hidden \(Deadlines only\)/.test(document.querySelector("#mapN").textContent)), "map: Deadlines only hides layer spots and ATMs and says so");
+    await mf("due"); await wait(300); t(await p.evaluate(() => +document.body.dataset.lyn > 0), "map: turning Deadlines only off brings the layer spots back");
     await mf("reset"); await mf("close"); }
 
   // filter sheet: folding parts, open state kept as a display setting only
@@ -756,6 +760,21 @@ const srv = http.createServer((q, r) => {
     await q.goto("https://emmachilds98-wq.github.io/Demma-GTA/#now"); await q.waitForTimeout(1000);
     t(JSON.stringify(await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).done)) === JSON.stringify(ref.done), "old site keeps its progress after the move");
     await ctx2.close(); }
+  // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
+  // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
+  { const ctx3 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx3.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("fan layers: page error: " + e.message));
+    const FAKE = 'const EXTRA = {cap:{}, src:{}, add:[], credits:[], layers:{bPW:{name:"Pawn shops", kind:"hobby", ch:1, items:[], order:0, about:"x", src:"x", pts:[[100,100,40,"Test Pawn","","fanmap"]]}, bGS:{name:"Gas stations", kind:"hobby", ch:1, items:[], order:0, about:"x", src:"x", pts:[[300,300,40,"Test Gas","","fanmap"],[350,350,40,"Test Gas 2","","fanmap"]]}}};\nif (typeof LAYERS !== "undefined" && EXTRA.layers) Object.assign(LAYERS, EXTRA.layers);';
+    await q.route(/data\/extra\.js/, r => r.fulfill({ contentType: "text/javascript", body: FAKE }));
+    await q.addInitScript(s => { if (!sessionStorage.getItem("rg")) { sessionStorage.setItem("rg", 1); localStorage.setItem("leonida-guide", JSON.stringify(s)); } window.__noBrief = 1; }, SEED);
+    await q.goto(base + "#map"); await q.waitForTimeout(2500); await q.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } });
+    await q.evaluate(() => document.querySelector('#mapIx [data-ix="rob"]').click()); await q.waitForTimeout(400);
+    t(await q.evaluate(() => { const r = document.querySelector('#pinSheet .mfr[data-mf="ly:bPW"]'); return !!r && !!r.querySelector("svg path[transform]") && !/found/.test(r.textContent); }), "fan layers: Pawn shops has its own switch and glyph in Robberies, no found count");
+    await q.evaluate(() => document.querySelector('#mapIx [data-ix="veh"]').click()); await q.waitForTimeout(400);
+    const gs = await q.evaluate(() => [...document.querySelectorAll("#pinSheet .mfr b")].filter(x => x.textContent === "Gas stations").length + "|" + !!document.querySelector('#pinSheet .mfr[data-mf="ly:bGS"]') + "|" + (document.querySelector('#pinSheet .mfr[data-mf="pc:gas"] small') || {}).textContent);
+    t(/^1\|false\|.*2 more dashed/.test(gs), "fan layers: extra gas stations join the one Gas stations switch", gs);
+    const n0 = await q.evaluate(() => +document.body.dataset.lyn); await q.evaluate(() => document.querySelector('#pinSheet .mfr[data-mf="pc:gas"]').click()); await q.waitForTimeout(600);
+    const n1 = await q.evaluate(() => +document.body.dataset.lyn); t(n0 - n1 === 2 || n1 - n0 === 2, "fan layers: the joined spots follow the Gas stations switch", n0 + " -> " + n1);
+    await ctx3.close(); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);
