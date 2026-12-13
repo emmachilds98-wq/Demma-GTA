@@ -275,6 +275,15 @@ const srv = http.createServer((q, r) => {
     if (onMap) { await p.evaluate(() => document.querySelector('#wantBox [data-mf2="want"]').click()); await wait(1500);
       t(await p.evaluate(() => document.querySelectorAll(".mp.wnt").length >= 1 && /My list only/.test(document.querySelector("#mapT").textContent)), "My list on the map: starred pins only, with a removable chip");
       await p.evaluate(() => document.querySelector('#mapT [data-mf="want"]').click()); await wait(300); t(await p.evaluate(() => !/My list only/.test(document.querySelector("#mapT").textContent)), "My list chip clears"); } }
+  { // 13 Dec 2026 product review: typo search, everyday words, chain shops as one row
+    await p.evaluate(() => { location.hash = "now"; }); await wait(400); await closeW();
+    await p.fill("#q", "tatoo"); await p.dispatchEvent("#q", "input"); await wait(900);
+    t(await p.evaluate(() => /Showing results for tattoo/.test(document.querySelector("#resList").textContent) && document.querySelectorAll("#resList .it").length > 3), "search: a typo (tatoo) is retried as tattoo and says so");
+    await p.fill("#q", "silencer"); await p.dispatchEvent("#q", "input"); await wait(900);
+    t(await p.evaluate(() => /suppressor/i.test(document.querySelector("#resList").textContent) && document.querySelectorAll("#resList .it").length > 0), "search: silencer finds the suppressor guns");
+    await p.fill("#q", "clothes shop"); await p.dispatchEvent("#q", "input"); await wait(900);
+    t(await p.evaluate(() => { const c = [...document.querySelectorAll("#resList .it.sq")].filter(x => /^Slinger$/.test(x.querySelector("b").textContent.trim())); return c.length === 1 && /\d+ shops/.test(c[0].textContent) && c[0].querySelectorAll("[data-mpin]").length > 1; }), "search: a chain of shops is one row listing its areas");
+    await p.fill("#q", ""); await p.dispatchEvent("#q", "input"); await wait(200); }
   // REVIEW-3 batch 1, clearer cards and pins (6 Dec 2026)
   { // #7: a new search starts at the top, even after scrolling the Now page
     await p.evaluate(() => { location.hash = "now"; }); await wait(400); await closeW(); await p.evaluate(() => window.scrollTo(0, 2500)); await wait(150);

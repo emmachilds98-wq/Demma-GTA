@@ -2282,13 +2282,13 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-pick
 /* 13 Dec 2026 (Emma: "Make it clear in choices for missions what I'll get for each choice cash value or of mission changes for other choices I should know"):
    each option's 4th field (CHOICES in data/missions.js) may hold pay (cash you get, "none" for none), cost (cash you hand over) and later (what changes afterwards);
    its only list (cards that only happen on that path) is named under Changes later too. Shown as a green You get / red Costs chip and a Changes later line. */
-const chMoney = o => { const x = o[3] || {}, p = x.pay, c = x.cost; if (!p && !c) return ""; return `<span class="chm">${p ? `<span class="bd ${/^none\b/i.test(p) ? "" : "g"}">${/^none\b/i.test(p) ? "No cash" + p.replace(/^none\b/i, "") : "You get " + p}</span>` : ""}${c ? `<span class="bd r">Costs ${c}</span>` : ""}</span>`; };
+const chMoney = o => { const x = o[3] || {}, p = x.pay, c = x.cost; if (!p && !c) return ""; return `<span class="chm">${p ? `<span class="bd ${/^none\b/i.test(p) ? "" : "g"}">${/^none\b/i.test(p) ? "No cash" + p.replace(/^none\b/i, "") : "You get " + p}</span>` : ""}${c && !chSame(c, o[2]) ? `<span class="bd r">${/[$\d]/.test(c) ? "Costs" : "Catch:"} ${c}</span>` : ""}</span>`; }; /* a cost that only repeats What happens is left out; one with no amount reads "Catch:" */
 const chSame = (a, b) => { const w = t => String(t || "").toLowerCase().replace(/<[^>]*>/g, "").match(/[a-z0-9$]{4,}/g) || [], A = w(a), B = new Set(w(b)); return A.length > 0 && A.filter(x => B.has(x)).length / A.length >= 0.5; }; /* a Changes later line that mostly repeats What happens is left out */
 const chLater = o => { const x = { ...(o[3] || {}) }; if (x.later && chSame(x.later, o[2])) delete x.later; const on = (x.only || []).map(id => typeof nameOf === "function" ? nameOf(id) : id).filter(Boolean); if (!x.later && !on.length) return ""; return `<span class="chc chl"><b>Changes later:</b> ${x.later || ""}${on.length ? `${x.later ? " " : ""}Only on this path: ${on.join(", ")}.` : ""}</span>`; };
 const choiceBox = n => { const c = CHOICES[n]; if (!c) return ""; const s = st.style, tab = CHZT[n] || s || "all", cnt = k => c.o.filter(o => o[0].includes(k)).length;
   const list = tab === "all" ? c.o : c.o.filter(o => o[0].includes(tab));
   const tabs = `<div class="chzt" role="tablist" aria-label="Show choices by style">${[["all", "All", c.o.length]].concat(Object.keys(PSTYLE).map(k => [k, PSTYLE[k][0], cnt(k)])).map(([k, l, m]) => `<button type="button" role="tab" data-chzt="${k}" class="ps-${k}${tab === k ? " on" : ""}" aria-selected="${tab === k}">${l} <small>${m}</small></button>`).join("")}</div>`;
-  return `<div class="chz" data-cn="${n.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"><div class="chzh"><b>Choice${c.o.length > 1 ? "s" : ""} here${c.u ? ' <span class="bd y">Unconfirmed</span>' : ""}</b></div>${tabs}<ul>${list.map(o => { const oi = c.o.indexOf(o), pid = CHID(n), pk = pid && st.pick && pid in st.pick ? st.pick[pid] : -1, fit = s && o[0].includes(s); const tags = o[0].split("").map(k => `<span class="cs ps-${k}">${PSTYLE[k][0]}</span>`).join("") || '<span class="cs bad">Avoid</span>'; return `<li class="${fit ? "fit" : ""}${pk === oi ? " pk" : pk >= 0 ? " np" : ""}">${tags}${pk === oi ? '<span class="cs pkb">Your pick</span>' : ""}<b>${o[1]}</b>${chMoney(o)}<span class="chc"><b>What happens:</b> ${o[2] || "Nothing else changes, as far as guides know."}</span>${chLater(o)}${fit && pk < 0 ? '<em class="fitm">Fits your style</em>' : ""}${pid && c.o.length > 1 ? `<button type="button" class="pkbtn" data-pick="${pid}" data-pi="${oi}" aria-pressed="${pk === oi}">${pk === oi ? "Not sure? Clear my pick" : "I picked this"}</button>` : ""}</li>`; }).join("") || `<li class="none">No ${PSTYLE[tab][0]} option here. Tap All to see the others.</li>`}</ul>${c.n ? `<p class="note"><b>Either way:</b> ${c.n}</p>` : ""}</div>`; };
+  return `<div class="chz" data-cn="${n.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"><div class="chzh"><b>Choice${c.o.length > 1 ? "s" : ""} here${c.u ? ' <span class="bd y">Unconfirmed</span>' : ""}</b></div>${tabs}<ul>${list.map(o => { const oi = c.o.indexOf(o), pid = CHID(n), pk = pid && st.pick && pid in st.pick ? st.pick[pid] : -1, fit = s && o[0].includes(s); const tags = o[0] === "gne" ? '<span class="cs any">Any style</span>' : o[0].split("").map(k => `<span class="cs ps-${k}">${PSTYLE[k][0]}</span>`).join("") || '<span class="cs bad">Avoid</span>'; /* 13 Dec 2026 review: "gne" read as GoodNeutralEvil */ return `<li class="${fit ? "fit" : ""}${pk === oi ? " pk" : pk >= 0 ? " np" : ""}">${tags}${pk === oi ? '<span class="cs pkb">Your pick</span>' : ""}<b>${o[1]}</b>${chMoney(o)}<span class="chc"><b>What happens:</b> ${o[2] || "Nothing else changes, as far as guides know."}</span>${chLater(o)}${fit && pk < 0 ? '<em class="fitm">Fits your style</em>' : ""}${pid && c.o.length > 1 ? `<button type="button" class="pkbtn" data-pick="${pid}" data-pi="${oi}" aria-pressed="${pk === oi}">${pk === oi ? "Not sure? Clear my pick" : "I picked this"}</button>` : ""}</li>`; }).join("") || `<li class="none">No ${PSTYLE[tab][0]} option here. Tap All to see the others.</li>`}</ul>${c.n ? `<p class="note"><b>Either way:</b> ${c.n}</p>` : ""}</div>`; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-chzt]"); if (!b) return; e.stopPropagation(); const x = b.closest(".chz[data-cn]"); if (!x) return; const n = x.dataset.cn; CHZT[n] = b.dataset.chzt;
   document.querySelectorAll(".chz[data-cn]").forEach(y => { if (y.dataset.cn === n) y.outerHTML = choiceBox(n); }); }, true);
 document.addEventListener("click", e => { const b = e.target.closest("[data-pstyle]"); if (!b) return; e.stopPropagation(); const k = b.dataset.pstyle; st.style = st.style === k ? "" : k; save();
@@ -4554,6 +4554,10 @@ const route = (h, push) => {
 const fromHash = () => route(navHash().slice(1), false);
 /* UX-TEST P1 item 2: the main search also finds places (shops, salons, map places), guns, cars and Your look.
    Shops and places are never gated (they aren't story); special guns keep to your chapter through wvOk. */
+const QALIAS = [[/^silencers?$/, "suppressor"], [/^(snooker|billiards?)$/, "pool table"], [/^(slots?|slot machines?|poker|blackjack|roulette|gambl(e|ing))$/, "casino"], [/^(dlc|pre-?order bonus(es)?)$/, "ultimate edition"],
+  [/^(girl ?friend|boy ?friend|romance|dating)$/, "relationship"], [/^(jail|arrested|getting arrested|wasted)$/, "arrest"], [/^(wildlife|animal)$/, "animals"], [/^(hacking|hacker)$/, "jammer"], [/^(debit card|bank card|bank account|savings)$/, "buckme"],
+  [/^(skills?|stats?|lung capacity|driving skill|shooting skill|flying skill|strength stat)$/, "three stats"], [/^throwables?$/, "grenade"], [/^(car (customi[sz]e|customi[sz]ation|mods?|tuning)|customi[sz]e (my )?car)$/, "mod shop"],
+  [/^rpg$/, "rocket launcher"], [/^police chase$/, "wanted"], [/^save outfits?$/, "changing clothes"]];
 const SQSYN = [[/^(gun|guns|gun ?shops?|ammu|ammu-?nation|weapons?|weapon shops?)$/, x => x.kind === "Gun shop"], [/^(mod|mods|mod ?shops?|tuning|upgrades?)$/, x => x.kind === "Mod shop"], [/^(respray|paint|spray|pay ?n'? ?spray|repairs?|fix (my )?car)$/, x => x.kind === "Pay 'n' Spray"], [/^(barbers?|salons?|hair|haircuts?|hairdressers?|beauty)$/, x => /^Hair/.test(x.kind)], [/^(grills?|grillz)$/, x => typeof GRILL_AT !== "undefined" && GRILL_AT.includes(x.id)], [/^piercings?$/, x => typeof PIERCE_AT !== "undefined" && PIERCE_AT.includes(x.id)], [/^tattoos?$/, x => /^Tattoo/.test(x.kind)], [/^(clothes|clothing|outfits?|fashion|clothes shops?)$/, x => /^Clothes/.test(x.kind)]];
 let SQSH = null;
 const sqShops = () => SQSH || (SQSH = [].concat(
@@ -4567,14 +4571,17 @@ const sqCard = (name, badge, text, btns, pay) => `<div class="it mn sq"><div cla
 const SQSTOP = new Set(["a", "an", "the", "of", "for", "in", "on", "with", "and", "to", "my", "i", "is"]);
 const sqWords = q => q.split(/\s+/).filter(w => w.length > 1 && !SQSTOP.has(w));
 const sqHas = q => { const ws = sqWords(q); return t => { const s = String(t).toLowerCase(); return s.includes(q) || (ws.length > 1 && ws.every(w => s.includes(w))); }; };
-const searchExtra = q => { const g = [], has = sqHas(q);
+const searchExtra = q => { const g = [], has0 = sqHas(q), wre = new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), wAt = t => wre.test(String(t).toLowerCase()), has = t => has0(t) && (!/^[a-z]+$/.test(q) || q.length > 5 || wAt(t)); /* 13 Dec 2026 review: a one-word search matches at the start of a word ("hack" no longer finds every "Shack"); the same shop on the map's place list isn't shown twice */
   /* places */
   const syn = SQSYN.find(x => x[0].test(q)), sh = sqShops().filter(x => (syn && syn[1](x)) || has(x.n + " " + x.kind + " " + x.where + " " + (REGN[x.r] || "")));
-  const pl = plSearch(q), atm = /^(atms?|cash ?machines?|cash points?)$/.test(q);
-  let ph = sh.slice(0, 15).map(x => sqCard(sqEsc(x.n), `<span class="bd c">${x.kind}</span>`, sqEsc(x.where) + (x.x ? `<br><small>${sqEsc(x.x)}</small>` : ""), `<button class="jl t" data-mpin="${x.id}">Show on map</button><button class="jl t" data-ipg="${x.id}">Full page</button>`)).join("");
+  const shN = new Set(sh.map(x => x.n.toLowerCase())), pl = plSearch(q).filter(x => !shN.has(String(GPL[x.k][0]).toLowerCase()) && (!/^[a-z]+$/.test(q) || wAt(GPL[x.k][0]) || qCat(q))), atm = /^(atms?|cash ?machines?|cash points?)$/.test(q);
+  /* 13 Dec 2026 product review: branches of one chain (7 Slingers, 3 Ammu-Nations) are one row listing their areas, not seven rows with the same name */
+  const shG = []; sh.forEach(x => { const k = x.n + "|" + x.kind, o = shG.find(y => y.k === k); if (o) o.l.push(x); else shG.push({k, l:[x]}); });
+  let ph = shG.slice(0, 15).map(({l}) => { const x = l[0]; if (l.length === 1) return sqCard(sqEsc(x.n), `<span class="bd c">${x.kind}</span>`, sqEsc(x.where) + (x.x ? `<br><small>${sqEsc(x.x)}</small>` : ""), `<button class="jl t" data-mpin="${x.id}">Show on map</button><button class="jl t" data-ipg="${x.id}">Full page</button>`);
+    return sqCard(sqEsc(x.n), `<span class="bd c">${x.kind}</span><span class="bd c">${l.length} shops</span>`, l.map(y => `<button class="lnk" data-mpin="${y.id}">${sqEsc(y.where.replace(/, [^,]+ County$/, ""))}</button>`).join(" · ") + (x.x && l.every(y => y.x === x.x) ? `<br><small>${sqEsc(x.x)}</small>` : ""), `<button class="jl t" data-mq="${sqEsc(x.n)}">All ${l.length} on the map</button><button class="jl t" data-ipg="${x.id}">Full page</button>`); }).join("");
   ph += pl.slice(0, 12).map(x => { const p = GPL[x.k]; return sqCard(sqEsc(p[0]), `<span class="bd c">${(PCM[x.c] || [0, GPLN[p[4]] || "Place"])[1]}</span>`, sqEsc(p[1] || "Leonida"), `<button class="jl t" data-mplc="${x.k}">Show on map</button>`); }).join("");
   if (atm) ph += sqCard("ATMs", `<span class="bd c">Map layer</span>`, "Pay in the cash you're carrying: it's lost if you're busted or killed.", `<button class="jl t" data-matm>Show ATMs on the map</button>`);
-  const more = Math.max(0, sh.length - 15) + Math.max(0, pl.length - 12);
+  const more = Math.max(0, shG.length - 15) + Math.max(0, pl.length - 12);
   if (more) ph += `<p class="note">${more} more. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`;
   if (ph) g.push(["Places", ph]);
   /* extra map layers (LAYERS, lane 2): a layer named like the search, and single spots whose name or note matches; chapter on every row, "Up to my chapter" respected */
@@ -4670,10 +4677,23 @@ const pageHits = q => { const t = q.replace(/\s+(page|list|tab)$/, ""); return P
 const SCHROME = ".acts,.gds,.fbw,.ci,.jls";
 const SQTX = new Map(), SQLAZY = new Map();
 const scText = el => { if (!el.querySelector(SCHROME)) return el.textContent.toLowerCase(); const c = el.cloneNode(true); c.querySelectorAll(SCHROME).forEach(n => n.remove()); return c.textContent.toLowerCase(); };
-const search = (q, warm) => {
+/* 13 Dec 2026 product review: a search with a typo ("tatoo", "amunation", "hosptal") that finds nothing is tried again with the nearest real word from the guide's own names */
+let SQV = null;
+const sqVocab = () => { if (SQV) return SQV; const m = new Map(), add = t => String(t || "").toLowerCase().replace(/<[^>]*>/g, " ").split(/[^a-z0-9'&-]+/).forEach(w => { w = w.replace(/^'+|'+$/g, ""); if (w.length >= 4) m.set(w, (m.get(w) || 0) + 1); });
+  ALL.forEach(x => add(x.n)); Object.values(SIDE).forEach(l => l.forEach(x => add(x[0]))); ENC.forEach(x => add(x[1])); SECRETS.forEach(x => add(x[1])); COL.forEach(x => add(x[2])); VDB.forEach(x => add(x[1] + " " + x[3])); WDB.forEach(x => add(x[1]));
+  WIKI.forEach(x => add(x[1])); sqShops().forEach(x => add(x.n + " " + x.kind + " " + x.where)); Object.values(GPL).forEach(x => add(x[0])); TIPS.forEach(g => { add(g[0]); g[1].forEach(t => add(t[0])); }); if (typeof LKAREA !== "undefined") LKAREA.forEach(a => add(a[1]));
+  "tattoo tattoos jewellery jewelry piercing piercings restaurant hospital garage ammu-nation ammunation weapon weapons parachute helicopter motorbike clothes haircut barber trophy trophies missable missables collectible collectibles encounter encounters secret secrets money police wanted health armour casino fishing hunting relationship property safehouse insurance".split(" ").forEach(w => m.set(w, (m.get(w) || 0) + 50));
+  return SQV = m; };
+const sqDist = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99) : j; } return d[a.length][b.length]; };
+const sqFix = q => { const V = sqVocab(); let ch = 0; const out = q.split(/\s+/).map(w => { if (w.length < 4 || V.has(w) || V.has(w.replace(/s$/, ""))) return w; const lim = w.length <= 5 ? 1 : 2; let best = null, bd = 9, bn = 0;
+    for (const [v, n] of V) { if (Math.abs(v.length - w.length) > lim) continue; const dd = sqDist(w, v); if (dd < bd || (dd === bd && n > bn)) { best = v; bd = dd; bn = n; } }
+    if (best && bd <= lim) { ch = 1; return best; } return w; }).join(" "); return ch ? out : ""; };
+const search = (q, warm, fixed) => {
   q = q.trim().toLowerCase();
   /* intent words (HANDOFF §4 lane 1 item 4): "where do I buy a grill", "where is Pearl House", "how do I get the Shark Knife" search for the thing itself */
-  const q0 = q, qi = q.replace(/^(where (do|can) (i|you) (buy|get|find|go for)|where (to|can i) (buy|get|find)|where('?s| is| are)|how (do i|to|can i) (get|find|unlock|buy|make|earn)|i need( to find)?|find( me)?|buy)\s+((an?|the|some|my)\s+)?/, "").replace(/\?+$/, "").trim(); if (qi.length >= 2 && qi !== q) q = qi;
+  const q0 = q, qi = q.replace(/^((i'?m |im )?stuck (on|at|in)|help (with|on)|what (to do|do i do|happens) (after|in|on)|how (do i|to) (beat|finish|pass|do|start)|walkthrough (for|of)|where (do|can) (i|you) (buy|get|find|go for)|where (to|can i) (buy|get|find)|where('?s| is| are)|how (do i|to|can i) (get|find|unlock|buy|make|earn)|i need( to find)?|find( me)?|buy)\s+((an?|the|some|my)\s+)?/, "").replace(/\?+$/, "").trim(); if (qi.length >= 2 && qi !== q) q = qi;
+  /* 13 Dec 2026 product review: everyday words the guide words differently ("silencer" is "suppressor" in game); only whole searches that found nothing before */
+  const qa = QALIAS.find(x => x[0].test(q)); if (qa) q = qa[1];
   if (q.length < 2) { const keep = $("#q").value; fromHash(); $("#q").value = keep; return; }
   /* 5 Dec 2026 (Emma): search covers every chapter by default, each hit labelled with its chapter; "Up to my chapter" is an optional filter she picks (st.sScope = "cur"). Nothing is hidden silently: the filter says how many it hid. */
   const cap = st.ch || 1, curOnly = st.sScope === "cur", hid = [0], AL = typeof ALIAS !== "undefined" ? ALIAS : {};
@@ -4706,9 +4726,9 @@ const search = (q, warm) => {
   /* rank: exact name, name starts with, name contains, alias / clue word, every word somewhere, text contains */
   const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div"), wre = new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), wordAt = n => wre.test(n);
   const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
-    if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && wordAt(n)) return 1.5; if (n && n.includes(q)) return 2;
+    if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && wordAt(n)) return 1.5; if (n && n.includes(q) && q.length > 3) return 3.5; /* 13 Dec 2026 review: "hack" inside "Shack" ranks below real hits */
     if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
-    if (txt.includes(q)) return 4; if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
+    if (txt.includes(q)) return wordAt(txt) ? 4 : q.length > 3 ? 5.5 : -1; /* inside a word: last, and not at all for 2–3 letters ("bat" in "bathrobe") */ if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
   /* 9 Dec 2026 (Emma: search lagged a second or two): each card's search text is parsed once and kept (SQTX, keyed by its HTML, so a ticked or changed card is parsed again);
      only the hits are turned back into cards, and only the first few of a long group: the rest are built when you tap Show all */
@@ -4732,6 +4752,8 @@ const search = (q, warm) => {
   if (q !== q0.trim()) res.unshift(`<p class="note sint">Showing results for <b>${sqEsc(q)}</b>.</p>`);
   const scope = `<div class="seg sscope" role="group" aria-label="Search chapters"><button data-ss="all" class="${curOnly ? "" : "on"}" aria-pressed="${!curOnly}">All chapters</button><button data-ss="cur" class="${curOnly ? "on" : ""}" aria-pressed="${curOnly}">Up to my chapter (${cap})</button></div>`;
   if (hid[0]) res.push(`<p class="empty">${hid[0]} more ${hid[0] === 1 ? "match is" : "matches are"} from later chapters. <button class="lnk" data-ss="all">Show all chapters</button></p>`);
+  if (!fixed && !warm && !res.some(x => !x.startsWith('<p class="note sint"'))) { const fx = sqFix(q); if (fx && fx !== q) { search(fx, warm, q0 || q); return; } }
+  if (fixed) res.unshift(`<p class="note sint">No matches for <b>${sqEsc(fixed)}</b>. Showing results for <b>${sqEsc(q)}</b>.</p>`);
   $("#resList").innerHTML = scope + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car.</p>`);
   setView("res");
   $$("#tabs button").forEach(b => b.classList.remove("on"));
