@@ -6,7 +6,7 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 
 **How to add one (pictures lane, PC):** a pics.json entry with `items: [<id below>]` and a caption that names the character, e.g. `On Jason: Alligator, Shaded style` or `On Lucia: Right Brow Bar (Silver)`. Pictures that show the menu's try-on view count. Then `python3 tools/private_pics.py build <pics repo>`, push both repos, dispatch pages.yml. Public CC BY stills work too (stills.json `who`).
 
-## Tattoos: on the person (227 of 589 styles x characters missing)
+## Tattoos: on the person (222 of 589 styles x characters missing)
 
 | id | design (style) | parlour | on | body area |
 |-|-|-|-|-|
@@ -22,7 +22,6 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | xtt-any-parlour-bow-shaded- | Bow (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-boxer-colored- | Boxer (Colored) | Any parlour | Lucia | Right Leg |
 | xtt-any-parlour-boxer-shaded- | Boxer (Shaded) | Any parlour | Lucia | Right Leg |
-| xtt-any-parlour-bulldog-colored- | Bulldog (Colored) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-butterfly-colored- | Butterfly (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-butterfly-shaded- | Butterfly (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-butterfly-dagger-colored- | Butterfly Dagger (Colored) | Any parlour | Lucia | Right Arm |
@@ -32,7 +31,6 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | xtt-any-parlour-cherries-colored- | Cherries (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-cherries-shaded- | Cherries (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-cherry-blossoms-clouds-colored- | Cherry Blossoms ＆ Clouds (Colored) | Any parlour | Jason | Right Arm |
-| xtt-any-parlour-cherry-blossoms-clouds-shaded- | Cherry Blossoms ＆ Clouds (Shaded) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-cherub-colored- | Cherub (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-cherub-shaded- | Cherub (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-chrysanthemum-colored- | Chrysanthemum (Colored) | Any parlour | Lucia | Right Arm |
@@ -91,7 +89,6 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | xtt-any-parlour-ornate-symbol-shaded- | Ornate Symbol (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-palm-tree-colored- | Palm Tree (Colored) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-palm-tree-shaded- | Palm Tree (Shaded) | Any parlour | Lucia | Left Leg |
-| xtt-any-parlour-panther-colored- | Panther (Colored) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-panther-shaded- | Panther (Shaded) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-parrot-colored- | Parrot (Colored) | Any parlour | Jason | Right Leg |
 | xtt-any-parlour-parrot-shaded- | Parrot (Shaded) | Any parlour | Jason | Right Leg |
@@ -104,7 +101,6 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | xtt-any-parlour-rose-shaded- | Rose (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-rose-shaded- | Rose (Shaded) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-rose-dagger-colored- | Rose & Dagger (Colored) | Any parlour | Jason | Left Arm |
-| xtt-any-parlour-rose-dagger-shaded- | Rose & Dagger (Shaded) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-sad-jester-colored- | Sad Jester (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-sad-jester-shaded- | Sad Jester (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-sailor-knot-colored- | Sailor Knot (Colored) | Any parlour | Jason | Left Arm |
@@ -121,7 +117,6 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | xtt-any-parlour-skull-crossbones-colored- | Skull ＆ Crossbones (Colored) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-skull-crossbones-shaded- | Skull ＆ Crossbones (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-skull-crossbones-shaded- | Skull ＆ Crossbones (Shaded) | Any parlour | Jason | Left Arm |
-| xtt-any-parlour-snake-colored- | Snake (Colored) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-snake-colored- | Snake (Colored) | Any parlour | Lucia | Torso |
 | xtt-any-parlour-snake-shaded- | Snake (Shaded) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-snake-shaded- | Snake (Shaded) | Any parlour | Lucia | Torso |
@@ -248,10 +243,7 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | id | piercing | needs | who can have it |
 |-|-|-|-|
 
-## Grills (3 missing)
+## Grills (0 missing)
 
 | id | set | needs |
 |-|-|-|
-| xgz-j-partial-grill-set-gold-canine-panels | Gold Canine Panels | Jason |
-| xgz-j-full-grill-set-gold-panels | Gold Panels | Jason |
-| xgz-j-full-grill-set-gold-pink-bejewelled | Gold & Pink Bejewelled | Jason |
