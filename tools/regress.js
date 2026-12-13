@@ -760,6 +760,16 @@ const srv = http.createServer((q, r) => {
     await q.goto("https://emmachilds98-wq.github.io/Demma-GTA/#now"); await q.waitForTimeout(1000);
     t(JSON.stringify(await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).done)) === JSON.stringify(ref.done), "old site keeps its progress after the move");
     await ctx2.close(); }
+  // 13 Dec 2026 (Emma: piercings and grills both can have show Jason's or Lucia's picture and swipe to the other; tattoo styles swipe from the design to the person)
+  { const st0 = await state(); await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); s.lkWho = "B"; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); await p.reload(); await wait(1500); await closeW();
+    const go = k => p.evaluate(k => { const a = document.createElement("button"); a.dataset.sub = "looks"; a.dataset.lka = k; document.body.appendChild(a); a.click(); a.remove(); }, k);
+    await go("gz"); await wait(700);
+    t(await p.evaluate(() => { const cs = [...document.querySelectorAll(".lkc")].filter(c => c.offsetParent); return cs.length === 5 && cs.every(c => c.querySelector(".lkb2") && /Jason \+ Lucia/.test(c.textContent)); }), "looks: All shows each grill set once, marked Jason + Lucia, with a Want/Got pair for each");
+    await go("pc"); await wait(700);
+    const sw = await p.evaluate(() => { const c = [...document.querySelectorAll(".lkc")].find(c => c.offsetParent && c.querySelector(".lkdots")); if (!c) return "no card"; const im = c.querySelector(".lkpic img"), a = im.src; const bs = c.querySelectorAll(".lkdots button"); bs[[...bs].findIndex(b => !b.classList.contains("on"))].click(); return a !== im.src ? "ok" : "same"; });
+    t(sw === "ok", "looks: a piercing both can have swaps to the other character's picture", sw);
+    t(JSON.stringify((await state()).done) === JSON.stringify(st0.done), "looks: swapping pictures ticks nothing");
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); delete s.lkWho; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
   { const ctx3 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx3.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("fan layers: page error: " + e.message));
