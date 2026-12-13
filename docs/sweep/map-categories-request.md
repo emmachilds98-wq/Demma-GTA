@@ -18,3 +18,6 @@ Collectible cards, hidden packages, flamingos, doubloons, street art, WAiNK scul
 2. MeowDB map and GTABase interactive map (PC only): same categories, if their data can be saved by Emma pressing Save. GTABase scrambles coordinates, so use names only and take positions from the Bible or MapGenie.
 3. MapGenie: read the Gyms, Golf, Car washes, Vehicle rentals, Unique outfits and Style magazines layers (names and map coordinates).
 Then the cloud lane fits them with the MapGenie-to-game fit (median 6 m), adds each as a layer (dashed unless two sources agree) and the app thread adds the filters.
+
+## PC result (13 Dec 2026)
+Saved 1,099 points (name, category, area, the map's own lat/lng) for lists 1 to 6 to the **private** pics repo, `data/map-bible-points.json` (not this public repo: it is a copy of another site's data, so it should only feed the private site). Source: the GTA 6 Bible map. Not copied: MapGenie layers (second-source use only, no bulk copy), MeowDB (blocks tools), GTABase (scrambled coordinates). One source only, so draw them dashed.
