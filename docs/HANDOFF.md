@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **13 Dec (data lane): five thin Ch 3 cards deepened.** Send Money to Lorena, Send More Money to Lorena, Get Your Wheels (recover vs register), Raul's Next Job and Encrypted Hard Drive (wait plus Effluvia dinner) now have numbered steps, costs and waits; Mall Rats gained loot and CCTV details (one source). Accuracy and smoke 0 problems. **Still to do from the app lane's review list:** Buddy? (Kyle 3), Caught Slipping, Clonin' Keys Makin' GS, South Leonida Real Estate, Brother To Brother; ENCX for the 26 Ch 3 encounters without it; People rows; Activities rows (ranges, bowling, courses); 'Not in GTA 6' answers for briefcase, gloves, lockpicking, bounty, flight school, darts, wedding.
+
 - 13 Dec 2026 (app, Emma: "Make the page back up button come up sooner"): Back to top shows after min(600 px, 70% of the screen) instead of 1400 px. PR 67 (data lane: Bumper to Bumper, Heist Planning) merged and live. Checks: regress 332, accuracy 0, smoke 0.
 - **13 Dec (data lane): Bumper to Bumper and Heist Planning deepened.** Bumper to Bumper now has seven numbered steps (Euroform mod shop, nitrous, race, police chase, meetup, $500); Heist Planning has two parts (the four prep jobs, then the wait for Raul) with the heist clock and take figures. Accuracy and smoke 0 problems. Still thin: Get Your Wheels, Send Money to Lorena, Raul's Next Job, Encrypted Hard Drive.
 
