@@ -637,6 +637,8 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => { const c = document.querySelector('[data-mid="m2-13"]'); return !!c && /Missable: grab it during/.test(c.textContent); }), "missables: a mission card carries its missable badge");
     t(await p.evaluate(() => { location.hash = "now"; return new Promise(r => setTimeout(() => r(!!document.querySelector('#dueBox [data-go2="missables"]')), 600)); }), "Now: the chapter's deadline list links to every missable");
   }
+  // 13 Dec 2026 (Emma: dark fade from the left on Now and Missions): the playthrough-style pill row must not carry the photo strip's dark overlay
+  t(await p.evaluate(() => [...document.querySelectorAll('.psb[role=group]')].every(e => ["none", "normal"].includes(getComputedStyle(e, "::after").content))), "no dark overlay from the Good/Neutral/Evil pill row");
   // 12 Dec 2026 (Emma: "Bring my progress over" plus a full transfer check): the real move, github.io → pages.dev. Both hosts are served from this folder
   // (separate storage, like two sites); old site: Move my progress button, photo note; private site: lands filled in, Check it counts pins, Replace brings every key
   { const ctx2 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" });
