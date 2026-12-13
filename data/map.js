@@ -328,3 +328,8 @@ Object.keys(LAYERS).forEach(k => { if (LAYERS[k].order) return; const s = new Se
 
 /* Same event in two layers (13 Dec 2026, map clash audit): a lead (rl) at the same spot as a random-event spot (re) of the same item is the same point, so the re one is kept. */
 LAYERS.rl.pts = LAYERS.rl.pts.filter(q => !q[6] || !LAYERS.re.pts.some(r => r[6] === q[6] && Math.abs(r[0] - q[0]) <= 3 && Math.abs(r[1] - q[1]) <= 3));
+
+/* Magazine pins that repeat a style or tattoo magazine already pinned as its look or design (13 Dec 2026, Emma: no duplicates): the look pin keeps the name and the reward. */
+{ const dupMag = new Set(["-1872,-5421", "-2170,-5286", "-2187,-5369", "-235,2029", "-245,2183", "-2628,-3469", "-2666,6555", "-2746,-6078", "-2820,-3350", "-3199,4092", "-338,-2588", "-3980,8451", "-4424,5357", "-4499,3842", "-467,1816", "-4930,-2990", "-5088,3889", "-5114,3876", "-5213,-7306", "-5294,8086", "-5312,3462", "-5928,-6150", "-5984,3392", "-6342,4368", "-6974,3743", "-7357,289", "-9082,1818", "1290,2731", "1709,1045", "1756,-203", "187,-1650"]); LAYERS.mb.pts = LAYERS.mb.pts.filter(q => !dupMag.has(q[0] + "," + q[1])); }
+/* Unique guns and standout cars that already have their own exact item pin (13 Dec 2026): the item pin keeps the name and what you get. */
+const dupItem = {"wp": ["M306 TMR Rifle (Black Eagle Import)", "Conspiracist Type 9 SMG", "Black Eagle Import Kalinga .50", "Convict Kalinga .50"], "sv": ["Canis '82 Crawler (Moses' request)", "Maibatsu Penumbra FF (Paul Walker tribute)", "Pfister Growler (Vanessa's)", "Annis Elegy (Drift)", "Cheetah (1010 Murals reward)"]}; Object.keys(dupItem).forEach(k => { LAYERS[k].pts = LAYERS[k].pts.filter(q => !dupItem[k].includes(q[3])); });

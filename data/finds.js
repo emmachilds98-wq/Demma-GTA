@@ -193,19 +193,19 @@ var MAGS = [
  ["mj13","J","Platinum Undercut Mullet","West Port Gellhorn: on the balcony of a beach shack.",2],
  ["ml1","L","Pop Star","Abismo Key, the Keys: by a chair behind a building on the west side, near a Staff Only door.",1],
  ["ml2","L","Sunset Blush","Key Lento: upstairs bedroom of the aqua-blue house on Sunset Dr, just north of the Christmas house. The door is locked, so find a way in.",1],
- ["ml3","L","High Bun & MyMy Clip","Capri: the big waterfront mansion on Coconut Cove Court in the north-west; go to the third-floor lounge by the large windows, where it sits on a round white ottoman or table (KeenGamer, Beebom).",1],
+ ["ml3","L","High Bun & MyMy Clip","Magazine: Dazzle. Capri: the big waterfront mansion on Coconut Cove Court in the north-west; go to the third-floor lounge by the large windows, where it sits on a round white ottoman or table (KeenGamer, Beebom).",1],
  ["ml4","L","Gothic Garnet","Hamlet: across from the police station on Palmetto Avenue, near the Nova Auto Junkyard; go in through the garage or red roller door to the small storage room, where it lies on the floor by a stack of blue chairs (KeenGamer, Beebom).",3],
  ["ml5","L","Black Ear Web Buzz Cut","Mariana County: a house on Palmetto Ave. The magazine is on the living-room table.",1],
  ["ml6","L","80s Pop Shimmer","Vice City: office table by a sewing machine in the long green building beside a gun shop.",3],
  ["ml7","L","Rose High Twin Buns","La Perle, Vice-Dale, in Room 05.",3],
  ["ml8","L","Floral Bun & Wavy Framing","South of the NOLA branch where Jason's Van Dyke magazine is.",3],
- ["ml9","L","Tiger Eyes","Lot6 bar, Stockyard.",3],
+ ["ml9","L","Tiger Eyes","Magazine: Pout (Tiger Eyes make-up). Lot6 bar, Stockyard.",3],
  ["ml10","L","Pixie Cut","Albany Hotel, Washington Beach: south-west side entrance, lift up, stairs to the roof, two ladders, then drop to the spa terrace.",3],
  ["ml11","L","Orange-Purple Neon Cat Eye","Take the east lift up to the hotel penthouse.",3],
  ["ml12","L","Spiky Bun & Framing","Annabelle Hotel: vendor entrance on Thompson Avenue, lift up, straight out to the roof, wooden counter by the jacuzzi.",3],
  ["ml13","L","Diamond Adorned Pink Cat Eye","Belville: the yellow house full of mannequins, two doors from Andy's home and north-west of Peewee's; go round the left side, over the fence and in by the back door. It's on the living or dining table (KeenGamer, Beebom).",3],
  ["ml14","L","Smoky Blue","Port Gellhorn: by a lounger at the Easy Inn pool, north-east of town.",2],
- ["ml15","L","Lilac-Brown 90s Beachy Waves","Port Gellhorn: at the Starlet Motel, by the chairs south-east of the drained pool. Not missable: you can come back after Chapter 2.",2]
+ ["ml15","L","Lilac-Brown 90s Beachy Waves","Magazine: Dazzle. Port Gellhorn: at the Starlet Motel, by the chairs south-east of the drained pool. Not missable: you can come back after Chapter 2.",2]
 ];
 COL.push(...MAGS.map(m => [m[0], "s", (m[1] === "J" ? "Jason" : "Lucia") + "'s magazine: " + m[2], m[3] + " Scan it with WAiNK (hold D-pad Up) to unlock the look at salons. Looks tab has the drawing and prices.", m[4], 0]));
 /* Content sweep batch 4 (Ch 2+): unique guns, standout vehicles, tattoo magazines. Sources in docs/HANDOFF.md. */
