@@ -113,3 +113,8 @@ Picture key on the private site: `px-walk-<card>-<step>` (registered in pics.jso
 - welcome-to-vice-city: steps 3 (PowerPyx)
 - whats-in-the-bag: steps 2, 4 (PowerPyx)
 - yasmanis-jewelry-jobs: steps 2 (PowerPyx)
+
+## Item pictures (Part 2, private only)
+
+- Cars: 394 of the 437 on the coverage list already had a private picture. Added d159 and d425 (PowerPyx in-game menu, key `px-pp-car-<id>`). d87 has no picture: PowerPyx shows the '80 Impaler, not the '20.
+- Standout cars: 177 "where it is parked" map pictures added to their car items (PowerPyx standout pages, key `px-pp-stmap-<id>`).
