@@ -69,7 +69,12 @@ def build(root):
             if f[:-5] not in seen:
                 os.remove(os.path.join(d, f))
     used = sorted({src[k] for k in src})
-    data = {"cap": cap, "src": src, "add": [[i, ks] for i, ks in add.items()], "credits": [credits[c] for c in used], "th": thumbs}
+    walk = {}  # walkthrough step pictures (13 Dec 2026): key px-walk-<card>-<step> -> {card: {step: key}}
+    for k in sorted(seen):
+        m = re.match(r"px-walk-(.+)-(\d+)$", k)
+        if m:
+            walk.setdefault(m.group(1), {})[m.group(2)] = k
+    data = {"cap": cap, "src": src, "add": [[i, ks] for i, ks in add.items()], "credits": [credits[c] for c in used], "th": thumbs, "walk": walk}
     # private text (Emma 11 Dec 2026): text.json {"more": {"<item id>": "extra card text"}, "tips": [["<Tips topic>", [[q, a], ...]], ...]}
     # holds info from sources we can't republish; priv=1 also hides source credits on the private site (video credits stay)
     tp = os.path.join(root, "text.json")
