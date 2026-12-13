@@ -4587,7 +4587,8 @@ const searchExtra = q => { const g = [], has0 = sqHas(q), wre = new RegExp("(^|[
   /* extra map layers (LAYERS, lane 2): a layer named like the search, and single spots whose name or note matches; chapter on every row, "Up to my chapter" respected */
   const lyOk = k => st.sScope !== "cur" || LAYERS[k].ch <= (st.ch || 1), lyBd = k => `${kindBd(LAYERS[k].kind)}<span class="bd c">Map layer · Ch ${LAYERS[k].ch}</span>`;
   const lyN = LYS().filter(k => lyOk(k) && (has(LAYERS[k].name) || (q.length > 3 && q.split(/\s+/).filter(w => w.length > 2).every(qw => LAYERS[k].name.toLowerCase().split(/\W+/).some(w => w.length > 2 && w.startsWith(qw.replace(/s$/, "")))))));
-  const lyP = LYS().flatMap(k => LAYERS[k].pts.map((pt, i) => [k, i, pt]).filter(x => (st.sScope !== "cur" || lyPtCh(k, x[2]) <= (st.ch || 1)) && q.length > 2 && has(x[2][3] + " " + x[2][4])));
+  const colN = new Set(COL.map(c => String(c[2]).toLowerCase())); /* 13 Dec 2026 review: a find already in the Collect group (with its own Show on map) isn't listed again as a map-layer spot */
+  const lyP = LYS().flatMap(k => LAYERS[k].pts.map((pt, i) => [k, i, pt]).filter(x => (st.sScope !== "cur" || lyPtCh(k, x[2]) <= (st.ch || 1)) && q.length > 2 && has(x[2][3] + " " + x[2][4]) && !colN.has(String(x[2][3]).toLowerCase())));
   const lh0 = lyN.map(k => sqCard(sqEsc(LAYERS[k].name), lyBd(k), sqEsc(LAYERS[k].about || ""), `<button class="jl t" data-mly="${k}">${LAYERS[k].order ? "Route on the map" : `All ${LAYERS[k].pts.length} on the map`}</button>`)).join("")
     + lyP.slice(0, 12).map(x => sqCard(sqEsc(x[2][3]), `${kindBd(LAYERS[x[0]].kind)}<span class="bd c">Map layer · Ch ${lyPtCh(x[0], x[2])}</span><span class="bd c">${sqEsc(LAYERS[x[0]].name)}</span>`, sqEsc(x[2][4] || ""), `<button class="jl t" data-mlyp="${x[0]}:${x[1]}">Show on map</button>`)).join("") + (lyP.length > 12 ? `<p class="note">${lyP.length - 12} more spots in the map layers.</p>` : "");
   if (lh0) g.push(["Map layers", lh0]);
@@ -4599,7 +4600,7 @@ const searchExtra = q => { const g = [], has0 = sqHas(q), wre = new RegExp("(^|[
   /* cars */
   const cs = VDB.filter(v => has(v[1] + " " + v[3]));
   const chh = cs.slice(0, 20).map(v => { const vi = (typeof VINFO !== "undefined" && VINFO[v[0]]) || []; return sqCard(sqEsc(v[1]), `<span class="bd c">${v[3]}</span>`, "", `<button class="jl t" data-jump="${v[0]}">Car stats</button>`, vi[0] ? "$" + vi[0].toLocaleString("en-GB") : ""); }).join("") + (cs.length > 20 ? `<p class="note">${cs.length - 20} more in Collect, Car stats.</p>` : "");
-  if (chh) g.push(["Cars", chh]);
+  /* 13 Dec 2026 review: the "Cars" group from the main list (vCard, with stats, Full page and Compare) already shows these, so this second Cars group is left out */
   /* Your look: areas, grills, piercings, jewellery */
   const lb = (k, t) => `<button class="jl t" data-sub="looks" data-lka="${k}">${t || "Open in Your look"}</button>`;
   let lh = (typeof LKAREA !== "undefined" ? LKAREA.filter(a => a[1].length > 3 && (has(a[1]) || a[1].toLowerCase().startsWith(q.replace(/s$/, "")))) : []).map(a => sqCard("Your look: " + a[1], `<span class="bd c">Your look</span>`, "", lb(a[2][0], "Open " + a[1]))).join("");
@@ -4754,7 +4755,7 @@ const search = (q, warm, fixed) => {
   if (hid[0]) res.push(`<p class="empty">${hid[0]} more ${hid[0] === 1 ? "match is" : "matches are"} from later chapters. <button class="lnk" data-ss="all">Show all chapters</button></p>`);
   if (!fixed && !warm && !res.some(x => !x.startsWith('<p class="note sint"'))) { const fx = sqFix(q); if (fx && fx !== q) { search(fx, warm, q0 || q); return; } }
   if (fixed) res.unshift(`<p class="note sint">No matches for <b>${sqEsc(fixed)}</b>. Showing results for <b>${sqEsc(q)}</b>.</p>`);
-  $("#resList").innerHTML = scope + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car.</p>`);
+  $("#resList").innerHTML = scope + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`);
   setView("res");
   $$("#tabs button").forEach(b => b.classList.remove("on"));
   sync();

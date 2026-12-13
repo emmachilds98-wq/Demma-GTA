@@ -185,7 +185,7 @@ const srv = http.createServer((q, r) => {
   { await srch("gun"); await p.evaluate(() => window.scrollTo(0, 1500)); await wait(200); const y = await p.evaluate(() => scrollY);
     await p.evaluate(() => [...document.querySelectorAll("#resList [data-jump]")].find(e => e.getBoundingClientRect().top > 100).click()); await wait(700);
     await p.goBack(); await wait(900);
-    t(await p.evaluate(y => location.hash === "#q=gun" && document.querySelector("#q").value === "gun" && Math.abs(scrollY - y) < 60, y), "search: Back from a result restores the query and scroll", await p.evaluate(() => location.hash + " " + scrollY)); }
+    t(await p.evaluate(y => location.hash === "#q=gun" && document.querySelector("#q").value === "gun" && Math.abs(scrollY - y) < 60, y), "search: Back from a result restores the query and scroll", await p.evaluate(() => location.hash + " " + scrollY)); await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); /* the result it opened may have been another chapter's */ }
   // layer card: a spot that names its item shows one button; otherwise linked items are one compact line
   if (await p.evaluate(() => typeof LAYERS !== "undefined" && !!LAYERS.mb)) {
     await srch("book swap"); await p.evaluate(() => document.querySelector("#resList [data-mlyp]").click()); await p.waitForFunction(() => !document.querySelector("#pinSheet").hidden, null, { timeout: 4000 }).catch(() => {});
@@ -407,7 +407,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector("[data-dbtab]").click()); await wait(300);
     t(!!(await p.evaluate(() => document.querySelector("#rfBtn"))) && JSON.stringify((await state()).done) === st0, "refresh button present; nothing here changed ticks"); }
   // REVIEW-3 #1, batch 3: place, shop and mission names in card text open that place or mission
-  { await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
+  { await p.evaluate(() => { location.hash = "collect"; }); await wait(500); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); /* an earlier jump may have left another chapter in view */
     const nl = await p.evaluate(() => { const c = [...document.querySelectorAll('#v-collect .it[data-mid="s1"]')].find(x => x.offsetParent); if (!c) return null; if (!c.classList.contains("open")) c.querySelector(".tg").click();
       const L = [...c.querySelectorAll(".bdy .nlk")]; return { L: L.map(b => b.textContent + ">" + (b.dataset.mpin || b.dataset.jump || b.dataset.mplc || b.dataset.mq)), nested: !!c.querySelector("button .nlk, a .nlk, h3 .nlk") }; });
     t(nl && nl.L.includes("Pearl House Hair Salon>hs17") && nl.L.includes("New Look>m2-7") && !nl.nested, "Story looks card: the salon and the mission are links", JSON.stringify(nl));
