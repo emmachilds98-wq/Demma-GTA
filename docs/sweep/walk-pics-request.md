@@ -166,3 +166,54 @@ Order: side and optional cards in Chapters 3 to 5, then main missions in Chapter
 
 ---
 129 cards, 431 steps wanted.
+
+
+---
+
+# Part 2: item pictures (added 13 Dec 2026)
+
+Same rules as above: private site only, any site allowed, save to the pics repo, log one line per item in `docs/sweep/walk-pics-done.md`.
+
+## A. Special found, earned and given clothes (32 items, none has a picture)
+Format: name (slot) where you get it [linked card id]. Save as `px/clothes/<slug-of-name>.jpg` where the slug is lower-case with dashes.
+
+- Alvan's Reward Glasses (Accessories): Free · Ch 2 · Gellhorn's Missing Tourists, final meeting [sq2-0]
+- Mind Maze Leg Tattoo (Tattoo): Free · Ch 2 · Mushroom Trip, Lake Tallaloko [e9]
+- Circles of Hell Tattoo Design (Tattoo): Free · Ch 2 · Circles of Hell house [e32]
+- Fairyland Forest Gnome Tattoo Design (Tattoo): Free · Ch 2 · Fairy Lane gnome village [e91]
+- Matching Hand Tattoos (Tattoo): Cost of the tattoo · Ch 3 · Jason and Lucia together [e104]
+- Cherry Popper T-Shirt (Tops): Free · Ch 1 · ice cream truck, Grassrivers [e47]
+- Luchador Mask (Accessories): Free · Ch 1 · beat the match at B.A.M., Hamlet [e22]
+- Genuine Cowboy Hat (Accessories): $5 to $35 · Ch 2 · yard sale, Port Gellhorn [e33]
+- American Flag Aviators (Accessories): Free · Ch 1 · sea hut off Permit Keys [e75]
+- Red Tiger Print Shirt (Tops): Free · Ch 1 · boot of the red convertible, Waxman Island [e77]
+- Tommy Vercetti Hawaiian Shirt (Tops): Free · Ch 3 · Vice City portal reward [e8]
+- Crowex Submerge Watch (Accessories): Free · Ch 1 · Domestobot's stash, Salton [e79]
+- Flat Earther's Hat (Accessories): Free · Ch 3 · hotel bar, Vice Beach [e112]
+- Stanley Engines Cap (Accessories): Free · Ch 2 · Caleb's tractor revenge [r2]
+- Sahara Mirage Cap (Accessories): Free · Ch 3 · Crashed Sahara truck [r42]
+- Hollow Earth T-Shirt (Tops): Price not listed · Ch 2 · The Hollow Earther's stall [r87]
+- Taco Bomb Hat (Accessories): Reported free · Ch 2 · drive-thru encounter [r89]
+- President Mask (Accessories): Free · random event · Rococo Rich, Ocean Beach 
+- Old People Masks or Caricature Masks (Accessories): Free · Ch 3 · Credit Check 
+- Unique Ski Mask (Accessories): Free · Ch 3 · jewellery store, Ocean Beach [r97]
+- Camo Hunting Outfit (Tops, bottoms, footwear and cap): Free · Ch 2 · Bret's target deck [sq2-2]
+- Cellerica Cap (Accessories): Free · Ch 3 · Andy's welcome kit [sq3-0]
+- Lucia's Free Sunglasses (Accessories): Free · Ch 1 · yacht, Day Release (missable) [m1-20]
+- Mr Enigma x Peewees Cap and T-Shirt (Cap and top): Free · claim at the Belville Peewees [e110]
+- Circles of Hell Shirt (Tops): Free · Ch 2 · Circles of Hell house [e32]
+- Nola Relaxed Attire / Nola Refined Attire (Outfit): Free · Ch 4 · Dre'Quan's Watch It [s13]
+- Crowex Octane Elite Watch (Accessories): Free · Ch 1 · Palmer Fishing Warehouse safe [go11]
+- B&G Ark Royal Quantum Watch (Accessories): Free · Ch 1 · Watson Bay Safehouse [go12]
+- B&G Ark Royal Ashore Watch (Accessories): Free · Ch 3 · Southside Trap House or Saber Shipping [go22]
+- Novak Laurent Argonaut Watch (Accessories): Free · Ch 3 · Kamar Devon Community Center [go23]
+- Crowex Ambassador Watch (Accessories): Free · Ch 3 · Casa Guardia [go25]
+- Crowex Octane Midas Watch (Accessories): Free · Ch 3 · Leonida Carrier Warehouse [go31]
+
+## B. Other newly added clothes
+`docs/CLOTHES-NEW.md` lists the 305 catalogue pieces added on 10 Dec (brand, slot, who). Only start these after A; a clean shop-display or character shot of each piece (Game8 and GTA 6 Fits pages show them).
+
+## C. Items with no picture (recounted 13 Dec by `node tools/coverage.js --md docs/COVERAGE.md`)
+- Finds, secrets and encounters: 229 of 505 have no picture. The list by chapter is `docs/COVERAGE.md` (Chapter 2 and 3 first, as Emma is there). Many are random encounters with no fixed spot, so only save a picture if a guide shows the actual scene.
+- Guns and melee: 4 without a picture. Shops: 20 without. Cars: 437 of 618 without; the ones with image URLs already found are in `docs/sweep/picture-queue.md` and `docs/sweep/gaps-with-private-pics.json`.
+- Salon looks: 41 of 414 still show the drawing.

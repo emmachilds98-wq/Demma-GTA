@@ -4694,7 +4694,10 @@ const nameIx = () => { if (NIX) return NIX; const m = new Map(), add = (n, a) =>
   const byName = {}; [SHOPS, MODS, PNS, STY].forEach(L => L.forEach(x => (byName[x[1]] = byName[x[1]] || []).push(x[0])));
   Object.keys(byName).forEach(n => add(n, byName[n].length > 1 ? {mq:n} : {mpin:byName[n][0]})); add("Ammu-Nation", {mq:"Ammu-Nation"}); add("Pay 'n' Spray", {mq:"Pay 'n' Spray"});
   if (typeof SALM !== "undefined") SALM.forEach(x => add(x[0], {mpin:x[1]}));
-  ALL.forEach(x => { if (x.t === "m" && /\s/.test(x.n)) add(x.n, {jump:x.id}); });
+  ALL.forEach(x => { if (/\s/.test(x.n)) add(x.n, {jump:x.id}); });
+  /* 13 Dec 2026 (Emma: every mention of a mission, side job, secret, encounter or activity opens its guide card): names of those cards join the index */
+  [[SECRETS, 1, 0], [ENC, 1, 0], [ACT, 2, 0]].forEach(([L, ni, ii]) => L.forEach(x => { const n = String(x[ni]); if (/\s/.test(n)) add(n, {jump:x[ii]}); }));
+  if (typeof WALK !== "undefined") Object.keys(WALK).forEach(k => /^sq/.test(k) && WALK[k].parts.forEach(p => { if (p[0] && /\s/.test(p[0])) add(p[0], {jump:k}); }));
   GPL.forEach((p, k) => { if (/\s/.test(p[0]) || p[0].length >= 8) add(p[0], {mplc:k}); });
   /* other spellings in card text (content lane, optional NAMEAL in data: {"Starlet Motel": "The Starlet Motel" or an item id}) */
   if (typeof NAMEAL !== "undefined") Object.keys(NAMEAL).forEach(n => { const t = NAMEAL[n], a = m.get(t) || (mapAll("all").some(i => i.id === t) ? {mpin:t} : ALL.some(x => x.id === t) ? {jump:t} : null); if (a) add(n, a); });
