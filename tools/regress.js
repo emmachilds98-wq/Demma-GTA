@@ -432,6 +432,8 @@ const srv = http.createServer((q, r) => {
     { await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300);
       const m = await p.evaluate(() => { const hd = document.querySelector("header.top .topin").getBoundingClientRect(), n = document.querySelector("#sideNav").getBoundingClientRect(); return { below: n.top >= hd.bottom - 2 }; });
       t(m.below, "side menu: opens under the top bar", JSON.stringify(m));
+      const dm = await p.evaluate(() => { const c = {}; document.querySelectorAll("#sideNav .sng>div button").forEach(b => { const k = b.dataset.sn + "|" + b.textContent.trim(); c[k] = (c[k] || 0) + 1; }); return Object.keys(c).filter(k => c[k] > 1); });
+      t(!dm.length, "side menu: no entry listed twice (Emma 13 Dec 2026: no duplicates)", dm.join(", "));
       await p.evaluate(() => document.querySelector("[data-snall]").click()); await wait(200);
       let o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelectorAll("#sideNav .sng").length, document.querySelector("[data-snall]").textContent]);
       t(o[0] === o[1] && /Close all/.test(o[2]), "side menu: Open all opens every section", JSON.stringify(o));
