@@ -6,110 +6,77 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 
 **How to add one (pictures lane, PC):** a pics.json entry with `items: [<id below>]` and a caption that names the character, e.g. `On Jason: Alligator, Shaded style` or `On Lucia: Right Brow Bar (Silver)`. Pictures that show the menu's try-on view count. Then `python3 tools/private_pics.py build <pics repo>`, push both repos, dispatch pages.yml. Public CC BY stills work too (stills.json `who`).
 
-## Tattoos: on the person (222 of 589 styles x characters missing)
+## Tattoos: on the person (101 of 589 styles x characters missing)
 
 | id | design (style) | parlour | on | body area |
 |-|-|-|-|-|
-| xtt-any-parlour-alligator-colored- | Alligator (Colored) | Any parlour | Jason | Torso |
 | xtt-any-parlour-alligator-shaded- | Alligator (Shaded) | Any parlour | Jason | Torso |
-| xtt-any-parlour-angel-wings-colored- | Angel Wings (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-angel-wings-shaded- | Angel Wings (Shaded) | Any parlour | Lucia | Back |
-| xtt-any-parlour-barbed-wire-colored- | Barbed Wire (Colored) | Any parlour | Lucia | Torso |
 | xtt-any-parlour-barbed-wire-colored- | Barbed Wire (Colored) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-barbed-wire-shaded- | Barbed Wire (Shaded) | Any parlour | Lucia | Torso |
 | xtt-any-parlour-barbed-wire-shaded- | Barbed Wire (Shaded) | Any parlour | Jason | Left Arm |
-| xtt-any-parlour-bow-colored- | Bow (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-bow-shaded- | Bow (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-boxer-colored- | Boxer (Colored) | Any parlour | Lucia | Right Leg |
 | xtt-any-parlour-boxer-shaded- | Boxer (Shaded) | Any parlour | Lucia | Right Leg |
-| xtt-any-parlour-butterfly-colored- | Butterfly (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-butterfly-shaded- | Butterfly (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-butterfly-dagger-colored- | Butterfly Dagger (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-butterfly-dagger-shaded- | Butterfly Dagger (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-celestial-colored- | Celestial (Colored) | Any parlour | Lucia | Torso |
 | xtt-any-parlour-celestial-shaded- | Celestial (Shaded) | Any parlour | Lucia | Torso |
-| xtt-any-parlour-cherries-colored- | Cherries (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-cherries-shaded- | Cherries (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-cherry-blossoms-clouds-colored- | Cherry Blossoms ＆ Clouds (Colored) | Any parlour | Jason | Right Arm |
-| xtt-any-parlour-cherub-colored- | Cherub (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-cherub-shaded- | Cherub (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-chrysanthemum-colored- | Chrysanthemum (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-chrysanthemum-shaded- | Chrysanthemum (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-cobra-colored- | Cobra (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-cobra-shaded- | Cobra (Shaded) | Any parlour | Jason | Head & Neck |
-| xtt-any-parlour-crane-colored- | Crane (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-crane-shaded- | Crane (Shaded) | Any parlour | Lucia | Back |
 | xtt-any-parlour-dagger-through-hearts-colored- | Dagger Through Hearts (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-dagger-through-hearts-shaded- | Dagger Through Hearts (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-diamond-colored- | Diamond (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-diamond-shaded- | Diamond (Shaded) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-dollar-sign-shaded- | Dollar Sign (Shaded) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-dolphin-colored- | Dolphin (Colored) | Any parlour | Lucia | Right Leg |
 | xtt-any-parlour-dolphin-shaded- | Dolphin (Shaded) | Any parlour | Lucia | Right Leg |
-| xtt-any-parlour-dotted-fan-colored- | Dotted Fan (Colored) | Any parlour | Lucia | Head & Neck |
-| xtt-any-parlour-dotted-fan-shaded- | Dotted Fan (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-dragonfly-colored- | Dragonfly (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-dragonfly-shaded- | Dragonfly (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-drama-masks-colored- | Drama Masks (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-drama-masks-shaded- | Drama Masks (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-eagle-colored- | Eagle (Colored) | Any parlour | Jason | Torso |
 | xtt-any-parlour-eagle-shaded- | Eagle (Shaded) | Any parlour | Jason | Torso |
-| xtt-any-parlour-embellished-design-colored- | Embellished Design (Colored) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-embellished-design-shaded- | Embellished Design (Shaded) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-embellished-line-colored- | Embellished Line (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-embellished-line-shaded- | Embellished Line (Shaded) | Any parlour | Lucia | Back |
 | xtt-any-parlour-evolution-sculpture | Evolution Sculpture | Any parlour | Jason | Back |
-| xtt-any-parlour-feather-colored- | Feather (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-feather-shaded- | Feather (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-flail-colored- | Flail (Colored) | Any parlour | Jason | Torso |
 | xtt-any-parlour-flail-shaded- | Flail (Shaded) | Any parlour | Jason | Torso |
 | xtt-any-parlour-flames-colored- | Flames (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-flames-shaded- | Flames (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-flaming-8-ball-colored- | Flaming 8-Ball (Colored) | Any parlour | Jason | Left Arm |
-| xtt-any-parlour-flaming-dice-colored- | Flaming Dice (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-flaming-dice-shaded- | Flaming Dice (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-flower-colored- | Flower (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-flower-shaded- | Flower (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-hammerhead-shaded- | Hammerhead (Shaded) | Any parlour | Jason | Back Left Leg |
 | xtt-any-parlour-hannya-mask-shaded- | Hannya Mask (Shaded) | Any parlour | Jason | Head & Neck |
-| xtt-any-parlour-hooked-fish-colored- | Hooked Fish (Colored) | Any parlour | Jason | Left Leg |
-| xtt-any-parlour-leaves-colored- | Leaves (Colored) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-leaves-shaded- | Leaves (Shaded) | Any parlour | Lucia | Head & Neck |
-| xtt-any-parlour-liberty-city-colored- | Liberty City (Colored) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-liberty-city-shaded- | Liberty City (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-lotus-colored- | Lotus (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-lotus-shaded- | Lotus (Shaded) | Any parlour | Lucia | Back |
-| xtt-any-parlour-martini-colored- | Martini (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-martini-shaded- | Martini (Shaded) | Any parlour | Lucia | Left Arm |
-| xtt-any-parlour-ornamental-colored- | Ornamental (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-ornamental-shaded- | Ornamental (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-ornate-line-colored- | Ornate Line (Colored) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-ornate-line-shaded- | Ornate Line (Shaded) | Any parlour | Lucia | Left Arm |
-| xtt-any-parlour-ornate-symbol-colored- | Ornate Symbol (Colored) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-ornate-symbol-shaded- | Ornate Symbol (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-palm-tree-colored- | Palm Tree (Colored) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-palm-tree-shaded- | Palm Tree (Shaded) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-panther-shaded- | Panther (Shaded) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-parrot-colored- | Parrot (Colored) | Any parlour | Jason | Right Leg |
 | xtt-any-parlour-parrot-shaded- | Parrot (Shaded) | Any parlour | Jason | Right Leg |
-| xtt-any-parlour-peacock-colored- | Peacock (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-peacock-shaded- | Peacock (Shaded) | Any parlour | Lucia | Back |
-| xtt-any-parlour-reaper-head-colored- | Reaper Head (Colored) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-reaper-head-shaded- | Reaper Head (Shaded) | Any parlour | Jason | Right Arm |
-| xtt-any-parlour-rose-colored- | Rose (Colored) | Any parlour | Lucia | Head & Neck |
-| xtt-any-parlour-rose-colored- | Rose (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-rose-shaded- | Rose (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-rose-shaded- | Rose (Shaded) | Any parlour | Jason | Head & Neck |
-| xtt-any-parlour-rose-dagger-colored- | Rose & Dagger (Colored) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-sad-jester-colored- | Sad Jester (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-sad-jester-shaded- | Sad Jester (Shaded) | Any parlour | Lucia | Right Arm |
-| xtt-any-parlour-sailor-knot-colored- | Sailor Knot (Colored) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-sailor-knot-shaded- | Sailor Knot (Shaded) | Any parlour | Jason | Left Arm |
-| xtt-any-parlour-sakura-branch-colored- | Sakura Branch (Colored) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-sakura-branch-shaded- | Sakura Branch (Shaded) | Any parlour | Lucia | Left Leg |
 | xtt-any-parlour-scythe-colored- | Scythe (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-scythe-shaded- | Scythe (Shaded) | Any parlour | Jason | Head & Neck |
-| xtt-any-parlour-seahorse-colored- | Seahorse (Colored) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-sin-miedo-colored- | Sin Miedo (Colored) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-sin-miedo-shaded- | Sin Miedo (Shaded) | Any parlour | Lucia | Right Arm |
 | xtt-any-parlour-skeleton-hand-shaded- | Skeleton Hand (Shaded) | Any parlour | Lucia | Right Leg |
@@ -120,118 +87,30 @@ How the app uses them (13 Dec 2026, Emma): a tattoo style's card opens on its **
 | xtt-any-parlour-snake-colored- | Snake (Colored) | Any parlour | Lucia | Torso |
 | xtt-any-parlour-snake-shaded- | Snake (Shaded) | Any parlour | Jason | Right Arm |
 | xtt-any-parlour-snake-shaded- | Snake (Shaded) | Any parlour | Lucia | Torso |
-| xtt-any-parlour-sparkles-colored- | Sparkles (Colored) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-sparkles-shaded- | Sparkles (Shaded) | Any parlour | Lucia | Head & Neck |
 | xtt-any-parlour-spider-colored- | Spider (Colored) | Any parlour | Lucia | Back |
-| xtt-any-parlour-spider-colored- | Spider (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-spider-shaded- | Spider (Shaded) | Any parlour | Lucia | Back |
 | xtt-any-parlour-spider-shaded- | Spider (Shaded) | Any parlour | Jason | Head & Neck |
-| xtt-any-parlour-stars-colored- | Stars (Colored) | Any parlour | Lucia | Torso |
-| xtt-any-parlour-swallow-colored- | Swallow (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-swallow-shaded- | Swallow (Shaded) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-sword-shaded- | Sword (Shaded) | Any parlour | Lucia | Left Arm |
 | xtt-any-parlour-tiger-colored- | Tiger (Colored) | Any parlour | Jason | Torso |
-| xtt-any-parlour-tiger-shaded- | Tiger (Shaded) | Any parlour | Jason | Torso |
 | xtt-any-parlour-tribal-butterfly-colored- | Tribal Butterfly (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-tribal-butterfly-shaded- | Tribal Butterfly (Shaded) | Any parlour | Lucia | Back |
-| xtt-any-parlour-twin-tigers-colored- | Twin Tigers (Colored) | Any parlour | Lucia | Back |
 | xtt-any-parlour-twin-tigers-shaded- | Twin Tigers (Shaded) | Any parlour | Lucia | Back |
-| xtt-any-parlour-vice-colored- | Vice (Colored) | Any parlour | Jason | Left Arm |
 | xtt-any-parlour-vice-shaded- | Vice (Shaded) | Any parlour | Jason | Left Arm |
-| xtt-any-parlour-wolf-colored- | Wolf (Colored) | Any parlour | Jason | Right Leg |
 | xtt-any-parlour-wolf-shaded- | Wolf (Shaded) | Any parlour | Jason | Right Leg |
-| xtt-any-parlour-wreath-colored- | Wreath (Colored) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-wreath-shaded- | Wreath (Shaded) | Any parlour | Jason | Head & Neck |
 | xtt-any-parlour-zombie-deer | Zombie Deer | Any parlour | Jason | Torso |
 | xtt-any-parlour-zombie-deer | Zombie Deer | Any parlour | Lucia | Torso |
 | xtt-black-spot-tattoo-geometric-mandala | Geometric Mandala | Black Spot Tattoo | Lucia | Right Leg |
-| xtt-black-spot-tattoo-gilded-mandala | Gilded Mandala | Black Spot Tattoo | Lucia | Right Leg |
-| xtt-black-spot-tattoo-leafy-rose | Leafy Rose | Black Spot Tattoo | Lucia | Head & Neck |
 | xtt-black-spot-tattoo-maiden-mandala | Maiden Mandala | Black Spot Tattoo | Lucia | Back |
-| xtt-black-spot-tattoo-mandala-blackout | Mandala Blackout | Black Spot Tattoo | Lucia | Right Leg |
-| xtt-black-spot-tattoo-winter-butterfly | Winter Butterfly | Black Spot Tattoo | Lucia | Head & Neck |
-| xtt-blood-sugar-tattoo-aim-and-fire | Aim And Fire | Blood Sugar Tattoo | Lucia | Right Leg |
-| xtt-blood-sugar-tattoo-beauty | Beauty | Blood Sugar Tattoo | Lucia | Right Leg |
-| xtt-blood-sugar-tattoo-born-to-this | Born to This | Blood Sugar Tattoo | Lucia | Back |
-| xtt-blood-sugar-tattoo-buena-suerte-mala-suerte | Buena Suerte, Mala Suerte | Blood Sugar Tattoo | Lucia | Front Legs |
-| xtt-blood-sugar-tattoo-every-sinner-every-saint | Every Sinner, Every Saint | Blood Sugar Tattoo | Lucia | Front Legs |
-| xtt-blood-sugar-tattoo-i-ll-bleed-after-you | I'll Bleed After You | Blood Sugar Tattoo | Lucia | Left Leg |
-| xtt-blood-sugar-tattoo-j-script | J Script | Blood Sugar Tattoo | Lucia | Head & Neck |
-| xtt-blood-sugar-tattoo-l-script | L Script | Blood Sugar Tattoo | Jason | Head & Neck |
-| xtt-blood-sugar-tattoo-live-every-day | Live Every Day | Blood Sugar Tattoo | Lucia | Right Arm |
-| xtt-blood-sugar-tattoo-love-is-thicker-than-blood | Love Is Thicker Than Blood | Blood Sugar Tattoo | Lucia | Left Arm |
-| xtt-blood-sugar-tattoo-ni-permiso-ni-perdon | Ni Permiso, Ni Perdon | Blood Sugar Tattoo | Lucia | Torso |
-| xtt-blood-sugar-tattoo-not-everything-that-glitters | Not Everything That Glitters | Blood Sugar Tattoo | Lucia | Back |
-| xtt-blood-sugar-tattoo-say-sorry-be-nice | Say Sorry, Be Nice | Blood Sugar Tattoo | Lucia | Left Arm |
-| xtt-blood-sugar-tattoo-si-vis-pacem-para-bellum | Si Vis Pacem, Para Bellum | Blood Sugar Tattoo | Jason | Right Leg |
-| xtt-blood-sugar-tattoo-wanted | Wanted | Blood Sugar Tattoo | Lucia | Right Arm |
-| xtt-cross-my-heart-tattoos-baby-tomas | Baby Tomas | Cross My Heart Tattoos | Lucia | Left Arm |
-| xtt-cross-my-heart-tattoos-bejeweled-mace | Bejeweled Mace | Cross My Heart Tattoos | Lucia | Right Leg |
-| xtt-cross-my-heart-tattoos-charm-chain | Charm Chain | Cross My Heart Tattoos | Lucia | Left Leg |
-| xtt-cross-my-heart-tattoos-chrome-charm-chain | Chrome Charm Chain | Cross My Heart Tattoos | Lucia | Right Arm |
-| xtt-cross-my-heart-tattoos-chrome-devil-heart | Chrome Devil Heart | Cross My Heart Tattoos | Lucia | Torso |
-| xtt-cross-my-heart-tattoos-crying-eyes | Crying Eyes | Cross My Heart Tattoos | Lucia | Right Arm |
-| xtt-cross-my-heart-tattoos-cyber-glyph-butterfly | Cyber Glyph Butterfly | Cross My Heart Tattoos | Lucia | Back |
-| xtt-cross-my-heart-tattoos-cyber-glyph-gunner | Cyber Glyph Gunner | Cross My Heart Tattoos | Lucia | Back Right Leg |
-| xtt-cross-my-heart-tattoos-death-to-innocence-patchwork | Death to Innocence Patchwork | Cross My Heart Tattoos | Lucia | Left Arm |
-| xtt-cross-my-heart-tattoos-female-assassin | Female Assassin | Cross My Heart Tattoos | Lucia | Back |
-| xtt-cross-my-heart-tattoos-female-soldier | Female Soldier | Cross My Heart Tattoos | Lucia | Left Arm |
-| xtt-cross-my-heart-tattoos-go-to-hell-patchwork | Go To Hell Patchwork | Cross My Heart Tattoos | Jason | Right Arm |
-| xtt-cross-my-heart-tattoos-make-it-rain | Make It Rain | Cross My Heart Tattoos | Lucia | Left Arm |
 | xtt-cross-my-heart-tattoos-mandala-portrait | Mandala Portrait | Cross My Heart Tattoos | Lucia | Torso |
-| xtt-cross-my-heart-tattoos-rebellious-biker | Rebellious Biker | Cross My Heart Tattoos | Lucia | Left Leg |
-| xtt-cross-my-heart-tattoos-vice-city-narcos-couple | Vice City Narcos Couple | Cross My Heart Tattoos | Lucia | Back |
-| xtt-cross-my-heart-tattoos-winged-heart | Winged Heart | Cross My Heart Tattoos | Jason | Head & Neck |
-| xtt-dominion-ink-anime-girl | Anime Girl | Dominion Ink | Jason | Right Arm |
-| xtt-dominion-ink-blooming-floral | Blooming Floral | Dominion Ink | Lucia | Left Arm |
-| xtt-dominion-ink-blossoming-snake | Blossoming Snake | Dominion Ink | Lucia | Right Leg |
-| xtt-dominion-ink-butterfly-floral | Butterfly Floral | Dominion Ink | Lucia | Torso |
-| xtt-dominion-ink-flaming-tiger | Flaming Tiger | Dominion Ink | Jason | Right Arm |
-| xtt-dominion-ink-goldfish-koi | Goldfish ＆ Koi | Dominion Ink | Lucia | Left Leg |
-| xtt-hyper-ink-ancient-statue | Ancient Statue | Hyper Ink | Lucia | Back |
-| xtt-hyper-ink-daddy | Daddy | Hyper Ink | Lucia | Back |
-| xtt-hyper-ink-lucky-bird | Lucky Bird | Hyper Ink | Lucia | Left Arm |
-| xtt-hyper-ink-machete-flower | Machete Flower | Hyper Ink | Lucia | Right Arm |
-| xtt-hyper-ink-mia | Mia | Hyper Ink | Lucia | Left Arm |
-| xtt-hyper-ink-musical-mori | Musical Mori | Hyper Ink | Lucia | Left Leg |
-| xtt-hyper-ink-seraph | Seraph | Hyper Ink | Lucia | Left Leg |
-| xtt-hyper-ink-skull-dagger | Skull ＆ Dagger | Hyper Ink | Jason | Right Arm |
-| xtt-hyper-ink-three-eyed-dog-pinup | Three-Eyed Dog Pinup | Hyper Ink | Lucia | Right Leg |
 | xtt-inkomplete-tattoo-co-fighting-panthers | Fighting Panthers | Inkomplete Tattoo Co. | Lucia | Torso |
-| xtt-inkomplete-tattoo-co-impaled-snake | Impaled Snake | Inkomplete Tattoo Co. | Lucia | Torso |
-| xtt-inkomplete-tattoo-co-life-death-patchwork | Life ＆ Death Patchwork | Inkomplete Tattoo Co. | Jason | Torso |
-| xtt-inkomplete-tattoo-co-mythic-patchwork | Mythic Patchwork | Inkomplete Tattoo Co. | Lucia | Torso |
-| xtt-inkomplete-tattoo-co-skull-crescent-moon | Skull Crescent Moon | Inkomplete Tattoo Co. | Lucia | Head & Neck |
-| xtt-inkomplete-tattoo-co-touching-hands | Touching Hands | Inkomplete Tattoo Co. | Lucia | Back Left Leg |
-| xtt-inkomplete-tattoo-co-tough-to-love | Tough to Love | Inkomplete Tattoo Co. | Jason | Torso |
-| xtt-inkomplete-tattoo-co-winged-devil | Winged Devil | Inkomplete Tattoo Co. | Lucia | Back |
 | xtt-layin-ink-chained-beauty | Chained Beauty | Layin' Ink | Lucia | Right Arm |
-| xtt-layin-ink-cherub-masks | Cherub ＆ Masks | Layin' Ink | Lucia | Torso |
-| xtt-layin-ink-hand-of-fate | Hand Of Fate | Layin' Ink | Lucia | Right Leg |
-| xtt-layin-ink-hidden-sorrow | Hidden Sorrow | Layin' Ink | Lucia | Left Arm |
-| xtt-layin-ink-pride-protection | Pride ＆ Protection | Layin' Ink | Lucia | Back |
-| xtt-layin-ink-queen-of-thorns | Queen Of Thorns | Layin' Ink | Lucia | Back |
-| xtt-layin-ink-reaper-with-peacock | Reaper With Peacock | Layin' Ink | Lucia | Right Leg |
-| xtt-layin-ink-shackled-rose | Shackled Rose | Layin' Ink | Lucia | Right Arm |
-| xtt-layin-ink-skulls-roses | Skulls ＆ Roses | Layin' Ink | Lucia | Left Leg |
-| xtt-layin-ink-soy-como-soy | Soy Como Soy | Layin' Ink | Lucia | Torso |
-| xtt-layin-ink-trapped-by-grief | Trapped By Grief | Layin' Ink | Lucia | Back Right Leg |
-| xtt-layin-ink-vice-city-graphic | Vice City Graphic | Layin' Ink | Jason | Left Arm |
 | xtt-twa-ponya-tattoo-death-s-maiden | Death's Maiden | TWA Ponya Tattoo | Jason | Right Arm |
-| xtt-twa-ponya-tattoo-flowering-skulls | Flowering Skulls | TWA Ponya Tattoo | Jason | Back Right Leg |
-| xtt-twa-ponya-tattoo-smoking-floral | Smoking Floral | TWA Ponya Tattoo | Lucia | Left Arm |
-| xtt-twa-ponya-tattoo-trailing-ram-skull | Trailing Ram Skull | TWA Ponya Tattoo | Lucia | Back |
-| xtt-twa-ponya-tattoo-vampiric-skull | Vampiric Skull | TWA Ponya Tattoo | Jason | Right Arm |
 | xtt-the-inked-mermaid-demon-biker | Demon Biker | The Inked Mermaid | Lucia | Back Left Leg |
-| xtt-the-inked-mermaid-dragon-s-sacrifice | Dragon's Sacrifice | The Inked Mermaid | Lucia | Right Arm |
-| xtt-the-inked-mermaid-dual-hearts | Dual Hearts | The Inked Mermaid | Lucia | Left Arm |
-| xtt-the-inked-mermaid-dual-morality | Dual Morality | The Inked Mermaid | Lucia | Front Legs |
-| xtt-the-inked-mermaid-flying-tiger | Flying Tiger | The Inked Mermaid | Lucia | Right Arm |
 | xtt-the-inked-mermaid-leafy-flower | Leafy Flower | The Inked Mermaid | Lucia | Left Leg |
-| xtt-the-inked-mermaid-masked-portrait | Masked Portrait | The Inked Mermaid | Lucia | Head & Neck |
-| xtt-the-inked-mermaid-rose-garden | Rose Garden | The Inked Mermaid | Lucia | Back |
 | xtt-the-inked-mermaid-spiked-heart | Spiked Heart | The Inked Mermaid | Lucia | Right Arm |
-| xtt-the-inked-mermaid-winged-leopard | Winged Leopard | The Inked Mermaid | Lucia | Left Leg |
 
 ## Tattoos: design on paper (0 missing)
 
