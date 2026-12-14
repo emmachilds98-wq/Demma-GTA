@@ -11,6 +11,27 @@ const locked = () => new Response(`<!doctype html><html lang="en-GB"><head><meta
 <form onsubmit="var v=this.k.value.trim(),m=/[?&]key=([^&#]+)/.exec(v);location.href='/?key='+(m?m[1]:encodeURIComponent(v))+location.hash;return false"><input name="k" autocomplete="off" aria-label="Link or key"><button>Open</button></form></main></body></html>`,
   {status: 403, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow"}});
 
+/* 14 Dec 2026: thumbnails live in 256 bundles on the private site (tools/bundle_thumbs.py, Cloudflare's 20,000-file limit).
+   /op/t/<name> is answered from op/tb/<fnv1a(name) % 256>.bin: 4-byte index length, JSON index {name: [offset, length]}, bytes. */
+const TB = new Map();
+const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+const thumb = async (ctx, url, name) => {
+  const b = fnv(name) % 256;
+  let e = TB.get(b);
+  if (!e) {
+    const r = await ctx.env.ASSETS.fetch(new URL("/op/tb/" + b + ".bin", url));
+    if (!r.ok) return null; /* not bundled (or the GitHub copy): serve the plain file */
+    const buf = await r.arrayBuffer(), n = new DataView(buf).getUint32(0, true);
+    e = {idx: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n};
+    if (TB.size > 48) TB.delete(TB.keys().next().value);
+    TB.set(b, e);
+  }
+  const x = e.idx[name];
+  if (!x) return new Response("Not found", {status: 404, headers: {"cache-control": "no-store"}});
+  return new Response(e.buf.slice(e.at + x[0], e.at + x[0] + x[1]), {headers: {"content-type": name.endsWith(".webp") ? "image/webp" : "image/jpeg",
+    "cache-control": "public, max-age=86400", "x-robots-tag": "noindex, nofollow"}});
+};
+
 export async function onRequest(ctx) {
   const key = ctx.env.SITE_KEY;
   if (!key) return locked(); /* never open by accident */
@@ -24,6 +45,8 @@ export async function onRequest(ctx) {
   }
   const ck = (ctx.request.headers.get("cookie") || "").split(/;\s*/).find(c => c.startsWith(COOKIE + "="));
   if (!ck || ck.slice(COOKIE.length + 1) !== want) return locked();
+  const tm = /^\/op\/t\/([\w-]+\.(?:jpg|webp))$/.exec(url.pathname);
+  if (tm) { const r = await thumb(ctx, url, tm[1]); if (r) return r; }
   const res = await ctx.next();
   const out = new Response(res.body, res);
   out.headers.set("x-robots-tag", "noindex, nofollow");

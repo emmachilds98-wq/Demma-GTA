@@ -176,6 +176,12 @@ def verify(sha):
         bad.append("the share link didn't set the cookie (HTTP %s)" % c)
     elif live != sha:
         bad.append("with the key, version.json is %s, not %s" % (live[:12] or c2, sha[:12]))
+    if ck:  # 14 Dec 2026: thumbnails come from bundles (tools/bundle_thumbs.py + functions/_middleware.js); prove one is served
+        tn = sorted(os.listdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "op", "t")))[0]
+        c3, h3, b3 = get(base + "op/t/" + tn, ck)
+        print("thumbnail %s: HTTP %s, %s bytes" % (tn, c3, len(b3 or b"")))
+        if c3 != 200 or not (h3.get("Content-Type") or "").startswith("image/"):
+            bad.append("thumbnail op/t/%s gave HTTP %s" % (tn, c3))
     if bad:
         sys.exit("; ".join(bad))
     print("private site is live at %s (share link = that address + ?key=<SITE_KEY>)" % base)

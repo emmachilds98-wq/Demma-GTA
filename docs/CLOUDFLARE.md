@@ -57,7 +57,7 @@ A good run prints `share key stored`, `private pictures: <n>`, `private site fil
 - **"this token can't list its Cloudflare account":** add `CLOUDFLARE_ACCOUNT_ID`, or the token lost its permission (make a new one: Account → Cloudflare Pages → Edit).
 - **Clone of Demma-GTA-pics fails:** the deploy key was removed from that repo, or `PICS_KEY` doesn't match it. Emma makes a new key pair, puts the public half on Demma-GTA-pics → Settings → Deploy keys (read-only) and the private half in `PICS_KEY`.
 - **`test -f _pics/site/data/extra.js` fails:** the pics repo's `site/` wasn't rebuilt; run `python3 tools/private_pics.py build <path to Demma-GTA-pics>` and push that repo.
-- **Near the 20,000-file limit:** fewer private pictures, or drop the thumbnails of small pictures (already done: under 600 px wide = own thumbnail).
+- **Near the 20,000-file limit:** since 14 Dec 2026 the deploy packs every thumbnail (`op/t/`, about 7,000 files) into 256 bundles `op/tb/<n>.bin` (`tools/bundle_thumbs.py`), and `functions/_middleware.js` answers `/op/t/<name>` from them, so the app is unchanged; that took the private copy from about 18,900 files to about 12,000. If it fills up again, bundle the full pictures (`op/f/`) the same way. Other levers: fewer private pictures, or drop the thumbnails of small pictures (already done: under 600 px wide = own thumbnail).
 - **verify says the newest deployment is another commit:** two runs overlapped; dispatch the workflow again (`gh api -X POST $R/actions/workflows/pages.yml/dispatches -f ref=main`).
 - **A share link has leaked:** change `SITE_KEY` in GitHub and go live; every old link and cookie stops working. Send the new link to whoever should keep access.
 
