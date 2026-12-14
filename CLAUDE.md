@@ -29,15 +29,15 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
   - `addTo(itemId, [keys])` attaches pictures to an item; `addG(galleryId, [[key, caption]])` makes a gallery.
   - `pp/N.json`: place photos for the map.
 - Maps: Leaflet with `L.CRS.Simple`; `pt/` official poster tiles, `mt/` detailed community tiles.
-- Credits live in More → Look → Credits (`#credits` in `index.html`). Keep them there, out of sight.
+- Credits live in Guide → Look → Credits (`#credits` in `index.html`). Keep them there, out of sight.
 - `robots.txt` disallows everything and the page has `noindex`: it isn't meant to be found.
 
 ## Where content may come from
 - **Rockstar's official media** (rockstargames.com/VI): fine, credited.
 - **gtadb.org** (CC BY 4.0), **Mysteries of Leonida** (CC BY 4.0) and **Open GTA 6 Map** (github.com/fbritoferreira/gta6, CC BY 4.0, added 5 Dec 2026 for ATMs and shop spots): fine with credit. Emma (5 Dec 2026): "use more sources wherever needed as long as they are using the right info": other open-licence sources are fine once checked against what we already trust; log each new one here and in Credits.
-- **GTA VI Field Guide** (gtafieldguide.com, added 5 Dec 2026): a fan guide whose map spots come from GTABase. Facts and positions only, in our own words, no images; its map is the second source that lets an Open GTA 6 Map spot go exact (`docs/ACCURACY.md` §4). Credited in More → Look → Credits.
+- **GTA VI Field Guide** (gtafieldguide.com, added 5 Dec 2026): a fan guide whose map spots come from GTABase. Facts and positions only, in our own words, no images; its map is the second source that lets an Open GTA 6 Map spot go exact (`docs/ACCURACY.md` §4). Credited in Guide → Look → Credits.
 - **GTA 6 Fits** (gtafits.com, added 5 Dec 2026): fan item database (prices, shops, which character). Facts only, no images; second source for Your look jewellery, glasses, hats and piercings next to Game8. Credited in the Sources list. Cloud `curl` is blocked; read it through Firecrawl.
-- **GTAVIMap** (jeanropke, "you may reuse the data") via **GTA6Help**'s CC BY 4.0 dataset (github.com/clientswebynite-blip/gta6-leonida-data, added 6 Dec 2026): positions only, credited in More → Look → Credits. It shares most points with Open GTA 6 Map (many within 1 m), so it never counts as the second map for an exact pin.
+- **GTAVIMap** (jeanropke, "you may reuse the data") via **GTA6Help**'s CC BY 4.0 dataset (github.com/clientswebynite-blip/gta6-leonida-data, added 6 Dec 2026): positions only, credited in Guide → Look → Credits. It shares most points with Open GTA 6 Map (many within 1 m), so it never counts as the second map for an exact pin.
 - **GTA6SafeCode** (gta6safecode.com; github.com/mossepoch/gta6-safe-codes `data/safes.json`, CC BY 4.0, added 8 Dec 2026): 114 safe, door and password entries with codes, where and clue; its game coordinates are rounded to tens or hundreds, so they never count as a second map for an exact pin. Needs a line in Credits (app lane).
 - **MapGenie** (mapgenie.io, added 8 Dec 2026 by Emma's go-ahead): commercial map, used only as a second source for positions (facts, own words, no images, no bulk copy). Credits line needed.
 - **GTA 6 Wiki** (gta6wiki.wiki): allowed; credited as "GTA 6 Wiki".
