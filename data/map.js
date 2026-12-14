@@ -21,7 +21,7 @@ Object.assign(SEC_REG, {e18:"GR", e23:"KY"});
 Object.assign(COL_REG, {g11:"GR", g12:"VC", g13:"GR", g26:"PG", g30:"GR", v9:"VC", v10:"VC", v14:"VC", mj11:"VC", mj12:"VC", ml8:"VC", ml12:"VC"});
 Object.assign(GMAN, {mj12:[1729,1059], ml12:[1845,-245], e18:[-4070,-4310,350], g11:[-4070,-4310,350], e23:[-2470,-5965,70], g12:[-2650,570,150], g13:[-7240,-1322,200], g26:[-6338,4440,90], g30:[-3477,-4497], v9:[-989,1405,40], v10:[-1420,-1150,250], v14:[260,320,200], mj11:[-243,2180,50], ml8:[-235,2034,40]});
 /* no fixed spot (random roadside encounters, activities spread over many places): drawn as a shaded area, not a pin point */
-const GRAND = new Set("r1 r2 r5 r6 r8 r10 r12 r14 r20 r21 r22 r23 r33 r34 r35 r36 r37 r38 r39 r40 e19 e37 e44 e62 a14 a16 a20 a22 r24 r26 r28 r32 r43 r44 r45 r49 r51 a15 e15 e16".split(" "));
+const GRAND = new Set("r2 r5 r6 r8 r12 r14 r20 r21 r22 r23 r33 r34 r35 r36 r37 r38 r39 r40 e19 e37 e44 e62 a14 a16 a20 a22 r24 r26 r28 r32 r43 r44 r45 r49 r51 a15 e15 e16".split(" "));
 /* Content sweep batch 4: map regions and pins (sources in docs/pins-sources.json for exact ones) */
 Object.assign(COL_REG, {g47:"PG",v39:"AM",g48:"PG",g49:"LX",g50:"LX",g51:"LX",g52:"LX",v40:"PG",v41:"LX",v42:"AM",mt1:"KY",mt2:"PG",mt3:"PG",mt4:"PG",mt5:"PG",mt6:"PG",mt7:"PG",mt8:"AM",mt9:"GR",mt10:"VC",mt11:"VC",mt12:"LX",mt13:"LX",mt14:"LX",mt15:"LX",mt16:"LX",mt17:"LX"});
 Object.assign(GMAN, {mt7:[-4426,5357], mt2:[-9114,1791,60], mt1:[-5910,-6169,80], mt3:[-6338,4440,90], mt11:[1292,2739,80], mt14:[-5283,8118,80], g47:[-5045,2070,300], g48:[-4529,2691,300], g49:[-3050,6600,500], g50:[-2700,6721,500], g51:[-3162,6954,80], mt16:[-3371,6385,900], mt17:[-2950,6550,600]});
