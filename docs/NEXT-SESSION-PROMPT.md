@@ -19,3 +19,5 @@ Take over the LANE lane of my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git
 ```text
 Run /stills-batch for my GTA VI guide. git pull, read CLAUDE.md, docs/HANDOFF.md §1–3 and docs/lanes/images.md, then take the targets in its last "next step" (Chapter 1–2 gaps first, docs/COVERAGE.md and docs/PICTURE-QUEUE.md). Plans under ~150 frames, extract frames right after capture, then checks, HANDOFF Log line, lane Progress line, /go-live. Standard effort, no subagents, one short reply when it's live.
 ```
+
+App state (14 Dec 2026): six bottom tabs: Missions (landing), Map, Collect, My stuff (owned, found, wanted, garages, car and gun builders), Your look, Guide.
