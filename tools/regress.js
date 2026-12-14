@@ -136,6 +136,10 @@ const srv = http.createServer((q, r) => {
     r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
     /* 12 Dec 2026 search review part 2: several-word searches match in any order; pages for garages, deadlines and device sync */
     for (const [w, go] of [["garages", "collect/p"], ["deadlines", "now"], ["sync", "backup"], ["missables", "missables"], ["what can i miss", "missables"]]) { r = await srch(w); t(await p.evaluate(g => !!document.querySelector(`#resList [data-go2="${g}"]`), go), `search: "${w}" offers its page`); }
+    /* 13 Dec 2026 (Emma: search speaks back with a likely answer) */
+    r = await srch("moses"); t(await p.evaluate(() => { const a = document.querySelector("#resList .qans"); return !!a && /Chapter 2/.test(a.textContent) && /Later fences/.test(a.textContent) && /Tyrone/.test(a.textContent); }), "search: Moses gets a quick answer naming Chapter 2 and later fences");
+    r = await srch("afternoon delight"); t(await p.evaluate(() => !!document.querySelector("#resList .qans [data-jump]")), "search: a mission name gets a quick answer with links");
+    await p.evaluate(() => { location.hash = "side/boost"; }); await wait(900); t(await p.evaluate(() => { const b = [...document.querySelectorAll(".bst")].map(x => x.textContent); return b.length > 3 && b.some(x => /Boost: Focus/.test(x)) && b.some(x => /Boost: Stamina/.test(x)); }), "perm boosts: cards name the stat they raise");
     r = await srch("rose tattoo"); t(/Tattoo/.test(r.txt) && /Rose/.test(r.txt), 'search: "rose tattoo" finds the Rose tattoo (words in any order)');
     r = await srch("red hoodie"); t(/hoodie/i.test(r.txt), 'search: "red hoodie" finds clothes');
     r = await srch("how to make money"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="money"]')), "search: how to make money offers the Money page");
