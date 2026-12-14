@@ -292,10 +292,12 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "i=m3-2"; }); await wait(1200);
     const dz = await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); if (!z) return null; return { h: z.querySelectorAll("li.chgh").length, pre: /Choice \d:/.test(z.textContent) }; });
     t(dz && dz.h === 3 && !dz.pre, "choices: three decisions get three headings, no Choice N: prefix", JSON.stringify(dz));
-    const pb = () => p.evaluate(k => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] .pkbtn')].filter(x => x.offsetParent)[k].click(), 0);
-    await pb(); await wait(700); await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] .pkbtn')].filter(x => x.offsetParent)[4].click()); await wait(700);
+    const sh = await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); return z && { cl: [...z.querySelectorAll("details.cho")].every(d => !d.open), s: z.querySelectorAll("details.cho .chs").length, n: z.querySelectorAll("details.cho").length }; });
+    t(sh && sh.cl && sh.n > 0 && sh.s === sh.n, "choices: each option is a short closed line with a one-line outcome", JSON.stringify(sh));
+    const pb = k => p.evaluate(k => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent).querySelectorAll('.pkbtn')[k].click(), k);
+    await pb(0); await wait(700); await pb(4); await wait(700);
     t(await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); return z && z.querySelectorAll("li.pk").length === 2; }), "choices: a pick in decision 3 doesn't clear the pick in decision 1");
-    await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] li.pk .pkbtn')].filter(x => x.offsetParent).forEach(b => b.click())); await wait(500);
+    await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent).querySelectorAll('li.pk .pkbtn').forEach(b => b.click())); await wait(500);
     await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); }
   { // 14 Dec 2026 search pass: questions get a Best answer card on top with a link to its section
     await p.evaluate(() => { location.hash = "now"; }); await wait(400);
