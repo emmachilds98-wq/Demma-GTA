@@ -530,3 +530,4 @@ Unread leads for the next tricks sweep: GamesRadar "19 car tricks GTA 6 doesn't 
 
 ## Fences review (13 Dec 2026)
 Read: KeenGamer Tyrone/Yasmani cuts, TheDroidGuy, esports.gg all fences, Red Bull fence guide, Rosenberry fences, GamerTagMythras fences, xboxplay (after Brian; highest rates), izoate car buyers, PC Gamer fences, nerdschalk Randy. Applied to `FENCE` (secrets.js) and the fence tips (info.js).
+- 14 Dec (data lane): u7buy Ch 3 walkthrough list, keengamer relationship guide, ConsolePulse stealth guide re-read; only the stealth rows and a strip-club note were new.
