@@ -297,6 +297,14 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); return z && z.querySelectorAll("li.pk").length === 2; }), "choices: a pick in decision 3 doesn't clear the pick in decision 1");
     await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"] li.pk .pkbtn')].filter(x => x.offsetParent).forEach(b => b.click())); await wait(500);
     await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); }
+  { // 14 Dec 2026 search pass: questions get a Best answer card on top with a link to its section
+    await p.evaluate(() => { location.hash = "now"; }); await wait(400);
+    for (const [q, want] of [["how do i lose the cops", "Lose them fast"], ["how do i save", "Save your game"], ["who is brian", "Brian Heder"], ["is there a casino", "Casinos"]]) {
+      await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
+      t(await p.evaluate(w => { const g = document.querySelector("#resList .grp"), b = document.querySelector("#resList .it.qbest"); return g && /Best answer/.test(g.textContent) && b && b.textContent.includes(w) && !!b.querySelector("[data-tipg]"); }, want), `search: "${q}" puts ${want} first as the best answer, with a link to its section`); }
+    await p.evaluate(() => document.querySelector("#resList .it.qbest [data-tipg]").click()); await wait(900);
+    t(await p.evaluate(() => /Casinos/.test([...document.querySelectorAll("details[open]")].map(d => d.textContent).join(" "))), "best answer: More in … opens its section");
+    await p.fill("#q", ""); await p.dispatchEvent("#q", "input"); await wait(200); await p.evaluate(() => { location.hash = "now"; }); await wait(300); }
   // REVIEW-3 batch 1, clearer cards and pins (6 Dec 2026)
   { // #7: a new search starts at the top, even after scrolling the Now page
     await p.evaluate(() => { location.hash = "now"; }); await wait(400); await closeW(); await p.evaluate(() => window.scrollTo(0, 2500)); await wait(150);
@@ -579,7 +587,7 @@ const srv = http.createServer((q, r) => {
   { await p.evaluate(() => { location.hash = "q=klose"; }); await wait(800);
     t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] [data-ipg="w1"]')), "search: klose finds the Klose K17 with its Full page button");
     await p.evaluate(() => { location.hash = "q=dunk"; }); await wait(800);
-    t(await p.evaluate(() => (document.querySelector("#resList .grp") || {}).textContent.startsWith("Side quests")), "search: dunk lists Dunk's side job before map spots"); }
+    t(await p.evaluate(() => ([...document.querySelectorAll("#resList .grp")].find(g => !/Best answer/.test(g.textContent)) || {textContent:""}).textContent.startsWith("Side quests")), "search: dunk lists Dunk's side job before map spots (after the Best answer)"); }
   // wave 3: a collectible set card shows its size, what 100% needs and links its rewards (COL_SET); layer spots use their own chapter (pts[7])
   { await p.evaluate(() => { const x = document.createElement("button"); x.dataset.jump = "c7"; document.body.appendChild(x); x.click(); x.remove(); }); await wait(900);
     const cs = await p.evaluate(() => { const e = document.querySelector('.view.on .it[data-mid="c7"] .cset'); return e ? { t: e.innerText, tr: !!e.querySelector('[data-jump="t20"]'), ch: !!e.querySelector('a[href="#cheats"]') } : null; });
