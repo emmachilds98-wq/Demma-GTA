@@ -184,7 +184,7 @@ textarea{width:100%;min-height:96px;border-radius:10px;border:1.5px solid var(--
 .strip.hot{background:var(--coral);color:#fff}
 .strip .go{margin-left:auto;flex:none;height:34px;padding:0 12px;border-radius:17px;border:0;background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}
 .no{display:inline-block;min-width:1.7em;margin-right:4px;color:var(--muted);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
-.hidedone .ms.done{display:none}
+.hidedone .panel:not(.dnopen) .ms.done{display:none}.dnf{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 8px;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);font:700 14px Archivo,sans-serif;cursor:pointer;text-align:left}.dnf b{color:var(--sea)}.dnf .chv{margin-left:auto;transition:transform .15s}.panel.dnopen .dnf .chv{transform:rotate(180deg)}#chPanels:not(.hidedone) .dnf,.dnf[hidden]{display:none}.hfh{cursor:pointer;user-select:none}.hfh::after{content:'\25BE';margin-left:auto;padding-left:8px;opacity:.7;transition:transform .15s;display:inline-block}.hfold>.hfh::after{transform:rotate(-90deg)}.hfold>.hfh~*{display:none!important}
 .panel .bd.c{display:none}
 .hdnote{font-size:14px;color:var(--muted);margin:6px 0}
 .hdnote button{background:none;border:0;color:var(--sea);font:700 14px Archivo,sans-serif;cursor:pointer;padding:6px 0;min-height:32px}
@@ -371,11 +371,11 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .segs button i{display:block;width:100%;height:6px;border-radius:3px;background:var(--line)}
 .segs button.d i{background:var(--sea)}
 .segs button.h i{background:var(--coral)}
-.hero2{background:#0b3843;color:#f4efe6;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.hero2{background:#0b3843;color:#f4efe6;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.hero2 .hmore>summary{cursor:pointer;font-weight:700;color:#46d3c9;padding:4px 0;font-size:15px}.hero2 .hmore[open]>summary{margin-bottom:6px}.hero2 .hmore>*:not(summary){margin-top:6px}.hero2 .hbtn button{min-height:40px!important}
 .hero2 .hrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hero2 .pill{background:#ff7a7d;color:#1c1b2b;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
 .hero2 .meta{font-size:13px;color:#a8c6c6;font-weight:600}
-.hero2 .ht{font:800 34px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:-.02em}
+.hero2 .ht{font:800 28px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:-.02em}
 .hero2 p{margin:0;font-size:16px;line-height:1.45}
 .hero2 .hp{color:#ffb0b2;font-weight:700}
 .hero2 .htp b{color:#46d3c9}
@@ -1798,7 +1798,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
         <li><b>Unmarked starts:</b> flyers, posters you scan with WAiNK, people you talk to and texts. The "How to start" line on each row says which.</li>
       </ol>
     </details>
-    <div class="row"><button class="btn ghost" id="hdBtn">Show done</button><button class="btn ghost" id="expBtn">Expand all</button></div>
+    <div class="row"><button class="btn ghost" id="hdBtn" hidden>Show done</button><button class="btn ghost" id="expBtn">Expand all</button></div>
     <div id="chPanels" class="hidedone"></div>
     <div id="homeEnd" class="home">
     <!-- HOME-PLAN C7: More to do, one list at a time (st.nowTab) -->
@@ -4382,14 +4382,29 @@ const sync = () => {
   [1,2,3,4,5].forEach(k => { const l = ALL.filter(m => m.ch === k && m.t === "m"); const d = l.filter(m => st.done[m.id]).length; $("#pb" + k).style.width = (d / l.length * 100) + "%"; $("#pt" + k).textContent = d + " of " + l.length + " story missions done" + (ENDS[k] && d < l.length ? " · ends at " + ENDS[k].m : ""); });
   $$(".stn").forEach(b => { const n = +b.dataset.go.slice(2); b.classList.toggle("done", n < st.ch); b.classList.toggle("here", n === st.ch); });
   $("#expBtn").textContent = expAll ? "Collapse all" : "Expand all";
-  $("#chPanels").classList.toggle("hidedone", st.hideDone !== false);
+  $("#chPanels").classList.toggle("hidedone", true); dnFold();
   $("#hdBtn").textContent = st.hideDone !== false ? "Show done" : "Hide done";
-  [1,2,3,4,5].forEach(k => { const d = ALL.filter(m => m.ch === k && st.done[m.id]).length; const el = $("#hdn" + k); if (el) el.innerHTML = st.hideDone !== false && d ? `${d} done mission${d > 1 ? "s" : ""} hidden. <button data-hd="1">Show them</button>` : ""; });
+  [1,2,3,4,5].forEach(k => { const d = ALL.filter(m => m.ch === k && st.done[m.id]).length; const el = $("#hdn" + k); if (el) el.innerHTML = ""; }); /* 14 Dec 2026: the "N done" fold row in each chapter list replaces this note and the Show done button */
   $$(".endb[data-endch]").forEach(b => { const k = +b.dataset.endch; const ei = endIdx(k); const passed = ei >= 0 && st.done[ALL[ei].id]; b.classList.toggle("done", !!passed); const l = $("#left" + k); if (l) l.innerHTML = leftBtns(k); if (passed) b.querySelector("h4").textContent = `Chapter ${k} ended at ${ENDS[k].m}`; });
-  renderStrip(nx);
+  const hm = homeNx(nx); renderStrip(hm.m);
   const sfn = SF.filter(s => st.done[s[0]]).length; $("#sfN").textContent = sfn; $("#sfBar").style.width = Math.min(100, sfn / 8 * 100) + "%";
-  renderNow(nx);
+  renderNow(hm.m, hm.b);
 };
+/* 14 Dec 2026 (Emma: "when clicking chapter 3 it still shows 2 at the top, make it fit for when i change chapters"): the Missions home follows the chapter picked on the chapter bar.
+   At your own chapter (or All) it is your next mission; at another chapter it is that chapter's first open story mission, and the header says you're browsing. */
+const homeNx = nx => { const f = +st.fch, own = nx ? nx.ch : 6; if (!(f >= 1 && f <= 5) || f === own) return {m:nx, b:0};
+  const L = ALL.filter(m => m.ch === f && m.t === "m"); return {m:L.find(m => !st.done[m.id]) || L[L.length - 1] || nx, b:f}; };
+/* 14 Dec 2026 (Emma: "make areas collapsible including missions up to the current one and when ticking off missions it adds to those collapsed ones"):
+   each chapter's done missions fold into one "N done" row at the top of its list (tap to show them); ticking a mission adds it there.
+   Home sections (waiting on, your list, got some time, grab before, more to do) fold from their heading; st.hf keeps which are folded. */
+const dnFold = () => $$("#chPanels .panel").forEach(pn => { const tl = pn.querySelector(".tl"); if (!tl) return; const n = tl.querySelectorAll(".ms.done").length, k = pn.id.slice(3); let b = tl.querySelector(":scope > .dnf");
+  if (!n) { if (b) b.hidden = true; return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "dnf"; b.dataset.dnf = k; tl.prepend(b); } b.hidden = false;
+  const open = !!(st.dnOpen && st.dnOpen[k]); pn.classList.toggle("dnopen", open); b.setAttribute("aria-expanded", open); b.innerHTML = `<b>✓</b> ${n} mission${n === 1 ? "" : "s"} done in Chapter ${k} <span class="note" style="margin:0">${open ? "tap to fold" : "tap to show"}</span><span class="chv" aria-hidden="true">▾</span>`; });
+document.addEventListener("click", e => { const b = e.target.closest("[data-dnf]"); if (!b) return; const k = b.dataset.dnf; st.dnOpen = st.dnOpen || {}; if (st.dnOpen[k]) delete st.dnOpen[k]; else st.dnOpen[k] = 1; save(); dnFold(); });
+const HFS = [["wait", "#waitBox .waitc", ".wh"], ["want", "#wantBox", ".gh"], ["plan", "#planBox .planc", ".wh"], ["due", "#endBlk", ":scope > .gh"], ["more", "#more2", ".m2h"]];
+const hfApply = () => HFS.forEach(([k, cs, hs]) => { const c = document.querySelector(cs), h = c && c.querySelector(hs); if (!h) return; h.classList.add("hfh"); h.dataset.hf = k; h.setAttribute("role", "button"); h.tabIndex = 0; const f = !!(st.hf && st.hf[k]); c.classList.toggle("hfold", f); h.setAttribute("aria-expanded", !f); });
+document.addEventListener("click", e => { const h = e.target.closest("[data-hf]"); if (!h) return; const ctl = e.target.closest("button,a,select,input"); if (ctl && ctl !== h) return; const k = h.dataset.hf; st.hf = st.hf || {}; if (st.hf[k]) delete st.hf[k]; else st.hf[k] = 1; save(); hfApply(); });
+{ let hfT = 0; const mo = new MutationObserver(() => { clearTimeout(hfT); hfT = setTimeout(hfApply, 30); }); ["#homeTop", "#homeEnd"].forEach(q => { const el = document.querySelector(q); if (el) mo.observe(el, {childList:true, subtree:true}); }); }
 const renderStrip = nx => {
   if (!nx || !ENDS[nx.ch]) { $("#endStrip").innerHTML = ""; return; }
   const k = nx.ch, e = ENDS[k], ei = endIdx(k), ni = ALL.indexOf(nx), wi = ALL.findIndex(m => m.ch === k && m.n === e.w);
@@ -4399,11 +4414,11 @@ const renderStrip = nx => {
   const hot = ni >= wi;
   $("#endStrip").innerHTML = `<div class="endbox${hot ? " hot" : ""}"><div class="er"><b>${hot ? "Almost there: " : ""}Chapter ${k} ends at ${e.m}</b><span>${togo ? togo + " mission" + (togo === 1 ? "" : "s") + " away" : "Next!"}</span></div><div class="eb"><i style="width:${pct.toFixed(0)}%"></i></div>${hot ? `<ul>${e.lose.map(x => `<li>${x}</li>`).join("")}</ul>${e.note ? `<p style="margin:0;font-size:15px">${e.note}</p>` : ""}` : ""}<div class="left">${leftBtns(k, 1)}</div></div>`;
 };
-const renderNow = nx => { setTimeout(areasNow, 0);
+const renderNow = (nx, brw) => { setTimeout(areasNow, 0); { const k = document.querySelector("#homeHd .kick"); if (k) k.innerHTML = brw ? `Browsing · your save is at Chapter ${(nextMain() || {ch:5}).ch} <button type="button" class="lnk" data-go="ch${(nextMain() || {ch:5}).ch}">Back to it</button>` : "You are in"; }
   if (nx) {
     const after = ALL.slice(ALL.indexOf(nx) + 1).find(m => m.t === "m");
     const tot = ALL.filter(m => m.ch === nx.ch).length;
-    $("#nextBox").dataset.self = nx.id; $("#nextBox").innerHTML = `<div class="hero2"><div class="hrow"><span class="pill">Next up</span><span class="meta">Mission ${mNo(nx)} of ${tot}</span></div><div class="hwho">${nx.w ? WHOT[nx.w] : "Check the map icon for who to play"}</div>${(() => { const wk = Object.keys(WAITS).find(k => WAITS[k].nx === nx.n && st.done[waitKeyId(k)]); const own = WAITS[nx.n] && WAITS[nx.n].k === "gate" ? WAITS[nx.n] : null; const w = wk ? WAITS[wk] : own; return w ? `<div class="hwait"><b>${w.k === "gate" ? "First, money:" : "First, wait:"}</b> ${w.t}</div>` : ""; })()}<div class="ht">${nx.n}</div>${nx.hs ? `<p><b>How to start:</b> ${nx.hs}</p>` : ""}${nx.o ? `<p>${nx.o}</p>` : ""}${nx.pk && !CHOICES[nx.n] ? `<p class="hp">Pick: ${nx.pk}</p>` : ""}${choiceBox(nx.n)}${nx.tip ? `<p class="htp"><b>Tip</b> ${nx.tip}</p>` : ""}${nx.get ? `<p class="htp"><b>You get</b> ${nx.get}</p>` : ""}${missionLinks(nx.id)}${wkStrip(WKM[nx.n], nx.ch, nx.id)}<div class="hbtn"><button class="b1" data-done="${nx.id}">Mark done</button>${nx.n !== "Prologue" ? `<button class="b2" data-storymap>Show on map</button>` : ""}${after ? `<button class="b2 bthen" data-go2="missions" data-ch2="${after.ch}">Then: ${after.n}</button>` : ""}</div></div>`;
+    $("#nextBox").dataset.self = nx.id; $("#nextBox").innerHTML = `<div class="hero2"><div class="hrow"><span class="pill">${brw ? (st.done[nx.id] ? "Last in this chapter" : "First open here") : "Next up"}</span><span class="meta">Mission ${mNo(nx)} of ${tot}</span></div><div class="hwho">${nx.w ? WHOT[nx.w] : "Check the map icon for who to play"}</div>${(() => { const wk = Object.keys(WAITS).find(k => WAITS[k].nx === nx.n && st.done[waitKeyId(k)]); const own = WAITS[nx.n] && WAITS[nx.n].k === "gate" ? WAITS[nx.n] : null; const w = wk ? WAITS[wk] : own; return w ? `<div class="hwait"><b>${w.k === "gate" ? "First, money:" : "First, wait:"}</b> ${w.t}</div>` : ""; })()}<div class="ht">${nx.n}</div>${nx.o ? `<p>${nx.o}</p>` : ""}${nx.get ? `<p class="htp"><b>You get</b> ${nx.get}</p>` : ""}${(() => { /* 14 Dec 2026 (Emma: "make the landing box with the current mission smaller"): how to start, choices, tip and pictures fold away */ const inner = `${nx.hs ? `<p><b>How to start:</b> ${nx.hs}</p>` : ""}${nx.pk && !CHOICES[nx.n] ? `<p class="hp">Pick: ${nx.pk}</p>` : ""}${choiceBox(nx.n)}${nx.tip ? `<p class="htp"><b>Tip</b> ${nx.tip}</p>` : ""}${missionLinks(nx.id)}${wkStrip(WKM[nx.n], nx.ch, nx.id)}`; const lab = [nx.hs && "how to start", CHOICES[nx.n] && "choices", nx.tip && "tip", WKM[nx.n] && "pictures"].filter(Boolean); return inner.trim() ? `<details class="hmore"><summary>${lab.length ? lab.join(", ").replace(/^./, c => c.toUpperCase()).replace(/, ([^,]*)$/, " and $1") : "More about it"}</summary>${inner}</details>` : ""; })()}<div class="hbtn"><button class="b1" data-done="${nx.id}">Mark done</button>${nx.n !== "Prologue" ? `<button class="b2" data-storymap>Show on map</button>` : ""}${after ? `<button class="b2 bthen" data-go2="missions" data-ch2="${after.ch}">Then: ${after.n}</button>` : ""}</div></div>`;
   } else $("#nextBox").innerHTML = '<p class="empty">Every story mission is ticked.</p>';
   $("#nowH").textContent = nx ? `Chapter ${nx.ch} · ${CHN[nx.ch]}` : "Story complete";
   $("#segs").innerHTML = [1,2,3,4,5].map(k => `<button data-go="ch${k}" aria-label="Open Chapter ${k}" class="${k < (nx ? nx.ch : 6) ? "d" : k === (nx ? nx.ch : 0) ? "h" : ""}"><i></i></button>`).join("");
@@ -4420,7 +4435,7 @@ const renderNow = nx => { setTimeout(areasNow, 0);
   $("#openBox").innerHTML = capList([...open.map(mCard), ...sides.map(x => sideCard(x[2], x[0], x[1]))], "open", 5) || '<p class="empty">Nothing else open. Nice.</p>';
   /* 13 Dec 2026 (Emma: Now felt repetitive): a find that is already a step of the before-the-end list shows there only */
   const inPrep = new Set(((typeof PREP !== "undefined" && PREP[ch]) || []).map(p => p[1]).filter(Boolean));
-  const due = COL.filter(c => !st.done[c[0]] && c[4] <= ch && dlOf(c) === ch && !inPrep.has(c[0])); if ($("#dueN")) $("#dueN").textContent = due.length || ""; const easyNow = COL.filter(c => !st.done[c[0]] && c[4] <= ch && easyOf(c) === ch);
+  const due = COL.filter(c => !st.done[c[0]] && c[4] <= ch && dlOf(c) === ch && !inPrep.has(c[0])); if ($("#dueN")) $("#dueN").textContent = due.length || ""; const easyNow = COL.filter(c => !st.done[c[0]] && c[4] <= ch && easyOf(c) === ch && !inPrep.has(c[0])); /* 14 Dec 2026 (Emma: no duplications before the end of the chapter): a find already in the in-order list isn't listed again here */
   const secNow = SECRETS.filter(s => s[2] === ch && !st.done[s[0]]);
   $("#secNow").innerHTML = capList(secNow.map(secCard), "sec", 5) || '<p class="empty">No new secrets this chapter.</p>';
   $("#secNowH").innerHTML = `New secrets in Chapter ${ch} <span class="ct">${secNow.length}</span>`;
@@ -4452,7 +4467,7 @@ const tracker = () => {
   const sav = Math.max(0, +st.sav || 0);
   const pf = p => p === "Professional" ? 100 : Math.max(5, 100 - PROFILES.indexOf(p) * 25);
   const rows = [["Relationship", st.rel / 4 * 100, REL[st.rel]], ["Family Savings", Math.min(100, sav / 2e6 * 100), money(sav) + " of $2M"], ["Jason", pf(st.pj), st.pj], ["Lucia", pf(st.pl), st.pl]];
-  if (typeof sync === "function" && $("#tiles").innerHTML) renderNow(nextMain());
+  if (typeof sync === "function" && $("#tiles").innerHTML) { const h = homeNx(nextMain()); renderNow(h.m, h.b); }
   $("#meters").innerHTML = rows.map(r => `<div class="meter"><b>${r[0]}</b><div class="bar"><i class="${r[1] < 100 && r[0] !== "Family Savings" ? "warn" : ""}" style="width:${r[1].toFixed(1)}%"></i></div><em>${r[2]}</em></div>`).join("");
   let nextSet = false;
   $("#tiers").innerHTML = TIERS.map(t => { const got = sav >= t[0]; let cls = got ? "got" : ""; if (!got && !nextSet) { cls = "next"; nextSet = true; } return `<div class="tier ${cls}"><b>${money(t[0])}</b><small>${got ? "Reached" : cls === "next" ? "Next goal, " + money(t[0] - sav) + " to go" : "Locked"}</small><small>${t[1]}</small></div>`; }).join("");
@@ -4944,7 +4959,7 @@ const anyCode = async s => { s = (s || "").trim(); const m = /#b=(LFG[12]\..+)$/
    only where both have a value). Device-only settings (map style, text size and the like) never travel. st.sync = {c, id, v, at}
    lives in the playthrough, so each playthrough syncs (or not) on its own. A copy goes to "Copies on this phone" before
    anything from the other device is applied. Syncs on open, on coming back to the app, and 4 s after a change. */
-const SY_DEV = new Set(["sync", "mapStyle", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run"]);
+const SY_DEV = new Set(["sync", "mapStyle", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf"]);
 const syJ = x => JSON.stringify(x), syIsM = x => !!x && typeof x === "object" && !Array.isArray(x);
 const syData = o => { const d = {}; Object.keys(o).forEach(k => { if (!SY_DEV.has(k) && o[k] !== undefined) d[k] = o[k]; }); return JSON.parse(syJ(d)); };
 const syPick = (b, l, r, join) => { const jb = syJ(b), jl = syJ(l), jr = syJ(r); if (join) return r !== undefined ? r : l; if (jl === jr) return l; if (jl !== jb && jr !== jb) return l === undefined ? r : l; return jl !== jb ? l : r; };

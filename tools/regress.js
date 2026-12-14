@@ -305,6 +305,22 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector("#resList .it.qbest [data-tipg]").click()); await wait(900);
     t(await p.evaluate(() => /Casinos/.test([...document.querySelectorAll("details[open]")].map(d => d.textContent).join(" "))), "best answer: More in … opens its section");
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input"); await wait(200); await p.evaluate(() => { location.hash = "now"; }); await wait(300); }
+  { // 14 Dec 2026 (Emma): the Missions home follows the chapter bar; done missions fold into one row per chapter; home sections fold from their heading
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(500); await closeW();
+    const own = await p.evaluate(() => document.querySelector("#nowH").textContent);
+    await p.evaluate(() => document.querySelector('#chbar button[data-f="4"]').click()); await wait(600);
+    t(await p.evaluate(() => /Chapter 4/.test(document.querySelector("#nowH").textContent) && /Browsing/.test(document.querySelector("#homeHd .kick").textContent) && /First open here|Last in this chapter/.test(document.querySelector("#nextBox .pill").textContent)), "home: picking Chapter 4 on the bar moves the header and Next up to Chapter 4, marked Browsing");
+    await p.evaluate(() => document.querySelector('#chbar button[data-f="2"]').click()); await wait(600);
+    t(await p.evaluate(o => document.querySelector("#nowH").textContent === o && /You are in/.test(document.querySelector("#homeHd .kick").textContent), own), "home: back at your own chapter it says You are in");
+    await p.evaluate(() => document.querySelector('#chbar button[data-f="1"]').click()); await wait(600);
+    const f0 = await p.evaluate(() => { const b = document.querySelector("#ch-1 .dnf"); return b && !b.hidden ? +(/(\d+) mission/.exec(b.textContent) || [0, 0])[1] : -1; });
+    t(f0 > 0 && await p.evaluate(() => ![...document.querySelectorAll("#ch-1 .ms.done")].some(x => x.offsetParent)), "missions: done missions sit folded behind one row", String(f0));
+    await p.evaluate(() => document.querySelector("#ch-1 .dnf").click()); await wait(300);
+    t(await p.evaluate(() => [...document.querySelectorAll("#ch-1 .ms.done")].some(x => x.offsetParent)), "missions: tapping the done row shows them");
+    await p.evaluate(() => document.querySelector("#ch-1 .dnf").click()); await wait(300); await p.evaluate(() => document.querySelector('#chbar button[data-f="2"]').click()); await wait(500);
+    t(await p.evaluate(() => !!document.querySelector("#nextBox .hmore") && !document.querySelector("#nextBox .hmore").open), "home: Next up keeps choices, tip and pictures folded");
+    const hf = await p.evaluate(() => { const h = document.querySelector("#planBox .wh"); if (!h) return null; h.click(); const a = document.querySelector("#planBox .planc").classList.contains("hfold"); h.click(); return a && !document.querySelector("#planBox .planc").classList.contains("hfold"); });
+    t(hf, "home: a section folds and unfolds from its heading"); }
   // REVIEW-3 batch 1, clearer cards and pins (6 Dec 2026)
   { // #7: a new search starts at the top, even after scrolling the Now page
     await p.evaluate(() => { location.hash = "now"; }); await wait(400); await closeW(); await p.evaluate(() => window.scrollTo(0, 2500)); await wait(150);
@@ -742,7 +758,7 @@ const srv = http.createServer((q, r) => {
       await p.evaluate(() => { const g = document.querySelector("#gask"); if (g) g.hidden = true; }); }
     else t(true, "choices: no open mission with choices in Ch 2 in this state"); }
   // 13 Dec 2026 (Emma: "when I mark off an earlier mission section it only then shows me the next parts"): side job chains tick part by part
-  { await p.goto(base + "#i=sq0-2"); await wait(1200); await closeW(); const ch0 = (await state()).ch; const it = '#v-missions .it[data-mid="sq0-2"]';
+  { await p.goto(base + "#i=sq0-2"); await wait(1200); await closeW(); const ch0 = (await state()).ch; const it = '#chPanels .it[data-mid="sq0-2"]';
     await p.evaluate(it => { const e = document.querySelector(it); if (e && !e.classList.contains("open")) e.querySelector(".hd").click(); }, it); await wait(400);
     const a = await p.evaluate(it => [...document.querySelectorAll(it + " .wpp")].map(d => (d.open ? "o" : "c") + (d.classList.contains("wnx") ? "n" : "")).join(""), it);
     t(/^on(c)+$/.test(a), "parts: only the first part is open and marked up next", a);
