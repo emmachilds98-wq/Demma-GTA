@@ -62,7 +62,7 @@ const srv = http.createServer((q, r) => {
   // home screen (top bar brand button)
   where = "home screen";
   await p.click("#brandBtn"); await settle(); if (!(await p.evaluate(() => !document.querySelector("#sideNav").hidden && document.querySelectorAll("#sideNav [data-sn]").length > 20))) fails.push("[home] the logo didn't open the menu");
-  await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await settle(); if (!(await p.evaluate(() => location.hash === "#now" && document.querySelector("#sideNav").hidden && document.querySelector("#welcome").hidden))) fails.push("[home] the menu's Now didn't go to Now");
+  await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await settle(); if (!(await p.evaluate(() => /^#(now|missions)$/.test(location.hash) && document.body.dataset.view === "missions" && document.querySelector("#sideNav").hidden && document.querySelector("#welcome").hidden))) fails.push("[home] the menu's next-mission link didn't go to Missions");
   await p.evaluate(() => document.querySelector("#nowHB").click()); await settle(); /* HOME-PLAN A: setup is the "Where you are" sheet, from the chapter title */
   const wOpen = await p.evaluate(() => { const w = document.querySelector("#welcome"); return w && !w.hidden && w.innerText.trim().length > 20; });
   if (!wOpen) fails.push("[home screen] didn't open");
@@ -131,7 +131,7 @@ const srv = http.createServer((q, r) => {
   }
   await p.fill("#q", "grill"); await settle(150);
   await p.click('#resList [data-lka="gz"]'); await settle(300);
-  await p.click('#tabs button[data-v="now"]'); await settle(150);
+  await p.click('#tabs button[data-v="missions"]'); await settle(150);
   await p.click('#tabs button[data-v="looks"]'); await settle(300); /* REVIEW-3 #8: Your look has its own tab now */
   if (!(await hv()).startsWith("#looks|more")) fails.push(`[ux] Your look tab didn't reopen Your look (got ${await hv()})`);
   const mb = p.locator('#v-more .on [data-lkmap]').first();

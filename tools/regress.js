@@ -199,7 +199,7 @@ const srv = http.createServer((q, r) => {
     await mf("open"); await mf("alloff"); await mf("pc:gas"); await mf("close"); await wait(600);
     t(await p.evaluate(() => /\((\d+)\)/.test(document.querySelector("#ivH").textContent) && !!document.querySelector("#ivList [data-plc] em")), "map: with only gas stations on, In this part of the map counts and lists them with distance", await p.evaluate(() => document.querySelector("#ivH").textContent));
     await mf("open"); await mf("reset"); await mf("close"); }
-  { await p.evaluate(() => { location.hash = "now"; }); await wait(400); await p.evaluate(() => document.querySelector("[data-tipg]").click()); await wait(500);
+  { await p.evaluate(() => { location.hash = "now"; }); await wait(400); await p.evaluate(() => document.querySelector("#trk [data-tipg]").click()); await wait(500);
     t(await p.evaluate(() => location.hash === "#how" && [...document.querySelectorAll("#hwList details[open] summary")].some(x => /Criminal Profile/.test(x.textContent))), "Ending tracker: What's this? opens How it works at Criminal Profile");
     t((await state()).ch === ch0, "What's this? leaves the chapter alone"); }
   let r = await srch(later); t(r.later > 0, `later-chapter "${later}" is labelled as later at Chapter 2`);
@@ -265,10 +265,10 @@ const srv = http.createServer((q, r) => {
   t(await p.evaluate(() => !document.querySelector("#newBox, .nwbox")), "New since area removed from Now (Emma, 9 Dec 2026)");
   // Looking for, Right / Not right, Playing now (REVIEW-2 #1-#3): display-only, never change ticks
   { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW(); const n0 = tickN(await state());
-    const id = await p.evaluate(() => { const c = [...document.querySelectorAll("#v-now .it")].find(x => x.querySelector("[data-want]")); if (!c) return ""; c.classList.add("open"); c.querySelector("[data-want]").click(); return c.dataset.mid; });
+    const id = await p.evaluate(() => { const c = [...document.querySelectorAll("#v-missions .home .it")].find(x => x.querySelector("[data-want]")); if (!c) return ""; c.classList.add("open"); c.querySelector("[data-want]").click(); return c.dataset.mid; });
     await wait(200); let s6 = await state();
     t(id && s6.want && s6.want[id] && /On your list/.test(await p.evaluate(() => document.querySelector("#wantBox").textContent)), "star: item lands on Now's On your list", id);
-    await p.evaluate(i => { document.querySelector(`#v-now .it[data-mid="${i}"] [data-fb][data-ok="0"]`).click(); }, id); await p.fill("#v-now .fbin", "wrong spot"); await p.evaluate(() => document.querySelector("#v-now [data-fbs]").click()); await wait(200); s6 = await state();
+    await p.evaluate(i => { document.querySelector(`#v-missions .home .it[data-mid="${i}"] [data-fb][data-ok="0"]`).click(); }, id); await p.fill("#v-missions .home .fbin", "wrong spot"); await p.evaluate(() => document.querySelector("#v-missions .home [data-fbs]").click()); await wait(200); s6 = await state();
     t(s6.fb && s6.fb[id] && s6.fb[id].ok === 0 && s6.fb[id].n === "wrong spot", "Not right: report and note saved");
     t(tickN(s6) === n0, "starring and reporting leave ticks alone", tickN(s6));
     await p.evaluate(() => document.querySelector("#pnGo").click()); await wait(300);
@@ -334,9 +334,9 @@ const srv = http.createServer((q, r) => {
     t(cg.amb.every(x => /Easiest in Ch 2/.test(x) && !/Gone after/.test(x)), "Collect: easiest-now finds say Easiest in Ch 2, not gone", cg.amb.join(" | "));
     // #10: no "Ch N+" anywhere, and no chapter badge on things open now
     t(!cg.plus, "no Ch N+ badges on Now or Collect");
-    t(await p.evaluate(() => [...document.querySelectorAll("#v-now .bd.c, #v-collect .bd.c")].every(b => { const m = b.textContent.match(/Ch (\d)/); return m && +m[1] > 2; })), "chapter badges only on later chapters");
+    t(await p.evaluate(() => [...document.querySelectorAll("#v-missions .home .bd.c, #v-collect .bd.c")].every(b => { const m = b.textContent.match(/Ch (\d)/); return m && +m[1] > 2; })), "chapter badges only on later chapters");
     // #6: the same action order on cards: place first, then More (Looking for, note, share inside), outside links on a Guides line
-    const ac = await p.evaluate(() => { const rows = [...document.querySelectorAll("#v-collect .acts, #v-now .acts")]; return { n: rows.length, loose: rows.filter(r => [...r.children].some(c => c.matches("[data-share],[data-note],[data-want],a"))).length, more: rows.filter(r => r.querySelector(":scope > details.amore [data-share]")).length, out: document.querySelectorAll("#v-collect .acts a.ab").length }; });
+    const ac = await p.evaluate(() => { const rows = [...document.querySelectorAll("#v-collect .acts, #v-missions .home .acts")]; return { n: rows.length, loose: rows.filter(r => [...r.children].some(c => c.matches("[data-share],[data-note],[data-want],a"))).length, more: rows.filter(r => r.querySelector(":scope > details.amore [data-share]")).length, out: document.querySelectorAll("#v-collect .acts a.ab").length }; });
     t(ac.n > 5 && ac.loose === 0 && ac.more === ac.n && ac.out === 0, "cards: Share, note and Looking for sit behind More; outside links on the Guides line", JSON.stringify(ac));
     // #4: pin sheet shows the item's own picture, three main buttons and More, and the pin stays visible above the sheet
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
@@ -439,13 +439,13 @@ const srv = http.createServer((q, r) => {
   // REVIEW-3 batch 4, HOME-PLAN C4/C7/C8: one deadline block, More to do one list at a time, stat tiles as links
   { await p.evaluate(() => { location.hash = "now"; }); await wait(500); await closeW();
     const nw = await p.evaluate(() => { const blk = document.querySelector("#endBlk"), vis = el => !!el && !!el.offsetParent; return { inBlk: !!blk && blk.contains(document.querySelector("#dueBox")) && blk.contains(document.querySelector("#endStrip")), due: [...document.querySelectorAll("#dueBox > .it")].filter(vis).length, tabs: [...document.querySelectorAll("#m2s [data-m2]")].map(b => b.dataset.m2).join(","), shown: ["open", "near", "sec", "ue"].filter(k => vis(document.querySelector(`#more2 .m2p[data-p="${k}"]`))) }; });
-    t(await p.evaluate(() => { const v = [...document.querySelectorAll("#v-now > *")].filter(e => e.offsetHeight).map(e => e.id); return v.indexOf("endBlk") === v.indexOf("nextBox") + 1; }), "Now: the chapter-end block comes straight after the next mission");
+    t(await p.evaluate(() => { const v = [...document.querySelectorAll("#homeTop > *")].filter(e => e.offsetHeight).map(e => e.id); return v.indexOf("endBlk") === v.indexOf("nextBox") + 1; }), "Now: the chapter-end block comes straight after the next mission");
     t(await p.evaluate(() => { const st = JSON.parse(localStorage.getItem("leonida-guide")), ch = st.ch, P = (PREP[ch] || []).map(p => p[1]).filter(Boolean); return ![...document.querySelectorAll("#dueBox .it[data-mid]")].some(e => !e.closest("details") && P.includes(e.dataset.mid)); }), "Now: a find in the before-the-end list isn't repeated in Grab before");
     t(nw.inBlk && nw.due <= 5, "Now: the deadline strip and the finds to grab are one block, a few rows first", JSON.stringify(nw));
-    t(/^open,near,sec/.test(nw.tabs) && nw.shown.length === 1, "Now: More to do shows one list at a time", JSON.stringify(nw));
+    t(/^near,sec/.test(nw.tabs) && nw.shown.length === 1, "Now: More to do shows one list at a time", JSON.stringify(nw));
     await p.evaluate(() => document.querySelector('#m2s [data-m2="sec"]').click()); await wait(150);
     t(await p.evaluate(() => !!document.querySelector('#more2 .m2p[data-p="sec"]').offsetParent && JSON.parse(localStorage.getItem("leonida-guide")).nowTab === "sec"), "Now: picking Secrets shows that list and is remembered");
-    await p.evaluate(() => document.querySelector('#m2s [data-m2="open"]').click()); await wait(100);
+    await p.evaluate(() => document.querySelector('#m2s [data-m2="near"]').click()); await wait(100);
     await p.evaluate(() => document.querySelector('#tiles [data-go="missions"]').click()); await wait(400);
     t(await p.evaluate(() => location.hash.startsWith("#ch") || location.hash === "#missions"), "Now: the Missions tile opens Missions"); }
   // HOME-PLAN A and B: Now is the one home (Areas row), the brand goes to Now, the chapter title opens the three-step "Where you are" sheet
@@ -461,7 +461,7 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => location.hash === "#missions" && (document.querySelector("#chbar .on") || {}).textContent === "3"), "side menu: Chapter 3 browses Missions at Chapter 3");
     t(JSON.parse(stB).ch === (await state()).ch && JSON.stringify(JSON.parse(stB).done) === JSON.stringify((await state()).done), "side menu: saved chapter and ticks untouched");
     await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300); await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await wait(400);
-    t(await p.evaluate(() => location.hash === "#now" && document.querySelector("#welcome").hidden && !document.querySelector("#areasNow") && !!document.querySelector("#v-now #endBlk")), "side menu: Now goes home (no Areas row; Emma 13 Dec 2026)");
+    t(await p.evaluate(() => /^#(now|missions)$/.test(location.hash) && document.querySelector("#welcome").hidden && !document.querySelector("#areasNow") && !!document.querySelector("#v-missions .home #endBlk")), "side menu: Now goes home (no Areas row; Emma 13 Dec 2026)");
     // 13 Dec 2026 (Emma: menu lower so the top isn't dark, Open all / Close all, more improvements; Vice City the default style)
     { await p.evaluate(() => document.querySelector("#brandBtn").click()); await wait(300);
       const m = await p.evaluate(() => { const hd = document.querySelector("header.top .topin").getBoundingClientRect(), n = document.querySelector("#sideNav").getBoundingClientRect(); return { below: n.top >= hd.bottom - 2 }; });
@@ -717,7 +717,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { const a = document.createElement("button"); a.dataset.ipg = "w1"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(500);
     let v = await vis(); t(v.ip && v.bk, "back: shows on a popped-up page", JSON.stringify(v));
     await p.click("#bkBtn"); await wait(500); v = await vis(); t(!v.ip && v.h === "#collect", "back: closes the popped-up page first", JSON.stringify(v));
-    await p.click("#homeBtn"); await wait(600); v = await vis(); t(v.h === "#now" && !v.bk && await p.evaluate(() => document.body.dataset.view === "now" && scrollY === 0), "home: goes to the start of Now and clears the Back trail", JSON.stringify(v));
+    await p.click("#homeBtn"); await wait(600); v = await vis(); t(/^#(now|missions)$/.test(v.h) && !v.bk && await p.evaluate(() => document.body.dataset.view === "missions" && scrollY === 0), "home: goes to the start of Missions (the home page since 14 Dec 2026) and clears the Back trail", JSON.stringify(v));
     t(JSON.stringify(await state()) === before, "home: changes no ticks or chapter");
     await p.evaluate(() => { location.hash = "more"; }); await wait(500); const bb = await p.locator("#bkBtn").boundingBox();
     await p.mouse.move(bb.x + 20, bb.y + 20); await p.mouse.down(); await wait(600); await p.mouse.move(bb.x + 120, bb.y - 150, { steps: 6 }); await p.mouse.up(); await wait(200);

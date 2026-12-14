@@ -1748,10 +1748,23 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 <main class="app">
   <div class="welc" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wH"></div>
   <div class="welc ipg" id="itemPg" hidden role="dialog" aria-modal="true" aria-labelledby="ipH"></div>
-  <section class="view" id="v-now" data-name="Now">
+  <section class="view" id="v-now" data-name="Now" hidden><!-- 14 Dec 2026 (Emma: "make missions the main landing page ... remove now page"): its parts moved into Missions; #now opens Missions --></section>
+
+  <section class="view" id="v-missions" data-name="Missions">
+    <div id="homeHd" class="home">
     <div class="nowban" aria-hidden="true"><img id="nowImg" alt=""></div>
     <div class="nowhd"><span class="kick">You are in</span><h1><button type="button" class="nowhb" id="nowHB" aria-label="Where you are in the story: change it"><span id="nowH">Chapter 2 · Paradise Lost</span><span class="nowhc" aria-hidden="true"> ▾</span></button></h1></div>
     <div class="segs" id="segs"></div>
+    </div>
+    <div class="chips" id="msTabs" role="tablist" aria-label="Missions"><button type="button" data-go="missions" role="tab">Story missions</button><button type="button" data-go="side" role="tab">Side missions and encounters</button></div>
+    <div id="msSide" hidden><!-- 11 Dec 2026 (Emma: "encounters and easily missed side quest lines need somewhere clear to look through them"; then "can side quests and encounters go in the missions area as another tab"): the same cards as Missions and Secrets, gathered in one place -->
+      <p class="lead">Every side quest, side mission, encounter, gang operation and secret in one place: how to do it, what you get, when it opens and whether it goes away.</p>
+      <div class="chips sdf" id="sdT" role="group" aria-label="Type"></div>
+      <div class="chips sdf" id="sdF" role="group" aria-label="Show"></div>
+      <div id="sdList"></div>
+    </div>
+    <div id="msStory">
+    <div id="homeTop" class="home">
     <div id="nextBox"></div>
     <!-- 13 Dec 2026 (Emma: "take areas off the now page", the chapter-end card and the before-the-end list go in that top spot, "review all the now page as I think it can seem repetitive"):
          order is next mission, what to do before the chapter ends, what you are waiting on, your list, a quick plan, more to do; Areas live on the Map and in the side menu -->
@@ -1766,6 +1779,28 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     <div id="wantBox"></div>
     <div id="planBox"></div>
     <!-- 9 Dec 2026 (Emma: "take out the new since area on now page"): newBox removed; renderNew does nothing without it -->
+    </div>
+    <h2 class="msh">Story missions</h2>
+    <p class="lead">In play order. Tap for tips.</p>
+    <details class="find" id="findBox"><summary>Can't find a mission?</summary>
+      <div class="lg">
+        <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#e8414a"/><text x="15" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1b2b" font-family="Archivo,sans-serif">M</text></svg><span><b>Story mission:</b> pink icon, dark letter. The only ones that move the story.</span>
+        <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#1c1b2b"/><text x="15" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#ff7a9c" font-family="Archivo,sans-serif">O</text></svg><span><b>Optional mission:</b> dark icon, pink letter.</span>
+        <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="9" fill="#8b5cf6"/></svg><span><b>Side task or stranger:</b> purple icon. Some strangers have no icon at all.</span>
+        <svg viewBox="0 0 30 30"><path d="M9 5h12M9 25h12M10 5c0 6 10 7 10 10s-10 4-10 10M20 5c0 6-10 7-10 10s10 4 10 10" fill="none" stroke="#e8414a" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Hourglass:</b> time-limited. Do it now or lose it.</span>
+        <svg viewBox="0 0 30 30"><path d="M6 7c3-2 6-2 9 1 3-3 6-3 9-1v16c-3-2-6-2-9 1-3-3-6-3-9-1Z" fill="none" stroke="#08807f" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 8v16" stroke="#08807f" stroke-width="2.2"/></svg><span><b>Story book on the map:</b> opens a list of every mission waiting for you, story and optional.</span>
+      </div>
+      <ol>
+        <li><b>Check the list:</b> open the map and press the story book icon.</li>
+        <li><b>Wait for the call:</b> many next parts arrive by text or phone call a few in-game days later. Do other missions or sleep at a safehouse.</li>
+        <li><b>Right character, alone:</b> some calls only reach Jason or Lucia, and some jobs won't start with your partner beside you. Every card shows a chip: <span class="wc wJ">Jason</span> <span class="wc wL">Lucia</span> <span class="wc wB">Both</span> <span class="wc wE">Either</span> <span class="wc wA">Go alone</span> <span class="wc wT">Take both</span>.</li>
+        <li><b>Time of day:</b> night-only jobs need you to sleep until evening.</li>
+        <li><b>Unmarked starts:</b> flyers, posters you scan with WAiNK, people you talk to and texts. The "How to start" line on each row says which.</li>
+      </ol>
+    </details>
+    <div class="row"><button class="btn ghost" id="hdBtn">Show done</button><button class="btn ghost" id="expBtn">Expand all</button></div>
+    <div id="chPanels" class="hidedone"></div>
+    <div id="homeEnd" class="home">
     <!-- HOME-PLAN C7: More to do, one list at a time (st.nowTab) -->
     <section class="more2" id="more2" data-t="open">
     <h2 class="m2h">More to do</h2>
@@ -1793,37 +1828,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
       </div>
       <p class="note trkh">Criminal Profile: <button type="button" class="lnk" data-sub="tips" data-tipg="Criminal Profile">What's this?</button></p>
     </details>
-  </section>
-
-  <section class="view" id="v-missions" data-name="Missions">
-    <h1>Missions</h1>
-    <div class="chips" id="msTabs" role="tablist" aria-label="Missions"><button type="button" data-go="missions" role="tab">Story missions</button><button type="button" data-go="side" role="tab">Side missions and encounters</button></div>
-    <div id="msSide" hidden><!-- 11 Dec 2026 (Emma: "encounters and easily missed side quest lines need somewhere clear to look through them"; then "can side quests and encounters go in the missions area as another tab"): the same cards as Missions and Secrets, gathered in one place -->
-      <p class="lead">Every side quest, side mission, encounter, gang operation and secret in one place: how to do it, what you get, when it opens and whether it goes away.</p>
-      <div class="chips sdf" id="sdT" role="group" aria-label="Type"></div>
-      <div class="chips sdf" id="sdF" role="group" aria-label="Show"></div>
-      <div id="sdList"></div>
     </div>
-    <div id="msStory">
-    <p class="lead">In play order. Tap for tips.</p>
-    <details class="find" id="findBox"><summary>Can't find a mission?</summary>
-      <div class="lg">
-        <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#e8414a"/><text x="15" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1b2b" font-family="Archivo,sans-serif">M</text></svg><span><b>Story mission:</b> pink icon, dark letter. The only ones that move the story.</span>
-        <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#1c1b2b"/><text x="15" y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#ff7a9c" font-family="Archivo,sans-serif">O</text></svg><span><b>Optional mission:</b> dark icon, pink letter.</span>
-        <svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="9" fill="#8b5cf6"/></svg><span><b>Side task or stranger:</b> purple icon. Some strangers have no icon at all.</span>
-        <svg viewBox="0 0 30 30"><path d="M9 5h12M9 25h12M10 5c0 6 10 7 10 10s-10 4-10 10M20 5c0 6-10 7-10 10s10 4 10 10" fill="none" stroke="#e8414a" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Hourglass:</b> time-limited. Do it now or lose it.</span>
-        <svg viewBox="0 0 30 30"><path d="M6 7c3-2 6-2 9 1 3-3 6-3 9-1v16c-3-2-6-2-9 1-3-3-6-3-9-1Z" fill="none" stroke="#08807f" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 8v16" stroke="#08807f" stroke-width="2.2"/></svg><span><b>Story book on the map:</b> opens a list of every mission waiting for you, story and optional.</span>
-      </div>
-      <ol>
-        <li><b>Check the list:</b> open the map and press the story book icon.</li>
-        <li><b>Wait for the call:</b> many next parts arrive by text or phone call a few in-game days later. Do other missions or sleep at a safehouse.</li>
-        <li><b>Right character, alone:</b> some calls only reach Jason or Lucia, and some jobs won't start with your partner beside you. Every card shows a chip: <span class="wc wJ">Jason</span> <span class="wc wL">Lucia</span> <span class="wc wB">Both</span> <span class="wc wE">Either</span> <span class="wc wA">Go alone</span> <span class="wc wT">Take both</span>.</li>
-        <li><b>Time of day:</b> night-only jobs need you to sleep until evening.</li>
-        <li><b>Unmarked starts:</b> flyers, posters you scan with WAiNK, people you talk to and texts. The "How to start" line on each row says which.</li>
-      </ol>
-    </details>
-    <div class="row"><button class="btn ghost" id="hdBtn">Show done</button><button class="btn ghost" id="expBtn">Expand all</button></div>
-    <div id="chPanels" class="hidedone"></div>
     </div>
   </section>
 
@@ -2161,7 +2166,6 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
 <div id="mapFS" hidden></div>
 <div id="pinSheet" hidden></div><button type="button" class="totop fab bkfab" id="bkBtn" hidden aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><button type="button" id="toTop" class="totop fab" hidden aria-label="Back to the top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="playNow" class="pnow" hidden role="dialog" aria-label="Playing now"><div class="pnh"><b>Playing now</b><button class="pnx" id="pnX" type="button" aria-label="Close Playing now">×</button></div><p class="pnws" id="pnWake"></p><div id="pnBody"></div></div><div id="lkSheet" hidden></div><div id="lightbox" hidden role="dialog" aria-label="Your photo"></div><div id="toast" hidden role="status"></div><div id="undo" hidden role="status"><span id="undoT"></span><button type="button" id="undoB">Undo</button></div>
 <nav class="tabs" aria-label="Sections"><div class="tabsin" id="tabs">
-  <button data-v="now"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Now</button>
   <button data-v="missions"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M11 6h9M11 12h9M11 18h9"/></svg>Missions</button>
   <button data-v="collect"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 11h-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Collect</button>
   <button data-v="map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
@@ -4431,14 +4435,14 @@ const renderNow = nx => { setTimeout(areasNow, 0);
   $("#nearBox").innerHTML = capList(near.map(actCard), "near", 5) || '<p class="empty">You\'ve done everything nearby.</p>';
   m2Draw({open:open.length + sides.length, near:near.length, sec:secNow.length, ue:ue.length});
   /* hide empty sections on Now (lean layout) */
-  $$("#v-now .gc").forEach(g => { const e = g.children.length === 1 && g.firstElementChild.matches("p.empty"); g.style.display = e ? "none" : ""; const h = g.previousElementSibling; if (h && h.classList.contains("gh")) h.style.display = e ? "none" : ""; });
-  $$("#v-now input[data-id]").forEach(i => { i.checked = !!st.done[i.dataset.id]; const c = i.closest(".it"); if (c) c.classList.toggle("done", i.checked); });
+  $$(".home .gc").forEach(g => { const e = g.children.length === 1 && g.firstElementChild.matches("p.empty"); g.style.display = e ? "none" : ""; const h = g.previousElementSibling; if (h && h.classList.contains("gh")) h.style.display = e ? "none" : ""; });
+  $$(".home input[data-id]").forEach(i => { i.checked = !!st.done[i.dataset.id]; const c = i.closest(".it"); if (c) c.classList.toggle("done", i.checked); });
 };
 /* long lists on Now show the first few; the rest sit behind "Show all" (remembered until reload) */
 const NOWX = new Set();
 /* HOME-PLAN C7: More to do shows one list at a time; the last one picked is kept (st.nowTab, a display setting) */
-const M2T = [["open", "Side jobs"], ["near", "Near you"], ["sec", "Secrets"], ["ue", "Ultimate"]];
-const m2Draw = n => { const box = $("#more2"); if (!box) return; const cur = M2T.some(x => x[0] === st.nowTab) ? st.nowTab : "open"; box.dataset.t = cur;
+const M2T = [["near", "Near you"], ["sec", "Secrets"], ["ue", "Ultimate"]]; /* 14 Dec 2026: "Side jobs" (Also open) left out now that this sits under the full mission list, which shows them */
+const m2Draw = n => { const box = $("#more2"); if (!box) return; const cur = M2T.some(x => x[0] === st.nowTab) ? st.nowTab : "near"; box.dataset.t = cur;
   $("#m2s").innerHTML = M2T.filter(x => x[0] !== "ue" || !st.noUE).map(x => `<button type="button" role="tab" data-m2="${x[0]}" aria-selected="${x[0] === cur}" class="${x[0] === cur ? "on" : ""}">${x[1]}${n[x[0]] ? ` <small>${n[x[0]]}</small>` : ""}</button>`).join(""); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-m2]"); if (!b) return; st.nowTab = b.dataset.m2; save(); $("#more2").dataset.t = st.nowTab; document.querySelectorAll("#m2s button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); });
 const capList = (cards, key, n = 6) => cards.length <= n + 2 || NOWX.has(key) ? cards.join("") : cards.slice(0, n).join("") + `<div class="capm" hidden>${cards.slice(n).join("")}</div><button class="capb" type="button" data-capk="${key}">Show all ${cards.length}</button>`;
@@ -4507,13 +4511,13 @@ const go = (v, push) => {
   const prev = document.body.dataset.view, prevH = navHash(), prevL = prev ? navLabel(prev) : "", y0 = window.scrollY;
   if (/^collect\//.test(v) || (v === "collect" && !push)) { const p = v.split("/"); cat = CATS.some(c => c[0] === p[1]) ? p[1] : "all"; if (cat === "wdb" || cat === "vdb") dbSort = p[2] || "class"; if (cat === "hunt") { huK = p[2] && isHu(p[2]) ? p[2] : ""; huA = ""; } $$("[data-cf]").forEach(x => x.classList.toggle("on", x.dataset.cf === cat)); v = "collect"; renderCollect(); }
   if (/^ch[1-5]$/.test(v)) { ch = +v.slice(2); v = "missions"; st.fch = ch; save(); renderFiltered(); }
-  if (v === "story") v = "missions";
+  if (v === "story" || v === "now") v = "missions"; /* 14 Dec 2026: Now merged into Missions, the landing page */
   const msSd = /^side(\/(all|boost|sec|rew))?$/.test(v); if (msSd) { const t = v.split("/")[1]; if (t) st.sdT = t; v = "missions"; } if (v === "missions") msTab(msSd);
   if (v === "ultimate") v = "collect";
   if (v === "more") { setSub("home"); moreLast = "home"; }
   const sub = SUBS.includes(v) ? v : null;
   if (sub) { setSub(v); moreLast = v; v = "more"; }
-  if (!VIEWS.includes(v)) v = "now";
+  if (!VIEWS.includes(v) || v === "now") { v = "missions"; msTab(false); }
   $("#q").value = "";
   if (v === "map" && push && prev && prev !== "map") mapFrom = {h:prevH, label:prevL};
   setView(v);
@@ -4528,8 +4532,7 @@ const go = (v, push) => {
    the menu is this one list. Each area: [title, colour, view that opens it, [[group title or "", [[address, label, chapter?], ...]], ...]].
    To add a page, add one [address, label] row where it belongs; an address is anything the URL hash takes (a view, collect/<tab>, a More page). */
 const SNAV_CFG = [ /* an item is [address, label, chapter?, Controls or How it works topic?, Your look tab?, element id to scroll to?]; a topic opens on whichever page holds it */
-  ["Now", "#e0447c", "now", [["", [["now", "What's next in your story"], ["missables", "Missables: before each chapter ends"], ["collect/hunt", "Your progress"]]]]],
-  ["Missions", "#f59e0b", "missions", [["", [["missions", "Your chapter", "me"], ["missions", "Every chapter", "all"], ["side", "Side missions and encounters"], ["side/boost", "Permanent boosts"], ["side/sec", "Secrets"], ["side/rew", "Rewards"]]], ["By chapter", [1, 2, 3, 4, 5].map(k => ["missions", "Chapter " + k, k])], ["Help", [["tips", "Finding missions", 0, "Finding missions"], ["tips", "Jason, Lucia or both", 0, "Jason, Lucia or both"], ["tips", "Waiting or stuck", 0, "Waiting or stuck"], ["missables", "Missables, chapter by chapter"], ["avoid", "Don't: mistakes you can't undo"]]]]],
+  ["Missions", "#f59e0b", "missions", [["", [["now", "What's next in your story"], ["missables", "Missables: before each chapter ends"], ["collect/hunt", "Your progress"], ["missions", "Your chapter", "me"], ["missions", "Every chapter", "all"], ["side", "Side missions and encounters"], ["side/boost", "Permanent boosts"], ["side/sec", "Secrets"], ["side/rew", "Rewards"]]], ["By chapter", [1, 2, 3, 4, 5].map(k => ["missions", "Chapter " + k, k])], ["Help", [["tips", "Finding missions", 0, "Finding missions"], ["tips", "Jason, Lucia or both", 0, "Jason, Lucia or both"], ["tips", "Waiting or stuck", 0, "Waiting or stuck"], ["missables", "Missables, chapter by chapter"], ["avoid", "Don't: mistakes you can't undo"]]]]],
   ["Map", "#3d6fd6", "map", [["", [["map", "Whole map"], ["tips", "Map and time", 0, "Map and time"]]]]],
   ["Guns", "#d64545", "collect", [["", [["collect/g", "Guns and special versions"], ["collect/wdb", "Gun stats and rankings"], ["collect/wb", "Gun builder"]]], ["Controls", [["tips", "Shooting", 0, "Fighting with guns"], ["tips", "Fist fights and takedowns", 0, "Fist fights and takedowns"]]], ["How it works", [["tips", "Gun colours and gun shops", 0, "Guns and gun shops"], ["tips", "Kill or spare?", 0, "Kill or spare? Each method and your profile"]]]]],
   ["Vehicles", "#5d6475", "collect", [["", [["collect/v", "Vehicles to find"], ["collect/hunt/so", "Standout cars by set"], ["collect/vdb", "Car stats and rankings"], ["collect/cb", "Car builder"]]], ["Garages and shops", [["collect/p", "Garages and properties"], ["collect/m", "Mods and paint"]]], ["Controls", [["tips", "Driving", 0, "Driving"], ["tips", "Stealing cars", 0, "Stealing cars"], ["tips", "Boats and parachutes", 0, "Boats and parachutes"], ["tips", "Flying", 0, "Flying"]]], ["How it works", [["tips", "Fuel and repairs", 0, "Fuel and repairs"], ["tips", "Cars", 0, "Cars"]]]]],
@@ -4692,7 +4695,7 @@ const relAdd = (el, id) => { const hasMap = el.querySelector(MAPSEL), bdy = el.q
 /* Review 7 Dec 2026: typing a page's name ("codes", "controls", "backup", "how to make money") offers that page first, as a "Pages" group;
    before, those words only matched cards that mention them. Targets are the same addresses the app already routes (go2). */
 const PAGEIX = [
-  ["now", "Now", "What's next in your story", /^(now|home|next( mission)?|what'?s next|what next)$/],
+  ["now", "Next mission", "What's next in your story, at the top of Missions", /^(now|home|next( mission)?|what'?s next|what next)$/],
   ["missions", "Missions", "Every story mission by chapter", /^(missions?|story( missions?)?|chapters?|walkthroughs?)$/],
   ["map", "Map", "The whole map with filters", /^(the )?(map|whole map)$/],
   ["collect/c", "Collectibles", "In Collect, with found ticks", /^(collect|collectibles?|collectables?)$/],
@@ -4714,7 +4717,7 @@ const PAGEIX = [
   ["avoid", "Don't", "Mistakes you can't undo", /^(don'?t|dont|do not|mistakes?|avoid|don'?ts)$/],
   ["collect/hunt/so", "Standout cars by set", "281 one-off cars in 25 sets, with Found ticks", /^(standouts?( (cars?|vehicles?|sets?))?|unique cars?|car sets?|one.off cars?)$/],
   ["missables", "Missables", "Everything you can miss, chapter by chapter", /^(missables?|missable (items?|things|finds|stuff|missions?|quests?|jobs?)|what can i miss|can i miss( anything)?|points? of no return|no return|lost (at|after) (the )?chapter( end)?)$/],
-  ["now", "Before the chapter ends", "Deadlines, missables and the in-order list for your chapter (on Now)", /^(deadlines?|missables?|missable (items?|things|finds|stuff)|before (the )?chapter ends?|chapter (prep|end|ending)|prep( list)?|point of no return|what (can|could|will) i miss)$/],
+  ["now", "Before the chapter ends", "Deadlines, missables and the in-order list for your chapter (top of Missions)", /^(deadlines?|missables?|missable (items?|things|finds|stuff)|before (the )?chapter ends?|chapter (prep|end|ending)|prep( list)?|point of no return|what (can|could|will) i miss)$/],
   ["collect/p", "Garages", "Free and bought garages, prices and the cars that come with them", /^(garages?|free garages?|propert(y|ies)|safe ?houses?|car storage|where to (keep|store|save) (my )?cars?)$/],
   ["side", "Side missions and encounters", "Side quests, encounters, gang ops and secrets: walkthroughs, rewards, missable", /^(side ?(quests?|jobs?|missions?|stories|content)|encounters?|random (events?|encounters?)|strangers?( (and|&) freaks)?|missable side( quests?)?)$/],
   ["gear", "Healing, food and gear", "Zombix, food, drinks, equipment and the carry limit", /^(heal(ing)?|health|food|drinks?|eat(ing)?|zombix|adrenaline|armou?r|body armou?r|consumables?|hunger|snacks?|equipment|gear|tools?|carry limit|how many guns|slim jim|snap gun|pry bar|cut-?off tool|key cloner|binoculars|metal detector|flashlight|dye pack jammer|masks?|headphones)$/],
