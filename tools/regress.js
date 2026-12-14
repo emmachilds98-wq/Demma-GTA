@@ -304,6 +304,12 @@ const srv = http.createServer((q, r) => {
     for (const [q, want] of [["how do i lose the cops", "Lose them fast"], ["how do i save", "Save your game"], ["who is brian", "Brian Heder"], ["is there a casino", "Casinos"]]) {
       await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
       t(await p.evaluate(w => { const g = document.querySelector("#resList .grp"), b = document.querySelector("#resList .it.qbest"); return g && /Best answer/.test(g.textContent) && b && b.textContent.includes(w) && !!b.querySelector("[data-tipg]"); }, want), `search: "${q}" puts ${want} first as the best answer, with a link to its section`); }
+    for (const [q, re] of [["fastest bike", /Fastest bikes/], ["best sniper", /Top snipers/], ["car with most storage", /Most storage/], ["how much storage does the emerus have", /No storage/]]) {
+      await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
+      t(await p.evaluate(r => { const b = [...document.querySelectorAll("#resList .it.qbest")].find(x => new RegExp(r).test(x.textContent)); return !!b && !!b.querySelector("[data-ipg]"); }, re.source), `search: "${q}" ranks the best picks on top with one-tap links`); }
+    await p.fill("#q", "best car"); await p.dispatchEvent("#q", "input"); await wait(900);
+    t(await p.evaluate(() => document.querySelectorAll("#resList .sjump [data-sjump]").length >= 2), "search: jump links to each result group");
+    await p.fill("#q", "is there a casino"); await p.dispatchEvent("#q", "input"); await wait(900);
     await p.evaluate(() => document.querySelector("#resList .it.qbest [data-tipg]").click()); await wait(900);
     t(await p.evaluate(() => /Casinos/.test([...document.querySelectorAll("details[open]")].map(d => d.textContent).join(" "))), "best answer: More in … opens its section");
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input"); await wait(200); await p.evaluate(() => { location.hash = "now"; }); await wait(300); }
