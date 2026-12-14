@@ -32,6 +32,7 @@ Run `node tools/pin_audit.js --md docs/PIN-GUESSES.md`. Each needs a real pin (G
 **Checked and fine:** most "same name far apart" pairs are vehicles (a standout car's find spot against where the model spawns) or chains with many branches (Cluckin Bell, Joyeria Empeños); stacked pins are a find lying at a landmark (cards, safes, loot boxes at GPL places); pins in water that are boats, dives, piers, ships, lakes or bridges.
 
 **Needs a PC map reading (sources can't settle):**
+- Town-centre check, 14 Dec 2026 (`node tools/pin_centres.js`): four one-map (Open GTA 6 Map) spots sit within 8 m of a town or district centre point, which is how the teddy bear warehouse went wrong. Read each on the PC map: Cash Box (McCarthy's Fresh Fruit & Veg) at Port Gellhorn's centre (-6570, 3784); Getaway Fail at Vice-Dale County's; Declasse Bugstars Burrito (vehicle spawn) at Vice Decor District's; Thompson Ave - I (transport) at Ocean Beach's. Two-source or landmark rows near a centre (Cocaine Flamingo: Decor District, Fake Tunnel Mural, Stockyard spot, the Top Fun drone area) are fine.
 - GPL "Liberty State? spot" (1523, -7073): gtadb's own point, 3 km out in open sea on the day map. Probably the real-world name leaking through; check in game or drop it.
 - Spaceship House: our WAiNK scan pin (-3194, 4074) against the place list (-5681, 6858), 3.7 km apart. One is wrong.
 - Vice Beach Marina: transport pin (960, 1734) against the place list (1357, -112), 1.9 km apart.
