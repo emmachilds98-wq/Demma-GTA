@@ -397,6 +397,7 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .hero2 .b1{border:0;background:#ff7a7d;color:#1c1b2b}
 .hero2 .b2{border:1.5px solid #2c6a76;background:transparent;color:#f4efe6}
 .endbox{border:2px dashed var(--coral);border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--coral) 10%,var(--card));display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.endbox .erp{margin:0;font-size:15px}.endbox .erp .lnk{background:none;border:0;padding:0;margin:0;color:var(--coral);font:inherit;font-weight:700;text-decoration:underline;display:inline;min-height:0}.endbox .epx #prep{margin:0}
 .endbox .er{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .endbox .er b{font:800 19px/1.1 Archivo,sans-serif;font-stretch:75%;color:var(--coral)}
 .endbox .er span{font-size:13px;font-weight:700;color:var(--coral);white-space:nowrap}
@@ -1777,7 +1778,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
     </section>
     <div id="waitBox"></div>
     <div id="wantBox"></div>
-    <div id="planBox"></div>
+    <!-- 14 Dec 2026 (Emma: "remove the got some time section"): planBox removed; renderPlan does nothing without it -->
     <!-- 9 Dec 2026 (Emma: "take out the new since area on now page"): newBox removed; renderNew does nothing without it -->
     </div>
     <h2 class="msh">Story missions</h2>
@@ -4408,18 +4409,26 @@ const dnFold = () => $$("#chPanels .panel").forEach(pn => { const tl = pn.queryS
   if (!n) { if (b) b.hidden = true; return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "dnf"; b.dataset.dnf = k; tl.prepend(b); } b.hidden = false;
   const open = !!(st.dnOpen && st.dnOpen[k]); pn.classList.toggle("dnopen", open); b.setAttribute("aria-expanded", open); b.innerHTML = `<b>✓</b> ${n} mission${n === 1 ? "" : "s"} done in Chapter ${k} <span class="note" style="margin:0">${open ? "tap to fold" : "tap to show"}</span><span class="chv" aria-hidden="true">▾</span>`; });
 document.addEventListener("click", e => { const b = e.target.closest("[data-dnf]"); if (!b) return; const k = b.dataset.dnf; st.dnOpen = st.dnOpen || {}; if (st.dnOpen[k]) delete st.dnOpen[k]; else st.dnOpen[k] = 1; save(); dnFold(); });
-const HFS = [["wait", "#waitBox .waitc", ".wh"], ["want", "#wantBox", ".gh"], ["plan", "#planBox .planc", ".wh"], ["due", "#endBlk", ":scope > .gh"], ["more", "#more2", ".m2h"]];
-const hfApply = () => HFS.forEach(([k, cs, hs]) => { const c = document.querySelector(cs), h = c && c.querySelector(hs); if (!h) return; h.classList.add("hfh"); h.dataset.hf = k; h.setAttribute("role", "button"); h.tabIndex = 0; const f = !!(st.hf && st.hf[k]); c.classList.toggle("hfold", f); h.setAttribute("aria-expanded", !f); });
-document.addEventListener("click", e => { const h = e.target.closest("[data-hf]"); if (!h) return; const ctl = e.target.closest("button,a,select,input"); if (ctl && ctl !== h) return; const k = h.dataset.hf; st.hf = st.hf || {}; if (st.hf[k]) delete st.hf[k]; else st.hf[k] = 1; save(); hfApply(); });
+const HFS = [["wait", "#waitBox .waitc", ".wh"], ["want", "#wantBox", ".gh"], ["due", "#endBlk", ":scope > .gh"], ["more", "#more2", ".m2h"]];
+const hfApply = () => HFS.forEach(([k, cs, hs]) => { const c = document.querySelector(cs), h = c && c.querySelector(hs); if (!h) return; h.classList.add("hfh"); h.dataset.hf = k; h.setAttribute("role", "button"); h.tabIndex = 0; const f = HFD.has(k) ? !(st.hfo && st.hfo[k]) : !!(st.hf && st.hf[k]); c.classList.toggle("hfold", f); h.setAttribute("aria-expanded", !f); });
+document.addEventListener("click", e => { const h = e.target.closest("[data-hf]"); if (!h) return; const ctl = e.target.closest("button,a,select,input"); if (ctl && ctl !== h) return; const k = h.dataset.hf, o = HFD.has(k) ? "hfo" : "hf"; st[o] = st[o] || {}; if (st[o][k]) delete st[o][k]; else st[o][k] = 1; save(); hfApply(); });
+/* 14 Dec 2026 (Emma: "make the waiting on fold by default unless opened"): sections in HFD start folded; st.hfo keeps the ones she opened */
+const HFD = new Set(["wait"]);
 { let hfT = 0; const mo = new MutationObserver(() => { clearTimeout(hfT); hfT = setTimeout(hfApply, 30); }); ["#homeTop", "#homeEnd"].forEach(q => { const el = document.querySelector(q); if (el) mo.observe(el, {childList:true, subtree:true}); }); }
 const renderStrip = nx => {
+  { const pr = $("#prep"); if (pr && $("#endStrip").contains(pr)) $("#endBlk").insertBefore(pr, $("#endStrip").nextSibling); }
   if (!nx || !ENDS[nx.ch]) { $("#endStrip").innerHTML = ""; return; }
   const k = nx.ch, e = ENDS[k], ei = endIdx(k), ni = ALL.indexOf(nx), wi = ALL.findIndex(m => m.ch === k && m.n === e.w);
   const before = ALL.slice(ALL.findIndex(m => m.ch === k), ei).filter(m => m.t === "m");
   const togo = ALL.slice(ni, ei).filter(m => m.t === "m").length;
   const pct = before.length ? (before.length - togo) / before.length * 100 : 100;
   const hot = ni >= wi;
-  $("#endStrip").innerHTML = `<div class="endbox${hot ? " hot" : ""}"><div class="er"><b>${hot ? "Almost there: " : ""}Chapter ${k} ends at ${e.m}</b><span>${togo ? togo + " mission" + (togo === 1 ? "" : "s") + " away" : "Next!"}</span></div><div class="eb"><i style="width:${pct.toFixed(0)}%"></i></div>${hot ? `<ul>${e.lose.map(x => `<li>${x}</li>`).join("")}</ul>${e.note ? `<p style="margin:0;font-size:15px">${e.note}</p>` : ""}` : ""}<div class="left">${leftBtns(k, 1)}</div></div>`;
+  /* 14 Dec 2026 (Emma: "merge chapter ends at x mission and do these first, it should also say x mission is before this so they know when to prep before"): the end box names the last mission before the end and holds the in-order prep list */
+  const pr = $("#prep"); if (pr) $("#endBlk").insertBefore(pr, $("#endStrip").nextSibling);
+  const lb = ALL.slice(0, ei).reverse().find(m => m.ch === k && m.t === "m"), wm = wi >= 0 && ALL[wi] && ALL[wi] !== lb ? ALL[wi] : null;
+  const prepL = lb ? `<p class="erp">Last mission before it: <button class="lnk" data-jump="${lb.id}">${lb.n}</button>${st.done[lb.id] ? " (done)" : ""}. ${wm ? `Start getting ready from <button class="lnk" data-jump="${wm.id}">${wm.n}</button>${st.done[wm.id] ? " (done)" : ""}.` : "Get ready before you play it."}</p>` : "";
+  $("#endStrip").innerHTML = `<div class="endbox${hot ? " hot" : ""}"><div class="er"><b>${hot ? "Almost there: " : ""}Chapter ${k} ends at ${e.m}</b><span>${togo ? togo + " mission" + (togo === 1 ? "" : "s") + " away" : "Next!"}</span></div><div class="eb"><i style="width:${pct.toFixed(0)}%"></i></div>${prepL}<div class="epx"></div>${hot ? `<ul>${e.lose.map(x => `<li>${x}</li>`).join("")}</ul>${e.note ? `<p style="margin:0;font-size:15px">${e.note}</p>` : ""}` : ""}<div class="left">${leftBtns(k, 1)}</div></div>`;
+  if (pr) $("#endStrip .epx").appendChild(pr);
 };
 const renderNow = (nx, brw) => { setTimeout(areasNow, 0); { const k = document.querySelector("#homeHd .kick"); if (k) k.innerHTML = brw ? `Browsing · your save is at Chapter ${(nextMain() || {ch:5}).ch} <button type="button" class="lnk" data-go="ch${(nextMain() || {ch:5}).ch}">Back to it</button>` : "You are in"; }
   if (nx) {
@@ -4966,7 +4975,7 @@ const anyCode = async s => { s = (s || "").trim(); const m = /#b=(LFG[12]\..+)$/
    only where both have a value). Device-only settings (map style, text size and the like) never travel. st.sync = {c, id, v, at}
    lives in the playthrough, so each playthrough syncs (or not) on its own. A copy goes to "Copies on this phone" before
    anything from the other device is applied. Syncs on open, on coming back to the app, and 4 s after a change. */
-const SY_DEV = new Set(["sync", "mapStyle", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf"]);
+const SY_DEV = new Set(["sync", "mapStyle", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf", "hfo"]);
 const syJ = x => JSON.stringify(x), syIsM = x => !!x && typeof x === "object" && !Array.isArray(x);
 const syData = o => { const d = {}; Object.keys(o).forEach(k => { if (!SY_DEV.has(k) && o[k] !== undefined) d[k] = o[k]; }); return JSON.parse(syJ(d)); };
 const syPick = (b, l, r, join) => { const jb = syJ(b), jl = syJ(l), jr = syJ(r); if (join) return r !== undefined ? r : l; if (jl === jr) return l; if (jl !== jb && jr !== jb) return l === undefined ? r : l; return jl !== jb ? l : r; };

@@ -321,7 +321,10 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => [...document.querySelectorAll("#ch-1 .ms.done")].some(x => x.offsetParent)), "missions: tapping the done row shows them");
     await p.evaluate(() => document.querySelector("#ch-1 .dnf").click()); await wait(300); await p.evaluate(() => document.querySelector('#chbar button[data-f="2"]').click()); await wait(500);
     t(await p.evaluate(() => !!document.querySelector("#nextBox .hmore") && !document.querySelector("#nextBox .hmore").open), "home: Next up keeps choices, tip and pictures folded");
-    const hf = await p.evaluate(() => { const h = document.querySelector("#planBox .wh"); if (!h) return null; h.click(); const a = document.querySelector("#planBox .planc").classList.contains("hfold"); h.click(); return a && !document.querySelector("#planBox .planc").classList.contains("hfold"); });
+    const hf = await p.evaluate(() => { const h = document.querySelector("#more2 .m2h"); if (!h) return null; h.click(); const a = document.querySelector("#more2").classList.contains("hfold"); h.click(); return a && !document.querySelector("#more2").classList.contains("hfold"); });
+    t(await p.evaluate(() => !document.querySelector("#planBox") && !/Got some time/.test(document.querySelector("#v-missions").textContent)), "home: no Got some time section");
+    t(await p.evaluate(() => { const w = document.querySelector("#waitBox .waitc"); return !w || w.classList.contains("hfold"); }), "home: Waiting on starts folded");
+    t(await p.evaluate(() => { const b = document.querySelector("#endStrip .endbox"); return !b || (/Last mission before it:/.test(b.textContent) && (!!b.querySelector("#prep") || document.querySelector("#prep").hidden)); }), "home: the chapter end box names the mission before it and holds Do these first");
     t(hf, "home: a section folds and unfolds from its heading"); }
   // REVIEW-3 batch 1, clearer cards and pins (6 Dec 2026)
   { // #7: a new search starts at the top, even after scrolling the Now page
