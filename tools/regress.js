@@ -330,6 +330,12 @@ const srv = http.createServer((q, r) => {
     const hf = await p.evaluate(() => { const h = document.querySelector("#more2 .m2h"); if (!h) return null; h.click(); const a = document.querySelector("#more2").classList.contains("hfold"); h.click(); return a && !document.querySelector("#more2").classList.contains("hfold"); });
     await p.evaluate(() => window.scrollTo(0, 900)); await wait(200); await p.evaluate(() => document.querySelector('#tabs [data-v="missions"]').click()); await wait(900);
     t(await p.evaluate(() => window.scrollY < 5 && document.body.dataset.view === "missions"), "tabs: tapping the tab you're on scrolls back to the top");
+    await p.evaluate(() => { location.hash = "collect/mine"; }); await wait(700);
+    t(await p.evaluate(() => document.querySelectorAll("#colList [data-mytab]").length === 3 && !!document.querySelector("#colList [data-lkgo]") && document.querySelector('#tabs .on').dataset.v === "mine"), "My stuff: Owned / Found / Wanted tabs, owned clothes link, its own tab lit");
+    await p.evaluate(() => document.querySelector("#colList [data-lkgo='got']").click()); await wait(900);
+    t(await p.evaluate(() => document.body.dataset.view === "more" && !!document.querySelector("#lkGrid .mtabs")), "My stuff: Owned clothes opens Your look, My items");
+    await p.evaluate(() => { const c = document.querySelector('#lkCats [data-lkc="h"]'); if (c) c.click(); }); await wait(400);
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(600);
     t(await p.evaluate(() => !document.querySelector("#planBox") && !/Got some time/.test(document.querySelector("#v-missions").textContent)), "home: no Got some time section");
     t(await p.evaluate(() => { const w = document.querySelector("#waitBox .waitc"); return !w || w.classList.contains("hfold"); }), "home: Waiting on starts folded");
     t(await p.evaluate(() => { const b = document.querySelector("#endStrip .endbox"); return !b || (/Last mission before it:/.test(b.textContent) && (document.querySelector("#prep").hidden || (document.querySelector("#prep").nextElementSibling || {}).id === "dueBox")); }), "home: the chapter end box names the mission before it; the in-order steps sit inside Grab before");
