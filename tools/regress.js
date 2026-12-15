@@ -127,13 +127,13 @@ const srv = http.createServer((q, r) => {
     t(foc > 0 && foc < all, "map Focus shows fewer pins than everything", `${foc} of ${all}`);
     await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); t((await pins()) === all, "map Focus off brings every pin back"); }
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
-    return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").innerText })); };
+    return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").textContent })); }; /* 15 Dec 2026: result groups are folds, so read textContent */
   for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
   { let r = await srch("where do I buy a grill"); t(r.n > 0 && /Showing results for grill/.test(r.txt), "search: intent words are dropped and the note says so", r.n);
     r = await srch("how do i get the shark knife?"); t(/Shark Knife/i.test(r.txt), "search: how-do-I question finds the item");
     /* review 7 Dec 2026: page names offer the page first; button labels don't count as matches; place words put places first */
     r = await srch("where to buy guns"); t(await p.evaluate(() => document.querySelectorAll("#resList .capb").length > 0 && document.querySelector("#resList").innerText.length < 40000), "search: a long group folds behind Show all");
-    r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
+    r = await srch("codes"); t(await p.evaluate(() => { const g = document.querySelector("#resList .grp"); return g && g.textContent.replace(/[\d\s▾]+$/, "").trim() === "Pages" && !!document.querySelector('#resList [data-go2="codes"]'); }), "search: a page name (codes) shows a Pages group first");
     /* 12 Dec 2026 search review part 2: several-word searches match in any order; pages for garages, deadlines and device sync */
     for (const [w, go] of [["garages", "collect/p"], ["deadlines", "now"], ["sync", "backup"], ["missables", "missables"], ["what can i miss", "missables"]]) { r = await srch(w); t(await p.evaluate(g => !!document.querySelector(`#resList [data-go2="${g}"]`), go), `search: "${w}" offers its page`); }
     /* 13 Dec 2026 (Emma: search speaks back with a likely answer) */
@@ -145,7 +145,7 @@ const srv = http.createServer((q, r) => {
     r = await srch("how to make money"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="money"]')), "search: how to make money offers the Money page");
     r = await srch("dont"); t(await p.evaluate(() => !!document.querySelector('#resList [data-go2="avoid"]')), "search: dont (no apostrophe) offers the Don't page");
     r = await srch("photos"); t(r.n < 120, "search: photos doesn't match every card's Photos link", r.n);
-    r = await srch("atm"); t(await p.evaluate(() => { const g = [...document.querySelectorAll("#resList .grp")].map(x => x.textContent.trim()); return g[0] === "Places"; }), "search: a place word (atm) lists places first");
+    r = await srch("atm"); t(await p.evaluate(() => { const g = [...document.querySelectorAll("#resList .grp")].map(x => x.textContent.replace(/[\d\s▾]+$/, "").trim()); return g[0] === "Places"; }), "search: a place word (atm) lists places first");
     if (await p.evaluate(() => typeof LAYERS !== "undefined")) {
       r = await srch("safe codes"); t(/Map layers/.test(r.txt) && /Safe and door codes/.test(r.txt) && /Map layer · Ch \d/.test(r.txt), "search: a map layer is found by name with its chapter");
       r = await srch("meditation"); const dn1 = JSON.stringify((await state()).done);
@@ -308,7 +308,10 @@ const srv = http.createServer((q, r) => {
       await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
       t(await p.evaluate(r => { const b = [...document.querySelectorAll("#resList .it.qbest")].find(x => new RegExp(r).test(x.textContent)); return !!b && !!b.querySelector("[data-ipg]"); }, re.source), `search: "${q}" ranks the best picks on top with one-tap links`); }
     await p.fill("#q", "best car"); await p.dispatchEvent("#q", "input"); await wait(900);
-    t(await p.evaluate(() => document.querySelectorAll("#resList .sjump [data-sjump]").length >= 2), "search: jump links to each result group");
+    t(await p.evaluate(() => { const d = [...document.querySelectorAll("#resList details.sgrp")]; return d.length >= 3 && d.filter(x => x.open).length === 1 && /Best answer/.test(d.find(x => x.open).textContent) && /\d/.test(d[1].querySelector(".ct").textContent); }), "search: groups fold with a count; only Best answer opens");
+    await p.fill("#q", "halifax"); await p.dispatchEvent("#q", "input"); await wait(900);
+    t(await p.evaluate(() => { const a = document.querySelector("#resList .qans"); return !!a && /Did you mean/.test(a.textContent) && /Dubious Provenance/.test(a.textContent) && /More evil/.test(a.textContent) && !!document.querySelector("#resList .sall"); }), "search: a name gets a Did you mean card with its missions, rewards and the evil choice");
+    await p.fill("#q", "best car"); await p.dispatchEvent("#q", "input"); await wait(900);
     await p.fill("#q", "is there a casino"); await p.dispatchEvent("#q", "input"); await wait(900);
     await p.evaluate(() => document.querySelector("#resList .it.qbest [data-tipg]").click()); await wait(900);
     t(await p.evaluate(() => /Casinos/.test([...document.querySelectorAll("details[open]")].map(d => d.textContent).join(" "))), "best answer: More in … opens its section");

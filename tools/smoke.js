@@ -130,7 +130,7 @@ const srv = http.createServer((q, r) => {
     if (!n) fails.push(`[ux] searching "${q}" found nothing`);
   }
   await p.fill("#q", "grill"); await settle(150);
-  await p.click('#resList [data-lka="gz"]'); await settle(300);
+  await p.evaluate(() => document.querySelector('#resList [data-lka="gz"]').click()); /* result groups are folds since 15 Dec 2026 */ await settle(300);
   await p.click('#tabs button[data-v="missions"]'); await settle(150);
   await p.click('#tabs button[data-v="looks"]'); await settle(300); /* REVIEW-3 #8: Your look has its own tab now */
   if (!(await hv()).startsWith("#looks|more")) fails.push(`[ux] Your look tab didn't reopen Your look (got ${await hv()})`);

@@ -21,7 +21,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
    - Finds: the Collect tick, plus the "Found only" and "Hide found" buttons.
    - Looks: Got / Want in Your look, which show in My items and through the Yours row.
    - Wanted items also show under "On your list" on Missions and on the map.
-   - Search must answer the top player questions with a Best answer and one-tap links (`QBEST`, `QALIAS` and `qRank` in `index.html`; the regress tests list the questions). Add the new questions Emma or players ask.
+   - Search must answer the top player questions with a Best answer and one-tap links (`QBEST`, `QALIAS`, `qRank`, the Did-you-mean cards `qPerson`, `qTied`, `qMission` with `chSum`, and folded groups `sFold` in `index.html`; the regress tests list the questions). Add the new questions Emma or players ask.
 6. **Run the checks, then go live.** Run `node tools/check_accuracy.js`, `node tools/smoke.js` and `node tools/regress.js`, all at 0 problems, then `/go-live`. Prove the deploy ran, and for the private site confirm the Cloudflare step.
 7. **Report.** Send Emma one short reply with the results, or with what she needs to do. Add the details to the HANDOFF Log.
 
