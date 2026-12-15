@@ -859,6 +859,19 @@ const srv = http.createServer((q, r) => {
     const c = await p.evaluate(() => { const L = document.querySelector("#colList"); const g = [...L.querySelectorAll("details.cgrp")].find(d => /Still available from earlier chapters/.test(d.textContent)); return [!!L.querySelector(".csets"), /More sets on the map/.test(L.textContent), !g || g.open, L.querySelectorAll(".ci.hug").length > 3].join("|"); });
     t(c === "true|true|true|true", "collect: Collectibles shows set progress, more sets, earlier chapters open and Hunt counts on set rows", c);
     t(JSON.stringify((await state()).done) === JSON.stringify(st0.done), "collect: the sets panel ticks nothing"); }
+  // 15 Dec 2026 (Emma: "Some bugs when using the map pins and wanting to view more info"; "Nothing appearing under some of the collect categories")
+  { await p.goto(base + "#p=e33"); await wait(1500);
+    await p.evaluate(() => { const m = document.querySelector("#pinSheet [data-psmore]"); if (m) m.click(); document.querySelector("#pinSheet [data-jump]").click(); }); await wait(900);
+    const h1 = await p.evaluate(() => location.hash); await p.goBack(); await wait(900);
+    const r = await p.evaluate(() => location.hash + "|" + !document.querySelector("#pinSheet").hidden + "|" + ((document.querySelector("#pinSheet h3") || {}).textContent || ""));
+    t(h1 !== "#map" && /^#map\|true\|Cowboy hat/.test(r), "map: Back from a pin's Full steps brings the pin card back", h1 + " -> " + r);
+    await p.evaluate(() => document.querySelector("#pinSheet [data-pclose]").click()); await wait(300);
+    const ring = await p.evaluate(() => { const r = [...document.querySelectorAll(".leaflet-marker-icon")].find(x => x.querySelector(".mhi")); if (!r) return "no ring"; r.dispatchEvent(new MouseEvent("click", {bubbles:true})); return "ok"; }); await wait(500);
+    t(ring === "no ring" || await p.evaluate(() => !document.querySelector("#pinSheet").hidden), "map: tapping a pin's ring after closing its card opens the card again", ring);
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); s.colOnly = 1; s.colHide = false; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); await p.goto(base + "#collect/g"); await wait(1200);
+    const e = await p.evaluate(() => { const L = document.querySelector("#colList"), n = [...L.querySelectorAll(".it")].filter(x => x.offsetParent).length, g = [...L.querySelectorAll("details.cgrp")].filter(d => d.offsetParent && ![...d.querySelectorAll(".it")].some(x => x.offsetParent)).length, msg = [...L.querySelectorAll(".hfnone")].some(x => x.offsetParent); return n + "|" + g + "|" + msg; });
+    t(/^0\|0\|true$/.test(e) || /^[1-9]\d*\|0\|false$/.test(e), "collect: with Found only on, no empty groups show and an empty list says why", e);
+    await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); delete s.colOnly; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
   { const ctx3 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx3.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("fan layers: page error: " + e.message));

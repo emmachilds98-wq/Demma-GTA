@@ -21,6 +21,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
    - Finds: the Collect tick, plus the "Found only" and "Hide found" buttons. Set rows also show "✓ n of N" from the Hunt list ticks, and Collectibles opens with the same totals (`colSetsHtml`).
    - Looks: Got / Want in Your look, which show in My items and through the Yours row.
    - Wanted items also show under "On your list" on Missions and on the map.
+   - Map pin cards: a pin can always be tapped again after closing its card, and Back from a page opened from a pin card brings the card back (`pinRet`). With Found only / Hide found on, Collect never shows an empty group without saying why (`.hfnone`).
    - Pop-up cards (look and shop sheets `#lkSheet`, item pages `#itemPg`) close when one of their buttons leads elsewhere (map, Collect, a mission). Anything with a map spot gets its own map button there, not only a link to its card (15 Dec 2026, magazine links on look cards).
    - Search must answer the top player questions with a Best answer and one-tap links (`QBEST`, `QALIAS`, `qRank`, the Did-you-mean cards `qPerson`, `qTied`, `qMission` with `chSum`, and folded groups `sFold` in `index.html`; the regress tests list the questions). Add the new questions Emma or players ask.
 6. **Run the checks, then go live.** Run `node tools/check_accuracy.js`, `node tools/smoke.js` and `node tools/regress.js`, all at 0 problems, then `/go-live`. Prove the deploy ran, and for the private site confirm the Cloudflare step.
