@@ -4623,7 +4623,7 @@ const go = (v, push) => {
   setView(v);
   if (push) { navTo(ch ? "ch" + ch : msSd ? "side" : sub && sub !== "home" ? sub : v === "collect" ? colHash() : v, false, y0); window.scrollTo(0, 0); }
   mapBackDraw();
-  if (v === "missions" && push && !msSd) { const n = $(".panel.on .ms.next"); if (n) setTimeout(() => n.scrollIntoView({block:"center"}), 30); }
+  /* 15 Dec 2026 (Emma: Missions "always pulls me back down the page" from the bottom tab): only a chapter page centres the next mission; the Missions tab opens at the top */ if (v === "missions" && push && !msSd && ch) { const n = $(".panel.on .ms.next"); if (n) setTimeout(() => n.scrollIntoView({block:"center"}), 30); }
 };
 /* one place that turns an address into a screen: #q=... (search), #i=... (an item), #collect/..., a view or a More page */
 /* Side menu from the logo (Emma 8 Dec 2026: "make the top left icon functional to open a side menu that goes through all our areas with drop down menus"):

@@ -333,6 +333,8 @@ const srv = http.createServer((q, r) => {
     const hf = await p.evaluate(() => { const h = document.querySelector("#more2 .m2h"); if (!h) return null; h.click(); const a = document.querySelector("#more2").classList.contains("hfold"); h.click(); return a && !document.querySelector("#more2").classList.contains("hfold"); });
     await p.evaluate(() => window.scrollTo(0, 900)); await wait(200); await p.evaluate(() => document.querySelector('#tabs [data-v="missions"]').click()); await wait(900);
     t(await p.evaluate(() => window.scrollY < 5 && document.body.dataset.view === "missions"), "tabs: tapping the tab you're on scrolls back to the top");
+    await p.evaluate(() => document.querySelector('#tabs [data-v="map"]').click()); await wait(600); await p.evaluate(() => document.querySelector('#tabs [data-v="missions"]').click()); await wait(900);
+    t(await p.evaluate(() => window.scrollY < 5 && document.body.dataset.view === "missions"), "tabs: coming back to Missions from another tab opens at the top, not down at the next mission");
     await p.evaluate(() => { location.hash = "collect/mine"; }); await wait(700);
     t(await p.evaluate(() => document.querySelectorAll("#colList [data-cf='mycars']").length >= 1 && !!document.querySelector("#colList [data-lkgo]") && document.querySelector('#tabs .on').dataset.v === "mine"), "My stuff: overview with Cars, Guns and Garages, owned clothes link, its own tab lit");
     await p.evaluate(() => document.querySelector('#mineTabs [data-cf="mycars"]').click()); await wait(600);
