@@ -26,7 +26,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 7. **Report.** Send Emma one short reply with the results, or with what she needs to do. Add the details to the HANDOFF Log.
 
 ## Where things live (update when they move)
-- Bottom tabs: Missions (landing), Map, Collect, My stuff (`#collect/mine`, plus Garages, Car builder and Gun builder), Your look, Guide.
+- Bottom tabs: Missions (landing), Map, Collect, My stuff (`#collect/mine` overview; `mycars`, `myguns` with Owned / Wanted only; plus Garages, Car builder and Gun builder), Your look, Guide.
 - Marks in `localStorage` `leonida-guide`: `done` (found / ticked), `vown` (owned cars and guns), `want` (wanted), `lk` (looks: 1 wanted, 2 owned), `lyf` (hunt-list ticks by position).
 - Vehicle facts: `VDB`, `VINFO` (`[register, Moses, tracker, specialist, where, flags, seats, storage]`) and `VSPOT`, all in `data/weapons.js`. Mod shops are in `MODS` in `data/shops.js`. A specialist must use the same word as `MODS[2]`.
 - Private pictures come from `data/extra.js` (the private repo) and attach with `addTo`. Check picture counts on the private build, not on the public one.

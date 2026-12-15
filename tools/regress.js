@@ -331,7 +331,10 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => window.scrollTo(0, 900)); await wait(200); await p.evaluate(() => document.querySelector('#tabs [data-v="missions"]').click()); await wait(900);
     t(await p.evaluate(() => window.scrollY < 5 && document.body.dataset.view === "missions"), "tabs: tapping the tab you're on scrolls back to the top");
     await p.evaluate(() => { location.hash = "collect/mine"; }); await wait(700);
-    t(await p.evaluate(() => document.querySelectorAll("#colList [data-mytab]").length === 3 && !!document.querySelector("#colList [data-lkgo]") && document.querySelector('#tabs .on').dataset.v === "mine"), "My stuff: Owned / Found / Wanted tabs, owned clothes link, its own tab lit");
+    t(await p.evaluate(() => document.querySelectorAll("#colList [data-cf='mycars']").length >= 1 && !!document.querySelector("#colList [data-lkgo]") && document.querySelector('#tabs .on').dataset.v === "mine"), "My stuff: overview with Cars, Guns and Garages, owned clothes link, its own tab lit");
+    await p.evaluate(() => document.querySelector('#mineTabs [data-cf="mycars"]').click()); await wait(600);
+    t(await p.evaluate(() => document.querySelectorAll("#colList [data-mytab]").length === 2 && !document.querySelector('#colList [data-mytab="found"]')), "My stuff: Cars view has Owned and Wanted only");
+    await p.evaluate(() => { location.hash = "collect/mine"; }); await wait(600);
     await p.evaluate(() => document.querySelector("#colList [data-lkgo='got']").click()); await wait(900);
     t(await p.evaluate(() => document.body.dataset.view === "more" && !!document.querySelector("#lkGrid .mtabs")), "My stuff: Owned clothes opens Your look, My items");
     await p.evaluate(() => { const c = document.querySelector('#lkCats [data-lkc="h"]'); if (c) c.click(); }); await wait(400);
