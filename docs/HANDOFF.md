@@ -110,6 +110,8 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 
 ## Log
 
+- **15 Dec (data lane): map duplicate sweep 2** (Emma: closely named things that are the same). Scanned all ~9,000 pins for the same or near-same name within 25 to 40 m, across and within layers. Removed four true duplicates: Purple Drank (centre/center spelling, same spot), Influencer Photo Shoot (kept the Ch 3 row linked to r113), the generic `Casino` place (same point as Kowaachobee Hotel & Casino), and the `Wonder Whale?` guess 19 m from the Wonder Whale. Left alone, by design: SCOOP containers, doubloons, cards, Yellow Loot Boxes, stations and shops that appear once as a layer and once as a place. Two Luxury watch pairs 7 m and 16 m apart (-1550,590 / -1552,597 and -1210,-59 / -1212,-43) may be one watch each: one fan map only, so check on the PC with the Field Guide map. Accuracy and smoke 0 problems.
+
 - **15 Dec (data lane): r120 Todd and Paul folded into r14 Hunter's accident** (same event). r14 now has 4 numbered steps, the Laird 350 stats, +3% Focus, the Bison, and outcomes for helping, refusing and killing (Game Rant, HoldToReset, TheGamer, vicemissions, gta6-help; gta6gps still says a gold shotgun at a Lummox spot). The Buckskin spot's dashed pin is gone with the row. Accuracy and smoke 0 problems.
 
 - 14 Dec 2026 ~23:10 UTC (app lane): Emma: "Sultan still missing on my list". Her Moses' Sultan was ticked as the Collect find v7, which pairs with Car stats d19 Emperor Sultan. vGot: a ticked vehicle find (or its paired Car stats car) counts as Owned in My stuff, not just Found. Checks: accuracy 0, smoke 0, regress 363.
