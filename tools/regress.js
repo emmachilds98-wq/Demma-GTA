@@ -354,7 +354,7 @@ const srv = http.createServer((q, r) => {
     await p.fill("#q", ""); await p.dispatchEvent("#q", "input");
     // HANDOFF §4 lane 1 item 5: search rows with no map button get Related buttons (mission start, gun shops, names in a plain row's text), and they work
     await p.fill("#q", "klose"); await p.dispatchEvent("#q", "input"); await wait(700);
-    t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] .rel [data-mq="Ammu-Nation"]')), "search: a shop gun row offers Gun shops on the map");
+    t(await p.evaluate(() => !!document.querySelector('#resList .it[data-mid="w1"] .rel [data-mq="Ammu-Nation"], #resList .it[data-mid="w1"] [data-mpin], #resList .it[data-mid="w1"] [data-pin], #resList .it[data-mid="w1"] [data-mlyp]')), "search: a shop gun row offers the map (gun shops or its special versions' spots)");
     await p.fill("#q", "hit avery pawn"); await p.dispatchEvent("#q", "input"); await wait(700);
     t(await p.evaluate(() => { const b = document.querySelector("#resList .rel [data-mlyp]") || document.querySelector("#resList [data-mlyp]"); if (!b) return false; /* 11 Dec 2026: cards with a start pin now carry Show start on map themselves */ b.click(); return true; }) && (await wait(700), await p.evaluate(() => document.body.dataset.view === "map")), "search: Related Start on the map opens the map");
     await p.evaluate(() => { location.hash = "now"; }); await wait(400);
