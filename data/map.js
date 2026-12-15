@@ -304,8 +304,8 @@ LAYERS.yl.pts.push([-1956, -2418, 40, "Yellow Loot Box (roof)", "On top of the r
 
 // 12 Dec 2026 (lane 2, map accuracy): teddy bear warehouse was drawn at Hamlet centre by the placement fallback. It is the Apollo Aggregates warehouse (north-east of Hamlet), same gtadb landmark as r25.
 Object.assign(GMAN, {g39:[-1837,-2876], e21:[-1837,-2876,120]});
-// Dashed rings from one Open GTA 6 Map point with the same name (single source, so suggested not exact): r71, r87, r106, r120, r129, r113, r117, r64, r133, a5, a6, a18, v23, e72, e86
-Object.assign(GMAN, {r71:[-1936,-5440,40], r87:[-4765,2486,40], r106:[-3370,-3187,40], r120:[-4764,584,40], r129:[-5124,444,40], r113:[2181,-797,40], r117:[-6364,2773,40], r64:[-4921,-3426,40], r133:[-1518,4485,40], a5:[-5965,4550,40], a6:[-2317,1248,40], a18:[-272,3738,40], v23:[-55,-946,40], e72:[2443,-1750,40], e86:[-1467,8056,40]});
+// Dashed rings from one Open GTA 6 Map point with the same name (single source, so suggested not exact): r71, r87, r106, r129, r113, r117, r64, r133, a5, a6, a18, v23, e72, e86
+Object.assign(GMAN, {r71:[-1936,-5440,40], r87:[-4765,2486,40], r106:[-3370,-3187,40], r129:[-5124,444,40], r113:[2181,-797,40], r117:[-6364,2773,40], r64:[-4921,-3426,40], r133:[-1518,4485,40], a5:[-5965,4550,40], a6:[-2317,1248,40], a18:[-272,3738,40], v23:[-55,-946,40], e72:[2443,-1750,40], e86:[-1467,8056,40]});
 /* 12 Dec (lane 2): MapGenie positions from docs/sweep/map-readings-pc2.md, fitted to our grid (14 name matches, median 6 m). One source, so rings, never exact. */
 Object.assign(GMAN, {e93:[-7988,-500,70], r52:[-1214,83,40], r48:[-1214,83,250], e71:[-261,2041,120], e56:[-1795,-2325,90]});
 /* 12 Dec 2026 lane 2 (GAPS-SITES third pass): food and drink places and transport points we lacked (Open GTA 6 Map, 30 m from anything we had) */
