@@ -18,7 +18,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 5. **Marks and UX check.** One mark must show everywhere:
    - Cars: the Car stats Owned / Found / Wanted buttons, the car's find card in Collect (`VDB[9]` pairs them, `vPair`), and Standout vehicles hunt ticks (`vByName`). All of them must appear in My stuff.
    - Guns: the same buttons on Gun stats.
-   - Finds: the Collect tick, plus the "Found only" and "Hide found" buttons.
+   - Finds: the Collect tick, plus the "Found only" and "Hide found" buttons. Set rows also show "✓ n of N" from the Hunt list ticks, and Collectibles opens with the same totals (`colSetsHtml`).
    - Looks: Got / Want in Your look, which show in My items and through the Yours row.
    - Wanted items also show under "On your list" on Missions and on the map.
    - Pop-up cards (look and shop sheets `#lkSheet`, item pages `#itemPg`) close when one of their buttons leads elsewhere (map, Collect, a mission). Anything with a map spot gets its own map button there, not only a link to its card (15 Dec 2026, magazine links on look cards).

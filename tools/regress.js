@@ -853,6 +853,12 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector("#lkSheet .jls [data-jump]").click()); await wait(900);
     const r2 = await p.evaluate(() => location.hash + "|" + document.querySelector("#lkSheet").hidden);
     t(r2 === "#collect|true", "looks: the magazine link on a look card closes the card and opens its Collect card", r2); }
+  // 15 Dec 2026 (Emma: Collect "looks lacking", should cover earlier chapters' finds, and mark what she has): the Collectibles tab opens with set progress
+  // and the sets that have no card; earlier chapters' group opens by default; set rows show their Hunt list count
+  { const st0 = await state(); await p.evaluate(() => { location.hash = "#collect/c"; }); await wait(900);
+    const c = await p.evaluate(() => { const L = document.querySelector("#colList"); const g = [...L.querySelectorAll("details.cgrp")].find(d => /Still available from earlier chapters/.test(d.textContent)); return [!!L.querySelector(".csets"), /More sets on the map/.test(L.textContent), !g || g.open, L.querySelectorAll(".ci.hug").length > 3].join("|"); });
+    t(c === "true|true|true|true", "collect: Collectibles shows set progress, more sets, earlier chapters open and Hunt counts on set rows", c);
+    t(JSON.stringify((await state()).done) === JSON.stringify(st0.done), "collect: the sets panel ticks nothing"); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
   { const ctx3 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx3.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("fan layers: page error: " + e.message));
