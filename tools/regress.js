@@ -843,6 +843,16 @@ const srv = http.createServer((q, r) => {
     t(sw === "ok", "looks: a piercing both can have swaps to the other character's picture", sw);
     t(JSON.stringify((await state()).done) === JSON.stringify(st0.done), "looks: swapping pictures ticks nothing");
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); delete s.lkWho; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); }
+  // 15 Dec 2026 (Emma: the magazine link on Jason's Hipster Mustache look card didn't get her to the map): the look sheet closes when one of its buttons
+  // leads elsewhere, and its Unlock box has the magazine's own map button that opens the pin
+  { await p.evaluate(() => { location.hash = "#missions"; lkSheet("lkJb-hipster-mustache"); }); await wait(500);
+    await p.evaluate(() => document.querySelector("#lkSheet .jls [data-mpin]").click()); await wait(900);
+    const r = await p.evaluate(() => location.hash + "|" + document.querySelector("#lkSheet").hidden + "|" + (!document.querySelector("#pinSheet").hidden && /Hipster Mustache/.test(document.querySelector("#pinSheet").textContent)));
+    t(r === "#map|true|true", "looks: the magazine's map button on a look card closes the card and opens the magazine pin", r);
+    await p.evaluate(() => { location.hash = "#missions"; lkSheet("lkJb-hipster-mustache"); }); await wait(500);
+    await p.evaluate(() => document.querySelector("#lkSheet .jls [data-jump]").click()); await wait(900);
+    const r2 = await p.evaluate(() => location.hash + "|" + document.querySelector("#lkSheet").hidden);
+    t(r2 === "#collect|true", "looks: the magazine link on a look card closes the card and opens its Collect card", r2); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
   { const ctx3 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx3.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("fan layers: page error: " + e.message));
