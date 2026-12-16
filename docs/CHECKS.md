@@ -18,7 +18,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 5. **Marks and UX check.** One mark must show everywhere:
    - Cars: the Car stats Owned / Found / Wanted buttons, the car's find card in Collect (`VDB[9]` pairs them, `vPair`), and Standout vehicles hunt ticks (`vByName`). All of them must appear in My stuff.
    - Guns: the same buttons on Gun stats.
-   - Finds: the Collect tick, plus the "Found only" and "Hide found" buttons. Set rows also show "✓ n of N" from the Hunt list ticks, and Collectibles opens with the same totals (`colSetsHtml`).
+   - Finds: the Collect tick, plus the All / Found / Not found choice (All each time the app opens). Set rows also show "✓ n of N" from the Hunt list ticks, and Collectibles opens with the same totals (`colSetsHtml`).
    - Looks: Got / Want in Your look, which show in My items and through the Yours row.
    - Wanted items also show under "On your list" on Missions and on the map.
    - Map pin cards: a pin can always be tapped again after closing its card, and Back from a page opened from a pin card brings the card back (`pinRet`). With Found only / Hide found on, Collect never shows an empty group without saying why (`.hfnone`).

@@ -578,11 +578,11 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector('#colList .it[data-mid="d1"] input[data-id]').click()); await wait(300);
     const after = await p.evaluate(() => document.querySelector("#colList .hfbar .ct").textContent);
     t(/^\d+ of \d+$/.test(before || "") && +after.split(" ")[0] === +before.split(" ")[0] + 1, "Car stats: the found count moves with a tick", before + " -> " + after);
-    await p.evaluate(() => document.querySelector("[data-colhide]").click()); await wait(300);
-    t(await p.evaluate(() => !document.querySelector('#colList .it[data-mid="d1"]').offsetParent && !!document.querySelector('#colList .it[data-mid="d2"]').offsetParent), "Hide found hides the ticked car only");
+    await p.evaluate(() => document.querySelector('[data-colshow="left"]').click()); await wait(300);
+    t(await p.evaluate(() => !document.querySelector('#colList .it[data-mid="d1"]').offsetParent && !!document.querySelector('#colList .it[data-mid="d2"]').offsetParent), "Not found hides the ticked car only");
     await p.evaluate(() => { location.hash = "collect/c"; }); await wait(500);
-    t(await p.evaluate(() => document.querySelector("#colList").classList.contains("hidefound") && /Show found/.test(document.querySelector("[data-colhide]").textContent)), "Hide found carries over to Collectibles");
-    await p.evaluate(() => document.querySelector("[data-colhide]").click()); await wait(200);
+    t(await p.evaluate(() => document.querySelector("#colList").classList.contains("hidefound") && document.querySelector('[data-colshow="left"]').getAttribute("aria-pressed") === "true"), "Not found carries over to Collectibles");
+    await p.evaluate(() => document.querySelector('[data-colshow="all"]').click()); await wait(200);
     await p.evaluate(() => { location.hash = "collect/vdb"; }); await wait(500);
     await p.evaluate(() => document.querySelector('#colList .it[data-mid="d1"] input[data-id]').click()); await wait(300);
     { const s9 = await state(); t(!s9.done.d1 && !s9.colHide, "Found tick and Hide found switch back off", JSON.stringify([s9.done.d1, s9.colHide])); } }
@@ -871,6 +871,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); s.colOnly = 1; s.colHide = false; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); await p.goto(base + "#collect/g"); await wait(1200);
     const e = await p.evaluate(() => { const L = document.querySelector("#colList"), n = [...L.querySelectorAll(".it")].filter(x => x.offsetParent).length, g = [...L.querySelectorAll("details.cgrp")].filter(d => d.offsetParent && ![...d.querySelectorAll(".it")].some(x => x.offsetParent)).length, msg = [...L.querySelectorAll(".hfnone")].some(x => x.offsetParent); return n + "|" + g + "|" + msg; });
     t(/^0\|0\|true$/.test(e) || /^[1-9]\d*\|0\|false$/.test(e), "collect: with Found only on, no empty groups show and an empty list says why", e);
+    await p.reload(); await wait(1500); t(await p.evaluate(() => { const b = document.querySelector('[data-colshow="all"]'); return !!b && b.getAttribute("aria-pressed") === "true" && !document.querySelector("#colList").classList.contains("onlyfound"); }), "collect: the filter is back on All when the app opens");
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); delete s.colOnly; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
