@@ -555,6 +555,8 @@ const TIPS = [
   ["Bret Vogel (Ch 2, Jason)","Jason's Army friend who runs a hunting business in the north. Hunting jobs pay up to about $2,500."],
   ["Joey (any time)","Mechanic at Coastal Auto Care, Key Lento. Phone him to have your car delivered or repaired."],
   ["Alvan West (Ch 2)", "The tip-line man behind the missing-tourist posters in Port Gellhorn. Go to his last meeting alone."],["Boobie Ike (Ch 3)","Vice City businessman: property, the Jack of Hearts strip club and a recording studio. Your way into Vice City work."],
+  ["Royce Jones (Ch 4)","Owns the VYB nightclub in Vice City but won't open it while Dante Fresh holds blackmail tapes over him. You meet him with Dre'Quan at Doight d'Or in Watch It; Fresh Evidence gets the tapes back."],
+  ["Briana (Ch 4)","Works for Royce Jones: she is at his side in Watch It, and in Fresh Evidence she takes the tapes recovered from Dante's mansion (one source)."],
   ["Dre'Quan Priest (Ch 3)","Runs Only Raw Records from a studio in the Jack of Hearts. His jobs involve the rap duo Real Dimez."],
   ["Yasmani (Ch 3)","Runs a Vice City smoke shop and hands out jewellery robberies ($10,000 to $25,000). Open the back-room safe too."],
   ["Randy Kozlov (Ch 3)","Fence for high-end stolen cars. His Wish List supercars pay $30,000 and up: deliver them undamaged."],
