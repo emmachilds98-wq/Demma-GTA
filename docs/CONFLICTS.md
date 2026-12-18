@@ -211,3 +211,4 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - 18 Dec 2026, Check Out McKittrick Farm pay: our row said $400; GTA BOOM's ranked payout table says $600 from Kyle. Row now reads "$400 to $600 (guides differ)".
 
 - 18 Dec 2026, Unwanted Attention pay: our row said $350; GTA BOOM's story payouts (two pages) say $150 for the delivery. Row now reads "$150 to $350 (guides differ)".
+| 2026-12-18 | Priciest collectible card | KeenGamer: Leroy Rook, Vice City Narcos $4,800. GTA6.house and FandomWire (via GTA HUB): Gold Leroy Rook $8,500, Silver $6,000. | **Open**: may be different variants. Cards now say "check the pawn shop offer". |
