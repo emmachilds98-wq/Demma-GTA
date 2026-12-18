@@ -30,6 +30,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 ## Where things live (update when they move)
 - Bottom tabs: Missions (landing), Map, Collect, My stuff (`#collect/mine` overview; `mycars`, `myguns` with Owned / Wanted only; plus Garages, Car builder and Gun builder), Your look, Guide.
 - Marks in `localStorage` `leonida-guide`: `done` (found / ticked), `vown` (owned cars and guns), `want` (wanted), `lk` (looks: 1 wanted, 2 owned), `lyf` (hunt-list ticks by position).
+- Performance and ballistics (18 Dec 2026): `VSPX` (stock top speed, times, braking, drive, weight), `WSPX` (damage per shot, headshots, armour, range, drop-off), `WMENU`/`WCOSM` (parts and finishes in a gun's Modify menu; the gun builder adds them to that gun's kit at load, `GMF` in `index.html`), all MetaForge, one source, in `data/weapons.js`. MetaForge's compare page embeds its whole car and gun dataset: parse it as text (never run it). Shown on Car/Gun stats item pages, Compare and both builders.
 - Vehicle facts: `VDB`, `VINFO` (`[register, Moses, tracker, specialist, where, flags, seats, storage]`) and `VSPOT`, all in `data/weapons.js`. Mod shops are in `MODS` in `data/shops.js`. A specialist must use the same word as `MODS[2]`.
 - Private pictures come from `data/extra.js` (the private repo) and attach with `addTo`. Check picture counts on the private build, not on the public one.
 
