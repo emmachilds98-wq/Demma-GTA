@@ -207,3 +207,7 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - 12 Dec 2026, uv44 Double Cross Vatra: Open GTA 6 Map puts it under the Cocaine Yacht at (-7172, -2420); MapGenie (our affine fit, median 2 m) puts it west of Bobcat Key at (-7510, -2418), about 340 m apart. Our pin said "twosrc" with no pins-sources row. Downgraded to a 200 m dashed area between the two until a still or third source settles it.
 
 - 12 Dec 2026, luxury watches: our money rows and the `lw` layer said to sell watches to a fence (Tyrone/Yasmani). Vice, GamesRadar, OutputLag and two YouTube guides all say watches can't be sold; they unlock as wardrobe accessories. Fixed in ROBS, `lw` about text, Belpoint notes. Fences: Yasmani pays most for jewellery and marked bills, Tyrone for narcotics (Ch 3), Dunk before that.
+
+- 18 Dec 2026, Check Out McKittrick Farm pay: our row said $400; GTA BOOM's ranked payout table says $600 from Kyle. Row now reads "$400 to $600 (guides differ)".
+
+- 18 Dec 2026, Unwanted Attention pay: our row said $350; GTA BOOM's story payouts (two pages) say $150 for the delivery. Row now reads "$150 to $350 (guides differ)".
