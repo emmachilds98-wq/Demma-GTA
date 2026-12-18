@@ -1999,7 +1999,7 @@ html:not(#z) #mapT .mtg.stb{margin-left:0;gap:6px;flex:none;background:#ffc400;b
               <!-- STILLS-CREDITS:END -->
               <p id="xcred" hidden></p>
               <p>Controls page: checked against the GTA 6 Wiki and YouTube guides by EKW the gamer, MrBossFTW and The Breakdown, with facts from Push Square, Cultured Vultures, Mobalytics and GTABase put in our own words.</p>
-              <p>Car and gun facts (stats, prices to register, what a fence pays, trackers, mod-shop types, where cars turn up, which gun shops sell what): checked across Rock Paper Shotgun, GTA Master, HTH Gaming, Lootmapped, Keengamer, IGN (via GTA 6 Viki), GTABase, MetaForge (also every stock top speed, test time and gun ballistics figure, and the gun Modify-menu lists), tracker.gg and Dexerto, put in our own words. Facts only; no pictures from them.</p>
+              <p>Car and gun facts (stats, prices to register, what a fence pays, trackers, mod-shop types, where cars turn up, which gun shops sell what): checked across Rock Paper Shotgun, GTA Master, HTH Gaming, Lootmapped, Keengamer, IGN (via GTA 6 Viki), GTABase, MetaForge (also every stock top speed, test time and gun ballistics figure, and the gun Modify-menu lists), tracker.gg, Dexerto, GamerGuides (gun attachment names and prices) and Wikily (mod-shop part types and price ranges), put in our own words. Facts only; no pictures from them.</p>
               <p>Salon look names, salons and prices: NiaDB (MeowDB), used with their permission. The look pictures are this guide's own drawings, not game screenshots.</p>
       </details>
     </div>
@@ -3545,14 +3545,13 @@ const gbSpecs = wid => WUNQ.filter(v => v[2] === wid && WVST[v[0]] && wvOk(v));
 /* 18 Dec 2026 (Emma: "improve the ... gun builder"): parts MetaForge lists in a gun's own Modify menu (WMENU, data/weapons.js) join that gun's kit.
    Names we already have reuse their part; new names become parts with no published effect (one source). Magazine sizes fill GMAG where we had none. */
 const GMF = {};
-if (typeof WMENU !== "undefined") { const nk = t => t.toLowerCase().replace(/(\d)x\b/g, "$1").replace(/[^a-z0-9]/g, "");
+if (typeof WMENU !== "undefined") { const nk = t => t.toLowerCase().replace(/(\d)x\b/g, "$1").replace(/inch/g, "").replace(/[^a-z0-9]/g, ""), GS = {barrels:"barrel", foregrips:"fgrip", grips:"grip", handguards:"hguard", "iron-sights":"optic", optics:"optic", lights:"light", magazines:"mag", stocks:"stock", "muzzles-and-suppressors":"muzzle", triggers:"trig"}, bare = t => nk(t.replace(/\(.*\)/, "").replace(/\b(barrel|handguard|foregrip|pistol grip|grip|light|stock|iron sights?)\b/gi, ""));
   Object.keys(WMENU).forEach(wid => { const w = WDB.find(x => x[0] === wid); if (!w) return; const k = {}, mags = [];
     WMENU[wid].forEach((r, j) => { if (r[0] === "other") return;
       if (r[0] === "mag") { const n = parseInt(r[1]); if (n && n !== w[8]) mags.push([n, r[2] > 0 ? r[2] : 0]); return; }
-      if (/^Standard\b/.test(r[1]) && r[2] <= 0) return;
-      let key = Object.keys(GPART).find(g => GPART[g][0] === r[0] && nk(GPART[g][1]) === nk(r[1]));
-      if (!key) { key = "mf" + wid + "x" + j; GPART[key] = [r[0], r[1], r[2] > 0 ? r[2] : 0, 0, 0, 0, 0, /suppress/i.test(r[1]) ? "quiet" : "effect not published"]; }
-      else if (r[2] > 0 && r[2] !== GPART[key][2] && !(GPRICE[wid] || {})[key]) (GPRICE[wid] = GPRICE[wid] || {})[key] = r[2];
+      if (/\bStandard\b/.test(r[1]) || r[2] === 0) return; /* the standard part is the one fitted; 0 means listed as fitted */
+      let key = Object.keys(GPART).find(g => GPART[g][0] === r[0] && (nk(GPART[g][1]) === nk(r[1]) || bare(GPART[g][1]) === bare(r[1])));
+      if (!key) { const gg = typeof WGG !== "undefined" && WGG.find(g => GS[g[0]] === r[0] && bare(g[1]) === bare(r[1])); key = "mf" + wid + "x" + j; GPART[key] = [r[0], r[1], r[2] > 0 ? r[2] : gg && gg[2] || 0, 0, 0, 0, gg ? 0 : 0, /suppress/i.test(r[1]) ? "quiet" : gg ? "two guides list it; effect not published" : "effect not published (one guide)"]; }
       (k[r[0]] = k[r[0]] || []).push(key); });
     if (mags.length) { k.mag = 1; if (!GMAG[wid]) GMAG[wid] = mags; }
     if (Object.keys(k).length) GMF[wid] = k; }); }
@@ -3587,7 +3586,7 @@ const gbAuto = (b, mode) => {
 };
 const gbPick = (b, i) => { const c = gbCalc(b), w = c.w, kg = gbKit(w), kit = kg.kit, slots = GSLOT.filter(s => kit[s[0]]);
   const sel = (sl, opts) => `<label class="gbp"><span>${sl[1]}</span><select data-gbp="${sl[0]}"><option value="">None</option>${opts}</select></label>`;
-  const rows = slots.map(sl => sl[0] === "mag" ? sel(sl, gbMags(w).map((m, j) => `<option value="m${j}"${b.p.mag === "m" + j ? " selected" : ""}>${m[0] ? m[0] + " rounds" : "Extended (size not published)"}${m[1] ? " · $" + m[1].toLocaleString("en-GB") : ""}</option>`).join("")) : sel(sl, kit[sl[0]].map(k => { const p = GPART[k], e = gbEff(p); return `<option value="${k}"${b.p[sl[0]] === k ? " selected" : ""}>${p[1]} · $${gbPrice(w, k).toLocaleString("en-GB")}${e ? " · " + e : p[7] && p[7] !== "quiet" ? " · " + p[7] : " · no stat change listed"}${p[6] === 1 ? " (one guide)" : ""}</option>`; }).join(""))).join("");
+  const rows = slots.map(sl => sl[0] === "mag" ? sel(sl, gbMags(w).map((m, j) => `<option value="m${j}"${b.p.mag === "m" + j ? " selected" : ""}>${m[0] ? m[0] + " rounds" : "Extended (size not published)"}${m[1] ? " · $" + m[1].toLocaleString("en-GB") : ""}</option>`).join("")) : sel(sl, kit[sl[0]].map(k => { const p = GPART[k], e = gbEff(p); return `<option value="${k}"${b.p[sl[0]] === k ? " selected" : ""}>${p[1]} · ${gbPrice(w, k) ? "$" + gbPrice(w, k).toLocaleString("en-GB") : "price not listed"}${e ? " · " + e : p[7] && p[7] !== "quiet" ? " · " + p[7] : " · no stat change listed"}${p[6] === 1 ? " (one guide)" : ""}</option>`; }).join(""))).join("");
   const bw = gbBase(w), sp = gbSpecs(bw[0]), vs = WVST[w[0]] || [];
   const opts = (sp.length ? `<optgroup label="Special versions of the ${bw[1]} (no parts)">${sp.map(v => `<option value="${v[0]}"${v[0] === w[0] ? " selected" : ""}>${v[1]}</option>`).join("")}</optgroup>` : "") + WCLS.filter(c => !/knife|throw/.test(c[0])).map(c => { const l = gbGuns().filter(x => x[2] === c[0]); return l.length ? `<optgroup label="${c[1]}">${l.map(x => `<option value="${x[0]}"${x[0] === w[0] ? " selected" : ""}>${x[1]}</option>`).join("")}</optgroup>` : ""; }).join("");
   return `<div class="it gbc"><div class="dbtop">${w[12] ? silo(w[2], w[0], ...wvPics(bw)) : silo(w[2], ...wvPics(w))}<div><b>${w[1]}</b><small>${w[3]} · ${w[11] || ""}</small>${wBalLine(w[0]) || wBalLine(w[12] || "")}</div></div>
