@@ -5748,7 +5748,7 @@
    "caption": "An '88 Pfister Comet"
   },
   {
-   "item": "d9",
+   "item": "d578",
    "video": "VcCfthgGeYI",
    "t": 138,
    "caption": "A Vapid Dominator (Firebug version) at a mod shop"
@@ -6146,13 +6146,13 @@
    "caption": "'90 Elegy at a Xero gas station"
   },
   {
-   "item": "d10",
+   "item": "d322",
    "video": "xI7twuVoVdI",
    "t": 120,
    "caption": "Drift Elegy, the drift build of the Elegy"
   },
   {
-   "item": "d10",
+   "item": "d326",
    "video": "-yc3MdLMPRU",
    "t": 175,
    "caption": "Pixel Elegy, another Elegy variant"
@@ -8456,7 +8456,7 @@
    "caption": "Andrew Node's Thrax, a dark blue Thrax, with the video's card and map"
   },
   {
-   "item": "d1",
+   "item": "d535",
    "video": "9CbR5Kmb3EU",
    "t": 78,
    "caption": "Seaspray Emerus, a silver Emerus, on a street in Capri"
@@ -8480,7 +8480,7 @@
    "caption": "Pulling away from the Y Hotel"
   },
   {
-   "item": "d26",
+   "item": "d520",
    "video": "9CbR5Kmb3EU",
    "t": 193,
    "caption": "Gold Rope Infernus, a black '96 Infernus with gold print, under the porch roof on Reservoir St"
@@ -8498,13 +8498,13 @@
    "caption": "Gallivanter Baller ST-D in the same Starfish Island mansion"
   },
   {
-   "item": "d71",
+   "item": "d329",
    "video": "9CbR5Kmb3EU",
    "t": 288,
    "caption": "Queen Bee Paragon, a gold-wrapped Paragon, outside a big house in Waning Sands"
   },
   {
-   "item": "d111",
+   "item": "d336",
    "video": "9CbR5Kmb3EU",
    "t": 298,
    "caption": "Fatstaks Dubsta, a gold Dubsta, at a Starfish Island house"
@@ -8522,25 +8522,25 @@
    "caption": "Driving it away from Sid Thompson's place in Grayson"
   },
   {
-   "item": "d52",
+   "item": "d439",
    "video": "9CbR5Kmb3EU",
    "t": 488,
    "caption": "Bloodbath Phoenix, a striped '77 Phoenix"
   },
   {
-   "item": "d53",
+   "item": "d403",
    "video": "9CbR5Kmb3EU",
    "t": 493,
    "caption": "Caliente Picador inside a yellow container"
   },
   {
-   "item": "d47",
+   "item": "d316",
    "video": "9CbR5Kmb3EU",
    "t": 503,
    "caption": "DriveShaft DeVanity, a red-and-white '59 DeVanity, in a barn"
   },
   {
-   "item": "d73",
+   "item": "d440",
    "video": "9CbR5Kmb3EU",
    "t": 513,
    "caption": "Turbo Ruiner with flame decals in a Key Lento driveway"
@@ -8552,7 +8552,7 @@
    "caption": "Bravado Banshee in blue with white stripes, Southside"
   },
   {
-   "item": "d11",
+   "item": "d72",
    "video": "9CbR5Kmb3EU",
    "t": 594,
    "caption": "Penumbra FF (Brian's Eclipse), the green '97 Penumbra FF, in a villa garage"
@@ -8588,19 +8588,19 @@
    "caption": "Venomous Marshall, a camouflage Marshall monster truck, Mount Kalaga"
   },
   {
-   "item": "d141",
+   "item": "d404",
    "video": "9CbR5Kmb3EU",
    "t": 824,
    "caption": "Mud Crasher Rancher, a lifted Rancher with junk in the back, Port Gellhorn"
   },
   {
-   "item": "d128",
+   "item": "d338",
    "video": "9CbR5Kmb3EU",
    "t": 834,
    "caption": "Sludge Wraith Injection, a dune-buggy Injection by the Thrillbilly Mud Club"
   },
   {
-   "item": "d151",
+   "item": "d396",
    "video": "9CbR5Kmb3EU",
    "t": 894,
    "caption": "Bugstars Burrito, the blue pest-control van, Capri"
@@ -8612,13 +8612,13 @@
    "caption": "Cousin Carlo's Akane, a pizza-delivery Akane, Key Lento"
   },
   {
-   "item": "d91",
+   "item": "d412",
    "video": "9CbR5Kmb3EU",
    "t": 909,
    "caption": "Ghosts Exposed Parkland, a Halloween-painted Parkland, Capri"
   },
   {
-   "item": "d165",
+   "item": "d484",
    "video": "9CbR5Kmb3EU",
    "t": 919,
    "caption": "Nugget Boomazoom, a gold mobility scooter outside a mansion"
@@ -8642,13 +8642,13 @@
    "caption": "A white Coil Raiden"
   },
   {
-   "item": "d148",
+   "item": "d394",
    "video": "9CbR5Kmb3EU",
    "t": 959,
    "caption": "Blue Silk Walton, a blue donk Walton on gold rims"
   },
   {
-   "item": "d54",
+   "item": "d590",
    "video": "9CbR5Kmb3EU",
    "t": 969,
    "caption": "Rocket Slamvan, a rusty Slamvan in a marina shed, Watson Bay"
@@ -8708,7 +8708,7 @@
    "caption": "Übermacht FCR 1000 at a petrol station at night"
   },
   {
-   "item": "d164",
+   "item": "d615",
    "video": "iac8rS1vMco",
    "t": 555,
    "caption": "Searing Zombie Bobber, a Western Zombie Bobber variant"
@@ -8720,7 +8720,7 @@
    "caption": "Emilio's Lectro, a Principe Lectro variant, at a petrol station"
   },
   {
-   "item": "d219",
+   "item": "d461",
    "video": "m2YfB5YNpDI",
    "t": 21,
    "caption": "The Pussycat Mammatus (Lapwing Mammatus) outside its hangar"
@@ -9841,13 +9841,13 @@
    "caption": "Grady's Slamvan, outside Grady's"
   },
   {
-   "item": "d169",
+   "item": "d603",
    "video": "vMGm4hsL5CI",
    "t": 585,
    "caption": "Magma Cliffhanger, a standout version, beside a shed"
   },
   {
-   "item": "d217",
+   "item": "d341",
    "video": "vMGm4hsL5CI",
    "t": 625,
    "caption": "Meteor Duster, a standout version of this plane"
@@ -10171,7 +10171,7 @@
    "caption": "The farmer and his trailer by the road"
   },
   {
-   "item": "d227",
+   "item": "d369",
    "video": "M6g4j8TIFLE",
    "t": 774,
    "caption": "Atlantic Volatus, a standout version, in the hangar"
