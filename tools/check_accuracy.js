@@ -8,7 +8,7 @@
 // Loads index.html (and the data/*.js files it loads) in headless Chromium with a small hook, like tools/coverage.js.
 // Also checks data/*.js: each file loaded by index.html, cached by sw.js, and plain data that runs on its own.
 // Changes nothing. Exit code 1 if anything is flagged, so a human looks before going live.
-const fs = require("fs"), path = require("path"), http = require("http");
+const fs = require("fs"), path = require("path"), http = require("http"), vm = require("vm");
 const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const CH = (() => { const i = process.argv.indexOf("--ch"); return i > 0 ? +process.argv[i + 1] : 2; })();
@@ -74,6 +74,13 @@ const srv = http.createServer((q, r) => {
 
   // 1. Data
   // data/*.js: every file is loaded by index.html, every loaded file exists, and sw.js caches each one
+  // outfits (22 Dec 2026): every piece, colour, hairstyle and makeup look must exist, for that character
+  { const c = {}; vm.createContext(c); vm.runInContext(["shops", "looks", "outfits"].map(f => fs.readFileSync(path.join(root, "data", f + ".js"), "utf8")).join("\n") + ";this.o = {CLOTHES, LOOKS_RAW, OUTFITS, OFLOOK, STY};", c);
+    const { CLOTHES, LOOKS_RAW, OUTFITS, OFLOOK, STY } = c.o, seen = new Set();
+    OUTFITS.forEach(([id, look, who, name, , ps, hair, mk]) => { const bad = m => out.push(`outfits: ${id} (${name}): ${m}`); if (seen.has(id)) bad("duplicate id"); seen.add(id); if (!OFLOOK.some(x => x[0] === look)) bad("unknown look type " + look);
+      ps.forEach(([b, n, col]) => { const r = ((CLOTHES.find(g => g[0] === b) || [0, []])[1]).find(x => x[0] === n); if (!r) return bad(`no such piece: ${b}, ${n}`); if (r[4] && r[4] !== who) bad(`${n} isn't for ${who}`); if (!STY.some(s => s[1] === b)) bad(`no shop for ${b}`);
+        if (col && !r[3].split(/,\s*/).some(x => x.replace(/ \((Jason|Lucia)\)$/, "") === col)) bad(`${n} has no colour ${col}`); });
+      [["h", hair], ["m", mk]].forEach(([k, n]) => { if (n && !LOOKS_RAW.some(x => x[0] === who + k && x[1] === n)) bad("no such look: " + n); }); }); }
   const tags = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/<script src="data\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
   const files = fs.readdirSync(path.join(root, "data")).filter(f => f.endsWith(".js")).map(f => f.slice(0, -3));
   const swm = /const DATA = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(root, "sw.js"), "utf8"));
@@ -82,7 +89,7 @@ const srv = http.createServer((q, r) => {
   tags.filter(f => !files.includes(f)).forEach(f => out.push(`index.html loads data/${f}.js, which doesn't exist`));
   tags.filter(f => !swList.includes(f)).forEach(f => out.push(`sw.js: data/${f}.js is missing from the DATA list (offline copy would lack it)`));
   // data files must stay plain data: run them in load order on their own, with no app code, as the browser does before the app
-  const vm = require("vm"), ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
+  const ctx = vm.createContext({ atob: s => Buffer.from(s, "base64").toString("binary") });
   for (const f of tags.filter(t => files.includes(t))) { try { new vm.Script(fs.readFileSync(path.join(root, "data", f + ".js"), "utf8"), { filename: f + ".js" }).runInContext(ctx); }
     catch (e) { out.push(`data/${f}.js doesn't run on its own (it must be plain data, loaded before the app): ${e.message}`); } }
   // missables (12 Dec 2026, data/missables.js): every MISS row names a real item (or has a name), a chapter 1-5, text and a known "when"

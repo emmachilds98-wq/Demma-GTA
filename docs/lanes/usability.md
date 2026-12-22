@@ -18,6 +18,7 @@
 **Since handover**: Clothes grouped by wearer (one control: the switch, now Jason / Both / Lucia via `st.lkWho="B"`), Now Areas swipe row with hint `#areasHint`. **Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 22 Dec: Your look → Outfits (82 ideas by look type, save, mix, Want all; `data/outfits.js`). Checks: accuracy, smoke, regress. Next: more outfits per look if Emma wants them (add rows; the checker validates each piece).
 - 14 Dec: search quick answers (people/fences, missions, places, items) and perm boost badges naming the stat. regress 340. Next: map filters once the data lane fits the PC points.
 - 13 Dec: side menu (under top bar, Open/Close all, find, counts, remembered), Vice City default, name links on item pages/Now/Missables, clothes type grid. regress 313.
 - 13 Dec: Home button + floating draggable Back/Top circles (Emma). regress 304. Next: ask Emma.
