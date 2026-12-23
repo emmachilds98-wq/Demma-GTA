@@ -304,7 +304,7 @@ const srv = http.createServer((q, r) => {
     for (const [q, want] of [["how do i lose the cops", "Lose them fast"], ["how do i save", "Save your game"], ["who is brian", "Brian Heder"], ["is there a casino", "Casinos"]]) {
       await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
       t(await p.evaluate(w => { const g = document.querySelector("#resList .grp"), b = document.querySelector("#resList .it.qbest"); return g && /Best answer/.test(g.textContent) && b && b.textContent.includes(w) && !!b.querySelector("[data-tipg]"); }, want), `search: "${q}" puts ${want} first as the best answer, with a link to its section`); }
-    for (const [q, re] of [["fastest bike", /Fastest bikes/], ["best sniper", /Top snipers/], ["car with most storage", /Most storage/], ["how much storage does the emerus have", /No storage/]]) {
+    for (const [q, re] of [["fastest bike", /Fastest bikes/], ["fastest boat", /Fastest boats.*Blade 500.*mph/], ["fastest plane", /Fastest planes.*LAZER.*mph/], ["fastest helicopter", /Fastest helicopters.*mph/], ["best sniper", /Top snipers/], ["car with most storage", /Most storage/], ["how much storage does the emerus have", /No storage/]]) {
       await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(900);
       t(await p.evaluate(r => { const b = [...document.querySelectorAll("#resList .it.qbest")].find(x => new RegExp(r).test(x.textContent)); return !!b && !!b.querySelector("[data-ipg]"); }, re.source), `search: "${q}" ranks the best picks on top with one-tap links`); }
     await p.fill("#q", "best car"); await p.dispatchEvent("#q", "input"); await wait(900);
@@ -469,6 +469,11 @@ const srv = http.createServer((q, r) => {
     const rk = await p.evaluate(() => { const v = [...document.querySelectorAll(".rkt .rkr b")].map(b => +b.textContent); return { n: v.length, sorted: v.every((x, i) => !i || x <= v[i - 1]) }; });
     t(rk.n > 20 && rk.sorted, "ranked table: fastest cars, best first", JSON.stringify(rk));
     await p.evaluate(() => document.querySelector("[data-dbtab]").click()); await wait(300);
+    for (const [c, n] of [["boat", 1], ["air", 2]]) { /* 23 Dec 2026: boats and aircraft rank by mph */
+      await p.evaluate(c => document.querySelector(`.dbcls [data-dbc="${c}"]`).click(), c); await wait(400);
+      const cr = await p.evaluate(() => [...document.querySelectorAll(".rkt")].filter(l => l.offsetParent).map(l => [...l.querySelectorAll(".rkr b")].map(b => parseInt(b.textContent))));
+      t(cr.length === n && cr.every(v => v.length > 5 && v.every((x, i) => x > 0 && (!i || x <= v[i - 1]))), `fastest ${c}: ranked by mph, best first`, JSON.stringify(cr)); }
+    await p.evaluate(() => document.querySelector('.dbcls [data-dbc=""]').click()); await wait(300);
     t(!!(await p.evaluate(() => document.querySelector("#rfBtn"))) && JSON.stringify((await state()).done) === st0, "refresh button present; nothing here changed ticks"); }
   // REVIEW-3 #1, batch 3: place, shop and mission names in card text open that place or mission
   { await p.evaluate(() => { location.hash = "collect"; }); await wait(500); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); /* an earlier jump may have left another chapter in view */

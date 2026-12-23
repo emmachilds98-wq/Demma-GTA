@@ -892,7 +892,7 @@ const VDB = [
  ["d451","Lagoon Schafter","sedan","Standout (Street Racer); Mercedes Benz C Class; 4 seats, RWD",7.6,7.5,4.5,3.9,3.0,""],
  ["d452","Karin Allander Taxi","suv","SUV; Toyota RAV4 (5th Gen); 4 seats; no stats published",0.0,0.0,0.0,0.0,0.0,""],
  ["d453","Karin Sultan","sports","Sports; Subaru Impreza WRX STI; 4 seats, AWD; no stats published",0.0,0.0,0.0,0.0,0.0,""],
- ["d454","Karin Busted Cheater Rebel","air","Standout (Leonida Man); 2 seats, AWD",4.6,5.7,3.4,6.5,4.7,""],
+ ["d454","Karin Busted Cheater Rebel","pickup","Standout (Leonida Man); 2 seats, AWD",4.6,5.7,3.4,6.5,4.7,""],
  ["d455","Karin Trash Rebel","pickup","Standout; 2 seats, AWD",4.9,5.3,4.3,5.3,4.7,""],
  ["d456","Lapwing Blazing Mallard","air","Standout (Hot Rods); 1 seats, RWD; no stats published",0.0,0.0,0.0,0.0,0.0,""],
  ["d457","Lapwing Stolen Valor 300-H","air","Standout (Retro); 1 seats, RWD; no stats published",0.0,0.0,0.0,0.0,0.0,""],
@@ -1722,6 +1722,8 @@ if (typeof ALIAS !== "undefined") Object.keys(VINFO).forEach(id => { const n = V
 /* ===== Vehicle performance (18 Dec 2026, Emma: "increase detail as much as you can"): MetaForge's vehicle database (metaforge.app/gta-6, facts only, one source).
    VSPX id: [top speed km/h, 0-60 mph s, quarter mile s, braking 60-0 m, cornering speed km/h, mass kg, fuel tank L, drive (R rear, F front, A all), gears, electric 1/0]. 0 = not published.
    Their tests were run on stock cars. VDB rows that had no stats were filled from the same source (VINFO flag s). ===== */
+/* VCRAFT (23 Dec 2026): which aircraft are helicopters, and the police, taxi and military craft filed under "service" in VDB, so the Fastest boats / planes / helicopters lists can include them. Other "boat" rows are boats, other "air" rows planes. */
+const VCRAFT = {heli:["d215","d220","d222","d225","d226","d227","d298","d323","d367","d368","d369","d374","d376","d378","d507","d263","d264","d269"], plane:["d265"], boat:["d259","d280"]};
 const VSPX = {d1:[260.3,2.92,10.49,17.1,234,1374,50,"R",7,0],
  d2:[245.3,3.12,10.91,19.5,209.7,1700,50,"R",8,0],
  d3:[255.5,2.78,11.18,17.8,205.1,1575,50,"A",7,0],

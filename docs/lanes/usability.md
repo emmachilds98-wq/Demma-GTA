@@ -18,6 +18,7 @@
 **Since handover**: Clothes grouped by wearer (one control: the switch, now Jason / Both / Lucia via `st.lkWho="B"`), Now Areas swipe row with hint `#areasHint`. **Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 23 Dec: Fastest lists for boats, planes and helicopters by mph (Car stats, Quick answers, search). Checks: accuracy, smoke, regress. Next: speeds for the aircraft with none published (`docs/SWEEP-SEEN.md`).
 - 22 Dec: Your look → Outfits (82 ideas by look type, save, mix, Want all; `data/outfits.js`). Checks: accuracy, smoke, regress. Next: more outfits per look if Emma wants them (add rows; the checker validates each piece).
 - 23 Dec: Outfits gained Sold whole (43 sets) and Online (32 looks), then 72 more of our own ideas (now 154), and every part now names its shop with map pin buttons. Next: pictures of the whole sets (pictures lane), more looks if Emma wants them.
 - 23 Dec: every outfit card opens with a drawn full-body picture (`ofFig`), then its pieces.

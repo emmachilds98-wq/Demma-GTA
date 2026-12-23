@@ -546,3 +546,7 @@ Leads left: scooter and swingset launch glitch (GameRant 12 Dec), van storage tr
 Read: gtafits.com store-preset guide (45 sets) and about 10 player outfits, gtabites.com/gta-6-fashion/outfit-sets, wikily.gg clothing stock pages 1 and 2, Game8 649965, GamesRadar+ gta-6-outfits, GameSpot gta-6-outfits-jason-lucia-other-characters, Reddit r/GTA6 1y51bl1, 1ycdsza, 1y76f46 (photos only, almost no piece names).
 Added: `OFSETS` and `OFONLINE` in `data/outfits.js`. Big Shots Workwear is now placed (Big Shots, $59: GTA Bites and Wikily).
 Not added: Vintage Vice City looks and other story or reward outfits (not sold as a set), Narcos Challenge Merch (no price or unlock given), GamesRadar's story outfit (later chapter).
+
+## Fastest boats and aircraft (23 Dec 2026, app lane)
+Read: viced.gg fastest boats with no tracker (same order as `VSPX` for all 24 boats we both list), GameSpot and Red Bull fastest vehicles (Speeder 700 GT and P-996 LAZER, no figures), gtabites planes (its speeds are its own estimates: not used), GTABase best planes (no speeds), gta.mtwildwood.net aircraft guide (says its numbers come from the game's data: not used, don't reuse).
+No speed published: Dodo, Mammatus, 300-H, Shamal, Streamer 216-C, Sea Sparrow, Blimp, Police Maverick, Reef Clipper II.
