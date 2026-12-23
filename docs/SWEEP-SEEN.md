@@ -547,3 +547,7 @@ Read: gtafits.com store-preset guide (45 sets) and about 10 player outfits, gtab
 Added: `OFSETS` and `OFONLINE` in `data/outfits.js`. Big Shots Workwear is now placed (Big Shots, $59: GTA Bites and Wikily).
 Not added: Vintage Vice City looks and other story or reward outfits (not sold as a set), Narcos Challenge Merch (no price or unlock given), GamesRadar's story outfit (later chapter).
 - 23 Dec (outfit photos): gtafits.com outfits pages and a web search for whole-outfit shots; no pictures taken from there for the public repo. gtafits.com and viced.gg refuse direct downloads from the cloud.
+
+## Fastest boats and aircraft (23 Dec 2026, app lane)
+Read: viced.gg fastest boats with no tracker (same order as `VSPX` for all 24 boats we both list), GameSpot and Red Bull fastest vehicles (Speeder 700 GT and P-996 LAZER, no figures), gtabites planes (its speeds are its own estimates: not used), GTABase best planes (no speeds), gta.mtwildwood.net aircraft guide (says its numbers come from the game's data: not used, don't reuse).
+No speed published: Dodo, Mammatus, 300-H, Shamal, Streamer 216-C, Sea Sparrow, Blimp, Police Maverick, Reef Clipper II.
