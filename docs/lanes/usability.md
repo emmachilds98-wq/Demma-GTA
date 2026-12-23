@@ -21,7 +21,7 @@
 - 23 Dec: Fastest lists for boats, planes and helicopters by mph (Car stats, Quick answers, search). Checks: accuracy, smoke, regress. Next: speeds for the aircraft with none published (`docs/SWEEP-SEEN.md`).
 - 22 Dec: Your look → Outfits (82 ideas by look type, save, mix, Want all; `data/outfits.js`). Checks: accuracy, smoke, regress. Next: more outfits per look if Emma wants them (add rows; the checker validates each piece).
 - 23 Dec: Outfits gained Sold whole (43 sets) and Online (32 looks), then 72 more of our own ideas (now 154), and every part now names its shop with map pin buttons. Next: pictures of the whole sets (pictures lane), more looks if Emma wants them.
-- 23 Dec: 131 outfit cards show a photo on the private site (127 joined, 4 real sets). Next: photos for the 59 own/online outfits and 41 sets still drawn, when pictures of their pieces turn up; new piece info goes on every outfit that uses the piece.
+- 23 Dec: 136 outfit cards show a photo on the private site (132 joined, 4 real sets). Next: photos for the 54 own/online outfits and 41 sets still drawn, when pictures of their pieces turn up; new piece info goes on every outfit that uses the piece.
 - 23 Dec: every outfit card opens with a drawn full-body picture (`ofFig`), then its pieces.
 - 14 Dec: search quick answers (people/fences, missions, places, items) and perm boost badges naming the stat. regress 340. Next: map filters once the data lane fits the PC points.
 - 13 Dec: side menu (under top bar, Open/Close all, find, counts, remembered), Vice City default, name links on item pages/Now/Missables, clothes type grid. regress 313.
