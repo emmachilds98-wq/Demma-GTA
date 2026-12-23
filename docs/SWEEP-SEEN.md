@@ -546,3 +546,4 @@ Leads left: scooter and swingset launch glitch (GameRant 12 Dec), van storage tr
 Read: gtafits.com store-preset guide (45 sets) and about 10 player outfits, gtabites.com/gta-6-fashion/outfit-sets, wikily.gg clothing stock pages 1 and 2, Game8 649965, GamesRadar+ gta-6-outfits, GameSpot gta-6-outfits-jason-lucia-other-characters, Reddit r/GTA6 1y51bl1, 1ycdsza, 1y76f46 (photos only, almost no piece names).
 Added: `OFSETS` and `OFONLINE` in `data/outfits.js`. Big Shots Workwear is now placed (Big Shots, $59: GTA Bites and Wikily).
 Not added: Vintage Vice City looks and other story or reward outfits (not sold as a set), Narcos Challenge Merch (no price or unlock given), GamesRadar's story outfit (later chapter).
+- 23 Dec (outfit photos): gtafits.com outfits pages and a web search for whole-outfit shots; no pictures taken from there for the public repo. gtafits.com and viced.gg refuse direct downloads from the cloud.
