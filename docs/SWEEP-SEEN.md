@@ -541,3 +541,8 @@ gta-hub.eu/en/gta6/news (about 100 guides) and secretidgaming.blog compared by k
 Added: card values and 100% rule (GTA6.house, FandomWire, Red Bull, Khel Now, Gamer Guides), manure-spreader jewellery trick (Notebookcheck, GTA HUB, Reddit), Niko cameo `e138`, six-star portal wipe note on `e8` (Dexerto via Leonida Bay).
 Not added: New Zealand early-unlock trick (launch passed), news-only items (sales, awards, PC port, unions, album).
 Leads left: scooter and swingset launch glitch (GameRant 12 Dec), van storage transfer to 10-slot trunk (glitch, check the weekly patch note), tyre pile to swap an SUV for a military vehicle (4 h old on 18 Dec), Ultimate perks unlocking on Standard, free police supercars, Ratman superhero outfit (GameRant). All single reports of glitches: leave until a second source.
+
+## Outfits: whole sets and shared looks (22 Dec 2026, usability lane)
+Read: gtafits.com store-preset guide (45 sets) and about 10 player outfits, gtabites.com/gta-6-fashion/outfit-sets, wikily.gg clothing stock pages 1 and 2, Game8 649965, GamesRadar+ gta-6-outfits, GameSpot gta-6-outfits-jason-lucia-other-characters, Reddit r/GTA6 1y51bl1, 1ycdsza, 1y76f46 (photos only, almost no piece names).
+Added: `OFSETS` and `OFONLINE` in `data/outfits.js`. Big Shots Workwear is now placed (Big Shots, $59: GTA Bites and Wikily).
+Not added: Vintage Vice City looks and other story or reward outfits (not sold as a set), Narcos Challenge Merch (no price or unlock given), GamesRadar's story outfit (later chapter).

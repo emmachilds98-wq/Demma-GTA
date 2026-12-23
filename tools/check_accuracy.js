@@ -75,10 +75,12 @@ const srv = http.createServer((q, r) => {
   // 1. Data
   // data/*.js: every file is loaded by index.html, every loaded file exists, and sw.js caches each one
   // outfits (22 Dec 2026): every piece, colour, hairstyle and makeup look must exist, for that character
-  { const c = {}; vm.createContext(c); vm.runInContext(["shops", "looks", "outfits"].map(f => fs.readFileSync(path.join(root, "data", f + ".js"), "utf8")).join("\n") + ";this.o = {CLOTHES, LOOKS_RAW, OUTFITS, OFLOOK, STY};", c);
-    const { CLOTHES, LOOKS_RAW, OUTFITS, OFLOOK, STY } = c.o, seen = new Set();
-    OUTFITS.forEach(([id, look, who, name, , ps, hair, mk]) => { const bad = m => out.push(`outfits: ${id} (${name}): ${m}`); if (seen.has(id)) bad("duplicate id"); seen.add(id); if (!OFLOOK.some(x => x[0] === look)) bad("unknown look type " + look);
-      ps.forEach(([b, n, col]) => { const r = ((CLOTHES.find(g => g[0] === b) || [0, []])[1]).find(x => x[0] === n); if (!r) return bad(`no such piece: ${b}, ${n}`); if (r[4] && r[4] !== who) bad(`${n} isn't for ${who}`); if (!STY.some(s => s[1] === b)) bad(`no shop for ${b}`);
+  { const c = {}; vm.createContext(c); vm.runInContext(["shops", "looks", "outfits"].map(f => fs.readFileSync(path.join(root, "data", f + ".js"), "utf8")).join("\n") + ";this.o = {CLOTHES, LOOKS_RAW, OUTFITS, OFONLINE, OFSETS, OFLOOK, STY};", c);
+    const { CLOTHES, LOOKS_RAW, OUTFITS, OFONLINE, OFSETS, OFLOOK, STY } = c.o, seen = new Set(), PINNED = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/var OFPIN = (\{.*?\});/), hasShop = b => STY.some(s => s[1] === b) || !!(PINNED && PINNED[1].includes(JSON.stringify(b) + ":"));
+    OFSETS.forEach(([id, look, who, name, parts, b, price]) => { const bad = m => out.push(`whole outfits: ${id} (${name}): ${m}`); if (seen.has(id)) bad("duplicate id"); seen.add(id); if (!OFLOOK.some(x => x[0] === look)) bad("unknown look type " + look); if (!/^[JLB]$/.test(who)) bad("who " + who); if (!parts.length) bad("no parts"); if (!hasShop(b)) bad(`no shop for ${b}`); if (!/^\$[\d,]+$/.test(price)) bad("price " + price); });
+    OFONLINE.forEach(o => { if (!o[8]) out.push(`outfits: ${o[0]}: no source named`); (o[9] || []).forEach(e => { if (e.length !== 5) out.push(`outfits: ${o[0]}: extra part ${e[0]} needs 5 fields`); else if (e[4] && !hasShop(e[4])) out.push(`outfits: ${o[0]}: no shop for ${e[4]}`); }); });
+    [...OUTFITS, ...OFONLINE].forEach(([id, look, who, name, , ps, hair, mk]) => { const bad = m => out.push(`outfits: ${id} (${name}): ${m}`); if (seen.has(id)) bad("duplicate id"); seen.add(id); if (!OFLOOK.some(x => x[0] === look)) bad("unknown look type " + look);
+      ps.forEach(([b, n, col]) => { const r = ((CLOTHES.find(g => g[0] === b) || [0, []])[1]).find(x => x[0] === n); if (!r) return bad(`no such piece: ${b}, ${n}`); if (r[4] && r[4] !== who) bad(`${n} isn't for ${who}`); if (!hasShop(b)) bad(`no shop for ${b}`);
         if (col && !r[3].split(/,\s*/).some(x => x.replace(/ \((Jason|Lucia)\)$/, "") === col)) bad(`${n} has no colour ${col}`); });
       [["h", hair], ["m", mk]].forEach(([k, n]) => { if (n && !LOOKS_RAW.some(x => x[0] === who + k && x[1] === n)) bad("no such look: " + n); }); }); }
   const tags = [...fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/<script src="data\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
