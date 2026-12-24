@@ -4544,7 +4544,7 @@ const renderSecrets = () => { LZ.delete("secrets");
   const SX = SECRETS.filter(secIn);
   let html = "";
   const sg = (dot, t, l) => l.length ? `<div class="gh"><i class="dot ${dot}"></i><b>${t}</b><span class="ct">${l.length}</span></div><div class="gc">${l.map(secCard).join("")}</div>` : "";
-  $("#boostTiles").innerHTML = [["All three","Alien rescue","e2"],["Health","Defeat Satan","e32"],["Health","Radar base drug","e43"],["Stamina","The Final Flush","e4"],["Stamina","Mushroom course","e9"],["Stamina","Kyle's strawberry","m2-14"],["Focus","Iguana practice","e41"],["Focus","Injured hunters","e44"],["Focus","Brainwashing","e7"]].map(t => { const c = (SECRETS.find(x => x[0] === t[2]) || [])[2] || 0; return `<button class="tile" data-jump="${t[2]}"><b>${t[0]}</b><span>${t[1]}${c > (st.ch || 1) ? ` · Ch ${c}` : ""}</span></button>`; }).join("");
+  $("#boostTiles").innerHTML = [["All three","Alien rescue","e2"],["Health","Defeat Satan","e32"],["Health","Radar base drug","e43"],["Stamina","The Final Flush","e4"],["Stamina","Mushroom course","e9"],["Stamina","Kyle's strawberry","m2-14"],["Focus","Iguana practice","e41"],["Focus","Injured hunters","e44"],["Focus","Brainwashing","e7"],["Focus","Merman (+3%)","e69"]].map(t => { const c = (SECRETS.find(x => x[0] === t[2]) || [])[2] || 0; return `<button class="tile" data-jump="${t[2]}"><b>${t[0]}</b><span>${t[1]}${c > (st.ch || 1) ? ` · Ch ${c}` : ""}</span></button>`; }).join("");
   if (f === "all") { [1,2,3].forEach(k => { html += sg("t", `From Chapter ${k}`, SX.filter(s => s[2] === k)); }); }
   else {
     const now = SX.filter(s => s[2] === f), old = SX.filter(s => s[2] < f), later = SX.filter(s => s[2] > f).length;
