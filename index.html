@@ -2254,7 +2254,8 @@ const migrate = o => { o.reveal = o.reveal || {}; o.done = o.done && typeof o.do
   /* 12 Dec 2026 (Emma OK'd): the clothes group "Masks seen in footage (shop unknown)" became "Free masks to pick up" (their spots are known now); Want/Got ticks, notes and done move to the new ids */
   [["xci-masks-seen-in-footage-shop-unknown-", "xci-free-masks-to-pick-up-"]].forEach(([a, b]) => ["lk", "notes", "done"].forEach(f => { const m = o[f]; if (!m || typeof m !== "object") return; Object.keys(m).forEach(k => { if (k.startsWith(a)) { const n = b + k.slice(a.length); if (m[n] === undefined) m[n] = m[k]; delete m[k]; migrate.dirty = 1; } }); }));
   /* 19 Dec 2026: duplicate vehicle rows merged (same vehicle listed twice); every tick, note, Want/Own mark, compare pick and build moves to the kept id */
-  [["d381","d292"],["d533","d298"],["d559","d253"],["d470","d21"],["d315","d14"]].forEach(([a, b]) => { ["done", "notes", "want", "vown", "fb", "pick", "lk"].forEach(f => { const m = o[f]; if (m && typeof m === "object" && m[a] !== undefined) { if (m[b] === undefined) m[b] = m[a]; delete m[a]; migrate.dirty = 1; } });
+  /* 24 Dec 2026: "Alien lab under South Point Airfield" (e59) was the same secret as Alien rescue (e2); its tick and note move to e2 */
+  [["d381","d292"],["d533","d298"],["d559","d253"],["d470","d21"],["d315","d14"],["e59","e2"]].forEach(([a, b]) => { ["done", "notes", "want", "vown", "fb", "pick", "lk"].forEach(f => { const m = o[f]; if (m && typeof m === "object" && m[a] !== undefined) { if (m[b] === undefined) m[b] = m[a]; delete m[a]; migrate.dirty = 1; } });
     if (o.cmp && Array.isArray(o.cmp.d) && o.cmp.d.includes(a)) { o.cmp.d = [...new Set(o.cmp.d.map(x => x === a ? b : x))]; migrate.dirty = 1; }
     if (o.cb && Array.isArray(o.cb.b)) o.cb.b.forEach(x => { if (x && x.v === a) { x.v = b; migrate.dirty = 1; } }); });
   return o; };

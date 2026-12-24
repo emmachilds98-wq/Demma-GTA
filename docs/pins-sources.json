@@ -437,12 +437,6 @@
   "err_m": 0,
   "date": "2026-12-04"
  },
- "e59": {
-  "src": "gtadb landmark \"Southpoint Airfield, Mariana County\" (L1562) (gtadb marks it unconfirmed); pin is the airfield; the lab is under it; matched from the coordinates, 4 Dec 2026 tidy",
-  "how": "landmark",
-  "err_m": 0,
-  "date": "2026-12-04"
- },
  "a9": {
   "src": "gtadb landmark \"Jacob's Tavern Bar, Millport\" (L3398); matched from the coordinates, 4 Dec 2026 tidy",
   "how": "landmark",
