@@ -766,7 +766,7 @@ const VKIT_CLS = {car:{engine:["e1","e2"], trans:["t1","t2"], boost:["nos"], sus
 /* where a vehicle's own numbers differ from the Ganado's: [speed, acceleration, road, off-road] */
 const VEFF = {d19:{e2:[0.4,0.8,0,0]}};
 /* mod shops that specialise in each type (MODS ids), and per-vehicle picks where the type isn't enough */
-const VSHOPC = {super:["o4","o10","o5"], sports:["o5","o4","o10"], muscle:["o2","o9"], coupe:["o5","o4"], sedan:["o5","o6"], suv:["o12","o4"], offroad:["o12","o13"], pickup:["o12","o13"], van:["o1"], classic:["o1","o9","o6"], bike:["o3","o11","o14"], boat:[]};
+const VSHOPC = {super:["o4","o10","o5"], sports:["o5","o4","o10"], muscle:["o2","o9"], coupe:["o5","o4"], sedan:["o5","o6"], suv:["o12","o4"], offroad:["o12","o13"], pickup:["o12","o13"], van:["o10","o12","o2"], classic:["o1","o9","o6"], bike:["o3","o11","o14"], boat:[]};
 /* the game names a specialist mod shop type for each vehicle (VINFO in weapons.js, from Rock Paper Shotgun's class guides); these are the shops of that type */
 const VSPEC = {"Tuner":["o5"], "Luxury":["o4"], "Muscle":["o2","o9"], "Off-road":["o12","o13"], "Donk":["o7"], "Lowrider":["o6"], "Hot rod":["o9"], "Sports bike":["o3"], "Dirt bike":["o11"], "Chopper":["o14"]};
 const VSHOPV = {d24:["o1","o13"], d19:["o5","o8"], d15:["o9","o1"], d14:["o6","o1"], d12:["o6","o2"], d13:["o6","o2"], d20:["o6","o1"], d21:["o11"], d22:["o3"]};
@@ -777,3 +777,21 @@ const NAMEAL = {"TWA Ponya Tattoo":"Twa Ponya Tattoo", "Zenon's Pawn":"Zenon's P
 const MODFIN = [["Chrome",2000,3000,254],["Color",1250,1250,250],["Fade",850,850,23],["Gloss",400,400,250],["Matte",550,550,250],["Metallic",750,750,250],["Pattern",750,1475,345]];
 const MODRIM = [["2 Piece",1140,1425,21],["2 Wing Spinner",1565,1745,13],["3 Wing Spinner",1625,1805,13],["Alloy",440,1005,106],["Beadlock",1515,1650,18],["Billet",1330,1605,15],["Classic",650,1530,39],["Custom",465,2530,21],["Disc",650,935,13],["Forged",965,1680,59],["Gravel",1805,1940,10],["Heavy Duty",1465,1525,8],["Mag",1275,1575,22],["Multispoke",815,1025,15],["Plain Spinner",1510,1705,14],["Snowflake",850,1680,27],["Spoked",380,1045,25],["Stamped",1115,1605,43],["Turbofan",850,1725,22]];
 const MODTYRE = [["Drag",465,525,10],["Drift",515,575,8],["Lowrider",420,465,8],["Muscle",440,455,4],["Off-Road",0,0,12],["Performance",715,730,17],["Sport",665,710,13],["Standard",265,325,14],["Vintage",615,630,5]];
+/* VANMOD: modding vans (Emma 24 Dec 2026: "Need more info too on modding vans"). Builds and handling from EenGamer's "The BEST Van Builds in GTA 6" (YouTube, 22 Dec 2026; one source, facts in our own words);
+   menu sizes and prices from VMODN (Wikily), storage from VINFO. tips: [title, text]; builds: [van id, build name, where to go and what to fit, how it drives]. */
+const VANMOD = {
+ src: "EenGamer, The BEST Van Builds in GTA 6 (YouTube, 22 Dec 2026)",
+ tips: [
+  ["Which shops", "Vans have no specialist shop of their own. For the builds below, go to Whisler Motorsport (Kelly County) for the track wheel kit and the full performance set, Wasteland Off-Road (north of Port Gellhorn) for all-terrain, rally and extreme off-road tyres, and Capri Classic (Capri) for the muscle wheel kit. Any mod shop does the engine, transmission and boost."],
+  ["What you can change", "Commercial vans (Burrito, Speedo, Rumpo, Shifter, Youga and Boxville) have full menus: engine, transmission, turbo or nitrous, wheel kits, tyres, paint and liveries. The Burrito has the biggest menu of any van (315 options, up to $6,000 a part); most others top out at $995 or $3,700 a part. Wikily lists no mod menu for the motorhomes (Journey, Moocher, Trotter) or the minibuses (Shuttle, Spritz), so check in a shop before you drive one there."],
+  ["Wheel kit first", "The wheel kit sets the suspension, and it matters more than the tyres on a van. The track kit keeps it stable on the road. Going back to stock suspension makes it great off-road but wobbly and crash-prone on the road, so don't."],
+  ["Tyres", "Track tyres have almost no grip on dirt. All-terrain tyres cost the van almost nothing on the road but let it climb hills and get out of ditches; rally tyres do the same and grip a little better off-road. Extreme off-road tyres made no real difference on the Speedo."],
+  ["Liveries", "Company vans in traffic often wear funny liveries; take one of those instead of respraying a plain van."],
+  ["Storage", "Most vans carry 10 stash bags in the back (minivans like the Sojourn carry 4), more than pickups and SUVs (6), so a modded van is a good getaway car for a job that needs loot space."]
+ ],
+ builds: [
+  ["d155", "Best all-round van", "Whisler Motorsport: track wheel kit, full engine, turbo, top transmission and nitrous; then rally tyres at Wasteland Off-Road.", "Grippy and nimble, closest to a normal car; it slips through traffic at speed where the Speedo crashes or brakes hard. The video's pick for the best van."],
+  ["d158", "Fast on the road", "Whisler Motorsport: track wheel kit, full engine, turbo, top transmission and nitrous; then all-terrain tyres at Wasteland Off-Road.", "Stable but understeers and is slow to turn in. Fine on the road, handles light off-road."],
+  ["d158", "Road and dirt", "Capri Classic: muscle wheel kit; then rally tyres at Wasteland Off-Road (keep the full engine, turbo and transmission).", "Copes with dirt roads; a little less stable on the road than the track build. Works on the Shifter too, but it loses the Shifter's grip."]
+ ]
+};
