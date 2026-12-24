@@ -1012,7 +1012,7 @@ const VDB = [
  ["d574","Vapid Contender","suv","SUV; Toyota Tundra Devolro; 4 seats, AWD; no stats published",0.0,0.0,0.0,0.0,0.0,""],
  ["d575","Vapid DriveShaft Marshall","offroad","Standout (DriveShaft Famous); Monster Truck; 4 seats, AWD",3.5,4.3,2.7,7.1,3.2,""],
  ["d576","Vapid DriveShaft Hustler","coupe","Standout (DriveShaft Famous); 2 seats, RWD",4.0,5.7,3.3,3.8,3.0,""],
- ["d577","Vapid Cultivator Sandking","pickup","Standout (All-Terrain); Ford Super Heavy; 4 seats, AWD",3.7,4.9,2.9,7.2,4.2,""],
+ ["d577","Vapid Cultivator Sandking","pickup","Standout (All-Terrain); Ford Super Heavy; 4 seats, AWD; lifted six-wheel dually (twin rear wheels), armoured, with a tow winch",3.7,4.9,2.9,7.2,4.2,""],
  ["d578","Vapid Firebug Dominator","muscle","Standout (Ripped & Shredded); Ford Mustang; 2 seats, RWD",6.5,7.2,5.2,4.1,3.0,""],
  ["d579","Vapid Finns Reclaimer","pickup","Standout (Leonida Man); Ford F-Series (late 70s); 2 seats, AWD",2.6,2.5,2.9,3.6,3.0,""],
  ["d580","Vapid Grady’s Slamvan","muscle","Standout (Retro); 2 seats, RWD",3.3,3.4,3.2,3.6,3.0,""],
@@ -1066,6 +1066,7 @@ const VCLS = [["super","Super and hyper"],["sports","Sports"],["muscle","Muscle"
 const VSPOT = {
  d26:"on level 7 of the Crosstown police station car park, NW 9th St, Vice City (follow an officer through the gate; heavily guarded)",
  d127:"under an awning in a corn maze in eastern Capri (two guides; each found it there once)",
+ d577:"inside the Industrial Weed Grow gang hideout by the giant silo in north Mariana County, parked at the far end of the warehouse. The hideout is heavily guarded: sneak in through the gap in the west fence or climb the containers on the north side, take out guards with a silenced gun, then drive it through the fence. It has no tracker, so you can register it (about $6,300) or sell it to Moses. Inside you also find the Chronic Vatra SMG, a grenade launcher and a safe (four videos: Joe Iz Gaming, CincoDeRoycee05, SnoopX, SimDEX)",
  d179:"in the bushes beside the beach path from the Sands of Time care home, Vinewood Beach (two guides; each found it there once)",
  d155:"in the car park facing the mall at Harper Simmons Legal Services, Rockridge (one guide)",
  d156:"parked along the shops across from the Hamlet police station (one guide)",

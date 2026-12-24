@@ -465,6 +465,7 @@ const SEC_REG = {e105:"KY",e106:"GR",e107:"KY",e108:"AM",e109:"LX",e110:"LE",e11
 /* search aliases and clue words (added 5 Dec 2026, sweep lane): extra words players type, keyed by any item id
    (M, SIDE "sq<ch>-<i>", COL, SECRETS, ENC, ACT, WDB, VDB, WUNQ, shops, GPL). Search ranks an alias hit below a name hit. */
 const ALIAS = {
+ d577:["six wheel","six-wheel","6 wheel","6x6","six wheeler","dually","dualie","monster truck flatbed","six wheel truck","six wheel flatbed","weed grow truck"],
  r2:["crazy tractor","tractor","farmer","pink targets","caleb","crop duster","stanley cap"],
  r3:["apples","apple throwing","hitchhiker","beefslap","lift"], r4:["bridge jump","jump the bridge","frogswater bridge"],
  r5:["stunt","bet","jump bet"], r6:["eggs","egg throwing","egg toss"], r7:["sal","vigilante","chino"], r8:["corrupt cops","dirty cops","stash bag"],
