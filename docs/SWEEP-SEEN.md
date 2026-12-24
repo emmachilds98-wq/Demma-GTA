@@ -551,3 +551,6 @@ Not added: Vintage Vice City looks and other story or reward outfits (not sold a
 ## Fastest boats and aircraft (23 Dec 2026, app lane)
 Read: viced.gg fastest boats with no tracker (same order as `VSPX` for all 24 boats we both list), GameSpot and Red Bull fastest vehicles (Speeder 700 GT and P-996 LAZER, no figures), gtabites planes (its speeds are its own estimates: not used), GTABase best planes (no speeds), gta.mtwildwood.net aircraft guide (says its numbers come from the game's data: not used, don't reuse).
 No speed published: Dodo, Mammatus, 300-H, Shamal, Streamer 216-C, Sea Sparrow, Blimp, Police Maverick, Reef Clipper II.
+
+## Permanent boosts (24 Dec 2026)
+Read: GTA HUB permanent-upgrades guide, brieflyPlay 'All 10 stat boosts' transcript, search excerpts (IGN, Mobalytics). Only new: merman +3% Focus. Unverified: a Facebook post about a shark-attack/mutant-crab Focus boost.
