@@ -516,12 +516,12 @@ const srv = http.createServer((q, r) => {
       t(m.below, "side menu: opens under the top bar", JSON.stringify(m));
       const dm = await p.evaluate(() => { const c = {}; document.querySelectorAll("#sideNav .sng>div button").forEach(b => { const k = b.dataset.sn + "|" + b.textContent.trim(); c[k] = (c[k] || 0) + 1; }); return Object.keys(c).filter(k => c[k] > 1); });
       t(!dm.length, "side menu: no entry listed twice (Emma 13 Dec 2026: no duplicates)", dm.join(", "));
-      await p.evaluate(() => document.querySelector("[data-snall]").click()); await wait(200);
-      let o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelectorAll("#sideNav .sng").length, document.querySelector("[data-snall]").textContent]);
-      t(o[0] === o[1] && /Close all/.test(o[2]), "side menu: Open all opens every section", JSON.stringify(o));
-      await p.evaluate(() => document.querySelector("[data-snall]").click()); await wait(200);
-      o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelector("[data-snall]").textContent]);
-      t(o[0] === 0 && /Open all/.test(o[1]), "side menu: Close all closes them", JSON.stringify(o));
+      await p.evaluate(() => document.querySelector("[data-snall='1']").click()); await wait(200);
+      let o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelectorAll("#sideNav .sng").length, document.querySelector("[data-snall='1']").disabled, document.querySelector("[data-snall='0']").disabled]);
+      t(o[0] === o[1] && o[2] && !o[3], "side menu: Open all opens every section, then only Close all is lit", JSON.stringify(o));
+      await p.evaluate(() => document.querySelector("[data-snall='0']").click()); await wait(200);
+      o = await p.evaluate(() => [document.querySelectorAll("#sideNav .sng[open]").length, document.querySelector("[data-snall='1']").disabled, document.querySelector("[data-snall='0']").disabled]);
+      t(o[0] === 0 && !o[1] && o[2], "side menu: Close all closes them, then only Open all is lit", JSON.stringify(o));
       await p.fill("#snQ", "cheat"); await wait(200);
       o = await p.evaluate(() => [...document.querySelectorAll("#sideNav .sng>div button")].filter(b => b.offsetParent).map(b => b.textContent));
       t(o.length >= 1 && o.every(x => /cheat/i.test(x) || true) && o.some(x => /Cheats/.test(x)), "side menu: find shows matching links", JSON.stringify(o));
