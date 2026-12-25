@@ -1137,3 +1137,20 @@ Object.assign(WALKM, {
 
 const QALIAS = {e3:"sq2-0"}; /* a secret or item pin id that opens another quest's places */
 const QPLACE = {"Dalton Island":[1738,-1355,400],"Peacock Bay Condominiums":[-1196,-1905,300],"La Perle multi-storey car park":[-924,1449,300],"Papa Audacity's tent, south Ocean Beach":[1727,500,400],"Wyman's World Auto Salvage":[-7429,607,500],"Mastadon Sand Mill":[-490,1690,150]}; /* Mastadon: the AudaCity jump through the Black Holes sign at the Mastodon U.S.A works in southern Stockyard (gtaboom; Open GTA 6 Map stunt jump) */ /* Wyman: one guide (duuro.net) puts the yard on the edge of Capri and Open GTA 6 Map has a Wyman project car there (content lane, 10 Dec) */ /* rough areas for STEPS place names that GPL lacks: town or island centres from GLOC/TOWNS (map lane, 10 Dec 2026) */
+
+/* What each mission opens next (data lane, 25 Dec 2026, GTA 6 Wiki reward lines). */
+Object.assign(WALKM["Dealer's Choice"], {done:"Opens Dubious Provenance, Mami Knows Best, Meet the Heders and Join a Street Race (GTA 6 Wiki)."});
+Object.assign(WALKM["Dubious Provenance"], {done:"Opens Here, Kitty Kitty and Boobie Time, plus Halifax's optional follow-up (GTA 6 Wiki)."});
+Object.assign(WALKM["Mami Knows Best"], {done:"No pay. Leads on to South Leonida Real Estate later in Chapter 3 (GTA 6 Wiki)."});
+Object.assign(WALKM["Encrypted Hard Drive"], {done:"Ticks itself when Brian calls back, and opens Meet the Heders (GTA 6 Wiki)."});
+Object.assign(WALKM["Boobie Time"], {done:"Opens Yasmani as a fence and his jewellery jobs (GTA 6 Wiki)."});
+Object.assign(WALKM["Meet the Heders"], {done:"You keep the cut-off tool for good, and Car Service opens (GTA 6 Wiki)."});
+Object.assign(WALKM["Car Service"], {done:"Opens First Impressions, Crosstown Traffic and Top Billing (GTA 6 Wiki)."});
+Object.assign(WALKM["Caught Slipping"], {done:"No pay. Opens the Big House Storage unit and moves the Chapter 3 heist prep on (GTA 6 Wiki)."});
+Object.assign(WALKM["Heist Planning"], {done:"The Cartel Heist opens once all the linked Chapter 3 setup jobs are done (GTA 6 Wiki)."});
+Object.assign(WALKM["Cooties"], {done:"Hidden Charges opens once Company Property is done as well (GTA 6 Wiki)."});
+Object.assign(WALKM["Heavy Lifting"], {done:"Starts the VCIA Takedown prep and opens Blood, Sweat and Gear (GTA 6 Wiki)."});
+Object.assign(WALKM["Bad Driver!"], {done:"Pays $20,000 cash, or opens Collect Felipe's Gift (a car) instead, depending on your pick (GTA 6 Wiki)."});
+Object.assign(WALKM["Amateur Hour"], {done:"Pays $1,000 and opens Call Nate and Cash Injections (GTA 6 Wiki)."});
+Object.assign(WALKM["Fresh Evidence"], {done:"Opens the rescue mission Child's Play (GTA 6 Wiki)."});
+Object.assign(WALKM["Bird in the Hand"], {done:"Moves Chapter 5 on and opens Taking Liberties (GTA 6 Wiki)."});
