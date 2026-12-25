@@ -555,3 +555,4 @@ No speed published: Dodo, Mammatus, 300-H, Shamal, Streamer 216-C, Sea Sparrow, 
 ## Permanent boosts (24 Dec 2026)
 Read: GTA HUB permanent-upgrades guide, brieflyPlay 'All 10 stat boosts' transcript, search excerpts (IGN, Mobalytics). Only new: merman +3% Focus. Unverified: a Facebook post about a shark-attack/mutant-crab Focus boost.
 - 25 Dec: GTA 6 Wiki corpus again (2.3 MB, 495 pages). New since 17 Dec: ~45 character pages (35 added to Who's who), Hyde Island (e142), Find Cars for Wyman (already sq2-3), card sets, collectible guides. Mission pages' FAQs are boilerplate; only their Reward lines added facts.
+- 25 Dec: YouTube transcripts for Ch 3 walkthroughs: UUbVtufNNyo, vfBwQgy9Vrg, mrN2Hvh5eBA, zU0SDbD2CxA, 6xHjVgGM9sE, J_umy8dKpCM, wK8-tpfhJhU, WG8Oh3vA5o0, PDDd_7E2egQ, Azd3TSlqz0U used; X0qvRyVEvJo, F5GlztwMDPo, q7744-5Y7A8 have no captions.
