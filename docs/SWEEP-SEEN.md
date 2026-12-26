@@ -559,3 +559,4 @@ Read: GTA HUB permanent-upgrades guide, brieflyPlay 'All 10 stat boosts' transcr
 
 ## Full-app sweep (26 Dec 2026)
 Read: GTA HUB news index (to 24 Dec), GamingBible 12 secrets, GameSpot Atlantis (already on map), PSL self-aware NPC, GameGPU armoured car, indy100 80 eggs (headings diffed by keyword). Added e148-e152. Skip next time: Atlantis ruins, Hollow Earther, Dolores, Gary, Mandy blood, Scarlet Sun, Vice Noveltease container. Leads: armoured car at mansion, yacht sunglasses for Lucia (one Reddit post).
+Part 2 (26 Dec): Rare Thief free garages, Leonida Vice Guide post-patch glitches, RetroBroker Treat Yo Self, PC Gamer cartel heist: all already in the app except the Treat Yo Self tip (now added). Eurogamer and Reddit block our scraper.
