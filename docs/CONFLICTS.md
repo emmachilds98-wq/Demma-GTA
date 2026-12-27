@@ -219,3 +219,5 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 
 - **Nola Finery (Jason) price** (22 Dec 2026): GTA Bites and Wikily say $2,229, Dexerto $2,225. App uses $2,229 (two sources).
 - **Big Shots Workwear price** (22 Dec 2026): GTA Bites and Wikily say $59, an earlier guide $53. App uses $59.
+
+- 27 Dec 2026, e28 Capri ritual warehouse: Rock Paper Shotgun says finishing it gives the trophy "The Truth is Out There", which every other source ties to the UFO abduction (e1). Kept e1; e28 reward follows two guides (Retrobroker, Sortiraparis: small stamina boost).
