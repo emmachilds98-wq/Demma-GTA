@@ -41,6 +41,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 - Vehicle facts: `VDB`, `VINFO` (`[register, Moses, tracker, specialist, where, flags, seats, storage]`) and `VSPOT`, all in `data/weapons.js`. Mod shops are in `MODS` in `data/shops.js`. A specialist must use the same word as `MODS[2]`.
 - Walkthrough links (21 Dec 2026): `wkOf(id)` in `index.html` finds the card holding full steps (WALKM story missions, WALK side quests, a secret's side quest via `SQ_SEC`). Links to it show a "Steps" tag (or "Steps in Side quests"), and opening one unfolds the steps. A new walkthrough needs nothing extra; a secret whose steps live in a side quest needs its `SQ_SEC` row.
 - Private pictures come from `data/extra.js` (the private repo) and attach with `addTo`. Check picture counts on the private build, not on the public one.
+- One-line answers (27 Dec 2026): `TLDR` in `data/tldr.js`, keyed by card id (`m<ch>-<i>` missions, `sq<ch>-<i>` side jobs, `e` secrets, `r` encounters, `a` activities); shown under a folded card's name. A new card of those kinds gets a line (one spoiler-light sentence, about 110 characters: who, where, reward, missable). Every key must be a real card id.
 
 ## Keeping this file current
 Update it whenever a push adds a tab, a mark, a data type, a source or a check. If a rule here and CLAUDE.md disagree, fix one of them in the same push.
