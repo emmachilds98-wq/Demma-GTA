@@ -19,6 +19,7 @@ A count on an in-game map (one gun icon in Watson Bay) beats a list that says th
 
 ## 3. Single sources and fast-moving YouTube info
 - A fact from one source is marked unconfirmed (as above). It loses the flag when a second *independent* source agrees (two guide sites copying each other count as one) or Emma confirms it in her game.
+- Known copies (27 Dec 2026): GTABase's random-event list and Open GTA 6 Map share their event text word for word (376 of 432 matching names), so GTABase never confirms an Open GTA 6 Map encounter or secret. The GTA VI Field Guide map, MapGenie, a video or a written guide with its own wording can.
 - For anything from a video, note the video id, timestamp and the date watched in the HANDOFF entry (stills already record this in `stills.json`). If a later video or patch contradicts it, the newer on-screen evidence wins and the clash goes in `CONFLICTS.md`.
 - Emma is the best tester: when she says something is wrong, fix it, and log it in `CONFLICTS.md` as settled by "Emma, in game".
 
