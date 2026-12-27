@@ -755,7 +755,7 @@ const CODES = [
  ["Key Lento party house garage","092319","Key Lento",1],
  ["Trailer safe south of Grassrivers","44017","Grassrivers",1],
  ["Delights office safe","2008","Afternoon Delight, Port Gellhorn",2],
- ["Kingpin Bowling back-office safe","0300","Port Gellhorn. One guide lists 0330.",2],
+ ["Kingpin Bowling back-office safe","0300","Port Gellhorn. The code is on a poster at Brooks Boat Works; a video shows it opening the safe. One guide lists 0330.",2],
  ["Brooks Boatworks office safe","6823","Kolt & Associates hideout, Port Gellhorn",2],
  ["La Cascara Motel safe","6969","Kolt & Associates hideout, Port Gellhorn",2],
  ["Declasse Vamos garage","2727","Grayson, Lummox County (a Randy car)",2],
