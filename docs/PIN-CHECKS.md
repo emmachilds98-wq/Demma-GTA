@@ -380,3 +380,13 @@ Emma (27 Dec): "Improve map pin accuracy and include more where necessary". The 
 | uw | Clunker 556 | weapon-clunker-556 | 42 |
 
 New rings from one Open GTA 6 Map point each (were town guesses): e49 Undead Nightmare paintings (garage art studio), e98 Wilson grave (card on the grave with the ball), e149 The Vault, r30 purple drink storage units, r83 lookalike couple (Hamlet), r136 Cool Dog (Gambit Bay waters), r137 iguana contest (east of Port Gellhorn), r139 Three Sheets parrot. Added 5 missing fire stations and Podium Sports Waning Sands as dashed spots.
+
+## 27 Dec 2026, batch 4: rings for guessed spots
+| id | ring | why |
+|---|---|---|
+| e11 Manifest Canyon cell tower | -5316,5466 r400 | Field Guide "rough" dot for the cell tower; one map, approximate |
+| e142 Saw trap on Hyde Island | -2550,8459 r350 | Open GTA 6 Map "Hyde Island Kidnap Challenge" (same event: sleep dart, hunted) and the Field Guide's rough Hyde Island dot |
+| e152 Niko Bellic's car | -1424,2993 r200 | Next to Andy's Belville house (Open GTA 6 Map cash box in Andy's bedroom); the car itself is still one source |
+| r47 Patrol car to a Kitty Litter lab | -860,1050 r350 | Covers Crosstown, where the patrol car waits, and the Rockridge lockup lab north of Rockridge Hospital (Open GTA 6 Map) |
+| s12 Andy's jacket | -2355,-5533 r350 | Home Sweet Home escape round Jason's Key Lento house (Open GTA 6 Map), where you reach Andy's car |
+Still guesses with no source for a spot: r59, r60, r61, r82, r103, r131, r138, v36. r54, r66 and r135 happen anywhere at random, so they stay areas.

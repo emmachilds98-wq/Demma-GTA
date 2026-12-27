@@ -438,7 +438,7 @@ const TLDR = {
 "r128": "Drive-by shooting in La Perle and Crosstown. Reward not known.",
 "r129": "Gang execution near Sundown Private Airfield. Possibly a Moreland 850.",
 "r130": "Roadside arrest in Ocean Beach. A scene only.",
-"r131": "Street ambush in Tequesta (one fan map). Reward not known.",
+"r131": "Gunmen jump you on a Vice City street (Tequesta; one report at Vice City Gun & Pawn). Reward not known.",
 "r132": "Finbuster pitch while fishing at sea. A scene only.",
 "r133": "Jimmy Figg's seaplane base, Lake Leonida. A bag and the Dodo seaplane.",
 "r134": "The man in the sewer, Vice City storm drains. A scene only.",
