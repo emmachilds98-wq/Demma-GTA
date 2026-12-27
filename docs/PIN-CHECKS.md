@@ -379,7 +379,7 @@ Emma (27 Dec): "Improve map pin accuracy and include more where necessary". The 
 | uw | Final Chapter KVGA-12 | weapon-final-chapter-kvga-12 | 42 |
 | uw | Clunker 556 | weapon-clunker-556 | 42 |
 
-New rings from one Open GTA 6 Map point each (were town guesses): e49 Undead Nightmare paintings (garage art studio), e98 Wilson grave (card on the grave with the ball), e149 The Vault, r30 purple drink storage units, r83 lookalike couple (Hamlet), r136 Cool Dog (Gambit Bay waters), r137 iguana contest (east of Port Gellhorn), r139 Three Sheets parrot. Added 5 missing fire stations and Podium Sports Waning Sands as dashed spots.
+New rings from one Open GTA 6 Map point each (were town guesses): e49 Undead Nightmare paintings (garage art studio), e98 Wilson grave (card on the grave with the ball), e149 The Vault, r30 purple drink storage units, r83 lookalike couple (Hamlet), r136 Cool Dog (Gambit Bay waters), r137 iguana contest (east of Port Gellhorn), r139 Three Sheets parrot. Added 5 missing fire stations and Podium Sports Waning Sands as dashed spots (27 Dec batch 5: the Podium Sports spot was dropped again, it duplicated the exact shop pin ks79).
 
 ## 27 Dec 2026, batch 4: rings for guessed spots
 | id | ring | why |
