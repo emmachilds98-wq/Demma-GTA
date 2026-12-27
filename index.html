@@ -4668,7 +4668,7 @@ const renderNow = (nx, brw) => { setTimeout(areasNow, 0); { const k = document.q
   /* 13 Dec 2026 (Emma: Now felt repetitive): a find that is already a step of the before-the-end list shows there only */
   const inPrep = new Set(((typeof PREP !== "undefined" && PREP[ch]) || []).map(p => p[1]).filter(Boolean));
   const due = COL.filter(c => !st.done[c[0]] && c[4] <= ch && dlOf(c) === ch && !inPrep.has(c[0])); if ($("#dueN")) $("#dueN").textContent = due.length || ""; const easyNow = COL.filter(c => !st.done[c[0]] && c[4] <= ch && easyOf(c) === ch && !inPrep.has(c[0])); /* 14 Dec 2026 (Emma: no duplications before the end of the chapter): a find already in the in-order list isn't listed again here */
-  const secNow = SECRETS.filter(s => s[2] === ch && !st.done[s[0]]);
+  const secNow = SECRETS.filter(s => s[2] === ch && !st.done[s[0]]).sort((a, b) => (missB(a[0]) ? 0 : 1) - (missB(b[0]) ? 0 : 1) || ((b[6] || "").includes("b") ? 1 : 0) - ((a[6] || "").includes("b") ? 1 : 0)); /* 27 Dec 2026: missable first, then permanent boosts */
   $("#secNow").innerHTML = capList(secNow.map(secCard), "sec", 5) || '<p class="empty">No new secrets this chapter.</p>';
   $("#secNowH").innerHTML = `New secrets in Chapter ${ch} <span class="ct">${secNow.length}</span>`;
   $("#dueAll").dataset.ch2 = ch; /* HOME-PLAN D: See all opens Collect, All, at this chapter, where "Gone after …" is the first group */
@@ -4677,7 +4677,7 @@ const renderNow = (nx, brw) => { setTimeout(areasNow, 0); { const k = document.q
   $("#ueH").innerHTML = `Ultimate Edition extras <span class="ct">${ue.length}</span>`;
   $("#ueBox").innerHTML = (ueDue ? `<p class="note uenote">${ueDue} more Ultimate item${ueDue > 1 ? "s are" : " is"} in the deadline list above.</p>` : "") + (capList(ue.map(cCard), "ue", 5) || '<p class="empty">All Ultimate extras open to you are claimed.</p>') + (ueL ? `<p class="note">${ueL} more in later chapters.</p>` : "");
   renderPrep(ch); renderPlan(); renderWant(); renderPN(); renderNew();
-  const near = ACT.filter(a => a[5] === ch && !st.done[a[0]]);
+  const near = ACT.filter(a => a[5] === ch && !st.done[a[0]]).sort((a, b) => (missB(a[0]) ? 0 : 1) - (missB(b[0]) ? 0 : 1)); /* 27 Dec 2026: anything that leaves first */
   $("#nearH").innerHTML = `Things to do near you <span class="ct">${near.length}</span>`;
   $("#nearBox").innerHTML = capList(near.map(actCard), "near", 5) || '<p class="empty">You\'ve done everything nearby.</p>';
   m2Draw({open:open.length + sides.length, near:near.length, sec:secNow.length, ue:ue.length});
