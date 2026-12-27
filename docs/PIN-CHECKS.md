@@ -351,3 +351,32 @@ MapGenie points (`docs/sweep/pc10/mapgenie.json`) fitted to our game coordinates
 
 ## 12 Dec 2026 (lane 2, map-readings-pc2): 5 of the 26 guesses became rings
 MapGenie points from `docs/sweep/map-readings-pc2.md`, run through an affine fit on 14 name matches against gtadb landmarks (median 6 m, max 13 m; weaker than the 31-match fit, so rings only). e93 Max Manhours banner house, Belpoint (70 m), r52 Yasmani's shop (40 m), r48 same shop area (250 m), e71 NE 17th St bus stop (120 m), e56 Cicada Ave stops B/C/D centre (90 m). All one source, dashed. Guesses left: 21 (`docs/PIN-GUESSES.md`).
+
+## 27 Dec 2026, second-map batch (data lane)
+Emma (27 Dec): "Improve map pin accuracy and include more where necessary". The Field Guide map now has 704 dots (696 on 7 Dec). Every dashed layer spot was compared again: a spot went exact only when a non-rough dot within 50 m names the same thing (`twosrc`). Rejected as before: buildings holding something else, towns and parks, the CPD Moreland 850 (two of our rows), Catalan Blvd Garden (our two rows 180 m apart), Vault radio posters, dive-wreck treasures, random encounters.
+
+| Layer | Spot | Field Guide dot | Apart (m) |
+|-|-|-|-|
+| uw | Double Cross Vatra (Heavy SMG) | weapon-double-cross-vatra | 4 |
+| rl | Easter Egg: SOS Phone Video | find-sos-send-beer-island-found-footage-phone | 5 |
+| hu | Festive Poodle | animal-festive-poodle | 18 |
+| rl | Vice City Portal: Final Step | find-vice-city-2002-portal-tommy-vercetti-shirt | 19 |
+| uw | Mahi Nipper .38 | weapon-mahi-nipper-38 | 4 |
+| uw | San4San Gorse 425 | weapon-san4san-gorse-425 | 6 |
+| uw | Ride Free H&L .38 | weapon-ride-free-handl-38 | 8 |
+| uw | Star Spangled 556 | weapon-star-spangled-556 | 8 |
+| uw | Sand Storm ES9 | weapon-sand-storm-es9 | 9 |
+| uw | Marabunta Grande Type 9 | weapon-marabunta-grande-type-9 | 10 |
+| uw | Nite Raptor K17 | weapon-nite-raptor-k17 | 17 |
+| uw | Honky Tonk Mustang .357 | weapon-honky-tonk-mustang-357 | 18 |
+| uw | The Silver 1922 | weapon-the-silver-1922 | 18 |
+| uw | Basher Gorse 425 | weapon-basher-gorse-425 | 34 |
+| uw | La Polilla Negra VF-G1 | weapon-la-polilla-negra-vf-g1 | 37 |
+| uw | Hostile Super400 | weapon-hostile-super400 | 38 |
+| uw | Chronic Vatra | weapon-chronic-vatra | 39 |
+| uw | GRX 556 | weapon-grx-556 | 40 |
+| uw | Guardia Brothers FRA | weapon-guardia-brothers-fra | 40 |
+| uw | Final Chapter KVGA-12 | weapon-final-chapter-kvga-12 | 42 |
+| uw | Clunker 556 | weapon-clunker-556 | 42 |
+
+New rings from one Open GTA 6 Map point each (were town guesses): e49 Undead Nightmare paintings (garage art studio), e98 Wilson grave (card on the grave with the ball), e149 The Vault, r30 purple drink storage units, r83 lookalike couple (Hamlet), r136 Cool Dog (Gambit Bay waters), r137 iguana contest (east of Port Gellhorn), r139 Three Sheets parrot. Added 5 missing fire stations and Podium Sports Waning Sands as dashed spots.
