@@ -399,3 +399,7 @@ LAYERS.tp.lines = [
 ];
 /* 28 Dec 2026 second source hunt: rings from Open GTA 6 Map random-event points whose own description matches our card (one map each), for four items that were placed by a guess. */
 Object.assign(GMAN, {r82:[-5050,4298,200], r103:[-2865,-3599,150], r131:[-1081,736,100], r138:[1541,886,100]});
+/* 28 Dec 2026: activity cards with no "on the map" button now open the layer that already holds their spots. */
+for (const [k, ids] of Object.entries({bh:["a4"], sr:["a7"], pl:["a10"], hu:["a23","a25"], fi:["a24"], sj:["a29"], ub:["a29"], md:["a30"], kt:["a31"]})) LAYERS[k].items = [...(LAYERS[k].items || []), ...ids];
+LAYERS.hu.items.push("a32");
+Object.assign(GMAN, {"a27":[-2261,-5265], "a28":[-4504,3834,60], "a33":[-6387,3216,40]});

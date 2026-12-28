@@ -110,6 +110,7 @@ Detail in `docs/CONFLICTS.md`. Open and shown as unconfirmed: Shark Knife spot (
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 28 Dec 2026 (data lane, "continue"): 13 activity cards gained a map button (layers, a27 exact, a28 and a33 ringed). Old lists checked: the thin Ch 3 guides and info topics are done; "thin" encounters are tiny events, not missing facts. Checks: accuracy, smoke, regress.
 - 28 Dec 2026 (second source hunt): rings for 4 guessed encounters (r82, r103, r131, r138); 3 guessable spots and 3 random ones left. Sites: SWEEP-SEEN "Second source hunt". Checks: accuracy 0, smoke 0.
 - 28 Dec 2026 (new-source hunt; Emma: "find more source sites... search all"): Eggflag and Leonida Bay added and credited, 4 car register prices, photo-house address; verdicts in SWEEP-SEEN "New-source hunt". Checks: accuracy 0, smoke 0.
 - 28 Dec 2026 (app lane, Emma: real in-game photos first): `phFirst`/`hasPh` put entries with a real picture ahead in Your look, clothes, tattoos, outfits, Collect groups, Now secrets/activities and search ties; nothing hidden; story order, collectible numbering and her own sorts unchanged. Checks: accuracy 0, smoke 0, regress 382 at 420.

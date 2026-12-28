@@ -2452,5 +2452,11 @@
   "how": "landmark",
   "err_m": 0,
   "date": "2026-12-12"
+ },
+ "a27": {
+  "src": "gtadb landmark \"The Rusty Anchor\" [-2272,-5257] and Open GTA 6 Map bar \"The Rusty Anchor\" [-2250,-5274] agree (28 m)",
+  "how": "twosrc",
+  "err_m": 14,
+  "date": "2026-12-28"
  }
 }

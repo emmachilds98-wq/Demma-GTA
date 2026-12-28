@@ -1,21 +1,21 @@
 # Show on map coverage
 
-Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can open the map" = the entry has its own pin, area or start pin (main missions: a start spot in MSPOT, index.html; their button shows only up to her chapter). The fill-in list for the content lane is under each heading.
+Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-28. "Can open the map" = the entry has its own pin, area or start pin (main missions: a start spot in MSPOT, index.html; their button shows only up to her chapter). The fill-in list for the content lane is under each heading.
 
 | List | Entries | Can open the map | Missing |
 |---|---|---|---|
 | Main missions | 119 | 92 | 27 |
 | Side jobs | 27 | 23 | 4 |
-| Finds (Collect) | 242 | 205 | 37 |
-| Secrets | 123 | 112 | 11 |
-| Encounters | 132 | 132 | 0 |
-| Activities | 26 | 16 | 10 |
+| Finds (Collect) | 244 | 210 | 34 |
+| Secrets | 146 | 122 | 24 |
+| Encounters | 133 | 133 | 0 |
+| Activities | 33 | 26 | 7 |
 | Gang operations | 39 | 39 | 0 |
 | Shops | 24 | 24 | 0 |
 | Style shops | 113 | 113 | 0 |
 | Mod shops | 14 | 14 | 0 |
 | Pay 'n' Sprays | 19 | 19 | 0 |
-| **All** | 878 | 789 | 89 |
+| **All** | 911 | 815 | 96 |
 
 ## Main missions: 27 without a map link
 
@@ -54,7 +54,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - m3-4 Get Your Wheels
 - m4-11 Attend Eddie Acosta's Party
 
-## Finds (Collect): 37 without a map link
+## Finds (Collect): 34 without a map link
 
 - g5 Killtelligence SM-69
 - g16 Gil's Kalinga .50
@@ -79,12 +79,9 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - g28 Shotguns outside Vice City
 - g29 Shotguns: Vice City
 - v32 Jason's own rides after Chapter 1
-- p17 Southside Storage (reward, one car)
-- p18 Shore Court Garage (pre-order bonus)
 - p19 Paradise Garage (Ultimate)
-- p20 McClane Garage (after the story)
-- p21 Del Rio Boulevard Garage (reward, one car)
 - c34 Fish: all 35 species
+- c35 Animals: study 100 of 255
 - v43 Standout rides: Port Gellhorn and Kelly County
 - v44 Standout rides: Lummox and Leonard counties
 - v45 Key Cloner cars outside Vice City
@@ -94,7 +91,7 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - v53 Ganado retro build (Ultimate)
 - g60 PTT Youngin$ compound (Ultimate)
 
-## Secrets: 11 without a map link
+## Secrets: 24 without a map link
 
 - e104 Matching hand tattoos
 - e125 Hidden radio message (unsolved)
@@ -107,16 +104,26 @@ Made by `node tools/map_audit.js --md docs/MAP-LINKS.md` on 2026-12-11. "Can ope
 - e126 Trevor on the radio
 - e127 badlife999 (Juice WRLD lookalike)
 - e128 The Weeknd's mansion
+- e129 Ferris wheel date
+- e130 Toy cars from older GTAs
+- e131 Vespucci Island garage keyboard
+- e132 Terminator 2 gunman
+- e133 Cornfield voice
+- e134 Fossilised footprints
+- e135 VICE CITY sign
+- e136 Electric Fang arcade cabinet
+- e137 Bluegrass weapons warehouse
+- e143 CJ's house (Grove Street tribute)
+- e138 Niko Bellic cameo
+- e150 Batman figurines hatch
+- e151 Three mystery payphones
 
-## Activities: 10 without a map link
+## Activities: 7 without a map link
 
 - a1 Join a gym
 - a2 Cardio anywhere
 - a3 Focus training
-- a4 Basketball hoops
-- a7 Range cheats
-- a10 Other pool players
 - a21 Home console games
-- a23 Rare and unique animals
-- a24 Fishing
-- a25 Study animals
+- a27 The Rusty Anchor
+- a28 Dino Golf Challenge
+- a33 Hit Kingpin Bowling (it is a robbery, not bowling)
