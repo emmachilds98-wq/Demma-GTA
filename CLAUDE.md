@@ -42,6 +42,7 @@ Emma's personal, spoiler-light companion for her GTA VI story-mode playthrough (
 - **MapGenie** (mapgenie.io, added 8 Dec 2026 by Emma's go-ahead): commercial map, used only as a second source for positions (facts, own words, no images, no bulk copy). Credits line needed.
 - **GamerGuides** (gamerguides.com database) and **Wikily** (wikily.gg/gta-6, added 18 Dec 2026): commercial fan databases, facts only, in our own words, no images; second sources for gun attachment names/prices and mod-shop price ranges. Credited in Guide → Look → Credits.
 - **GTA Bites** (gtabites.com, added 22 Dec 2026): commercial fan guide, facts only (outfit sets, shops, prices), no images; checked against Wikily. Credited in Guide → Look → Credits.
+- **Travel guides** (added 28 Dec 2026): GTA 6 Activities (gta6activities.com), GTA6 Maps (gta6-maps.net), G2A News, GTA Top, paradrew and a Steam community guide, plus YouTube guides (SixGuides, Leonida Secrets, Beyond Brief, JustBOZ, BOZ, Tutorials by Joe & Lisa) read as transcripts: facts only, in our own words, no images. Credited in Guide → Look → Credits.
 - **GTA 6 Wiki** (gta6wiki.wiki): allowed; credited as "GTA 6 Wiki".
 - **GTA Wiki (gta.wiki)**: reuse with a link back is allowed, but its robots.txt blocks tools. Emma saves pages by hand and attaches them. Don't fetch it, don't drive her browser to scrape it, and don't write her a downloader.
 - **gta6database**: no copying or scraping. Emma has asked them for permission.

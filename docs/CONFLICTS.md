@@ -226,3 +226,10 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - 28 Dec 2026, New Look and How Do I Look?: the missables list (one guide) said "do it while it's offered"; both are required story steps (our mission list and the GTA 6 Wiki), so they can't be missed. Rows removed from MISS.
 - 28 Dec 2026, Behind on Payments: one guide saw the motel bill rise to about $1,080; the GTA 6 Wiki gives only $900. Kept as one-guide in the missables row.
 - 28 Dec 2026, Scooter Bros Premium: one player guide said about $12,000; the GTA 6 Wiki says $12,500. App uses $12,500.
+
+## 28 Dec 2026, travel
+- Bus skip price: guides and one video say $3 to $15; SixGuides video shows it growing with distance ($6 at 1.5 km, $18 at 3.4 km, $30 at about 6 km). App gives the video's examples and keeps $3 to $15 as the guides' view.
+- Train skip: $3 to $15 (guides; $15 Salton to Port Gellhorn), $6 to $15 (one video), free (one guide), "not shown" (Steam guide). App says to check the card.
+- RydeMe unlock: most say Buck Me (Ch 1), PowerPyx says Ch 2. Kept both.
+- Scooters: "no scooter rental" (earlier) vs Shift-E rentable e-scooters on Ocean Drive (a guide + JustBOZ video). App now says rentable, price unpublished.
+- Losing police on transit: a Steam guide says yes; Leonida Secrets says untested. App marks it disputed.
