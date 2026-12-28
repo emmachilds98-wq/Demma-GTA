@@ -580,4 +580,4 @@ Result: the app already holds almost everything these add. Don't repeat the hunt
 - Not allowed: LeonidaPedia, kerosene.gg, GTA 6 hash and text dumps (all from game files); MeowDB (blocks tools).
 - Seen, not read yet: Vice Legend, Heat Chasers, gta6viki, SixMeta, gta-top, gta6pocket, viced.gg style (6,413 pieces), OP.GG.
 - Open GTA 6 Map (10,240 points on 28 Dec): only 29 have no app pin within 75 m, nearly all under another name.
-- Question for Emma: GTA6Help now labels its GTAVIMap positions "from the game files"; our rules say never use extracted game files.
+- GTA6Help now labels its GTAVIMap positions "from the game files". Emma chose to keep them (28 Dec 2026); positions only, no other game-file data.
