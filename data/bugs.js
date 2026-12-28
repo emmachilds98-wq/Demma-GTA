@@ -96,10 +96,20 @@ const BUGS = [
   fix:["Make sure the game is updated (the 30 Nov notes fix its blip vanishing), then fully close and restart it.","It only appears after Heavy Lifting, with Jason and Lucia together: meet up first. Look for the Courtyard Bar in Stockyard; the icon is small.","Do it before Making Gainz, which splits the pair and is said to lock it out (one video)."],
   chk:"27 Dec 2026", src:[["Noobfeed", "https://www.noobfeed.com/news/gta-6-patch-2-bugs-missing-outfits-crashes"]]},
  {id:"bug18", t:"More crashes after the 8 Dec update (reports)", ch:0, a:"other", st:"open",
-  p:"Not in the notes. One site says PS5 crashes rose (some within about five minutes) and Xbox players crash to the home screen after about 30 minutes; Series S micro-stutter is also reported.",
+  p:"Not in the notes. 01.003.001 (8 Dec) is still the newest update as of 26 Dec: the \"1.004\" patch notes going round online are fake copies of the 8 Dec list. One site says PS5 crashes rose (some within about five minutes) and Xbox players crash to the home screen after about 30 minutes; Series S micro-stutter is also reported.",
   w:"Crash to home screen after a short play session.",
   fix:["Make manual saves often, and save before long missions. No fix reported."],
-  chk:"11 Dec 2026", src:[["Noobfeed", "https://www.noobfeed.com/news/gta-6-patch-2-bugs-missing-outfits-crashes"]]}
+  chk:"28 Dec 2026", src:[["Noobfeed", "https://www.noobfeed.com/news/gta-6-patch-2-bugs-missing-outfits-crashes"]]},
+ {id:"bug19", t:"Thrillbillies stalls after buying the Mud Club outfits", ch:2, a:"story", st:"open",
+  p:"Not in any update's notes; no fix as of 28 Dec (one news site, player reports on PS5 and Xbox).",
+  w:"After you buy the outfits at the Mud Club souvenir stand, the crew cutscene never plays and Wyman doesn't turn up, even after restarts. Losing Thrillbillies can also lose Wyman's Ultimate Edition jobs.",
+  fix:["Make a manual save before Thrillbillies, and take it as soon as it's offered.","Close the game fully (PS5: Options, Close Game; Xbox: Menu, Quit, not Quick Resume), load your latest save, call Wyman at the Mud Club and buy the outfits again.","Make sure both Jason and Lucia are wearing the new outfits, then leave the stand.","Quit the mission from the pause menu, drive away, come back and buy again (a checkpoint restart didn't help one player).","If you picked the pawn shop or bowling alley at Coffee Break, the Mud Club is an optional goal: pick it again on the map."],
+  chk:"28 Dec 2026", src:[["Indiatimes (27 Dec)", "https://www.indiatimes.com/game-guides/how-to-fix-gta-6-wyman-mission-not-working-thrillbillies-stuck-and-car-repair-glitch-fixes/articleshow/137086752.html"]]},
+ {id:"bug20", t:"Wyman's car repair gauge won't stay in the pink zone", ch:2, a:"story", st:"open",
+  p:"Still reported after 01.003.001 (8 Dec); no fix announced (one news site).",
+  w:"In Wyman's repair job you hold the right trigger to keep a needle in a pink zone. For some players it jumps past or never settles, so the repair never finishes. The weightlifting and safe-cracking practice minigames can do the same.",
+  fix:["Pro, Elite-style or third-party pad: set the trigger deadzone back to default (and full trigger range) in its settings.","Press the trigger only slightly and hold it still; don't pump it."],
+  chk:"28 Dec 2026", src:[["Indiatimes (27 Dec)", "https://www.indiatimes.com/game-guides/how-to-fix-gta-6-wyman-mission-not-working-thrillbillies-stuck-and-car-repair-glitch-fixes/articleshow/137086752.html"]]}
 ];
 
 /* Money glitches (12 Dec 2026, Emma: "Check for real working money glitches and each week we will see what has been patched").
