@@ -221,3 +221,8 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - **Big Shots Workwear price** (22 Dec 2026): GTA Bites and Wikily say $59, an earlier guide $53. App uses $59.
 
 - 27 Dec 2026, e28 Capri ritual warehouse: Rock Paper Shotgun says finishing it gives the trophy "The Truth is Out There", which every other source ties to the UFO abduction (e1). Kept e1; e28 reward follows two guides (Retrobroker, Sortiraparis: small stamina boost).
+- 28 Dec 2026, Check Out McKittrick Farm (Kyle 1) pay: the mission list said "$400 to $600 (guides differ)"; our walkthrough and the GTA 6 Wiki both say $400. App now says $400.
+- 28 Dec 2026, Collect Chemicals for Kyle: the mission list called the stamina boost permanent; our walkthrough says guides differ and the GTA 6 Wiki lists only the $1,000. Now "a stamina boost; guides differ on whether it is permanent".
+- 28 Dec 2026, New Look and How Do I Look?: the missables list (one guide) said "do it while it's offered"; both are required story steps (our mission list and the GTA 6 Wiki), so they can't be missed. Rows removed from MISS.
+- 28 Dec 2026, Behind on Payments: one guide saw the motel bill rise to about $1,080; the GTA 6 Wiki gives only $900. Kept as one-guide in the missables row.
+- 28 Dec 2026, Scooter Bros Premium: one player guide said about $12,000; the GTA 6 Wiki says $12,500. App uses $12,500.
