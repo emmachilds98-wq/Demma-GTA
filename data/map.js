@@ -397,3 +397,5 @@ LAYERS.tp.pts.push([1959, 1558, 40, "Y Hotel Rentals", "Valet canopy at the Y Ho
 LAYERS.tp.lines = [
  ["Ferry: Waxman Island to Dalton Island, $50 each way (straight line, not the exact crossing)", [[669, 13], [1827, -922]], "#2a9df4", 1, "ferry"]
 ];
+/* 28 Dec 2026 second source hunt: rings from Open GTA 6 Map random-event points whose own description matches our card (one map each), for four items that were placed by a guess. */
+Object.assign(GMAN, {r82:[-5050,4298,200], r103:[-2865,-3599,150], r131:[-1081,736,100], r138:[1541,886,100]});

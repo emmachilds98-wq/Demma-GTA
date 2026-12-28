@@ -7,9 +7,5 @@ Run `node tools/pin_audit.js --md docs/PIN-GUESSES.md`. Each needs a real pin (G
 - r60 Stilt house after a shootout: region
 - r61 Dropped brick and an airboat chase: region
 - r66 Rival robbers get there first: town (Vice City)
-- r82 Wendy and Ronny (couple in trouble, bathrobe woman): town (Port Gellhorn)
-- r103 Carjacker with a stash bag: town (Hamlet)
-- r131 Street ambush: town (Tequesta)
 - r135 Overturned car with a bag of goods: region
-- r138 Beach grappler: town (Vice City)
 - v36 Emerus on a car transporter: region

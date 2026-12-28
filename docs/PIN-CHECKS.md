@@ -390,3 +390,12 @@ New rings from one Open GTA 6 Map point each (were town guesses): e49 Undead Nig
 | r47 Patrol car to a Kitty Litter lab | -860,1050 r350 | Covers Crosstown, where the patrol car waits, and the Rockridge lockup lab north of Rockridge Hospital (Open GTA 6 Map) |
 | s12 Andy's jacket | -2355,-5533 r350 | Home Sweet Home escape round Jason's Key Lento house (Open GTA 6 Map), where you reach Andy's car |
 Still guesses with no source for a spot: r59, r60, r61, r82, r103, r131, r138, v36. r54, r66 and r135 happen anywhere at random, so they stay areas.
+
+## 28 Dec 2026: four more guesses get a ring (Open GTA 6 Map, one map each)
+| id | ring | why |
+|---|---|---|
+| r82 Wendy and Ronny | -5050,4298 r200 | "Farm Wife Asking for Help": woman in a robe asks you to help her husband |
+| r103 Carjacker with a stash bag | -2865,-3599 r150 | "Carjacking (woman with a bag)", masked, marked bills, by Hamlet; the same event is also pinned at -6150,4408 and -6433,4352 in Port Gellhorn |
+| r131 Street ambush | -1081,736 r100 | "San4San Ambush (Store)": three members and a dog, as our card says (Rockridge, not Tequesta) |
+| r138 Beach grappler | 1541,886 r100 | "Choke-Out Challenge": male wrestler, $1,000 |
+Still guesses: r54, r66, r135 (random anywhere), r59, r60, r61, v36 (no source point).

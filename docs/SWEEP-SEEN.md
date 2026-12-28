@@ -581,3 +581,9 @@ Result: the app already holds almost everything these add. Don't repeat the hunt
 - Seen, not read yet: Vice Legend, Heat Chasers, gta6viki, SixMeta, gta-top, gta6pocket, viced.gg style (6,413 pieces), OP.GG.
 - Open GTA 6 Map (10,240 points on 28 Dec): only 29 have no app pin within 75 m, nearly all under another name.
 - GTA6Help now labels its GTAVIMap positions "from the game files". Emma chose to keep them (28 Dec 2026); positions only, no other game-file data.
+## Second source hunt (28 Dec 2026, later; Emma: "look for other database like sites again and continue")
+- Angles tried: community wikis, spreadsheets, Chinese, Italian and other languages, single-topic pages for the remaining guessed spots.
+- Copies or mixes of Open GTA 6 Map and gtadb (no new second source): progressbar.gg, vimapper.com (also takes Gamersky coordinates), gtasix.fr, discoverleonida.
+- Own or player-collected data, possible second sources later: **Gamersky** interactive map (游民星空, player-marked, about 4,500 points; no data download or licence, not copied), mappulse.gg (standout cars), wantlas.com (State of Leonida's YANIS map, reference only), Vice Legend.
+- Thin or nothing new: gtavi.miraheze.org, gta6pocket, gtaforums "Top 25 vehicles" sheet.
+- Used: Open GTA 6 Map random-event descriptions gave rings for r82, r103, r131, r138 (PIN-CHECKS 28 Dec); gtascoop's encounter list agreed on the places for r82 and r138.
