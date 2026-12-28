@@ -1,3 +1,5 @@
+> **Superseded 28 Dec 2026 by `docs/UPGRADE-PLAN.md`.** Background only.
+
 # Roadmap and handover (rewritten 9 Dec 2026, 03:00 UTC)
 
 **Start here if you are a new thread or team.** Read this file, then `CLAUDE.md`, `docs/HANDOFF.md` §1–3, and your lane's last Progress line in `docs/lanes/`. Emma (9 Dec): "make sure our long term update plan with gaps … are up to date", "merge everything to live soon and write a handover". Every lane edits its own section here when a batch lands; the newest dated line wins.

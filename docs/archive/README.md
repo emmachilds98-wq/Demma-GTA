@@ -2,6 +2,8 @@
 
 Finished or superseded docs, moved here on 8 Dec 2026 so a new session only reads what it needs. Nothing was deleted. Read a file here only for a past decision, source or method; grep it, don't read it whole.
 
+- `HANDOFF-to-28-Dec-2026.md`: the whole HANDOFF as it stood on 28 Dec 2026 (old takeover and restart plans, backlog tables, the Log for 8 to 28 Dec).
+- `content-lane-to-28-Dec-2026.md`: the content lane file before its trim.
 - `HISTORY.md`: every old handover, lane set-up (waves 1–5), the old to-do list and Log entries up to 7 Dec 2026, 23:05 UTC (was `docs/HISTORY.md`).
 - `REVIEW.md`: first app review, 3–5 Dec; all done (was `docs/REVIEW.md`).
 - `REVIEW-2.md`: 16 play ideas, 5 Dec; done except item 15 (was `docs/REVIEW-2.md`).
@@ -11,4 +13,4 @@ Finished or superseded docs, moved here on 8 Dec 2026 so a new session only read
 - `PLAN.md`: design and pictures plan, 3 Dec; phases folded into later reviews (was `docs/PLAN.md`).
 - `PLAN-FIND-SEARCH.md`: Emma's 5 Dec brief on finding things and all-chapter search; folded into HANDOFF §1 (was `docs/PLAN-FIND-SEARCH.md`).
 
-Still live in `docs/`: `HANDOFF.md`, `ACCURACY.md`, `REVIEW-4.md` (current plan), `NEXT-SESSION-PROMPT.md`, `lanes/`, `TAKEOVER-PLAN.md` and `VIDEO-STILLS.md` (pictures pipeline), `PICTURE-QUEUE.md`, `COVERAGE.md`, `SWEEP-SEEN.md`, `CONFLICTS.md`, `GAPS.md`, `DISCOVERIES.md`, `PIN-CHECKS.md`, `pins-sources.json`, `chapter-moves.json`.
+Still live in `docs/`: `HANDOFF.md` (rules, state, Log), `UPGRADE-PLAN.md` (the queue), `SOURCES.md`, `NEXT-SESSION-PROMPT.md`, `CHECKS.md`, `ACCURACY.md`, `lanes/`, `CONFLICTS.md`, `SWEEP-SEEN.md` (grep only), `PIN-CHECKS.md`, `CLOUDFLARE.md`, pictures: `TAKEOVER-PLAN.md`, `VIDEO-STILLS.md`, `PICTURE-QUEUE.md`, `COVERAGE.md`. Older plans still in `docs/` (`REVIEW-4.md`, `ROADMAP.md`, `GAPS*.md`, `SIDE-GAPS.md`, `NEXT-UPGRADES.md`) are superseded by `UPGRADE-PLAN.md`: background only.

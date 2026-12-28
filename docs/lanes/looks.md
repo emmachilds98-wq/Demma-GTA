@@ -1,5 +1,7 @@
 # Lane: Deepen item details: grills, clothes, customs
 
+**Start here (28 Dec 2026)**: the queue is `docs/UPGRADE-PLAN.md`; sources are in `docs/SOURCES.md`.
+
 **Owns**: `data/looks.js`, `data/shops.js` style rows (STY/MODS), Your look rows in `data/finds.js`
 
 **Branch and PR**: `claude/project-thread-dlrjnu`, PR 58

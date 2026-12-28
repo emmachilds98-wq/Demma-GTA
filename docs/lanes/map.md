@@ -1,5 +1,7 @@
 # Lane: Add missing map spots and fix pins
 
+**Start here (28 Dec 2026)**: the queue is `docs/UPGRADE-PLAN.md` (item 6 is the map); sources are in `docs/SOURCES.md`.
+
 **Owns**: `data/map.js`, `docs/pins-sources.json`, `docs/PIN-CHECKS.md`, location rows in `docs/CONFLICTS.md`, `mt/`, `pt/`, `tools/map-icons/`
 
 **Branch and PR**: `claude/project-thread-u72lq0` (PR link in the first Progress line)

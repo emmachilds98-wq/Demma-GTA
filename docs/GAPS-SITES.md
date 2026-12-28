@@ -1,6 +1,8 @@
 ---
 title: What other GTA 6 sites and apps offer that we don't (10 Dec 2026)
 ---
+> **Superseded 28 Dec 2026 by `docs/UPGRADE-PLAN.md`.** Background only.
+
 # Gaps against other sites and apps (lane 1, 10 Dec 2026)
 
 Emma: "Review and learn from other gta sites ... tell me any topics or info that isn't covered by our own app or things they offer we don't" and "Look for more sites to make sure".

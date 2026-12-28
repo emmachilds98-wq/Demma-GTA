@@ -1,0 +1,49 @@
+# Sources: what each is good for and how to reach it
+
+*One list, kept current. Written 28 Dec 2026. Permission rules live in `CLAUDE.md` "Where content may come from" and win over this file; which source wins a clash is in `docs/ACCURACY.md`. What has already been read is in `docs/SWEEP-SEEN.md`: grep it before reading anything.*
+
+**Reach** from a cloud session: **raw** = `curl` or `git clone` from GitHub works; **K** = the Keenable search and fetch tools (the proxy blocks `curl` for most hosts; 10 URLs a call; never work around a block a site itself puts up); **FC** = Firecrawl; **PC** = only in the browser on Emma's PC.
+
+**Reading with Keenable:** ask it to *quote* the section you need. Asked to summarise, it invented "fail conditions" on 28 Dec that the pages didn't state (24 lines had to be corrected).
+
+## Bulk data (start here)
+| Source | Good for | Reach | Independent? |
+|---|---|---|---|
+| Open GTA 6 Map (github fbritoferreira/gta6, `public/data/locations.json`, CC BY 4.0) | 10,000+ positions, random-event text, shops, standout cars. Game x = x*32-16384, y = 16384-y*32 | raw | Yes, the main map. Copied by many (below) |
+| gtadb.org (CC BY 4.0) | Landmarks, base map tiles | PC or FC (cloud blocked) | Yes |
+| GTA VI Field Guide (gtafieldguide.com) | Second map for exact pins; discovery pages with cited outlets | K for pages; map dots PC | Yes as a map (its spots come from GTABase) |
+| GTA 6 Wiki (gta6wiki.wiki) | Missions, mechanics, characters, collectibles | FC | Yes |
+| MapGenie | Second position only | PC | Yes |
+| GTA6Help / GTAVIMap dataset (CC BY 4.0) | Positions only (partly from game files; Emma keeps them) | raw | No: never the second map |
+| GTA6SafeCode (github mossepoch/gta6-safe-codes, CC BY 4.0) | Safe and door codes | raw | Yes for codes, not for pins |
+| Leonida Bay open data (CC BY 4.0) | Vehicle register prices | K | No: built on GTABase |
+| GTA6MapDB missions (github gta6-dataset/gta6-missions-data, CC BY 4.0) | Short mission steps as a check | raw | Partly |
+
+## Missions and walkthroughs
+| Source | Good for | Reach |
+|---|---|---|
+| Lootmapped (`/gta-6/walkthrough/<slug>`) | Common mistakes, what earns the Professional bonus, rewards, missables | K |
+| Output Lag (`/guides/gta-6-<slug>-mission/`) | Every objective in order, fixes for stalls | K |
+| gtasixguide (`/missions/<slug>`), VGC, Stealthy Gaming, Atlas, sixstash | Second reads of a mission | K |
+| PowerPyx, Game8, GTABase, finalboss.io, gtaboss.gg, gamertagmythras | Rewards, choices, missables | K or FC |
+| YouTube walkthrough transcripts | On-screen detail; credit the channel | FC |
+
+## Secrets, encounters, finds
+Eggflag (secrets with dated sources; best second source), gtascoop (encounter index naming an outlet per row), Dexerto NPC wiki, GameSpot, Beebom, gta6guides.cc. All K. **These are one source, not many** (same text as Open GTA 6 Map / GTABase): gtaforever, gtabest, GTA Town map, tildrix, jeffed, gta6crew, districtvi, gta6guideshub, wikigtavi.
+
+## Vehicles, guns, shops, looks
+- Vehicles: Rock Paper Shotgun class guides, GTA Master, HTH Gaming, MetaForge (stats, speeds, gun ballistics), Dexerto wiki (plain sale prices), GTABase (sale prices run 10% higher, the GTA+ figure), leonidapayouts.com and gtamapped.com (tables that mix the two), tracker.gg.
+- Guns: MetaForge, GamerGuides and Wikily (attachment names and prices).
+- Looks and clothes: GTA 6 Fits (who can wear it, prices; FC), Game8 accessories list, GTA Town (price and store; K), GTA Bites, viced.gg (menu shots).
+
+## Pictures
+Rockstar official media; CC BY YouTube stills (`docs/VIDEO-STILLS.md`, PC). Private site only: any site's pictures, as `docs/PRIVATE-SOURCES.md` and `docs/lanes/images.md` say (GTA BOOM guide pages work from the PC with plain curl).
+
+## Copies: never count as a second source
+progressbar.gg, vimapper.com, gtasix.fr, discoverleonida, gta6spot.ru, gta6-hidden-map, gta6maps.io and gta6mapper datasets, GTA Atlas, gtamapped against GTABase/Dexerto figures.
+
+## Possible later
+Gamersky's player-marked map (about 4,500 own points; no download or licence, so not copied), mappulse.gg (standout cars), Vice Legend.
+
+## Not allowed
+Game-file dumps (LeonidaPedia, kerosene.gg, hash/text dumps). MeowDB, Fandom, ViMap, gta.wiki (block tools: don't work around). gta6database (no copying). igrandtheftauto and State of Leonida (link only). wantlas uses State of Leonida's map: reference only.

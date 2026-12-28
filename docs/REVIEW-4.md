@@ -1,3 +1,5 @@
+> **Superseded 28 Dec 2026 by `docs/UPGRADE-PLAN.md`.** Background only.
+
 # Review 4: product review and next-upgrade plan (8 Dec 2026)
 
 *Asked for by Emma (8 Dec, 00:40 UTC): "Keep working on from the previous branches that got stopped. Confirm everything we've added and done in the last 2 days and what the plan is for the next upgrades. Review as the product manager in co-operation with me as final reviewer and then give recommended improvements and further gaps to fill."*

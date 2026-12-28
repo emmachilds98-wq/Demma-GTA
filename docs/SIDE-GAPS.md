@@ -1,3 +1,5 @@
+> **Superseded 28 Dec 2026 by `docs/UPGRADE-PLAN.md`.** Background only.
+
 # Side quests and encounters: details to fill in (11 Dec 2026)
 
 For the content lane (Sonnet). More → Side quests and encounters shows everything we have; these entries are thin. Bulk sources first (Game8 side mission pages, GTA 6 Wiki, community encounter lists), two sources where possible, facts in our own words. Missable = can't be done after a chapter: add flag `x` (SIDE row flags, mission row flags, ENC e[8]) only when a source says so.

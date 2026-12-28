@@ -1,3 +1,5 @@
+> **Superseded 28 Dec 2026 by `docs/UPGRADE-PLAN.md`.** Background only.
+
 # Next upgrades and additions (research, 24 Dec 2026)
 Ranked for Emma's own play (Chapter 2). Built items are left out. Items marked PAUSED were paused by Emma earlier and need her OK first.
 
