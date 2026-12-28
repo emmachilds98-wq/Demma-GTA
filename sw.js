@@ -12,6 +12,7 @@ const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map",
 const CORE = ["./", "index.html", "build.js", ...DATA, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
+let staleUntil = 0; /* set when the page opened from the saved copy: its data files follow it for a minute */
 let upd = false; /* true when this worker replaces an older one: open pages then reload into the new version (9 Dec 2026) */
 self.addEventListener("install", e => { upd = !!self.registration.active; e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())
@@ -25,8 +26,17 @@ self.addEventListener("fetch", e => {
   const data = /\/(data\/[\w-]+|build)\.js$/.exec(u.pathname);
   if (page || data) {
     const key = page ? "index.html" : data[1] + ".js";
-    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(key, c)); } return res; })
-      .catch(() => caches.match(key)));
+    /* 28 Dec 2026 (round four): on a weak signal the app used to wait for the network before opening (100 s in a test with a slow connection).
+       Now the page waits at most 3 s, then opens from the saved copy; its data files then come from the saved copy too, so page and data always match.
+       The fresh copy still downloads in the background, and the app's own version check offers it once it's in. */
+    const net = fetch(r).then(res => { if (res.ok) { const c = res.clone(); e.waitUntil(caches.open(CACHE).then(ca => ca.put(key, c))); } return res; });
+    const saved = () => caches.match(key);
+    if (!page && Date.now() < staleUntil) { e.respondWith(saved().then(hit => hit || net)); e.waitUntil(net.catch(() => {})); return; }
+    e.respondWith(new Promise(done => { let over = false;
+      const t = setTimeout(() => saved().then(hit => { if (hit && !over) { over = true; if (page) staleUntil = Date.now() + 60000; done(hit); } }), page ? 3000 : 8000);
+      net.then(res => { if (!over) { over = true; clearTimeout(t); if (page) staleUntil = 0; done(res); } })
+        .catch(() => saved().then(hit => { if (!over) { over = true; clearTimeout(t); done(hit || Response.error()); } })); }));
+    e.waitUntil(net.catch(() => {}));
     return;
   }
   const opt = {ignoreSearch: !/\/(mt|pt)\//.test(u.pathname)};
