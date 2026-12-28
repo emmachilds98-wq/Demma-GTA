@@ -299,6 +299,14 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); return z && z.querySelectorAll("li.pk").length === 2; }), "choices: a pick in decision 3 doesn't clear the pick in decision 1");
     await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent).querySelectorAll('li.pk .pkbtn').forEach(b => b.click())); await wait(500);
     await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); }
+  { // 28 Dec 2026 search pass 4: everyday questions get an answer, and no "Did you mean" guess that only mentions the words
+    await p.evaluate(() => { location.hash = "now"; }); await wait(300);
+    const ask = async q => { await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(700); return p.evaluate(() => ({ b: [...document.querySelectorAll("#resList .it.qbest")].map(x => x.textContent).join(" "), a: (document.querySelector("#resList .qans") || {}).textContent || "", open: document.querySelectorAll("#resList details.sgrp[open]").length, all: document.querySelector("#resList").textContent })); };
+    for (const [q, re] of [["tattoo removal", /Removing a tattoo/], ["what should i do next", /Next up/], ["how many missions are there", /story missions in the guide/], ["cheapest car", /to register/], ["paint car", /Pay 'n' Spray or mod shop/], ["bus", /Buses/], ["how to make money in chapter 3", /What pays in Chapter 3/], ["how to lose wanted level", /Lose them fast/]]) {
+      const r = await ask(q); t(re.test(r.b) && !r.a, `search: "${q}" is answered, with no wrong guess on top`, r.a.slice(0, 80) || r.b.slice(0, 80)); }
+    let r = await ask("emerus"); t(/Progen Emerus/.test(r.a) && /Register/.test(r.a), "search: a car's model name answers with the car, not a loot spot", r.a.slice(0, 80));
+    r = await ask("jammer"); t(r.open === 1 && !/Chapter 9/.test(r.all), "search: with no answer card the first group opens, and no made-up chapter shows", r.open);
+    await p.fill("#q", ""); await p.dispatchEvent("#q", "input"); await wait(200); }
   { // 14 Dec 2026 search pass: questions get a Best answer card on top with a link to its section
     await p.evaluate(() => { location.hash = "now"; }); await wait(400);
     for (const [q, want] of [["how do i lose the cops", "Lose them fast"], ["how do i save", "Save your game"], ["who is brian", "Brian Heder"], ["is there a casino", "Casinos"]]) {

@@ -340,7 +340,7 @@ kbd.pf-a{background:#2e9e3f;color:#fff;border-color:#2e9e3f}kbd.pf-b{background:
 kbd.pf-a,kbd.pf-b,kbd.pf-xx,kbd.pf-y{border-radius:999px;min-width:22px;justify-content:center;padding:0}
 .note{color:var(--muted);font-size:15px}
 .grp{font-size:14px;font-weight:700;color:var(--muted);margin:18px 0 4px}
-.sch{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 3px}.sch.later{color:#d99a00}.sscope{margin:4px 0 6px}
+.sch{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 3px}.sch.later{color:#d99a00}.btn.misnow{height:auto;min-height:44px;width:calc(100% - 16px);padding:9px 14px;line-height:1.3;margin:8px}.qml{margin:4px 0 8px;padding-left:18px;line-height:1.6}.sscope{margin:4px 0 6px}.sscope button{justify-content:center;text-align:center}#homeHd .kick .lnk{background:none;border:0;padding:8px 6px;margin:-8px 0;color:var(--sea);font:700 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}body:has(#mapFS:not([hidden])) .fab{display:none}/* 28 Dec 2026: the floating Back sat on the filter sheet's own buttons */
 .empty{padding:28px 0;text-align:center;color:var(--muted)}
 .prgbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin:6px 0 2px}
 .prgbar i{display:block;height:100%;background:var(--sea)}
@@ -454,11 +454,11 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .tl{position:relative;padding-left:46px}
 .tl::before{content:"";position:absolute;left:17px;top:4px;bottom:4px;width:2px;background:var(--line)}
 .tl .ms,.tl .endb{position:relative;overflow:visible}
-.tl .no{position:absolute;left:-46px;top:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;margin:0;box-sizing:border-box}
-.tl .ms.next .no{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 18%,transparent)}
-.tl .ms.done .no{background:var(--sea);border-color:var(--sea);color:#fff}
+.tl .nm>.no{position:absolute;left:-46px;top:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);color:var(--muted);font-weight:700;font-size:14px;margin:0;box-sizing:border-box}
+.tl .ms.next .nm>.no{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 18%,transparent)}
+.tl .ms.done .nm>.no{background:var(--sea);border-color:var(--sea);color:#fff}
 .no.sd{display:none}
-.tl .no.sd{display:grid;border-style:dashed;border-color:var(--sea)}
+.tl .nm>.no.sd{display:grid;border-style:dashed;border-color:var(--sea)}
 .tl .endb::before{content:"!";position:absolute;left:-46px;top:10px;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800}
 .tl .endb h4::before{display:none}
 .it.ms{padding-top:2px;padding-bottom:2px}
@@ -528,7 +528,7 @@ h1{font-size:27px}h2{font-size:21px;margin:18px 0 6px}h3{font-size:18px;margin:1
 .endblk{margin:10px 0 4px}.more2{margin:14px 0 8px}.m2h{margin:0 0 6px}.m2s{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.m2s button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}.m2s button.on{background:var(--coral);border-color:var(--coral);color:#fff}.m2s button small{opacity:.8;font-weight:700;font-size:12px}.easyn{margin:8px 0 0}
 .more2 .m2p{display:none}.more2[data-t="open"] .m2p[data-p="open"],.more2[data-t="near"] .m2p[data-p="near"],.more2[data-t="sec"] .m2p[data-p="sec"],.more2[data-t="ue"] .m2p[data-p="ue"]{display:block}
 .nlk{display:inline;border:0;padding:0 2px;margin:0;background:color-mix(in srgb,var(--sea) 14%,transparent);border-radius:5px;color:var(--sea);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}.nlk::after{content:" ›";text-decoration:none}
-.ivg{margin:0 0 10px}.ivgh{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:15px}.ivgh .ct{color:var(--muted);font-weight:700}.ivgh .ixi{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center}.ivgh .ixi svg{width:15px;height:15px;fill:currentColor}.ivm{min-height:34px;font-weight:800}
+.ivg{margin:0 0 10px}.ivgh{display:flex;align-items:center;gap:8px;margin:12px 0 4px;padding:0 12px;font-size:15px}.ivgh .ct{color:var(--muted);font-weight:700}.ivgh .ixi{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center}.ivgh .ixi svg{width:15px;height:15px;fill:currentColor}.ivm{min-height:34px;font-weight:800}
 #colTabs .cfsec{border-style:dashed}.totop{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:900;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 10px #0006;cursor:pointer}.totop[hidden]{display:none}.totop svg{width:20px;height:20px}.mqg{flex-wrap:wrap;gap:8px}.mlnks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;border-top:1px solid var(--line)}.mlnk{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 15px Archivo,sans-serif;text-align:left;cursor:pointer}.mlnk span{color:var(--muted)}.mtip{margin-top:14px}.crumb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;font-size:14px;color:var(--muted)}.crumb .lnk{font:800 14px Archivo,sans-serif;min-height:32px;background:none;border:0;padding:0;color:var(--sea);cursor:pointer}
 
 .it .bdy ol.stl{margin:6px 0;padding-left:22px}.it .bdy ol.stl li{margin:3px 0}.wvr .wvmod{display:block;margin-top:2px;opacity:.85}.walk h4{margin:12px 0 4px;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.walk h4 .bds{display:inline-flex;gap:6px;margin:0}.walk ol{margin:4px 0 6px;padding-left:22px}.walk li{margin:4px 0}
@@ -2139,7 +2139,7 @@ img.imgx{visibility:hidden}</style>
   </section>
 
   <footer>
-    <p>Unofficial fan guide, checked 2 Dec 2026. Payouts and codes are player-reported. Ticks stay on this device.</p>
+    <p>Unofficial fan guide, checked 28 Dec 2026. Payouts and codes are player-reported. Ticks stay on this device.</p>
     <details><summary>Sources</summary><ul>
       <li><a href="https://howtovideogame.com/gta-6-get-grillz">HowToVideoGame, theclick.gg, gta6.house, gta6-japan, GameRant: grill sets, looks and which parlours sell them</a>; <a href="https://game8.co/games/GTA-6/archives/638678">Game8</a>, <a href="https://gtafits.com/items/jewelry">GTA 6 Fits</a> and <a href="https://gtatown.com/style">GTA Town</a>: jewellery and watches; <a href="https://consolyte.gg/articles/gta-6-car-customization-every-mod-option">consolyte.gg</a>, gtaboss.gg, gtaviceguides.com, rankedboost.com: the mod shop menu (facts only, in our own words)</li>
       <li><a href="https://howtovideogame.com/gta-6-piercings">HowToVideoGame, GTA Playbook, GameRant, Viced, getvicekeys, iplaygta6, Game8, Dexerto: grills, piercings and jewellery (facts only)</a></li>
@@ -4624,7 +4624,7 @@ const sync = () => {
   });
   const mains = ALL.filter(m => m.t === "m");
   $("#pc").textContent = mains.filter(m => st.done[m.id]).length + "/" + mains.length;
-  [1,2,3,4,5].forEach(k => { const l = ALL.filter(m => m.ch === k && m.t === "m"); const d = l.filter(m => st.done[m.id]).length; $("#pb" + k).style.width = (d / l.length * 100) + "%"; $("#pt" + k).textContent = d + " of " + l.length + " story missions done" + (ENDS[k] && d < l.length ? " · ends at " + ENDS[k].m : ""); });
+  [1,2,3,4,5].forEach(k => { const l = ALL.filter(m => m.ch === k && m.t === "m"); const d = l.filter(m => st.done[m.id]).length; $("#pb" + k).style.width = (d / l.length * 100) + "%"; $("#pt" + k).textContent = d + " of " + l.length + " story missions done" + (xo => xo ? `, ${xo} optional` : "")(ALL.filter(m => m.ch === k && m.t !== "m").length) + (ENDS[k] && d < l.length ? " · ends at " + ENDS[k].m : ""); });
   $$(".stn").forEach(b => { const n = +b.dataset.go.slice(2); b.classList.toggle("done", n < st.ch); b.classList.toggle("here", n === st.ch); });
   $("#expBtn").textContent = expAll ? "Collapse all" : "Expand all";
   $("#chPanels").classList.toggle("hidedone", true); dnFold();
@@ -4917,7 +4917,7 @@ const route = (h, push) => {
 const fromHash = () => route(navHash().slice(1), false);
 /* UX-TEST P1 item 2: the main search also finds places (shops, salons, map places), guns, cars and Your look.
    Shops and places are never gated (they aren't story); special guns keep to your chapter through wvOk. */
-const QALIAS = [[/^aliens$/, "alien"], [/^(sell(ing)?|sold) (my |a )?(cars?|vehicles?)$|^(where|who) (to |can i |do i )?(sell|buys?) (my )?(cars?|vehicles?)$/, "sell car"], [/^silencers?$/, "suppressor"], [/^(snooker|billiards?)$/, "pool table"], [/^(slots?|slot machines?|poker|blackjack|roulette|gambl(e|ing))$/, "casino"], [/^(dlc|pre-?order bonus(es)?)$/, "ultimate edition"],
+const QALIAS = [[/^aliens$/, "alien"], [/^ultimate( edition)? (cars?|vehicles?|guns?|weapons?|clothes|outfits?)$/, "ultimate edition"], [/^(sell(ing)?|sold) (my |a )?(cars?|vehicles?)$|^(where|who) (to |can i |do i )?(sell|buys?) (my )?(cars?|vehicles?)$/, "sell car"], [/^silencers?$/, "suppressor"], [/^(snooker|billiards?)$/, "pool table"], [/^(slots?|slot machines?|poker|blackjack|roulette|gambl(e|ing))$/, "casino"], [/^(dlc|pre-?order bonus(es)?)$/, "ultimate edition"],
   [/^(girl ?friend|boy ?friend|romance|dating)$/, "relationship"], [/^(jail|arrested|getting arrested|wasted)$/, "arrest"], [/^(wildlife|animal)$/, "animals"], [/^(hacking|hacker)$/, "jammer"], [/^(debit card|bank card|bank account|savings)$/, "buckme"],
   [/^(skills?|stats?|lung capacity|driving skill|shooting skill|flying skill|strength stat)$/, "three stats"], [/^throwables?$/, "grenade"], [/^(car (customi[sz]e|customi[sz]ation|mods?|tuning)|customi[sz]e (my )?car)$/, "mod shop"],
   [/^rpg$/, "rocket launcher"], [/^police chase$/, "wanted"], [/^save outfits?$/, "changing clothes"],
@@ -4929,6 +4929,20 @@ const QALIAS = [[/^aliens$/, "alien"], [/^(sell(ing)?|sold) (my |a )?(cars?|vehi
 /* 14 Dec 2026 search pass (Emma: "what about the search"): everyday questions get a Best answer on top: the exact guide card that answers them, with a button to its section.
    Each row: [pattern on the whole question, [[tip group, tip title], …]]. Titles must match TIPS exactly (check_accuracy doesn't know these; the regress test does). */
 const QBEST = [
+  /* 28 Dec 2026 search pass 4: 62 everyday searches tried at Chapter 3; these had no answer or a wrong one. An optional third entry is a test on her chapter. */
+  [/\btattoos? remov|\bremov\w* (a |my )?tattoos?\b/, [["Clothes and tattoos", "Removing a tattoo"]]],
+  [/\bfree cars?\b/, [["Vice City: Chapter 3 hub", "Free car in your flat"]], c => c >= 3],
+  [/\bfree (guns?|weapons?)\b/, [["Guns and gun shops", "Free modded guns: the Bluegrass warehouse"]]],
+  [/^(suppressors?|silencers?)$/, [["What attachments cost", "Which suppressor"], ["First hours and efficiency", "Buy a suppressor early"]]],
+  [/\b(paint|respray|recolou?r|colou?r)\b.*\b(cars?|vehicles?)\b/, [["Cars", "Pay 'n' Spray or mod shop?"], ["Cars", "Mod shop basics"]]],
+  [/^(gyms?|work ?outs?|training|exercise|lift weights)$/, [["Training your stats", "How a gym session counts"], ["Training your stats", "Gym cost"]]],
+  [/^(my )?phone$/, [["Phone, map and saving", "Phone and map"], ["Phone, map and saving", "Quick Navigation"]]],
+  [/^(dogs?|cats?|pets?)$/, [["Little extras", "Feed a dog or cat"]]],
+  [/^(buses|bus|bus (stops?|routes?|times?|timetable))$/, [["Getting around", "Buses"], ["Getting around", "Timetables and routes"]]],
+  [/^(diving|scuba( diving)?|swim(ming)?)$/, [["On foot", "Dive under and come up"], ["On foot", "Swim"]]],
+  [/\b(photo mode|selfies?|take (a )?(photo|picture)s?)\b/, [["Looking and camera", "Photo Studio (photo mode)"], ["Looking and camera", "Selfie poses"]]],
+  [/^(where('?s| is| are) )?(lucia|jason)$/, [["Jason, Lucia or both", "When can I switch?"], ["Jason, Lucia or both", "Greyed out?"]]],
+  [/\b(buy|own)\b.*\b(cars?|vehicles?)\b|\b(cars?|vehicles?) to buy\b/, [["Cars", "Keep a stolen car"], ["Cars", "How to unlock the best cars"]]],
   /* 14 Dec 2026: the data lane's picks (Tips, Cars) answer "best car", "best van" and storage questions */
   [/\b(best|biggest|most)\b.*\b(storage|trunk|boot|slots?)\b|\bcars? with (the )?(most |a big |big |more )?(storage|trunk|boot|space)\b/, [["Cars", "Best car with storage (best car with a big trunk)"], ["Cars", "Best 10-slot van (most storage)"]]],
   [/^(the )?best vans?$|\bvan with (the )?most\b/, [["Cars", "Best 10-slot van (most storage)"]]],
@@ -4942,7 +4956,7 @@ const QBEST = [
   [/\b(buy|get|own)\b.*\bgarages?\b|^garages?$/, [["Homes and garages", "Buying garages"], ["Homes and garages", "How many cars can I keep?"]]],
   [/\b(buy|own|get)\b.*\b(house|home|property|apartment|business)\b|^(property|real estate)$/, [["Homes and garages", "Can I buy a house or business?"]]],
   [/\b(change|swap|save) (clothes|outfits?)\b|^wardrobe$/, [["Clothes and tattoos", "Where to change"], ["Clothes and tattoos", "Saved outfits"]]],
-  [/\bsell\b.*\b(cars?|vehicles?)\b/, [["Port Gellhorn: your Chapter 2 hub", "Moses car boosting rules"], ["Cars", "Keep a stolen car"]]],
+  [/\bsell\b.*\b(cars?|vehicles?)\b|\b(cars?|vehicles?)\b.*\bsell\b/, [["Port Gellhorn: your Chapter 2 hub", "Moses car boosting rules"], ["Cars", "Keep a stolen car"]]],
   [/\bsell\b.*\b(loot|jewel+e?ry|watch(es)?|stolen goods|goods|valuables)\b|\bfence\b/, [["Selling stolen goods (fences)", "How it works"], ["Selling stolen goods (fences)", "Who to sell to, Chapter 3 on"]]],
   [/\brob\b.*\bbanks?\b|^bank (jobs?|heists?|robbery)$/, [["Bank jobs (22 banks)", "How banks work"], ["Bank jobs (22 banks)", "Small banks (Chapter 3)"]]],
   [/\bregister\b.*\b(cars?|vehicles?)\b/, [["Cars", "Where to register"], ["Cars", "Keep a stolen car"]]],
@@ -4982,8 +4996,16 @@ const QBEST = [
   [/^(business(es)?|night ?clubs?|launder(ing)?( money)?|money launder\w*|laundry money|empire)$/, [["Homes and garages", "Can I buy a house or business?"]]],
   [/\bbullet ?proof\b.*\b(tyres?|tires?|glass|windows?|cars?)\b|\barmou?red cars?\b/, [["Cars", "Mod shop prices and unlocks"], ["Myths checked", "Myth: the gang cars are fully bulletproof"]]],
   [/\b(radio|podcasts?)\b/, [["Driving", "Radio and podcasts"], ["Little extras", "Radio on foot"]]],
-  [/\b(get rich|make money|earn money|money fast|fast money|more money|need money)\b/, [["Port Gellhorn: your Chapter 2 hub", "Money routing, Chapter 2"], ["First hours and efficiency", "Don't grind early cash"]]]
+  [/\b(get rich|make money|earn money|money fast|fast money|more money|need money)\b/, [["Port Gellhorn: your Chapter 2 hub", "Money routing, Chapter 2"], ["First hours and efficiency", "Don't grind early cash"]], c => c <= 2]
 ];
+/* 28 Dec 2026: answers worked out from the lists themselves: what pays in her chapter, how many missions, what's next */
+const qCalc = q => { const ch = st.ch || 1, row = (h, b, acts) => `<div class="it qbest open"><div class="row1"><b>${h}</b></div>${b}<div class="acts">${acts}</div></div>`;
+  if (/\b(get rich|(make|earn|need|more|free|fast|quick|easy) (money|cash)|money (fast|making|in chapter \d)|best way to (make|get) money)\b/.test(q)) { const asked = (/chapter (\d)/.exec(q) || [])[1], c = asked && +asked >= 1 && +asked <= 5 ? +asked : ch, L = EARN.filter(e => e[0] === c), R = (L.length ? L : EARN.filter(e => e[0] <= c).slice(-5)).slice(0, 6);
+    return row(`What pays in Chapter ${c}`, `<ul class="qml">${R.map(e => `<li><b>${e[2]}</b>: ${e[3]}</li>`).join("")}</ul>`, `<button class="ab sm" type="button" data-go2="money">Money page: how to do each one</button>`); }
+  if (/\bhow many (story )?missions\b|\bhow long is chapter \d\b|\bhow many missions (are )?(there )?in chapter \d\b/.test(q)) { const a = (/chapter (\d)/.exec(q) || [])[1], cs = a && +a >= 1 && +a <= 5 ? [+a] : [1, 2, 3, 4, 5];
+    return row(cs.length > 1 ? `${ALL.filter(m => m.t === "m").length} story missions in the guide` : `Chapter ${cs[0]}`, `<ul class="qml">${cs.map(c => { const l = ALL.filter(m => m.ch === c), s = l.filter(m => m.t === "m"), d = s.filter(m => st.done[m.id]).length; return `<li><b>Chapter ${c}</b>: ${s.length} story missions${l.length > s.length ? ` and ${l.length - s.length} optional` : ""}${d ? `, ${d} done` : ""}</li>`; }).join("")}</ul>`, `<button class="ab sm" type="button" data-go2="missions">Open Missions</button>`); }
+  if (/^(what (should|do|can|shall) i do|where (do|should|can) i go|what'?s|what is) (next|now)$|^next mission$/.test(q)) { const n = nextMain(), m = n && qMission(n.id); if (m) return `<div class="it qbest open"><div class="row1"><b>Next up: ${sqEsc(m.title)}</b></div>${m.body}<div class="jls">${m.links}</div></div>`; }
+  return ""; };
 /* 14 Dec 2026 search pass 3: "fastest bike", "best sniper", "most storage", "muscle cars" get a ranked Best answer from Car and Gun stats, with the full ranking one tap away.
    A named car ("how much storage does the Emerus have") gets that car's own numbers. Storage slots come from VINFO[id][7] when the data lane has them. */
 const QVC = [[/\b(motor ?bikes?|motorcycles?|dirt ?bikes?|bikes?|scooters?|bmx)\b/, "bike"], [/\b(boats?|jet ?skis?|yachts?)\b/, "boat"], [/\b(planes?|helicopters?|helis?|jets?|aircraft)\b/, "air"], [/\bmuscle\b/, "muscle"], [/\bsports? ?cars?\b/, "sports"], [/\b(super ?cars?|hyper ?cars?)\b/, "super"], [/\bsuvs?\b/, "suv"], [/\b(off-? ?road(ers?)?|4x4s?)\b/, "offroad"], [/\b(pickups?|trucks?)\b/, "pickup"], [/\bvans?\b/, "van"], [/\b(sedans?|saloons?)\b/, "sedan"], [/\bcoupes?\b/, "coupe"], [/\bclassic cars?\b/, "classic"]];
@@ -4997,6 +5019,10 @@ const qRank = q => { if (/\b(storage|boot|trunk)\b/.test(q) && /\b(have|has|hold
   if (named.length === 1 && (sto || /\b(how fast|speed|stats?|how good)\b/.test(q))) { const v = named[0], n = vSto(v);
     return `<div class="it qbest open"><div class="row1"><b>${v[1]}</b></div><div class="bds"><span class="bd">${(VCLS.find(c => c[0] === v[2]) || [0, v[3]])[1]}</span>${v[4] ? `<span class="bd g">Speed ${v[4].toFixed(1)}</span>` : ""}${vMph(v[0]) ? `<span class="bd g">${vMph(v[0])} mph</span>` : ""}<span class="bd${stoTxt(n) && n !== 0 ? " g" : ""}">${stoTxt(n) || "Storage: no published figure yet"}</span></div><div class="acts"><button class="ab sm" type="button" data-ipg="${v[0]}">Full page</button></div></div>`; }
   const vc = QVC.find(x => x[0].test(q)), wc = QWC.find(x => x[0].test(q)), isV = vc || /\b(cars?|vehicles?|rides?)\b/.test(q), isW = !isV && (wc || /\b(guns?|weapons?)\b/.test(q));
+  /* 28 Dec 2026: "cheapest car" ranks by what it costs to register (cars you steal become yours that way) */
+  if (isV && /\b(cheap|cheapest|budget|least expensive)\b/.test(q)) { const cls = vc ? vc[1] : "", rg = v => (typeof VINFO !== "undefined" && VINFO[v[0]] || [])[0], fast = /\b(fast|quick)\b/.test(q), cl = cls ? QVL[cls] || cls : "cars"; let L = VDB.filter(v => (cls ? v[2] === cls : v[4]) && typeof rg(v) === "number" && rg(v) > 0);
+    if (fast) { const top = L.filter(v => v[4]).map(v => v[4]).sort((a, b) => b - a); const min = top[Math.floor(top.length / 4)] || 0; L = L.filter(v => v[4] >= min); }
+    const R = L.sort((a, b) => rg(a) - rg(b)).slice(0, 5); if (R.length) return `<div class="it qbest open">${qaRow((fast ? "Cheapest fast " : "Cheapest ") + cl + " to register", R, x => "$" + rg(x).toLocaleString("en-GB") + (fast ? ", speed " + x[4].toFixed(1) : ""), "class")}</div>`; }
   const bare = vc && new RegExp("^(the )?(" + vc[0].source.replace(/\\b/g, "") + ")( cars?)?$").test(q);
   if (!(sup || bare || (sto && isV))) return "";
   if (isV) { const cls = vc ? vc[1] : "", L0 = VDB.filter(v => !cls || v[2] === cls), cl = cls ? QVL[cls] || cls : "cars";
@@ -5108,7 +5134,7 @@ const PAGEIX = [
   ["side/boost", "Permanent boosts", "Secrets and jobs that raise max health, stamina or Focus", /^(perm(anent)? boosts?|boosts?|stat (boosts?|upgrades?)|max (health|stamina|focus)|(boost|increase|raise|upgrade|more|improve|level up) (my )?(health|stamina|focus|stats?)|(health|stamina|focus) (boosts?|upgrades?))$/],
   ["secrets", "Secrets by area", "The same secrets, picked by area", /^secrets? by area$/],
   ["looks", "Your look", "Hair, makeup, tattoos, clothes and more", /^(your look|looks|appearance|customi[sz](e|ation)( (jason|lucia))?|character customi[sz]ation)$/],
-["looks", "Outfit ideas", "Whole outfits by look type, with where each piece is sold", /^(outfits?( ideas?)?|outfit ideas by look( type)?|what (to|should i) wear|looks? ideas?|style ideas?|full outfits?|outfit sets?)$/, "of"],
+["looks", "Outfit ideas", "Whole outfits by look type, with where each piece is sold", /^((best )?outfits?( ideas?)?( for (jason|lucia))?|outfit ideas by look( type)?|what (to|should i) wear|looks? ideas?|style ideas?|full outfits?|outfit sets?)$/, "of"],
   ["money", "Money", "Savings goals and big payouts", /^(money|cash|earn(ing)?( money| cash)?|savings?|payouts?|get rich|money (making|methods?)|rich|(get|make|earn|quick|easy|fast|more) (money|cash)( fast| quick(ly)?)?|money (fast|quick(ly)?)|best way to (make|get) money|broke)$/],
   ["play", "Activities", "Hobbies, stats and pay-outs", /^(activities|hobbies|skills|pastimes|stats)$/],
   ["crime", "Robbery and police", "What to rob and losing the police", /^(robbery|robberies|rob|police|wanted( level)?|heat|lose (the )?(cops|police))$/],
@@ -5145,7 +5171,8 @@ const sqVocab = () => { if (SQV) return SQV; const m = new Map(), add = t => Str
   "tattoo tattoos jewellery jewelry piercing piercings restaurant hospital garage ammu-nation ammunation weapon weapons parachute helicopter motorbike clothes haircut barber trophy trophies missable missables collectible collectibles encounter encounters secret secrets money police wanted health armour casino fishing hunting relationship property safehouse insurance".split(" ").forEach(w => m.set(w, (m.get(w) || 0) + 50));
   return SQV = m; };
 const sqDist = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99) : j; } return d[a.length][b.length]; };
-const sqFix = q => { const V = sqVocab(); let ch = 0; const out = q.split(/\s+/).map(w => { if (w.length < 4 || V.has(w) || V.has(w.replace(/s$/, ""))) return w; const lim = w.length <= 5 ? 1 : 2; let best = null, bd = 9, bn = 0;
+const SQFILL = new Set("what where when which who why how should would could can do does did is are was were will there here have has had get got getting going want need know many much long some any every all the and for with from about into this that these those you your my me it its they them their be been being not just really please tell show gta vi game after before then than".split(" "));
+const sqFix = q => { const V = sqVocab(); let ch = 0; const out = q.split(/\s+/).map(w => { if (w.length < 4 || SQFILL.has(w) || V.has(w) || V.has(w.replace(/s$/, ""))) return w; const lim = w.length <= 5 ? 1 : 2; let best = null, bd = 9, bn = 0;
     for (const [v, n] of V) { if (Math.abs(v.length - w.length) > lim) continue; const dd = sqDist(w, v); if (dd < bd || (dd === bd && n > bn)) { best = v; bd = dd; bn = n; } }
     if (best && bd <= lim) { ch = 1; return best; } return w; }).join(" "); return ch ? out : ""; };
 /* 13 Dec 2026 (Emma: "build a way the search can interpret what people want ... speak back to them in results with likely answers"): a Quick answer card on top of
@@ -5185,7 +5212,7 @@ const qGeneric = (x, el, grp) => { if (!el) return null; const c = el.cloneNode(
   const nmEl = el.querySelector(".nm,.row1 b,b"), name = (x.n ? String(x.n).replace(/<[^>]*>/g, "") : nmEl ? nmEl.textContent : "").trim();
   const ps = [...c.querySelectorAll("p")].map(p => p.textContent.trim()).filter(t => t.length > 20); let t = ps[0] || c.textContent.replace(/\s+/g, " ").trim().slice(name.length);
   if (!t || t.length < 15) return null; if (t.length > 320) t = t.slice(0, 300).replace(/\s+\S*$/, "") + "…";
-  const kind = grp.replace(/\s*\(.*\)$/, "").replace(/s$/, "").toLowerCase();
+  const kind = grp.replace(/\s*\(.*\)$/, "").replace(/ies$/, "y").replace(/s$/, "").toLowerCase();
   /* 27 Dec 2026 journey check: a car answer keeps its "Can I keep it?" chips (tracker, key, register), so the answer is in the first card */
   const kq = el.querySelector(".vkq"), kqH = kq ? `<div class="bds vkq">${kq.innerHTML}</div>` : "";
   return {title: name, ch: x.ch || 0, body: `<p><b>${sqEsc(name)}</b>${kind && !/^(collect|money|don't|controls|how it work|code|cheat)$/.test(kind) ? ` <small>(${sqEsc(kind)})</small>` : ""}: ${sqEsc(t)}</p>${kqH}`, links: x.id && /^(m\d|sq|e\d|r\d|a\d|[a-z]+\d)/.test(x.id) ? `<button class="jl t" data-jump="${x.id}">Open the full card</button>` : ""}; };
@@ -5207,7 +5234,8 @@ const search = (q, warm, fixed) => {
   /* intent words (HANDOFF §4 lane 1 item 4): "where do I buy a grill", "where is Pearl House", "how do I get the Shark Knife" search for the thing itself */
   const q0 = q, qi = q.replace(/^((i'?m |im )?stuck (on|at|in)|help (with|on)|what (to do|do i do|happens) (after|in|on)|how (do i|to) (beat|finish|pass|do|start)|walkthrough (for|of)|where (do|can) (i|you) (buy|get|find|go for)|where (to|can i) (buy|get|find)|where('?s| is| are)|how (do i|to|can i) (get|find|unlock|buy|make|earn)|i need( to find)?|find( me)?|buy)\s+((an?|the|some|my)\s+)?/, "").replace(/\?+$/, "").replace(/^(how (do|can|should|would) (i|you|we)|how to|who('?s| is| are)|what('?s| is| are| does)|is there( an?| any)?|are there( any)?|can (i|you)|best way to)\s+((an?|the|some|my)\s+)?/, "").trim(); if (qi.length >= 2 && qi !== q) q = qi;
   /* 15 Dec 2026 (Emma: "increase the search intelligence ... to interpret more and answer better"): "what chapter is X", "when do I get X", "how much is X", "is X missable", "X location" search for X */
-  { const q3 = q.replace(/^(what|which) chapter (is|are|does|do i get|can i get|unlocks?|has|opens?)\s+|^when (do|can|does|will) (i|you)( get| unlock| find| buy| meet| start| do)?\s+|^when (is|does)\s+|^how much (is|are|does|do|for)( an?| the)?\s+|^(is|are)\s+(?=.+\s+missable$)|^(where|how) (can|do|should) i (sell|store|keep|use|spend|start|meet)\s+|^(tell me about|info on|information on|details on|show me)\s+/, "").replace(/\s+(cost|costs|price|prices|location|locations|located|missable|worth it|unlocks?|unlocked|opens?|starts?|in gta ?(6|vi)|gta ?(6|vi)|cost to register)$/, "").replace(/^((an?|the|some|my)\s+)/, "").trim(); if (q3.length >= 2 && q3 !== q) q = q3; }
+  if (/^(what|how) (does|do)\b/.test(q0)) q = q.replace(/\s+(do|work|mean)\??$/, "");
+  { const q3 = q.replace(/^keep (?=(the|my|an?) )/, "").replace(/^(what|which) chapter (is|are|does|do i get|can i get|unlocks?|has|opens?)\s+|^when (do|can|does|will) (i|you)( get| unlock| find| buy| meet| start| do)?\s+|^when (is|does)\s+|^how much (is|are|does|do|for)( an?| the)?\s+|^(is|are)\s+(?=.+\s+missable$)|^(where|how) (can|do|should) i (sell|store|keep|use|spend|start|meet)\s+|^(tell me about|info on|information on|details on|show me)\s+/, "").replace(/\s+(cost|costs|price|prices|location|locations|located|missable|worth it|unlocks?|unlocked|opens?|starts?|in gta ?(6|vi)|gta ?(6|vi)|cost to register)$/, "").replace(/^((an?|the|some|my)\s+)/, "").trim(); if (q3.length >= 2 && q3 !== q) q = q3; }
   /* 14 Dec 2026 search pass: any "how do I / who is / what is / can I" question searches for the rest */
   /* 13 Dec 2026 product review: everyday words the guide words differently ("silencer" is "suppressor" in game); only whole searches that found nothing before */
   const qa = QALIAS.find(x => x[0].test(q)); if (qa) q = qa[1];
@@ -5226,7 +5254,7 @@ const search = (q, warm, fixed) => {
     ["Cars", VDB.map(v => E(vCard(v), 0, v[0], v[1]))],
     ["Guns", WDB.filter(w => w[0] !== "w46" || st.ch >= 2).map(w => E(wCard(w), 0, w[0], w[1]))],
     ...[...KINDS.map(x => x[0]), ""].map(kk => [kk ? (KLAB[kk] === "Hobbies and pastimes" ? "Activities" : KLAB[kk]) : "Activities", ACT.filter(a => (KLAB[a[9]] ? a[9] : "") === kk).map(a => E(actCard(a), a[4], a[0], a[2]))]).filter(g => g[1].length),
-    ["People and wiki", WIKI.map(w => E(sqCard(sqEsc(w[1]), `<span class="bd c">${(WKG.find(g => g[0] === w[2]) || [0, "Wiki"])[1]}</span>`, "", `<button class="jl t" data-gview="wk:${w[0]}" data-gi="0">Pictures</button>`), w[3] || 0, w[0], w[1]))],
+    ["People and wiki", WIKI.map(w => E(sqCard(sqEsc(w[1]), `<span class="bd c">${(WKG.find(g => g[0] === w[2]) || [0, "Wiki"])[1]}</span>`, "", `<button class="jl t" data-gview="wk:${w[0]}" data-gi="0">Pictures</button>`), w[3] <= 5 ? w[3] || 0 : 0, w[0], w[1]))],
     ["Money", EARN.map(e => E(`<div class="it mn"><div class="row1"><b>${e[2]}</b><span class="pay">${e[3]}</span></div><div class="bds"><span class="bd c">${e[1]}</span></div><p>${e[4]}</p></div>`, 0, "", e[2]))],
     ["Don't", AV.map(a => E(`<div class="it av"><div class="bds" style="margin:0 0 4px"><span class="bd c">${a.ch ? "Ch " + a.ch : "Any ch"}</span></div><div class="dn">Don't: ${a.d}</div><div class="cost">${a.c}</div><div class="do">${a.i}</div></div>`, a.ch, "", a.d))],
     ["Controls", TIPS.filter(g => tPageOf(g[0]) === "tips").flatMap(g => g[1].filter(tipOk).map(t => Object.assign(E(tipCard(t, 1), 0, "", ""), {t})))], /* 9 Dec 2026: search follows the Controls / How it works split */
@@ -5248,7 +5276,7 @@ const search = (q, warm, fixed) => {
   /* rank: exact name, name starts with, name contains, alias / clue word, every word somewhere, text contains */
   const words = q.split(/\s+/).filter(Boolean), box = document.createElement("div"), wre = new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), wordAt = n => wre.test(n);
   const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
-    if (n && n === q) return 0; if (n && n.startsWith(q)) return 1; if (n && wordAt(n)) return 1.5; if (n && n.includes(q) && q.length > 3) return 3.5; /* 13 Dec 2026 review: "hack" inside "Shack" ranks below real hits */
+    if (n && (n === q || n === "the " + q || (/^d\d/.test(x.id || "") && n.split(" ").slice(1).join(" ") === q))) return 0; if (n && n.startsWith(q)) return 1; if (n && wordAt(n)) return 1.5; if (n && n.includes(q) && q.length > 3) return 3.5; /* 13 Dec 2026 review: "hack" inside "Shack" ranks below real hits */
     if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
     if (txt.includes(q)) return wordAt(txt) ? 4 : q.length > 3 ? 5.5 : -1; /* inside a word: last, and not at all for 2–3 letters ("bat" in "bathrobe") */ if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
@@ -5257,15 +5285,17 @@ const search = (q, warm, fixed) => {
   const mk = ([, , x, ci]) => { box.innerHTML = x.h; const el = box.children[ci]; el.classList.add("open"); el.classList.remove("next"); relAdd(el, x.id);
       if (x.ch) { const tag = document.createElement("div"); tag.className = "sch" + (x.ch > cap ? " later" : ""); tag.textContent = "Chapter " + x.ch + (x.ch > cap ? " · later than your save" : ""); el.prepend(tag); }
       return el.outerHTML; };
-  const qb = []; QBEST.forEach(([re, L]) => { if (re.test(q0) || re.test(q)) L.forEach(([gn, tn]) => { const g = TIPS.find(x => x[0] === gn), tt = g && g[1].find(x => x[0] === tn); if (tt && !qb.some(y => y[1] === tt)) qb.push([gn, tt]); }); });
+  const qb = []; QBEST.forEach(([re, L, okC]) => { if ((!okC || okC(cap)) && (re.test(q0) || re.test(q))) L.forEach(([gn, tn]) => { const g = TIPS.find(x => x[0] === gn), tt = g && g[1].find(x => x[0] === tn); if (tt && !qb.some(y => y[1] === tt)) qb.push([gn, tt]); }); });
+  const qCq = q0.replace(/\?+$/, "").trim(), qCa = (() => { try { return qCalc(qCq); } catch (er) { return ""; } })(), qAsk = qb.length > 0 || !!qCa; /* a question the guide answers outright: no "Did you mean" guess on top of it */
+  const qTop = new Set(); /* names that match about as well as the best one: more than three means it isn't one clear answer */
   let qBest = null;
   pool.forEach(([name, list], gi) => {
     const hits = [];
     list.forEach((x, k) => { let T = SQTX.get(x.h); if (!T) { box.innerHTML = x.h; T = [...box.children].map(scText); if (SQTX.size > 30000) SQTX.clear(); SQTX.set(x.h, T); }
-      T.forEach((txt, ci) => { const s = score(x, txt); if (s < 0 || !okS(x.ch, x.id) || (x.t && qb.some(y => y[1] === x.t))) return; /* a Best answer card isn't repeated below */ hits.push([s, k, x, ci]); }); });
+      T.forEach((txt, ci) => { const s = score(x, txt); if (s < 0 || !okS(x.ch, x.id) || (x.t && qb.some(y => y[1] === x.t))) return; /* a Best answer card isn't repeated below */ hits.push([s, k, x, ci]); if (s > 0 && s <= 1.5) qTop.add(x.n); }); });
     if (hits.length) { const phC = new Map(), phH = x => { if (!phC.has(x.id)) phC.set(x.id, hasPh(x.id) ? 0 : 1); return phC.get(x.id); }; hits.sort((a, b) => a[0] - b[0] || phH(a[2]) - phH(b[2]) || a[1] - b[1]) /* same score: the one with a picture first */; if (!qBest || hits[0][0] < qBest[0]) qBest = [hits[0][0], hits[0][2], hits[0][3], name]; const key = "sq" + gi + ":" + q, all = hits.length <= 7 || NOWX.has(key), top = all ? hits : hits.slice(0, 5);
       if (!all) SQLAZY.set(key, () => hits.slice(5).map(mk).join(""));
-      out.push([hits[0][0], gi, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + top.map(mk).join("") + (all ? "" : `<div class="capm" hidden></div><button class="capb" type="button" data-capk="${key}">Show all ${hits.length}</button>`)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
+      out.push([hits[0][0], hits[0][2].id && /^a\d/.test(hits[0][2].id) ? 4.5 : gi /* things to do come before guns and cars of the same name ("golf") */, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + top.map(mk).join("") + (all ? "" : `<div class="capm" hidden></div><button class="capb" type="button" data-capk="${key}">Show all ${hits.length}</button>`)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
   });
   if (warm) return;
   out.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const placeQ = SQSYN.some(x => x[0].test(q)) || /^(atms?|cash ?machines?|cash points?)$/.test(q) || PSYN.some(x => x[0] === q.replace(/s$/, "")); /* a place word ("atm", "hospital", "gun shop") puts the places first */ if (extra) out.splice(placeQ ? 0 : out.filter(o => o[0] < 2).length, 0, [9, 99, extra]); /* map spots come after groups whose names match the search at a word start */
@@ -5273,17 +5303,20 @@ const search = (q, warm, fixed) => {
   const pgL = pageHits(q), pg = pgL.map(x => sqCard(x[1], `<span class="bd c">Page</span>`, x[2], x[4] ? `<button class="jl t" data-sn="${x[0]}" data-snlk="${x[4]}">Open ${x[1]}</button>` : `<button class="jl t" data-go2="${x[0]}">Open ${x[1]}</button>`)).join("");
   if (pg) res.unshift(`<div class="grp">Pages</div>` + pg);
   /* no question pattern matched: a guide card whose title starts with the search ("casinos", "cover", "brian", "focus") is the best answer */
-  if (!qb.length && q.length >= 4) { const wq = new RegExp("^(the )?" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?\\b", "i");
+  if (!qAsk && q.length >= 3) { const wq = new RegExp("^(the )?" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?\\b", "i");
     TIPS.forEach(g => { const gHit = wq.test(g[0]); g[1].forEach((t, i) => { if (qb.length < 2 && (wq.test(String(t[0])) || (gHit && i === 0))) qb.push([g[0], t]); }); }); }
-  const qr = (() => { try { return qRank(q0.replace(/\?+$/, "").trim()) || (q !== q0 ? qRank(q) : ""); } catch (er) { return ""; } })();
-  if (qr && !qb.length) res.unshift(`<div class="grp">Best answer</div>` + qr);
-  if (qb.length) res.unshift(`<div class="grp">Best answer</div>` + qb.slice(0, 3).map(([gn, tt]) => { box.innerHTML = tipCard(tt, tPageOf(gn) === "tips" ? 1 : undefined); const el = box.firstElementChild; if (el) { el.classList.add("open", "qbest"); el.insertAdjacentHTML("beforeend", `<div class="acts"><button class="ab sm" type="button" data-sub="${tPageOf(gn)}" data-tipg="${gn.replace(/"/g, "&quot;")}">More in ${gn.replace(/</g, "&lt;")}</button></div>`); } return el ? el.outerHTML : ""; }).join("") + qr);
+  const qbT = !!qb.length && !qAsk; const qr = (() => { try { return qRank(q0.replace(/\?+$/, "").trim()) || (q !== q0 ? qRank(q) : ""); } catch (er) { return ""; } })();
+  if ((qr || qCa) && !qb.length) res.unshift(`<div class="grp">Best answer</div>` + qCa + qr);
+  if (qb.length) res.unshift(`<div class="grp">Best answer</div>` + qCa + (qbT ? qr : "") + qb.slice(0, 3).map(([gn, tt]) => { box.innerHTML = tipCard(tt, tPageOf(gn) === "tips" ? 1 : undefined); const el = box.firstElementChild; if (el) { el.classList.add("open", "qbest"); el.insertAdjacentHTML("beforeend", `<div class="acts"><button class="ab sm" type="button" data-sub="${tPageOf(gn)}" data-tipg="${gn.replace(/"/g, "&quot;")}">More in ${gn.replace(/</g, "&lt;")}</button></div>`); } return el ? el.outerHTML : ""; }).join("") + (qbT ? "" : qr));
   $("#resH").textContent = res.length ? "Results" : "No matches";
-  { let a = null; try { a = qPerson(q) || (qBest && qBest[0] <= 1 ? null : pgL.length ? null : qTied(q)); if (!a && qBest && qBest[0] <= (pgL.length ? 0 : 1.5) && !placeQ) { const x = qBest[1]; a = /^m\d/.test(x.id) ? qMission(x.id) : (() => { box.innerHTML = x.h; return qGeneric(x, box.children[qBest[2]], qBest[3]); })(); } if (!a && extra && !pgL.length) { box.innerHTML = extra; const el = box.querySelector(".it"); if (el) { a = qGeneric({n: "", ch: 0, id: ""}, el, "place"); const mb = el.querySelector("[data-mpin],[data-mplc],[data-mq],[data-lkmap]"); if (a && mb) { const b2 = mb.cloneNode(true); b2.className = "jl t"; b2.textContent = "Show on the map"; a.links = b2.outerHTML; } } } } catch (er) { a = null; } if (a) res.unshift(qCard(a)); }
+  { let a = null; try { const wordQ = new RegExp("(^|[^a-z0-9])" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?($|[^a-z0-9])"), nmQ = t => wordQ.test(String(t || "").replace(/<[^>]*>/g, "").toLowerCase()); /* the guess must carry the search as a whole word ("bus" isn't the Bushcraft knife) */
+    a = qPerson(q) || (qAsk || qr || (qBest && qBest[0] <= 1) ? null : pgL.length ? null : qTied(q)); if (!a && !qAsk && !qr && qBest && qBest[0] <= (pgL.length || qb.length ? 0 : 1.5) && (qBest[0] === 0 || (qTop.size <= 3 && (q.length > 4 || nmQ(qBest[1].n)))) && !placeQ) { const x = qBest[1]; a = /^m\d/.test(x.id) ? qMission(x.id) : (() => { box.innerHTML = x.h; return qGeneric(x, box.children[qBest[2]], qBest[3]); })(); } if (!a && extra && !pgL.length && !qb.length && !qCa && !qr) { box.innerHTML = extra; const el = box.querySelector(".it"), en = el && (el.querySelector(".row1 b, .nm, b") || {}).textContent; if (el && ((placeQ && /^All /.test(en)) || nmQ(en))) { a = qGeneric({n: "", ch: 0, id: ""}, el, "place"); const mb = el.querySelector("[data-mpin],[data-mplc],[data-mq],[data-lkmap]"); if (a && mb) { const b2 = mb.cloneNode(true); b2.className = "jl t"; b2.textContent = "Show on the map"; a.links = b2.outerHTML; } } } } catch (er) { a = null; } if (a) res.unshift(qCard(a)); }
   if (q !== q0.trim()) res.unshift(`<p class="note sint">Showing results for <b>${sqEsc(q)}</b>.</p>`);
   const scope = `<div class="seg sscope" role="group" aria-label="Search chapters"><button data-ss="all" class="${curOnly ? "" : "on"}" aria-pressed="${!curOnly}">All chapters</button><button data-ss="cur" class="${curOnly ? "on" : ""}" aria-pressed="${curOnly}">Up to my chapter (${cap})</button></div>`;
   if (hid[0]) res.push(`<p class="empty">${hid[0]} more ${hid[0] === 1 ? "match is" : "matches are"} from later chapters. <button class="lnk" data-ss="all">Show all chapters</button></p>`);
   if (!fixed && !warm && !res.some(x => !x.startsWith('<p class="note sint"')) && /[a-z]{3}(e?s)$/.test(q)) { const sg = q.replace(/(ies)$/, "y").replace(/([^s])e?s$/, "$1"); if (sg !== q && sg.length >= 3) { search(sg, warm, q0 || q); if ($$("#resList .it").length) return; } }
+  /* 28 Dec 2026: a whole question that matched nothing is tried again on the words that matter, before any spelling guess */
+  if (!fixed && !warm && !res.some(x => !x.startsWith('<p class="note sint"'))) { const kw = q.split(/\s+/).filter(w => w.length > 1 && !SQFILL.has(w)).join(" "); if (kw.length >= 3 && kw !== q) { search(kw, warm, q0 || q); if ($$("#resList .it").length) return; } }
   if (!fixed && !warm && !res.some(x => !x.startsWith('<p class="note sint"'))) { const fx = sqFix(q); if (fx && fx !== q) { search(fx, warm, q0 || q); return; } }
   if (fixed) res.unshift(`<p class="note sint">No matches for <b>${sqEsc(fixed)}</b>. Showing results for <b>${sqEsc(q)}</b>.</p>`);
   const jmp0 = (() => { const gs = []; res.forEach(r => { const m = /^<div class="grp">([^<]+)/.exec(r); if (m && !gs.includes(m[1].trim())) gs.push(m[1].trim()); }); return gs.filter(g => g !== "Best answer").length > 2 ? `<nav class="sjump" aria-label="Jump to">${gs.map((g, i) => [g, i]).filter(x => x[0] !== "Best answer").slice(0, 10).map(([g, i]) => `<button type="button" data-sjump="${i}">${g}</button>`).join("")}</nav>` : ""; })();
@@ -5304,7 +5337,7 @@ const sFold = () => { const L = $("#resList"); if (!L) return; const gs = [...L.
   gs.forEach(g => { const d = document.createElement("details"), sm = document.createElement("summary"); d.className = "sgrp"; sm.className = "grp"; sm.innerHTML = g.innerHTML; let n = g.nextElementSibling; const items = [];
     while (n && !n.classList.contains("grp") && !n.classList.contains("empty")) { items.push(n); n = n.nextElementSibling; }
     if (!sm.querySelector(".ct")) sm.insertAdjacentHTML("beforeend", ` <span class="ct">${items.filter(x => x.matches(".it, .sq, .mn, .ms, .co")).length || items.length}</span>`);
-    sm.insertAdjacentHTML("beforeend", '<span class="chv" aria-hidden="true">▾</span>'); d.appendChild(sm); items.forEach(x => d.appendChild(x)); if (one || /^Best answer/.test(g.textContent.trim())) d.open = true; g.replaceWith(d); }); };
+    sm.insertAdjacentHTML("beforeend", '<span class="chv" aria-hidden="true">▾</span>'); d.appendChild(sm); items.forEach(x => d.appendChild(x)); if (one || /^Best answer/.test(g.textContent.trim()) || (g === gs[0] && !L.querySelector(".qans, .qbest"))) d.open = true; /* 28 Dec 2026: with no answer card the best group opens, so results show without a tap */ g.replaceWith(d); }); };
 const LOOK = [
  ["theme","Theme",[["dark","Night"],["light","Day"],["auto","Match phone"]]],
  ["acc","Accent colour",[["coral","Coral","#d8333d"],["teal","Lagoon","#08807f"],["gold","Sunset gold","#a35f00"],["violet","Violet","#6d3fd1"]]],
