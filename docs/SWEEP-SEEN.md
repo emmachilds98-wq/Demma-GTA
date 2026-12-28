@@ -567,3 +567,17 @@ Part 3 (26 Dec): OGM by-type diff and wiki llms-full title diff. Map unmatched l
 - 27 Dec 2026 batch 5: transcripts NlwHGwzH2Tw (Home Sweet Home), NwbqKP4H8XQ (Pipework), tJXo5fEqMOM (Building a Life, nothing new). Wiki corpus Ahol set pages (11) and animal lists compared.
 - 28 Dec 2026 part 4: Indiatimes Wyman bugs (27 Dec), PressplayX '1.004 is fake' post (26 Dec), Dotesports glitch page; GTA 6 Wiki corpus compared for Ch 2-3 money, choices, missables.
 - 28 Dec 2026 travel: YouTube RWVccamF040, ZjEMkBW2JjI, S0ZSQGyitYU, vTj9iWxFzr8, W1wjrmqsCFE, wTha89UdMKg, -F0b21zbVrg (used); ejS_WHel9vI (no facts). Not read: IRseI7AQlkY, a-GoHEpGMj8, 01km9i2yGq0, 14YfqFNOTcc, 0fE-ZxFxkVo, 3yS64a0f0G0, udFns1LWH2s, 9CyPNKB5-PA.
+
+## New-source hunt (28 Dec 2026; Emma: "find more source sites to use like the gta database. search all")
+Result: the app already holds almost everything these add. Don't repeat the hunt without a new patch or a named gap.
+- **Eggflag** (eggflag.com): ~67 secrets and easter eggs, 40+ hidden missions, 60+ money spots, each with dated sources. Read the easter-eggs, secrets, missions and money lists: all covered but the Belville photo house's address (added to e55) and an angry cat in a stolen car (no place, not added). Best second source for one-source secrets.
+- **Leonida Bay** open data (CC BY 4.0): 656 vehicle rows. Register prices agree with ours on 70 of 71 overlapping cars; 4 gaps filled (Sultan, Outlaw, Deviant, Contender). Built on GTABase.
+- **GTA Town** data files (/creators/data, free with credit): seat counts look wrong (Thrax 3, Coquette 6), not used.
+- **GTA6MapDB** missions dataset (github.com/gta6-dataset/gta6-missions-data, CC BY 4.0): 183 missions, 1,384 short steps. Our cards already cover the main story; no new facts seen in the Chapter 2 samples. A second source for mission steps when one is needed.
+- **GTA Atlas** (atlasgta.com/data, CC BY-SA 4.0): vehicles, interiors; built from GTABase and others, share-alike. Not used.
+- **gta6spot.ru** (github genus-garland/gta6-map): 3,633 pins; over 90% of most layers sit within 2 m of Open GTA 6 Map, so a copy. Its Eggflag layer led to Eggflag.
+- gta6maps.io dataset (798 community pins, CC BY 4.0), gta6mapper dataset (regions and cheats), gta6-hidden-map (built on GTA6Help's data), Leonida OSM: nothing new for us.
+- Not allowed: LeonidaPedia, kerosene.gg, GTA 6 hash and text dumps (all from game files); MeowDB (blocks tools).
+- Seen, not read yet: Vice Legend, Heat Chasers, gta6viki, SixMeta, gta-top, gta6pocket, viced.gg style (6,413 pieces), OP.GG.
+- Open GTA 6 Map (10,240 points on 28 Dec): only 29 have no app pin within 75 m, nearly all under another name.
+- Question for Emma: GTA6Help now labels its GTAVIMap positions "from the game files"; our rules say never use extracted game files.

@@ -11,7 +11,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 - Never ask Emma for screenshots. Message her only with results or with things she needs to do.
 
 ## Each batch, in order
-1. **New info sweep.** Check the trusted sources for anything new: an Open GTA 6 Map diff, GTA VI Field Guide, gtascoop, Dexerto and the others listed in CLAUDE.md. Grep `docs/SWEEP-SEEN.md` before reading a source and log what you read. Add each find with its chapter, place and pin.
+1. **New info sweep.** Check the trusted sources for anything new: an Open GTA 6 Map diff, GTA VI Field Guide, gtascoop, Dexerto, Eggflag (secrets) and the others listed in CLAUDE.md. Grep `docs/SWEEP-SEEN.md` before reading a source and log what you read. Add each find with its chapter, place and pin.
 2. **Duplicate check.** Match names loosely: ignore maker and year order ("Annis '95 Hellion" = "'95 Annis Hellion"), punctuation, words in brackets and nicknames. Treat positions within 50 m as the same spot. Merge true doubles into one entry and keep every user mark (move `st.done`, `st.vown`, `st.want` and hunt ticks to the surviving id; `SAMEG` can tie ids together). There must be no duplicates anywhere, search results included.
 3. **Pin accuracy.** A pin is exact only with two sources within 50 m, a landmark or a still (`docs/ACCURACY.md` §4, logged in `docs/pins-sources.json`). Flag everything else as a rough spot and list it in `docs/PIN-CHECKS.md` for a check in the PC browser.
 4. **Depth check.** List the thinnest entries in each area (missions, side jobs, encounters, secrets, weapons, cars, looks) and fill the worst first: what happens, what you get, choices and outcomes, chapter, where, picture.
