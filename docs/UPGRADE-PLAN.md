@@ -35,9 +35,9 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | T9 | **Secrets** (R5) | 11 rewritten 29 Dec (UFO, alien lab, Thrax, parrot, Karen, lighthouse, couch hunt, La Llorona, Tootsie, Bigfoot, Rita), then 14 more the same day (e6 e7 e8 e10 e18 e30 e31 e45 e48 e54 e65 e68 e70 e133). Rest read and fine unless a patch changes them | Steps, times, rewards |
 | T10 | **Activities** (`ACT`, 33), gun shops, food and health items | Activities tidied 29 Dec; shops and food already good | Prices, best pick, rewards |
 
-## Big job for a team with usage to spare: a photo for every map pin (private site)
+## Ready to start: a photo for every map pin (private site)
 
-Emma, 29 Dec 2026: "you can bulk copy but usage is low right now", "just adjust plans for future teams", "we can always take them for the priv site". **Don't start it while usage is low.** Private site only; nothing from it goes in the public repo.
+Emma, 29 Dec 2026: "you can bulk copy but usage is low right now", "just adjust plans for future teams", "we can always take them for the priv site", then for the new team: "they can start the work". **Start it when you take over.** How the PC jobs work: `docs/PC-PHOTO-JOBS.md`. Private site only; nothing from it goes in the public repo.
 
 GTABase's map has about 4,900 player photos, one per spot: safes 267, meteorites 311, flamingos 125, packages 401, cards 504, doubloons 99, Ahol art 112, stunt jumps 130, encounters 456, easter eggs 273, standout cars 281, clothing pickups 54, parachutes 67 and more. We lack a photo for about 3,000 pins (`docs/PC-PHOTO-LIST.md` §9).
 
