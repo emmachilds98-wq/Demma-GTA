@@ -35,6 +35,19 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | T9 | **Secrets** (R5) | 11 rewritten 29 Dec (UFO, alien lab, Thrax, parrot, Karen, lighthouse, couch hunt, La Llorona, Tootsie, Bigfoot, Rita), then 14 more the same day (e6 e7 e8 e10 e18 e30 e31 e45 e48 e54 e65 e68 e70 e133). Rest read and fine unless a patch changes them | Steps, times, rewards |
 | T10 | **Activities** (`ACT`, 33), gun shops, food and health items | Activities tidied 29 Dec; shops and food already good | Prices, best pick, rewards |
 
+## Ready to start: a photo for every map pin (private site)
+
+Emma, 29 Dec 2026: "you can bulk copy but usage is low right now", "just adjust plans for future teams", "we can always take them for the priv site", then for the new team: "they can start the work". **Start it when you take over.** How the PC jobs work: `docs/PC-PHOTO-JOBS.md`. Private site only; nothing from it goes in the public repo.
+
+GTABase's map has about 4,900 player photos, one per spot: safes 267, meteorites 311, flamingos 125, packages 401, cards 504, doubloons 99, Ahol art 112, stunt jumps 130, encounters 456, easter eggs 273, standout cars 281, clothing pickups 54, parachutes 67 and more. We lack a photo for about 3,000 pins (`docs/PC-PHOTO-LIST.md` §9).
+
+1. The 75 list pages are saved: private repo, branch `claude/pc-photos`, `inbox/gtabase_pages/`. `python -I jobs/gtabase_lists.py <that folder> spots.json` gives one row per spot (id, picture, title, area, description). They were read on 29 Dec; no need to fetch them again.
+2. Titles repeat ("Cocaine Flamingo"), so matching needs positions. On Emma's PC, fetch `gtabase.com/images/gta-6/maps/gtab-map/markers.js` (id to position). Use it only to match pins we already have; don't import positions from it.
+3. Match each of our pins with no photo to the nearest spot of the same kind (within about 30 m, and the area must agree). Write the matches in the shape of `jobs/gtabase_named.json`. Order: safes, cards, flamingos, packages, Kenton's treasures, watches, clothing pickups, encounters, easter eggs, then meteorites, art, jumps, doubloons.
+4. On her PC: `python jobs/gtabase_named.py <out> <your list>.json`. One request every 3 seconds (3,000 pictures is about 2.5 hours); it stops itself if the site refuses. Never speed it up. Push every 300.
+5. Look at a contact sheet of each part, skip map-only or wrong ones, add rows to `pics.json` (`ly:<layer>:x,y` ids), build with `tools/private_pics.py`, push, deploy, run `tools/pc_photos.js`.
+6. Space: the private deploy stops at 19,500 files. It was 14,119 with 5,986 pictures, so about 4,600 more fit after today. Leave out SCOOP boxes, bridges and loot boxes.
+
 ## Ranked
 | # | Upgrade | Why | How | Lane, size |
 |---|---|---|---|---|

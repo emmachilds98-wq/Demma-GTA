@@ -36,4 +36,6 @@ Take over the LANE lane of my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git
 Carry on the pictures lane of my GTA VI guide. git pull, read CLAUDE.md, docs/HANDOFF.md §1-3 and §4b, and docs/lanes/images.md, then take the top picture gaps in docs/UPGRADE-PLAN.md (Chapter 3 first). Pictures from any site go on the private site only; the public guide takes Rockstar media and CC BY stills (/stills-batch). Then checks, a HANDOFF Log line, a lane Progress line, /go-live. Standard effort, no subagents, one short reply when it's live.
 ```
 
+**Emma's PC on?** The big photo job is ready to start (Emma, 29 Dec: "they can start the work"): `docs/UPGRADE-PLAN.md` "a photo for every map pin" (about 3,000 pins, private site only). How to run it: `docs/PC-PHOTO-JOBS.md`.
+
 **On Emma's PC?** Work through `docs/PC-PHOTO-LIST.md` in order (every photo the cloud can't fetch).
