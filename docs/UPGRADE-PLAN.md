@@ -94,7 +94,7 @@ Goal start screen, saved hunt routes, mission info line. Idea not started: the i
 | U9 | **Who's who with faces** | Character and contact pages with portraits (private site), where you meet them and what they unlock, spoiler-labelled by chapter | Data + Pictures, Sonnet, small |
 | U10 | **Car and gun pages in the game's own style** (the idea not started in the archive) | A full-width photo, the stat bars and price the way the in-game menu shows them, Can I keep it? chips under it | App, Opus, medium (ask first: listed as an idea) |
 | U11 | **What's new since the last patch** | One short page listing what the last refresh added or changed, so Emma can see new finds without hunting | App, Sonnet, small |
-| U12 | **Source refresh on every content refresh** | The standing task in `docs/SOURCES.md` "Source refresh": scan known sites for new pages, look for new sites, keep a last-scanned date per site | Data, Sonnet, each refresh |
+| U12 | **Source refresh on every content refresh** | The standing task in `docs/SOURCES.md` "Source refresh": scan known sites for new pages, check finds shown in YouTube, TikTok and Instagram videos (step 3, `tools/video_finds.py`), look for new sites, keep a last-scanned date per site | Data, Sonnet, each refresh |
 
 **Suggested order:** U8 and U4 first (small, visible at once), then U1 and U2 (the biggest design gain), U3 running on the PC alongside, then U6 and U5, then the rest. U1, U2 and U5 are worth doing before U3 finishes: they make every new picture count.
 

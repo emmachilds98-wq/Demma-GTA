@@ -50,7 +50,9 @@ const MISS = [
  ["m3-32", 3, "Brother To Brother: only reachable if you didn't miss Race Against Yago. No timer (one reviewer did it in Chapter 4), but do it now to be safe.", "", ""],
  ["m3-15", 3, "Lorena's payments have no map marker: send both before the chapter ends.", "one video", ""],
  ["m3-29", 3, "Safe Word: finish all three safecracking stages to get Gil's Kalinga .50.", "one guide", "m"],
- ["m3-10", 3, "Buddy?: one guide says killing Kyle here removes the Red Hulk easter egg for good. Sparing him keeps it.", "one guide", "m"],
+ ["m3-10", 3, "Buddy?: kill Kyle here and he never comes back. Let him go, wait one or two in-game days and he turns up at the Farm Fix lab north of Belville, with the lab and office open to loot.", "", "m"],
+ ["", 3, "Hazmat gas mask, gloves and boots: only during Kyle's last job, with a glitch. Bring body armour, a saved outfit and your own car. Steps are in Your look, Clothes, Found.", "", "", "Hazmat gas mask (Buddy?)"],
+ ["m3-37", 3, "Skull mask from The Cartel Heist: empty both characters' mask slots before you start, then choose Hang Out after it. Steps are in Your look, Clothes, Found.", "", ""],
  // Chapter 4 (ends at Sunset)
  ["m4-2", 4, "Pool Day: an optional mission that can close for good. Do it before the chapter moves on.", "one guide", ""],
  ["m4-10", 4, "Bad Driver!: after Party Hard and before Power Play starts.", "", ""],
