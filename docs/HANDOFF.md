@@ -89,6 +89,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 29 Dec (app lane, Emma OK'd E1 to E3): index.html split. Styles are in app.css and the script in js/*.js (core, pics, cards, pages, map, story, menu, events, home, looks; top-level code in one shared global scope). sw.js, check_accuracy, coverage and regress are updated, and picture wiring (addTo/addG) now lives in js/pics.js. data/missions.js QALIAS was renamed PIN_QALIAS because the name clashed and the app never read it. Checks: accuracy 0, smoke 0, regress 420 and 360 passed; 1280 rerun after the pill fix (bottom right on wide screens). Next: E2 one card builder, E3 shorter HANDOFF, then CHECKS.md and CLAUDE.md Layout for js/ and app.css.
 - 29 Dec (app lane; Emma: "make the usage and time spent on checks less ... review everything"): checks now go by what changed (CHECKS.md table), short output, `tools/look.js` and `SMOKE_SHOTS` for looks, HANDOFF and lane files merge without conflicts. Bigger code changes (split index.html, one card builder) wait for Emma in UPGRADE-PLAN E1 to E3.
 - 29 Dec (app lane; Emma OK'd U8, U4, U1, U2 and asked for the walkthrough button to be easier to find): Back/Top pill, Walkthrough button on every card's title row, map-style icons on menus, Big photos in Collect, next-nearest spot on pin sheets. Checks: accuracy 0, smoke 0, regress 407/407 at 420. Next: U7 map rail, U5 area pages, private-site photo tiles for menus.
 

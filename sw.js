@@ -9,7 +9,9 @@
 const CACHE = "leonida-v2"; /* v2 (5 Dec 2026): clears tiles cached before the map icon clean-up */
 const KEEP = "leonida-keep", CAP = 300 * 1048576;
 const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "outfits", "wiki", "stills", "extra", "steps", "bugs", "gear", "missables", "tldr"].map(n => "data/" + n + ".js");
-const CORE = ["./", "index.html", "build.js", ...DATA, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
+/* 29 Dec 2026: the app's styles and script left index.html for app.css and js/*.js (UPGRADE-PLAN E1); they travel with the page like the data files. Keep APP in index.html's load order. */
+const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "looks"].map(n => "js/" + n + ".js").concat("app.css");
+const CORE = ["./", "index.html", "build.js", ...DATA, ...APP, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
 let staleUntil = 0; /* set when the page opened from the saved copy: its data files follow it for a minute */
@@ -23,9 +25,9 @@ self.addEventListener("fetch", e => {
   if (u.pathname.startsWith("/cdn-cgi/")) return; /* 11 Dec 2026: Cloudflare Access sign-in pages, never cached as the app */
   if (/\/version\.json$/.test(u.pathname)) return; /* always the network: it says which version is live */
   const page = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
-  const data = /\/(data\/[\w-]+|build)\.js$/.exec(u.pathname);
+  const data = /\/((?:data|js)\/[\w-]+\.js|build\.js|app\.css)$/.exec(u.pathname);
   if (page || data) {
-    const key = page ? "index.html" : data[1] + ".js";
+    const key = page ? "index.html" : data[1];
     /* 28 Dec 2026 (round four): on a weak signal the app used to wait for the network before opening (100 s in a test with a slow connection).
        Now the page waits at most 3 s, then opens from the saved copy; its data files then come from the saved copy too, so page and data always match.
        The fresh copy still downloads in the background, and the app's own version check offers it once it's in. */
@@ -49,6 +51,6 @@ self.addEventListener("fetch", e => {
 /* keep the browsing cache under CAP: page and data files stay, the oldest pictures and tiles go first */
 let puts = 0, trimming = false;
 const trim = async () => { if (trimming) return; trimming = true; try { const ca = await caches.open(CACHE), ks = await ca.keys(), media = [];
-  for (const k of ks) { const p = new URL(k.url).pathname; if (/\/(index\.html)?$|\/data\/|\/vendor\/|manifest\.json|icon-/.test(p)) continue; const r = await ca.match(k); media.push([k, +(r && r.headers.get("content-length")) || 60000]); }
+  for (const k of ks) { const p = new URL(k.url).pathname; if (/\/(index\.html)?$|\/data\/|\/js\/|app\.css|\/vendor\/|manifest\.json|icon-/.test(p)) continue; const r = await ca.match(k); media.push([k, +(r && r.headers.get("content-length")) || 60000]); }
   let tot = media.reduce((t, m) => t + m[1], 0);
   for (const [k, n] of media) { if (tot <= CAP) break; await ca.delete(k); tot -= n; } } catch (e) {} trimming = false; };

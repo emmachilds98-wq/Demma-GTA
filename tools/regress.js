@@ -311,7 +311,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(400);
     t(await p.evaluate(() => document.querySelector("#itemPg").hidden && location.hash === "#missions") && JSON.stringify(Object.keys((await state()).done).sort()) === JSON.stringify(Object.keys(JSON.parse(dn0)).sort()), "full page: Back closes it, ticks unchanged"); }
   { // 29 Dec 2026: activity pages say what they count towards (every name in ACTQ must resolve); Hunt rows show where to look; the floating Back clears an open pin card
-    const src = require("fs").readFileSync(require("path").join(__dirname, "..", "index.html"), "utf8"), Q = eval("(" + src.match(/const ACTQ = (\{[\s\S]*?\});/)[1] + ")");
+    const src = require("fs").readFileSync(require("path").join(__dirname, "..", "js", "core.js"), "utf8") + require("fs").readdirSync(require("path").join(__dirname, "..", "js")).map(f => require("fs").readFileSync(require("path").join(__dirname, "..", "js", f), "utf8")).join("\n"), Q = eval("(" + src.match(/const ACTQ = (\{[\s\S]*?\});/)[1] + ")");
     const miss = await p.evaluate(Q => { const n = new Set(CHAL.flatMap(g => g[4].map(c => c[0]))), o = []; Object.entries(Q).forEach(([id, q]) => { if (!ACT.some(a => a[0] === id)) o.push(id); q[0].forEach(x => n.has(x) || o.push(id + " " + x)); if (q[1] && !HUNDRED.some(h => h[1].includes(q[1]))) o.push(id + " " + q[1]); }); return o; }, Q);
     t(!miss.length, "activity pages: every challenge and 100% line they name exists", miss.join(", "));
     await p.evaluate(() => { location.hash = "collect/hunt/kt"; }); await wait(700);

@@ -22,8 +22,9 @@ const hook = `window.__cov = () => ({
   cars: VDB.map(v => [v[0], v[1], v[3], picsOf(v[0]).length]),
 });`;
 // insert just before the end of the app's main block (the last "\n}\n" before </script>)
-const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
-html = html.slice(0, end) + "\n" + hook + html.slice(end);
+// 29 Dec 2026: the app script is js/*.js now (top-level code sharing one global scope), so the hook runs as its own script after the last of them
+const end = html.lastIndexOf("</body>");
+html = html.slice(0, end) + "<script>\n" + hook + "\n</script>\n" + html.slice(end);
 
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split("?")[0]);

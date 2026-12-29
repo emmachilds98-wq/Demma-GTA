@@ -14,6 +14,8 @@ const root = path.resolve(__dirname, "..");
 const CH = (() => { const i = process.argv.indexOf("--ch"); return i > 0 ? +process.argv[i + 1] : 2; })();
 
 let html = fs.readFileSync(path.join(root, "index.html"), "utf8").replace(/\r\n/g, "\n"); // Windows checkouts use CRLF
+// the app's own code (index.html plus the js/*.js it loads, in order), for checks that read the source
+const APPSRC = [html, ...[...html.matchAll(/<script src="(js\/[\w-]+\.js)"><\/script>/g)].map(m => fs.readFileSync(path.join(root, m[1]), "utf8"))].join("\n");
 const hook = `window.__acc = () => ({
   items: [
     ...COL.map(c => ["COL", c[0], c[1], c[4]]),
@@ -46,8 +48,9 @@ const hook = `window.__acc = () => ({
     return bad; })(),
   mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), lypt: Object.keys(LYPT), lyptPics: Object.values(LYPT).flatMap(o => o.p || []).map(x => x[0]).filter(k => k.startsWith("pp-") ? PPI[k.slice(3)] === undefined : OPI[k] === undefined), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
-const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
-html = html.slice(0, end) + "\n" + hook + html.slice(end);
+// 29 Dec 2026: the app script is js/*.js now (top-level code sharing one global scope), so the hook runs as its own script after the last of them
+const end = html.lastIndexOf("</body>");
+html = html.slice(0, end) + "<script>\n" + hook + "\n</script>\n" + html.slice(end);
 
 const srv = http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split("?")[0]);
@@ -76,7 +79,7 @@ const srv = http.createServer((q, r) => {
   // data/*.js: every file is loaded by index.html, every loaded file exists, and sw.js caches each one
   // outfits (22 Dec 2026): every piece, colour, hairstyle and makeup look must exist, for that character
   { const c = {}; vm.createContext(c); vm.runInContext(["shops", "looks", "outfits"].map(f => fs.readFileSync(path.join(root, "data", f + ".js"), "utf8")).join("\n") + ";this.o = {CLOTHES, LOOKS_RAW, OUTFITS, OFONLINE, OFSETS, OFLOOK, STY};", c);
-    const { CLOTHES, LOOKS_RAW, OUTFITS, OFONLINE, OFSETS, OFLOOK, STY } = c.o, seen = new Set(), PINNED = fs.readFileSync(path.join(root, "index.html"), "utf8").match(/var OFPIN = (\{.*?\});/), hasShop = b => STY.some(s => s[1] === b) || !!(PINNED && PINNED[1].includes(JSON.stringify(b) + ":"));
+    const { CLOTHES, LOOKS_RAW, OUTFITS, OFONLINE, OFSETS, OFLOOK, STY } = c.o, seen = new Set(), PINNED = APPSRC.match(/var OFPIN = (\{.*?\});/), hasShop = b => STY.some(s => s[1] === b) || !!(PINNED && PINNED[1].includes(JSON.stringify(b) + ":"));
     OFSETS.forEach(([id, look, who, name, parts, b, price]) => { const bad = m => out.push(`whole outfits: ${id} (${name}): ${m}`); if (seen.has(id)) bad("duplicate id"); seen.add(id); if (!OFLOOK.some(x => x[0] === look)) bad("unknown look type " + look); if (!/^[JLB]$/.test(who)) bad("who " + who); if (!parts.length) bad("no parts"); if (!hasShop(b)) bad(`no shop for ${b}`); if (!/^\$[\d,]+$/.test(price)) bad("price " + price); });
     OFONLINE.forEach(o => { if (!o[8]) out.push(`outfits: ${o[0]}: no source named`); (o[9] || []).forEach(e => { if (e.length !== 5) out.push(`outfits: ${o[0]}: extra part ${e[0]} needs 5 fields`); else if (e[4] && !hasShop(e[4])) out.push(`outfits: ${o[0]}: no shop for ${e[4]}`); }); });
     [...OUTFITS, ...OFONLINE].forEach(([id, look, who, name, , ps, hair, mk]) => { const bad = m => out.push(`outfits: ${id} (${name}): ${m}`); if (seen.has(id)) bad("duplicate id"); seen.add(id); if (!OFLOOK.some(x => x[0] === look)) bad("unknown look type " + look);

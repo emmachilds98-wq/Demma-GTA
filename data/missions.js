@@ -1135,7 +1135,7 @@ Object.assign(WALKM, {
   parts:[["",4,"B",["Go to the alley behind the La Perle Pay 'n' Spray and take the race bike he left you.","Keep it or sell it: it is very fast once upgraded."],""]], src:"PowerPyx (one guide)"}
 });
 
-const QALIAS = {e3:"sq2-0"}; /* a secret or item pin id that opens another quest's places */
+const PIN_QALIAS = {e3:"sq2-0"}; /* renamed 29 Dec 2026 (app split): the app's search aliases are also called QALIAS; this pin alias was never read by the app */ /* a secret or item pin id that opens another quest's places */
 const QPLACE = {"Dalton Island":[1738,-1355,400],"Peacock Bay Condominiums":[-1196,-1905,300],"La Perle multi-storey car park":[-924,1449,300],"Papa Audacity's tent, south Ocean Beach":[1727,500,400],"Wyman's World Auto Salvage":[-7429,607,500],"Mastadon Sand Mill":[-490,1690,150]}; /* Mastadon: the AudaCity jump through the Black Holes sign at the Mastodon U.S.A works in southern Stockyard (gtaboom; Open GTA 6 Map stunt jump) */ /* Wyman: one guide (duuro.net) puts the yard on the edge of Capri and Open GTA 6 Map has a Wyman project car there (content lane, 10 Dec) */ /* rough areas for STEPS place names that GPL lacks: town or island centres from GLOC/TOWNS (map lane, 10 Dec 2026) */
 
 /* What each mission opens next (data lane, 25 Dec 2026, GTA 6 Wiki reward lines). */
