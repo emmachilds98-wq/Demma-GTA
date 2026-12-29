@@ -301,15 +301,28 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); }
   { // 29 Dec 2026: a full page for every mission, side quest, secret and encounter
     await p.evaluate(() => { location.hash = "missions"; }); await wait(500); const dn0 = JSON.stringify((await state()).done);
-    const r = await p.evaluate(() => { const ids = [...Object.keys(M).flatMap(c => M[c].map((_, i) => "m" + c + "-" + i)), ...Object.keys(SIDE).flatMap(c => SIDE[c].map((_, i) => "sq" + c + "-" + i)), ...SECRETS.map(x => x[0]), ...ENC.map(x => x[0])], el = document.querySelector("#itemPg"), b = document.createElement("button"); document.body.appendChild(b); const bad = [];
+    const r = await p.evaluate(() => { const ids = [...Object.keys(M).flatMap(c => M[c].map((_, i) => "m" + c + "-" + i)), ...Object.keys(SIDE).flatMap(c => SIDE[c].map((_, i) => "sq" + c + "-" + i)), ...SECRETS.map(x => x[0]), ...ENC.map(x => x[0]), ...ACT.map(x => x[0])], el = document.querySelector("#itemPg"), b = document.createElement("button"); document.body.appendChild(b); const bad = [];
       for (const id of ids) { b.dataset.ipg = id; b.click(); if (el.hidden || el.dataset.self !== id || el.scrollWidth > innerWidth + 1 || /undefined|\[object|NaN/.test(el.innerText)) bad.push(id); } b.dataset.ipg = "m1-3"; b.click(); b.remove(); return { n: ids.length, bad }; });
-    t(r.n > 400 && !r.bad.length, "full pages: every mission, side quest, secret and encounter opens, fits and reads cleanly", r.bad.slice(0, 8).join(" ") || r.n); await wait(400);
+    t(r.n > 400 && !r.bad.length, "full pages: every mission, side quest, secret, encounter and activity opens, fits and reads cleanly", r.bad.slice(0, 8).join(" ") || r.n); await wait(400);
     await p.click('#itemPg [data-ipj="st"]'); await wait(700);
     t(await p.evaluate(() => { const e = document.querySelector("#itemPg"), h = document.querySelector("#ips-st").getBoundingClientRect(); return !e.hidden && e.scrollTop > 0 && h.top < 140; }), "full page: the Steps button scrolls to the steps");
     await p.evaluate(() => document.querySelector("#itemPg .iptk input").click()); await wait(300); t(!!(await state()).done["m1-3"] !== !!JSON.parse(dn0)["m1-3"], "full page: Done ticks the mission");
     await p.evaluate(() => document.querySelector("#itemPg .iptk input").click()); await wait(300);
     await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(400);
     t(await p.evaluate(() => document.querySelector("#itemPg").hidden && location.hash === "#missions") && JSON.stringify(Object.keys((await state()).done).sort()) === JSON.stringify(Object.keys(JSON.parse(dn0)).sort()), "full page: Back closes it, ticks unchanged"); }
+  { // 29 Dec 2026: activity pages say what they count towards (every name in ACTQ must resolve); Hunt rows show where to look; the floating Back clears an open pin card
+    const src = require("fs").readFileSync(require("path").join(__dirname, "..", "index.html"), "utf8"), Q = eval("(" + src.match(/const ACTQ = (\{[\s\S]*?\});/)[1] + ")");
+    const miss = await p.evaluate(Q => { const n = new Set(CHAL.flatMap(g => g[4].map(c => c[0]))), o = []; Object.entries(Q).forEach(([id, q]) => { if (!ACT.some(a => a[0] === id)) o.push(id); q[0].forEach(x => n.has(x) || o.push(id + " " + x)); if (q[1] && !HUNDRED.some(h => h[1].includes(q[1]))) o.push(id + " " + q[1]); }); return o; }, Q);
+    t(!miss.length, "activity pages: every challenge and 100% line they name exists", miss.join(", "));
+    await p.evaluate(() => { location.hash = "collect/hunt/kt"; }); await wait(700);
+    t(await p.evaluate(() => { const h = document.querySelector(".hur .hulk"); return !!h && h.textContent.length > 20 && h.offsetHeight > 0 && h.offsetHeight < 60; }), "hunt list: rows show the start of where to look");
+    await p.evaluate(() => document.querySelector(".hur [data-mlyp]").click()); await wait(1600);
+    t(await p.evaluate(() => { const b = document.querySelector("#bkBtn"), s = document.querySelector("#pinSheet .ps"); if (!s || b.hidden) return false; const x = b.getBoundingClientRect(), y = s.getBoundingClientRect(); return x.bottom <= y.top + 1 || x.left >= y.right || innerWidth > 700; }), "map: the floating Back sits clear of an open pin card");
+    await p.evaluate(() => { const c = document.querySelector("#pinSheet [data-pclose]"); if (c) c.click(); location.hash = "missions"; }); await wait(400); }
+  { // 29 Dec 2026 (Emma: "easier to understand"): long text opens with its main point, then bullets; short text stays a paragraph
+    await p.evaluate(() => { const b = document.createElement("button"); b.dataset.ipg = "a1"; document.body.appendChild(b); b.click(); b.remove(); }); await wait(300);
+    t(await p.evaluate(() => { const e = document.querySelector("#itemPg .ez"); return !!e && e.firstElementChild.className === "ezl" && e.querySelectorAll("li").length >= 3; }), "long text: main point first, then bullets");
+    await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300); }
   { // 28 Dec 2026 search pass 4: everyday questions get an answer, and no "Did you mean" guess that only mentions the words
     await p.evaluate(() => { location.hash = "now"; }); await wait(300);
     const ask = async q => { await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(700); return p.evaluate(() => ({ b: [...document.querySelectorAll("#resList .it.qbest")].map(x => x.textContent).join(" "), a: (document.querySelector("#resList .qans") || {}).textContent || "", open: document.querySelectorAll("#resList details.sgrp[open]").length, all: document.querySelector("#resList").textContent })); };
@@ -706,7 +719,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector('#colList [data-huk="cf"]').click()); await wait(400);
     t(await p.evaluate(() => location.hash === "#collect/hunt/cf" && /^0 of \d+/.test(document.querySelector("#colList .hfbar").textContent) && /for 100%/i.test(document.querySelector("#colList .cset").textContent)), "hunt: a set opens at its own address with 0 found and what 100% needs");
     const a = await p.evaluate(() => { const c = [...document.querySelectorAll("#colList .hua [data-hua]")].find(b => b.dataset.hua); c.click(); return c.dataset.hua; }); await wait(300);
-    const ar = await p.evaluate(a => { const rows = [...document.querySelectorAll("#colList .hur")]; return { rows: rows.length, all: rows.every(r => r.querySelector("small").textContent.includes(a)), chip: document.querySelector("#colList .hua .on").textContent }; }, a);
+    const ar = await p.evaluate(a => { const rows = [...document.querySelectorAll("#colList .hur")]; return { rows: rows.length, all: [...document.querySelectorAll("#colList .csh b")].map(b => b.textContent).join() === a, chip: document.querySelector("#colList .hua .on").textContent }; }, a);
     t(ar.rows > 0 && ar.all && new RegExp("0/" + ar.rows + "$").test(ar.chip), "hunt: an area chip shows only that area's spots, and its count matches", JSON.stringify(ar));
     await p.evaluate(() => document.querySelector("#colList .hur [data-huf]").click()); await wait(300);
     const af = await p.evaluate(() => ({ chip: document.querySelector("#colList .hua .on").textContent, bar: document.querySelector("#colList .hfbar").textContent, nx: (document.querySelector("#colList .acts .ab.pri[data-mlyp]") || {}).textContent || "" }));
