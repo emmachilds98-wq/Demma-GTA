@@ -56,6 +56,8 @@ const QALIAS = [[/^aliens$/, "alien"], [/^ultimate( edition)? (cars?|vehicles?|g
 /* 14 Dec 2026 search pass (Emma: "what about the search"): everyday questions get a Best answer on top: the exact guide card that answers them, with a button to its section.
    Each row: [pattern on the whole question, [[tip group, tip title], …]]. Titles must match TIPS exactly (check_accuracy doesn't know these; the regress test does). */
 const QBEST = [
+  /* 29 Dec 2026 (content thread): savings and bank limits beat the BuckMe and pocket cash answers */
+  [/\b(savings?|(bank|checking|account|buck ?me|savings?) (limit|cap)|buck ?me|pending( payments?)?|(account|bank|buck ?me) (is )?full)\b|^\$?100[, ]?000$|^\$?100k$/, [["Good to know", "Savings limit and bank limit: when they go up"], ["Phone apps", "BuckMe"]]],
   /* 29 Dec 2026: how-to answers batch */
   [/\bgloves?\b/, [["Clothes and tattoos", "Can I get gloves?"]]],
   [/\bnail(s| salons?| polish)?\b|\bmanicure\b/, [["Clothes and tattoos", "Which salons do nails"]]],
