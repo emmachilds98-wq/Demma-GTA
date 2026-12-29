@@ -268,3 +268,4 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - La Llorona: Carnival Ticket coupon (The Loadout only) dropped; GTA Playbook gives Focus +1% for freeing her.
 - Monty's 1922 (uv5): photo-room floor, or the back yard of a Rialto house. Two guides agree it moves to the alligator pool steps if left, so no longer missable.
 - Tequesta and La Perle special gun prices (uv54, uv80): $1,557 and $2,502 were 10% off figures; full prices are $1,730 and $2,780.
+- Blimp (d288): two guides list it as a vehicle, GTA Playbook says none can be flown (the white one is a radar balloon). Card shows both.
