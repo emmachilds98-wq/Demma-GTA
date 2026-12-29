@@ -88,6 +88,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 29 Dec (app lane; Emma OK'd U8, U4, U1, U2 and asked for the walkthrough button to be easier to find): Back/Top pill, Walkthrough button on every card's title row, map-style icons on menus, Big photos in Collect, next-nearest spot on pin sheets. Checks: accuracy 0, smoke 0, regress 407/407 at 420. Next: U7 map rail, U5 area pages, private-site photo tiles for menus.
 - 29 Dec (app lane): mission choices pop-up now asks one pick per decision (Dubious Provenance has 3); old single picks moved to their decision, nothing lost. Only Dubious Provenance is tagged with several decisions in `CHOICES`; data lane: tag any other mission with more than one decision point.
 - 29 Dec 2026, night (new team, data lane): plan item R1 finished. New in Tips: "Eating out", "Why can't I…? Quick fixes", weapon locker garages, fence prices, towing cash machines, trolleys, gloves, nail salons; fuller Hamlet wrestling and iguana bet; 12 new search answers. Next: R3 cars with no place, then R4. Checks: accuracy 0, smoke 0, regress 0.
 - 29 Dec 2026, evening (data lane; Emma: "scan for new finds"): 27 new secrets (e154 to e181) and 18 new encounters (r152 to r169), more detail on about 20 older cards, and a tip group on places that change if you go back. Magazines and permanent boosts checked complete. What is left is listed in `docs/SWEEP-SEEN.md` "Full finds sweep". Emma: usage is low, so keep batches lean.
