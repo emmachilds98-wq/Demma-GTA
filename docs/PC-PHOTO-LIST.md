@@ -7,14 +7,14 @@
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 11 |
-| 2. Secrets | 49 |
+| 2. Secrets | 50 |
 | 3. Encounters | 36 |
-| 4. Finds | 16 |
+| 4. Finds | 15 |
 | 5. Outfits, worn | 34 |
 | 6. Clothes | 13 |
 | 7. Shops | 18 |
 | 8. Cars and guns | 15 |
-| 9. Map sets (one photo per spot) | 3153 |
+| 9. Map sets (one photo per spot) | 3129 |
 
 ## How to work through it
 
@@ -43,7 +43,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (49)
+## 2. Secrets (50)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -95,6 +95,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e110` | Peewees letters puzzle (one source: may not exist) | Peewees, Belville | Ch 2 |
 | ☐ | `e113` | Trailer-roof mini golf (one source: may not exist) | A trailer in Port Gellhorn | Ch 2 |
 | ☐ | `e114` | Photo of Ulfsstaðr (one source: may not exist) | An empty abandoned house in Kelly County, about a mile south-east of the Ulfsstaðr watchtower | Ch 2 |
+| ☐ | `e153` | Grayson ghost cat (Gomez) (one source: may not exist) | Grayson, Lummox County: the cat turns up by the Pay 'n' Spray, the bait shop on the main road or the slope by the motorcycle workshop, then leads… | Ch 2 |
 | ☐ | `e146` | President Russo pool flashback | The memorial plaque by the Lampedusa Hotel pool, Washington Beach, Vice Beach | Ch 3 |
 | ☐ | `e152` | Niko Bellic's car (one source: may not exist) | A garage at a house in Belville, close to Andy's new place from Chapter 3 | Ch 3 |
 | ☐ | `e138` | Niko Bellic cameo | Two cutscenes near the end of the story, in the Giorgio shipping job | Ch 5 |
@@ -142,7 +143,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `r149` | Stressed Sahara courier | Beside her broken-down Sahara truck on a freeway; no fixed spot. Often seen near Yasmani's shop, or southbound between Little Cuba and Downtown at… | Ch 3 |
 | ☐ | `r68` | Mistaken for the valet (one source: may not exist) | Front entrance of the Y hotel, Vice City, about halfway through Chapter 4 | Ch 4 |
 
-## 4. Finds (16)
+## 4. Finds (15)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list.
 
@@ -157,7 +158,6 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `s10` | Donnie's aviators | Don Gone: on the shelf by the bathroom and bedroom doorway in Donnie's trailer, Key Lento. Pick them up before you leave, then claim them at your… | Ch 1 |
 | ☐ | `p15` | Scuttlebutt Drive Garage (reward, one car) | Key Lento, behind the kayak business on Sunbelt. Reward for finishing all of Cal's fishing dares as Jason (the last is a cobia over 21 lb 1 oz:… | Ch 1 |
 | ☐ | `c36` | Ahol street art (112) | Ahol's Geographies of Trash: 112 pieces of junk with painted eyes, in 11 sets: containers 15, cones 13, pallets 13, buckets 11, mattresses 10,… | Ch 1 |
-| ☐ | `v53` | Ganado retro build (Ultimate) | Free retro version of Jason's '70 Ganado at Coastal Auto Care, Key Lento (Map Index, Vehicles, Mod Shops). Ask for it when you service the car with… | Ch 1 |
 | ☐ | `g6` | Shotgun on the motel bed | In your room during Checking Out. Take it before leaving the room. | Ch 2 |
 | ☐ | `g42` | Ambrosia motel pistol and safe 4242 | An open motel room by the car park at the top of Ambrosia: a pistol on the side, weed and cash. The man in the bathroom keeps repeating the safe… | Ch 2 |
 | ☐ | `v36` | Emerus on a car transporter | On the bend by the Gellhorn sign near Gellhorn Raceway, on the back of a parked truck. Unhook it and drive off. It has a tracker, so keep moving if… | Ch 2 |
@@ -279,7 +279,7 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 
 | Set | What | Spots with no photo | Photo should show | Source |
 |-|-|-|-|-|
-| `cd` | Collectible cards | 555 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
+| `cd` | Collectible cards | 550 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
 | `cf` | Cocaine Flamingos | 125 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
 | `uw` | Unique weapon pickups | 5 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
 | `kt` | Kenton's treasures | 48 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
@@ -288,14 +288,14 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 | `lw` | Luxury watches | 44 of 46 | The watch on its table or shelf | Watch-location video |
 | `hp` | Hidden packages | 346 of 348 | The package and the room or landmark | Hidden-package video |
 | `fs` | Safes | 298 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
-| `sc` | Safe and door codes | 13 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
+| `sc` | Safe and door codes | 9 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
 | `mt` | Meteorite fragments | 333 of 333 | The glowing rock and the landmark beside it | Meteorite video |
 | `db` | Gold doubloons | 84 of 84 | The seabed spot | Doubloon video (low value: the metal detector finds them) |
 | `mb` | Magazines and books | 151 of 151 | The magazine or book on its table | Magazine-location video |
 | `cp` | Clothing pickups and playlists | 89 of 89 | The clothing where it lies | Free-clothes video |
 | `sa` | Ahol street art | 114 of 114 | The poster or mural | Street-art video |
 | `wp` | Free weapon pickups | 247 of 250 | The weapon where it lies | Weapon-location video |
-| `so` | Standout cars | 390 of 403 | The car where it's parked | gta6bible or GTABase car page |
+| `so` | Standout cars | 375 of 403 | The car where it's parked | gta6bible or GTABase car page |
 | `sj` | Stunts and jumps | 257 of 257 | The ramp from the run-up | Stunt-jump video |
 
 Left off on purpose: how-to cards, radio and sound secrets, and map pins you don't hunt for (shops, buses, chargers, food, loot boxes).
