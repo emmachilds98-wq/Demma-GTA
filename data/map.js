@@ -1464,6 +1464,13 @@ LAYERS.sj.pts.forEach(q => { if (/knife flight/i.test(q[3]) && q[4].length < 20)
 ].forEach(([re, t]) => LAYERS.rc.pts.forEach(q => { if (q[4] === "Race" && re.test(q[3])) q[4] = t; }));
 /* 29 Dec 2026: where each basketball hoop is and the way up each BASE jump (GTA Playbook, one guide; hoops matched to our pins by area, so neighbours that can't be told apart share a note) */
 Object.assign(LYPT, {
+ "bh:115,3462": {d:"Mamey Circle, halfway along the east side: a white house with arches and a brick drive. The hoop is on a pole at the edge of the drive. The ball is under a porch arch, opposite a bench."},
+ "bh:38,3706": {d:"North end of Mamey Circle, a white house. The hoop is on a pole at the edge of the drive. The ball is against the wall of the house next door."},
+ "bh:262,3923": {d:"Yellow villa on the west bank of the Leith River. The hoop is on a pole across the drive from the garage, with the ball under it."},
+ "bh:-38,4013": {d:"Outdoor mall, courtyard on the east side: to the right of the Baller World doors, with the ball under it."},
+ "bh:-435,4234": {d:"End of the Fairview Drive cul-de-sac, between two brick drives by a plant pot. The ball is in the grass behind it, between the houses."},
+ "bh:-333,4442": {d:"Fairview Drive, halfway along the east side: in the middle of a white house's brick drive. The ball is between the hoop and the front door."},
+ "bh:816,3498": {d:"Pink court in front of a pink gated villa, south side of the eastern island. The ball is in the corner by two garden chairs and a gym bag."},
  "bh:-3222,-6739": {d:"Back yard with a red truck and a yellow forklift. The hoop is in the corner by the gap in the fence."},
  "bh:-2768,-6451": {d:"Blue tennis court behind the resort, past the swimming pool."},
  "bh:-2643,-5904": {d:"On the side wall of a pink house by the water."},
