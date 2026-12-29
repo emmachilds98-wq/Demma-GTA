@@ -12,3 +12,5 @@
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
 - 28 Dec: review, SOURCES and UPGRADE-PLAN written; "If it goes wrong" on 36 missions (24 re-checked against quoted text and corrected); 13 activity map buttons; 4 encounter rings.
+
+28 Dec 2026: UPGRADE-PLAN items 1 and 2 done. Next: the queue's next data item (one-guide confirmations, then map).

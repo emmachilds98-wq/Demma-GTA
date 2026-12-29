@@ -40,7 +40,7 @@ const EARN = [
  [1,"Ch 1","Kingfishers: Fishing Shacks camp","close to $2,000","First Illegal Operation, northwest of Key Lento. Search every enemy and bag every stash. A gold weapon icon on the western dock house leads to a free Unique Weapon Variant (one guide)."],
  [1,"Ch 1","Optional drug recoveries","about $900 a package, four packages","Side jobs from Chapter 1 contacts. Favours for Brian and errands for Cal often pay in cash or product too (one guide)."],
  [1,"Ch 1","Smugglers' plane crash and boat wrecks","about $1,500–$2,000 in packages","Random events in the Keys and Grassrivers; sell the packages to a fence (one guide)."],
- [2,"Ch 2","Sell cars to Moses","$1,000+ a car","Port Gellhorn garage. Tracker-free cars only. Scan first; steal on the main road, not beside his garage. About 2 minutes between sales."],
+ [2,"Ch 2","Sell cars to Moses","$1,000+ a car","Port Gellhorn garage. Tracker-free cars only. Scan first; steal on the main road, not beside his garage. About 2 minutes between sales. The guide shows the lower sale price; some lists print 10% more."],
  [2,"Ch 2+","Hunting for Bret (Jason)","up to $2,500","Lummox County. A big boar reportedly paid $2,500."],
  [2,"Ch 2+","Gang hideouts (yellow icons)","varies, often high","Start with low-security ones and sell the goods to a fence straight after."],
  [2,"Any time","Ambrosia Raceway derby","$3,800–$6,300 a win","Legal and repeatable. The figure-eight pays about double the oval."],
