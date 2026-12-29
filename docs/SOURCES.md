@@ -66,3 +66,9 @@ Game-file dumps (LeonidaPedia, kerosene.gg, hash/text dumps). MeowDB, Fandom, Vi
 - **Randy's Wish List and trackers** (29 Dec 2026): raiddex and gamesteed (read the in-game car cards: tracker and price), PowerPyx, IGN, gtaculture, gtaside, Heist Lounge, Polygon, GameSpot. Facts only, own words, no images. Text-only places (Vespucci Island driveways for Furia, Tempesta and Baller Casanova) were left off the map.
 
 **Added 29 Dec 2026 (facts only, own words, no images; credited):** Rare Thief (rarethief.com, plays quests through and compares endings), GTA 6 Bugs (gta6bugs.com, lists its sources per fact), GTA 6 Guides (gta6guides.cc, random events with rewards), Heist Atlas (heistatlas.com, one line per standout; its map spots are GTABase's), IGN wiki standout sets (register and sell prices read off the car card), Rock Paper Shotgun vehicle lists.
+
+## Finds and encounter lists (added 29 Dec 2026)
+- **leonidavice.app** (Vice Sync): the best rolling source of new finds. Read the daily round-ups at `/blog/gta-6-new-glitches-and-easter-eggs-<d>-december-2026`; item pages (`/gta-6/<slug>`) only repeat the one-line summary and place, so don't open them one by one. Ignore exploits.
+- **gta6-japan.com/en/discoveries/<slug>**: full steps for single secrets (English pages).
+- **MetaForge** encounter guide (114) and **Vice Missions** (70): spots, hours and pay for encounters. **HelperGTA6** (449) is built on Open GTA 6 Map: never a second source.
+- **Leonidatake**: special cars. All read through Keenable, text only.
