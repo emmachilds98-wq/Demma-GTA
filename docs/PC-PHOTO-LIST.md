@@ -14,7 +14,7 @@
 | 6. Clothes | 30 |
 | 7. Shops | 19 |
 | 8. Cars and guns | 15 |
-| 9. Map sets (one photo per spot) | 3208 |
+| 9. Map sets (one photo per spot) | 3199 |
 
 ## How to work through it
 
@@ -49,7 +49,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 
 |  | Id | What to get | Where it is in the game | Chapter |
 |-|-|-|-|-|
-| ☐ | `e37` | The pilot, the yacht and the paraglider | Grassrivers wetlands, then open sea west of Bobcat Key | Ch 1 |
+| ☐ | `e37` | The pilot, the yacht and the paraglider | Pelican Valley swamps in the Grassrivers, north-west of Key Lento, then open sea west of Bobcat Key | Ch 1 |
 | ☐ | `e40` | The NPC who knows | Yellow house garage in northern Bellville, near Andy's vape delivery | Ch 1 |
 | ☐ | `e61` | The flamingo spill | Featherstone Island, Lummox County: a wrecked freighter on the beach | Ch 1 |
 | ☐ | `e64` | An actual Easter egg | The very tall red-and-white radio mast in Bluegrass, south Vice-Dale County, north of Hamlet. | Ch 1 |
@@ -67,10 +67,10 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e120` | Mount Chiliad gossip outside the bar | Outside the bar where Jason goes to find Brian, early in Chapter 1 | Ch 1 |
 | ☐ | `e121` | Deep Roots memorial wall | Deep Roots Memorial Sanctuary, just north of Hamlet (the cemetery with Wilson's grave) | Ch 1 |
 | ☐ | `e122` | The Race and Chase 7 post | Snapmatic on your phone, from very early on | Ch 1 |
-| ☐ | `e127` | badlife999 (Juice WRLD lookalike) (one source: may not exist) | An NPC social account tagged badlife999 | Ch 1 |
+| ☐ | `e127` | badlife999 (Juice WRLD lookalike) | An NPC social account tagged badlife999 | Ch 1 |
 | ☐ | `e130` | Toy cars from older GTAs (one source: may not exist) | Scattered in the world | Ch 1 |
 | ☐ | `e131` | Vespucci Island garage keyboard | Home studio in the white house with an iron gate and red brick drive, Vespucci Island | Ch 1 |
-| ☐ | `e132` | Terminator 2 gunman (one source: may not exist) | Hospital escape in Discharge Time, the last Chapter 1 mission | Ch 1 |
+| ☐ | `e132` | Terminator 2 gunman | Hospital escape in Discharge Time, the last Chapter 1 mission | Ch 1 |
 | ☐ | `e133` | Cornfield voice (one source: may not exist) | A cornfield north of Belville, at night | Ch 1 |
 | ☐ | `e136` | Electric Fang arcade cabinet | Electric Fang Tattoo, Coral Avenue, Stockyard, Vice City (same building as the Hub Gallery). Ultimate Edition only | Ch 1 |
 | ☐ | `e137` | Bluegrass weapons warehouse | Hangar with a big blue sliding door by the construction site under the railway bridge, Bluegrass (south of Vice City airport, north of Hamlet and… | Ch 1 |
@@ -80,7 +80,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e144` | Gold boat in the Forbes Marine shed | Inside the Forbes Marine private boat warehouse, Waning Sands, Leonard County | Ch 1 |
 | ☐ | `e145` | Rainbow watch (Crowex Octane Kaleidoscope) | The last island of Casanova Island, north-east Vice City: the fifth house along from the main road | Ch 1 |
 | ☐ | `e148` | CONSUME neon signs | Panos Plaza, Vice City (neon signs around the plaza), at night | Ch 1 |
-| ☐ | `e149` | The Vault stair messages (one source: may not exist) | The Vault nightclub, Downtown Vice City | Ch 1 |
+| ☐ | `e149` | The Vault stair messages | The Vault nightclub, Downtown Vice City (next to Nine1Nine, $30 to get in) | Ch 1 |
 | ☐ | `e150` | Batman figurines hatch (one source: may not exist) | An underwater hatch off the western-most island off the coast of Borrachero Sound, north of the Gulf of Leonida | Ch 1 |
 | ☐ | `e151` | Three mystery payphones (one source: may not exist) | The woods of Mount Kalaga National Park: one near each of the three fire towers still standing (Stone Hills, Switchback and Kalaga) | Ch 1 |
 | ☐ | `e39` | La Llorona | Six night roads in the north. Best one: Sassafras Road in Tallaloko, where it goes under the railway bridge, just north of Bret's shop | Ch 2 |
@@ -115,7 +115,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `r73` | Night drug deal on Abismo Key (one source: may not exist) | West side of Abismo Key, after dark: cars and an airboat round a stash lit by flares | Ch 1 |
 | ☐ | `r83` | Jason and Lucia lookalikes | Roadside near Hamlet; Dexerto also pins one in Port Gellhorn | Ch 1 |
 | ☐ | `r108` | Naked photoshoot by the pier (one source: may not exist) | By a pier in Key Lento | Ch 1 |
-| ☐ | `r139` | Strange noises (the parrot) (one source: may not exist) | Three Sheets Liquor, Key Lento | Ch 1 |
+| ☐ | `r139` | Strange noises (the parrot) | Three Sheets Liquor, Key Lento | Ch 1 |
 | ☐ | `r150` | Your older self | Eager Beaver Express petrol station, Port Gellhorn | Ch 1 |
 | ☐ | `r5` | Car stunt bet | Two people outside a store in Port Gellhorn | Ch 2 |
 | ☐ | `r6` | Egg toss | A stranded driver near Port Gellhorn | Ch 2 |
@@ -157,6 +157,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `m13` | Tow hitch | Most cars that aren't sports or super cars can be given a tow hitch at a mod shop, for boat trailers and towing. It's the Ball Tow Hitch, $700,… | Ch 1 |
 | ☐ | `c23` | Knife flights: Vice City (40) | Fly a plane between two towers with the wings vertical, then level out. Each counts as a stunt. After the first, the map lists them under… | Ch 1 |
 | ☐ | `c24` | Tomás' photo | Home Sweet Home: after the fight in Jason's burning house, take the framed photo of Lucia's son from the small shelf just left of the front door… | Ch 1 |
+| ☐ | `v33` | Dom's Vamos (Fast & Furious) | Red '74 Declasse Vamos with two black stripes and a blower through the bonnet, in the garage of a cream two-storey waterfront villa in west Capri,… | Ch 1 |
 | ☐ | `s10` | Donnie's aviators | Don Gone: on the shelf by the bathroom and bedroom doorway in Donnie's trailer, Key Lento. Pick them up before you leave, then claim them at your… | Ch 1 |
 | ☐ | `p15` | Scuttlebutt Drive Garage (reward, one car) | Key Lento, behind the kayak business on Sunbelt. Reward for finishing all of Cal's fishing dares as Jason (the last is a cobia over 21 lb 1 oz:… | Ch 1 |
 | ☐ | `c36` | Ahol street art (112) | Ahol's Geographies of Trash: 112 pieces of junk with painted eyes, in 11 sets: containers 15, cones 13, pallets 13, buckets 11, mattresses 10,… | Ch 1 |
@@ -166,7 +167,6 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `v36` | Emerus on a car transporter | On the bend by the Gellhorn sign near Gellhorn Raceway, on the back of a parked truck. Unhook it and drive off. It has a tracker, so keep moving if… | Ch 2 |
 | ☐ | `s19` | Extra Sara's Salon styles (Ultimate) | A second set of hair and beard styles for both Jason and Lucia joins Sara's Unisex Salon in Hamlet from Chapter 2. The salon itself shows on the map… | Ch 2 |
 | ☐ | `g24` | Photo/Shoot weapon variants | Reward from Photo/Shoot. | Ch 4 |
-| ☐ | `g54` | DWNPLY's K17 | Headliners: once you've dealt with DWNPLY in the break room, choose to stay in the club. Head for the stage, go left through the door to the right… | Ch 4 |
 | ☐ | `s13` | Nola outfit from Watch It | Watch It: Dre'Quan offers two free looks, Nola Relaxed Attire and Nola Refined Attire. Jason keeps the one you pick and Dre'Quan wears the other.… | Ch 4 |
 
 ## 5. Outfits, worn (34)
@@ -303,14 +303,14 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 |-|-|-|-|-|
 | `cd` | Collectible cards | 555 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
 | `cf` | Cocaine Flamingos | 125 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
-| `uw` | Unique weapon pickups | 6 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
+| `uw` | Unique weapon pickups | 5 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
 | `kt` | Kenton's treasures | 55 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
 | `ud` | Underwater finds and shipwrecks | 45 of 45 | The wreck or sight on the seabed | Dive-site guide video |
 | `md` | Meditation spots | 11 of 11 | The mat and the view | Meditation guide video |
 | `lw` | Luxury watches | 46 of 46 | The watch on its table or shelf | Watch-location video |
 | `hp` | Hidden packages | 347 of 348 | The package and the room or landmark | Hidden-package video |
-| `fs` | Safes | 313 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
-| `sc` | Safe and door codes | 27 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
+| `fs` | Safes | 309 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
+| `sc` | Safe and door codes | 23 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
 | `mt` | Meteorite fragments | 333 of 333 | The glowing rock and the landmark beside it | Meteorite video |
 | `db` | Gold doubloons | 84 of 84 | The seabed spot | Doubloon video (low value: the metal detector finds them) |
 | `mb` | Magazines and books | 151 of 151 | The magazine or book on its table | Magazine-location video |
