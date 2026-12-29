@@ -340,6 +340,14 @@ const TIPS = [
   ["Loot, in order",["Yellow crate in the yard: sunglasses.","Type 9 SMG on the floor by the door, and a Duke 556 rifle by the body in the main hall (both free).","Bag of marked bills on the central table.","First van inside: cocaine from the back.","First office: cocaine on the tables and a Kalinga .50 pistol.","Second office: till cash and a safe on the metal cabinet.","Second van outside the back doors: more cocaine."],{ch:1,u:"One guide."}],
   ["The safe and the card","No code: use Break Open (Triangle / Y), move the right stick slowly until the bar fills quickly and hold it there. Inside are cash, cocaine and the silver Leroy Rook collectible card ($6,000 reward, Vice City Narcos set).",{ch:1,u:"One guide."}],
   ["Before you go","Take a car with a big boot: a saloon fits about four bags, a van more. Selling brings roughly $10,000 to $14,000 without the card, but you need a buyer first: Brian's Lockup (after Lab Fees) or Donnie's Trailer (after Clean Up After Donnie). Donnie pays better for cocaine; both pay very little for marked bills. Both buyers are Chapter 1 only.",{ch:1,u:"One guide."}]]],
+ ["Places that change if you go back",[
+  ["Jason's house","It has three different stages through the story, so look in again after big missions.",{n:1}],
+  ["Donnie's pig pen","After Swamped, go back to the pen: Donnie's red cap and his knife are there to pick up.",{n:1}],
+  ["Hollow Earth stall","Buy Andrew's shirts the first time you see him. Come back later and there's only a sinkhole, with his glasses.",{n:1}],
+  ["Just Married house","West Port Gellhorn. The scene moves on between visits, and later you can go in for a card.",{n:1,ch:2}],
+  ["Starlet Motel","Once it closes at the end of Chapter 2, Room 8 has drugs to take.",{n:1,ch:3}],
+  ["The Vault nightclub","It closes later in the story. Scan its radio poster while it's open.",{n:1,ch:3}],
+  ["Kalaga Reservoir","Change the water level at the dam, then come back two to seven in-game days later.",{n:1,ch:2}]]],
  ["Fishing",[
   ["Get a rod","Free from the start: there's one at the dock behind Jason's house in Key Lento, and more by docks and boats. Hold L1 / LB, go to Equipment and pick the rod. You start with small freshwater and small saltwater lures."],
   ["Cast and catch",["Hold L2 / LT to hold the rod out.","Hold R2 / RT and let go to cast: the longer you hold, the further it goes.","Reel in slowly with the right stick until something bites, then press R2 / RT to hook it.","Push the left stick against the way the fish pulls to tire it, and reel with the right stick when it rests. Pull too hard and the line snaps.","Circle / B resets a cast, or cuts the line once a fish is on."],{n:1}],
