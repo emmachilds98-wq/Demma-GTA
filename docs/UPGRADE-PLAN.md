@@ -10,8 +10,8 @@
 ## Ranked
 | # | Upgrade | Why | How | Lane, size |
 |---|---|---|---|---|
-| 1 | **Make the car sale prices consistent** | We hold 271 prices from mixed sources: about 145 are the figure with a 10% bonus, about 90 the plain one. GTABase's figures run exactly 10% above Dexerto's (gtamapped counts 54), and GTA+ adds 10% at Pay 'n' Spray (Push Square, Rockstar via GamesRadar+) | `VINFO[id][1]` in `data/weapons.js`. A price is boosted if it divides by 11 and price x 10/11 is a multiple of 50 (21 prices fit both: check those by source). Confirm on a sample against Dexerto, store the plain price, say "+10% with GTA+" once | Data, small |
-| 2 | **"Keep your Professional rating" line on each mission** | The Criminal Profile affects the ending, yet only 11 of 145 walkthroughs say what earns or costs the bonus. Lootmapped's pages state it per mission | One pass over Chapters 3 to 5, then 1 and 2. Same pages: check our choices, rewards and missables as you go (Chapter 4 before she gets there) | Data, one big batch |
+| 1 | ~~Car sale prices~~ Done 28 Dec (107 rows; see CONFLICTS) | About 70 rows still look 10% high with no plain source | Recheck against Leonida360 scans after a patch | Data, small |
+| 2 | ~~Professional rating lines~~ Done 28 Dec for Ch 3 to 5 (11 missions; field `pro`) | Chapters 1 and 2 not checked | Only if asked | Data, small |
 | 3 | **Real pictures where there are none** | Private site: about 63 secrets, 29 encounters, 31 cars, 20 shops. Public: 229 of 505 finds, secrets and encounters (`docs/COVERAGE.md`) | Chapter 3 first. GTA BOOM guide pages are the best current source | Pictures, PC |
 | 4 | **One full page per mission and secret** | Cars, guns, finds and shops have one; missions spread steps, choice, map, pictures and warnings over folds | From the app lane's own next steps; also Activities ahead of guns for shared words, a "how to hack" answer, and the floating Back circle covering row arrows on Collect | App |
 | 5 | **Confirm the one-source items** | 36 finds, 32 secrets and 17 encounters still say one guide or unconfirmed | Eggflag, Dexerto, gtascoop, Field Guide pages. Never count a copy (`docs/SOURCES.md`) | Data |

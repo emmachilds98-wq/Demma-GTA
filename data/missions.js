@@ -1201,3 +1201,28 @@ for (const [k, v] of Object.entries({"Heavy Lifting": "Tail too close at night a
 /* 28 Dec 2026: the same for Chapter 3 missions (Lootmapped per-mission pages). */
 for (const [k, v] of Object.entries({"Dealer's Choice": "Any shooting at the handover costs the Professional bonus; fists are enough for the man with the bag (one guide).", "Dubious Provenance": "If you turn Halifax down, ring him back: the offer and parts 2 and 3 go at the end of Chapter 3 (one guide).", "South Leonida Real Estate": "Back off if the marker over the car fills yellow. At the last house follow Mia on foot, or the objective won't finish, and pick up a better gun from the first enemies you drop (one guide).", "Here, Kitty Kitty": "The neighbour's $20 tip must be cash in your pocket, not BuckMe. Use fists on the vagrants (one guide).", "Boobie Time": "Stay close on the Seashark; if the bag sinks, dive where it went under. This is Jason's mission, so switch to him if the club marker doesn't show (one guide).", "Caught Slipping": "Stay on the first thief: the bag search only appears once he's down. A leg shot is enough. There's no phone call to wait for; it starts when you walk up to the apartment (one guide).", "Crosstown Traffic": "Lucia missing the train is scripted: run to the next station. Take the rifle and armour from the rear seats before the first jet ski, and turn hard right with Karim at the bridge (one guide).", "Credit Check": "Equip the mask from the items wheel before every bank. For a Professional rating shoot guns out of guards' hands or hit their knees. The alarm at the last bank is scripted, so take the drawers and go (one guide).", "Clonin' Keys, Makin' GS": "Keep moving: red lights and jams help the tracker, and heavy crashes eat the condition bonus. Only the area around Randy's garage stops the tracker. In the hack, push only when the indicator is pink (one guide).", "Sinfrontera National Bank": "Draw no weapon inside; hold the prompt until each check registers and keep going until Raul says it's enough (one guide).", "The Missing Link": "Let Monty go too deep too early and he dies, which costs the Professional bonus. Take his pistol from the photo room floor: it's only there. Lucia starts this one alone (one guide).", "Bricked Up": "Park a block away, not in the red zone. Without the red bag in the first room there's no $3,500 and no Professional bonus. Lose the police before the club (one guide)."})) if (WALKM[k] && !WALKM[k].fail) { WALKM[k].fail = v; WALKM[k].src = (WALKM[k].src ? WALKM[k].src + ", " : "") + "Lootmapped"; }
 for (const [k, v] of Object.entries({"Security Expert": "Stay right behind Jason and use Focus to track the guards; slip in when one leaves by the back door (one guide).", "Cooties": "Avoid big crashes: wrecking the car or throwing the passengers out fails it (one guide).", "Car Service": "Leave the guard dog alone unless it attacks: shooting it costs a large part of the criminal bonus, and shooting gang members brings more through the gates (one guide).", "Ride Or Die": "Letting staff see you rob anyone can fail the mission (one guide)."})) if (WALKM[k] && !WALKM[k].fail) { WALKM[k].fail = v; WALKM[k].src = (WALKM[k].src ? WALKM[k].src + ", " : "") + "gtasixguide"; }
+/* 28 Dec 2026: "Keep your Professional rating" lines, each checked against the wording of the mission's Lootmapped page. Missions whose page says nothing have none. The same advice is taken out of fail/need so it shows once. */
+for (const [k, v] of Object.entries({
+  "Dealer's Choice": "Nobody fires: any gunfire at the handover loses the bonus (one guide).",
+  "First Impressions": "Shoot tyres, engines or officers' legs. Killing every officer pushes your criminal rating towards Violent (one guide).",
+  "Credit Check": "Shoot guns out of guards' hands or hit their knees (one guide).",
+  "Company Property": "Keep every crate on the truck for a Professional bonus (one guide).",
+  "The Missing Link": "Keep Monty alive through every question; lowering him too far kills him (one guide).",
+  "Bricked Up": "Take the red bag in the first room (one guide).",
+  "The Cartel Heist": "Shoot guns out of enemies' hands instead of killing them, and avoid needless kills (one guide).",
+  "VCIA Takedown": "After the truck crash, shoot Omar in the leg or knock him out rather than killing him (one guide).",
+  "Close Surveillance": "Get the drone back to the van for a Professional bonus (one guide).",
+  "Delivery Method": "Get in and out unseen (one guide).",
+  "Bird in the Hand": "Reach the hangar's roof hatch without being detected (one guide)."
+})) if (WALKM[k]) WALKM[k].pro = v; else console.warn("no walkthrough " + k);
+{
+  const cut = (k, f, a, b = "") => { const W = WALKM[k]; if (W && W[f]) { W[f] = W[f].replace(a, b).trim(); if (!W[f]) delete W[f]; } };
+  cut("Dealer's Choice", "fail", /^Any shooting.*$/);
+  cut("Credit Check", "fail", /For a Professional rating shoot guns out of guards' hands or hit their knees\. /);
+  cut("The Missing Link", "fail", /, which costs the Professional bonus/);
+  cut("Bricked Up", "fail", / and no Professional bonus/);
+  cut("The Cartel Heist", "need", /, shoot guns out of hands rather than killing \(counts towards a Professional rating\),/, ",");
+  cut("VCIA Takedown", "fail", /\. After the truck crash, a leg shot or knockout on Omar gives a Professional bonus \(one guide\)\./, " (one guide).");
+  cut("Delivery Method", "fail", /\. Getting in and out unseen gives a Professional bonus \(one guide\)\./, " (one guide).");
+  cut("Bird in the Hand", "fail", /A gunfight before the roof hatch costs the Professional bonus, so knock guards out\./, "Knock guards out rather than starting a gunfight.");
+}

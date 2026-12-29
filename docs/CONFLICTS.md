@@ -233,3 +233,8 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - RydeMe unlock: most say Buck Me (Ch 1), PowerPyx says Ch 2. Kept both.
 - Scooters: "no scooter rental" (earlier) vs Shift-E rentable e-scooters on Ocean Drive (a guide + JustBOZ video). App now says rentable, price unpublished.
 - Losing police on transit: a Steam guide says yes; Leonida Secrets says untested. App marks it disputed.
+
+## 28 Dec 2026, car sale prices
+- Lists differ by exactly 10% (GTABase-style vs Dexerto). Leonida360's own card scans match the lower figure for 57 of 59 cars where one applies, so the app uses it (100 rows). Cause of the 10% not stated by any source (GTA+ adds 10% on owned cars, which may or may not be it).
+- About 40 more cars differ from the Leonida360 scan by another amount (e.g. Emerus $30,000 scanned); left as they were.
+- About 70 rows look 10% high but no source prints a lower figure; left as they were.
