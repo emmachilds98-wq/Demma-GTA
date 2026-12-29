@@ -1405,6 +1405,109 @@ const LYPT = {
  "kt:-3241,-7524": {"d":"South side of the Nuestra Señora de la Ética Laxa wreck (quick dive south of Barnacle Beauties). Buried: sweep with the metal detector, then dig."}
 };
 /* 29 Dec 2026: every stunt jump (ramp, direction, landing, challenge), knife flight and bridge (GTA Playbook, one guide, own words; matched to our pins by the game's own names). The unnamed marks from the second map sit beside named ones, so their text points there. */
+/* 29 Dec 2026: where each safe sits in the building, from GTA Playbook's safe list (played on PS5), matched to our pins by shop, address or the card inside */
+Object.assign(LYPT, {
+ "fs:-3164,6978": {
+  "d": "Redshaw's General Store, back room, on the green filing cabinet. No code: Break Open. About $1,800."
+ },
+ "fs:-311,4247": {
+  "d": "The 24/7 in Waning Sands: in the office, on the filing cabinet next to the desk. No code: Break Open. About $1,640."
+ },
+ "fs:-1262,6352": {
+  "d": "Xero Food Mart, Millport: in the office, on the filing cabinet next to the rack with the monitor. No code: Break Open. About $1,870."
+ },
+ "fs:-1281,1009": {
+  "d": "Xero Food Mart, Rockridge: in the office, on the filing cabinet under the plant. No code: Break Open. About $2,320."
+ },
+ "fs:-1187,703": {
+  "d": "Dorado Pawn Shop: upstairs, in the corner behind the counter. No code: Break Open."
+ },
+ "fs:-296,94": {
+  "d": "All That Glitters, the jewellery store: in the back room. No code: Break Open."
+ },
+ "fs:-294,174": {
+  "d": "Peacock, the jewellery store: behind the inside door with the guard. No code: Break Open."
+ },
+ "fs:-6423,3053": {
+  "d": "At the back of Buck's Jewelry & Pawn. No code: Break Open."
+ },
+ "fs:-6534,3974": {
+  "d": "The abandoned Gellhorn Drive-In: a small green safe on the desk in the dark little office. No code: Break Open. About $200 and the gold Lexi Campbell card."
+ },
+ "fs:-3288,-2966": {
+  "d": "Leonida Truck Stop: in the back office, between the TV and the desk. No code: Break Open. About $770."
+ },
+ "fs:-1671,-557": {
+  "d": "Park Apartments by the airport: the ground-floor flat with the pink bedroom, on the floor behind the plastic drawers. No code: Break Open. About $90."
+ },
+ "fs:-1182,2642": {
+  "d": "The cream house on Harmony Drive: in the bedroom's walk-in closet, on the shelf under an envelope. No code: Break Open. About $180 and the gold Leroy Rook card."
+ },
+ "fs:-950,-941": {
+  "d": "Sunrise Motel's south garage on Bayside Drive: on the shelf behind the toilet paper. No code: Break Open. About $70 and the gold Anthony Herndon card."
+ },
+ "fs:-6845,539": {
+  "d": "LTD Food Mart, Capri: in the office, on the black filing cabinets next to the white box. No code: Break Open. About $2,290."
+ },
+ "fs:490,1216": {
+  "d": "Vespucci Mansion living room: one of the two safes either side of the gun wall. No code: Break Open. About $1,100 (one source)."
+ },
+ "fs:483,1216": {
+  "d": "Vespucci Mansion living room: one of the two safes either side of the gun wall. No code: Break Open. About $1,100 (one source)."
+ },
+ "fs:-2803,4512": {
+  "d": "Code: 4242. Big Day Motel, south wing: at the back of room 115. Enter the code or blow it open with a sticky bomb. Holds the silver Quinton Allen card."
+ },
+ "fs:-6495,3787": {
+  "d": "Prairie Court trailer: at the back, on the red cabinet. The code differs in every game: read the green note on the workbench, under the laptop."
+ },
+ "fs:-3954,-4094": {
+  "d": "Safe code: 0072. Computer password: CLEAVES. In the outpost's main house, next to the computer. Turn the power on first. About $1,000 and the note for the boat shack."
+ },
+ "fs:-1150,5341": {
+  "d": "About $9,000. Mount Hailes Club: in the Pro Shop office, just north of the clubhouse. It's the safe with the gold trophy on top, and it has a keypad."
+ },
+ "fs:-1049,757": {
+  "d": "Augie's Accounting, the yellow building with the red roof: in the office wall cabinet, between the green binders and the lamp. No code: Break Open. About $520 and a Novak Laurent Argonaut watch."
+ },
+ "fs:-7079,456": {
+  "d": "The pale yellow house on Clovis Way. No code: Break Open. About $170."
+ },
+ "fs:-3859,-4957": {
+  "d": "Code: 44017. The red-and-white camper on the sandy south-west shore of Cottonmouth Lake: a small black safe on the minifridge, under the microwave. About $220 and the bronze Laki Maivia card."
+ },
+ "fs:2023,-493": {
+  "d": "The southernmost storage unit by the beach: use the forklift to move the pallets first. The safe is on a filing cabinet. About $1,090 and the gold Maleek Rivers card."
+ },
+ "fs:-461,1835": {
+  "d": "Top-floor office. Code seen: 2217. Lot6 Warehouse: a small black safe on a grey filing cabinet against the red wall. Go in by the blue roof door. One guide says the code differs in every game, so if 2217 fails, read the green note on the white desk."
+ },
+ "fs:-671,1549": {
+  "d": "Codes seen: 7448 and 4138. In the back bedroom's dresser, between the blue suitcase and a pile of clothes. The code differs in every game, which is why players report different ones: read the green note on the flowered wall, left of the front door. Holds the gold Robbie Stine card."
+ },
+ "fs:-6860,223": {
+  "d": "Code seen: 1237. If the code fails, that's normal: jewellers' codes change every time. Read the note in the back room or get it from the clerk."
+ },
+ "fs:-1970,174": {
+  "d": "In the RON station's office, by the desk. No code: Break Open."
+ },
+ "sc:-1139,377": {
+  "d": "Casa Guardia, upstairs in the room with the Cuban flag: between the windows, behind the desk. Ch 3. Safe take about $9,605 (one source)."
+ },
+ "sc:-1437,176": {
+  "d": "In the wood-panelled office, in the corner next to the window. It has a plant on top. Ch 3."
+ },
+ "sc:-653,676": {
+  "d": "The abandoned hotel's ground floor: the safe is on top of the filing cabinet. Cash and a Crowex Ambassador watch. Ch 3."
+ },
+ "sc:-1263,1200": {
+  "d": "The back room of the garage, left of the shelves with the old TVs. Ch 3."
+ },
+ "sc:154,5289": {
+  "d": "Inside the bunker, behind the rusty red door, which has its own keypad. Ch 3."
+ }
+});
+
 Object.assign(LYPT, {
  "sj:-1027,-1347": {d:"Knife flight. North to south, or the other way. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
  "sj:-1040,-1536": {d:"Ramp at the edge of the roof, level 5. Drive south: over the street and metro line. Optional challenge: clear a metro train."},
