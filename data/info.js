@@ -575,7 +575,7 @@ const TIPS = [
   ["Kyle McKittrick (Ch 2)","Crop-duster pilot with a farm near the motel. Do his Chapter 2 farm jobs before Checking Out. He pays $1,000 for the chemicals job whether you pay the bikers or not."],
   ["Bret Vogel (Ch 2, Jason)","Jason's Army friend who runs a hunting business in the north. Hunting jobs pay up to about $2,500."],
   ["Joey (any time)","Mechanic at Coastal Auto Care, Key Lento. Phone him to have your car delivered or repaired."],
-  ["Alvan West (Ch 2)", "The tip-line man behind the missing-tourist posters in Port Gellhorn. Go to his last meeting alone."],["Boobie Ike (Ch 3)","Vice City businessman: property, the Jack of Hearts strip club and a recording studio. Your way into Vice City work."],
+  ["Alvan West (Ch 2)", "The tip-line man behind the missing-tourist posters in Port Gellhorn. His last meeting ends differently if you go alone or together."],["Boobie Ike (Ch 3)","Vice City businessman: property, the Jack of Hearts strip club and a recording studio. Your way into Vice City work."],
   ["Royce Jones (Ch 4)","Owns the VYB nightclub in Vice City but won't open it while Dante Fresh holds blackmail tapes over him. You meet him with Dre'Quan at Doight d'Or in Watch It; Fresh Evidence gets the tapes back."],
   ["Briana (Ch 4)","Works for Royce Jones: she is at his side in Watch It, and in Fresh Evidence she takes the tapes recovered from Dante's mansion (one source)."],
   ["Dre'Quan Priest (Ch 3)","Runs Only Raw Records from a studio in the Jack of Hearts. His jobs involve the rap duo Real Dimez."],
