@@ -31,7 +31,7 @@ const MISS = [
  ["m2-13", 2, "Slam Dunk: search the airstrip for extra cash before you leave.", "one guide", "m"],
  ["sq2-0", 2, "Alvan's missing tourists: best finished this chapter; one guide says it can get stuck if you finish it in Chapter 3. Save first.", "one guide", ""],
  ["sq2-3", 2, "Wyman's cars: the Ultimate Edition buggy task goes when the chapter ends.", "", ""],
- ["e3", 2, "Serial killer finale: loot the body and the guns before you leave the scene.", "", "m"],
+ ["e3", 2, "Serial killer finale: you only see one ending. Alone for the mine; together, walking in as Jason, for his glasses.", "", "m"],
  ["m2-12", 2, "Pay Linda the motel bill (about $900) at reception before Slam Dunk: one guide saw it rise to about $1,080 when she came to the room (the GTA 6 Wiki only gives $900), and paying gets Lucia's necklace back if Jason bought it in Chapter 1.", "", ""],
  ["m2-1", 2, "Take Care of Jason: the visits only count while the motel icon is pink (until Breakfast Run starts). They move his recovery and the relationship on.", "one guide", "w"],
  ["m2-5", 2, "Pick Up A Gun (Gellhorn Outfitters or the weapon locker): one of Lucia's motel-stage errands, do it while it's offered.", "one guide", ""],

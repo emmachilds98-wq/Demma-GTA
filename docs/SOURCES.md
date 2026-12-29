@@ -64,3 +64,5 @@ Game-file dumps (LeonidaPedia, kerosene.gg, hash/text dumps). MeowDB, Fandom, Vi
 
 - **Leonida360** (leonida360.com, added 28 Dec 2026): vehicle sale prices; rows marked "Played - read its card" are first-hand in-game readings, so they beat list copies. Keenable reads it. Facts only.
 - **Randy's Wish List and trackers** (29 Dec 2026): raiddex and gamesteed (read the in-game car cards: tracker and price), PowerPyx, IGN, gtaculture, gtaside, Heist Lounge, Polygon, GameSpot. Facts only, own words, no images. Text-only places (Vespucci Island driveways for Furia, Tempesta and Baller Casanova) were left off the map.
+
+**Added 29 Dec 2026 (facts only, own words, no images; credited):** Rare Thief (rarethief.com, plays quests through and compares endings), GTA 6 Bugs (gta6bugs.com, lists its sources per fact), GTA 6 Guides (gta6guides.cc, random events with rewards), Heist Atlas (heistatlas.com, one line per standout; its map spots are GTABase's), IGN wiki standout sets (register and sell prices read off the car card), Rock Paper Shotgun vehicle lists.

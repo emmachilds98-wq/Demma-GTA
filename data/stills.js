@@ -1077,7 +1077,6 @@ const STILLS = {
 ["e27", ["yt-sS9UqwupxdI-0010", "yt-sS9UqwupxdI-0014", "yt-sS9UqwupxdI-0034", "yt-sS9UqwupxdI-0042"]],
 ["e99", ["yt-mLp5tyoufvg-0006", "yt-mLp5tyoufvg-0046", "yt-mLp5tyoufvg-0086"]],
 ["v49", ["yt-sm3x2KG82OQ-0126", "yt-sm3x2KG82OQ-0006", "yt-sm3x2KG82OQ-0016", "yt-sm3x2KG82OQ-0026", "yt-sm3x2KG82OQ-0096", "yt-sm3x2KG82OQ-0116", "yt-sm3x2KG82OQ-0136", "yt-sm3x2KG82OQ-0166"]],
-["v33", ["yt-b5sQEF7QKqg-0026", "yt-b5sQEF7QKqg-0031", "yt-b5sQEF7QKqg-0041"]],
 ["lkLm-dewy-neutral", ["yt-37HDrapMlhU-0176", "yt-IPb14NdItwE-0222"]],
 ["lkLm-new-money", ["yt-37HDrapMlhU-0191", "yt-IPb14NdItwE-0210"]],
 ["lkLm-ethereal-diamond-dust", ["yt-37HDrapMlhU-0216"]],
