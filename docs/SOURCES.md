@@ -56,3 +56,4 @@ Gamersky's player-marked map (about 4,500 own points; no download or licence, so
 Game-file dumps (LeonidaPedia, kerosene.gg, hash/text dumps). MeowDB, Fandom, ViMap, gta.wiki (block tools: don't work around). gta6database (no copying). igrandtheftauto and State of Leonida (link only). wantlas uses State of Leonida's map: reference only.
 
 - **Leonida360** (leonida360.com, added 28 Dec 2026): vehicle sale prices; rows marked "Played - read its card" are first-hand in-game readings, so they beat list copies. Keenable reads it. Facts only.
+- **Randy's Wish List and trackers** (29 Dec 2026): raiddex and gamesteed (read the in-game car cards: tracker and price), PowerPyx, IGN, gtaculture, gtaside, Heist Lounge, Polygon, GameSpot. Facts only, own words, no images. Text-only places (Vespucci Island driveways for Furia, Tempesta and Baller Casanova) were left off the map.

@@ -164,7 +164,7 @@ const srv = http.createServer((q, r) => {
   // Map index column (6 Dec 2026): the game's tabs as icons; a tab opens its panel, Only these shows just that tab, nothing touches progress
   { await p.evaluate(() => { location.hash = "map"; }); await wait(900); const s0 = await state();
     const rail = await p.evaluate(() => [...document.querySelectorAll("#mapIx [data-ix]")].map(b => b.dataset.ix));
-    t(rail.slice(0, 9).join() === "per,sto,rob,act,exp,veh,wea,sty,food", "map index: nine tabs in the game's order", rail.join());
+    t(rail.filter(x => x !== "qst").slice(0, 9).join() === "per,sto,rob,act,exp,veh,wea,sty,food" && rail[2] === "qst", "map index: nine tabs in the game's order, our Quest maps after Missions", rail.join());
     const rb = await p.evaluate(() => { const r = document.querySelector("#mapIx").getBoundingClientRect(), m = document.querySelector("#lmap").getBoundingClientRect(), last = [...document.querySelectorAll("#mapIx button")].pop().getBoundingClientRect(); return r.left >= m.left && r.top >= m.top && r.bottom <= m.bottom && last.height > 0; });
     t(rb, "map index: the column sits inside the map");
     await p.evaluate(() => document.querySelector('#mapIx [data-ix="wea"]').click()); await wait(300);
@@ -910,6 +910,19 @@ const srv = http.createServer((q, r) => {
     t(/^0\|0\|true$/.test(e) || /^[1-9]\d*\|0\|false$/.test(e), "collect: with Found only on, no empty groups show and an empty list says why", e);
     await p.reload(); await wait(1500); t(await p.evaluate(() => { const b = document.querySelector('[data-colshow="all"]'); return !!b && b.getAttribute("aria-pressed") === "true" && !document.querySelector("#colList").classList.contains("onlyfound"); }), "collect: the filter is back on All when the app opens");
     await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); delete s.colOnly; localStorage.setItem("leonida-guide", JSON.stringify(s)); }); }
+  // 29 Dec 2026 (Emma: Randy's cars on the map): the quest card shows only his layer, ticking cars off hides their spots, and her own filters come back untouched
+  { const ctx4 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx4.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("randy layer: page error: " + e.message));
+    await q.addInitScript(s => { if (!sessionStorage.getItem("rg")) { sessionStorage.setItem("rg", 1); localStorage.setItem("leonida-guide", JSON.stringify(s)); } window.__noBrief = 1; }, {...SEED, ch: 3, fch: 3});
+    await q.goto(base + "#map"); await q.waitForTimeout(2500); const lyn = () => q.evaluate(() => +document.body.dataset.lyn), n0 = await lyn(), mf0 = await q.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("leonida-guide")).done));
+    await q.evaluate(() => document.querySelector('.rwb [data-lyo="rw"]').click()); await q.waitForTimeout(900); const n1 = await lyn(), all = await q.evaluate(() => LAYERS.rw.pts.length);
+    t(n1 === all && await q.evaluate(() => /^Only Randy's car list/.test(document.querySelector("#mapN").textContent) && !document.querySelectorAll("#lmap .atmd").length), "randy layer: the quest card shows only his car spots", n1 + " of " + all);
+    t(await q.evaluate(() => RWL.every(c => LAYERS.rw.pts.some(p => p[3].includes(c[1])))), "randy layer: every car has a spot");
+    await q.evaluate(() => document.querySelector('.rwb [data-rwd="gro"]').click()); await q.waitForTimeout(500);
+    t(await lyn() === all - 1 && await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); return s.rwd.gro === 1 && /1 of 15 delivered/.test(document.querySelector(".rwb").textContent); }), "randy layer: Delivered hides that car's spot and is saved");
+    t(await q.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("leonida-guide")).done)) === mf0, "randy layer: other ticks untouched");
+    await q.evaluate(() => document.querySelector('[data-mf="lyonly"]').click()); await q.waitForTimeout(900); t(await lyn() === n0 - 1, "randy layer: closing it brings her own filters back", n0 + " -> " + await lyn());
+    await q.evaluate(() => document.querySelector('#mapIx [data-ix="qst"]').click()); await q.waitForTimeout(400); t(await q.evaluate(() => !!document.querySelector('#pinSheet .mfr[data-mf="ly:rw"]') && !!document.querySelector('#pinSheet [data-lyo="rw"]')), "randy layer: Quest maps has its switch and Show only this");
+    await ctx4.close(); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
   { const ctx3 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }); const q = await ctx3.newPage(); q.setDefaultTimeout(8000); q.on("pageerror", e => fails.push("fan layers: page error: " + e.message));
