@@ -38,7 +38,7 @@ def build(root):
         if not (os.path.exists(full) and os.path.getmtime(full) >= os.path.getmtime(raw)):
             im = Image.open(raw)
             im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
-            if im.mode == "RGBA":  # item renders on transparent backgrounds: flatten onto the app's dark card colour
+            if im.mode == "RGBA" and not k.startswith("px-du-"):  # item renders on transparent backgrounds: flatten onto the app's dark card colour (Dress up figures keep their see-through background)
                 bg = Image.new("RGB", im.size, (26, 22, 38)); bg.paste(im, mask=im.split()[3]); im = bg
             w = min(FULL_W, im.width)
             im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(full, "WEBP", quality=80, method=6)

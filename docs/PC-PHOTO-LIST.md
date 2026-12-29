@@ -2,19 +2,19 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**283 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**295 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 9 |
-| 2. Secrets | 57 |
+| 2. Secrets | 69 |
 | 3. Encounters | 21 |
 | 4. Finds | 12 |
 | 5. Outfits, worn | 34 |
 | 6. Clothes | 141 |
 | 7. Shops | 0 |
 | 8. Cars and guns | 9 |
-| 9. Map sets (one photo per spot) | 3129 |
+| 9. Map sets (one photo per spot) | 3127 |
 
 ## How to work through it
 
@@ -41,7 +41,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (57)
+## 2. Secrets (69)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -88,6 +88,13 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e180` | SOS Island | A small island west of Watson Bay with SOS laid out on the beach | Ch 1 |
 | ☐ | `e181` | Bungee jumper under Emerald Bridge (one source: may not exist) | Under Emerald Bridge | Ch 1 |
 | ☐ | `e185` | Radio mast callbox | The tall radio mast in south Vice-Dale County | Ch 1 |
+| ☐ | `e187` | Franklin's green motorbike | Key Lento Canoes & Kayaks: the yellow building behind a fence by the Kahuna Souvenir and Swimwear shop, near Jason's house | Ch 1 |
+| ☐ | `e190` | On board the cruise ship | The Lazaretto Cruise Ship, moored at the cruise terminal in Port Vice City | Ch 1 |
+| ☐ | `e192` | The scam call centre | A garage in Waning Sands, northern Vice City | Ch 1 |
+| ☐ | `e194` | Garbage Island | Open water west of Bobcat Key, on the way to SOS Island. It isn't on the pause map | Ch 1 |
+| ☐ | `e196` | The stylist's rimless glasses | Clip & Fade, Stockyard, Vice City, next to Stock 305 | Ch 1 |
+| ☐ | `e197` | The burnished superbike (one source: may not exist) | The terracotta mansion on Sabal Circle, Starfish Island: a tall arch with dark wooden double doors, across from the tall monument | Ch 1 |
+| ☐ | `e198` | The army truck in the old hangar | Southpoint Airfield, the small airstrip south of Hamlet by Gullet Marsh | Ch 1 |
 | ☐ | `e82` | Abandoned laundromat wall safe | An abandoned laundry in north-west Belville, a little south of the Biker Hideout (The Thirsty Wolf) | Ch 2 |
 | ☐ | `e83` | Joel's guitar in the mushroom house (one source: may not exist) | The mushroom-shaped buildings near the East Lummox County bridge where the ghost girl appears at midnight | Ch 2 |
 | ☐ | `e95` | We Came Together | Game Horde video game shop, Port Gellhorn | Ch 2 |
@@ -102,7 +109,12 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e183` | Gellhorn Fun Fair | The closed fairground in Port Gellhorn, over the railway from Moses's workshop | Ch 2 |
 | ☐ | `e184` | Flag on Mount Kalaga | The rocky summit of Mount Kalaga, Lummox County | Ch 2 |
 | ☐ | `e186` | Faces on the Ambrosia police wall | Ambrosia police station, the wall of suspect photos | Ch 2 |
+| ☐ | `e188` | Teal snorkel pickup | Under a grey house on stilts at Ignatius Road and Gellhorn Avenue, west Port Gellhorn near the beach: white fence, boat on a trailer | Ch 2 |
+| ☐ | `e191` | The bear in the cafe pen | Black Bear Cafe, north edge of Emerald Springs | Ch 2 |
+| ☐ | `e193` | Play catch with your partner | The small football field in Ambrosia, just north of the Florence & Co. pawn shop (not the stadium) | Ch 2 |
 | ☐ | `e152` | Niko Bellic's car (one source: may not exist) | A garage at a house in Belville, close to Andy's new place from Chapter 3 | Ch 3 |
+| ☐ | `e189` | Love Fist's van and jet | Autograph Aviation hangar, north side of the airport (VCIA): the hangar on its own north of the VCIA name on the map, first on the left inside the… | Ch 3 |
+| ☐ | `e195` | The card in Fleeca's storage room | Fleeca bank, Peacock Bay, southern Vice City | Ch 3 |
 | ☐ | `e138` | Niko Bellic cameo | Two cutscenes near the end of the story, in the Giorgio shipping job | Ch 5 |
 
 ## 3. Encounters (21)
@@ -386,7 +398,7 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 | Set | What | Spots with no photo | Photo should show | Source |
 |-|-|-|-|-|
 | `cd` | Collectible cards | 550 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
-| `cf` | Cocaine Flamingos | 125 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
+| `cf` | Cocaine Flamingos | 124 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
 | `uw` | Unique weapon pickups | 5 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
 | `kt` | Kenton's treasures | 48 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
 | `ud` | Underwater finds and shipwrecks | 44 of 45 | The wreck or sight on the seabed | Dive-site guide video |
@@ -397,7 +409,7 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 | `sc` | Safe and door codes | 9 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
 | `mt` | Meteorite fragments | 333 of 333 | The glowing rock and the landmark beside it | Meteorite video |
 | `db` | Gold doubloons | 84 of 84 | The seabed spot | Doubloon video (low value: the metal detector finds them) |
-| `mb` | Magazines and books | 151 of 151 | The magazine or book on its table | Magazine-location video |
+| `mb` | Magazines and books | 150 of 151 | The magazine or book on its table | Magazine-location video |
 | `cp` | Clothing pickups and playlists | 89 of 89 | The clothing where it lies | Free-clothes video |
 | `sa` | Ahol street art | 114 of 114 | The poster or mural | Street-art video |
 | `wp` | Free weapon pickups | 247 of 250 | The weapon where it lies | Weapon-location video |

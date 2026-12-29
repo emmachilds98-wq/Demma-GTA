@@ -101,12 +101,13 @@ Emma, 29 Dec 2026: "you can bulk copy but usage is low right now", "just adjust 
 
 GTABase's map has about 4,900 player photos, one per spot: safes 267, meteorites 311, flamingos 125, packages 401, cards 504, doubloons 99, Ahol art 112, stunt jumps 130, encounters 456, easter eggs 273, standout cars 281, clothing pickups 54, parachutes 67 and more. We lack a photo for about 3,000 pins (`docs/PC-PHOTO-LIST.md` §9).
 
-1. The 75 list pages are saved: private repo, branch `claude/pc-photos`, `inbox/gtabase_pages/`. `python -I jobs/gtabase_lists.py <that folder> spots.json` gives one row per spot (id, picture, title, area, description). They were read on 29 Dec; no need to fetch them again.
-2. Titles repeat ("Cocaine Flamingo"), so matching needs positions. On Emma's PC, fetch `gtabase.com/images/gta-6/maps/gtab-map/markers.js` (id to position). Use it only to match pins we already have; don't import positions from it.
-3. Match each of our pins with no photo to the nearest spot of the same kind (within about 30 m, and the area must agree). Write the matches in the shape of `jobs/gtabase_named.json`. Order: safes, cards, flamingos, packages, Kenton's treasures, watches, clothing pickups, encounters, easter eggs, then meteorites, art, jumps, doubloons.
-4. On her PC: `python jobs/gtabase_named.py <out> <your list>.json`. One request every 3 seconds (3,000 pictures is about 2.5 hours); it stops itself if the site refuses. Never speed it up. Push every 300.
-5. Look at a contact sheet of each part, skip map-only or wrong ones, add rows to `pics.json` (`ly:<layer>:x,y` ids), build with `tools/private_pics.py`, push, deploy, run `tools/pc_photos.js`.
-6. Space: the private deploy stops at 19,500 files. It was 14,119 with 5,986 pictures, so about 4,600 more fit after today. Leave out SCOOP boxes, bridges and loot boxes.
+**State, 29 Dec 23:50: matching is done, only the fetch is left.** The list is `jobs/every_pin1.json` in the private repo: 1,875 pictures, one per spot (28 named secrets, encounters and finds first, then safes, cards, flamingos, packages, treasures, watches and so on; car pins later because they already show the car's own picture).
+
+1. The matching used words only (`tools/match_pins.py`, private repo): name, area and where-text, best match both ways, and the area has to agree. GTABase scrambles its position file (`markers.js`) on purpose, so **don't decode or use it**. About 1,300 pins have wording too plain to match ("Meteorite Fragment", "Hidden package") and are left without a photo rather than guessed.
+2. On Emma's PC, in the private repo: `python jobs/gtabase_named.py <out> every_pin1.json`. One request every 3 seconds, about 2 hours; it resumes, and stops itself if the site refuses. Never speed it up. Push to `claude/pc-photos` `inbox/every_pin1/` every 300.
+3. For each part: `python tools/pics_match.py spots <folder> 0 60 sheet.jpg`, look, then `... batch <folder> 0 60 batch.json <numbers to leave out>` and `... add <folder> batch.json`. Leave out map-only, wrong, nude or leaked-looking ones.
+4. Build with `tools/private_pics.py`, run `pics_match.py ids`, push, deploy, run `tools/pc_photos.js`. Pictures at most 1280 px wide and about 120 KB. **Wait for the app thread's split of pin photos out of the start-up file before publishing this batch** (load time).
+5. Space: the private deploy stops at 19,500 files; this list fits. SCOOP boxes, bridges and loot boxes are left out.
 
 ## Ranked
 | # | Upgrade | Why | How | Lane, size |

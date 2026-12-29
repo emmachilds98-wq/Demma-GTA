@@ -9,7 +9,7 @@ Pictures from other sites go **only** in the private repo (`emmachilds98-wq/Demm
 ## Steps
 
 1. **Fetch** (on the PC, in a clone of the private repo). Each script in `jobs/` takes an output folder, makes one request every 3 seconds, resumes where it stopped, and ends itself if the site refuses twice. Never speed it up or work around a refusal.
-   - `python jobs/gtabase_named.py <out> [list.json]`: exact pictures from a list. Default list is `jobs/gtabase_named.json`; copy its shape for the big job.
+   - `python jobs/gtabase_named.py <out> [list.json]`: exact pictures from a list. Default list is `jobs/gtabase_named.json`; copy its shape for other lists. The big job's list is ready: `every_pin1.json`.
    - `python jobs/gtabase_lists.py <gtabase_pages folder> spots.json`: turns the saved GTABase list pages into rows. No fetching.
    - `jobs/gtabase.py`, `gtaboom3.py`, `gtaboom4.py`: finished; kept as patterns.
 2. **Keep the raw pictures**: push them to private branch `claude/pc-photos`, `inbox/<job>/`, with the job's `list.json`. Push every 300 or so in case the PC goes off.
