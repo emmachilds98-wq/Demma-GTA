@@ -288,3 +288,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Saving the Twin Flames safety vest: one guide puts it in the Dodos job, another in Billy's second mission. Card says so.
 - **Ambrosia's county** (29 Dec 2026): Kelly (HeistAtlas, our own card text; gtadb's county-labelled places next to the town are Kelly) against Leonard (AlcastHQ, RetroBroker). PowerPyx's place list leaves it out. Kept as Kelly; the county line on the map (`COUNTYL`) follows that.
 - **BuckMe limits** (29 Dec 2026): checking $15,000 / $100,000 / $500,000 / $2,000,000 at Buck Me, Coffee Break, Credit Check, start of Ch 4 (seven guides). Second savings goal: $10,000 (Vice, one GTABase page) or $100,000 (GTA Bites, games.gg, gta6-life, Indiatimes, and the in-game message as quoted): used $100,000. Garage 20%: Credit Check alone, or also $100,000 saved: card says both.
+- Scam call centre (e192): Waning Sands (three fan maps) or by Lake Leonida in Ambrosia (Sportskeeda). Card uses the maps.
+- Teal snorkel pickup (e188): locked or open, guides disagree. Card says bring the Key Cloner.
+- '92 Mammoth Patriot (e198): Southpoint Airfield in every guide; PC Gamer also lists one at Mile Zero Air Station.

@@ -1051,6 +1051,7 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2026-12-29","12 more secrets: hidden cars and bikes, a cruise ship you can board, a scam call centre and more.","e187"],
  ["2026-12-29","Savings and bank limits: when each one goes up.","tip:Savings limit and bank limit: when they go up"],
  ["2026-12-29","Map: see which cars turn up in each area.","ly:oc"],
  ["2026-12-29","Map: 1,158 buildings you can walk into.","ly:eb"],

@@ -2659,3 +2659,5 @@ if (typeof ALIAS !== "undefined") { const NICK = [["Mercedes", ["merc", "amg"]],
 
 /* film cars: search words */
 if (typeof ALIAS !== "undefined") Object.entries({"d390":["mad max"],"d412":["ghostbusters","ecto-1","ecto 1"],"d304":["scarface","tony montana"],"d441":["smokey and the bandit","bandit"],"d120":["jurassic park"],"d355":["batmobile","batman"]}).forEach(([k, v]) => { ALIAS[k] = (ALIAS[k] || []).concat(v); });
+/* 29 Dec 2026: exact places from guides */
+Object.assign(VSPOT, {"d182": "behind the LOADING AREA shutter at Key Lento Canoes & Kayaks, near Jason's house", "d266": "at the back of the old hangar at Southpoint Airfield, south of Hamlet", "d362": "behind the jet in the Autograph Aviation hangar, north side of the airport (VCIA)", "d379": "in the Autograph Aviation hangar, north side of the airport (VCIA); it can't be registered", "d561": "in the garage with a 2 on its shutter at the flight school, east side of the airport (VCIA): silver with red and white markings", "d565": "in the lockup marked Section A by the car park at the airport (VCIA): gold frame, wide tyres"});
