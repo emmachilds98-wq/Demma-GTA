@@ -7,7 +7,20 @@
 - Every mission but one entry has a walkthrough. "If it goes wrong" now covers 25 of 38 in Chapter 3 and 24 of 50 in Chapters 4 and 5.
 - Two site hunts on 28 Dec found almost nothing we lack. The gains now are in **accuracy, depth per mission, pictures and ease of use**, not more lists.
 
-## Whole-field review, 29 Dec 2026: WAITING FOR EMMA'S CHOICE (build nothing from it before she picks)
+## Whole-field review, 29 Dec 2026: EMMA PICKED ALL BUT V4 (29 Dec, 21:49)
+*Her steer: "make the design much closer to these much better versions on the sites we looked at", keeping our core content and structure. Least usage, best quality: each batch opens one area once, checks once, goes live once. "Stop photos and pc use until all other done" (21:50): no photos, no PC; put picture needs in `docs/PC-PHOTO-LIST.md`. The YouTube outfit video is still on hold.*
+
+| Batch | App thread (js/, app.css, index.html) | Data thread (data/*.js, docs) |
+|---|---|---|
+| 1 | Map left side (live), V1, shared card and header styles, V18 mark | V2 short answers (`SHORT` in `data/tldr.js`), V5 spot groups (`ONEOF` in `data/map.js`): **done** |
+| 2 | Your look dress-up, V11 | V12: compare clothes, add real gaps |
+| 3 | V2, V3, V10 | V21, V22, V23, V24 |
+| 4 | V5, V6, V7 (moving ticks needs a recorded migration) | V13, V25 map data |
+| 5 | V13, V16, V25 on the map | V9, V19 facts, and any data V14, V17, V20 need |
+| 6 | V9, V14, V17, V19, V20 pages | V26 |
+| Last | V15, then how V8 photos show on a pin | V8 photos and V19 faces, on the PC, once everything else is done |
+
+*Agree a data format with the other thread in one message before filling it. Strike a row when it is live.*
 *About 280 sites, maps and apps found, about 70 read, 50 seen at phone width. Emma gets a private review page with side-by-side pictures; the numbers below match it. Lane: A = app thread, D = data, P = pictures on her PC. S = one short batch, M = most of a day, B = several sessions.*
 
 | # | Upgrade | Best example | Lane, size |
@@ -15,22 +28,22 @@
 | V1 | Clear the top of every page: one heading, one filter button, first card near the top (Collect's first item starts about two thirds down) | GTA 6 Missables, GTA Playbook | A, M |
 | V2 | "Short answer" box first on every quest, find and pin; then photo, then steps (words are in `TLDR` and `ENCX.start`) | GTA Playbook | A + D, M |
 | V3 | Side missions list: text at full width, Walkthrough button under it | MetaForge checklist | A, S |
-| V4 | Map zoomed out shows area names with "N left"; real pins when zoomed in; hold a type to see only it. Every pin stays on by default (her rule) | Long Road to 100 | A, M |
+| ~~V4~~ | **NOT PICKED, don't build.** Map zoomed out shows area names with "N left"; real pins when zoomed in; hold a type to see only it. Every pin stays on by default (her rule) | Long Road to 100 | A, M |
 | V5 | Tick one spot, clear the item's other possible spots (we have nothing like it) | GTABase, the thing players praise most | A + D, M |
 | V6 | One set of ticks: Collect ticks and map-set ticks (`st.lyf`) joined, with a recorded migration | MetaForge | A, M |
 | V7 | 100% page in the game's own three groups, each line opening only its remaining pins | MetaForge | A, S |
-| V8 | Photo on every pin (the GTABase job above; still needs her word) | GTABase | P, B |
+| V8 | **LAST, after everything else.** Photo on every pin (the GTABase job above). The PC thread found only about 850 of 3,000 pins match safely by name; tell Emma before it restarts | GTABase | P, B |
 | V9 | Area pages (U5) | | A + D, M |
 | V10 | Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
 | V11 | Outfit card: total price, number of shops, trip that skips Got pieces (reuse `lktrip`) | GamerFits, GTA BOOM wardrobe | A, S |
 | V12 | Clothes gap: outfit sites list 4,232 (Vice and Seek) to 7,700 (gtaoutfit) items, we have 1,022; compare by name first, colours may be counted apart | Vice and Seek | D, M |
 | V13 | Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
 | V14 | Own idea: "On your way", up to three unfound things near a mission's start or end | | A, S |
-| V15 | Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
+| V15 | **LAST, with V8.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
 | V16 | "Clue first" switch: area and one hint, "I'm stuck" shows the pin | Leonida Leads | A, S |
 | V17 | What's new page (U11) | Field Guide, vice-city.app | A, S |
 | V18 | One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |
-| V19 | People pages with faces and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
+| V19 | People pages (facts first; faces wait with V8) and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
 | V20 | Car and gun pages in the game's style (U10) | | A, M |
 | V21 | Loose tick lists: v25's 17 SCOOP container cars need spots; g57 card should count its own 4, not 412; Moses' Futo (Draper Island docks) and Hellion (Orchard Ave) need pins; e16 posters and e148 signs need ticks; confirm Riata 3 (-2585,-4520) and Kit Car 1 (840,1383). Use `{tick,name,at,t}` steps (`docs/CHECKS.md`) | | D, S |
 | V22 | Last ~25 shop and petrol safes (GTA Playbook safe-locations) | | D, S |
