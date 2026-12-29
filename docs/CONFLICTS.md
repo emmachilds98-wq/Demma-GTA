@@ -278,3 +278,5 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - No Paws Clause cash (r24): $12,500 and $15,000 both seen on reward screens.
 - Ferris wheel scene (e129): 3 of 4 hearts (GameSpot, gta6-life) or 4 of 4 (Power Up Gaming).
 - Brother To Brother: Eurogamer finished it in Chapter 4, so it doesn't close with Chapter 3; Race Against Yago is the timed one.
+- Serial killer finale (e3, sq2-0): glasses by going together as Jason (Rare Thief, PC Gamer, games.gg) or by going alone (neoncoast, viceboard, gta6sec). Relationship boost with both endings (Rare Thief, PC Gamer). Three guns in the mine (several) or nothing there (Rare Thief). Doable in Chapter 5 (Rare Thief).
+- Dom's Vamos (v33): west Capri garage (Dexerto, games.gg, gta6cheatshq); the older Lummox video spot is a different Vamos.

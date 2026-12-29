@@ -17,7 +17,7 @@ What newer sites have that we still lack is mostly **how-to answers and per-thin
 | R3 | **Where to find particular cars** | 57 road vehicles have no place or "seen around". Playbook has about 80 one-car pages | Data |
 | R4 | **One-line "what to look for" on the barest map layers** | Stunts, races, under-bridge, luxury watches, fishing hotspots, arcade machines (names only). Belongs with the pins work | Pins |
 | R5 | **Secrets Playbook covers in depth** | tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher: check steps and rewards | Data |
-| R6 | One-source confirmations (item 5 below; about 45 done 29 Dec, left: e3, e37, e52, e98, e126 to e130, e132, e149, e150, e152, r35, r54, r123, r129, r139, and register prices) and new patch notes (next expected about 4 Jan, rumour) | | Data |
+| R6 | One-source confirmations (item 5 below; about 45 done 29 Dec, 14 more the same evening; left, searched twice with no second source: e126, e130, e150, r35, r123, r144 reward, v38, and register prices for v7, v14, v29, v51) and new patch notes (next expected about 4 Jan, rumour) | | Data |
 
 ### Thin sections, thinnest first (29 Dec 2026; Emma: "Increase detail across more of the app like the new websites… easier to understand")
 Measured by how much each entry says. Plain wording, quick to follow mid-game. Data lane works down the list.
@@ -27,7 +27,7 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | T1 | **Animals to photograph and hunt** (`ANIMALS`, 220) | Done 29 Dec | Where, when, how to approach, what it's worth |
 | T2 | **Fish** (`FISH`, 35) | Fine: spot and lure for all 35 | Nothing better found 29 Dec |
 | T3 | **Trophies** (`TROPHIES`, 42) | Done 29 Dec (`TRH`) | How to get it fastest, what's missable |
-| T4 | **Cars with no place** (57; 29 Dec: 150 one-off cars got a spot in `VSPOT`, then 13 ordinary models; then 34 trucks, trains, police and rebuilt cars; left: taxis, police boats and helicopters, lifeguard, Journey II, Clipper II) | "Seen around" or nothing | R3 above |
+| T4 | **Cars with no place** (57; 29 Dec: 150 one-off cars got a spot in `VSPOT`, then 13 ordinary models; then 34 trucks, trains, police and rebuilt cars; taxis and police boats done; no known spot: Police Buzzard, news and ambulance Mavericks, Rhode Police, lifeguard quad and pickup, police Crake, Bison and Landstalker) | "Seen around" or nothing | R3 above |
 | T5 | **Unique guns and cars** (`WUNQ`, `VSPOT`) | 21 guns clearer 29 Dec, best and missable list in Tips; rest are a short place line | What it does better, exact spot, missable or not |
 | T6 | **Magazines** (`MAGS`, 28) | Exact spot for all but mj4 and mj10 to polish (13 rewritten 29 Dec) | Where to stand, what it teaches |
 | T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | Done 29 Dec: `GOPH` (all 39), `sg` stores (35) in `LYPT`. Left: 22 banks, 7 payday loans | Way in, guards, loot, when it refills |

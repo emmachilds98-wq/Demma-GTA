@@ -44,7 +44,7 @@ out.push("# Photos to get on Emma's PC", "", `*Made by \`node tools/pc_photos.js
   "6. Every 50 or so: `python3 tools/private_pics.py build <pics repo>`, check, push, deploy, then run this script again.", "",
   `## 1. WAiNK scans (${wn.length})`, "", "Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages that start `gtaboom.com/gta-6-waink-locations-`: `mariana-county-fde6` (1 to 26), `vice-dale-county-dfd4` (27 to 64), `kelly-leonard-counties-fd76` (65 to 87), `lummox-county-f434` (88 to 108). Match by name. A few extra ones (QR codes, posters, the painted cat) aren't in those 108, so take a video frame. **Large Lure is stop 41.** Afterwards replace the weak pictures: Pelican Valley tower, sand vehicles, Wonder Whale, Fleeca Field.", "");
 tb(["", "Id", "Scan", "What it looks like and where"], wn.map(([k, p]) => ["☐", `\`ly:${k}:${p[0]},${p[1]}\``, esc(p[3]), cut(esc(p[4]).replace(/^(Curiosity|Landmark|Sculpture)\. /, ""), 170)]));
-const S3 = "Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list.";
+const S3 = "Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list.";
 out.push(`## 2. Secrets (${sec.length})`, "", S3 + " Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.", ""); item(sec);
 out.push(`## 3. Encounters (${enc.length})`, "", S3 + " Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).", ""); item(enc);
 out.push(`## 4. Finds (${col.length})`, "", S3, ""); item(col);
@@ -52,9 +52,9 @@ out.push(`## 5. Outfits, worn (${ofDoc.length})`, "", "These outfit cards still 
 tb(["", "Outfit", "Who", "Name", "Piece to photograph"], ofDoc.map(r => ["☐", `\`${r[0]}\``, r[1], r[2], r[3].replace(/^whole outfit came out wrong: /, "All of it: ")]));
 out.push(`## 6. Clothes (${clo.length})`, "", "Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.", "");
 tb(["", "Id", "Piece", "How you get it"], clo.map(([b, r]) => ["☐", `\`${exId("ci", [b, r[0]])}\``, esc(r[0]), cut(esc(r[2]), 110)]));
-out.push(`## 7. Shops (${shops.length})`, "", "A photo of the shop front. Source: a shop tour video, or the shop's page on gta6bible.com or GTABase.", "");
+out.push(`## 7. Shops (${shops.length})`, "", "A photo of the shop front. Source: a shop tour video, or the shop's page on GTABase or GTA BOOM.", "");
 tb(["", "Id", "Shop", "Kind", "Where"], shops.map(s => ["☐", `\`${s[0]}\``, esc(s[1]), s[2], cut(esc(s[3]), 110)]));
-out.push(`## 8. Cars and guns (${cars.length + guns.length})`, "", "Source: gta6bible.com, GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.", "");
+out.push(`## 8. Cars and guns (${cars.length + guns.length})`, "", "Source: GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.", "");
 tb(["", "Id", "Name", "Kind"], [...guns, ...cars.slice().sort((a, b) => /no stats published/.test(a[2]) - /no stats published/.test(b[2]))].map(c => ["☐", `\`${c[0]}\``, esc(c[1]), esc(c[2])]));
 out.push("## 9. Map sets", "", "One photo per spot is the aim, most useful sets first. Print any set's spots, with ids and where to look, with `node tools/pc_photos.js <pics repo> <set>`. Long Road to 100's drawings are at `longroadto100.com/doodles/<name>.svg` (each guide page lists the names); check its terms first.", "");
 tb(["Set", "What", "Spots with no photo", "Photo should show", "Source"], LAY.map(l => [`\`${l[0]}\``, LAYERS[l[0]].name, `${bare(l[0]).length} of ${LAYERS[l[0]].pts.length}`, l[1], l[2]]));
