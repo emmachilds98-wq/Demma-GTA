@@ -299,6 +299,17 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => { const z = [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent); return z && z.querySelectorAll("li.pk").length === 2; }), "choices: a pick in decision 3 doesn't clear the pick in decision 1");
     await p.evaluate(() => [...document.querySelectorAll('.chz[data-cn="Dubious Provenance"]')].find(x => x.offsetParent).querySelectorAll('li.pk .pkbtn').forEach(b => b.click())); await wait(500);
     await p.evaluate(() => { location.hash = "missions"; }); await wait(300); await p.evaluate(() => { const b = document.querySelector('#chbar button[data-f="2"]'); if (b) b.click(); }); await wait(300); }
+  { // 29 Dec 2026: a full page for every mission, side quest, secret and encounter
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(500); const dn0 = JSON.stringify((await state()).done);
+    const r = await p.evaluate(() => { const ids = [...Object.keys(M).flatMap(c => M[c].map((_, i) => "m" + c + "-" + i)), ...Object.keys(SIDE).flatMap(c => SIDE[c].map((_, i) => "sq" + c + "-" + i)), ...SECRETS.map(x => x[0]), ...ENC.map(x => x[0])], el = document.querySelector("#itemPg"), b = document.createElement("button"); document.body.appendChild(b); const bad = [];
+      for (const id of ids) { b.dataset.ipg = id; b.click(); if (el.hidden || el.dataset.self !== id || el.scrollWidth > innerWidth + 1 || /undefined|\[object|NaN/.test(el.innerText)) bad.push(id); } b.dataset.ipg = "m1-3"; b.click(); b.remove(); return { n: ids.length, bad }; });
+    t(r.n > 400 && !r.bad.length, "full pages: every mission, side quest, secret and encounter opens, fits and reads cleanly", r.bad.slice(0, 8).join(" ") || r.n); await wait(400);
+    await p.click('#itemPg [data-ipj="st"]'); await wait(700);
+    t(await p.evaluate(() => { const e = document.querySelector("#itemPg"), h = document.querySelector("#ips-st").getBoundingClientRect(); return !e.hidden && e.scrollTop > 0 && h.top < 140; }), "full page: the Steps button scrolls to the steps");
+    await p.evaluate(() => document.querySelector("#itemPg .iptk input").click()); await wait(300); t(!!(await state()).done["m1-3"] !== !!JSON.parse(dn0)["m1-3"], "full page: Done ticks the mission");
+    await p.evaluate(() => document.querySelector("#itemPg .iptk input").click()); await wait(300);
+    await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(400);
+    t(await p.evaluate(() => document.querySelector("#itemPg").hidden && location.hash === "#missions") && JSON.stringify(Object.keys((await state()).done).sort()) === JSON.stringify(Object.keys(JSON.parse(dn0)).sort()), "full page: Back closes it, ticks unchanged"); }
   { // 28 Dec 2026 search pass 4: everyday questions get an answer, and no "Did you mean" guess that only mentions the words
     await p.evaluate(() => { location.hash = "now"; }); await wait(300);
     const ask = async q => { await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(700); return p.evaluate(() => ({ b: [...document.querySelectorAll("#resList .it.qbest")].map(x => x.textContent).join(" "), a: (document.querySelector("#resList .qans") || {}).textContent || "", open: document.querySelectorAll("#resList details.sgrp[open]").length, all: document.querySelector("#resList").textContent })); };
