@@ -164,10 +164,10 @@ const srv = http.createServer((q, r) => {
   // Map index column (6 Dec 2026): the game's tabs as icons; a tab opens its panel, Only these shows just that tab, nothing touches progress
   { await p.evaluate(() => { location.hash = "map"; }); await wait(900); const s0 = await state();
     const rail = await p.evaluate(() => [...document.querySelectorAll("#mapIx [data-ix]")].map(b => b.dataset.ix));
-    t(rail.filter(x => x !== "qst").slice(0, 9).join() === "per,sto,rob,act,exp,veh,wea,sty,food" && rail[2] === "qst", "map index: nine tabs in the game's order, our Quest maps after Missions", rail.join());
+    t(rail.join() === "per,sto,qst,rob,exp", "map index: five main tabs in the game's order (Quest maps after Missions), the rest behind More", rail.join());
     const rb = await p.evaluate(() => { const r = document.querySelector("#mapIx").getBoundingClientRect(), m = document.querySelector("#lmap").getBoundingClientRect(), last = [...document.querySelectorAll("#mapIx button")].pop().getBoundingClientRect(); return r.left >= m.left && r.top >= m.top && r.bottom <= m.bottom && last.height > 0; });
     t(rb, "map index: the column sits inside the map");
-    await p.evaluate(() => document.querySelector('#mapIx [data-ix="wea"]').click()); await wait(300);
+    await p.evaluate(() => { if (!document.querySelector('#mapIx [data-ix="wea"]')) document.querySelector('#mapIx [data-ixmore]').click(); document.querySelector('#mapIx [data-ix="wea"]').click(); }); await wait(300);
     t(await p.evaluate(() => !document.querySelector("#pinSheet").hidden && /Weapons/.test(document.querySelector("#pinSheet h3").textContent) && document.querySelectorAll("#pinSheet .ixl .mfr").length >= 3), "map index: Weapons opens its panel with its parts");
     await p.evaluate(() => document.querySelector('#pinSheet [data-mf="ixo:wea"]').click()); await wait(400);
     const only = await p.evaluate(() => ({ pins: +(document.querySelector("#mapN").textContent.match(/\d+/) || [0])[0], rail: [...document.querySelectorAll("#mapIx [data-ix]")].filter(b => b.classList.contains("on") || b.classList.contains("pt")).map(b => b.dataset.ix) }));
@@ -949,7 +949,7 @@ const srv = http.createServer((q, r) => {
     await q.goto(base + "#map"); await q.waitForTimeout(2500); await q.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } });
     await q.evaluate(() => document.querySelector('#mapIx [data-ix="rob"]').click()); await q.waitForTimeout(400);
     t(await q.evaluate(() => { const r = document.querySelector('#pinSheet .mfr[data-mf="ly:bPW"]'); return !!r && !!r.querySelector("svg path[transform]") && !/found/.test(r.textContent); }), "fan layers: Pawn shops has its own switch and glyph in Robberies, no found count");
-    await q.evaluate(() => document.querySelector('#mapIx [data-ix="veh"]').click()); await q.waitForTimeout(400);
+    await q.evaluate(() => { if (!document.querySelector('#mapIx [data-ix="veh"]')) document.querySelector('#mapIx [data-ixmore]').click(); document.querySelector('#mapIx [data-ix="veh"]').click(); }); await q.waitForTimeout(400);
     const gs = await q.evaluate(() => [...document.querySelectorAll("#pinSheet .mfr b")].filter(x => x.textContent === "Gas stations").length + "|" + !!document.querySelector('#pinSheet .mfr[data-mf="ly:bGS"]') + "|" + (document.querySelector('#pinSheet .mfr[data-mf="pc:gas"] small') || {}).textContent);
     t(/^1\|false\|.*2 more dashed/.test(gs), "fan layers: extra gas stations join the one Gas stations switch", gs);
     const n0 = await q.evaluate(() => +document.body.dataset.lyn); await q.evaluate(() => document.querySelector('#pinSheet .mfr[data-mf="pc:gas"]').click()); await q.waitForTimeout(600);
