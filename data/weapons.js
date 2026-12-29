@@ -299,7 +299,7 @@ const WUNQ = [
  ["uv125","Explorer's Knife","","f","Flooded caves through Selkie Hole, Emerald Springs (scuba gear there).",2,"g48",""],
  ["uv126","Shark Knife","","f","Seabed ravine north of the Saint Attaway Islands, by a shark cage.",2,"g46",""],
  ["uv127","Soldier's Combat Knife","","f","Hatch of a half-sunken tank on the shore between Bobcat Bight and Bobcat Key; easiest at low tide.",1,"",""],
- ["uv128","Tallaloko Knife","","f","Evergreen cabin, west side of Lake Tallaloko: upstairs, behind a door with code 7304.",2,"",""],
+ ["uv128","Tallaloko Knife","","f","Evergreen cabin, west side of Lake Tallaloko: upstairs, behind a door with code 7304.",3,"",""],
  ["uv129","Cursed Knife","","f","End of the lighthouse ghosts mystery on Little Hardin Island: follow the trail at night to a sunken wreck.",1,"e36",""],
  ["uv130", "Donnie's Knife", "", "f", "On the wooden table by the pig pen at the Big Pine farm, north Mariana County, where Donnie's story ends. Donnie's hat is in the pen. Come in from the north side: the people there turn hostile if you hang about.", 2, "", ""],
  ["uv131", "Arras Bullhead Speargun", "", "f", "A throwable spear. In SCOOP shipping containers, or left behind by Jimmy the Drunk Sailor, a random character in Key Lento (one guide, GTABase).", 1, "", ""],
