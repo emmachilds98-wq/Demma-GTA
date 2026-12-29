@@ -1,6 +1,7 @@
 # History (5 Dec 2026 and earlier)
 
 ## Archived from HANDOFF on 29 Dec 2026 (E3: Log trimmed to the last 6)
+- **29 Dec 2026, outfits, clothes, cars and guns list** (pictures lane, private repo). gta6vehiclelist.com (robots allow all, plain curl; `/class/<class>/` pages list `/img/v/<slug>.webp` 640x360 in-game frames, many tiles have only an emoji) gave 2 of the 11 named cars: d285 Amloco, d360 Sojourn Taxi (both low-res). The other 9 (police, taxi, air ambulance, news Maverick, VCIA Metromule) have no picture there. Private site at 6,750 pictures. Outfits (34) and clothes (23) not started: they need try-on or mission footage per piece, and the YouTube outfit video stays on hold.
 
 - 29 Dec (app lane; Emma: "make the usage and time spent on checks less ... review everything"): checks now go by what changed (CHECKS.md table), short output, `tools/look.js` and `SMOKE_SHOTS` for looks, HANDOFF and lane files merge without conflicts. Bigger code changes (split index.html, one card builder) wait for Emma in UPGRADE-PLAN E1 to E3.
 - 29 Dec (app lane; Emma OK'd U8, U4, U1, U2 and asked for the walkthrough button to be easier to find): Back/Top pill, Walkthrough button on every card's title row, map-style icons on menus, Big photos in Collect, next-nearest spot on pin sheets. Checks: accuracy 0, smoke 0, regress 407/407 at 420. Next: U7 map rail, U5 area pages, private-site photo tiles for menus.

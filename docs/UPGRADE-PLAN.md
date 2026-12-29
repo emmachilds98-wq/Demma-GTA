@@ -13,11 +13,11 @@
 | Batch | App thread (js/, app.css, index.html) | Data thread (data/*.js, docs) |
 |---|---|---|
 | 1 | Map left side (live), V1, shared card and header styles, V18 mark | V2 short answers (`SHORT` in `data/tldr.js`), V5 spot groups (`ONEOF` in `data/map.js`): **done** |
-| 2 | Your look dress-up, V11 | V12: compare clothes, add real gaps |
-| 3 | V2, V3, V10 | V21, V22, V23, V24 |
-| 4 | V5, V6, V7 (moving ticks needs a recorded migration) | V13, V25 map data |
-| 5 | V13, V16, V25 on the map | V9, V19 facts, and any data V14, V17, V20 need |
-| 6 | V9, V14, V17, V19, V20 pages | V26 |
+| 2 | Your look dress-up, V11 | V12: compare clothes, add real gaps: **done** |
+| 3 | V2, V3, V10 | V21, V22, V23, V24: **done** (V21 steps are in `WALK` under v25, e16, e148; app thread shows them on the cards) |
+| 4 | V5, V6, V7 (moving ticks needs a recorded migration) | V13, V25 map data: **done** (`ENTERB`/`LAYERS.eb`, `ADDR`, `COUNTYL` in `data/map.js`) |
+| 5 | V13, V16, V25 on the map | V9, V19 facts, V17 list: **done** (`AREAS` in map.js, `TIES` and `NEWS` in info.js); V14 and V20 need no new data |
+| 6 | V9, V14, V17, V19, V20 pages | V26: **done** (`CARAREA`, `LAYERS.oc`) |
 | Last | V15, then how V8 photos show on a pin | V8 photos and V19 faces, on the PC, once everything else is done |
 
 *Agree a data format with the other thread in one message before filling it. Strike a row when it is live.*
@@ -36,7 +36,7 @@
 | V9 | Area pages (U5) | | A + D, M |
 | V10 | Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
 | V11 | Outfit card: total price, number of shops, trip that skips Got pieces (reuse `lktrip`) | GamerFits, GTA BOOM wardrobe | A, S |
-| V12 | Clothes gap: outfit sites list 4,232 (Vice and Seek) to 7,700 (gtaoutfit) items, we have 1,022; compare by name first, colours may be counted apart | Vice and Seek | D, M |
+| V12 | **Done 29 Dec.** Other sites' 4,232 to 7,700 count every colour; compared by name there are 2,607 (hair and tattoos included). 118 real gaps added; hats and glasses off people are one tip | Vice and Seek | D, M |
 | V13 | Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
 | V14 | Own idea: "On your way", up to three unfound things near a mission's start or end | | A, S |
 | V15 | **LAST, with V8.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |

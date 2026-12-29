@@ -286,3 +286,4 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Sound4Sound safe: $1,457 (older guide) or $9,046 (GTA Playbook). Both shown.
 - Leonida Carrier Warehouse safe: $7,000 to $12,000 or $18,359 (GTA Playbook). Both shown.
 - Saving the Twin Flames safety vest: one guide puts it in the Dodos job, another in Billy's second mission. Card says so.
+- **Ambrosia's county** (29 Dec 2026): Kelly (HeistAtlas, our own card text; gtadb's county-labelled places next to the town are Kelly) against Leonard (AlcastHQ, RetroBroker). PowerPyx's place list leaves it out. Kept as Kelly; the county line on the map (`COUNTYL`) follows that.

@@ -10,7 +10,7 @@
 | Source | Good for | Reach | Independent? |
 |---|---|---|---|
 | Open GTA 6 Map (github fbritoferreira/gta6, `public/data/locations.json`, CC BY 4.0) | 10,000+ positions, random-event text, shops, standout cars. Game x = x*32-16384, y = 16384-y*32 | raw | Yes, the main map. Copied by many (below) |
-| gtadb.org (CC BY 4.0) | Landmarks, base map tiles | PC or FC (cloud blocked) | Yes |
+| gtadb.org (CC BY 4.0) | Landmarks (`map.gtadb.org/data/6/landmarks.json`: 7,604 named places with street, area, county), base map tiles | PC or FC (cloud blocked) | Yes |
 | GTA VI Field Guide (gtafieldguide.com) | Second map for exact pins; discovery pages with cited outlets | K for pages; map dots PC | Yes as a map (its spots come from GTABase) |
 | GTA 6 Wiki (gta6wiki.wiki) | Missions, mechanics, characters, collectibles | FC | Yes |
 | MapGenie | Second position only | PC | Yes |
@@ -92,7 +92,7 @@ Facts only, own words, no images on the public guide (any site's pictures may go
 
 ### Seen in the whole-field review, 29 Dec 2026 (ideas, not facts, unless noted; read only if a job needs it)
 - **Maps:** leonidaleads.com (clue hunts), g6map.com, vicecitytracker.com, gtasixmap.com, gta6map.vip, gtavi.top, map.gtadb.org, leonidastate3d.com and gta6-madara.com (3D). MapGenie's real address: mapgenie.io/grand-theft-auto-6/maps/leonida.
-- **Clothes (facts worth using, V12):** viceandseek.com, gtaoutfit.com, gamerfits.com, gtaboom.com/gta-6-wardrobe, metaforge.app/gta-6/wardrobe.
+- **Clothes (V12, 29 Dec):** gtafits.com is the one to use: the item sitemap gives every name and colour, item pages say how to get it (read through Firecrawl). gtaboom.com/gta-6-wardrobe lists 346 pieces, metaforge.app wardrobe only player outfits, gtaoutfit.com is one app page with nothing to read in bulk. **viceandseek.com blocks our tools in robots.txt: don't fetch it.** Every outfit site counts each colour as an item, so compare by name.
 - **Trackers and planners:** hundotracker.com, leonidafieldbook.net, novagamingstudio.net, iloveleonida.com, timesaver.gg/tools/gta-6, gta6.mgn.gg, suber.ca, alcasthq.com, leonidacompanion.net, mygta.gg.
 - **Guides:** gta6heists.com, gta-companion.com, vice.guide, vice-city.app, gta6.gg, teamrespawn.net, sixintelhq.com, leonidainsider.com, gta6intel.com, keengamer, overgear, astroboost.gg, space4games.com, gameaccess.info, viceclub.net.
 - **Real places and brands:** pinthescene.com, miamigtatours.com, grandtheft.gg, gta6locations.com.
