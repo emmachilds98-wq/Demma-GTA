@@ -323,6 +323,10 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => { const b = document.createElement("button"); b.dataset.ipg = "a1"; document.body.appendChild(b); b.click(); b.remove(); }); await wait(300);
     t(await p.evaluate(() => { const e = document.querySelector("#itemPg .ez"); return !!e && e.firstElementChild.className === "ezl" && e.querySelectorAll("li").length >= 3; }), "long text: main point first, then bullets");
     await p.evaluate(() => document.querySelector("#itemPg [data-ipx]").click()); await wait(300); }
+  { // 29 Dec 2026: a gang operation link opens its card, not just the page
+    await p.evaluate(() => { const b = document.createElement("button"); b.dataset.jump = "go4"; document.body.appendChild(b); b.click(); b.remove(); }); await wait(900);
+    t(await p.evaluate(() => { const e = document.querySelector('#goList [data-mid="go4"]'); return location.hash === "#crime" && !!e && e.classList.contains("open"); }), "gang operation link: lands on its card, opened");
+    await p.evaluate(() => { location.hash = "missions"; }); await wait(300); }
   { // 28 Dec 2026 search pass 4: everyday questions get an answer, and no "Did you mean" guess that only mentions the words
     await p.evaluate(() => { location.hash = "now"; }); await wait(300);
     const ask = async q => { await p.fill("#q", q); await p.dispatchEvent("#q", "input"); await wait(700); return p.evaluate(() => ({ b: [...document.querySelectorAll("#resList .it.qbest")].map(x => x.textContent).join(" "), a: (document.querySelector("#resList .qans") || {}).textContent || "", open: document.querySelectorAll("#resList details.sgrp[open]").length, all: document.querySelector("#resList").textContent })); };
