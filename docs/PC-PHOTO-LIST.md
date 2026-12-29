@@ -45,7 +45,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 
 ## 2. Secrets (53)
 
-Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
+Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
 |  | Id | What to get | Where it is in the game | Chapter |
 |-|-|-|-|-|
@@ -69,7 +69,7 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `e122` | The Race and Chase 7 post | Snapmatic on your phone, from very early on | Ch 1 |
 | ☐ | `e127` | badlife999 (Juice WRLD lookalike) (one source: may not exist) | An NPC social account tagged badlife999 | Ch 1 |
 | ☐ | `e130` | Toy cars from older GTAs (one source: may not exist) | Scattered in the world | Ch 1 |
-| ☐ | `e131` | Vespucci Island garage keyboard (one source: may not exist) | A garage on Vespucci Island | Ch 1 |
+| ☐ | `e131` | Vespucci Island garage keyboard | Home studio in the white house with an iron gate and red brick drive, Vespucci Island | Ch 1 |
 | ☐ | `e132` | Terminator 2 gunman (one source: may not exist) | Hospital escape in Discharge Time, the last Chapter 1 mission | Ch 1 |
 | ☐ | `e133` | Cornfield voice (one source: may not exist) | A cornfield north of Belville, at night | Ch 1 |
 | ☐ | `e136` | Electric Fang arcade cabinet | Electric Fang Tattoo, Coral Avenue, Stockyard, Vice City (same building as the Hub Gallery). Ultimate Edition only | Ch 1 |
@@ -82,7 +82,7 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `e148` | CONSUME neon signs | Panos Plaza, Vice City (neon signs around the plaza), at night | Ch 1 |
 | ☐ | `e149` | The Vault stair messages (one source: may not exist) | The Vault nightclub, Downtown Vice City | Ch 1 |
 | ☐ | `e150` | Batman figurines hatch (one source: may not exist) | An underwater hatch off the western-most island off the coast of Borrachero Sound, north of the Gulf of Leonida | Ch 1 |
-| ☐ | `e151` | Three mystery payphones (one source: may not exist) | Three payphones spread around Leonida (spots not yet listed by the guides) | Ch 1 |
+| ☐ | `e151` | Three mystery payphones (one source: may not exist) | The woods of Mount Kalaga National Park: one near each of the three fire towers still standing (Stone Hills, Switchback and Kalaga) | Ch 1 |
 | ☐ | `e39` | La Llorona | Six night roads in the north. Best one: Sassafras Road in Tallaloko, where it goes under the railway bridge, just north of Bret's shop | Ch 2 |
 | ☐ | `e56` | Pineapple bus stop | Cicada Avenue near Bluegrass, north of Hamlet | Ch 2 |
 | ☐ | `e81` | Belpoint wreck safe and meteorite | Belpoint, the small island west of Capri in Capri Sound | Ch 2 |
@@ -105,7 +105,7 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 
 ## 3. Encounters (37)
 
-Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list. Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).
+Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).
 
 |  | Id | What to get | Where it is in the game | Chapter |
 |-|-|-|-|-|
@@ -117,7 +117,7 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `r83` | Jason and Lucia lookalikes | Roadside near Hamlet; Dexerto also pins one in Port Gellhorn | Ch 1 |
 | ☐ | `r108` | Naked photoshoot by the pier (one source: may not exist) | By a pier in Key Lento | Ch 1 |
 | ☐ | `r139` | Strange noises (the parrot) (one source: may not exist) | Three Sheets Liquor, Key Lento | Ch 1 |
-| ☐ | `r150` | Your older self (one source: may not exist) | Eager Beaver Express petrol station, Port Gellhorn | Ch 1 |
+| ☐ | `r150` | Your older self | Eager Beaver Express petrol station, Port Gellhorn | Ch 1 |
 | ☐ | `r5` | Car stunt bet | Two people outside a store in Port Gellhorn | Ch 2 |
 | ☐ | `r6` | Egg toss | A stranded driver near Port Gellhorn | Ch 2 |
 | ☐ | `r23` | Three junkies | Room 115 of the Big Day Motel off US-35 at the north end of Ambrosia, next to Jackson's Tire Co. and south of the raceway | Ch 2 |
@@ -144,22 +144,22 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `r144` | Man asleep in your car | Your own parked car in Vice City, often outside a gym in Ocean Beach, Bayside or Stockyard | Ch 3 |
 | ☐ | `r145` | The man who is being tracked (one source: may not exist) | In front of the Suburban store, Downtown Vice City, at night | Ch 3 |
 | ☐ | `r148` | The girl at the gym (one source: may not exist) | Vice City gyms, as Jason without Lucia: Venus Fitness (Ocean Beach), Dynamix Fitness (Bayside) or Zenith (Downtown) | Ch 3 |
-| ☐ | `r149` | Stressed Sahara courier | Beside her broken-down Sahara truck on a freeway; no fixed spot | Ch 3 |
+| ☐ | `r149` | Stressed Sahara courier | Beside her broken-down Sahara truck on a freeway; no fixed spot. Often seen near Yasmani's shop, or southbound between Little Cuba and Downtown at… | Ch 3 |
 | ☐ | `r68` | Mistaken for the valet (one source: may not exist) | Front entrance of the Y hotel, Vice City, about halfway through Chapter 4 | Ch 4 |
 
 ## 4. Finds (16)
 
-Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list.
+Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list.
 
 |  | Id | What to get | Where it is in the game | Chapter |
 |-|-|-|-|-|
 | ☐ | `m3` | Glitter paint | Respray, then press D-pad up or down on a colour for glitter versions. Fine glitter and glitter flip at Stockyard Speedshop. | Ch 1 |
 | ☐ | `m12` | Make a car tougher | Reinforced bumpers and bull bars aren't just looks: they raise Strength, so the car takes less damage when hit and hits harder when ramming. Watch… | Ch 1 |
-| ☐ | `m13` | Tow hitch | Most cars that aren't sports or super cars can be given a tow hitch at a mod shop, for boat trailers and towing. You can't take a trailer into a Pay… | Ch 1 |
+| ☐ | `m13` | Tow hitch | Most cars that aren't sports or super cars can be given a tow hitch at a mod shop, for boat trailers and towing. It's the Ball Tow Hitch, $700,… | Ch 1 |
 | ☐ | `c23` | Knife flights: Vice City (40) | Fly a plane between two towers with the wings vertical, then level out. Each counts as a stunt. After the first, the map lists them under… | Ch 1 |
 | ☐ | `c24` | Tomás' photo | Home Sweet Home: after the fight in Jason's burning house, take the framed photo of Lucia's son from the small shelf just left of the front door… | Ch 1 |
 | ☐ | `s10` | Donnie's aviators | Don Gone: on the shelf by the bathroom and bedroom doorway in Donnie's trailer, Key Lento. Pick them up before you leave, then claim them at your… | Ch 1 |
-| ☐ | `p15` | Scuttlebutt Drive Garage (reward, size not stated) | Key Lento, behind the kayak business on Sunbelt. Reward for finishing all of Cal's fishing dares as Jason (the last is a cobia over 21 lb 1 oz:… | Ch 1 |
+| ☐ | `p15` | Scuttlebutt Drive Garage (reward, one car) | Key Lento, behind the kayak business on Sunbelt. Reward for finishing all of Cal's fishing dares as Jason (the last is a cobia over 21 lb 1 oz:… | Ch 1 |
 | ☐ | `c36` | Ahol street art (112) | Ahol's Geographies of Trash: 112 pieces of junk with painted eyes, in 11 sets: containers 15, cones 13, pallets 13, buckets 11, mattresses 10,… | Ch 1 |
 | ☐ | `v53` | Ganado retro build (Ultimate) | Free retro version of Jason's '70 Ganado at Coastal Auto Care, Key Lento (Map Index, Vehicles, Mod Shops). Ask for it when you service the car with… | Ch 1 |
 | ☐ | `g6` | Shotgun on the motel bed | In your room during Checking Out. Take it before leaving the room. | Ch 2 |
@@ -251,7 +251,7 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 
 ## 7. Shops (19)
 
-A photo of the shop front. Source: a shop tour video, or the shop's page on gta6bible.com or GTABase.
+A photo of the shop front. Source: a shop tour video, or the shop's page on GTABase or GTA BOOM.
 
 |  | Id | Shop | Kind | Where |
 |-|-|-|-|-|
@@ -277,7 +277,7 @@ A photo of the shop front. Source: a shop tour video, or the shop's page on gta6
 
 ## 8. Cars and guns (32)
 
-Source: gta6bible.com, GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.
+Source: GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.
 
 |  | Id | Name | Kind |
 |-|-|-|-|

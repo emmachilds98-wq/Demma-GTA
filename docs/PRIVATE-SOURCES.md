@@ -13,7 +13,7 @@ Facts were always allowed in our own words, so the text gap is small. Privacy ma
 | Source | Held back before | Private site can now take |
 |---|---|---|
 | gtafits.com | item renders | done: 1,210 renders live (pictures thread) |
-| gta6bible.com | vehicle pictures | done in part (pictures thread) |
+| gta6bible.com | vehicle pictures | done in part; since 29 Dec 2026 it shows a human check to tools, so no more fetching |
 | viced.gg | salon and parlour shots | done: 128 shots |
 | Game8 | images (403 on direct open), full piece lists | the lists we linked out to: every piece, colour and price is already in CLOTHES from GTA Town and gtafits, so nothing is lost when the links are hidden |
 | GTA Town (gtatown.com) | piece pictures | pictures: next for the pictures thread |
