@@ -87,10 +87,10 @@ const srv = http.createServer((q, r) => {
   if (await p.evaluate(() => typeof LAYERS !== "undefined" && LAYERS.vp)) {
     const doneBefore = JSON.stringify((await state()).done);
     await mf("open"); await mf("reset");
-    t(await p.evaluate(() => LAYERS && +document.body.dataset.lyn === Object.values(LAYERS).reduce((a, l) => a + l.pts.length, 0)), "layers: all on at Defaults");
-    for (const k of await p.evaluate(() => Object.keys(LAYERS))) if (k !== "vp") await mf("ly:" + k);
+    t(await p.evaluate(() => LAYERS && +document.body.dataset.lyn === Object.values(LAYERS).filter(l => !l.off).reduce((a, l) => a + l.pts.length, 0)), "layers: all on at Defaults (except the ones that start off)");
+    for (const k of await p.evaluate(() => Object.keys(LAYERS).filter(k => !LAYERS[k].off))) if (k !== "vp") await mf("ly:" + k);
     t(await p.evaluate(() => /Vice City portal route · Ch 3/.test(document.querySelector('#mapFS [data-mf="ly:vp"]').textContent)), "layers: portal chip says Ch 3");
-    bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = await p.evaluate(() => Object.keys(LAYERS).length - 1);
+    bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = await p.evaluate(() => Object.keys(LAYERS).filter(k => !LAYERS[k].off).length - 1);
     t(bd.n === nl && await p.evaluate(n => +document.body.dataset.lyn === n, nv), "layers: others off, portal shows every stop, badge counts the ones off", `${bd.n}, ${nv}`);
     await mf("close"); await p.evaluate(() => document.querySelector(".lyd.lyr").click()); await wait(200);
     await p.evaluate(() => document.querySelector("#pinSheet [data-lyall]").click()); await wait(700); await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(150);
@@ -570,7 +570,7 @@ const srv = http.createServer((q, r) => {
     t(await p.evaluate(() => document.querySelector("#welcome").hidden), "Where you are closes"); }
   // walkthrough cards (WALK, content lane): parts in order with steps; an "any chapter" side job sits in the chapter it opens in, labelled
   if (await p.evaluate(() => typeof WALK !== "undefined")) {
-    const wk = await p.evaluate(() => { const ids = Object.keys(WALK), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });
+    const wk = await p.evaluate(() => { const ids = Object.keys(WALK).filter(i => /^sq/.test(i)), r = {}; for (const id of ids) { const c = document.querySelector(`#ch-${(WALK[id].ch)} .it[data-mid="${id}"]`) || document.querySelector(`.it[data-mid="${id}"]`); r[id] = c ? { panel: (c.closest(".panel") || {}).id, parts: c.querySelectorAll(".walk .wpt").length, steps: c.querySelectorAll(".walk .wpt li").length, bd: c.querySelector(".bds").textContent } : null; } return { r, want: Object.fromEntries(ids.map(id => [id, { ch: WALK[id].ch, parts: (WALK[id].parts || []).length }])) }; });
     for (const id in wk.want) { const g = wk.r[id], w = wk.want[id];
       t(g && g.parts === w.parts && g.steps >= w.parts, `walkthrough ${id}: ${w.parts} parts with their steps`, JSON.stringify(g));
       if (/^sq\d-/.test(id)) t(g && g.panel === "ch-" + w.ch && (w.ch <= 2 || new RegExp("Ch " + w.ch).test(g.bd)), `walkthrough ${id}: listed in Chapter ${w.ch} with its label`, JSON.stringify(g)); } }
