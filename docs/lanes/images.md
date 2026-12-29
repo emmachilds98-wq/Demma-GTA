@@ -1,5 +1,11 @@
 # Lane: Plan and add more in-game images
 
+## Picture needs from the data lane (moved from HANDOFF §4b on 29 Dec 2026) (for the pictures thread; newest first, tick off when captured)
+- 18 Dec (lane 2, Emma: "photos as well"): a cloud thread can clone Demma-GTA-pics now (add_repo, push access), but every picture host (gtafits, viced, GTA BOOM media, Firecrawl file fetch) is blocked or refused here, so all new pictures still need the PC. Wanted, top first: (1) step pictures for the cards deepened this pass, saved as px/walk/<key>-<n>.jpg: sq3-2 Mansion Thrax and Delivery Day steps (spa car park with the teal Thrax, ferry, Randy's covered lot, the overpass chase), sq3-4 Steal the Crowex Watch (Blanc & Giroux green back door, Covgari safe, Yasmani's trade menu); (2) the seven Randy Wish List cars in their spots (Growler and Dubsta on Shore Drive, Toros and Itali RSX at NINENINE, Baller ST-D at the Gallivanter showroom, Jubilee and Bloodless Jugular in the Belville circle); (3) Unpacked Comshot 12 bathroom corner (uv74) and the Drug Mule wreck bow (uv95); (4) the open gaps in docs/lanes/images.md (49 Your look items, grills, tattoo worn shots) and the steps still listed in docs/sweep/walk-pics-request.md (648 step pictures on 124 cards are in so far).
+- 12 Dec garages batch: outside shots of Southside Storage (p17, Salton), Shore Court (p18), Paradise Garage (p19, Watson Bay), McClane Garage (p20, Hamlet), Del Rio Boulevard (p21); the eight Real Estate garages p1-p8 have none either.
+- 12 Dec rob list (Money page, ROBS): teddy bear factory (e21), Hamlet warehouse / Apollo Aggregates (g39), Belpoint wreck safe (e81), Donnie's SBW hangar stash (e80), Mount Hailes Country Club safe (e85).
+- Ultimate extras: Stock 305, Electric Fang and Sara's Unisex Salon storefronts (s3), Goodtime Gear mannequins at The Wonder Whale (s18).
+
 **Owns**: `tools/video-stills/stills.json`, `op/y*.json`, `data/stills.js`, `docs/PICTURE-QUEUE.md`, `docs/COVERAGE.md`, `docs/VIDEO-STILLS.md`, picture wiring (`addTo`/`addG`) by request to the usability lane
 
 **Branch and PR**: `claude/project-thread-gqiwzz`, PR 56

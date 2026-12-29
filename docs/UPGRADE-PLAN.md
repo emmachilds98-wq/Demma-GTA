@@ -107,6 +107,6 @@ Goal start screen, saved hunt routes, mission info line. Idea not started: the i
 ### Ask Emma first: cheaper to change, same app (from the 29 Dec review of how we work)
 | # | Change | Why | Size |
 |---|---|---|---|
-| E1 | **Split `index.html`** into `app.css` and a few script files by area (map, collect, looks, search, core), loaded in order like `data/*.js` | Every edit today reads and rewrites a 1.3 MB file whose lines run past 2,000 characters; smaller files mean cheaper reads, smaller diffs and fewer merge clashes. Needs `sw.js` and the build updated, and one full regress run | One Opus day |
+| E1 (done 29 Dec) | **Split `index.html`** into `app.css` and a few script files by area (map, collect, looks, search, core), loaded in order like `data/*.js` | Every edit today reads and rewrites a 1.3 MB file whose lines run past 2,000 characters; smaller files mean cheaper reads, smaller diffs and fewer merge clashes. Needs `sw.js` and the build updated, and one full regress run | One Opus day |
 | E2 | **One card builder** for the 12 card types (missions, side jobs, finds, secrets, encounters, activities, challenges, gang ops, trophies, guns, cars, shops) | The same title row, badges, body and buttons are written 12 times; one builder makes a design change one edit, not twelve | Half a day after E1 |
-| E3 | **Shorter `docs/HANDOFF.md`** (41 KB, read by every new thread): move §4b picture needs to `docs/lanes/images.md` and keep only the last 6 Log lines | Every takeover reads it | Sonnet, small |
+| E3 (done 29 Dec) | **Shorter `docs/HANDOFF.md`** (41 KB, read by every new thread): move §4b picture needs to `docs/lanes/images.md` and keep only the last 6 Log lines | Every takeover reads it | Sonnet, small |
