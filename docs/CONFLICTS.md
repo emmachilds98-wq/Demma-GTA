@@ -269,3 +269,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Monty's 1922 (uv5): photo-room floor, or the back yard of a Rialto house. Two guides agree it moves to the alligator pool steps if left, so no longer missable.
 - Tequesta and La Perle special gun prices (uv54, uv80): $1,557 and $2,502 were 10% off figures; full prices are $1,730 and $2,780.
 - Blimp (d288): two guides list it as a vehicle, GTA Playbook says none can be flown (the white one is a radar balloon). Card shows both.
+- Evergreen Cabin poem email (e10): BURG lab east of Little Hardin Island (older guides) or west of Mile Zero Air Station (GTA Playbook). Card gives both. Jewellery: over $60,000, or $19,200 to $76,800; card uses the range.
+- In the Tall Grass and Cornfield voice (e48, e133) are the same event; e133 points to e48.
+- The man who stares back (e68): he can be beaten by throwing him off the tower (GTA Playbook) or a close shotgun blast (older guide).
