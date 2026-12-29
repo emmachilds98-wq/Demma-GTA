@@ -59,3 +59,6 @@ Update it whenever a push adds a tab, a mark, a data type, a source or a check. 
 - Encounter extras (29 Dec 2026): `ENCX` rows can carry `start` ("How it starts"), `need` ("Bring") and `tips` (a list), shown on the encounter card and its full page. Fill them from GTA Playbook and check against GTA Rocks (`docs/SOURCES.md`); mark one-source rows "r" and say so in `src`.
 - Walkthrough field `pro` (28 Dec 2026) shows as "Keep your Professional rating". Add one only from a source's own wording about that mission, and don't repeat it in `fail` or `need`. Car sale prices (`VINFO[id][1]`) are the lower, pre-bonus figure; Leonida360 card scans win over lists.
 - Walkthrough field `tips` (29 Dec 2026, array on `WALKM[k]`) shows as "Good to know" above the choices. Only things the steps, `need` and `fail` don't already say; no names or outcomes from later missions.
+
+- **Photo list for the PC** (29 Dec 2026): after adding pictures to either repo, run `node tools/pc_photos.js <pics repo>`; it rewrites `docs/PC-PHOTO-LIST.md`. Add a set letter pair (e.g. `hp`) to print that map set's spots.
+- **"About 140 m south-east of …" on map spots** comes from `nearLm` in `index.html`: exact named places in `GPL` plus the WAiNK landmarks, within 900 m. A bad name there is fixed in `GPL`, or skipped in `NLG`.
