@@ -2,18 +2,18 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**180 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**167 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
-| 1. WAiNK scans | 10 |
-| 2. Secrets | 58 |
-| 3. Encounters | 38 |
-| 4. Finds | 13 |
+| 1. WAiNK scans | 9 |
+| 2. Secrets | 57 |
+| 3. Encounters | 21 |
+| 4. Finds | 12 |
 | 5. Outfits, worn | 34 |
-| 6. Clothes | 12 |
+| 6. Clothes | 23 |
 | 7. Shops | 0 |
-| 8. Cars and guns | 15 |
+| 8. Cars and guns | 11 |
 | 9. Map sets (one photo per spot) | 3129 |
 
 ## How to work through it
@@ -25,13 +25,12 @@
 5. Check a site's robots.txt and terms before the first fetch. Sites that block tools stay blocked (`docs/SOURCES.md`).
 6. Every 50 or so: `python3 tools/private_pics.py build <pics repo>`, check, push, deploy, then run this script again.
 
-## 1. WAiNK scans (10)
+## 1. WAiNK scans (9)
 
 Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages that start `gtaboom.com/gta-6-waink-locations-`: `mariana-county-fde6` (1 to 26), `vice-dale-county-dfd4` (27 to 64), `kelly-leonard-counties-fd76` (65 to 87), `lummox-county-f434` (88 to 108). Match by name. A few extra ones (QR codes, posters, the painted cat) aren't in those 108, so take a video frame. **Large Lure is stop 41.** Afterwards replace the weak pictures: Pelican Valley tower, sand vehicles, Wonder Whale, Fleeca Field.
 
 |  | Id | Scan | What it looks like and where |
 |-|-|-|-|
-| ☐ | `ly:wn:-5338,3501` | "Help me, help you, help me" | On the table next to the entrance |
 | ☐ | `ly:wn:-2021,3911` | QR Code (The Thirsty Wolf) | A QR code in the bathroom to scan with Waink. A message arrives after a moment, which may lead to more. |
 | ☐ | `ly:wn:1493,74` | Pout Magazine | Scan the magazine at the top of the building in the balcony lounge to unlock a new makeup style of Lucia |
 | ☐ | `ly:wn:-4085,-3023` | QR Code: Truth Seeker | Scan the barcode hanging up in the building. |
@@ -42,7 +41,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (58)
+## 2. Secrets (57)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -86,28 +85,27 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e173` | Meteorite woman | A beachside sun lounger; reported at Sands of Time, Vinewood Beach and Waning Sands | Ch 1 |
 | ☐ | `e174` | Emerald Springs lookout box (one source: may not exist) | Downstream from the meditation spot at Emerald Springs | Ch 1 |
 | ☐ | `e175` | Photo studio in the gym | Venus Fitness, Ocean Beach | Ch 1 |
-| ☐ | `e176` | Rooftop BMX course | The warehouse district north of Salton, Vice City | Ch 1 |
-| ☐ | `e179` | Sunken ruins (Atlantis) | The sea floor off the Grassrivers coast, south of Watson Bay | Ch 1 |
 | ☐ | `e180` | SOS Island | A small island west of Watson Bay with SOS laid out on the beach | Ch 1 |
 | ☐ | `e181` | Bungee jumper under Emerald Bridge (one source: may not exist) | Under Emerald Bridge | Ch 1 |
-| ☐ | `e39` | La Llorona | Six night roads in the north. Best one: Sassafras Road in Tallaloko, where it goes under the railway bridge, just north of Bret's shop | Ch 2 |
+| ☐ | `e185` | Radio mast callbox | The tall radio mast in south Vice-Dale County | Ch 1 |
 | ☐ | `e82` | Abandoned laundromat wall safe | An abandoned laundry in north-west Belville, a little south of the Biker Hideout (The Thirsty Wolf) | Ch 2 |
 | ☐ | `e83` | Joel's guitar in the mushroom house (one source: may not exist) | The mushroom-shaped buildings near the East Lummox County bridge where the ghost girl appears at midnight | Ch 2 |
 | ☐ | `e95` | We Came Together | Game Horde video game shop, Port Gellhorn | Ch 2 |
-| ☐ | `e105` | Arugula, Shirley's dog (one source: may not exist) | Shirley's house, Key Lento | Ch 2 |
 | ☐ | `e155` | The Just Married house | A turquoise mobile home south of Ignatius Road, west Port Gellhorn | Ch 2 |
-| ☐ | `e156` | The musical road | Westbound I-297 by Exit 1, just south of Millport: a "WE GOT IT!" billboard stands on the right | Ch 2 |
 | ☐ | `e157` | The flower-power cannon | The old cannon just outside Port Gellhorn, Kelly County, where people smoke from the barrel | Ch 2 |
-| ☐ | `e158` | Lovers Lookout wishing well | Lovers Lookout, behind a white gate in south-west Mount Kalaga, near Hoffman Observatory | Ch 2 |
 | ☐ | `e160` | The hidden garage that opens when you sit down | A black garage near the shore on the north tip of Moreau, by the broken bridge | Ch 2 |
 | ☐ | `e161` | Party cave behind the waterfall | Mount Kalaga National Park, south-west of the Kalaga Reservoir: the waterfall under a wooden footbridge | Ch 2 |
 | ☐ | `e167` | Liberty City postcard | Starlet Motel reception, Port Gellhorn | Ch 2 |
 | ☐ | `e177` | Giant Zorb ball (one source: may not exist) | Kalaga National Park, by the Kalaga River west of Millport | Ch 2 |
 | ☐ | `e178` | The Radar mural (one source: may not exist) | Wild Hog Point Radar Base, south-west of Port Gellhorn | Ch 2 |
+| ☐ | `e182` | Nut Busta, the Kill Bill truck (one source: may not exist) | A guarded camp by Lake Tallaloko, just north of Millport, when a car-stealing job sends you there | Ch 2 |
+| ☐ | `e183` | Gellhorn Fun Fair | The closed fairground in Port Gellhorn, over the railway from Moses's workshop | Ch 2 |
+| ☐ | `e184` | Flag on Mount Kalaga | The rocky summit of Mount Kalaga, Lummox County | Ch 2 |
+| ☐ | `e186` | Faces on the Ambrosia police wall | Ambrosia police station, the wall of suspect photos | Ch 2 |
 | ☐ | `e152` | Niko Bellic's car (one source: may not exist) | A garage at a house in Belville, close to Andy's new place from Chapter 3 | Ch 3 |
 | ☐ | `e138` | Niko Bellic cameo | Two cutscenes near the end of the story, in the Giorgio shipping job | Ch 5 |
 
-## 3. Encounters (38)
+## 3. Encounters (21)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).
 
@@ -127,32 +125,15 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `r6` | Egg toss | A stranded driver near Port Gellhorn | Ch 2 |
 | ☐ | `r146` | The self-driving Coil Raiden (one source: may not exist) | Belville, Leonard County | Ch 2 |
 | ☐ | `r147` | Python in a car boot (one source: may not exist) | Belville, Leonard County | Ch 2 |
-| ☐ | `r155` | Highway race for fun | Any motorway; seen by Buckskin Swamp and Tequesta | Ch 2 |
-| ☐ | `r158` | Ambulance drug lab (one source: may not exist) | Six spots around the state | Ch 2 |
-| ☐ | `r159` | Clerk who wants to hold your gun | Any of nine shops, while you rob it | Ch 2 |
 | ☐ | `r160` | Other surprising shop clerks | Shops anywhere; the sleepy one is on shift about 7 p.m. to 6 a.m. | Ch 2 |
-| ☐ | `r163` | Smoking at the petrol pump (one source: may not exist) | Petrol stations | Ch 2 |
-| ☐ | `r27` | Bayside Lombank robbery | Bayside, Vice City | Ch 3 |
 | ☐ | `r48` | Deal under the overpass | A dark lot under an elevated road, a minute from Yasmani's shop, at night | Ch 3 |
 | ☐ | `r52` | Gunman in the passenger seat | Vice City, from Chapter 3: sit alone in a parked car. Most reliable in the car park behind Yasmani's shop, Little Cuba | Ch 3 |
 | ☐ | `r66` | Rival robbers get there first | Convenience, liquor and jewellery stores, banks, and armoured cash trucks in Vice City | Ch 3 |
 | ☐ | `r125` | Car theft lesson (one source: may not exist) | A parking garage in Ocean Beach, Vice Beach | Ch 3 |
 | ☐ | `r131` | Street ambush | Tequesta, Vice City (one map puts it outside a store in Rockridge) | Ch 3 |
-| ☐ | `r138` | Beach grappler | Vice City promenade | Ch 3 |
-| ☐ | `r148` | The girl at the gym (one source: may not exist) | Vice City gyms, as Jason without Lucia: Venus Fitness (Ocean Beach), Dynamix Fitness (Bayside) or Zenith (Downtown) | Ch 3 |
-| ☐ | `r152` | Manny Muscles, the lifeguard | A lifeguard tower on Ocean Beach, about 6 a.m. to 7 p.m. (four towers) | Ch 3 |
-| ☐ | `r154` | The golden statue | Eleven spots, including Beacon Circle by the Bean Machine in Capri | Ch 3 |
-| ☐ | `r156` | Armoured car robbery | Four spots in the city, about 7 a.m. to 7 p.m. | Ch 3 |
-| ☐ | `r157` | Golf cart robbery at the ATM (one source: may not exist) | Seven spots, 7 p.m. to 6 a.m. | Ch 3 |
 | ☐ | `r161` | Suspect on the run | Vice Beach | Ch 3 |
-| ☐ | `r162` | Show-off outside the club | Ten spots by the nightclubs, 7 p.m. to 6 a.m. | Ch 3 |
-| ☐ | `r164` | Rate my outfit (one source: may not exist) | Eight spots in Vice City | Ch 3 |
-| ☐ | `r165` | Deal gone wrong by a helicopter (one source: may not exist) | Three spots, at night | Ch 3 |
-| ☐ | `r166` | Bag handover stick-up (one source: may not exist) | Fifteen spots in the city | Ch 3 |
-| ☐ | `r167` | Alley ambush (one source: may not exist) | Thirteen alleys in the city | Ch 3 |
-| ☐ | `r168` | Paid to go away (one source: may not exist) | One spot in Vice City | Ch 3 |
 
-## 4. Finds (13)
+## 4. Finds (12)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list.
 
@@ -161,7 +142,6 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `m3` | Glitter paint | Respray, then press D-pad up or down on a colour for glitter versions. Fine glitter and glitter flip at Stockyard Speedshop. | Ch 1 |
 | ☐ | `m12` | Make a car tougher | Reinforced bumpers and bull bars aren't just looks: they raise Strength, so the car takes less damage when hit and hits harder when ramming. Watch… | Ch 1 |
 | ☐ | `m13` | Tow hitch | Most cars that aren't sports or super cars can be given a tow hitch at a mod shop, for boat trailers and towing. It's the Ball Tow Hitch, $700,… | Ch 1 |
-| ☐ | `c23` | Knife flights: Vice City (40) | Fly a plane between two towers with the wings vertical, then level out. Each counts as a stunt. After the first, the map lists them under… | Ch 1 |
 | ☐ | `c24` | Tomás' photo | Home Sweet Home: after the fight in Jason's burning house, take the framed photo of Lucia's son from the small shelf just left of the front door… | Ch 1 |
 | ☐ | `v33` | Dom's Vamos (Fast & Furious) | Red '74 Declasse Vamos with two black stripes and a blower through the bonnet, in the garage of a cream two-storey waterfront villa in west Capri,… | Ch 1 |
 | ☐ | `c36` | Ahol street art (112) | Ahol's Geographies of Trash: 112 pieces of junk with painted eyes, in 11 sets: containers 15, cones 13, pallets 13, buckets 11, mattresses 10,… | Ch 1 |
@@ -213,7 +193,14 @@ These outfit cards still show a drawing. Each needs one clear front-on photo of 
 | ☐ | `of-y2k-l4` | Lucia | Lip Gloss | Baddie Zipped Hoodie (Fuchsia), top |
 | ☐ | `of-y2k-l5` | Lucia | Zebra Crossing | All of it: Halterneck Crop Top (Black); Flared Leggings (Gray & Lime Zebra Paint); Leather Platform Boots (Black Mono) |
 
-## 6. Clothes (12)
+## 5b. Salon looks, drawn (0)
+
+These Your look cards still show our drawing. Each needs one clear photo of the look on Jason or Lucia: the salon menu preview or a try-on video frame.
+
+|  | Id | Look | Type |
+|-|-|-|-|
+
+## 6. Clothes (23)
 
 Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.
 
@@ -226,6 +213,17 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 | ☐ | `xci-found-earned-and-given-not-sold-flat-earther-s-hat` | Flat Earther's Hat | Free · Ch 3 · hotel bar, Vice Beach |
 | ☐ | `xci-found-earned-and-given-not-sold-president-mask` | President Mask | Free · random event · Rococo Rich, Ocean Beach |
 | ☐ | `xci-found-earned-and-given-not-sold-unique-ski-mask` | Unique Ski Mask | Free · Ch 3 · jewellery store, Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-hazmat-gas-mask-yellow-gloves-and-boots` | Hazmat Gas Mask, Yellow Gloves and Boots | Free · one chance · Kyle's last job (Buddy?) |
+| ☐ | `xci-found-earned-and-given-not-sold-cartel-heist-skull-mask` | Cartel Heist Skull Mask | Free · Ch 3 · The Cartel Heist, one chance |
+| ☐ | `xci-found-earned-and-given-not-sold-mint-ski-mask-3-holes-` | Mint Ski Mask (3 holes) | Free · Ch 3 · Fast Cash pawn shop, Little Cuba |
+| ☐ | `xci-found-earned-and-given-not-sold-verdant-shades` | Verdant Shades | Free · Ch 1 · top of Emerald Bridge, Capri |
+| ☐ | `xci-found-earned-and-given-not-sold-cone-castle-cap` | Cone Castle Cap | Free · Ch 1 · Cone Castle, Watson Bay |
+| ☐ | `xci-found-earned-and-given-not-sold-dino-golf-cap` | Dino Golf Cap | Free · Ch 1 · Dino Golf, Frogswater |
+| ☐ | `xci-found-earned-and-given-not-sold-big-bucks-cap` | Big Bucks Cap | Free · Ch 1 · woods east of Dawson Dam |
+| ☐ | `xci-found-earned-and-given-not-sold-snakeskin-bucket-hat` | Snakeskin Bucket Hat | Free · Ch 1 · island hut, west edge of the Grassrivers |
+| ☐ | `xci-found-earned-and-given-not-sold-raul-s-sunglasses` | Raul's Sunglasses | Free · after Ch 4 · warehouse office by the river, Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-square-specs` | Square Specs | Free · Ch 2 · Port Gellhorn, end of the missing tourists case |
+| ☐ | `xci-found-earned-and-given-not-sold-sports-wrap-shades` | Sports Wrap Shades | Free · Ch 1 · Dog Island, with Cool Dog |
 | ☐ | `xci-souvenir-shops-boat-charter-cap` | Boat Charter Cap | $30 |
 | ☐ | `xci-souvenir-shops-boat-charter-swim-shorts` | Boat Charter Swim Shorts | $20 |
 | ☐ | `xci-souvenir-shops-boat-charter-swimsuit` | Boat Charter Swimsuit | $35 |
@@ -239,16 +237,12 @@ A photo of the shop front. Source: a shop tour video, or the shop's page on GTAB
 |  | Id | Shop | Kind | Where |
 |-|-|-|-|-|
 
-## 8. Cars and guns (15)
+## 8. Cars and guns (11)
 
 Source: GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.
 
 |  | Id | Name | Kind |
 |-|-|-|-|
-| ☐ | `d47` | '59 Albany DeVanity | Muscle car, 1950s |
-| ☐ | `d87` | '20 Declasse Impaler | Saloon, 2020s |
-| ☐ | `d91` | '71 Declasse Parkland | Estate, 1970s |
-| ☐ | `d165` | Maibatsu Boomazoom | Scooter, 2000s |
 | ☐ | `d285` | Amloco | Intercity train on the Amloco rail network between Vice City and the other towns; scenery, no stats published |
 | ☐ | `d302` | Interstate ’99 Stockade Police | Vehicle; no stats published |
 | ☐ | `d303` | Karin Vivanite Taxi | Van; Fourth generation Toyota Sienna (XL40); 4 seats; no stats published |
