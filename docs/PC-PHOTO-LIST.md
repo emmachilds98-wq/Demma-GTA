@@ -14,7 +14,7 @@
 | 6. Clothes | 33 |
 | 7. Shops | 20 |
 | 8. Cars and guns | 32 |
-| 9. Map sets (one photo per spot) | 3220 |
+| 9. Map sets (one photo per spot) | 3232 |
 
 ## How to work through it
 
@@ -399,8 +399,8 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 
 | Set | What | Spots with no photo | Photo should show | Source |
 |-|-|-|-|-|
-| `cd` | Collectible cards | 544 of 602 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
-| `cf` | Cocaine Flamingos | 124 of 127 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
+| `cd` | Collectible cards | 555 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
+| `cf` | Cocaine Flamingos | 125 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
 | `uw` | Unique weapon pickups | 30 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
 | `kt` | Kenton's treasures | 55 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
 | `ud` | Underwater finds and shipwrecks | 45 of 45 | The wreck or sight on the seabed | Dive-site guide video |
