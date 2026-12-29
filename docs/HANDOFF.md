@@ -44,7 +44,8 @@
 - **Already in the app** (don't rebuild): chapter bar that never touches progress; all-chapter search with everyday-question answers; grouped map with Hide spoilers, Near here, Getting around layer and routes; Your look with outfits; walkthroughs with "If it goes wrong"; Hunt list; My stuff with garages and builders; full pages for cars, guns, finds, shops and looks; Missables; Known bugs; notes, own pins, backup, offline, self-update.
 - **What to do next**: `docs/UPGRADE-PLAN.md` (ranked). **Sources**: `docs/SOURCES.md`. **Checks**: `docs/CHECKS.md`.
 - **Branches**: everything needed is on `main`. Never merge: `claude/frames-*` and `claude/project-thread-z072ke*` (capture data only), `claude/project-thread-rrp5rb` (an unfinished pinch-zoom try Emma stopped on 12 Dec; main has its own), `claude/project-thread-gqiwzz` (old stills batch 43).
-- **Private repo** `emmachilds98-wq/Demma-GTA-pics`: `site/` is what the private site shows, `jobs/` the PC fetch scripts, branch `claude/pc-photos` the raw pictures and saved list pages.
+- **Private repo** `emmachilds98-wq/Demma-GTA-pics`: `site/` is what the private site shows, `jobs/` the PC fetch scripts, `tools/pics_match.py` the matching tool, branch `claude/pc-photos` the raw pictures and saved list pages (that branch must stay). 6,715 pictures on 29 Dec. How it all runs: `docs/PC-PHOTO-JOBS.md`.
+- **Not on GitHub, and not needed**: raw video frames from the 5 to 7 Dec stills batches (backups; the chosen stills are in the app). To redo one, watch the video again.
 - **Cloud sessions** can't open github.io, pages.dev, YouTube or the picture sites. Emma's PC can.
 
 ## 3. How we work (from 8 Dec 2026; Emma: "find more for less usage", "write these improvements into the rules")
