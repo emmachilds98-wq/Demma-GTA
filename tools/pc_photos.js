@@ -16,6 +16,8 @@ if (only) { bare(only).forEach(p => console.log(`ly:${only}:${p[0]},${p[1]} | ${
 // public side: ask the app itself (tools/coverage.js)
 const cov = JSON.parse(execFileSync("node", [path.join(root, "tools/coverage.js"), "--json"], { maxBuffer: 1 << 26 }).toString());
 const need = (rows, i) => rows.filter(r => !r[i] && !priv.has(r[0]));
+const LKC = {h: "Hairstyle", c: "Creative hair", k: "Hair colour", b: "Beard", m: "Makeup", n: "Nails", pc: "Piercing", gz: "Grill"};
+const lks = need(cov.looks, 3);
 // nothing to photograph: how-to cards, sounds, and things that differ every time
 const SKIP = new Set("m1 m2 m9 m10 m11 s2 s6 s15 s16 s17 c35 e123 e125 e126 r135".split(" "));
 const chN = c => c && c < 9 ? "Ch " + c : "Any", srt = (a, b) => (a.ch || 9) - (b.ch || 9);
@@ -31,7 +33,7 @@ const clo = CLOTHES.flatMap(([b, rows]) => rows.filter(r => { const id = exId("c
 const ofDoc = fs.readFileSync(path.join(root, "docs/lanes/outfit-photo-needs.md"), "utf8").split("\n").filter(l => /^\| of-/.test(l)).map(l => l.split("|").slice(1, -1).map(s => s.trim())).filter(r => !priv.has("xof-" + r[0]));
 const shops = need(cov.shops, 5), guns = need(cov.guns, 3), cars = need(cov.cars, 3);
 const LAY = [["cd", "The card where it sits, or its drawing", "Long Road to 100 drawing per card"], ["cf", "The flamingo and what's around it", "Long Road to 100 drawing per flamingo"], ["uw", "The weapon where it lies", "GTA BOOM or GTABase weapon page"], ["kt", "The treasure and the wreck or landmark by it", "Long Road to 100, then a treasure guide video"], ["ud", "The wreck or sight on the seabed", "Dive-site guide video"], ["md", "The mat and the view", "Meditation guide video"], ["lw", "The watch on its table or shelf", "Watch-location video"], ["hp", "The package and the room or landmark", "Hidden-package video"], ["fs", "The safe and the door you go in by", "Safe-code guide pages and videos"], ["sc", "The keypad and where the code is written", "Safe-code guide pages and videos"], ["mt", "The glowing rock and the landmark beside it", "Meteorite video"], ["db", "The seabed spot", "Doubloon video (low value: the metal detector finds them)"], ["mb", "The magazine or book on its table", "Magazine-location video"], ["cp", "The clothing where it lies", "Free-clothes video"], ["sa", "The poster or mural", "Street-art video"], ["wp", "The weapon where it lies", "Weapon-location video"], ["so", "The car where it's parked", "gta6bible or GTABase car page"], ["sj", "The ramp from the run-up", "Stunt-jump video"]].filter(l => bare(l[0]).length);
-const total = wn.length + sec.length + enc.length + col.length + ofDoc.length + clo.length + shops.length + guns.length + cars.length;
+const total = wn.length + sec.length + enc.length + col.length + ofDoc.length + lks.length + clo.length + shops.length + guns.length + cars.length;
 out.push("# Photos to get on Emma's PC", "", `*Made by \`node tools/pc_photos.js <pics repo>\` on ${new Date().toISOString().slice(0, 10)}. Run it again after adding pictures: anything done drops off. Don't edit by hand.*`, "",
   `**${total} photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.`, "",
   "| List | Photos |", "|-|-|", `| 1. WAiNK scans | ${wn.length} |`, `| 2. Secrets | ${sec.length} |`, `| 3. Encounters | ${enc.length} |`, `| 4. Finds | ${col.length} |`, `| 5. Outfits, worn | ${ofDoc.length} |`, `| 6. Clothes | ${clo.length} |`, `| 7. Shops | ${shops.length} |`, `| 8. Cars and guns | ${cars.length + guns.length} |`, `| 9. Map sets (one photo per spot) | ${LAY.reduce((t, l) => t + bare(l[0]).length, 0)} |`, "",
@@ -50,6 +52,9 @@ out.push(`## 3. Encounters (${enc.length})`, "", S3 + " Two long videos cover ma
 out.push(`## 4. Finds (${col.length})`, "", S3, ""); item(col);
 out.push(`## 5. Outfits, worn (${ofDoc.length})`, "", "These outfit cards still show a drawing. Each needs one clear front-on photo of the piece being worn. Source: a try-on video for that shop (the Dan Allen Gaming swimsuit videos worked), or Viced's shop menu shots. Id for the photo: the clothing item's own id. Rebuild the outfit picture afterwards (`tools/outfit-photos` in the pics repo).", "");
 tb(["", "Outfit", "Who", "Name", "Piece to photograph"], ofDoc.map(r => ["☐", `\`${r[0]}\``, r[1], r[2], r[3].replace(/^whole outfit came out wrong: /, "All of it: ")]));
+/* 29 Dec 2026: salon looks that still show a drawing (no public picture, nothing in the private repo) */
+out.push(`## 5b. Salon looks, drawn (${lks.length})`, "", "These Your look cards still show our drawing. Each needs one clear photo of the look on Jason or Lucia: the salon menu preview or a try-on video frame.", "");
+tb(["", "Id", "Look", "Type"], lks.map(r => ["☐", `\`${r[0]}\``, esc(r[1]), LKC[r[2]] || r[2]]));
 out.push(`## 6. Clothes (${clo.length})`, "", "Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.", "");
 tb(["", "Id", "Piece", "How you get it"], clo.map(([b, r]) => ["☐", `\`${exId("ci", [b, r[0]])}\``, esc(r[0]), cut(esc(r[2]), 110)]));
 out.push(`## 7. Shops (${shops.length})`, "", "A photo of the shop front. Source: a shop tour video, or the shop's page on GTABase or GTA BOOM.", "");
@@ -60,4 +65,4 @@ out.push("## 9. Map sets", "", "One photo per spot is the aim, most useful sets 
 tb(["Set", "What", "Spots with no photo", "Photo should show", "Source"], LAY.map(l => [`\`${l[0]}\``, LAYERS[l[0]].name, `${bare(l[0]).length} of ${LAYERS[l[0]].pts.length}`, l[1], l[2]]));
 out.push("Left off on purpose: how-to cards, radio and sound secrets, and map pins you don't hunt for (shops, buses, chargers, food, loot boxes).", "");
 fs.writeFileSync(path.join(root, "docs/PC-PHOTO-LIST.md"), out.join("\n"));
-console.log(`docs/PC-PHOTO-LIST.md: ${total} named (scans ${wn.length}, secrets ${sec.length}, encounters ${enc.length}, finds ${col.length}, outfits ${ofDoc.length}, clothes ${clo.length}, shops ${shops.length}, cars and guns ${cars.length + guns.length})`);
+console.log(`docs/PC-PHOTO-LIST.md: ${total} named (scans ${wn.length}, secrets ${sec.length}, encounters ${enc.length}, finds ${col.length}, outfits ${ofDoc.length}, salon looks ${lks.length}, clothes ${clo.length}, shops ${shops.length}, cars and guns ${cars.length + guns.length})`);
