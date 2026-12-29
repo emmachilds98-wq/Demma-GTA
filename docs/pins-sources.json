@@ -2458,5 +2458,125 @@
   "how": "twosrc",
   "err_m": 14,
   "date": "2026-12-28"
+ },
+ "e186": {
+  "src": "gtadb landmark \"Ambrosia Police Department\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e185": {
+  "src": "gtadb landmark \"Radio Mast\" (Bluegrass, south Vice-Dale)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e165": {
+  "src": "gtadb landmark \"Driscoll Tower\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e158": {
+  "src": "landmark pin \"Wishing Well (Lovers Lookout)\" (rl layer)",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e161": {
+  "src": "gtadb landmark \"Waterfall\" with \"Footbridge\" 35 m away, south-west of Kalaga Reservoir",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e157": {
+  "src": "two-map pin \"Cannon Smokers\" (rl layer)",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e180": {
+  "src": "two-map pin \"Easter Egg: SOS Phone Video\" (rl layer)",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e13": {
+  "src": "two-map pin \"Freddie's Dubsta\" (so layer), parked in the compound",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "e7": {
+  "src": "two-map pin \"Unidentified Building\" (wn layer); gtadb landmark \"Presidential Bunker\" 3 m away",
+  "how": "landmark",
+  "err_m": 3,
+  "date": "2026-12-29"
+ },
+ "e66": {
+  "src": "two-map pin \"Intriguing Substance\" (wn layer), the entry this secret logs",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r63": {
+  "src": "gtadb landmark \"Alpha Convenience Store\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r101": {
+  "src": "gtadb landmark \"Emerald Springs Country Store\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r84": {
+  "src": "gtadb landmark \"Mandy's House\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r102": {
+  "src": "gtadb landmark \"Car Wash\", the only one in Port Gellhorn",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "v6": {
+  "src": "two-map pin \"SCOOP container, drift car garage\" (sp layer)",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "g52": {
+  "src": "two-map pin \"SCOOP container, rare weapon\" (sp layer), Millport harbour",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r140": {
+  "src": "gtadb landmark \"Status Auto Resort\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r142": {
+  "src": "gtadb landmark \"Rococo Rich\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r150": {
+  "src": "gtadb landmark \"Eager Beaver Express\"",
+  "how": "landmark",
+  "err_m": 0,
+  "date": "2026-12-29"
+ },
+ "r151": {
+  "src": "two-map pin \"Cashier with Asthma\" (rl layer)",
+  "how": "twosrc",
+  "err_m": 0,
+  "date": "2026-12-29"
  }
 }
