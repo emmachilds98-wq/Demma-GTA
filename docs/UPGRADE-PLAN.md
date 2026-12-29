@@ -13,11 +13,27 @@ What newer sites have that we still lack is mostly **how-to answers and per-thin
 | # | Add or deepen | Detail | Lane |
 |---|---|---|---|
 | R1 | **How-to answers missing from the guide** | Done 29 Dec: all 23 special animals, car rental, long trailer, speed, Zephyr Islands, police cat, Dolos. Next to check, one GTA Playbook slug each: store-weapons, stash-bags, house-robbery, flea-market, yard-sales, metal-detector, barn-finds, car-dealerships, waiting-times, aggressive-npcs, its-a-date, dates, christmas, ring-the-bell, backyard-wrestling, nails, restaurants, drugs, fences, permanent-stat-boosts, challenges | Data |
-| R2 | **Chapter 3 then 4 mission pages** | Compare each with its GTA Playbook and Lootmapped page: choices and what they change, what's missable, pay, fail points, tips | Data |
+| R2 | **Chapter 3 then 4 mission pages** | Done 29 Dec for Chapters 3 and 4 (Playbook only). Compare each with its GTA Playbook and Lootmapped page: choices and what they change, what's missable, pay, fail points, tips | Data |
 | R3 | **Where to find particular cars** | 57 road vehicles have no place or "seen around". Playbook has about 80 one-car pages | Data |
 | R4 | **One-line "what to look for" on the barest map layers** | Stunts, races, under-bridge, luxury watches, fishing hotspots, arcade machines (names only). Belongs with the pins work | Pins |
 | R5 | **Secrets Playbook covers in depth** | tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher: check steps and rewards | Data |
 | R6 | One-source confirmations (item 5 below) and new patch notes (next expected about 4 Jan, rumour) | | Data |
+
+### Thin sections, thinnest first (29 Dec 2026; Emma: "Increase detail across more of the app like the new websites… easier to understand")
+Measured by how much each entry says. Plain wording, quick to follow mid-game. Data lane works down the list.
+
+| # | Section | What it has now | What to add |
+|---|---|---|---|
+| T1 | **Animals to photograph and hunt** (`ANIMALS`, 220) | Name and group only | Where, when, how to approach, what it's worth |
+| T2 | **Fish** (`FISH`, 35) | Water and size | Bait, spot, time, best rod |
+| T3 | **Trophies** (`TROPHIES`, 42) | One line | How to get it fastest, what's missable |
+| T4 | **Cars with no place** (57) | "Seen around" or nothing | R3 above |
+| T5 | **Unique guns and cars** (`WUNQ`, `VSPOT`) | Short place line | What it does better, exact spot, missable or not |
+| T6 | **Magazines** (`MAGS`, 28) | Place line | Where to stand, what it teaches |
+| T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | A line or two | Way in, guards, loot, when it refills |
+| T8 | **Challenges** (`CHAL`) | Target only | Easiest place and method |
+| T9 | **Secrets** (R5) | Short steps on some | Steps, times, rewards |
+| T10 | **Activities** (`ACT`, 33), gun shops, food and health items | Fair | Prices, best pick, rewards |
 
 ## Ranked
 | # | Upgrade | Why | How | Lane, size |
