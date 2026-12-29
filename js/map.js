@@ -260,6 +260,9 @@ Object.assign(LYSH, {watch:"M8 2h8l1 4.2a7 7 0 010 11.6L16 22H8l-1-4.2a7 7 0 010
    so every menu reads like the game's map key. New tiles: add a [glyph, colour] pair here; a tile with no entry just has no icon. */
 const MICO = {money:["dollar","#2f9e44"], side:["book","#f08c1a"], play:["hoop","#b04ad8"], crime:["bank","#e5484d"], codes:["safe","#d9a400"], gear:["fork","#12a594"], tips:["pad","#4c6ef5"], how:["ask","#1c7ed6"], avoid:["alert","#e03131"], chal:["star","#e8a400"], bugs:["bolt","#7950f2"], look:["shirt","#e64980"], backup:["key","#6c757d"]};
 const micoHtml = k => { const m = MICO[k], g = m && LYSH[m[0]]; return g ? `<span class="mico" style="--c:${m[1]}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${g}"/></svg></span>` : ""; };
+/* 29 Dec 2026 (Emma: "as close to in game as we can ... not stand in drawings"): Guide's main tiles carry an official Rockstar scene behind the words, like the game's menu cards */
+const MTPIC = {money:"jl15", side:"keys03", play:"vc05", crime:"jl02", codes:"jl12", gear:"pg03", tips:"jl11", how:"vc03"};
+$$(".mtile").forEach(t => { const k = MTPIC[t.dataset.sub || t.dataset.go || ""]; if (k && typeof oimg === "function" && !t.querySelector(".mtbg")) { t.insertAdjacentHTML("afterbegin", `<img class="mtbg" src="${oimg(k)}" alt="" loading="lazy">`); t.classList.add("haspic"); } });
 $$(".mtile").forEach(t => { if (t.querySelector(".mico")) return; const h = micoHtml(t.dataset.sub || t.dataset.go || ""); if (h) { t.insertAdjacentHTML("afterbegin", h); t.classList.add("hasico"); } });
 /* the Index tab a layer falls in decides its pin shape, so a glance tells the kind of place: circle = explore and collect, diamond = robberies,
    hexagon = activities, shield = weapons, rounded square = vehicles, shops, food and services, tear-drop = story starts */

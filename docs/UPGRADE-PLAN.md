@@ -55,6 +55,18 @@
 **Older plans, never built** (all read 29 Dec): V13, V18, V23, V25, V26 above, plus second sources for one-report entries (item 5), tattoos worn per style, a picture per walkthrough step, Collect folded by type. **Paused or turned down by her:** goal or time-based start screen, saved routes, mission info line, scene-only encounters, automatic weekly leads job, updating the old artifact copy.
 **Skip:** 3D maps, chatbots, contests, streams, screen reading.
 
+## Stand-ins that should look in-game (29 Dec 2026, Emma: "as close to in game as we can ... not stand in drawings", "look for other places we're lacking quality like that")
+Ranked by how often she sees it. "Done" items are live; "PC" needs pictures from her PC (list: `docs/PC-PHOTO-LIST.md` section 10).
+| # | Where | Now | Fix |
+|---|---|---|---|
+| Q1 | Dress up figure | Done: 18 real in-game example looks (private, `du-fig-J/L`, pose button), labelled "Example look, not your picks"; our drawing of her picks is the last pose | PC: worn layers per piece on one body at max fitness (`du-<xci id>-<J/L>-<pose>`) so the figure shows her own picks |
+| Q2 | Guide's main tiles | Done: official Rockstar scenes behind each tile (`MTPIC`, js/map.js) | More tiles as they get a fitting scene |
+| Q3 | Who's who (V19) | Words only | Official art already in the app for Jason, Lucia, Boobie, Cal, Dre'Quan, Brian, Raul and Dimez (`ra-*`, `boobie*`, `cal*`, `dre*`): use them as faces when V19 is built; others PC |
+| Q4 | Outfit cards' hero | About 89 of 233 still drawn (144 have a private photo) | PC: one worn photo each, or a whole-outfit cut-out like the dress-up figures |
+| Q5 | Clothes rows and slots | 429 of 1,695 have no public picture; most have a private render | PC: the rest (section 6 of the photo list) |
+| Q6 | Secrets, encounters, finds | 60, 22 and 22 have no picture anywhere | PC list sections 2 to 4 |
+| Q7 | Map pin sheet | Most pins have no photo | V8, last (Emma: photos after everything else) |
+
 ## Review of 29 Dec 2026 (Emma: "do a review ... for further work to add now and where detail can be added")
 What newer sites have that we still lack is mostly **how-to answers and per-thing detail**, not whole lists. Checked against GTA Playbook (about 500 answer pages), Long Road to 100, Lootmapped (550 guides) and new side-activity guides. Order:
 

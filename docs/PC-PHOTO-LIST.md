@@ -2,7 +2,7 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**167 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**283 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
@@ -11,9 +11,9 @@
 | 3. Encounters | 21 |
 | 4. Finds | 12 |
 | 5. Outfits, worn | 34 |
-| 6. Clothes | 23 |
+| 6. Clothes | 141 |
 | 7. Shops | 0 |
-| 8. Cars and guns | 11 |
+| 8. Cars and guns | 9 |
 | 9. Map sets (one photo per spot) | 3129 |
 
 ## How to work through it
@@ -200,7 +200,7 @@ These Your look cards still show our drawing. Each needs one clear photo of the 
 |  | Id | Look | Type |
 |-|-|-|-|
 
-## 6. Clothes (23)
+## 6. Clothes (141)
 
 Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.
 
@@ -224,6 +224,124 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 | ☐ | `xci-found-earned-and-given-not-sold-raul-s-sunglasses` | Raul's Sunglasses | Free · after Ch 4 · warehouse office by the river, Vice City |
 | ☐ | `xci-found-earned-and-given-not-sold-square-specs` | Square Specs | Free · Ch 2 · Port Gellhorn, end of the missing tourists case |
 | ☐ | `xci-found-earned-and-given-not-sold-sports-wrap-shades` | Sports Wrap Shades | Free · Ch 1 · Dog Island, with Cool Dog |
+| ☐ | `xci-found-earned-and-given-not-sold-patriot-beer-racing-jacket` | Patriot Beer Racing Jacket | Free · Ch 1 · Buck Me |
+| ☐ | `xci-found-earned-and-given-not-sold-caricature-mask` | Caricature Mask | Free · Ch 3 · Credit Check |
+| ☐ | `xci-found-earned-and-given-not-sold-square-micro-bikini-top` | Square Micro Bikini Top | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-slides` | Santo Capra Slides | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-clasped-cropped-bustier` | Clasped Cropped Bustier | Free · Ch 3 · The Missing Link |
+| ☐ | `xci-found-earned-and-given-not-sold-pullover-hoodie` | Pullover Hoodie | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-skull-bandana` | Skull Bandana | Worn in the mission only · Ch 3 · The Cartel Heist |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-swimsuit` | Santo Capra Swimsuit | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-sessanta-nove-romper` | Sessanta Nove Romper | Free · Ch 4 · Lawyer Up |
+| ☐ | `xci-found-earned-and-given-not-sold-sports-gloves` | Sports Gloves | Worn in the mission only · Ch 3 · Mall Rats (Billy 3) |
+| ☐ | `xci-found-earned-and-given-not-sold-sn-tied-thong-bikini-bottoms` | SN Tied Thong Bikini Bottoms | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-hunting-cargos` | Hunting Cargos | Free · Ch 2 · Bret's hunting jobs |
+| ☐ | `xci-found-earned-and-given-not-sold-lightweight-windbreaker` | Lightweight Windbreaker | Free · Ch 2 · Bret's hunting jobs |
+| ☐ | `xci-found-earned-and-given-not-sold-ruched-strappy-top` | Ruched Strappy Top | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-halter-bra-top` | Santo Capra Halter Bra Top | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-twist-halter-top` | Twist Halter Top | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-cartel-heist-crew-neck-t-shirt` | Cartel Heist Crew Neck T-Shirt | Worn in the mission only · Ch 3 · The Cartel Heist |
+| ☐ | `xci-found-earned-and-given-not-sold-andy-s-biker-jacket` | Andy's Biker Jacket | Free · Ch 1 · Home Sweet Home |
+| ☐ | `xci-found-earned-and-given-not-sold-dodos-rising-bandana` | Dodos Rising Bandana | Free · Ch 3 · Dodo, Rise! |
+| ☐ | `xci-found-earned-and-given-not-sold-sn-ring-linked-bikini` | SN Ring-Linked Bikini | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-slim-pressed-crease-pants` | Slim Pressed Crease Pants | Free · Ch 4 · Power Play |
+| ☐ | `xci-found-earned-and-given-not-sold-slim-fit-tank` | Slim Fit Tank | Free · Ch 2 · Breakfast Run |
+| ☐ | `xci-found-earned-and-given-not-sold-scared-shit-coveralls` | Scared Shit Coveralls | Free · Ch 3 · Big House Storage, Crosstown |
+| ☐ | `xci-found-earned-and-given-not-sold-baddie-cropped-hoodie` | Baddie Cropped Hoodie | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-o-ring-zip-cropped-bustier` | O-Ring Zip Cropped Bustier | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-pajama-t-shirt` | Pajama T-Shirt | Free · Ch 1 · Freddie's compound |
+| ☐ | `xci-found-earned-and-given-not-sold-tied-headband` | Tied Headband | Free · Ch 3 · Stockyard drug lab |
+| ☐ | `xci-found-earned-and-given-not-sold-airport-polo-shirt` | Airport Polo Shirt | Worn in the mission only · Ch 4 · Too Much Baggage |
+| ☐ | `xci-found-earned-and-given-not-sold-airport-logger-boots` | Airport Logger Boots | Worn in the mission only · Ch 4 · Too Much Baggage |
+| ☐ | `xci-found-earned-and-given-not-sold-laced-latex-pants` | Laced Latex Pants | Free · Ch 3 · The Missing Link |
+| ☐ | `xci-found-earned-and-given-not-sold-short-cutoffs` | Short Cutoffs | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-pajama-shorts` | Pajama Shorts | Free · Ch 1 · Freddie's compound |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-swim-shorts` | Santo Capra Swim Shorts | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-hiking-boots` | Hiking Boots | Free · Ch 5 · Bird in the Hand |
+| ☐ | `xci-found-earned-and-given-not-sold-knee-high-pony-hair-boots` | Knee High Pony Hair Boots | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-fluffy-slides` | Fluffy Slides | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-low-tops` | Santo Capra Low Tops | Free · Ch 1 · Day Release |
+| ☐ | `xci-found-earned-and-given-not-sold-sc-thick-cross-strap-sandals` | SC Thick Cross Strap Sandals | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-adorn-long-sleeve-top` | Adorn Long Sleeve Top | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-eris-sports-tank` | Eris Sports Tank | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-zipped-sleeveless-romper` | Zipped Sleeveless Romper | Free · Ch 3 · Cooties |
+| ☐ | `xci-found-earned-and-given-not-sold-cellerica-crop-top` | Cellerica Crop Top | Free · Ch 3 · Peach! |
+| ☐ | `xci-found-earned-and-given-not-sold-final-chapter-biker-helmet` | Final Chapter Biker Helmet | Free · Ch 2 · The Thirsty Wolf, Ambrosia |
+| ☐ | `xci-found-earned-and-given-not-sold-old-person-mask` | Old Person Mask | Free · Ch 3 · Credit Check |
+| ☐ | `xci-found-earned-and-given-not-sold-takio-digital-sports-watch` | Takio Digital Sports Watch | Free · Ch 1 · from the start |
+| ☐ | `xci-found-earned-and-given-not-sold-lightweight-cargos` | Lightweight Cargos | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-eris-swim-shorts` | Eris Swim Shorts | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-couture-criminali-tank` | Couture Criminali Tank | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-track-shorts` | Santo Capra Track Shorts | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-lounge-shorts` | Santo Capra Lounge Shorts | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-lightweight-hiking-boots` | Lightweight Hiking Boots | Free · Ch 2 · Bret's hunting jobs |
+| ☐ | `xci-found-earned-and-given-not-sold-eris-origins-classic-sneakers` | Eris Origins Classic Sneakers | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-cushioned-runners` | Santo Capra Cushioned Runners | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-net-sleeveless-bodysuit` | Net Sleeveless Bodysuit | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-sleeveless-mini-dress` | Sleeveless Mini Dress | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-leather-oxfords` | Leather Oxfords | Free · Ch 4 · Lawyer Up |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-sports-t-shirt` | Santo Capra Sports T-Shirt | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-woven-leather-slip-ons` | Woven Leather Slip-Ons | Pre-order bonus · Vintage Vice City Pack |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-crop-top` | Santo Capra Crop Top | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-hi-vis-safety-vest` | Hi-Vis Safety Vest | Worn in the mission only · Ch 4 · Too Much Baggage |
+| ☐ | `xci-found-earned-and-given-not-sold-eris-basics-racerback-top` | Eris Basics Racerback Top | Free · Ch 4 · Power Play |
+| ☐ | `xci-found-earned-and-given-not-sold-eris-basics-thin-strap-bra` | Eris Basics Thin Strap Bra | Free · Ch 4 · Power Play |
+| ☐ | `xci-found-earned-and-given-not-sold-heat-halterneck-sports-bra` | Heat Halterneck Sports Bra | Free · Ch 4 · VCIA Takedown |
+| ☐ | `xci-found-earned-and-given-not-sold-carcer-city-football-jersey` | Carcer City Football Jersey | Free · Ch 3 · Welcome to Vice City |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-zipped-sweatshirt` | Santo Capra Zipped Sweatshirt | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-he-s-my-swolemate-t-shirt` | He's My Swolemate T-Shirt | Free · Ch 3 · The Cartel Heist |
+| ☐ | `xci-found-earned-and-given-not-sold-killtelligence-t-shirt` | Killtelligence T-Shirt | Free · Ch 2 · Bret's hunting jobs |
+| ☐ | `xci-found-earned-and-given-not-sold-killtelligence-tank-top` | Killtelligence Tank Top | Free · Ch 2 · Bret's hunting jobs |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-sports-bra` | Santo Capra Sports Bra | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-didier-sachs-cuban-shirt` | Didier Sachs Cuban Shirt | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-jeans` | Santo Capra Jeans | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-eris-basics-sports-shorts` | Eris Basics Sports Shorts | Free · Ch 4 · Heavy Lifting |
+| ☐ | `xci-found-earned-and-given-not-sold-surfing-manatee-t-shirt` | Surfing Manatee T-Shirt | Free · Ch 1 · Discharge Time |
+| ☐ | `xci-found-earned-and-given-not-sold-creepy-woman-mask` | Creepy Woman Mask | Free · Ch 3 · Credit Check |
+| ☐ | `xci-found-earned-and-given-not-sold-heat-bike-shorts` | Heat Bike Shorts | Free · Ch 4 · VCIA Takedown |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-training-leggings` | Santo Capra Training Leggings | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-dodos-rising-crop-top` | Dodos Rising Crop Top | Free · Ch 3 · Dodo, Rise! |
+| ☐ | `xci-found-earned-and-given-not-sold-long-sleeve-top` | Long Sleeve Top | Free · Ch 5 · Bird in the Hand |
+| ☐ | `xci-found-earned-and-given-not-sold-dodos-rising-t-shirt` | Dodos Rising T-Shirt | Free · Ch 3 · Dodo, Rise! |
+| ☐ | `xci-found-earned-and-given-not-sold-cellerica-training-shorts` | Cellerica Training Shorts | Free · Ch 3 · Peach! |
+| ☐ | `xci-found-earned-and-given-not-sold-seersucker-lounge-shorts` | Seersucker Lounge Shorts | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-vice-city-fm-t-shirt` | Vice City FM T-Shirt | Pre-order bonus · Vintage Vice City Pack |
+| ☐ | `xci-found-earned-and-given-not-sold-santo-capra-pullover-hoodie` | Santo Capra Pullover Hoodie | Free · Ch 4 · Ocean Beach |
+| ☐ | `xci-found-earned-and-given-not-sold-killtelligence-provisions-top` | Killtelligence Provisions Top | Free · Ch 2 · Bret's hunting jobs |
+| ☐ | `xci-found-earned-and-given-not-sold-mr-enigma-x-peewees-t-shirt` | Mr Enigma x Peewees T-Shirt | Free · Ch 3 · Peewees, Belville |
+| ☐ | `xci-found-earned-and-given-not-sold-mall-rats-coveralls` | Mall Rats Coveralls | Worn in the mission only · Ch 3 · Mall Rats (Billy 3) |
+| ☐ | `xci-found-earned-and-given-not-sold-smart-glasses` | Smart Glasses | Worn in the mission only · Ch 4 · Too Much Baggage |
+| ☐ | `xci-only-in-a-ready-made-outfit-one-shoulder-ruched-top` | One Shoulder Ruched Top | $377 for the whole outfit · This / That |
+| ☐ | `xci-only-in-a-ready-made-outfit-baller-68-jersey` | Baller 68 Jersey | Sold as part of an outfit |
+| ☐ | `xci-only-in-a-ready-made-outfit-straight-pressed-crease-pants` | Straight Pressed Crease Pants | $2,899 for the whole outfit · Ferruccio Tucci |
+| ☐ | `xci-only-in-a-ready-made-outfit-eris-basics-cuffed-sweatpants` | Eris Basics Cuffed Sweatpants | $265 for the whole outfit · Eris |
+| ☐ | `xci-only-in-a-ready-made-outfit-drawstring-track-shorts` | Drawstring Track Shorts | $47 for the whole outfit · Nifty Threads Island Wear |
+| ☐ | `xci-only-in-a-ready-made-outfit-eris-elite-track-shorts` | Eris Elite Track Shorts | $340 for the whole outfit · Eris |
+| ☐ | `xci-only-in-a-ready-made-outfit-side-stripe-track-shorts` | Side Stripe Track Shorts | $415 for the whole outfit · Endzone |
+| ☐ | `xci-only-in-a-ready-made-outfit-basic-ringer-tank` | Basic Ringer Tank | Sold as part of an outfit |
+| ☐ | `xci-only-in-a-ready-made-outfit-pocket-utility-cargos` | Pocket Utility Cargos | $49 for the whole outfit · Bargain World |
+| ☐ | `xci-only-in-a-ready-made-outfit-baggy-board-shorts` | Baggy Board Shorts | $55 for the whole outfit · Nifty Threads Island Wear |
+| ☐ | `xci-only-in-a-ready-made-outfit-eris-elite-unitard` | Eris Elite Unitard | $455 for the whole outfit · Eris |
+| ☐ | `xci-only-in-a-ready-made-outfit-vice-city-narcos-high-tops` | Vice City Narcos High Tops | Sold as part of an outfit |
+| ☐ | `xci-only-in-a-ready-made-outfit-fitted-suit-jacket` | Fitted Suit Jacket | $2,899 for the whole outfit · Ferruccio Tucci |
+| ☐ | `xci-only-in-a-ready-made-outfit-denim-racerback-bra-top` | Denim Racerback Bra Top | $359 for the whole outfit · Slinger |
+| ☐ | `xci-only-in-a-ready-made-outfit-vintage-evacuator-t-shirt` | Vintage Evacuator T-Shirt | $254 for the whole outfit · Dr Froogal |
+| ☐ | `xci-only-in-a-ready-made-outfit-slinger-embroidered-tank` | Slinger Embroidered Tank | $320 for the whole outfit · Slinger |
+| ☐ | `xci-only-in-a-ready-made-outfit-los-santos-corkers-jersey` | Los Santos Corkers Jersey | $415 for the whole outfit · Endzone |
+| ☐ | `xci-only-in-a-ready-made-outfit-twin-pocket-denim-shirt` | Twin Pocket Denim Shirt | $320 for the whole outfit · Slinger |
+| ☐ | `xci-only-in-a-ready-made-outfit-stain-effect-vintage-t-shirt` | Stain-Effect Vintage T-Shirt | $49 for the whole outfit · Bargain World |
+| ☐ | `xci-only-in-a-ready-made-outfit-liberty-city-wrath-track-pants` | Liberty City Wrath Track Pants | $415 for the whole outfit · Endzone |
+| ☐ | `xci-only-in-a-ready-made-outfit-retro-island-crop-top` | Retro Island Crop Top | $47 for the whole outfit · Nifty Threads Island Wear |
+| ☐ | `xci-only-in-a-ready-made-outfit-eris-elite-windbreaker-jacket` | Eris Elite Windbreaker Jacket | $340 for the whole outfit · Eris |
+| ☐ | `xci-only-in-a-ready-made-outfit-hinterland-logo-t-shirt` | Hinterland Logo T-Shirt | $59 for the whole outfit · Big Shots |
+| ☐ | `xci-only-in-a-ready-made-outfit-crome-boxy-t-shirt` | Crome Boxy T-Shirt | $1,400 for the whole outfit · Stock 305 |
+| ☐ | `xci-the-wonder-whale-beaded-choker` | Beaded Choker | $29 |
+| ☐ | `xci-the-wonder-whale-cowrie-shell-bracelet` | Cowrie Shell Bracelet | $23 |
+| ☐ | `xci-the-wonder-whale-chunky-beaded-bracelet` | Chunky Beaded Bracelet | $27 |
+| ☐ | `xci-island-dreams-island-dreams-swim-shorts` | Island Dreams Swim Shorts | $20 |
+| ☐ | `xci-island-dreams-island-dreams-tank` | Island Dreams Tank | $32 |
+| ☐ | `xci-island-dreams-island-dreams-t-shirt` | Island Dreams T-Shirt | $35 |
+| ☐ | `xci-island-dreams-island-dreams-swimsuit` | Island Dreams Swimsuit | $35 |
 | ☐ | `xci-souvenir-shops-boat-charter-cap` | Boat Charter Cap | $30 |
 | ☐ | `xci-souvenir-shops-boat-charter-swim-shorts` | Boat Charter Swim Shorts | $20 |
 | ☐ | `xci-souvenir-shops-boat-charter-swimsuit` | Boat Charter Swimsuit | $35 |
@@ -237,23 +355,29 @@ A photo of the shop front. Source: a shop tour video, or the shop's page on GTAB
 |  | Id | Shop | Kind | Where |
 |-|-|-|-|-|
 
-## 8. Cars and guns (11)
+## 8. Cars and guns (9)
 
 Source: GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.
 
 |  | Id | Name | Kind |
 |-|-|-|-|
-| ☐ | `d285` | Amloco | Intercity train on the Amloco rail network between Vice City and the other towns; scenery, no stats published |
 | ☐ | `d302` | Interstate ’99 Stockade Police | Vehicle; no stats published |
 | ☐ | `d303` | Karin Vivanite Taxi | Van; Fourth generation Toyota Sienna (XL40); 4 seats; no stats published |
 | ☐ | `d349` | Bravado ’95 Bison 900 Police | Vehicle; no stats published |
-| ☐ | `d360` | Bravado Sojourn Taxi | Van; 4 seats; no stats published |
 | ☐ | `d368` | Buckingham Air Ambulance Maverick | Emergency; Eurocopter AS350B; 4 seats; no stats published |
 | ☐ | `d378` | Buckingham News Maverick | Helicopter; Eurocopter AS350B; 4 seats; no stats published |
 | ☐ | `d391` | Decker Crake Police | Vehicle; no stats published |
 | ☐ | `d452` | Karin Allander Taxi | SUV; Toyota RAV4 (5th Gen); 4 seats; no stats published |
 | ☐ | `d542` | Rugger Rhode Police | Boat; Contender 39ST; no stats published |
 | ☐ | `d597` | VCIA Metromule | Vehicle; no stats published |
+
+## 10. Dress up (Emma OK'd PC use for this, 29 Dec 2026)
+
+Done: 18 example looks in the private repo's `figures/` (items `du-fig-J`, `du-fig-L`). Next, so the figure shows her own picks: one body per character at max fitness, front-on, plus a see-through layer per piece that lines up with it.
+
+- Canvas 600×1200 transparent WebP, character centred, top of head about y=60, soles about y=1160, same camera for every file of a pose.
+- Body: item `du-body-<J|L>-max-<pose>`. Piece: item `du-<xci clothes id>-<J|L>-<pose>`, colour name in the caption. Whole-outfit cut-out: item `du-fit-<J|L>-<pose>`.
+- Trial: pose 1, one body each and 2 or 3 pieces per slot (top, bottom, shoes, jacket, head, glasses), about 30 files.
 
 ## 9. Map sets
 

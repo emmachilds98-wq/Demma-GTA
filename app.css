@@ -1824,3 +1824,5 @@ img.imgx{visibility:hidden}
 .dupose{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:rgba(10,8,16,.6)}.dupose button{width:34px;height:32px;border:0;background:none;color:#fff;font:700 18px/1 Archivo,sans-serif;cursor:pointer}.dupose b{font:800 11px/1 Archivo,sans-serif;letter-spacing:.08em;color:#fff}
 .dufig>*{flex:none}.dufig.ph img{height:340px}
 .dugrid .dufig{overflow:visible;height:auto;min-height:0}
+/* Guide tiles with an official scene (js/map.js MTPIC) */
+.mtile.haspic{position:relative;overflow:hidden;min-height:92px;justify-content:flex-end;border-color:rgba(255,255,255,.16);color:#fff}.mtile.haspic .mtbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.mtile.haspic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,14,.05) 20%,rgba(8,6,14,.88));z-index:0}.mtile.haspic>*:not(.mtbg){position:relative;z-index:1}.mtile.haspic b{text-shadow:0 1px 3px rgba(0,0,0,.8)}.mtile.haspic small{color:rgba(255,255,255,.85)}
