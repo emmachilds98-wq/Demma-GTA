@@ -2,19 +2,19 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**214 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**194 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 11 |
-| 2. Secrets | 52 |
-| 3. Encounters | 37 |
+| 2. Secrets | 51 |
+| 3. Encounters | 36 |
 | 4. Finds | 16 |
 | 5. Outfits, worn | 34 |
-| 6. Clothes | 30 |
-| 7. Shops | 19 |
+| 6. Clothes | 13 |
+| 7. Shops | 18 |
 | 8. Cars and guns | 15 |
-| 9. Map sets (one photo per spot) | 3199 |
+| 9. Map sets (one photo per spot) | 3179 |
 
 ## How to work through it
 
@@ -43,7 +43,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (52)
+## 2. Secrets (51)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -95,14 +95,13 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e108` | Rottweiler house (one source: may not exist) | A house near the Ambrosia Rodeo | Ch 2 |
 | ☐ | `e109` | Mannequin Town (one source: may not exist) | Crashed railway cars near Redhill train station, Lummox County | Ch 2 |
 | ☐ | `e110` | Peewees letters puzzle (one source: may not exist) | Peewees, Belville | Ch 2 |
-| ☐ | `e111` | Kalaga dam controls (one source: may not exist) | The dam north of Redshaw's Gas Station, Lummox County | Ch 2 |
 | ☐ | `e113` | Trailer-roof mini golf (one source: may not exist) | A trailer in Port Gellhorn | Ch 2 |
 | ☐ | `e114` | Photo of Ulfsstaðr (one source: may not exist) | An empty abandoned house in Kelly County, about a mile south-east of the Ulfsstaðr watchtower | Ch 2 |
 | ☐ | `e146` | President Russo pool flashback | The memorial plaque by the Lampedusa Hotel pool, Washington Beach, Vice Beach | Ch 3 |
 | ☐ | `e152` | Niko Bellic's car (one source: may not exist) | A garage at a house in Belville, close to Andy's new place from Chapter 3 | Ch 3 |
 | ☐ | `e138` | Niko Bellic cameo | Two cutscenes near the end of the story, in the Giorgio shipping job | Ch 5 |
 
-## 3. Encounters (37)
+## 3. Encounters (36)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).
 
@@ -119,7 +118,6 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `r150` | Your older self | Eager Beaver Express petrol station, Port Gellhorn | Ch 1 |
 | ☐ | `r5` | Car stunt bet | Two people outside a store in Port Gellhorn | Ch 2 |
 | ☐ | `r6` | Egg toss | A stranded driver near Port Gellhorn | Ch 2 |
-| ☐ | `r23` | Three junkies | Room 115 of the Big Day Motel off US-35 at the north end of Ambrosia, next to Jackson's Tire Co. and south of the raceway | Ch 2 |
 | ☐ | `r102` | Car wash shakedown (one source: may not exist) | The car wash in Port Gellhorn | Ch 2 |
 | ☐ | `r137` | Iguana shooting contest | Woods by road works east of Port Gellhorn, and near Emerald Springs | Ch 2 |
 | ☐ | `r146` | The self-driving Coil Raiden (one source: may not exist) | Belville, Leonard County | Ch 2 |
@@ -210,7 +208,7 @@ These outfit cards still show a drawing. Each needs one clear front-on photo of 
 | ☐ | `of-y2k-l4` | Lucia | Lip Gloss | Baddie Zipped Hoodie (Fuchsia), top |
 | ☐ | `of-y2k-l5` | Lucia | Zebra Crossing | All of it: Halterneck Crop Top (Black); Flared Leggings (Gray & Lime Zebra Paint); Leather Platform Boots (Black Mono) |
 
-## 6. Clothes (30)
+## 6. Clothes (13)
 
 Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.
 
@@ -218,36 +216,19 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 |-|-|-|-|
 | ☐ | `xci-found-earned-and-given-not-sold-alvan-s-reward-glasses` | Alvan's Reward Glasses | Free · Ch 2 · Gellhorn's Missing Tourists, final meeting |
 | ☐ | `xci-found-earned-and-given-not-sold-mind-maze-leg-tattoo` | Mind Maze Leg Tattoo | Free · Ch 2 · Mushroom Trip, Lake Tallaloko |
-| ☐ | `xci-found-earned-and-given-not-sold-circles-of-hell-tattoo-design` | Circles of Hell Tattoo Design | Free · Ch 2 · Circles of Hell house |
 | ☐ | `xci-found-earned-and-given-not-sold-fairyland-forest-gnome-tattoo-design` | Fairyland Forest Gnome Tattoo Design | Free · Ch 2 · Fairy Lane gnome village |
 | ☐ | `xci-found-earned-and-given-not-sold-matching-hand-tattoos` | Matching Hand Tattoos | Cost of the tattoo · Ch 3 · Jason and Lucia together |
-| ☐ | `xci-found-earned-and-given-not-sold-cherry-popper-t-shirt` | Cherry Popper T-Shirt | Free · Ch 1 · ice cream truck, Grassrivers |
-| ☐ | `xci-found-earned-and-given-not-sold-luchador-mask` | Luchador Mask | Free · Ch 1 · beat the match at B.A.M., Hamlet |
 | ☐ | `xci-found-earned-and-given-not-sold-american-flag-aviators` | American Flag Aviators | Free · Ch 1 · sea hut off Permit Keys |
-| ☐ | `xci-found-earned-and-given-not-sold-red-tiger-print-shirt` | Red Tiger Print Shirt | Free · Ch 1 · boot of the red convertible, Waxman Island |
 | ☐ | `xci-found-earned-and-given-not-sold-flat-earther-s-hat` | Flat Earther's Hat | Free · Ch 3 · hotel bar, Vice Beach |
-| ☐ | `xci-found-earned-and-given-not-sold-stanley-engines-cap` | Stanley Engines Cap | Free · Ch 2 · Caleb's tractor revenge |
-| ☐ | `xci-found-earned-and-given-not-sold-sahara-mirage-cap` | Sahara Mirage Cap | Free · Ch 3 · Crashed Sahara truck |
-| ☐ | `xci-found-earned-and-given-not-sold-hollow-earth-t-shirt` | Hollow Earth T-Shirt | Price not listed · Ch 2 · The Hollow Earther's stall |
-| ☐ | `xci-found-earned-and-given-not-sold-taco-bomb-hat` | Taco Bomb Hat | Reported free · Ch 2 · drive-thru encounter |
 | ☐ | `xci-found-earned-and-given-not-sold-president-mask` | President Mask | Free · random event · Rococo Rich, Ocean Beach |
-| ☐ | `xci-found-earned-and-given-not-sold-old-people-masks-or-caricature-masks` | Old People Masks or Caricature Masks | Free · Ch 3 · Credit Check |
 | ☐ | `xci-found-earned-and-given-not-sold-unique-ski-mask` | Unique Ski Mask | Free · Ch 3 · jewellery store, Ocean Beach |
-| ☐ | `xci-found-earned-and-given-not-sold-camo-hunting-outfit` | Camo Hunting Outfit | Free · Ch 2 · Bret's target deck |
-| ☐ | `xci-found-earned-and-given-not-sold-cellerica-cap` | Cellerica Cap | Free · Ch 3 · Andy's welcome kit |
-| ☐ | `xci-found-earned-and-given-not-sold-mr-enigma-x-peewees-cap-and-t-shirt` | Mr Enigma x Peewees Cap and T-Shirt | Free · claim at the Belville Peewees |
-| ☐ | `xci-found-earned-and-given-not-sold-circles-of-hell-shirt` | Circles of Hell Shirt | Free · Ch 2 · Circles of Hell house |
-| ☐ | `xci-found-earned-and-given-not-sold-nola-relaxed-attire-nola-refined-attire` | Nola Relaxed Attire / Nola Refined Attire | Free · Ch 4 · Dre'Quan's Watch It |
-| ☐ | `xci-found-earned-and-given-not-sold-b-g-ark-royal-ashore-watch` | B&G Ark Royal Ashore Watch | Free · Ch 3 · Southside Trap House or Saber Shipping |
-| ☐ | `xci-found-earned-and-given-not-sold-novak-laurent-argonaut-watch` | Novak Laurent Argonaut Watch | Free · Ch 3 · Kamar Devon Community Center |
-| ☐ | `xci-found-earned-and-given-not-sold-crowex-ambassador-watch` | Crowex Ambassador Watch | Free · Ch 3 · Casa Guardia |
 | ☐ | `xci-souvenir-shops-boat-charter-cap` | Boat Charter Cap | $30 |
 | ☐ | `xci-souvenir-shops-boat-charter-swim-shorts` | Boat Charter Swim Shorts | $20 |
 | ☐ | `xci-souvenir-shops-boat-charter-swimsuit` | Boat Charter Swimsuit | $35 |
 | ☐ | `xci-souvenir-shops-boat-charter-t-shirt` | Boat Charter T-Shirt | $35 |
 | ☐ | `xci-souvenir-shops-boat-charter-tank` | Boat Charter Tank | $32 |
 
-## 7. Shops (19)
+## 7. Shops (18)
 
 A photo of the shop front. Source: a shop tour video, or the shop's page on GTABase or GTA BOOM.
 
@@ -268,7 +249,6 @@ A photo of the shop front. Source: a shop tour video, or the shop's page on GTAB
 | ☐ | `hs14` | Oomph! | Hair | Washington Beach, Vice Beach, at the Y Hotel by its fitness club, Vice-Dale |
 | ☐ | `xs2` | Layin' Ink | Tattoos | Hamlet, Vice-Dale |
 | ☐ | `xs5` | Cross My Heart | Tattoos | Crosstown, Vice-Dale |
-| ☐ | `n16` | Black Eagle | Gun shop | Balsero, west Vice City, next to Griffin Shooting Range |
 | ☐ | `o3` | Two Wheel Fury Motorsport | Mod shop | West of Southside |
 | ☐ | `o11` | Dirt Merchants | Mod shop | South of Port Gellhorn |
 | ☐ | `o14` | Ledford Motorcycle Workshop | Mod shop | Grayson shoreline |
@@ -307,10 +287,10 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 | `kt` | Kenton's treasures | 55 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
 | `ud` | Underwater finds and shipwrecks | 45 of 45 | The wreck or sight on the seabed | Dive-site guide video |
 | `md` | Meditation spots | 11 of 11 | The mat and the view | Meditation guide video |
-| `lw` | Luxury watches | 46 of 46 | The watch on its table or shelf | Watch-location video |
+| `lw` | Luxury watches | 44 of 46 | The watch on its table or shelf | Watch-location video |
 | `hp` | Hidden packages | 347 of 348 | The package and the room or landmark | Hidden-package video |
-| `fs` | Safes | 309 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
-| `sc` | Safe and door codes | 23 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
+| `fs` | Safes | 298 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
+| `sc` | Safe and door codes | 16 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
 | `mt` | Meteorite fragments | 333 of 333 | The glowing rock and the landmark beside it | Meteorite video |
 | `db` | Gold doubloons | 84 of 84 | The seabed spot | Doubloon video (low value: the metal detector finds them) |
 | `mb` | Magazines and books | 151 of 151 | The magazine or book on its table | Magazine-location video |
