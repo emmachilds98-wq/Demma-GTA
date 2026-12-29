@@ -14,8 +14,8 @@ What newer sites have that we still lack is mostly **how-to answers and per-thin
 |---|---|---|---|
 | R1 | ~~How-to answers missing from the guide~~ | Done 29 Dec: the last slugs checked (lockers, eating out, fences, cash machines, trolley, nails, gloves, wrestling, quick fixes). Nothing left on the list | Data |
 | R2 | **Chapter 3 then 4 mission pages** | Done 29 Dec for Chapters 3 and 4 (Playbook only). Compare each with its GTA Playbook and Lootmapped page: choices and what they change, what's missable, pay, fail points, tips | Data |
-| R3 | **Where to find particular cars** | 57 road vehicles have no place or "seen around". Playbook has about 80 one-car pages | Data |
-| R4 | **One-line "what to look for" on the barest map layers** | Stunts, races, under-bridge, luxury watches, fishing hotspots, arcade machines (names only). Belongs with the pins work | Pins |
+| R3 | ~~Where to find particular cars~~ | Done: 20 of the list have no place, and 29 Dec rechecks found no source with one (blimp, taxi vans, police and rescue models). Recheck only after a patch | Data |
+| R4 | ~~One-line "what to look for" on the barest map layers~~ | Done 29 Dec: 130 stunt jumps, 40 knife flights, 202 bridges; races, watches and fishing already had text. **Next barest** (pins with under 45 characters): safes ~110 (33 done 29 Dec; the rest have no written directions in any source read), free weapon pickups 134, standout vehicles 189, meteorites 109, hidden packages 126, SCOOP boxes 124 | Pins |
 | R5 | **Secrets Playbook covers in depth** | tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher: check steps and rewards | Data |
 | R6 | One-source confirmations (item 5 below; about 45 done 29 Dec, 14 more the same evening; left, searched twice with no second source: e126, e130, e150, r35, r123, r144 reward, v38, and register prices for v7, v14, v29, v51) and new patch notes (next expected about 4 Jan, rumour) | | Data |
 
@@ -30,7 +30,7 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | T4 | **Cars with no place** (57; 29 Dec: 150 one-off cars got a spot in `VSPOT`, then 13 ordinary models; then 34 trucks, trains, police and rebuilt cars; taxis and police boats done; no known spot: Police Buzzard, news and ambulance Mavericks, Rhode Police, lifeguard quad and pickup, police Crake, Bison and Landstalker) | "Seen around" or nothing | R3 above |
 | T5 | **Unique guns and cars** (`WUNQ`, `VSPOT`) | 21 guns clearer 29 Dec, best and missable list in Tips; rest are a short place line | What it does better, exact spot, missable or not |
 | T6 | **Magazines** (`MAGS`, 28) | Exact spot for all but mj4 and mj10 to polish (13 rewritten 29 Dec) | Where to stand, what it teaches |
-| T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | Done 29 Dec: `GOPH` (all 39), `sg` stores (35) in `LYPT`. Left: 22 banks, 7 payday loans | Way in, guards, loot, when it refills |
+| T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | Done 29 Dec: `GOPH` (all 39), `sg` stores (35) in `LYPT`. Banks (22) and payday loans (7) done 29 Dec | Way in, guards, loot, when it refills |
 | T8 | **Challenges** (`CHAL`) | Done 29 Dec, all 80 (`CHALH`) | Easiest place and method |
 | T9 | **Secrets** (R5) | 11 rewritten 29 Dec (UFO, alien lab, Thrax, parrot, Karen, lighthouse, couch hunt, La Llorona, Tootsie, Bigfoot, Rita), then 14 more the same day (e6 e7 e8 e10 e18 e30 e31 e45 e48 e54 e65 e68 e70 e133). Rest read and fine unless a patch changes them | Steps, times, rewards |
 | T10 | **Activities** (`ACT`, 33), gun shops, food and health items | Activities tidied 29 Dec; shops and food already good | Prices, best pick, rewards |
@@ -94,7 +94,7 @@ Goal start screen, saved hunt routes, mission info line. Idea not started: the i
 | U9 | **Who's who with faces** | Character and contact pages with portraits (private site), where you meet them and what they unlock, spoiler-labelled by chapter | Data + Pictures, Sonnet, small |
 | U10 | **Car and gun pages in the game's own style** (the idea not started in the archive) | A full-width photo, the stat bars and price the way the in-game menu shows them, Can I keep it? chips under it | App, Opus, medium (ask first: listed as an idea) |
 | U11 | **What's new since the last patch** | One short page listing what the last refresh added or changed, so Emma can see new finds without hunting | App, Sonnet, small |
-| U12 | **Source refresh on every content refresh** | The standing task in `docs/SOURCES.md` "Source refresh": scan known sites for new pages, look for new sites, keep a last-scanned date per site | Data, Sonnet, each refresh |
+| U12 | **Source refresh on every content refresh** | The standing task in `docs/SOURCES.md` "Source refresh": scan known sites for new pages, check finds shown in YouTube, TikTok and Instagram videos (step 3, `tools/video_finds.py`), look for new sites, keep a last-scanned date per site | Data, Sonnet, each refresh |
 
 **Suggested order:** U8 and U4 first (small, visible at once), then U1 and U2 (the biggest design gain), U3 running on the PC alongside, then U6 and U5, then the rest. U1, U2 and U5 are worth doing before U3 finishes: they make every new picture count.
 

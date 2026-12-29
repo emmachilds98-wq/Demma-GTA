@@ -11,7 +11,7 @@ const GPL = [["Vice Regal","Washington Beach, Vice Beach",1409,2803,"h","The Rit
 const GLOC = {"Washington Beach":[1760,2038,60],"Vice Beach":[1648,1040,698],"Ocean Beach":[1727,706,520],"Port Gellhorn":[-6570,3785,344],"Vice-Dale County":[98,503,53],"Dalton Island":[1738,-1355,40],"Gloriana Key":[617,-1629,52],"Catalan Key":[-194,-2109,38],"Tequesta Retreat":[-208,-1076,18],"Vice City":[-1102,56,1410],"Port Vice City":[722,-522,33],"Rialto Islands":[495,1256,86],"Waning Sands":[-4,3767,133],"Belville":[-1336,2873,98],"Vice Decor District":[-208,2164,38],"La Perle":[-924,1449,167],"Crosstown":[-643,1158,100],"Stockyard":[-343,1792,51],"Bayside":[-356,1063,44],"Shoreline":[-240,129,16],"Downtown":[-673,-110,147],"Rockridge":[-1263,867,96],"Balsero":[-2233,587,113],"Little Cuba":[-1192,111,127],"Salton":[-1478,-546,163],"Vice City International Airport":[-2299,-711,43],"Tequesta":[-891,-1070,102],"Peacock Bay":[-1196,-1905,97],"Southside":[-1789,-2069,101],"Mariana County":[-4318,-3853,125],"Peregrine Bay":[-1659,-3366,16],"Hamlet":[-2692,-3209,185],"Bluegrass":[-2520,-2406,18],"Key Lento":[-2512,-5918,255],"Maroon Key":[-4360,-6857,5],"Kelly County":[-5227,3256,122],"Goose Key":[-6600,-6380,3],"Starfish Island":[768,470,16],"Watson Bay":[-4960,-3242,151],"Allied Crystal":[-2884,3622,42],"Ambrosia":[-2911,4036,174],"Leaf Links":[537,2479,20],"Leonard County":[-982,4012,48],"Catalan Bay":[259,1916,4],"Lummox County":[-3432,7026,110],"Abismo Key":[-4986,-7310,9],"Capri":[-6869,190,238],"Southwind":[-6340,-6415,22],"Emerald Springs":[-4122,2234,7],"Grassrivers":[-3530,-4279,3],"Gellhorn International Raceway":[-6472,1968,64],"Sundown":[-466,4311,9],"Buckskin":[-4066,857,8],"Zephyr Islands":[-7572,5766,3],"Frampton Islands":[-1612,8316,5],"Millport":[-1031,6521,22],"Moreau":[-3886,7894,7],"Grayson":[-5658,6773,9],"Goliath":[-3738,-1452,3],"Decor District":[-274,2164,15],"Buck Creek":[-3284,8003,3],"Switchback Point":[-2800,6147,5],"Vinewood Beach":[739,3820,5]};
 const GPLN = {h:"Hotel", t:"Transport", s:"Shop or food", n:"Nature", l:"Landmark"};
 const GREG = {PG:[-6300,3700,1100], LX:[-3300,6600,1500], AM:[-2700,4100,1000], GR:[-3500,-3700,1300], VC:[-900,300,1100], KY:[-2700,-5900,800], LE:[-600,3400,900]};
-const GMAN = {"e154":[-4140, 442, 40],"e155":[-6950, 3696, 60],"e156":[-1231, 6166, 60],"e157":[-6251, 4771, 40],"e158":[-4982, 5966, 30],"e160":[-3278, 8348, 40],"e161":[-2838, 5998, 40],"e163":[-333, 4052, 150],"e165":[-696, -164, 30],"e167":[-5354, 3462, 40],"e168":[-1130, 237, 30],"e170":[-5056, 1831, 200],"e175":[1610, 378, 30],"e178":[-7517, 3242, 40],"e179":[-5343, -5062, 60],"e180":[-7266, -3928, 60],"e181":[-6112, 387, 80],ks6:[-637,1174], ks7:[-1005,1494], ks14:[1638,224], ks16:[-234,3958], ks17:[-147,4032], ks18:[-659,-282], ks19:[-163,-99], ks24:[1584,218], ks25:[1731,-150], ks26:[1597,240], ks28:[-147,3958], ks31:[-1302,-1635], ks35:[1866,691], ks38:[-176,4051], ks39:[-3166,-6665], ks42:[-2166,-5770], ks43:[-6253,-691], ks44:[-2778,784], ks45:[-2778,733], ks57:[1818,509], ks47:[-310,157], ks48:[-304,32], ks49:[-304,0], ks50:[-298,0], ks51:[-301,-13], ks52:[-298,-16], ks53:[-272,-42], ks54:[-262,-51], ks55:[-259,-48], ks56:[-205,-67], ks58:[1885,858], ks61:[1696,1242], ks63:[-2672,-6118], ks66:[-374,1811], ks67:[-6367,2779], hs8:[-2806,755], hs9:[-1299,816], hs11:[-624,1190], hs18:[-2774,4339], xs4:[-1363,403], xs5:[-739,941], xs10:[-2739,4365], o5:[-1606,390], ps4:[-6304,-666], ps6:[-1571,-1632], ps7:[-1824,358], ps8:[-627,-253], ps9:[-1126,1210], ps10:[-435,1747], ps11:[1837,918], ps12:[1494,2147], ps13:[138,291], ps14:[-4205,-262], ps17:[320,3757], ps18:[-5747,6640], ps19:[-1082,6522], hs13:[-169,2192], xs9:[1792,973], xs6:[-1182,1121], xs7:[-1059,1402], ks21:[1814,1306], ks23:[1721,1181], ks22:[1735,429], hs7:[-1055,151], ks30:[-6947,383], hs12:[-343,1771,90], hs15:[1846,649,100], hs14:[1990,1610,120], xs2:[-2545,-3462], xs3:[-778,-290], ks20:[-206,397], o13:[-1843,5650], f5:[-619,1654], f6:[-1186,222], e77:[1926,414], o10:[-6405,2630], hs3:[-6946,170], o14:[-5519,6951], e10:[-1840,7080,80], e9:[-3000,6500,300], a12:[-4007,4756], v4:[-4007,4756], e1:[-5000,3500,300], e3:[-5366,3480], e4:[-1254,-4533], e5:[-1085,8177], e14:[-6913,224], e24:[-2352,-5530], e51:[-2352,-5530], e36:[664,6331], e47:[-4079,-2516], e2:[-2776,-4421], a9:[-1103,6481], a11:[-6733,2325], a13:[-2978,4645], a17:[-3830,722], n5:[-6760,-94], n24:[-3162,6954], ks29:[-6889,281], hs2:[-4941,-3347], xs11:[-6390,3633], f3:[-6443,3712], o2:[-6633,-136], e19:[-2779,-5237,250], e62:[-2414,-4859,350], e32:[-6338,4440,90], e39:[-2789,7470,120], e20:[820,6400,150], go39:[-3893,8590,200], go1:[-4381,-4770,300], go3:[-3600,-3600,300], p6:[-6950,450,200], e28:[-6500,600,160], r13:[-3607,7823,150], a16:[-6570,3785,250], go4:[-6389,3219], g1:[-6389,3219], go7:[-6540,4294], go9:[-2500,-3375,60], r17:[-2500,-3375,60], r16:[-2507,-3571,80], r15:[-2553,-4066,80], r19:[-6117,-5867], r18:[-5573,-6683,80], e33:[-6503,2861,40], g10:[-3400,-3915,250], e54:[-648,665], r25:[-1837,-2876], g20:[1926,414], n18:[-270,1832], ks5:[-547,-25], ks3:[-887,-1034], ks13:[1749,578], ks15:[1700,-149], ks10:[-236,2320], ks36:[-240,2172], ks37:[-245,2212], ks32:[1755,-148], ks34:[1668,1316], ks33:[1585,1306], ks27:[1883,1372], ks60:[1839,1391], hs6:[-1194,-1742], go20:[-1262,1198], go21:[-1325,713], a19:[578,2487], go32:[-1079,1264,60], f4:[-6447,3300], v3:[-6447,3300], v7:[-6447,3300], c2:[-5366,3480], go19:[-1153,1328,80], go26:[-1553,751,80], go25:[-1271,538,150], n6:[-2302,-3428], n7:[-2583,-3041], ps5:[-2980,-3410], ks64:[-2603,-3590], n2:[-2164,-5532], ps1:[-6428,-6209,80], n1:[-6411,-6345], n3:[-4836,-3389], n4:[-5556,-1438], n8:[-1812,-2462], n9:[-1186,-1193], n10:[-1368,-595], n11:[-1220,134], n12:[-2582,1374,80], n13:[-1252,642], n14:[-758,650], n15:[-680,216], n16:[-1721,419], n17:[-1119,1320], n19:[1703,1374], n20:[-2017,2806], n21:[-6345,3367], n22:[-6748,4031], n23:[-3300,4241], o12:[-6292,4228], ps2:[-2527,-6034,80], ps3:[-5003,-3426], ks1:[-1773,-2370], ks2:[-1305,-1637], ks4:[-770,-286], hs1:[-3210,-6701], o1:[-3091,-6616], xs1:[-2101,-5467], o4:[-1164,-119], o6:[-2244,288], o7:[-870,973], o9:[-241,1954], o3:[-2064,-2110], o11:[-6406,2781], hs4:[-2573,-3556], hs5:[-2554,-3414], hs16:[-1236,2895], xs8:[-379,1840], ks11:[1667,1346], ks12:[1785,1354], p1:[-5452,3658], p2:[-1719,2642], p4:[-2928,4219], p5:[-2689,4035], ps15:[-6576,3912], ps16:[-2700,4060,100], hs17:[-6333,3292], s11:[-2272,-5257], g46:[-3120,8800,200], e75:[-5456,-6042,150], ks8:[-343,1771], ks9:[-339,2094], ks41:[-2379,-5862], ks46:[-1219,15], ks59:[1841,1304], ks62:[1572,1305], ks65:[-1013,1422], hs10:[-1220,1118], o8:[-381,1669], go6:[-6866,3959], e70:[-194,2030], ks40:[-2936,-6420], a8:[-6373,3577,60], go2:[-3477,-4497], g2:[-2756,8831,250], go14:[-2025,3904,60], go15:[-2700,4060,120], e78:[-7300,1250,450], e79:[-1368,-595,250], e80:[-6650,-6370,300], e81:[-7930,-500,250], e82:[-2030,3450,400], v49:[-1950,-5150,300], v50:[-5450,6850,250]};
+const GMAN = {"e183":[-6547, 3252, 40],"e184":[-3463, 6480, 60],"e185":[-2549, -2334, 60],"e186":[-2839, 4266, 40],"e154":[-4140, 442, 40],"e155":[-6950, 3696, 60],"e156":[-1231, 6166, 60],"e157":[-6251, 4771, 40],"e158":[-4982, 5966, 30],"e160":[-3278, 8348, 40],"e161":[-2838, 5998, 40],"e163":[-333, 4052, 150],"e165":[-696, -164, 30],"e167":[-5354, 3462, 40],"e168":[-1130, 237, 30],"e170":[-5056, 1831, 200],"e175":[1610, 378, 30],"e178":[-7517, 3242, 40],"e179":[-5343, -5062, 60],"e180":[-7266, -3928, 60],"e181":[-6112, 387, 80],ks6:[-637,1174], ks7:[-1005,1494], ks14:[1638,224], ks16:[-234,3958], ks17:[-147,4032], ks18:[-659,-282], ks19:[-163,-99], ks24:[1584,218], ks25:[1731,-150], ks26:[1597,240], ks28:[-147,3958], ks31:[-1302,-1635], ks35:[1866,691], ks38:[-176,4051], ks39:[-3166,-6665], ks42:[-2166,-5770], ks43:[-6253,-691], ks44:[-2778,784], ks45:[-2778,733], ks57:[1818,509], ks47:[-310,157], ks48:[-304,32], ks49:[-304,0], ks50:[-298,0], ks51:[-301,-13], ks52:[-298,-16], ks53:[-272,-42], ks54:[-262,-51], ks55:[-259,-48], ks56:[-205,-67], ks58:[1885,858], ks61:[1696,1242], ks63:[-2672,-6118], ks66:[-374,1811], ks67:[-6367,2779], hs8:[-2806,755], hs9:[-1299,816], hs11:[-624,1190], hs18:[-2774,4339], xs4:[-1363,403], xs5:[-739,941], xs10:[-2739,4365], o5:[-1606,390], ps4:[-6304,-666], ps6:[-1571,-1632], ps7:[-1824,358], ps8:[-627,-253], ps9:[-1126,1210], ps10:[-435,1747], ps11:[1837,918], ps12:[1494,2147], ps13:[138,291], ps14:[-4205,-262], ps17:[320,3757], ps18:[-5747,6640], ps19:[-1082,6522], hs13:[-169,2192], xs9:[1792,973], xs6:[-1182,1121], xs7:[-1059,1402], ks21:[1814,1306], ks23:[1721,1181], ks22:[1735,429], hs7:[-1055,151], ks30:[-6947,383], hs12:[-343,1771,90], hs15:[1846,649,100], hs14:[1990,1610,120], xs2:[-2545,-3462], xs3:[-778,-290], ks20:[-206,397], o13:[-1843,5650], f5:[-619,1654], f6:[-1186,222], e77:[1926,414], o10:[-6405,2630], hs3:[-6946,170], o14:[-5519,6951], e10:[-1840,7080,80], e9:[-3000,6500,300], a12:[-4007,4756], v4:[-4007,4756], e1:[-5000,3500,300], e3:[-5366,3480], e4:[-1254,-4533], e5:[-1085,8177], e14:[-6913,224], e24:[-2352,-5530], e51:[-2352,-5530], e36:[664,6331], e47:[-4079,-2516], e2:[-2776,-4421], a9:[-1103,6481], a11:[-6733,2325], a13:[-2978,4645], a17:[-3830,722], n5:[-6760,-94], n24:[-3162,6954], ks29:[-6889,281], hs2:[-4941,-3347], xs11:[-6390,3633], f3:[-6443,3712], o2:[-6633,-136], e19:[-2779,-5237,250], e62:[-2414,-4859,350], e32:[-6338,4440,90], e39:[-2789,7470,120], e20:[820,6400,150], go39:[-3893,8590,200], go1:[-4381,-4770,300], go3:[-3600,-3600,300], p6:[-6950,450,200], e28:[-6500,600,160], r13:[-3607,7823,150], a16:[-6570,3785,250], go4:[-6389,3219], g1:[-6389,3219], go7:[-6540,4294], go9:[-2500,-3375,60], r17:[-2500,-3375,60], r16:[-2507,-3571,80], r15:[-2553,-4066,80], r19:[-6117,-5867], r18:[-5573,-6683,80], e33:[-6503,2861,40], g10:[-3400,-3915,250], e54:[-648,665], r25:[-1837,-2876], g20:[1926,414], n18:[-270,1832], ks5:[-547,-25], ks3:[-887,-1034], ks13:[1749,578], ks15:[1700,-149], ks10:[-236,2320], ks36:[-240,2172], ks37:[-245,2212], ks32:[1755,-148], ks34:[1668,1316], ks33:[1585,1306], ks27:[1883,1372], ks60:[1839,1391], hs6:[-1194,-1742], go20:[-1262,1198], go21:[-1325,713], a19:[578,2487], go32:[-1079,1264,60], f4:[-6447,3300], v3:[-6447,3300], v7:[-6447,3300], c2:[-5366,3480], go19:[-1153,1328,80], go26:[-1553,751,80], go25:[-1271,538,150], n6:[-2302,-3428], n7:[-2583,-3041], ps5:[-2980,-3410], ks64:[-2603,-3590], n2:[-2164,-5532], ps1:[-6428,-6209,80], n1:[-6411,-6345], n3:[-4836,-3389], n4:[-5556,-1438], n8:[-1812,-2462], n9:[-1186,-1193], n10:[-1368,-595], n11:[-1220,134], n12:[-2582,1374,80], n13:[-1252,642], n14:[-758,650], n15:[-680,216], n16:[-1721,419], n17:[-1119,1320], n19:[1703,1374], n20:[-2017,2806], n21:[-6345,3367], n22:[-6748,4031], n23:[-3300,4241], o12:[-6292,4228], ps2:[-2527,-6034,80], ps3:[-5003,-3426], ks1:[-1773,-2370], ks2:[-1305,-1637], ks4:[-770,-286], hs1:[-3210,-6701], o1:[-3091,-6616], xs1:[-2101,-5467], o4:[-1164,-119], o6:[-2244,288], o7:[-870,973], o9:[-241,1954], o3:[-2064,-2110], o11:[-6406,2781], hs4:[-2573,-3556], hs5:[-2554,-3414], hs16:[-1236,2895], xs8:[-379,1840], ks11:[1667,1346], ks12:[1785,1354], p1:[-5452,3658], p2:[-1719,2642], p4:[-2928,4219], p5:[-2689,4035], ps15:[-6576,3912], ps16:[-2700,4060,100], hs17:[-6333,3292], s11:[-2272,-5257], g46:[-3120,8800,200], e75:[-5456,-6042,150], ks8:[-343,1771], ks9:[-339,2094], ks41:[-2379,-5862], ks46:[-1219,15], ks59:[1841,1304], ks62:[1572,1305], ks65:[-1013,1422], hs10:[-1220,1118], o8:[-381,1669], go6:[-6866,3959], e70:[-194,2030], ks40:[-2936,-6420], a8:[-6373,3577,60], go2:[-3477,-4497], g2:[-2756,8831,250], go14:[-2025,3904,60], go15:[-2700,4060,120], e78:[-7300,1250,450], e79:[-1368,-595,250], e80:[-6650,-6370,300], e81:[-7930,-500,250], e82:[-2030,3450,400], v49:[-1950,-5150,300], v50:[-5450,6850,250]};
 /* finds and secrets that had no map region, so no pin (missing-pins thread, 4 Dec 2026; sources in docs/pins-sources.json) */
 Object.assign(SEC_REG, {e21:"GR", e22:"GR", e25:"LE", e27:"AM"});
 Object.assign(COL_REG, {g3:"PG", g4:"PG", g7:"LX", g8:"LX", g18:"VC", g19:"VC", g21:"AM", g31:"VC", g32:"GR", g33:"AM", g34:"AM", g35:"VC", g36:"VC", c16:"PG", v6:"PG", v8:"PG", v12:"GR", v13:"VC", v16:"VC", v19:"VC", mj7:"VC", mj8:"VC", ml9:"VC", ml10:"VC"});
@@ -1404,6 +1404,619 @@ const LYPT = {
  "kt:-3225,-7510": {"d":"East side of the Nuestra Señora de la Ética Laxa wreck (quick dive south of Barnacle Beauties). Buried: sweep with the metal detector, then dig."},
  "kt:-3241,-7524": {"d":"South side of the Nuestra Señora de la Ética Laxa wreck (quick dive south of Barnacle Beauties). Buried: sweep with the metal detector, then dig."}
 };
+/* 29 Dec 2026: every stunt jump (ramp, direction, landing, challenge), knife flight and bridge (GTA Playbook, one guide, own words; matched to our pins by the game's own names). The unnamed marks from the second map sit beside named ones, so their text points there. */
+/* 29 Dec 2026: where each safe sits in the building, from GTA Playbook's safe list (played on PS5), matched to our pins by shop, address or the card inside */
+/* 29 Dec 2026: how to rob each bank and payday loan shop. Method from GTA Playbook; take and security from the map text already here */
+Object.assign(LYPT, {
+ "bk:1510,1814": {
+  "d": "On SW 4th Street. Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $10,000 to $30,000. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1696,51": {
+  "d": "Large bank with a vault: $75,000 to $135,000. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-2685,-6154": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-5059,-3274": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-6934,272": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1312,-1802": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $20,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1261,-1699": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $20,000. High security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-755,-227": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $15,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1350,803": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $20,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-346,1616": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $15,000 to $45,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1760,1318": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $15,000 to $45,000. High security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1808,509": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $15,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1626,234": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $15,000. Low security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1389,2806": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-2758,4378": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1722,-490": {
+  "d": "Large bank with a vault: $100,000 to $150,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-938,-1101": {
+  "d": "Large bank with a vault: $65,000 to $110,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-579,-314": {
+  "d": "Large bank with a vault: $135,000 to $205,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-717,-176": {
+  "d": "Large bank with a vault: $100,000 to $150,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:1661,32": {
+  "d": "Large bank with a vault: $135,000 to $205,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:1418,355": {
+  "d": "Large bank with a vault: $75,000 to $135,000. Medium security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:1776,1146": {
+  "d": "Large bank with a vault: $95,000 to $140,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-2541,-3645": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. About $2,000 to $15,000. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-2234,-3261": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-1654,-2048": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-1293,442": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. About $5,000 to $25,000 (guides differ), high security. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-1152,1011": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-611,1648": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-6413,3914": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. About $2,000 to $10,000. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ }
+});
+
+Object.assign(LYPT, {
+ "fs:-3164,6978": {
+  "d": "Redshaw's General Store, back room, on the green filing cabinet. No code: Break Open. About $1,800."
+ },
+ "fs:-311,4247": {
+  "d": "The 24/7 in Waning Sands: in the office, on the filing cabinet next to the desk. No code: Break Open. About $1,640."
+ },
+ "fs:-1262,6352": {
+  "d": "Xero Food Mart, Millport: in the office, on the filing cabinet next to the rack with the monitor. No code: Break Open. About $1,870."
+ },
+ "fs:-1281,1009": {
+  "d": "Xero Food Mart, Rockridge: in the office, on the filing cabinet under the plant. No code: Break Open. About $2,320."
+ },
+ "fs:-1187,703": {
+  "d": "Dorado Pawn Shop: upstairs, in the corner behind the counter. No code: Break Open."
+ },
+ "fs:-296,94": {
+  "d": "All That Glitters, the jewellery store: in the back room. No code: Break Open."
+ },
+ "fs:-294,174": {
+  "d": "Peacock, the jewellery store: behind the inside door with the guard. No code: Break Open."
+ },
+ "fs:-6423,3053": {
+  "d": "At the back of Buck's Jewelry & Pawn. No code: Break Open."
+ },
+ "fs:-6534,3974": {
+  "d": "The abandoned Gellhorn Drive-In: a small green safe on the desk in the dark little office. No code: Break Open. About $200 and the gold Lexi Campbell card."
+ },
+ "fs:-3288,-2966": {
+  "d": "Leonida Truck Stop: in the back office, between the TV and the desk. No code: Break Open. About $770."
+ },
+ "fs:-1671,-557": {
+  "d": "Park Apartments by the airport: the ground-floor flat with the pink bedroom, on the floor behind the plastic drawers. No code: Break Open. About $90."
+ },
+ "fs:-1182,2642": {
+  "d": "The cream house on Harmony Drive: in the bedroom's walk-in closet, on the shelf under an envelope. No code: Break Open. About $180 and the gold Leroy Rook card."
+ },
+ "fs:-950,-941": {
+  "d": "Sunrise Motel's south garage on Bayside Drive: on the shelf behind the toilet paper. No code: Break Open. About $70 and the gold Anthony Herndon card."
+ },
+ "fs:-6845,539": {
+  "d": "LTD Food Mart, Capri: in the office, on the black filing cabinets next to the white box. No code: Break Open. About $2,290."
+ },
+ "fs:490,1216": {
+  "d": "Vespucci Mansion living room: one of the two safes either side of the gun wall. No code: Break Open. About $1,100 (one source)."
+ },
+ "fs:483,1216": {
+  "d": "Vespucci Mansion living room: one of the two safes either side of the gun wall. No code: Break Open. About $1,100 (one source)."
+ },
+ "fs:-2803,4512": {
+  "d": "Code: 4242. Big Day Motel, south wing: at the back of room 115. Enter the code or blow it open with a sticky bomb. Holds the silver Quinton Allen card."
+ },
+ "fs:-6495,3787": {
+  "d": "Prairie Court trailer: at the back, on the red cabinet. The code differs in every game: read the green note on the workbench, under the laptop."
+ },
+ "fs:-3954,-4094": {
+  "d": "Safe code: 0072. Computer password: CLEAVES. In the outpost's main house, next to the computer. Turn the power on first. About $1,000 and the note for the boat shack."
+ },
+ "fs:-1150,5341": {
+  "d": "About $9,000. Mount Hailes Club: in the Pro Shop office, just north of the clubhouse. It's the safe with the gold trophy on top, and it has a keypad."
+ },
+ "fs:-1049,757": {
+  "d": "Augie's Accounting, the yellow building with the red roof: in the office wall cabinet, between the green binders and the lamp. No code: Break Open. About $520 and a Novak Laurent Argonaut watch."
+ },
+ "fs:-7079,456": {
+  "d": "The pale yellow house on Clovis Way. No code: Break Open. About $170."
+ },
+ "fs:-3859,-4957": {
+  "d": "Code: 44017. The red-and-white camper on the sandy south-west shore of Cottonmouth Lake: a small black safe on the minifridge, under the microwave. About $220 and the bronze Laki Maivia card."
+ },
+ "fs:2023,-493": {
+  "d": "The southernmost storage unit by the beach: use the forklift to move the pallets first. The safe is on a filing cabinet. About $1,090 and the gold Maleek Rivers card."
+ },
+ "fs:-461,1835": {
+  "d": "Top-floor office. Code seen: 2217. Lot6 Warehouse: a small black safe on a grey filing cabinet against the red wall. Go in by the blue roof door. One guide says the code differs in every game, so if 2217 fails, read the green note on the white desk."
+ },
+ "fs:-671,1549": {
+  "d": "Codes seen: 7448 and 4138. In the back bedroom's dresser, between the blue suitcase and a pile of clothes. The code differs in every game, which is why players report different ones: read the green note on the flowered wall, left of the front door. Holds the gold Robbie Stine card."
+ },
+ "fs:-6860,223": {
+  "d": "Code seen: 1237. If the code fails, that's normal: jewellers' codes change every time. Read the note in the back room or get it from the clerk."
+ },
+ "fs:-1970,174": {
+  "d": "In the RON station's office, by the desk. No code: Break Open."
+ },
+ "sc:-1139,377": {
+  "d": "Casa Guardia, upstairs in the room with the Cuban flag: between the windows, behind the desk. Ch 3. Safe take about $9,605 (one source)."
+ },
+ "sc:-1437,176": {
+  "d": "In the wood-panelled office, in the corner next to the window. It has a plant on top. Ch 3."
+ },
+ "sc:-653,676": {
+  "d": "The abandoned hotel's ground floor: the safe is on top of the filing cabinet. Cash and a Crowex Ambassador watch. Ch 3."
+ },
+ "sc:-1263,1200": {
+  "d": "The back room of the garage, left of the shelves with the old TVs. Ch 3."
+ },
+ "sc:154,5289": {
+  "d": "Inside the bunker, behind the rusty red door, which has its own keypad. Ch 3."
+ }
+});
+
+Object.assign(LYPT, {
+ "sj:-1027,-1347": {d:"Knife flight. North to south, or the other way. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-1040,-1536": {d:"Ramp at the edge of the roof, level 5. Drive south: over the street and metro line. Optional challenge: clear a metro train."},
+ "sj:-1072,-282": {d:"No ramp: burst through the hedge at the edge of the roof. Drive north: onto the street under the flyovers. Optional challenge: in your own vehicle."},
+ "sj:-1104,-282": {d:"No ramp: burst through the hedge in the corner of the roof. Drive north-west: onto the bridge below. Optional challenge: land on West Royale Street."},
+ "sj:-1130,1558": {d:"Metal ramp against a container. Drive north-west: onto the bridge over the water. Optional challenge: with your partner in a stolen vehicle."},
+ "sj:-1139,-2019": {d:"Knife flight. From the west. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-1197,-1974": {d:"Knife flight. One of the widest gaps, so a good first one. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-1248,-2019": {d:"Knife flight. Between two square towers. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-125,3450": {d:"Dirt bank on the sandy lot. Drive south: over the water to the far bank. Optional challenge: backflip."},
+ "sj:-1293,-2074": {d:"Knife flight. The gap on the south side of the Fitz-Gerald. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-131,4294": {d:"Big dirt bank beside the round Thundergolf building. Drive south: over its roof into the car park. Optional challenge: backflip over the building."},
+ "sj:-1318,-2614": {d:"Dirt bank at the waterline. Drive south-east: over the water to the mansion's lawn. Optional challenge: clear a boat."},
+ "sj:-1344,-2131": {d:"Knife flight. From the west. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-1347,-2058": {d:"Knife flight. From the west; the gap right next to the South one. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-1373,4643": {d:"Dirt bank on the lock. Drive south: over the lock to the road. Optional challenge: in an Interstate Yankee."},
+ "sj:-1398,-4685": {d:"Metal ramp among containers and pipes on the building site. Drive north-east: across the water to Ocean Sound Road. Optional challenge: over 70 mph on a motorbike."},
+ "sj:-1421,-1085": {d:"Wooden ramp along the edge of the roof, level 6. Drive north: onto Interstate 35. Optional challenge: land on the interstate."},
+ "sj:-150,-198": {d:"Dirt bank in the park, lined up with the big ring. Drive north-east: through the ring to the grass behind. Optional challenge: in a Declasse Burrito."},
+ "sj:-150,3405": {d:"Most likely the same stunt as Lake Bonner Construction West Stunt Jump, about 50 m away: use that pin. This mark is from a second map."},
+ "sj:-1626,-1245": {d:"Sand bank between pipes and a bulldozer in the depot yard. Drive south: over the fence and exit ramp. Optional challenge: in any van."},
+ "sj:-1661,-717": {d:"Plank ramp at the edge of the roof, level 5. Drive south-east: over the street to the road below. Optional challenge: in your own vehicle."},
+ "sj:-1744,-1603": {d:"Dirt bank where the road ends. Drive north-east: over the ditch to the grass. Optional challenge: in a convertible, roof down."},
+ "sj:-1821,-1238": {d:"Ramp at the edge of the roof. Drive south: over a low building to the next parking deck. Optional challenge: clear the lower roof with 4 stars."},
+ "sj:-1856,-4035": {d:"Rubble bank on the sandy lot south of the power station. Drive south-west: over the lower yard with the digger to the dirt road. Optional challenge: clear an HVY Bulldozer."},
+ "sj:-1888,-2435": {d:"Wooden ramp on the top deck of the car park. Drive north: over a low building to the street. Optional challenge: in a stolen Vapid Dominator GT."},
+ "sj:-1914,-918": {d:"Ramp by the orange barrels beside departures. Drive east: over the tents and palms to the bus lot. Optional challenge: in a yellow taxi."},
+ "sj:-1939,813": {d:"Dirt bank at the end of the yard. Drive north-west: over a low building to the road. Optional challenge: in your own vehicle."},
+ "sj:-1960,6283": {d:"Most likely the same stunt as Kalaga Roadside Stunt Jump, about 50 m away: use that pin. This mark is from a second map."},
+ "sj:-1971,-2733": {d:"Big sand bank in the quarry. Drive east: over Calderone Avenue into the dry quarry. Optional challenge: backflip over the avenue."},
+ "sj:-1987,2454": {d:"Dirt bank by the old tyres on the lakeside. Drive east: over the water to the dirt track. Optional challenge: in your own vehicle."},
+ "sj:-1994,6323": {d:"Dirt bank beside the road. Drive south-east: over the bend into the grass. Optional challenge: clear a motorhome."},
+ "sj:-2061,1030": {d:"Dirt bank by the bend in the road. Drive north-west: over the water to the road opposite. Optional challenge: in your own vehicle."},
+ "sj:-2147,3981": {d:"Concrete and dirt ramp at the lock. Drive west: over the lock to the far side. Optional challenge: do both jumps south of the lake in one run."},
+ "sj:-2154,-790": {d:"Gap in the red and white barriers on the top deck. Drive north: to the next parking deck. Optional challenge: over 40 mph in a yellow taxi."},
+ "sj:-2186,-1939": {d:"Rock and dirt bank by the bridge. Drive south-west: over the water to the stone bank. Optional challenge: clear a boat."},
+ "sj:-2221,-2941": {d:"Dirt bank by the water under the flyovers. Drive south: over the canal to the building site. Optional challenge: clear a boat."},
+ "sj:-2291,1805": {d:"Big dirt bank on top of the waste heap. Drive south-east: a long drop into the bushes. Optional challenge: more than 350 ft."},
+ "sj:-2312,2169": {d:"Most likely the same stunt as Waste Transfer Services North Stunt Jump, about 50 m away: use that pin. This mark is from a second map."},
+ "sj:-2317,2115": {d:"Dirt bank on top of the waste heap. Drive north: over the two ponds to the grass. Optional challenge: do the Pond and North jumps in one run."},
+ "sj:-2320,2400": {d:"Dirt bank in the dump. Drive north-west: over the ditch and path to the grass. Optional challenge: do the Pond and North jumps in one run."},
+ "sj:-2390,4074": {d:"Concrete ramp at the lock. Drive west: over the lock to the red and white painted grass. Optional challenge: do both jumps south of the lake in one run."},
+ "sj:-243,-522": {d:"Knife flight. From over the water. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-2445,6013": {d:"Dirt bank on the ridge, second jump of the mountain trail. Drive south-east: over the farm barn into the field. Optional challenge: follow on from Mount Kalaga Lookout Point in one run."},
+ "sj:-246,-995": {d:"Ramp by the hedge on the roof. Drive south: drop to the paved road with the roundabout. Optional challenge: with your partner in a stolen vehicle."},
+ "sj:-2534,5248": {d:"Gravel bank by the water at the lock. Drive east: over the river to Interstate 27. Optional challenge: land on the interstate."},
+ "sj:-2557,6088": {d:"Most likely the same stunt as Mount Kalaga Lookout Point Stunt Jump, about 80 m away: use that pin. This mark is from a second map."},
+ "sj:-2592,4752": {d:"Concrete ramp at the lock. Drive north: over the lock to the road on the dam. Optional challenge: in a JoBuilt Rubble."},
+ "sj:-2611,6141": {d:"Dirt mound between the boardwalks, first jump of the mountain trail. Drive south-east: over the trees to the next ridge. Optional challenge: carry on to The Free State of Henry Perculay in one run."},
+ "sj:-2720,5840": {d:"Dirt bank by the bend in the road. Drive south: over the trees and river to the grass under the flyovers. Optional challenge: front flip."},
+ "sj:-2723,-6195": {d:"Wooden ramp between concrete blocks on the building site. Drive south-west: over the metal-roofed building to a flat roof. Optional challenge: backflip."},
+ "sj:-2733,-96": {d:"Red and white ramp by the airport gate. Drive north-west: over the gate and access road to a hangar roof. Optional challenge: 4 stars."},
+ "sj:-2778,-4643": {d:"Sand bank at the end of the runway. Drive south: across the water into the scrub. Optional challenge: over 65 mph in your own vehicle."},
+ "sj:-2814,-36": {d:"Red and white ramp by the airport gate. Drive north-west: over the gate and access road to a hangar roof. Optional challenge: 4 stars."},
+ "sj:-2934,-3142": {d:"Wooden ramp behind a run-down house. Drive west: over the house into the car park. Optional challenge: land in the LPL car park."},
+ "sj:-2998,7680": {d:"The broken rail bridge. Drive west: over the freeway to the next piece. Optional challenge: land on the train tracks opposite."},
+ "sj:-3066,7738": {d:"Big dirt heap by the road. Drive east: over the crossroads to the old rail bridge. Optional challenge: land on the train tracks opposite."},
+ "sj:-310,-579": {d:"Knife flight. From the south. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-3139,2973": {d:"Broken wooden bridge. Drive south: over the river to the dirt track. Optional challenge: 3 stars in a muscle car."},
+ "sj:-3165,7702": {d:"The coal heap. Drive north-east: over the coal train and tracks. Optional challenge: backflip over the tracks."},
+ "sj:-3216,-1043": {d:"Red and white blast fence inside the airport. Drive south-west: over the fence and the outside road. Optional challenge: over 100 mph."},
+ "sj:-3229,-4931": {d:"Snapped wooden bridge on the trail. Drive south: over the river to the dirt track. Optional challenge: on a quad bike."},
+ "sj:-3258,6848": {d:"Grassy bank behind the visitor centre. Drive north-east: over its roof to the slope beyond. Optional challenge: front flip over the centre."},
+ "sj:-3331,7440": {d:"Metal walkway inside the old coal conveyor. Drive north: onto the freeway. Optional challenge: backflip."},
+ "sj:-3386,3866": {d:"Tall dirt heap. Drive north: over the road to Aggro Feed & Farm Supply. Optional challenge: land on the shop's roof."},
+ "sj:-3408,8352": {d:"Broken covered wooden bridge. Drive east: over the ravine to the road. Optional challenge: with your partner and Back Country Radio on."},
+ "sj:-3517,3174": {d:"Dirt track through the grass to the riverbank. Drive south: over the river to the roadside grass. Optional challenge: over 80 mph in your own vehicle."},
+ "sj:-3526,262": {d:"Rubble bank in the field. Drive north-east: over Interstate 404 to the field beyond. Optional challenge: backflip over the interstate."},
+ "sj:-3533,6829": {d:"Dirt bank by the road at the logging site. Drive west: drop over the dirt tracks. Optional challenge: front flip."},
+ "sj:-3592,6836": {d:"Most likely the same stunt as West Kalaga Logging Stunt Jump, about 60 m away: use that pin. This mark is from a second map."},
+ "sj:-3598,3167": {d:"Most likely the same stunt as County Route 62 Roadworks Stunt Jump, about 60 m away: use that pin. This mark is from a second map."},
+ "sj:-3603,6941": {d:"Dirt and rock bank on the forest trail. Drive north: over the pond to the dirt track. Optional challenge: in a pickup."},
+ "sj:-362,1402": {d:"Knife flight. Very low and narrow. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-3632,3120": {d:"Dirt bank behind the road barriers. Drive north-east: over the river to the far bank. Optional challenge: over 75 mph in a pickup."},
+ "sj:-3648,-6966": {d:"Second broken end on the same old bridge. Drive east: over the water to the last piece; follows straight on from the west jump. Optional challenge: do both Key Lento Bridge jumps in one run."},
+ "sj:-3718,11": {d:"Most likely the same stunt as West Vice-Dale County Landfill Stunt Jump, about 60 m away: use that pin. This mark is from a second map."},
+ "sj:-3773,-3": {d:"Dirt bank in the landfill. Drive east: over Cargo Road to the grass. Optional challenge: clear Cargo Road."},
+ "sj:-3792,-7050": {d:"Crumbled end of the old bridge beside the Sunbelt Highway, no ramp. Drive east: flat out over the gap to the next piece; it also counts driven the other way. Optional challenge: do both Key Lento Bridge jumps in one run."},
+ "sj:-384,-566": {d:"Knife flight. North to south, with a slight bend halfway. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-3853,7952": {d:"Edge of the hill above the mining village. Drive south-west: over the mine houses into the pit. Optional challenge: double backflip."},
+ "sj:-3866,4691": {d:"Edge of the path above the pond. Drive west: over the pond to the mud course. Optional challenge: in a Vapid Marshall."},
+ "sj:-390,5568": {d:"South sand bank of the unfinished flyover. Drive north-west: over the gap between the pillars. Optional challenge: over 70 mph in a muscle car."},
+ "sj:-3971,8477": {d:"Sandy track that ends at the water. Drive east: over the water and fishing hut to the sand. Optional challenge: clear the hut."},
+ "sj:-3974,-1136": {d:"Gravel bank in the quarry. Drive west: over the shed with the tank to the quarry floor. Optional challenge: backflip with your partner aboard."},
+ "sj:-4019,-1111": {d:"Most likely the same stunt as Goliath Global Quarry Storage Stunt Jump, about 50 m away: use that pin. This mark is from a second map."},
+ "sj:-4022,445": {d:"Big dirt bank on the building site, reached through the highway underpass. Drive north: over the river. Optional challenge: more than 250 ft."},
+ "sj:-4067,-1690": {d:"Dirt bank on the building site. Drive north-west: over the railway bridge into the trees. Optional challenge: in a stolen Bravado Bison."},
+ "sj:-4086,6742": {d:"Long wooden ramp along the rock face. Drive north-west: drop into the scrub. Optional challenge: double backflip on a Maibatsu Sanchez."},
+ "sj:-4202,-678": {d:"The tall gravel heap. Drive south-east: over the rails and conveyor to the metal roof. Optional challenge: land on the Goliath Global roof."},
+ "sj:-4275,-1200": {d:"Low dirt lip at the top of the hill. Drive north-west: a long drop to the quarry floor. Optional challenge: more than 80 ft."},
+ "sj:-4275,4934": {d:"Rubble bank. Drive north-east: over the gully to the dirt road. Optional challenge: in a pickup."},
+ "sj:-438,-534": {d:"Opening in the wall on level 7. Drive west: drop to the road between the towers. Optional challenge: with your partner in your own vehicle."},
+ "sj:-4390,-2013": {d:"Dirt bank at the US 82 roadworks. Drive north: over the footbridge and back onto the road. Optional challenge: clear the bridge."},
+ "sj:-442,899": {d:"Knife flight. Narrow and at an angle. From the west. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-448,-493": {d:"Knife flight. Last of the run after Moon and Rico Huxley Hotels. Plenty of room. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-451,1136": {d:"Knife flight. From the west. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-4560,4845": {d:"Edge of the bend in the dirt road. Drive south-west: over the railway to the grass bank. Optional challenge: front flip over a train."},
+ "sj:-4617,4791": {d:"Most likely the same stunt as North Kelly County Railroad Stunt Jump, about 80 m away: use that pin. This mark is from a second map."},
+ "sj:-4669,6282": {d:"Rocky slope on the ridge. Drive north-west: over the path to the rocks. Optional challenge: with your partner."},
+ "sj:-467,-192": {d:"Knife flight. From the west. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-467,1290": {d:"Open corridor of the unfinished building. Drive north-west: over the street to the empty lot. Optional challenge: with your partner."},
+ "sj:-4733,-1040": {d:"Gravel bank against a concrete block wall. Drive north: over the pond and gravel heaps. Optional challenge: in a stolen Bravado Bison."},
+ "sj:-480,-794": {d:"Knife flight. Fly it and the South gap in one pass. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-480,541": {d:"Knife flight. The hardest: a long hole through the hotel. Be on your side well before it, or skip it and fly under a bridge instead. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-483,5789": {d:"North sand bank of the same flyover. Drive south-east: over the girders to the other sand bank. Optional challenge: backflip at over 70 mph."},
+ "sj:-490,-826": {d:"Knife flight. Fly it and the North gap in one pass. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-490,1690": {d:"Sand mounds on the building site under the highway. Drive north: through the ring of the Black Holes sign. Optional challenge: backflip through the sign."},
+ "sj:-490,454": {d:"Knife flight. Small gap. From over the water. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-490,515": {d:"Knife flight. Easy. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-4934,4342": {d:"Low dirt bank. Drive north: over the road to the grass by the railway. Optional challenge: over 50 mph with 3 stars."},
+ "sj:-4934,4409": {d:"Most likely the same stunt as Saputka River Stunt Jump, about 70 m away: use that pin. This mark is from a second map."},
+ "sj:-496,-294": {d:"Knife flight. From the north and low: the right-hand building is the shorter one. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-4995,3283": {d:"Dirt heap in front of the dairy barn. Drive north-west: over the barn towards the silos. Optional challenge: clear the barn with Gloriana Blues Radio on."},
+ "sj:-5010,3338": {d:"Most likely the same stunt as Howe Dairy Stunt Jump, about 60 m away: use that pin. This mark is from a second map."},
+ "sj:-5014,-291": {d:"Rubble ramp at the water's edge. Drive north-west: over the river to the far bank. Optional challenge: more than 150 ft."},
+ "sj:-5018,141": {d:"Broken bridge behind the Road Closed signs. Drive west: over the river to the dirt track. Optional challenge: in a stolen vehicle."},
+ "sj:-5027,7037": {d:"Small dirt mound by the road above the rail tunnel. Drive north: over the tracks into the trees. Optional challenge: clear a train."},
+ "sj:-515,-522": {d:"Knife flight. Second in the run after Moon. Tight, so line up early. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-5200,4851": {d:"Red dirt bank on the forest trail. Drive south-west: over the lower path into the trees. Optional challenge: do both trail jumps in one run."},
+ "sj:-5302,5190": {d:"Edge of the hill at the viewpoint. Drive south-east: over the road into the valley. Optional challenge: front flip."},
+ "sj:-5306,3498": {d:"Gravel bank at the roadworks in front of the motel. Drive north-west: over the cross street. Optional challenge: 2 stars on a Maibatsu Sanchez."},
+ "sj:-5370,4790": {d:"Edge of the same forest trail. Drive south-west: over the road to the red dirt by the swamp. Optional challenge: do both trail jumps in one run."},
+ "sj:-538,2080": {d:"Metal ramp by orange barrels on the closed slip road. Drive south: over a lower lane to Interstate 97. Optional challenge: land on the interstate."},
+ "sj:-5440,1126": {d:"Caved-in roof of the old barn. Drive west: over the barn into the pasture. Optional challenge: clear the barn."},
+ "sj:-5488,3683": {d:"Big dirt bank at the roadworks. Drive east: over the works to the road. Optional challenge: double backflip on a Maibatsu Sanchez."},
+ "sj:-5526,-7238": {d:"Last rising piece of the old bridge. Drive east: over the water to the final piece on the island side. Optional challenge: do both Saltrock jumps in one run."},
+ "sj:-5622,2957": {d:"Long wooden ramp on the hill. Drive north-west: over the road and rock face into the field. Optional challenge: front flip with Symphony FM on."},
+ "sj:-573,2131": {d:"End of the closed highway ramp at the roadworks. Drive south-west: under the highway to the road below. Optional challenge: front flip."},
+ "sj:-586,99": {d:"Knife flight. Easy from any side. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-5955,3008": {d:"Top of the dirt track on the hill. Drive west: drop to the track below. Optional challenge: on a Mer-Can Outlaw."},
+ "sj:-5997,3923": {d:"Dirt bank at the roadworks. Drive west: over the works to the road. Optional challenge: 2 stars on a Maibatsu Sanchez."},
+ "sj:-6,-518": {d:"Raised half of the lift bridge beside the highway. Drive east: onto the Mariner's Highway. Optional challenge: land on that highway."},
+ "sj:-6009,3020": {d:"Most likely the same stunt as Gellhorn Hilltop Stunt Jump, about 60 m away: use that pin. This mark is from a second map."},
+ "sj:-6067,-6992": {d:"Broken end of the old Saltrock Bridge, no ramp. Drive east: clear the gap to the next piece of deck. Optional challenge: do both Saltrock jumps in one run."},
+ "sj:-6128,1187": {d:"Rock and dirt hill. Drive north-west: over the lower path into the field by the pylon. Optional challenge: in a pickup."},
+ "sj:-618,-579": {d:"Knife flight. As high as you can without going above the roof. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-6237,4013": {d:"Concrete and dirt ramp on the building site. Drive north-west: over the red church roof. Optional challenge: backflip over the church."},
+ "sj:-6304,1254": {d:"Dirt bank beside the track. Drive north: over the raceway to the dirt road. Optional challenge: backflip over the raceway."},
+ "sj:-634,-454": {d:"Knife flight. From the north. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-637,-1331": {d:"Knife flight. From over the water, and stay low. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-646,-803": {d:"Knife flight. Through the big hole in the building itself. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-6499,3792": {d:"Board leaning on a caravan. Drive south-west: over the caravan to the dirt road. Optional challenge: 2 stars on a Maibatsu Sanchez."},
+ "sj:-650,-504": {d:"Most likely the same stunt as PJ Butlin Baron Knife Flight, about 50 m away: use that pin. This mark is from a second map."},
+ "sj:-6506,4019": {d:"Metal ramp by a shed. Drive north-west: over the shed to the drive-in. Optional challenge: on a quad bike."},
+ "sj:-6640,-7002": {d:"Dirt bank facing the barbed wire. Drive north-west: over the fence to the grass beside the taxiway. Optional challenge: play The Chamber 106.6."},
+ "sj:-698,-790": {d:"Knife flight. From the west. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-7226,-7168": {d:"Big dirt bank outside the air base fence. Drive north-west: clear the fence and moat to the concrete inside the base. Optional challenge: 4 stars, in a Mammoth Patriot."},
+ "sj:-7328,5088": {d:"Metal ramp by the barriers under the flyovers. Drive south-west: onto Interstate 45. Optional challenge: land on the interstate."},
+ "sj:-7450,3245": {d:"Plank ramp by the dead tree. Drive south-east: drop to the old airstrip. Optional challenge: front flip."},
+ "sj:-7731,5117": {d:"Metal ramp by yellow concrete blocks. Drive south: over the railway into the truck yard. Optional challenge: on a Mer-Can Blast."},
+ "sj:-778,-1200": {d:"Gap by the cones, one level below the roof. Drive north: over the street. Optional challenge: over 50 mph."},
+ "sj:-794,-1274": {d:"Knife flight. From the west, and stay low. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-819,-486": {d:"Knife flight. First of a run of three: Moon, Rico Huxley Hotels, Shorefront HQ. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-826,768": {d:"Edge of the police car park roof by the cones. Drive south: over the tracks to the road below. Optional challenge: clear a train in a police vehicle."},
+ "sj:-861,6816": {d:"Metal ramp by the harbour workshop. Drive south-east: over the tracks and water to the timber yard. Optional challenge: over 75 mph."},
+ "sj:-912,-794": {d:"Knife flight. Narrow. North to south. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:-982,-752": {d:"Sand heap behind the barriers under the flyovers. Drive north: over the river into the car park. Optional challenge: land in the LPL car park."},
+ "sj:-986,-528": {d:"Opening by the cones and scaffolding, under the highway. Drive north: drop to the lot below. Optional challenge: in your own vehicle."},
+ "sj:1194,1971": {d:"Ramp by the cones on the roof. Drive north: drop to the road. Optional challenge: in a yellow taxi."},
+ "sj:1294,258": {d:"Most likely the same stunt as Harrison Harbor Knife Flight, about 50 m away: use that pin. This mark is from a second map."},
+ "sj:1338,288": {d:"Knife flight. From over the water. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1424,314": {d:"Sand heap in the corner of the roof. Drive north-east: drop to the street. Optional challenge: in a police vehicle, siren on."},
+ "sj:1430,1312": {d:"Edge of the open deck, under the colourful roof. Drive south: over the street to the Nolan Center parking deck. Optional challenge: carry straight on into the Nolan Center jump with Honey FM on."},
+ "sj:144,3203": {d:"Dirt bank beside the flyover. Drive south: over the water to Interstate 97. Optional challenge: land on the interstate."},
+ "sj:1459,358": {d:"Ramp by the cones on the roof. Drive south: over a lower deck to the street. Optional challenge: in a police vehicle, siren on."},
+ "sj:1478,1216": {d:"Ramp at the edge of the roof. Drive east: drop to the road. Optional challenge: arrive from the 7777 Ocean Beach jump in one run with Honey FM on."},
+ "sj:1488,486": {d:"Ramp at the edge of the roof, by the blue bay. Drive east: drop to the crossroads. Optional challenge: in a Grotti Cheetah with Vice City FM on."},
+ "sj:1526,-285": {d:"Promo ramp with pink and black carpet at the marina. Drive north-west: over the water to the quayside path. Optional challenge: with your partner."},
+ "sj:1546,2563": {d:"Knife flight. A wedge-shaped gap between two low buildings. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1562,1485": {d:"Barriers at the edge of the roof. Drive north: over the highway to the grass. Optional challenge: in a stolen vehicle."},
+ "sj:1619,365": {d:"Wooden ramp on the roof. Drive north-east: over the street to the colourful Ocean Beach Plus roof. Optional challenge: carry straight on into the Ocean Beach Plus jump."},
+ "sj:1661,2467": {d:"Knife flight. From over the water. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1686,314": {d:"Yellow frame at the end of the roof, level 4. Drive north: drop to the street. Optional challenge: arrive from the Sixth & Harper jump in one run."},
+ "sj:1693,2339": {d:"Knife flight. Tiny gap with a slight turn in it. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1782,1142": {d:"Ramp at the edge of the roof. Drive south: over the street to the crossroads. Optional challenge: in a stolen vehicle."},
+ "sj:1792,-234": {d:"Knife flight. One tall and one low building: stay under the low roof. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1798,2147": {d:"Knife flight. Small gap. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1818,682": {d:"Edge of the roof by the orange arrows. Drive south: over the street and a low building into an alley. Optional challenge: in a stolen vehicle."},
+ "sj:1834,2086": {d:"Knife flight. Wide and easy. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:1844,-1271": {d:"Most likely the same stunt as Dalton Island Sculpture Park Stunt Jump, about 70 m away: use that pin. This mark is from a second map."},
+ "sj:1859,397": {d:"Ramp by the cones on the roof. Drive south-west: over low buildings to the pavement. Optional challenge: front flip."},
+ "sj:1872,-1338": {d:"The curved gold sculpture, reached over the flower mound. Drive north: to the sculpture park lawn. Optional challenge: more than 350 ft with Dirty South Classics on."},
+ "sj:1936,1946": {d:"Knife flight. From the north. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:2032,1030": {d:"Knife flight. Hard: go past the corner where the two buildings meet. Roll onto your side just before the gap, below the roofline, and hold the rudder to keep the nose up."},
+ "sj:2058,1757": {d:"Big dirt bank on the building site. Drive east: over the hedge and beach path to the sand. Optional challenge: with your partner."},
+ "sj:234,-490": {d:"Opening in the outer wall on level 3. Drive east: drop to the road. Optional challenge: 3 stars in a stolen vehicle."},
+ "sj:67,2278": {d:"Dirt bank on the waterside building site. Drive north: over the water to the grass. Optional challenge: with your partner in your own vehicle."},
+ "ub:-1059,6790": {d:"Bridge over the Tallaloko River, Millport. Fly low and level through the middle without touching the water."},
+ "ub:-110,505": {d:"Most likely the same bridge as Macalister Causeway, about 90 m away: use that pin. This mark is from a second map."},
+ "ub:-1206,1597": {d:"Bridge over the canal, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-1232,4608": {d:"Bridge over the canal, Belville. Fly low and level through the middle without touching the water."},
+ "ub:-1235,-282": {d:"Bridge over the canal, Little Cuba. Fly low and level through the middle without touching the water."},
+ "ub:-1235,7334": {d:"Bridge over Tidewater Drive, Lake Tallaloko. Go at night, when there is less traffic."},
+ "ub:-1242,6909": {d:"Bridge over the Tallaloko River, Lake Tallaloko. Fly low and level through the middle without touching the water."},
+ "ub:-1251,2307": {d:"Bridge over the canal, Belville. Fly low and level through the middle without touching the water."},
+ "ub:-1270,4618": {d:"Bridge over the canal, Belville. Fly low and level through the middle without touching the water."},
+ "ub:-1382,6189": {d:"Bridge over US-628, Millport. Go at night, when there is less traffic."},
+ "ub:-1411,61": {d:"Bridge over the canal, Little Cuba. Fly low and level through the middle without touching the water."},
+ "ub:-1469,496": {d:"Bridge over the canal, Little Cuba. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-1475,-4531": {d:"Bridge over Peregrine Bay, Corsair Key. Fly low and level through the middle without touching the water."},
+ "ub:-1600,7504": {d:"Bridge over US-628, Lake Tallaloko. Go at night, when there is less traffic."},
+ "ub:-173,5088": {d:"Bridge over Flamingo Parkway, Waning Sands. Go at night, when there is less traffic."},
+ "ub:-1733,6186": {d:"Most likely the same bridge as North Leonard County Railway, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:-1744,6131": {d:"Bridge over the train tracks, Millport. Fly low and level through the middle without touching the water."},
+ "ub:-1782,-5146": {d:"Bridge over Gambit Bay, Key Lento. Fly low and level through the middle without touching the water."},
+ "ub:-179,3453": {d:"Bridge over the canal, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:-1888,1011": {d:"Bridge over the canal, Rockridge. Fly low and level through the middle without touching the water."},
+ "ub:-1955,-2669": {d:"Bridge over Calderone Avenue, Bluegrass. Go at night, when there is less traffic."},
+ "ub:-1987,1088": {d:"Bridge over the canal, Rockridge. Fly low and level through the middle without touching the water."},
+ "ub:-2016,7712": {d:"Bridge over the Macalister River, Lummox County. Fly low and level through the middle without touching the water."},
+ "ub:-2032,1267": {d:"Bridge over SR-25, Balsero. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-2065,1311": {d:"Most likely the same bridge as Balsero Overpass East, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:-2083,-3133": {d:"Bridge over the Pelican River, Hamlet. Fly low and level through the middle without touching the water."},
+ "ub:-2093,2765": {d:"Bridge over the canal, Belville. Fly low and level through the middle without touching the water."},
+ "ub:-2122,-3523": {d:"Bridge over the Pelican River, Hamlet. Fly low and level through the middle without touching the water."},
+ "ub:-2154,2922": {d:"Bridge over the canal, Belville. Fly low and level through the middle without touching the water."},
+ "ub:-2170,-1971": {d:"Bridge over the canal, Southside. Fly low and level through the middle without touching the water."},
+ "ub:-2170,3827": {d:"Bridge over the canal, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2173,3738": {d:"Bridge over the canal, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2185,-1816": {d:"Most likely the same bridge as Fuzzard Drain Canal Railroad Eas, about 100 m away: use that pin. This mark is from a second map."},
+ "ub:-22,531": {d:"Bridge over the water, Downtown. Fly low and level through the middle without touching the water."},
+ "ub:-2256,-1885": {d:"Bridge over the canal, Bluegrass. Fly low and level through the middle without touching the water."},
+ "ub:-2279,-4653": {d:"Most likely the same bridge as Lento Causeway, about 90 m away: use that pin. This mark is from a second map."},
+ "ub:-2304,-4742": {d:"Bridge over Gambit Bay, Key Lento. Fly low and level through the middle without touching the water."},
+ "ub:-2352,992": {d:"Bridge over the canal, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2411,-2893": {d:"From a second map only, and probably not a separate bridge: every one the game counts already has a named pin."},
+ "ub:-2429,3731": {d:"Bridge over SR-25, Ambrosia. Go at night, when there is less traffic."},
+ "ub:-243,3507": {d:"Bridge over the canal, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:-243,5101": {d:"Bridge over the Flamingo Parkway, Waning Sands. Go at night, when there is less traffic."},
+ "ub:-2454,-3520": {d:"Bridge over Palmetto Avenue, Hamlet. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-2461,3866": {d:"Bridge over the canal, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2467,7488": {d:"Bridge over the Macalister River, Moreau. Fly low and level through the middle without touching the water."},
+ "ub:-2483,896": {d:"Bridge over the river, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2504,1038": {d:"Most likely the same bridge as Leonida Power and Light, about 50 m away: use that pin. This mark is from a second map."},
+ "ub:-2512,1091": {d:"Bridge over the canal, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2531,5283": {d:"Bridge over the Kalaga River, North Leonard County. Fly low and level through the middle without touching the water."},
+ "ub:-2534,6662": {d:"Bridge over Tallaloko Lake Road, Mount Kalaga National Park. Go at night, when there is less traffic."},
+ "ub:-2608,5344": {d:"Bridge over the Kalaga River, North Leonard County. Fly low and level through the middle without touching the water."},
+ "ub:-2618,739": {d:"Bridge over the river, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2634,1965": {d:"Bridge over SR-25, Balsero. Go at night, when there is less traffic."},
+ "ub:-2640,2246": {d:"Bridge over a road, Emerald Springs. Go at night, when there is less traffic."},
+ "ub:-2640,2771": {d:"Bridge over CR 62, Ambrosia. Go at night, when there is less traffic."},
+ "ub:-2643,7411": {d:"Bridge over a side road, Moreau. Go at night, when there is less traffic."},
+ "ub:-2663,2839": {d:"Most likely the same bridge as Ambrosia East Railroad South, about 70 m away: use that pin. This mark is from a second map."},
+ "ub:-2698,224": {d:"Bridge over US-35, Balsero. Go at night, when there is less traffic."},
+ "ub:-2726,5181": {d:"Bridge over SR-27, Ambrosia Raceway. Go at night, when there is less traffic."},
+ "ub:-2726,5626": {d:"Bridge over the Kalaga River, North Leonard County. Fly low and level through the middle without touching the water."},
+ "ub:-2730,1309": {d:"Bridge over the canal, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2752,4854": {d:"Bridge over the Saputka River, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2752,7027": {d:"Bridge over the Kalaga River, Mount Kalaga National Park. Fly low and level through the middle without touching the water."},
+ "ub:-2755,5674": {d:"Bridge over the road, North Leonard County. Go at night, when there is less traffic."},
+ "ub:-2765,2781": {d:"Bridge over the canal, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2765,2957": {d:"Bridge over the canal, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2768,1488": {d:"Bridge over the canal, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2768,2240": {d:"Bridge over the canal, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-2771,1699": {d:"Bridge over the canal, Emerald Springs. Fly low and level through the middle without touching the water."},
+ "ub:-2776,2729": {d:"Most likely the same bridge as Leonida Canal, about 50 m away: use that pin. This mark is from a second map."},
+ "ub:-2787,-2067": {d:"Bridge over the canal, Bluegrass. Fly low and level through the middle without touching the water."},
+ "ub:-2797,-2022": {d:"Bridge over the Farmers Walk, Bluegrass. Go at night, when there is less traffic."},
+ "ub:-2845,496": {d:"Bridge over the river, Balsero. Fly low and level through the middle without touching the water."},
+ "ub:-2893,6810": {d:"Bridge over the Kalaga Reservoir, Mount Kalaga National Park. Fly low and level through the middle without touching the water."},
+ "ub:-2909,848": {d:"Bridge over the Omega Parkway, Balsero. Go at night, when there is less traffic."},
+ "ub:-2941,202": {d:"Bridge over the ramp for I-404, Balsero. Go at night, when there is less traffic."},
+ "ub:-2947,150": {d:"Bridge over the ramp for I-404, Balsero. Go at night, when there is less traffic."},
+ "ub:-2947,845": {d:"Bridge over the Omega Parkway, Balsero. Go at night, when there is less traffic."},
+ "ub:-2976,838": {d:"Bridge over Omega Parkway, Balsero. Go at night, when there is less traffic."},
+ "ub:-2993,723": {d:"Most likely the same bridge as Tish-Wocka Flea Market West, about 120 m away: use that pin. This mark is from a second map."},
+ "ub:-3,-496": {d:"Bridge over Catalan Bay, Downtown. Fly low and level through the middle without touching the water."},
+ "ub:-3,2778": {d:"Bridge over CR 62, Belville. Go at night, when there is less traffic."},
+ "ub:-3021,2947": {d:"Bridge over the Kelly River, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-3053,-5091": {d:"Bridge over the river, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-3056,832": {d:"Bridge over Omega Parkway, Balsero. Go at night, when there is less traffic."},
+ "ub:-3069,198": {d:"Bridge over the ramp for I-404, Balsero. Go at night, when there is less traffic."},
+ "ub:-3094,822": {d:"Bridge over Omega Parkway, Balsero. Go at night, when there is less traffic."},
+ "ub:-3107,2970": {d:"Bridge over the Kelly River, Ambrosia. Fly low and level through the middle without touching the water."},
+ "ub:-3133,-1923": {d:"Bridge over the canal, Bluegrass. Fly low and level through the middle without touching the water."},
+ "ub:-3171,-2387": {d:"Bridge over the Pelican River, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-3258,-2138": {d:"Bridge over the canal, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-3286,-2826": {d:"Bridge over the Pelican River, Hamlet. Fly low and level through the middle without touching the water."},
+ "ub:-3309,-1184": {d:"Bridge over the canal, Bluegrass. Fly low and level through the middle without touching the water."},
+ "ub:-3322,918": {d:"Bridge over the river, Buckskin Swamp. Fly low and level through the middle without touching the water."},
+ "ub:-3333,-2112": {d:"Most likely the same bridge as Fuzzard Drain Canal Railroad Wes, about 80 m away: use that pin. This mark is from a second map."},
+ "ub:-3335,-2848": {d:"Most likely the same bridge as Pelican River, about 50 m away: use that pin. This mark is from a second map."},
+ "ub:-3371,4974": {d:"Most likely the same bridge as North Frogswater Railroad, about 110 m away: use that pin. This mark is from a second map."},
+ "ub:-3434,-3101": {d:"Bridge over the Pelican River, Gullet Marsh. Fly low and level through the middle without touching the water."},
+ "ub:-3446,7414": {d:"Bridge over the Macalister Gold Mine, Moreau. Fly low and level through the middle without touching the water."},
+ "ub:-3475,4928": {d:"Bridge over the mountains, Thrillbilly Mud Club. Fly low and level through the middle without touching the water."},
+ "ub:-355,2874": {d:"Bridge over CR 62, Belville. Go at night, when there is less traffic."},
+ "ub:-355,3194": {d:"Bridge over US-70, Belville. Go at night, when there is less traffic."},
+ "ub:-3664,5117": {d:"Bridge over the Saputka River, Thrillbilly Mud Club. Fly low and level through the middle without touching the water."},
+ "ub:-3696,470": {d:"Bridge over the Muspachee River, King Gator Adventure Golf. Fly low and level through the middle without touching the water."},
+ "ub:-3709,320": {d:"Bridge over Cargo Road, King Gator Adventure Golf. Go at night, when there is less traffic."},
+ "ub:-3770,-2234": {d:"Bridge over the railroad, Mariana County. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-3782,-7005": {d:"Bridge over the ocean, Abismo Key. Fly low and level through the middle without touching the water."},
+ "ub:-3933,7498": {d:"Bridge over the railroad, Moreau. Fly low and level through the middle without touching the water."},
+ "ub:-3939,-2806": {d:"Bridge over the Pelican River, Watson Bay. Fly low and level through the middle without touching the water."},
+ "ub:-3949,-3178": {d:"Bridge over the Pelican River, Watson Bay. Fly low and level through the middle without touching the water."},
+ "ub:-3952,-2243": {d:"Bridge over the railroad, Mariana County. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-3960,-3234": {d:"Most likely the same bridge as East Watson Bay, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:-4003,5878": {d:"Bridge over I-297, Kelly County. Go at night, when there is less traffic."},
+ "ub:-4010,-2326": {d:"Bridge over Seabell Avenue, Grassrivers. Go at night, when there is less traffic."},
+ "ub:-4051,-1651": {d:"Bridge over the quarry, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-4179,-3274": {d:"Bridge over the Pelican River, Watson Bay. Fly low and level through the middle without touching the water."},
+ "ub:-419,-2893": {d:"Bridge over the ocean, Catalan Key. Fly low and level through the middle without touching the water."},
+ "ub:-4205,-563": {d:"Bridge over the canal, West Vice-Dale County. Fly low and level through the middle without touching the water."},
+ "ub:-4261,-581": {d:"Most likely the same bridge as Caprice City Canal, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:-4365,7133": {d:"Bridge over the road, Mount Kalaga National Park. Go at night, when there is less traffic."},
+ "ub:-4374,-1942": {d:"Bridge over US-82, Grassrivers. Go at night, when there is less traffic."},
+ "ub:-438,2346": {d:"Bridge over the canal, Decor District. Fly low and level through the middle without touching the water."},
+ "ub:-4384,7187": {d:"Bridge over the road, Mount Kalaga National Park. Go at night, when there is less traffic."},
+ "ub:-4394,7242": {d:"Bridge over the road, Moreau. Go at night, when there is less traffic."},
+ "ub:-4442,7424": {d:"Bridge over the river, Moreau. Fly low and level through the middle without touching the water."},
+ "ub:-4458,1702": {d:"Bridge over the Emerald River, Emerald Springs. Fly low and level through the middle without touching the water."},
+ "ub:-4477,-1002": {d:"Bridge over a dirt road, Mariana County. Go at night, when there is less traffic."},
+ "ub:-4522,3683": {d:"Bridge over the Kelly River, Kelly County. Fly low and level through the middle without touching the water."},
+ "ub:-4538,-3174": {d:"Bridge over Gavin’s Creek, Watson Bay. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-461,5747": {d:"Bridge over Pitcher Road, Waning Sands. Go at night, when there is less traffic."},
+ "ub:-470,-1088": {d:"Bridge over Catalan Bay, Tequesta. Fly low and level through the middle without touching the water."},
+ "ub:-483,3802": {d:"Bridge over the canal, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:-4838,320": {d:"Bridge over the Muspachee River, West Vice-Dale County. Fly low and level through the middle without touching the water."},
+ "ub:-4838,951": {d:"Most likely the same bridge as Buckskin Swamp Southwest, about 50 m away: use that pin. This mark is from a second map."},
+ "ub:-4851,899": {d:"Bridge over the river, Kelly County. Fly low and level through the middle without touching the water."},
+ "ub:-490,5712": {d:"Bridge over Pitcher Road, Richard Barebone State Park. Go at night, when there is less traffic."},
+ "ub:-4966,-2752": {d:"Bridge over the river, Watson Bay. Fly low and level through the middle without touching the water."},
+ "ub:-502,-675": {d:"Bridge over the canal, Tequesta. Fly low and level through the middle without touching the water."},
+ "ub:-5024,22": {d:"Bridge over the river, Kelly County. Fly low and level through the middle without touching the water."},
+ "ub:-5040,4544": {d:"Bridge over the Saputka River, Frogswater. Fly low and level through the middle without touching the water."},
+ "ub:-5046,-2941": {d:"Bridge over Gavin’s Creek, Watson Bay. Fly low and level through the middle without touching the water."},
+ "ub:-5056,5094": {d:"Bridge over the mountains, Manifest Canyon. Fly low and level through the middle without touching the water."},
+ "ub:-5059,3923": {d:"Bridge over the Kelly River, Frogswater. Fly low and level through the middle without touching the water."},
+ "ub:-5123,6048": {d:"Bridge over US-628, Mount Kalaga National Park. Go at night, when there is less traffic."},
+ "ub:-52,2800": {d:"Most likely the same bridge as Belville East Overpass, about 50 m away: use that pin. This mark is from a second map."},
+ "ub:-5235,3363": {d:"Bridge over CR 62, Gellhorn. Go at night, when there is less traffic."},
+ "ub:-5248,4307": {d:"Bridge over the Kelly River, Frogswater. Fly low and level through the middle without touching the water."},
+ "ub:-5341,4544": {d:"Bridge over the Saputka River, Manifest Canyon. Fly low and level through the middle without touching the water."},
+ "ub:-5363,-3027": {d:"Bridge over Bobcat Bight, Watson Bay. Fly low and level through the middle without touching the water."},
+ "ub:-5546,-1306": {d:"Bridge over the railroad, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-5690,-6973": {d:"Bridge over the ocean, Mile Zero Air Station. Fly low and level through the middle without touching the water."},
+ "ub:-5718,-7183": {d:"Most likely the same bridge as Saltrock Bridge, about 100 m away: use that pin. This mark is from a second map."},
+ "ub:-5789,-7117": {d:"Bridge over the ocean, Mile Zero Air Station. Fly low and level through the middle without touching the water."},
+ "ub:-5818,2739": {d:"Bridge over the raceway, Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-5894,4870": {d:"Bridge over the Saputka River, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-5894,611": {d:"Bridge over I-404, Capri. Go at night, when there is less traffic."},
+ "ub:-6041,-6931": {d:"From a second map only, and probably not a separate bridge: every one the game counts already has a named pin."},
+ "ub:-6045,-2314": {d:"Bridge over the water, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-6067,-518": {d:"Bridge over the Nehrling River, Capri. Fly low and level through the middle without touching the water."},
+ "ub:-6102,4877": {d:"Bridge over the Saputka River, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6112,387": {d:"Bridge over the river, Capri. Fly low and level through the middle without touching the water."},
+ "ub:-6212,4827": {d:"Most likely the same bridge as Saputka River Railroad West, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:-6230,341": {d:"Most likely the same bridge as Emerald Bridge, about 130 m away: use that pin. This mark is from a second map."},
+ "ub:-6234,1565": {d:"Bridge over the raceway, Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6256,4870": {d:"Bridge over the Saputka River, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6288,-394": {d:"Bridge over the Nehrling River, Capri. Fly low and level through the middle without touching the water."},
+ "ub:-6294,2541": {d:"Bridge over the entrance to the Gellhorn International Raceway, Port Gellhorn. Go at night, when there is less traffic."},
+ "ub:-6326,4995": {d:"Bridge over the Saputka River, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6336,2099": {d:"Bridge over the I-404, Gellhorn Raceway. Go at night, when there is less traffic."},
+ "ub:-6362,1235": {d:"Bridge over the racetrack, Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6378,1568": {d:"Bridge over I-404, Gellhorn Raceway. Go at night, when there is less traffic."},
+ "ub:-6400,-445": {d:"Bridge over the Nehrling River, Capri. Fly low and level through the middle without touching the water."},
+ "ub:-6438,-838": {d:"Bridge over Bobcat Bight, Bobcat Key. Fly low and level through the middle without touching the water."},
+ "ub:-6458,5354": {d:"Bridge over Draper Bay, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-650,-3254": {d:"Bridge over the ocean, Peacock Estates. Fly low and level through the middle without touching the water."},
+ "ub:-6508,5414": {d:"Most likely the same bridge as Draper Island East, about 80 m away: use that pin. This mark is from a second map."},
+ "ub:-6531,4963": {d:"Bridge over Draper Bay, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6547,2086": {d:"Bridge over the racetrack, Gellhorn Raceway. Fly low and level through the middle without touching the water."},
+ "ub:-6576,2506": {d:"Bridge over the racetrack, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6647,4961": {d:"Most likely the same bridge as Draper Island Bridge, about 120 m away: use that pin. This mark is from a second map."},
+ "ub:-666,2205": {d:"Bridge over the canal, La Perle. Fly low and level through the middle without touching the water."},
+ "ub:-666,4054": {d:"Bridge over the canal, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:-6672,1571": {d:"Bridge over the racetrack, Gellhorn Raceway. Fly low and level through the middle without touching the water."},
+ "ub:-6733,4560": {d:"Bridge over Draper Bay, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-6829,746": {d:"Bridge over the river, Capri. Fly low and level through the middle without touching the water."},
+ "ub:-685,-1702": {d:"Bridge over Catalan Bay, Tequesta. Fly low and level through the middle without touching the water."},
+ "ub:-6922,5007": {d:"From a second map only, and probably not a separate bridge: every one the game counts already has a named pin."},
+ "ub:-7014,1622": {d:"Bridge over the racetrack, Gellhorn Raceway. Fly low and level through the middle without touching the water."},
+ "ub:-7104,4326": {d:"Bridge over Draper Bay, Port Gellhorn. Fly low and level through the middle without touching the water."},
+ "ub:-7110,1878": {d:"Bridge over the dirt race track, Gellhorn Raceway. Fly low and level through the middle without touching the water."},
+ "ub:-7130,579": {d:"Bridge over the water, Capri. Tight: only the small Mallard plane fits well, so skip it unless you want all 202."},
+ "ub:-7152,4301": {d:"Most likely the same bridge as Gowing Railroad Bridge, about 50 m away: use that pin. This mark is from a second map."},
+ "ub:-74,2413": {d:"Bridge over the canal, Decor District. Fly low and level through the middle without touching the water."},
+ "ub:-742,2406": {d:"Bridge over the train tracks, Belville. Fly low and level through the middle without touching the water."},
+ "ub:-746,-701": {d:"Bridge over the canal, Downtown. Fly low and level through the middle without touching the water."},
+ "ub:-816,2122": {d:"Bridge over the canal, La Perle. Fly low and level through the middle without touching the water."},
+ "ub:-83,1082": {d:"Bridge over the water, Bayside. Fly low and level through the middle without touching the water."},
+ "ub:-880,-3824": {d:"Bridge over Peregrine Bay, Mariana County. Fly low and level through the middle without touching the water."},
+ "ub:-931,1786": {d:"Bridge over the canal, La Perle. Fly low and level through the middle without touching the water."},
+ "ub:1069,2442": {d:"Bridge over the river, Washington Island. Fly low and level through the middle without touching the water."},
+ "ub:1069,2861": {d:"Bridge over the water, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1082,-1011": {d:"From a second map only, and probably not a separate bridge: every one the game counts already has a named pin."},
+ "ub:1110,2701": {d:"Bridge over the river, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1170,2686": {d:"Most likely the same bridge as Atlantic Avenue, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:1213,99": {d:"Bridge over the water, Ocean Beach. Fly low and level through the middle without touching the water."},
+ "ub:1216,2842": {d:"Bridge over the ocean, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1225,1412": {d:"Most likely the same bridge as Casanova Island Bridge, about 60 m away: use that pin. This mark is from a second map."},
+ "ub:1254,1459": {d:"Bridge between Casanova Island and Oldby Island. Fly low and level through the middle without touching the water."},
+ "ub:1280,2410": {d:"Bridge over the river, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1379,2038": {d:"Bridge over the river, Oldby Island. Fly low and level through the middle without touching the water."},
+ "ub:1382,1792": {d:"Bridge over the river, Oldby Island. Fly low and level through the middle without touching the water."},
+ "ub:144,3149": {d:"Bridge over the canal, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:144,3984": {d:"Bridge over US-70, Waning Sands. Go at night, when there is less traffic."},
+ "ub:1594,1930": {d:"Bridge over the river, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1610,2150": {d:"Bridge over the canal, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1722,2026": {d:"Bridge over the river, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:1782,1677": {d:"Bridge over the canal, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:19,5085": {d:"Bridge over the Leith River, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:192,-2042": {d:"Bridge over the ocean, Gloriana Key. Fly low and level through the middle without touching the water."},
+ "ub:202,3098": {d:"Bridge over the canal, Belville. Fly low and level through the middle without touching the water."},
+ "ub:224,4240": {d:"Bridge over the Leith River, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:259,-1517": {d:"Bridge over Catalan Bay, Catalan Key. Fly low and level through the middle without touching the water."},
+ "ub:307,4061": {d:"Bridge over the Leith River, Waning Sands. Fly low and level through the middle without touching the water."},
+ "ub:374,2995": {d:"Bridge over the river, Belville. Fly low and level through the middle without touching the water."},
+ "ub:557,1974": {d:"Bridge between Penmarch Isle and Bayside. Fly low and level through the middle without touching the water."},
+ "ub:675,192": {d:"Bridge over the water, Rialto Islands. Fly low and level through the middle without touching the water."},
+ "ub:698,2909": {d:"Bridge over the river, Washington Beach. Fly low and level through the middle without touching the water."},
+ "ub:829,-979": {d:"Bridge over Catalan Bay, Port Vice City. Fly low and level through the middle without touching the water."},
+ "ub:906,3251": {d:"Bridge over the ocean, Waning Sands. Fly low and level through the middle without touching the water."},
+});
+LAYERS.ub.about = "202 bridges to fly under in a plane or helicopter; each counts as a stunt. Stay on the move and touch nothing. The Lapwing Mallard (Bobcat Key, Wild Hog Airfield, Frogswater) fits under all of them, but one tank only lasts 5 to 10. You don't need them all: 100% takes any 300 of the 397 stunts, the trophy 250. All 202 earn the Black Dragon Maverick helicopter. Details from one guide.";
 Object.entries(LYPT).forEach(([id, o]) => { const [k, xy] = id.split(":"), [x, y] = xy.split(",").map(Number), q = LAYERS[k].pts.find(p => p[0] === x && p[1] === y); if (!q) return; if (o.n) q[3] = o.n; q[4] = o.d; if (o.x) { q[2] = 0; q[5] = o.x; } });
 LAYERS.ws.about = "23 sculptures to scan with the WAiNK app (hold D-pad Up, then R1 / RB). They count towards the 100 scans.";
 LAYERS.wn.about = "The other WAiNK scans: landmarks, curiosities, No Flusher tags and Peewees billboards, plus a few extra posters and codes (hold D-pad Up, then R1 / RB).";

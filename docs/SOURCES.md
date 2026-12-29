@@ -94,12 +94,17 @@ Facts only, own words, no images on the public guide (any site's pictures may go
 Run it **every time the guide's content is refreshed** (a patch, a "refresh everything" ask, or a new data batch that covers a whole area). It is part of the refresh, not a timed job: don't schedule it.
 1. **Scan known sites for what's new.** Work down the table below, oldest "last scanned" first. Use each site's bulk route (RSS, `llms.txt`, an API or a list page) and read only pages dated after its last scan. Log what you read in `docs/SWEEP-SEEN.md`, then update the site's row here (date and anything you learned about it).
 2. **Look for new sites like GTA Playbook.** Search the names of two or three small quests, secrets or cars (broad "GTA 6 guide" searches miss the good sites), plus "GTA 6 interactive map", "GTA 6 missables" and "GTA 6 database". Grep this file and `docs/SWEEP-SEEN.md` for each host first. Add any new site to the table above with what it's good for.
-3. **Copies don't count.** A site that repeats Open GTA 6 Map, GTABase or another site's text goes under "Copies" above, never as a second source.
+3. **Check what players are finding in videos** (Emma, 29 Dec 2026: "have we got a way to ensure we have that info or can we know it is in the sites we pull from"). About 10 minutes and 30 Firecrawl credits:
+   - **gta6map.city** logs finds from YouTube, TikTok, X and Twitch as written records (603 reports, 566 with a clip; its robots.txt welcomes Claude). Cloud curl is blocked: scrape `https://gta6map.city/llms-full.txt` with Firecrawl (about 1 MB, so export it), then `python3 -I tools/video_finds.py index <file> --since <last scan date> --below 0.45`. A low score means "look", not "missing": check each one with `python3 -I tools/video_finds.py has "word|word"` before writing anything. Often a find is in the guide under another name.
+   - **Search the video sites**: one Firecrawl batch of about 25 searches ("GTA 6 secret", "hidden car", "easter egg", "missable", "free clothes", "code") on YouTube, Shorts, TikTok and Instagram reels, export jsonl, then `tools/video_finds.py videos <export>`. Titles and descriptions name nearly every find, so transcripts are rarely needed. Instagram shows only what search engines have indexed: best effort.
+   - A find goes in once a second source agrees, or with its one-source flag. Skip money and duplication exploits.
+4. **Copies don't count.** A site that repeats Open GTA 6 Map, GTABase or another site's text goes under "Copies" above, never as a second source.
 
 | Site | Bulk route | Last scanned |
 |---|---|---|
 | GTA Playbook | firecrawl map of `/gta6/answers/` | 29 Dec 2026 |
 | GTA Rocks | `/en/random-events` list | 29 Dec 2026 |
+| gta6map.city | `/llms-full.txt` with `--since` (step 3); newest at `/secrets/new/` | 29 Dec 2026 |
 | Long Road to 100 | `/guides/` | 29 Dec 2026 |
 | leonidavice.app | daily round-up posts | 29 Dec 2026 |
 | Open GTA 6 Map | `public/data/locations.json` (diff by id) | 28 Dec 2026 |
