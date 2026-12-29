@@ -692,9 +692,11 @@ const srv = http.createServer((q, r) => {
     // GAPS #2: the Collect Area picker narrows the list to one area with its found count, and leaves saved progress alone
     await p.evaluate(() => { location.hash = "collect"; }); await wait(900);
     const ch0 = await p.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide")).ch);
+    await p.evaluate(() => { const b = document.querySelector("#colList [data-colflt]"); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
     await p.selectOption("#colReg", "VC"); await wait(700);
     const ar = await p.evaluate(() => { const ids = [...document.querySelectorAll("#colList .it[data-mid]")].map(e => e.dataset.mid); return { n: ids.length, off: ids.filter(i => COL_REG[i] !== "VC").length, opt: document.querySelector("#colReg option:checked").textContent, ch: JSON.parse(localStorage.getItem("leonida-guide")).ch }; });
     t(ar.n > 0 && !ar.off && /\d+\/\d+/.test(ar.opt) && ar.ch === ch0, "Collect: Area = Vice City lists only Vice City finds with a found count; chapter unchanged", JSON.stringify(ar));
+    await p.evaluate(() => { const b = document.querySelector("#colList [data-colflt]"); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
     await p.selectOption("#colReg", ""); await wait(500);
     await p.evaluate(() => { location.hash = "map"; }); await wait(900);
     // the Area picker on Secrets narrows secrets and encounters to one area, chapter unchanged
