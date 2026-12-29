@@ -263,3 +263,8 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Shop safe codes (29 Dec 2026): map notes give fixed codes for Avery Pawn 5107, Kowalski 9665, Pawn City 3562 and Blanc & Giroux 2025; GTA Playbook (several pages) says every shop rolls a new code each time. We say "changes every time" and keep the number as one player's. Gang hideout codes are fixed.
 - Exotic Animals Front key valuable: the small safe (Overgear, PowerPyx) or the vent cash (gtanswers). Card says take both.
 - M7 Compound KZ-59: always on the north workbench (gtanswers, Overgear) or only on a later visit (MetaForge). Eris Fresh DSG confirmed at the Ultimate Edition Illegal Goods Store (four guides).
+- Hyde Island hunt pay: $30,000 (older guides) or $25,000, part of it to the bank (GTA Playbook). Card gives the range.
+- Alien lab boost: both characters (older guides) or only the one who was taken (GTA Playbook). The boost card follows the two videos (both get it if both are there); the walkthrough takes no side.
+- La Llorona: Carnival Ticket coupon (The Loadout only) dropped; GTA Playbook gives Focus +1% for freeing her.
+- Monty's 1922 (uv5): photo-room floor, or the back yard of a Rialto house. Two guides agree it moves to the alligator pool steps if left, so no longer missable.
+- Tequesta and La Perle special gun prices (uv54, uv80): $1,557 and $2,502 were 10% off figures; full prices are $1,730 and $2,780.
