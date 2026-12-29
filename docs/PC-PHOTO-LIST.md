@@ -2,19 +2,19 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**194 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**192 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 11 |
-| 2. Secrets | 51 |
+| 2. Secrets | 49 |
 | 3. Encounters | 36 |
 | 4. Finds | 16 |
 | 5. Outfits, worn | 34 |
 | 6. Clothes | 13 |
 | 7. Shops | 18 |
 | 8. Cars and guns | 15 |
-| 9. Map sets (one photo per spot) | 3179 |
+| 9. Map sets (one photo per spot) | 3153 |
 
 ## How to work through it
 
@@ -43,16 +43,14 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (51)
+## 2. Secrets (49)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
 |  | Id | What to get | Where it is in the game | Chapter |
 |-|-|-|-|-|
 | ☐ | `e37` | The pilot, the yacht and the paraglider | Pelican Valley swamps in the Grassrivers, north-west of Key Lento, then open sea west of Bobcat Key | Ch 1 |
-| ☐ | `e40` | The NPC who knows | Yellow house garage in northern Bellville, near Andy's vape delivery | Ch 1 |
 | ☐ | `e61` | The flamingo spill | Featherstone Island, Lummox County: a wrecked freighter on the beach | Ch 1 |
-| ☐ | `e64` | An actual Easter egg | The very tall red-and-white radio mast in Bluegrass, south Vice-Dale County, north of Hamlet. | Ch 1 |
 | ☐ | `e68` | The man who stares back | A house deck near Donnie's caravan, south Key Lento | Ch 1 |
 | ☐ | `e70` | Robot dolls at Vice Noveltease | The pink-lit Vice Noveltease warehouse, Decor District, Vice City | Ch 1 |
 | ☐ | `e73` | Film and TV nods: the Keys and Capri (one source: may not exist) | Around Capri and Hamlet | Ch 1 |
@@ -284,20 +282,20 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 | `cd` | Collectible cards | 555 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
 | `cf` | Cocaine Flamingos | 125 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
 | `uw` | Unique weapon pickups | 5 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
-| `kt` | Kenton's treasures | 55 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
-| `ud` | Underwater finds and shipwrecks | 45 of 45 | The wreck or sight on the seabed | Dive-site guide video |
-| `md` | Meditation spots | 11 of 11 | The mat and the view | Meditation guide video |
+| `kt` | Kenton's treasures | 48 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
+| `ud` | Underwater finds and shipwrecks | 44 of 45 | The wreck or sight on the seabed | Dive-site guide video |
+| `md` | Meditation spots | 10 of 11 | The mat and the view | Meditation guide video |
 | `lw` | Luxury watches | 44 of 46 | The watch on its table or shelf | Watch-location video |
-| `hp` | Hidden packages | 347 of 348 | The package and the room or landmark | Hidden-package video |
+| `hp` | Hidden packages | 346 of 348 | The package and the room or landmark | Hidden-package video |
 | `fs` | Safes | 298 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
-| `sc` | Safe and door codes | 16 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
+| `sc` | Safe and door codes | 13 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
 | `mt` | Meteorite fragments | 333 of 333 | The glowing rock and the landmark beside it | Meteorite video |
 | `db` | Gold doubloons | 84 of 84 | The seabed spot | Doubloon video (low value: the metal detector finds them) |
 | `mb` | Magazines and books | 151 of 151 | The magazine or book on its table | Magazine-location video |
 | `cp` | Clothing pickups and playlists | 89 of 89 | The clothing where it lies | Free-clothes video |
 | `sa` | Ahol street art | 114 of 114 | The poster or mural | Street-art video |
 | `wp` | Free weapon pickups | 247 of 250 | The weapon where it lies | Weapon-location video |
-| `so` | Standout cars | 403 of 403 | The car where it's parked | gta6bible or GTABase car page |
+| `so` | Standout cars | 390 of 403 | The car where it's parked | gta6bible or GTABase car page |
 | `sj` | Stunts and jumps | 257 of 257 | The ramp from the run-up | Stunt-jump video |
 
 Left off on purpose: how-to cards, radio and sound secrets, and map pins you don't hunt for (shops, buses, chargers, food, loot boxes).
