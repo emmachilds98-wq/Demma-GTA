@@ -1406,6 +1406,97 @@ const LYPT = {
 };
 /* 29 Dec 2026: every stunt jump (ramp, direction, landing, challenge), knife flight and bridge (GTA Playbook, one guide, own words; matched to our pins by the game's own names). The unnamed marks from the second map sit beside named ones, so their text points there. */
 /* 29 Dec 2026: where each safe sits in the building, from GTA Playbook's safe list (played on PS5), matched to our pins by shop, address or the card inside */
+/* 29 Dec 2026: how to rob each bank and payday loan shop. Method from GTA Playbook; take and security from the map text already here */
+Object.assign(LYPT, {
+ "bk:1510,1814": {
+  "d": "On SW 4th Street. Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $10,000 to $30,000. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1696,51": {
+  "d": "Large bank with a vault: $75,000 to $135,000. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-2685,-6154": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-5059,-3274": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-6934,272": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1312,-1802": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $20,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1261,-1699": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $20,000. High security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-755,-227": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $15,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1350,803": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $20,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-346,1616": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $15,000 to $45,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1760,1318": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $15,000 to $45,000. High security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1808,509": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $15,000. Medium security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:1626,234": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Pays $5,000 to $15,000. Low security. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1389,2806": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-2758,4378": {
+  "d": "Small bank: a cash drawer and an office safe, no vault. From Chapter 3 after Credit Check, with the Dye Pack Jammer. Quiet way: Snap Gun a staff door at the side or back, shoot each camera while its light is green, read the code on the security room computer, empty the safe and leave the same way. Taking the drawers too brings three stars."
+ },
+ "bk:-1722,-490": {
+  "d": "Large bank with a vault: $100,000 to $150,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-938,-1101": {
+  "d": "Large bank with a vault: $65,000 to $110,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-579,-314": {
+  "d": "Large bank with a vault: $135,000 to $205,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-717,-176": {
+  "d": "Large bank with a vault: $100,000 to $150,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:1661,32": {
+  "d": "Large bank with a vault: $135,000 to $205,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:1418,355": {
+  "d": "Large bank with a vault: $75,000 to $135,000. Medium security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:1776,1146": {
+  "d": "Large bank with a vault: $95,000 to $140,000. High security. The vault opens from the end of Chapter 4, and only while a security van is delivering: wait outside or tail a Gruppe 6 van, park by the exit, mask up and follow the guard in. Bring your partner to carry a second bag. Expect four stars about eight seconds after you grab the cash, so empty the office safe first."
+ },
+ "bk:-2541,-3645": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. About $2,000 to $15,000. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-2234,-3261": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-1654,-2048": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-1293,442": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. About $5,000 to $25,000 (guides differ), high security. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-1152,1011": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-611,1648": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ },
+ "bk:-6413,3914": {
+  "d": "Payday loan shop, from Chapter 3 after Credit Check. About $2,000 to $10,000. Snap Gun the back door where you can: some have a keypad you can only blow open, and that sets off the alarm. The safe holds marked bills, so have the Dye Pack Jammer. Yasmani's $1,000 tip marks two shops that are full that day."
+ }
+});
+
 Object.assign(LYPT, {
  "fs:-3164,6978": {
   "d": "Redshaw's General Store, back room, on the green filing cabinet. No code: Break Open. About $1,800."
