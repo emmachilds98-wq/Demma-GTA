@@ -22,15 +22,30 @@
 - **Private site** (her own, https://demma-gta.pages.dev/, share-link gate): pictures from any site and frames from non-CC videos are fine there only; the public guide stays CC and official (13 Dec). See `docs/CLOUDFLARE.md`.
 - **Home and tabs** (14 Dec): Missions is the landing page; six bottom tabs (Missions, Map, Collect, My stuff, Your look, Guide). Storage slots say unknown rather than guessed.
 - **Encounter and small-quest sources** (29 Dec): use GTA Playbook first and GTA Rocks second (how: `docs/SOURCES.md`), and keep adding sites like them. Emma wants every small quest at the depth of gtaplaybook.com/gta6/answers/jackson-strap/.
+- **Decisions brought over from project notes** (29 Dec; the new team can't see those notes, so this is the only copy):
+  - **Usage** (29 Dec): "Permission for usage to be increased if needed, optimise threads for best quality work", then the same evening "usage is low right now". Quality matters more than saving, but check with her before anything big. Nobody can see her usage meter: push after every finished step so everything is on GitHub before it runs out.
+  - **Every pin she might hunt needs** a photo, what it looks like and where to stand (29 Dec). Items such as grills, clothes and car customs need how they look, where from, and a photo or source link.
+  - **No duplicates**: merge two cards about the same thing, keeping both ids working.
+  - **Encounters with no reward are wanted**: put them in `ENC`, reward "Scene only (no reward)". They still need a place; one-source rows carry the `r` flag. ENC chapters follow the region (KY and GR 1, PG, AM and LX 2, VC 3), not the open-world Chapter 1 rule used for finds. Side-job walkthroughs live in `WALK` (`data/missions.js`).
+  - **Map**: shows every chapter's pins by default, later ones badged "Ch N"; buttons follow the game's colours, with clear-all and Hide spoilers. Layers she asked for: EV chargers and street food, but not bus stops. Tips can say "easiest in Ch N".
+  - **Your look** has its own tab; secrets must be easy to find; Back and Back to top buttons sit on the right; Owned and Wanted marks on My stuff and Your look.
+  - **No automatic weekly check**: she says when to run one. Team notes stay out of the live app.
+  - **Kept by her choice** (28 Dec): the map positions GTA6Help says come from game files. Positions only, nothing else from game files.
+  - **Leaked place photos**: 94 were removed from `pp/` (ids at the end of `docs/PIN-CHECKS.md`). Don't bring them back from gtadb.
+  - **Reader summaries can invent details**: when reading a page through a web reader, ask it to quote the section and write from the quote.
+  - **An item without its own pin** is placed by the first town name in its text, so give it a `GMAN` pin.
+  - **How to Everything** videos are allowed; judge each on its footage (she never ruled it out).
 - **Plans live on GitHub** (7 Dec): write each batch's plan here and in `docs/NEXT-SESSION-PROMPT.md` so another team can take over.
 
-## 2. State (28 Dec 2026)
+## 2. State (29 Dec 2026)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: a green Pages run is the proof.
-- **Size**: 4,788 items, 410 exact pins, 215 dashed, 39 areas, about 8,600 map pins; site 567 MB (deploy fails over 950 MB). `.git` is large; rewriting history needs Emma's OK.
+- **Size**: 4,833 items, 410 exact pins, 234 dashed, 39 areas, about 8,600 map pins; site 567 MB (deploy fails over 950 MB). `.git` is large; rewriting history needs Emma's OK.
 - **Protection**: `tools/inventory.json` lists every id; the checker fails if one disappears without a "moved" entry.
 - **Already in the app** (don't rebuild): chapter bar that never touches progress; all-chapter search with everyday-question answers; grouped map with Hide spoilers, Near here, Getting around layer and routes; Your look with outfits; walkthroughs with "If it goes wrong"; Hunt list; My stuff with garages and builders; full pages for cars, guns, finds, shops and looks; Missables; Known bugs; notes, own pins, backup, offline, self-update.
 - **What to do next**: `docs/UPGRADE-PLAN.md` (ranked). **Sources**: `docs/SOURCES.md`. **Checks**: `docs/CHECKS.md`.
-- **Branches**: everything is on `main`. `claude/frames-*` and `claude/project-thread-z072ke*` hold capture data only: never merge.
+- **Branches**: everything needed is on `main`. Never merge: `claude/frames-*` and `claude/project-thread-z072ke*` (capture data only), `claude/project-thread-rrp5rb` (an unfinished pinch-zoom try Emma stopped on 12 Dec; main has its own), `claude/project-thread-gqiwzz` (old stills batch 43).
+- **Private repo** `emmachilds98-wq/Demma-GTA-pics`: `site/` is what the private site shows, `jobs/` the PC fetch scripts, branch `claude/pc-photos` the raw pictures and saved list pages.
+- **Cloud sessions** can't open github.io, pages.dev, YouTube or the picture sites. Emma's PC can.
 
 ## 3. How we work (from 8 Dec 2026; Emma: "find more for less usage", "write these improvements into the rules")
 1. **Fewer threads, bigger batches; every finished piece goes live at once** (Emma 10 Dec: no waiting to be asked). At most two lane threads at a time, plus the pictures lane only while Emma's PC is on. Each lane merges its own batch to `main` after the checks pass; there is no separate merger thread. A batch is one coherent piece of work (roughly 45–90 minutes), finished with one commit, one push, one go-live and one Log entry of at most three lines.

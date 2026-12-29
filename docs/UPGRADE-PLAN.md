@@ -3,7 +3,7 @@
 *The one ranked queue for new work. Sources: `docs/SOURCES.md`. Emma is in Chapter 3: chat replies give counts, never later names. Check an item is still open first (`git log`, HANDOFF Log); strike it here when done, and add new ideas here, not in new files.*
 
 ## Where the guide stands (measured, not guessed)
-- 4,775 items; 410 exact pins, 215 dashed, 39 areas; 7 placed by a guess, 3 of which can happen anywhere. 815 of 911 list entries open the map.
+- 4,833 items; 410 exact pins, 234 dashed, 39 areas; 7 placed by a guess, 3 of which can happen anywhere. 815 of 911 list entries open the map.
 - Every mission but one entry has a walkthrough. "If it goes wrong" now covers 25 of 38 in Chapter 3 and 24 of 50 in Chapters 4 and 5.
 - Two site hunts on 28 Dec found almost nothing we lack. The gains now are in **accuracy, depth per mission, pictures and ease of use**, not more lists.
 
@@ -47,7 +47,9 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | 6 | Firm up the map | 215 dashed spots, 4 real guesses (r59, r60, r61, v36), multi-spot finds with a layer but no button | Field Guide dots and MapGenie on the PC as the second map; `docs/MAP-LINKS.md`, `docs/PIN-GUESSES.md` | Data + PC |
 | 7 | Rest of the "If it goes wrong" lines | 13 in Chapter 3 and 26 in Chapters 4 and 5, many of them calls or payments with nothing to say | Output Lag "fixes" sections, gtasixguide | Data, with 2 |
 
-**Every week**: patch notes, Known bugs and money-glitch check. **After a patch**: Open GTA 6 Map diff, prices, bugs.
+**When Emma asks** (no automatic weekly check): patch notes, Known bugs and money-glitch check. **After a patch**: Open GTA 6 Map diff, prices, bugs.
+
+**Also ready (29 Dec)**: outfits shown worn, from YouTube try-on videos on Emma's PC, private site only (`docs/PC-PHOTO-LIST.md` parts 5 and 6); the leftover finds in `docs/SWEEP-SEEN.md` "Full finds sweep" (Data).
 
 ## Don't spend usage on
 Another broad site hunt without a patch or a named gap; "thin" encounters (they are tiny events with nothing more to say); anything already in `docs/SWEEP-SEEN.md`.
