@@ -72,3 +72,38 @@ Game-file dumps (LeonidaPedia, kerosene.gg, hash/text dumps). MeowDB, Fandom, Vi
 - **gta6-japan.com/en/discoveries/<slug>**: full steps for single secrets (English pages).
 - **MetaForge** encounter guide (114) and **Vice Missions** (70): spots, hours and pay for encounters. **HelperGTA6** (449) is built on Open GTA 6 Map: never a second source.
 - **Leonidatake**: special cars. All read through Keenable, text only.
+
+## New sites found 29 Dec 2026 (app-lane review; Emma: "expand source list to all the new gta 6 sites popping up")
+Facts only, own words, no images on the public guide (any site's pictures may go on the private site). None read in depth yet: check each against a source we trust before using it, and log it in `docs/SWEEP-SEEN.md`.
+| Source | Looks good for | Bulk route | First impression |
+|---|---|---|---|
+| **GTA 6 Missables** (gta6missables.com) | 3,788 missables, trophies and secrets by chapter, each with its point of no return | `/api/canonical.json`, `/llms-full.txt` | Best new one: compare with our Missables page chapter by chapter |
+| **ExploreGTA6** (exploregta6.com) | Map of about 8,300 points, region guides, patch notes | `/rss.xml` | Check whether its points are its own or Open GTA 6 Map's before treating it as a second map |
+| **GTA Bay** (gtabay.com/en) | All 130 weapon variants and the 11 you can lose; WAiNK scans by county; robbery routes with codes | `/rss/en.xml` | Check WUNQ and Missables against its variant list |
+| **GTA6 Briefing** (gta6briefing.com) | Sourced facts, cheats, events, patch notes | `/llms.txt`, `/feed.xml` | Cites its sources: good for confirming one-source facts |
+| **Leonida Interactive** (leonidainteractive.com) | Wiki of about 1,900 pages, "where to find" a tank, plane or helicopter | `/rss.xml` | Check depth before use |
+| **GTA 6 Explained** (gta6explained.com) | How-to answers: keeping a car and the 18-car limit, BuckMe account limit, replaying missions | none seen | Answer pages for the how-to list (UPGRADE-PLAN R1) |
+| **Leonida Verse** (leonidaverse.com/en) | Cheats, trophies, easter-egg list, map | none seen | Mostly news; easter-egg list worth one read |
+| **The Based Otaku** (thebasedotaku.com) | Single guides: Rita's house, pet cemetery and black cat, 17 tattoo and 15 style magazines, silenced weapons, Peewee billboards | `/feed/` | Good second source for magazines and secrets |
+| **Boostbase** (boostbasegg.com/gta-6/guides) | Safehouses by chapter | none seen | One read for garages and safehouses |
+| everget.net, gta6sec.com, gta6direct.com, tipsandtricksfor.com, boostingmarket.com, wukeer.com, duuro.net | Single encounter and secret pages | search by quest name | Read only when a quest has one source |
+| lostgamer.io, shackmaps.com, gtagta.com | Interactive maps | none | Likely copies of Open GTA 6 Map: never a second map until shown otherwise |
+| Safehouse (Android app, com.dreadpyke.safehouse) | Companion app: look at it for layout and feature ideas only | none | Design reference |
+
+## Source refresh (a standing task; Emma, 29 Dec 2026: "when we're refreshing the pack we look for more sources like this and use the existing list to scan for updates")
+Run it **every time the guide's content is refreshed** (a patch, a "refresh everything" ask, or a new data batch that covers a whole area). It is part of the refresh, not a timed job: don't schedule it.
+1. **Scan known sites for what's new.** Work down the table below, oldest "last scanned" first. Use each site's bulk route (RSS, `llms.txt`, an API or a list page) and read only pages dated after its last scan. Log what you read in `docs/SWEEP-SEEN.md`, then update the site's row here (date and anything you learned about it).
+2. **Look for new sites like GTA Playbook.** Search the names of two or three small quests, secrets or cars (broad "GTA 6 guide" searches miss the good sites), plus "GTA 6 interactive map", "GTA 6 missables" and "GTA 6 database". Grep this file and `docs/SWEEP-SEEN.md` for each host first. Add any new site to the table above with what it's good for.
+3. **Copies don't count.** A site that repeats Open GTA 6 Map, GTABase or another site's text goes under "Copies" above, never as a second source.
+
+| Site | Bulk route | Last scanned |
+|---|---|---|
+| GTA Playbook | firecrawl map of `/gta6/answers/` | 29 Dec 2026 |
+| GTA Rocks | `/en/random-events` list | 29 Dec 2026 |
+| Long Road to 100 | `/guides/` | 29 Dec 2026 |
+| leonidavice.app | daily round-up posts | 29 Dec 2026 |
+| Open GTA 6 Map | `public/data/locations.json` (diff by id) | 28 Dec 2026 |
+| GTA6SafeCode | `data/safes.json` | 28 Dec 2026 |
+| Lootmapped | walkthrough pages | 29 Dec 2026 |
+| Eggflag, gtascoop, GTA BOOM, Leonida360, MetaForge | list pages | 28 to 29 Dec 2026 |
+| Every site in "New sites found 29 Dec 2026" | as listed | not yet (found 29 Dec) |

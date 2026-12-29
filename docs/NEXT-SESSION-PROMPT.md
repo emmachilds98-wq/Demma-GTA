@@ -1,7 +1,23 @@
 # Starter prompts
 
-*Refreshed 28 Dec 2026. Emma: Chapter 3, Ultimate Edition. State and rules: `docs/HANDOFF.md`. What to do: `docs/UPGRADE-PLAN.md`. Where facts come from: `docs/SOURCES.md`. How to check: `docs/CHECKS.md`.*
+*Refreshed 29 Dec 2026 for a team with only GitHub and Emma's PC. State and rules: `docs/HANDOFF.md`. What to do: `docs/UPGRADE-PLAN.md`. Where facts come from: `docs/SOURCES.md`. How to check: `docs/CHECKS.md`.*
 
+## Start here
+- **What it is**: Emma's own GTA VI story guide, a one-page web app. She is in Chapter 3 with the Ultimate Edition and wants no spoilers in chat (counts, never later names).
+- **Two repos**: `emmachilds98-wq/Demma-GTA` (public: app, data, docs) and `emmachilds98-wq/Demma-GTA-pics` (private: pictures from other sites). Never put the second one's pictures in the first.
+- **Two sites, one push**: a push to `main` publishes https://emmachilds98-wq.github.io/Demma-GTA/ and her private copy https://demma-gta.pages.dev/ (`docs/CLOUDFLARE.md`).
+- **You must be signed in to**: Claude, and GitHub with write access to both repos. The Cloudflare secrets and the picture key are already stored in the public repo's GitHub settings, and no team needs their values. Emma has the share link to the private site.
+- **Check and go live**: `node tools/check_accuracy.js` and `node tools/smoke.js` must both say 0 problems (`node tools/regress.js` too if the app code, map or search changed). Pull `main`, commit, push to `main`, wait for the Pages run to pass (about 10 minutes). If only its deploy step fails, start a fresh run: `gh api -X POST repos/emmachilds98-wq/Demma-GTA/actions/workflows/pages.yml/dispatches -f ref=main`.
+- **On her PC**: the public repo is at `C:\Users\Emma\Downloads\Demma-GTA`. It is behind GitHub until you `git pull`.
+
+## Work left, best first (all of it is ready to start)
+1. **A photo for every map pin** (about 3,000, private site only, needs her PC). Emma, 29 Dec: "they can start the work". Steps: `docs/UPGRADE-PLAN.md`; how the jobs run: `docs/PC-PHOTO-JOBS.md`.
+2. **Outfits, worn** (34 outfit cards and 13 clothes, private site only, needs her PC). Capture frames from YouTube try-on videos in the Claude app's browser, never by downloading the video. This was on hold on 29 Dec and is now ready too. Lists: `docs/PC-PHOTO-LIST.md` parts 5 and 6 and `docs/lanes/outfit-photo-needs.md`; method: `docs/VIDEO-STILLS.md`. The Dan Allen Gaming try-on videos worked before.
+3. **The rest of the finds sweep** (cloud is fine): cars, loot spots and scenes found on 29 Dec but not in the app yet, plus the thin older cards. `docs/SWEEP-SEEN.md`, "Full finds sweep".
+4. **The other named photos**: `docs/PC-PHOTO-LIST.md` in order.
+5. **Everything else ranked**: `docs/UPGRADE-PLAN.md` (R and T tables, then "Ranked").
+
+## Prompts
 Paste one block into a new Claude Code session. Cloud is fine for the app and data lanes; the pictures lane needs the Claude desktop app opened on `C:\Users\Emma\Downloads\Demma-GTA`.
 
 | Lane | Progress file | Model |
