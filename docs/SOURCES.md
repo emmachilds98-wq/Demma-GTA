@@ -77,10 +77,10 @@ Game-file dumps (LeonidaPedia, kerosene.gg, hash/text dumps). MeowDB, Fandom, Vi
 Facts only, own words, no images on the public guide (any site's pictures may go on the private site). None read in depth yet: check each against a source we trust before using it, and log it in `docs/SWEEP-SEEN.md`.
 | Source | Looks good for | Bulk route | First impression |
 |---|---|---|---|
-| **GTA 6 Missables** (gta6missables.com) | 3,788 missables, trophies and secrets by chapter, each with its point of no return | `/api/canonical.json`, `/llms-full.txt` | Best new one: compare with our Missables page chapter by chapter |
+| **GTA 6 Missables** (gta6missables.com) | 3,788 missables, trophies and secrets by chapter, each with its point of no return | `/api/canonical.json`, `/llms-full.txt` | **Read in full 29 Dec.** Adds up about 100 other guides and video transcripts, so names are often misheard and it is never a second source. We already held nearly all of it. Use it only to spot topics |
 | **ExploreGTA6** (exploregta6.com) | Map of about 8,300 points, region guides, patch notes | `/rss.xml` | Check whether its points are its own or Open GTA 6 Map's before treating it as a second map |
-| **GTA Bay** (gtabay.com/en) | All 130 weapon variants and the 11 you can lose; WAiNK scans by county; robbery routes with codes | `/rss/en.xml` | Check WUNQ and Missables against its variant list |
-| **GTA6 Briefing** (gta6briefing.com) | Sourced facts, cheats, events, patch notes | `/llms.txt`, `/feed.xml` | Cites its sources: good for confirming one-source facts |
+| **GTA Bay** (gtabay.com/en) | All 130 weapon variants and the 11 you can lose; WAiNK scans by county; robbery routes with codes | `/rss/en.xml` | **Variants checked 29 Dec**: we hold all of them (131 rows) and all 11 losable guns. Good short pages on new player finds: read the RSS titles at each refresh. curl is refused, Firecrawl works |
+| **GTA6 Briefing** (gta6briefing.com) | Sourced facts, cheats, events, patch notes | `/llms.txt`, `/feed.xml` | **Every page title and summary compared 29 Dec**: no topic we lack. Cites its sources: good for confirming one-source facts |
 | **Leonida Interactive** (leonidainteractive.com) | Wiki of about 1,900 pages, "where to find" a tank, plane or helicopter | `/rss.xml` | Check depth before use |
 | **GTA 6 Explained** (gta6explained.com) | How-to answers: keeping a car and the 18-car limit, BuckMe account limit, replaying missions | none seen | Answer pages for the how-to list (UPGRADE-PLAN R1) |
 | **Leonida Verse** (leonidaverse.com/en) | Cheats, trophies, easter-egg list, map | none seen | Mostly news; easter-egg list worth one read |
