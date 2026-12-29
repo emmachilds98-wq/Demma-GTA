@@ -47,7 +47,7 @@ const COL = [
  ["v16","v","Class Act Comet","Villa on the south side of Starfish Island, parked by the garage doors in the corner of the drive. It needs the Key Cloner (Chapter 3), and has an alarm and an advanced tracker. About $34,250 to register (two guides).",1,0],
  ["v17","v","Randy's Wish List supercars","Fifteen cars to steal; most need the Key Cloner and nine have advanced trackers. The map layer shows spots close to Randy.",3,0],
  ["v18","v","Yago's car","Reward from Brother To Brother.",3,0],
- ["v19","v","'55 Vapid Stanier (pre-order)","Outside the Ocean View Hotel, Vice Beach (Exploration task in the map index). Getting in unlocks the Shore Court Garage near Ocean Beach, with a weapon locker and a drop-off for goods to fence (Rockstar; one guide names Bonita Court instead).",3,0],
+ ["v19","v","'55 Vapid Stanier (pre-order)","Outside the Ocean View Hotel, Vice Beach (Exploration task in the map index). Getting in unlocks the Shore Court Garage near Ocean Beach, with a weapon locker and a drop-off for goods to fence (Bonita Court is a different garage, in Washington Beach, that you buy).",3,0],
  ["v20","v","Company Cars picks","Choose your favourites at the dealership.",4,0],
  ["v21","v","'80 Impaler","Spare him in Bad Driver!, then Collect Felipe's Gift. Before Power Play.",4,4,1],
  ["v22","v","Shitzu Squalo boat + explosives crate","Canal south of Washington Beach, left of the Y Hotel (Map > Personal).",4,4,1,1],
