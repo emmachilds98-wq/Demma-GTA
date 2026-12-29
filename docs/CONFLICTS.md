@@ -249,3 +249,11 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - ATM thieves (r127): $6,500 to $10,000 across runs.
 - Woman at the ATM (r141): GTA Playbook says Little Cuba; GTA Rocks says Ocean Beach and Port Gellhorn ATMs. Both listed.
 - Gunman in the passenger seat (r52): GTA Playbook says Jason or Lucia; our older guides and GTA Rocks say Jason. The card keeps Jason and notes the other view.
+
+## 29 Dec 2026, Chapter 3 and 4 mission pages (GTA Playbook against our older rows)
+- Welcome to Vice City: older note said all the cash must be spent at the club; GTA Playbook says you keep what you don't throw. Card follows GTA Playbook, says one guide.
+- Sinfrontera National Bank: "four things to study" became five kinds (camera, guard, stranger, staff member, panel).
+- The Missing Link pistol: older note "only there"; GTA Playbook says it can still be picked up by the pool afterwards. Card says easy to miss.
+- It's A Date!: older video says Making Gainz locks it out for good; GTA Playbook says it returns with Raul's Plan. Card gives both and says do it early.
+- Headliners K17: our finds card says the door right of the stairs, GTA Playbook left. Tip says beside the stairs.
+- Fully Catered: older note says run straight to a truck; GTA Playbook says crouch and stay hidden for the Undetected mark. Both kept.
