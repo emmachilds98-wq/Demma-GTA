@@ -10,6 +10,26 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 - Team: two working threads (app on Opus, data on Sonnet) plus the pictures thread on Emma's PC. No subagents. Push after each finished step, and keep `docs/HANDOFF.md` (Log) and `docs/NEXT-SESSION-PROMPT.md` current.
 - Never ask Emma for screenshots. Message her only with results or with things she needs to do.
 
+## Check by what changed (29 Dec 2026, Emma: "make the usage and time spent on checks less ... improve how teams and you work")
+The Pages workflow runs `check_accuracy.js` and `smoke.js` again before every deploy, so a slip is caught there too. Locally, run only what fits the change, once per finished batch:
+
+| What changed | Run before the push | Time |
+|---|---|---|
+| Docs only (`docs/`, `CLAUDE.md`) | Nothing | 0 |
+| Data text in `data/*.js` | `node tools/check_accuracy.js` | about 15 s |
+| `index.html`, `sw.js`, map or search code | accuracy, `node tools/smoke.js`, `node tools/regress.js` (420 px only) | about 5 min |
+| Layout that changes every page (shared CSS, top bar, tabs) | the row above, plus regress at 360 and 1280 | about 15 min |
+| A tool in `tools/` | that tool | varies |
+
+- **Short output.** End every check with `2>&1 | tail -3` (each prints a one-line total; regress lists only failures). Never print a Playwright stack trace: when one fails, read only its first lines (`grep -v "^\s*'"`).
+- **Rerun only what failed** while fixing. Don't rerun after a pull that only brought other lanes' docs.
+- **Look with the tools, not new scripts.** `SMOKE_SHOTS=/tmp/shots node tools/smoke.js` saves a picture of every view it checks; `node tools/look.js "#collect" --click "<css>" --eval "<js>" --shot x.png` opens one screen at a chapter with the welcome closed. Look only at the screens you changed (one or two pictures, at 420 px).
+- **Read little.** `index.html` is 1.3 MB with lines over 2,000 characters: `grep -n` first, then `sed -n 'A,Bp' index.html | cut -c1-600`. Never read it, `data/map.js` or `data/stills.js` whole.
+- **Edit safely in one go.** Put multi-edit changes in a small Python script (written with the Write tool, not a shell heredoc) that asserts each anchor appears once, then run it. One script per batch beats many single edits.
+- **Reuse before you build.** New screens use the shared pieces: cards (`head`, `acts`, `ipQ`), photo order (`phFirst`), blips (`micoHtml`, `LYSH`), tiles (`.mtile`), sheets (`#pinSheet`, `#itemPg`), chips (`.bd`). A one-off style needs a reason in its comment.
+- **No merge fights.** `docs/HANDOFF.md` and `docs/lanes/*.md` merge by keeping both sides (`.gitattributes`), so Log lines never conflict. Pull just before the commit, not only at the start.
+- **Review once.** The thread that built a batch reviews it from the smoke pictures before the push; a separate review is for big redesigns only, and Emma's ask decides.
+
 ## Each batch, in order
 1. **New info sweep.** Check the trusted sources for anything new: an Open GTA 6 Map diff, GTA VI Field Guide, gtascoop, Dexerto, Eggflag (secrets) and the others listed in CLAUDE.md. Grep `docs/SWEEP-SEEN.md` before reading a source and log what you read. Add each find with its chapter, place and pin.
 2. **Duplicate check.** Match names loosely: ignore maker and year order ("Annis '95 Hellion" = "'95 Annis Hellion"), punctuation, words in brackets and nicknames. Treat positions within 50 m as the same spot. Merge true doubles into one entry and keep every user mark (move `st.done`, `st.vown`, `st.want` and hunt ticks to the surviving id; `SAMEG` can tie ids together). There must be no duplicates anywhere, search results included.
@@ -24,7 +44,7 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
    - Map pin cards: a pin can always be tapped again after closing its card, and Back from a page opened from a pin card brings the card back (`pinRet`). With Found only / Hide found on, Collect never shows an empty group without saying why (`.hfnone`).
    - Pop-up cards (look and shop sheets `#lkSheet`, item pages `#itemPg`) close when one of their buttons leads elsewhere (map, Collect, a mission). Anything with a map spot gets its own map button there, not only a link to its card (15 Dec 2026, magazine links on look cards).
    - Search must answer the top player questions with a Best answer and one-tap links (`QBEST`, `QALIAS`, `qRank`, the Did-you-mean cards `qPerson`, `qTied`, `qMission` with `chSum`, and folded groups `sFold` in `index.html`; the regress tests list the questions). Add the new questions Emma or players ask.
-6. **Run the checks, then go live.** Run `node tools/check_accuracy.js`, `node tools/smoke.js` and `node tools/regress.js`, all at 0 problems, then `/go-live`. Prove the deploy ran, and for the private site confirm the Cloudflare step.
+6. **Run the checks, then go live.** Run the checks the table "Check by what changed" lists for this batch, all at 0 problems, then `/go-live`. Prove the deploy ran, and for the private site confirm the Cloudflare step.
 7. **Report.** Send Emma one short reply with the results, or with what she needs to do. Add the details to the HANDOFF Log.
 
 ## Where things live (update when they move)

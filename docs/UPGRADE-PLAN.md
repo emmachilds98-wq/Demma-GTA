@@ -99,3 +99,14 @@ Goal start screen, saved hunt routes, mission info line. Idea not started: the i
 **Suggested order:** U8 and U4 first (small, visible at once), then U1 and U2 (the biggest design gain), U3 running on the PC alongside, then U6 and U5, then the rest. U1, U2 and U5 are worth doing before U3 finishes: they make every new picture count.
 
 **Size check:** U1, U2, U5 and U10 are about a day each for one Opus thread; U3 is several PC sessions. Ask Emma before starting U3's car pictures (437) and U10.
+
+### Progress and next (29 Dec 2026, evening)
+- **Done and live:** U8 (Back/Top pill), U4 first pass (map-style blips on menu tiles and side menu), U1 (Big photos in Collect, List switch), U2 (next nearest spot on pin sheets, swipe left on the photo), plus Emma's extra ask: a Walkthrough or Guide button in the same place on every card's title row.
+- **Next for the app lane:** U4 second pass (a real game photo on each menu tile on the private site; Your look tabs and My stuff chips get blips), Big photos for Secrets and encounters lists, then U7 and U5. Design ideas from the new sites go in as they are used (credited in `docs/SOURCES.md`).
+
+### Ask Emma first: cheaper to change, same app (from the 29 Dec review of how we work)
+| # | Change | Why | Size |
+|---|---|---|---|
+| E1 | **Split `index.html`** into `app.css` and a few script files by area (map, collect, looks, search, core), loaded in order like `data/*.js` | Every edit today reads and rewrites a 1.3 MB file whose lines run past 2,000 characters; smaller files mean cheaper reads, smaller diffs and fewer merge clashes. Needs `sw.js` and the build updated, and one full regress run | One Opus day |
+| E2 | **One card builder** for the 12 card types (missions, side jobs, finds, secrets, encounters, activities, challenges, gang ops, trophies, guns, cars, shops) | The same title row, badges, body and buttons are written 12 times; one builder makes a design change one edit, not twelve | Half a day after E1 |
+| E3 | **Shorter `docs/HANDOFF.md`** (41 KB, read by every new thread): move §4b picture needs to `docs/lanes/images.md` and keep only the last 6 Log lines | Every takeover reads it | Sonnet, small |

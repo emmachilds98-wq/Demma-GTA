@@ -1,2 +1,5 @@
 # Append-only log: on a conflict keep both sides (every lane adds its own section at the end).
 docs/SWEEP-SEEN.md merge=union
+# 29 Dec 2026: Log and lane progress files merge the same way, so pushes from two lanes never conflict on them.
+docs/HANDOFF.md merge=union
+docs/lanes/*.md merge=union
