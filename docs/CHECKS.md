@@ -52,4 +52,5 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 ## Keeping this file current
 Update it whenever a push adds a tab, a mark, a data type, a source or a check. If a rule here and CLAUDE.md disagree, fix one of them in the same push.
 
+- Encounter extras (29 Dec 2026): `ENCX` rows can carry `start` ("How it starts"), `need` ("Bring") and `tips` (a list), shown on the encounter card and its full page. Fill them from GTA Playbook and check against GTA Rocks (`docs/SOURCES.md`); mark one-source rows "r" and say so in `src`.
 - Walkthrough field `pro` (28 Dec 2026) shows as "Keep your Professional rating". Add one only from a source's own wording about that mission, and don't repeat it in `fail` or `need`. Car sale prices (`VINFO[id][1]`) are the lower, pre-bonus figure; Leonida360 card scans win over lists.

@@ -29,6 +29,12 @@
 | YouTube walkthrough transcripts | On-screen detail; credit the channel | FC |
 
 ## Secrets, encounters, finds
+**Start here for any encounter, side quest or secret (Emma, 29 Dec 2026: "I want this level of detail even for the smaller quests"):**
+| Source | Good for | Reach | Independent? |
+|---|---|---|---|
+| GTA Playbook (gtaplaybook.com, 495 "answers" pages) | The deepest per-encounter pages: how it starts, what to bring, every choice and its payout, what happens after, tips. Also secrets, safe codes, house robberies, fences | Cloud curl is blocked. Bulk: `firecrawl_batch_create` with 5 scrape ops on `https://gtaplaybook.com/wp-json/wp/v2/answers?per_page=100&page=N&_fields=slug,title,content,modified` (N = 1–5), formats rawHtml, export jsonl (inline false), then curl the export's downloadUrl within 15 min. Some rows have broken quotes: split on `{"modified":"` and regex out slug, title, content | Yes. Its pictures are Rockstar footage and YouTube frames: never reuse them |
+| GTA Rocks (gtarocks.com/en/random-events, 65 pages) | Short checked encounter pages with a status per entry ("Confirmed", "Verified in game", "Unverified (community find)"), triggers, rewards, look-alikes not to mix up | K: scrape the list with formats links, then batch the pages as markdown; cut each at "All Random Events at a glance" (the rest is a cookie banner) | Yes; best second source next to GTA Playbook |
+
 Eggflag (secrets with dated sources; best second source), gtascoop (encounter index naming an outlet per row), Dexerto NPC wiki, GameSpot, Beebom, gta6guides.cc. All K. **These are one source, not many** (same text as Open GTA 6 Map / GTABase): gtaforever, gtabest, GTA Town map, tildrix, jeffed, gta6crew, districtvi, gta6guideshub, wikigtavi.
 
 ## Vehicles, guns, shops, looks
@@ -43,6 +49,7 @@ Rockstar official media; CC BY YouTube stills (`docs/VIDEO-STILLS.md`, PC). Priv
 progressbar.gg, vimapper.com, gtasix.fr, discoverleonida, gta6spot.ru, gta6-hidden-map, gta6maps.io and gta6mapper datasets, GTA Atlas, gtamapped against GTABase/Dexerto figures.
 
 ## Possible later
+- Vice City Reload (vicecityreload.com/en/, 29 Dec 2026): 10 easter eggs "checked against several sources", plus safe codes, missions and a map; not read yet.
 Gamersky's player-marked map (about 4,500 own points; no download or licence, so not copied), mappulse.gg (standout cars), Vice Legend.
 
 ## Not allowed

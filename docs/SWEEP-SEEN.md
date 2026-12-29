@@ -587,3 +587,9 @@ Result: the app already holds almost everything these add. Don't repeat the hunt
 - Own or player-collected data, possible second sources later: **Gamersky** interactive map (游民星空, player-marked, about 4,500 points; no data download or licence, not copied), mappulse.gg (standout cars), wantlas.com (State of Leonida's YANIS map, reference only), Vice Legend.
 - Thin or nothing new: gtavi.miraheze.org, gta6pocket, gtaforums "Top 25 vehicles" sheet.
 - Used: Open GTA 6 Map random-event descriptions gave rings for r82, r103, r131, r138 (PIN-CHECKS 28 Dec); gtascoop's encounter list agreed on the places for r82 and r138.
+
+## Encounter-detail hunt (29 Dec 2026; Emma: "expand our sources to ones like this as well. Your previous searches failed to")
+- Lesson: generic "GTA 6 guide" searches miss these sites. Search one small quest by its name ("Jackson Strap bulletproof underwear", "Dumpster Lawyer all locations", "tiger van push mud") and look at who answers.
+- **GTA Playbook** (gtaplaybook.com): all 495 answers pages read through wp-json (29 Dec). Used for 37 encounter rewrites and 9 new encounters. Not used yet: its secret pages (tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher).
+- **GTA Rocks** (gtarocks.com/en/random-events): all 65 pages read. Agrees with GTA Playbook on most; added Sahara courier (r149), older self (r150), asthma cashier (r151). Not added: the scammer behind the glass (no place known).
+- Seen, not read yet: Vice City Reload (10 easter eggs, safe codes, missions), metaforge random encounters (lists 20 Dumpster Lawyer spots), gta6.house character library.

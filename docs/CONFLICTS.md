@@ -238,3 +238,13 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Lists differ by exactly 10% (GTABase-style vs Dexerto). Leonida360's own card scans match the lower figure for 57 of 59 cars where one applies, so the app uses it (100 rows). Cause of the 10% not stated by any source (GTA+ adds 10% on owned cars, which may or may not be it).
 - About 40 more cars differ from the Leonida360 scan by another amount (e.g. Emerus $30,000 scanned); left as they were.
 - About 70 rows look 10% high but no source prints a lower figure; left as they were.
+
+## 29 Dec 2026, encounters (GTA Playbook and GTA Rocks against our older rows)
+- Jackson's bulletproof pants (r46): GTA Playbook says gold on 3-Point Beginner is enough; GTA Rocks and our older note say all three golds on one course. Card says do Beginner, then the rest if he doesn't come. Pay $6,000 to $10,000 (GTA Rocks: $10,000).
+- Dumpster lawyer (r44): GTA Playbook gives three fixed dumpsters in order (K17 at the second); others say random alleys. Card follows GTA Playbook, says so in src.
+- Finbuster pitch (r132): the Larry Fry bribe route pays $7,500 (GTA Playbook only).
+- Hollow Earther (r87): GTA Playbook says south of the Starlet Motel; our older guide and GTA Rocks say Emerald Springs, west of Hamlet. Area kept.
+- Influencer on the overpass (r67): GTA Playbook adds a Focus boost for saving him (one source).
+- ATM thieves (r127): $6,500 to $10,000 across runs.
+- Woman at the ATM (r141): GTA Playbook says Little Cuba; GTA Rocks says Ocean Beach and Port Gellhorn ATMs. Both listed.
+- Gunman in the passenger seat (r52): GTA Playbook says Jason or Lucia; our older guides and GTA Rocks say Jason. The card keeps Jason and notes the other view.
