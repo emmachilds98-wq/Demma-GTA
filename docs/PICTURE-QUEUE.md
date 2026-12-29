@@ -1,5 +1,7 @@
 # Picture queue (ranked)
 
+**Start with [`PC-PHOTO-LIST.md`](PC-PHOTO-LIST.md)** (29 Dec 2026): the one list of every photo still needed, in order, with ids and sources. It is made by `node tools/pc_photos.js <pics repo>`. What follows is older notes and video leads.
+
 ## First: one photo per WAiNK scan (29 Dec 2026)
 Emma: "I need photos for all things like this so I know where to find". Every scan pin now takes pictures: use the item id **`ly:<layer>:<x>,<y>`** in `Demma-GTA-pics/pics.json` (private pictures show first) or in `LYPT` in `data/map.js` (public, CC BY stills only).
 Source: GTA BOOM has a map and a screenshot for all 108, in route order, on four pages (private site only): `gtaboom.com/gta-6-waink-locations-` + `mariana-county-fde6` (stops 1-26), `vice-dale-county-dfd4` (27-64), `kelly-leonard-counties-fd76` (65-87), `lummox-county-f434` (88-108). PC with plain curl; the cloud is blocked. Match by scan name. **Large Lure (stop 41) first.** Then replace the weak ones (Pelican Valley tower, sand vehicles, Wonder Whale, Fleeca Field).

@@ -39,6 +39,7 @@ const srv = http.createServer((q, r) => {
   const d = await p.evaluate(() => window.__cov());
   await b.close(); srv.close();
 
+  if (process.argv.includes("--json")) { process.stdout.write(JSON.stringify(d)); return; } /* tools/pc_photos.js */
   const T = { g: "Gun", v: "Car", c: "Collectible", s: "Style", o: "Other" };
   const rows = [
     ...d.col.map(x => ({ id: x[0], name: x[1], ch: x[2], n: x[3], kind: "Find" + (T[x[4]] ? " (" + T[x[4]] + ")" : "") })),
