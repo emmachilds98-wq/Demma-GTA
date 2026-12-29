@@ -403,3 +403,49 @@ Object.assign(GMAN, {r82:[-5050,4298,200], r103:[-2865,-3599,150], r131:[-1081,7
 for (const [k, ids] of Object.entries({bh:["a4"], sr:["a7"], pl:["a10"], hu:["a23","a25"], fi:["a24"], sj:["a29"], ub:["a29"], md:["a30"], kt:["a31"]})) LAYERS[k].items = [...(LAYERS[k].items || []), ...ids];
 LAYERS.hu.items.push("a32");
 Object.assign(GMAN, {"a27":[-2261,-5265], "a28":[-4504,3834,60], "a33":[-6387,3216,40]});
+/* 29 Dec 2026 (Emma: "a layer with all the best spots where those cars spawn ... short journeys"): Randy's Wish List. RWL = [key, word used in the spot names, car, tracker (a advanced, s standard), Randy's price, best spot if it isn't the nearest].
+   A car's spots are the points whose name contains its word; the app sorts them by distance from l.drop (Randy's showroom). Keep far-off spots out: short drives are the point of the layer. */
+const RWL = [
+  ["fur", "Furia", "Piccia Furia", "a", 20950], ["vit", "Vitello", "Pegassi Vitello", "a", 17150], ["rsx", "Itali RSX", "Grotti Itali RSX", "a", 16600], ["tem", "Tempesta", "Pegassi Tempesta", "a", 16300, "Tempesta (Crosstown)"],
+  ["jub", "Jubilee", "Buckingham Jubilee", "a", 15650], ["inf", "Infernus", "Pegassi '96 Infernus", "a", 15600], ["win", "Windsor Drop", "Buckingham Windsor Drop", "a", 15100], ["par", "Paragon", "Ascot Paragon", "a", 15050],
+  ["tor", "Toros", "Pegassi Toros", "a", 13250], ["gro", "Growler", "Pfister Growler", "s", 12100], ["jug", "Jugular", "Ocelot Jugular", "s", 9650], ["hel", "Hellfire", "Bravado Gauntlet Hellfire", "s", 9200],
+  ["bal", "Baller", "Gallivanter Baller ST-D", "s", 7050], ["ban", "Banshee", "Bravado Banshee", "s", 6650], ["dub", "Dubsta", "Benefactor Dubsta", "s", 5650]];
+LAYERS.rw = {"name": "Randy's car list", "kind": "vehicle", "ch": 3, "items": ["sq3-2", "v17"], "order": 0, "drop": [-2634, 854, "Randy's"],
+  "about": "Randy's Wish List cars, chosen for a short drive to his showroom in Balsero. Cars change between visits: if one isn't there, save and reload, or come back later. Tick a car Delivered and its spots go.",
+  "src": "Positions: Open GTA 6 Map (CC BY 4.0), gtadb.org places for the exact ones. Which cars, trackers and prices: PowerPyx, IGN, GTA BOOM, raiddex, gamesteed and others, in our own words",
+  "pts": [
+  [-2634, 854, 0, "Deliver here: Randy's showroom", "Leonida Auto World, Balsero. Lose any wanted stars first. An advanced tracker goes grey as you get close.", "twosrc"],
+  [-2742, 918, 40, "Repair first: RON Gas", "Just north of Randy's. Fix scrapes here before you hand the car over: some cars pay up to $10,000 extra undamaged.", "fanmap"],
+  [-546, 1467, 0, "Status Auto: Windsor Drop, Paragon, Itali RSX, Jubilee, Dubsta", "The best stop: five list cars at one dealership in Bayside (several guides agree). Windsor Drop in the north-east corner, Jubilee behind the desk, Paragon and Itali RSX in the south corner, two Dubstas outside, left of the entrance.", "landmark"],
+  [-659, 486, 0, "NINE1NINE kerb: Toros, Itali RSX, Vitello, Tempesta", "Toros at the kerb by the club, Itali RSX in the spaces across the main road (several guides agree). A Vitello or Tempesta sometimes parks here instead (one video). Not there? Save and reload.", "landmark"],
+  [-1640, -1798, 30, "Sunrise Premium Autos: Banshee, Toros", "Both in the middle showroom, Southside. Go in the daytime, when the doors are open. Driving out through the glass brings the police.", "fanmap"],
+  [-1652, -1752, 0, "Marlin Motors: Growler", "Parked in front of the dealership in Southside, next to the Banshee and Toros.", "landmark"],
+  [-1579, -2320, 0, "Gallivanter dealer: Baller", "Outside the showroom in south-east Southside. Scan it: Randy wants the ST-D, not a plain Baller.", "landmark"],
+  [-1571, 317, 40, "Baller (car park)", "In the lot next to the building. The nearest Baller ST-D to Randy.", "fanmap"],
+  [-2167, -42, 40, "Jugular (under the railway)", "The nearest Jugular to Randy.", "fanmap"],
+  [-1473, 915, 40, "Jugular (Rockridge car park)", "Black, in the Harper Simmons Legal Services car park.", "fanmap"],
+  [-1578, 246, 40, "Jugular (metro building)", "Silver, in the Vice City Metro car park on NW 18th Street. The Baller is just north.", "fanmap"],
+  [-1400, 3049, 40, "Jugular (Belville garage)", "A white one behind the plain garage door with a bright light each side, in the little circle of four houses. Several guides use this one.", "fanmap"],
+  [-656, 1229, 40, "Tempesta (Crosstown)", "Close to Status Auto and the shortest drive for a Tempesta.", "fanmap"],
+  [-615, 178, 40, "Tempesta (tow truck)", "NE 3rd Street at about 1 p.m.: face down the tow-truck man, then take the car. Not always there.", "fanmap"],
+  [-304, 2249, 40, "Tempesta (save and reload)", "One player reports it always turns up here after a reload or two.", "fanmap"],
+  [-858, 781, 40, "Infernus (Crosstown police garage, tip)", "Only once Randy sends the tip. Side door code 5270, by the guard booth on NW 9th Street; the car is on Level 7.", "fanmap"],
+  [447, 1407, 40, "Infernus (Vespucci garage)", "In the garage. Vespucci Island also has a Paragon, Jubilee and Toros close by.", "fanmap"],
+  [612, 1211, 40, "Vitello (Vespucci drive)", "Vespucci Island.", "fanmap"],
+  [656, 3773, 40, "Vitello (Waning Sands villa, tip)", "Only once Randy sends the tip: the villa's right-hand garage.", "fanmap"],
+  [527, 1343, 40, "Paragon (Vespucci)", "Near a jet ski, with a Dubsta often beside it.", "fanmap"],
+  [-1622, 3501, 40, "Paragon (estate, tip)", "Only once Randy sends the tip. In the garage beside the plane; get in through a window.", "fanmap"],
+  [-1116, 2893, 40, "Jubilee (Belville)", "In the same part of town as the Jugular garage and a Toros.", "fanmap"],
+  [534, 1449, 40, "Jubilee (Vespucci)", "Not always here.", "fanmap"],
+  [-1688, 3234, 40, "Windsor Drop (Belville)", "Parked by the house. A second Jubilee sometimes sits a few doors south.", "fanmap"],
+  [-1422, 3118, 40, "Toros (Belville)", "By the Jugular garage.", "fanmap"],
+  [547, 1065, 40, "Toros (Vespucci)", "Vespucci Island.", "fanmap"],
+  [-1292, -2257, 40, "Furia (Southside mansion)", "Behind the mansion's gate, near the Baller dealership.", "fanmap"],
+  [760, 570, 40, "Furia (Starfish garage)", "In the garage next to a big SUV. Three more garages on Starfish Island can hold list cars.", "fanmap"],
+  [-1094, -2781, 40, "Furia (Peacock Estates, tip)", "Only once Randy sends the tip, and it's guarded.", "fanmap"],
+  [-336, 1472, 40, "Hellfire (near Status Auto)", "Light brown. About 200 m east of the dealership.", "fanmap"],
+  [-314, 1822, 40, "Hellfire (Clip & Fade)", "White with double stripes, by the salon.", "fanmap"],
+  [-1846, -2013, 40, "Hellfire (Southside)", "Red, at a brown house near the Growler.", "fanmap"]]};
+/* no duplicates: a Standout vehicles spot that now sits in Randy's layer (same car within 45 m) moves there; the old names are in tools/inventory.json "moved" */
+LAYERS.sv.pts = LAYERS.sv.pts.filter(q => !LAYERS.rw.pts.some(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < 45 && RWL.some(c => p[3].includes(c[1]) && q[3].includes(c[1]))));
+LAYERS.sv.about += " Randy's Wish List cars have their own layer under Quest maps.";

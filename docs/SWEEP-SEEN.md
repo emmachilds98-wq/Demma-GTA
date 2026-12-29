@@ -586,4 +586,5 @@ Result: the app already holds almost everything these add. Don't repeat the hunt
 - Copies or mixes of Open GTA 6 Map and gtadb (no new second source): progressbar.gg, vimapper.com (also takes Gamersky coordinates), gtasix.fr, discoverleonida.
 - Own or player-collected data, possible second sources later: **Gamersky** interactive map (游民星空, player-marked, about 4,500 points; no data download or licence, not copied), mappulse.gg (standout cars), wantlas.com (State of Leonida's YANIS map, reference only), Vice Legend.
 - Thin or nothing new: gtavi.miraheze.org, gta6pocket, gtaforums "Top 25 vehicles" sheet.
+- Randy's Wish List (29 Dec 2026): read raiddex, gamesteed, PowerPyx, IGN, gtaculture, gtaside, heistlounge, Polygon, GameSpot, Output Lag, GTA BOOM and KultZ's video 5_6rHeD-1yM; nothing left to take.
 - Used: Open GTA 6 Map random-event descriptions gave rings for r82, r103, r131, r138 (PIN-CHECKS 28 Dec); gtascoop's encounter list agreed on the places for r82 and r138.
