@@ -56,7 +56,7 @@ Rockstar official media; CC BY YouTube stills (`docs/VIDEO-STILLS.md`, PC). Priv
 progressbar.gg, vimapper.com, gtasix.fr, discoverleonida, gta6spot.ru, gta6-hidden-map, gta6maps.io and gta6mapper datasets, GTA Atlas, gtamapped against GTABase/Dexerto figures.
 
 ## Possible later
-- Vice City Reload (vicecityreload.com/en/, 29 Dec 2026): 10 easter eggs "checked against several sources", plus safe codes, missions and a map; not read yet.
+- Vice City Reload (vicecityreload.com/en/, read 29 Dec 2026): a digest that rewrites PowerPyx, Game Rant, GTA6Land and GTA6Ops and lists them at the foot of each page. Good for finding those pages; never a second source next to them. Only 10 easter eggs.
 Gamersky's player-marked map (about 4,500 own points; no download or licence, so not copied), mappulse.gg (standout cars), Vice Legend.
 
 ## Not allowed

@@ -280,3 +280,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Brother To Brother: Eurogamer finished it in Chapter 4, so it doesn't close with Chapter 3; Race Against Yago is the timed one.
 - Serial killer finale (e3, sq2-0): glasses by going together as Jason (Rare Thief, PC Gamer, games.gg) or by going alone (neoncoast, viceboard, gta6sec). Relationship boost with both endings (Rare Thief, PC Gamer). Three guns in the mine (several) or nothing there (Rare Thief). Doable in Chapter 5 (Rare Thief).
 - Dom's Vamos (v33): west Capri garage (Dexerto, games.gg, gta6cheatshq); the older Lummox video spot is a different Vamos.
+- La Llorona (e39): GTA Playbook says 9 p.m. to 5 a.m.; GTA Rocks says about 1 to 4 a.m. Card gives both.
+- Karen of Lake Bonner (e25): our row said Chapter 1, but the fourth body needs the Cut-Off Tool (Chapter 3). Moved to Ch 3 (docs/chapter-moves.json).
+- Tootsie (e46): GTA Rocks says no fixed reward; GTA Playbook says $1,000 for loading her. Card keeps $1,000 (GTA Playbook played it).
