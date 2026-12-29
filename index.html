@@ -2908,7 +2908,9 @@ const stepsHtml = t => { const a = Array.isArray(t) ? t : stepSplit(t); return a
 const actCard = a => `<div class="it ms" data-mid="${a[0]}">${head(a[0], a[2], `${a[9] !== "hobby" ? kindBd(a[9]) : ""}${chB(a[4])}${wc(ACT_WHO[a[0]] || "E")}${a[6] ? `<span class="bd lo">${a[6]}</span>` : ""}${a[8] && a[8].includes("x") ? '<span class="bd r">Leaves at chapter end</span>' : ""}`, 1)}<div class="bdy">${stepsHtml(a[3])}${a[7] ? `<p><span class="lab gt">You get:</span> ${a[7]}</p>` : ""}${acts(a[0], a[2], 1)}</div></div>`;
 const robRow = r => `<div class="it tip"><div class="nm">${r[0]} <span class="bds" style="display:inline-flex;margin:0 0 0 6px">${chB(r[1])}${wc(r[5] || "E")}<span class="bd lo" style="display:inline-flex">${r[2]}</span></span></div><p><b>Opens:</b> ${r[3]}. ${r[4]}</p></div>`;
 const fenceRow = r => { const x = r[5] || {}, T = {"Very Low":"vl", "Low":"lo", "Medium":"md", "High":"hi"}, rt = x.rt ? `<div class="frt">${["Drugs","Jewellery","Marked bills"].map((k, i) => `<span class="fr ${T[x.rt[i]] || ""}">${k}: <b>${x.rt[i]}</b></span>`).join("")}</div>` : "", L = (k, v) => v ? `<p><b>${k}:</b> ${v}</p>` : ""; return `<div class="it tip"><div class="nm">${r[0]} <span class="bds" style="display:inline-flex;margin:0 0 0 6px"><span class="bd c">Ch ${r[2]}${r[2] === 1 ? " only" : "+"}</span></span></div><p>${r[1]}. Opens after ${r[3]}.</p>${rt}${x.rt ? "" : L("Buys", x.buys || r[4])}${L("Rate raise", x.up)}${L("Paid", x.pay)}${L("First meeting", x.meet)}${L("Earlier", x.early)}${L("Until", x.end)}</div>`; };
-const chalCard = (g, c, i) => { const id = "cl-" + g[0] + i; return `<div class="it ms" data-mid="${id}">${head(id, c[0], (c[2] === "e" ? '<span class="bd g">Easy now</span>' : c[2] === "h" ? '<span class="bd">Hard, can skip</span>' : ""), 1)}<div class="bdy"><p>${c[1]}</p></div></div>`; };
+/* "How to do it" list on challenge and trophy cards (CHALH, TRH in data/secrets.js, 29 Dec 2026) */
+var howUl = a => a && a.length ? `<div class="tipl"><span class="lab tp">How to do it</span><ul>${a.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+const chalCard = (g, c, i) => { const id = "cl-" + g[0] + i; return `<div class="it ms" data-mid="${id}">${head(id, c[0], (c[2] === "e" ? '<span class="bd g">Easy now</span>' : c[2] === "h" ? '<span class="bd">Hard, can skip</span>' : ""), 1)}<div class="bdy"><p>${c[1]}</p>${howUl(typeof CHALH !== "undefined" && CHALH[c[0]])}</div></div>`; };
 const renderPlay = () => {
   const f = F(), ch = f === "all" ? 0 : f;
   let html = "";
@@ -3291,7 +3293,7 @@ const renderCodes = () => {
   if (later) html += `<p class="note">${later} more codes become useful in later chapters.</p>`;
   $("#codeList").innerHTML = html;
 };
-const trCard = t => `<div class="it ms" data-mid="${t[0]}">${head(t[0], t[1], `${chB(t[4])}<span class="bd ${t[2] === "Gold" ? "y" : t[2] === "Silver" ? "" : "g"}">${t[2]}</span>${t[5] ? '<span class="bd r">Possibly missable</span>' : ""}`, 1)}<div class="bdy"><p>${t[3]}</p></div></div>`;
+const trCard = t => `<div class="it ms" data-mid="${t[0]}">${head(t[0], t[1], `${chB(t[4])}<span class="bd ${t[2] === "Gold" ? "y" : t[2] === "Silver" ? "" : "g"}">${t[2]}</span>${t[5] ? '<span class="bd r">Possibly missable</span>' : ""}`, 1)}<div class="bdy"><p>${t[3]}</p>${howUl(typeof TRH !== "undefined" && TRH[t[0]])}</div></div>`;
 const renderTrophies = () => {
   const f = F();
   $("#sfList").innerHTML = SF.map(s => `<div class="it ms" data-mid="${s[0]}">${head(s[0], s[1], `<span class="bd c">${s[2] ? "Ch " + s[2] : "Any ch"}</span>`, 0)}</div>`).join("");

@@ -26,12 +26,12 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 |---|---|---|---|
 | T1 | **Animals to photograph and hunt** (`ANIMALS`, 220) | Done 29 Dec | Where, when, how to approach, what it's worth |
 | T2 | **Fish** (`FISH`, 35) | Fine: spot and lure for all 35 | Nothing better found 29 Dec |
-| T3 | **Trophies** (`TROPHIES`, 42) | One line | How to get it fastest, what's missable |
+| T3 | **Trophies** (`TROPHIES`, 42) | Done 29 Dec (`TRH`) | How to get it fastest, what's missable |
 | T4 | **Cars with no place** (57) | "Seen around" or nothing | R3 above |
 | T5 | **Unique guns and cars** (`WUNQ`, `VSPOT`) | Short place line | What it does better, exact spot, missable or not |
 | T6 | **Magazines** (`MAGS`, 28) | Place line | Where to stand, what it teaches |
 | T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | A line or two | Way in, guards, loot, when it refills |
-| T8 | **Challenges** (`CHAL`) | Target only | Easiest place and method |
+| T8 | **Challenges** (`CHAL`) | Done 29 Dec, all 80 (`CHALH`) | Easiest place and method |
 | T9 | **Secrets** (R5) | Short steps on some | Steps, times, rewards |
 | T10 | **Activities** (`ACT`, 33), gun shops, food and health items | Fair | Prices, best pick, rewards |
 

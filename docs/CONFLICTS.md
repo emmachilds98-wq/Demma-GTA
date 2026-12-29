@@ -257,3 +257,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - It's A Date!: older video says Making Gainz locks it out for good; GTA Playbook says it returns with Raul's Plan. Card gives both and says do it early.
 - Headliners K17: our finds card says the door right of the stairs, GTA Playbook left. Tip says beside the stairs.
 - Fully Catered: older note says run straight to a truck; GTA Playbook says crouch and stay hidden for the Undetected mark. Both kept.
+- Positive Mental Attitude: older guides call it missable (Chapter 1 balcony); gamingcave.net (13 Dec) and GTA Playbook say it isn't. The trophy card says both; the tag "Possibly missable" stays until a third agrees.
+- Throttled: over 100 mph for 2 miles (PowerPyx, GTA Playbook), not 2 minutes. Card text corrected.
+- Tequesta Swim: PowerPyx says go round Waxman Island's east side under the bridge; GTA Playbook says straight. Card follows PowerPyx.
