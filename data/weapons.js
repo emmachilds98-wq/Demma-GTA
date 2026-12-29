@@ -2656,3 +2656,6 @@ const REAL = {"d1":"McLaren Senna","d2":"Porsche 911 (992)","d3":"Lamborghini Hu
 if (typeof ALIAS !== "undefined") { const NICK = [["Mercedes", ["merc", "amg"]], ["G-Class|G-Wagon", ["g wagon", "g wagen"]], ["Lamborghini", ["lambo"]], ["Corvette", ["vette", "chevy"]], ["Chevrolet", ["chevy"]], ["Volkswagen", ["vw"]], ["Skyline", ["gtr", "gt-r"]], ["Huracán", ["huracan"]], ["Rolls-Royce", ["rolls royce"]], ["Harley", ["harley"]], ["AR-15", ["ar15", "m4"]], ["AK", ["ak47", "ak"]], ["MP5", ["mp5"]], ["MAC-11", ["mac 10", "mac-10"]], ["Desert Eagle", ["deagle"]], ["Glock", ["switch"]], ["TEC-9", ["tec9"]], ["Hellcat", ["hellcat"]]];
   const rl = (id, r) => { ALIAS[id] = (ALIAS[id] || []).concat([r.toLowerCase()], ...NICK.filter(n => new RegExp(n[0]).test(r)).map(n => n[1])); };
   Object.keys(REAL).forEach(id => rl(id, REAL[id])); Object.keys(VSOB).forEach(id => { if (!REAL[id] && REAL[VSOB[id]]) rl(id, REAL[VSOB[id]]); }); }
+
+/* film cars: search words */
+if (typeof ALIAS !== "undefined") Object.entries({"d390":["mad max"],"d412":["ghostbusters","ecto-1","ecto 1"],"d304":["scarface","tony montana"],"d441":["smokey and the bandit","bandit"],"d120":["jurassic park"],"d355":["batmobile","batman"]}).forEach(([k, v]) => { ALIAS[k] = (ALIAS[k] || []).concat(v); });
