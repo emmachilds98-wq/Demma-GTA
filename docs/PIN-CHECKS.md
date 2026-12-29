@@ -404,3 +404,6 @@ Still guesses: r54, r66, r135 (random anywhere), r59, r60, r61, v36 (no source p
 
 ## 28 Dec 2026: activity cards get map buttons
 a27 exact (gtadb landmark and Open GTA 6 Map, 28 m). Rings, one map each (Open GTA 6 Map): a28 Dino Golf r60, a33 Kingpin Bowling r40. a4, a7, a10, a23-a25, a29-a32 now open their existing map layer. a1-a3 and a21 are done anywhere or at many places.
+
+## Leaked place photos to remove (found 29 Dec 2026)
+These gtadb place photos carry a leaker's watermark or mascot, so they break the no-leaks rule: L305, L2351, L1666, L3217, L1734, L2300, L1659, L1755. None is used on a collectible pin. Not removed yet; look through the other `pp/` photos for the same mascot at the same time.

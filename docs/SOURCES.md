@@ -40,7 +40,7 @@ Eggflag (secrets with dated sources; best second source), gtascoop (encounter in
 ### Collectibles, spot by spot (29 Dec 2026)
 | Source | Good for | Reach | Independent? |
 |---|---|---|---|
-| Long Road to 100 (longroadto100.com/guides/) | **One line per spot: where it is and exactly what to look for**, for every 100% set (cards, flamingos, WAiNK, underwater, stunts, hoops, treasure, meditation, robberies, reading, styles) plus doubloons, meteorites, unique weapons and cars. Read in full so far: WAiNK only | K, one page per set (`max_chars` 60000) | Text yes; positions come from GTAVIMap, so never a second map |
+| Long Road to 100 (longroadto100.com/guides/) | **One line per spot: where it is and exactly what to look for**, for every 100% set (cards, flamingos, WAiNK, underwater, stunts, hoops, treasure, meditation, robberies, reading, styles) plus doubloons, meteorites, unique weapons and cars. Read in full so far: WAiNK, cards (18 set pages), flamingos, underwater, treasure, meditation | K, one page per set (`max_chars` 60000) | Text yes; positions come from GTAVIMap, so never a second map |
 | GTA BOOM collectible routes (gtaboom.com) | What to scan and where to stand, plus a map and a screenshot per stop | K for text; pictures PC only, private site only | Yes |
 | Open Leonida (openleonida.com/map/) | Short look of each spot, tag places by shop name | K | Yes |
 
