@@ -4,7 +4,7 @@
 
 ## Where the guide stands (measured, not guessed)
 - 4,833 items; 410 exact pins, 234 dashed, 39 areas; 7 placed by a guess, 3 of which can happen anywhere. 815 of 911 list entries open the map.
-- Every mission but one entry has a walkthrough. "If it goes wrong" now covers 25 of 38 in Chapter 3 and 24 of 50 in Chapters 4 and 5.
+- Every mission but one entry has a walkthrough. "If it goes wrong" now covers all but calls, payments, waits and a few easy missions (29 Dec, late).
 - Two site hunts on 28 Dec found almost nothing we lack. The gains now are in **accuracy, depth per mission, pictures and ease of use**, not more lists.
 
 ## Whole-field review, 29 Dec 2026: EMMA PICKED ALL BUT V4 (29 Dec, 21:49)
@@ -45,7 +45,7 @@
 | V18 | One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |
 | V19 | People pages (facts first; faces wait with V8) and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
 | V20 | Car and gun pages in the game's style (U10) | | A, M |
-| V21 | Loose tick lists: v25's 17 SCOOP container cars need spots; g57 card should count its own 4, not 412; Moses' Futo (Draper Island docks) and Hellion (Orchard Ave) need pins; e16 posters and e148 signs need ticks; confirm Riata 3 (-2585,-4520) and Kit Car 1 (840,1383). Use `{tick,name,at,t}` steps (`docs/CHECKS.md`) | | D, S |
+| V21 | Loose tick lists: v25's 17 SCOOP container cars need spots; g57 card should count its own 4, not 412; ~~Moses' Futo and Hellion pins~~ (already on the vehicles layer); e16 posters and e148 signs need ticks; confirm Riata 3 (-2585,-4520) and Kit Car 1 (840,1383). Use `{tick,name,at,t}` steps (`docs/CHECKS.md`) | | D, S |
 | V22 | Last ~25 shop and petrol safes (GTA Playbook safe-locations) | | D, S |
 | V23 | Criminal Profile: kind choices that raise it, what a bad one costs | | D, S |
 | V24 | Photo mode spots (24) and settings | HeistAtlas | D, S |
@@ -89,7 +89,7 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | T3 | **Trophies** (`TROPHIES`, 42) | Done 29 Dec (`TRH`) | How to get it fastest, what's missable |
 | T4 | **Cars with no place** (57; 29 Dec: 150 one-off cars got a spot in `VSPOT`, then 13 ordinary models; then 34 trucks, trains, police and rebuilt cars; taxis and police boats done; no known spot: Police Buzzard, news and ambulance Mavericks, Rhode Police, lifeguard quad and pickup, police Crake, Bison and Landstalker) | "Seen around" or nothing | R3 above |
 | T5 | **Unique guns and cars** (`WUNQ`, `VSPOT`) | 21 guns clearer 29 Dec, best and missable list in Tips; rest are a short place line | What it does better, exact spot, missable or not |
-| T6 | **Magazines** (`MAGS`, 28) | Exact spot for all but mj4 and mj10 to polish (13 rewritten 29 Dec) | Where to stand, what it teaches |
+| T6 | **Magazines** (`MAGS`, 28) | Exact spot for all 28 (mj4 and mj10 done 29 Dec) | Where to stand, what it teaches |
 | T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | Done 29 Dec: `GOPH` (all 39), `sg` stores (35) in `LYPT`. Banks (22) and payday loans (7) done 29 Dec | Way in, guards, loot, when it refills |
 | T8 | **Challenges** (`CHAL`) | Done 29 Dec, all 80 (`CHALH`) | Easiest place and method |
 | T9 | **Secrets** (R5) | 11 rewritten 29 Dec (UFO, alien lab, Thrax, parrot, Karen, lighthouse, couch hunt, La Llorona, Tootsie, Bigfoot, Rita), then 14 more the same day (e6 e7 e8 e10 e18 e30 e31 e45 e48 e54 e65 e68 e70 e133). Rest read and fine unless a patch changes them | Steps, times, rewards |
@@ -118,7 +118,7 @@ GTABase's map has about 4,900 player photos, one per spot: safes 267, meteorites
 | 4 | ~~One full page per mission and secret~~ **Done 29 Dec**, activities too | Cars, guns, finds and shops have one; missions spread steps, choice, map, pictures and warnings over folds | From the app lane's own next steps; also Activities ahead of guns for shared words, a "how to hack" answer, and the floating Back circle covering row arrows on Collect | App |
 | 5 | **Confirm the one-source items** | 36 finds, 32 secrets and 17 encounters still say one guide or unconfirmed | Eggflag, Dexerto, gtascoop, Field Guide pages. Never count a copy (`docs/SOURCES.md`) | Data |
 | 6 | Firm up the map | 29 Dec: 20 more pins exact and 29 guessed ones moved to a mapped spot or area. Left: about 250 dashed (most are roaming encounters or have only one map), 18 with no place in any source (`docs/PIN-GUESSES.md`). **New entries need a pin: run `node tools/pin_audit.js` with each batch that adds items** | Field Guide dots and MapGenie on the PC as the second map; `docs/MAP-LINKS.md`, `docs/PIN-GUESSES.md` | Data + PC |
-| 7 | Rest of the "If it goes wrong" lines | 13 in Chapter 3 and 26 in Chapters 4 and 5, many of them calls or payments with nothing to say | Output Lag "fixes" sections, gtasixguide | Data, with 2 |
+| 7 | ~~Rest of the "If it goes wrong" lines~~ | DONE 29 Dec: 9 more written. The 30 without one are calls, payments, waits or gym scenes that can't fail | IGN, Wikily | Data |
 
 **When Emma asks** (no automatic weekly check): patch notes, Known bugs and money-glitch check. **After a patch**: Open GTA 6 Map diff, prices, bugs.
 
