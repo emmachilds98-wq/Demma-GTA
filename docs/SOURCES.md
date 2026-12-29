@@ -90,6 +90,15 @@ Facts only, own words, no images on the public guide (any site's pictures may go
 | lostgamer.io, shackmaps.com, gtagta.com | Interactive maps | none | Likely copies of Open GTA 6 Map: never a second map until shown otherwise |
 | Safehouse (Android app, com.dreadpyke.safehouse) | Companion app: look at it for layout and feature ideas only | none | Design reference |
 
+### Seen in the whole-field review, 29 Dec 2026 (ideas, not facts, unless noted; read only if a job needs it)
+- **Maps:** leonidaleads.com (clue hunts), g6map.com, vicecitytracker.com, gtasixmap.com, gta6map.vip, gtavi.top, map.gtadb.org, leonidastate3d.com and gta6-madara.com (3D). MapGenie's real address: mapgenie.io/grand-theft-auto-6/maps/leonida.
+- **Clothes (facts worth using, V12):** viceandseek.com, gtaoutfit.com, gamerfits.com, gtaboom.com/gta-6-wardrobe, metaforge.app/gta-6/wardrobe.
+- **Trackers and planners:** hundotracker.com, leonidafieldbook.net, novagamingstudio.net, iloveleonida.com, timesaver.gg/tools/gta-6, gta6.mgn.gg, suber.ca, alcasthq.com, leonidacompanion.net, mygta.gg.
+- **Guides:** gta6heists.com, gta-companion.com, vice.guide, vice-city.app, gta6.gg, teamrespawn.net, sixintelhq.com, leonidainsider.com, gta6intel.com, keengamer, overgear, astroboost.gg, space4games.com, gameaccess.info, viceclub.net.
+- **Real places and brands:** pinthescene.com, miamigtatours.com, grandtheft.gg, gta6locations.com.
+- **iPhone apps (store pages only):** Vice Navigator, OGM, Grand Leonida, GTA 6 Companion, GTACity, Leonida 100%, Life, Neon Compass.
+- Blocked: ign.com maps, tracker.gg (human check; leave it).
+
 ## Source refresh (a standing task; Emma, 29 Dec 2026: "when we're refreshing the pack we look for more sources like this and use the existing list to scan for updates")
 Run it **every time the guide's content is refreshed** (a patch, a "refresh everything" ask, or a new data batch that covers a whole area). It is part of the refresh, not a timed job: don't schedule it.
 1. **Scan known sites for what's new.** Work down the table below, oldest "last scanned" first. Use each site's bulk route (RSS, `llms.txt`, an API or a list page) and read only pages dated after its last scan. Log what you read in `docs/SWEEP-SEEN.md`, then update the site's row here (date and anything you learned about it).
