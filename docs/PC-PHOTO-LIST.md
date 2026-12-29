@@ -2,17 +2,17 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**312 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**233 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
-| 1. WAiNK scans | 76 |
-| 2. Secrets | 58 |
-| 3. Encounters | 38 |
-| 4. Finds | 21 |
+| 1. WAiNK scans | 11 |
+| 2. Secrets | 53 |
+| 3. Encounters | 37 |
+| 4. Finds | 16 |
 | 5. Outfits, worn | 34 |
-| 6. Clothes | 33 |
-| 7. Shops | 20 |
+| 6. Clothes | 31 |
+| 7. Shops | 19 |
 | 8. Cars and guns | 32 |
 | 9. Map sets (one photo per spot) | 3232 |
 
@@ -25,57 +25,13 @@
 5. Check a site's robots.txt and terms before the first fetch. Sites that block tools stay blocked (`docs/SOURCES.md`).
 6. Every 50 or so: `python3 tools/private_pics.py build <pics repo>`, check, push, deploy, then run this script again.
 
-## 1. WAiNK scans (76)
+## 1. WAiNK scans (11)
 
 Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages that start `gtaboom.com/gta-6-waink-locations-`: `mariana-county-fde6` (1 to 26), `vice-dale-county-dfd4` (27 to 64), `kelly-leonard-counties-fd76` (65 to 87), `lummox-county-f434` (88 to 108). Match by name. A few extra ones (QR codes, posters, the painted cat) aren't in those 108, so take a video frame. **Large Lure is stop 41.** Afterwards replace the weak pictures: Pelican Valley tower, sand vehicles, Wonder Whale, Fleeca Field.
 
 |  | Id | Scan | What it looks like and where |
 |-|-|-|-|
-| ☐ | `ly:ws:1574,-320` | Large Lure | A giant red and yellow fishing float standing at an angle above the lawn, in the small park at the southern tip of Ocean Beach, about 30 m north of the stuntman (Papa… |
-| ☐ | `ly:wn:-5274,8138` | Wreck of the Meerwunder | A huge cargo ship broken apart on the north beach of the large eastern Featherstone island, with containers and a fallen crane in the shallows. You need a boat or… |
-| ☐ | `ly:wn:-5411,7888` | C0-B8 Fairing | A big curved piece of white metal with a number on it, at the end of a long scorched trench in the grass, near the west shore of the large eastern Featherstone island.… |
-| ☐ | `ly:wn:-4224,7814` | C0-B8 Engine | A burnt white metal tube marked C0-B8, half buried in the steep dirt slope just west of MacAlister Gold Mine. Climb up from the grass below it. |
-| ☐ | `ly:wn:-5930,7658` | C0-B8 Debris | Burnt metal in a black crater in the middle of a small island off the Featherstone shore, well north-west of Grayson. You need a boat or helicopter. Stand on the edge… |
-| ☐ | `ly:wn:-1296,6928` | Intriguing Substance | A streak of green slime by a sewer outlet on the east side of Lake Tallaloko, just north of Millport. Go down the concrete steps to the bottom: it's on the wall, left… |
-| ☐ | `ly:wn:-5613,6624` | Pet Cemetery | A small mossy clearing with tiny stone-ringed graves, flower pots and a round concrete slab at the back, in the trees above the hairpin bend, east of the Grayson Pay… |
-| ☐ | `ly:wn:-5443,6589` | Fairy Lane | Tiny fairy doors and painted birdhouses fixed to the trees along a woodland path between two arches, close to the Pet Cemetery. Find the tree with the yellow-roofed… |
-| ☐ | `ly:wn:-4995,5965` | Lovers Lookout | A wishing well and an arch of branches with a heart at the top, with strings of little flags in the trees, right on the cliff edge west of Manifest Reservoir. Stand on… |
-| ☐ | `ly:wn:-4512,3830` | Dino Golf | The tall roadside "Dino Golf" sign with a dinosaur on top and red "Open" letters, next to the green building at the SR-32 junction. Stand on the gravel by the road. |
-| ☐ | `ly:wn:-4528,2691` | Selkie Hole | A dark sinkhole in the rocks right below a wooden viewing deck, behind the small car park at Emerald Springs. You don't need to go in: stand at the edge of the deck and… |
-| ☐ | `ly:wn:-1104,2634` | Belville Topiary | A long hedge clipped into a snake looping in and out of the ground, in the back garden of a white house on Harmony Drive, with a gravel path and bright flower beds.… |
-| ☐ | `ly:wn:-4112,1878` | Camp Moonflower | A weathered wooden camp sign at the edge of the woods, at the gravel turn-off on Emerald Springs Drive. The sign is the scan, not the camp. |
-| ☐ | `ly:wn:-9120,1795` | Hovercraft Crash | A burnt-out hovercraft up on the sand behind tall grass, near the north end of the southern Sandbars island (south-west of the Crude Islands). You need a boat or… |
-| ☐ | `ly:wn:-6646,45` | Halloween House | A bungalow covered in Halloween decorations: a giant glowing skeleton, pumpkins, gravestones and a green car in the drive. On Fortuna Street, south-east of Brewtiful… |
-| ☐ | `ly:wn:1869,-1354` | Big Entrance | A round concrete courtyard with high curved walls in the middle of Dalton Island. "Big Entrance" is written on a dark metal panel set into the wall on the shaded side:… |
-| ☐ | `ly:wn:192,-1642` | Mermaid Display | A mermaid in a lit green tank, indoors, at the Oceanarium loading docks (north-east corner of Catalan Key). Go in by the open side door next to the white water tanks,… |
-| ☐ | `ly:wn:-4902,-2883` | Unidentified Animal Pen (UAP) | A pen shaped like a red and green flying saucer with lights round the edge, in the messy fenced yard behind the light blue house on Kingston Road, past the green hutch… |
-| ☐ | `ly:wn:-4816,-4246` | NoFlusher Homestead | Patchwork wooden cabins on stilts joined by a boardwalk, on the Y-shaped island in Wetman Bay, with a wind turbine mast behind. You need a boat. Stand in the grass by… |
-| ☐ | `ly:wn:-4544,-4608` | Wetman Bay Carcass | A pale skeleton lying in a heap of brown seaweed right at the waterline, on the south shore of the wide sandbar in Wetman Bay. You need a boat. Look down at the ribs. |
-| ☐ | `ly:wn:-4128,-4848` | Dead Sharks | Several dead sharks on the west shore of the long thin sandbar, with the sand and shallows stained red. You need a boat. Stand a few steps back. |
-| ☐ | `ly:wn:-3392,-5187` | Vibrant Pond | An oddly coloured pond off Longneck Trail, just past the bridge. The scan is the brown eight-sided warning sign on a post at the water's edge, not the pond. |
-| ☐ | `ly:wn:-3866,-5526` | Desert Island Piano | A grand piano on the sand in a gap in the mangroves, on a tiny island well west of the Shoeless Keys. You need a boat or helicopter. |
-| ☐ | `ly:wn:-6618,-5805` | Goose Key Carcass | A large skeleton under the mangroves at the water's edge, on the shore above Mile Zero Air Station. It blends in with the roots, so look low down for the bones. |
-| ☐ | `ly:wn:-2774,-6147` | Christmas House | A pink and white striped house on stilts covered in Christmas lights, with Santa, snowmen and candy canes in the yard and a green boat in the drive. West end of Sunset… |
-| ☐ | `ly:wn:-5894,-6173` | Beach Party Site | A ramshackle wooden party platform with an orange drinks advert on its side, small boats pulled up on the sand and a beach ball, by the dock in the north-east of the… |
-| ☐ | `ly:wn:-5965,-6246` | Fingerpost | A tall bare trunk with wooden direction signs nailed to it, in a gap in the mangroves on the large middle Permit Key, south-west of the dock. You need a boat. Push in… |
-| ☐ | `ly:wn:-2918,-6304` | Plunge Masters Deep Sea Chalet | A dive shop on the shore road in Key Lento. The scan is the mural of dolphins and a diver on its turquoise wooden end wall: stand in the yard with the picnic tables. |
-| ☐ | `ly:wn:-4470,-7440` | Abismo Key Carcass | A small pale skeleton lying among clumps of brown seaweed on the beach on the south side of Abismo Key. Easy to miss, so look down as you walk. |
-| ☐ | `ly:wn:-4074,7392` | Lawton Co. Paper Mill | Broken red-brick walls and pillars between the trees by the river, at the end of the winding track north of the West Kalaga 24/7 garage. Stand on the dirt path facing… |
-| ☐ | `ly:wn:-2480,7053` | Tallaloko Amphitheater | An old stone amphitheatre in the woods, with rows of broken wooden benches facing a small bell tower. Stand by the benches and scan the tower with the bell. |
-| ☐ | `ly:wn:-4102,6426` | Kalaga Lookout | A metal walkway propped on breeze blocks, high in the rocks south-east of the Stone Hills fire tower. The scan is below you: stand at the end and aim down at the big… |
-| ☐ | `ly:wn:-4256,6346` | Grayson Cairns | Little towers of balanced stones on a bare rock hilltop, just south of Kalaga Lookout. Aim at the group in the middle. |
-| ☐ | `ly:wn:-5046,3386` | Howe Dairy Farm's Big Udder | The middle of the tall silos at the dairy farm beside CR 62, painted white with black cow spots and with a pink udder on top. Aim up at it. |
-| ☐ | `ly:wn:-7517,3242` | Wild Hog Point Radar Base | A big pale dome on top of a rusty steel tower, on the hill north-west of the old airstrip. Stand underneath and aim up. |
-| ☐ | `ly:wn:-6531,3235` | Gellhorn Fun Fair | The rusty Ferris wheel at the abandoned fair on the Port Gellhorn waterfront, a short walk north of the Oyster Point garage. Stand in the tall grass and aim at the hub… |
-| ☐ | `ly:wn:-3910,2966` | Tucker's Citrus Farms Water Tower | A water tower painted like a giant orange on a green base with "Tuckers" down the side, on the west side of the citrus farm. Aim up at the orange from the ground. |
-| ☐ | `ly:wn:-4182,2630` | Sky Ride | A tall purple-pink and white drop tower with a ring of seats round the top, in the abandoned park by the water at Emerald Springs. The scan is near the top, so step… |
-| ☐ | `ly:wn:-355,-77` | IAA's Friends of Freedom | A pale stone obelisk on a red brick circle with a low curved memorial wall behind it, at the north end of the Downtown waterfront park. Try the obelisk first; if it… |
-| ☐ | `ly:wn:-7981,-499` | Belpoint Lighthouse | A red metal-framed lighthouse at the southern end of Belpoint, near a campfire and some damaged buildings. You need a boat or helicopter. Stand by the fire and aim up… |
-| ☐ | `ly:wn:-256,-1917` | Courtland Park Stadium | The green tennis stadium in the middle of Catalan Key. Stand across the road on the south-east side and aim at the "Courtland Park" sign, just above the purple awning. |
-| ☐ | `ly:wn:-6547,-2400` | Bobcat Key Experimental Home | A row of round concrete domes standing in the sea just off the sandy southern end of Bobcat Key. You need a boat. Scan them from the sand. |
-| ☐ | `ly:wn:-8086,-6806` | Riquezas Keys Radome | A huge white ball on top of a lattice tower next to a small brick hut, at the southern end of the biggest island. You need a boat or helicopter. Stand by the hut and… |
 | ☐ | `ly:wn:-5338,3501` | "Help me, help you, help me" | On the table next to the entrance |
-| ☐ | `ly:wn:-2519,-4601` | QR Code | Scan the QR code to start a mission. |
 | ☐ | `ly:wn:-2357,-5520` | Dolores the Snake | After Chapter 1, under the stairs: Dolores the snake with her eggs. |
 | ☐ | `ly:wn:-2021,3911` | QR Code (The Thirsty Wolf) | A QR code in the bathroom to scan with Waink. A message arrives after a moment, which may lead to more. |
 | ☐ | `ly:wn:1493,74` | Pout Magazine | Scan the magazine at the top of the building in the balcony lounge to unlock a new makeup style of Lucia |
@@ -83,32 +39,11 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-5711,6787` | Zombie Deer Tattoo (WAiNK) | In the abandoned real estate office (with a ledger you can read): a zombie deer tattoo to scan on the ground. |
 | ☐ | `ly:wn:-6319,4084` | #NoFlushers Poster (church) | On the church bulletin board outside: a WAiNK code to scan. the No Flushers text you. |
 | ☐ | `ly:wn:-4754,5467` | Frank's Waffies | WAiNK curiosity |
-| ☐ | `ly:wn:-1194,7163` | Painted Cat | A cat painted in the colours of the United States. |
-| ☐ | `ly:wn:-6557,3198` | Ferris Wheel | The rusty wheel at the abandoned fair near Moses' workshop. It's the same scan as Gellhorn Fun Fair, so it only counts once. |
 | ☐ | `ly:wn:-1869,-5342` | Cartoon Labrador | A Labrador doodled on with a marker pen, roaming around the house. Scan it with WAiNK. |
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
-| ☐ | `ly:ws:-2653,7542` | Junkyard T-Rex | A full-size T-Rex welded from scrap, standing over a crushed yellow car in a junkyard. Off Sassafrass Road, north-east of the Boiled Peanuts Stand. Scan it from across… |
-| ☐ | `ly:ws:-4845,7062` | Chariot to Valhalla | A line of rusty motorbikes welded together as if they're pulling a cart, a bikers' memorial. At the back of the roadside clearing on Rockledge Road, north-east of… |
-| ☐ | `ly:ws:-944,6851` | Mother Rushwood | A tall dark carved woman on a plinth in a bed of red flowers, at the Tallaloko Lake Road junction by the freight yard. Scan her from the road. |
-| ☐ | `ly:ws:-4838,4352` | Thrillbilly Mascot | A giant figure made of tyres, sitting on hay bales behind a row of half-buried white tyres, by the west entrance to the Thrillbilly track. Scan it from the roadside. |
-| ☐ | `ly:ws:-5926,3590` | Monument of Leonida | A stone pillar on a stepped round base with a flag on top, in a clearing on the wooded cliff edge. Scan it from the path. |
-| ☐ | `ly:ws:1293,2749` | Neptune Rises | A huge stone Neptune heaving himself out of the ground. He's underneath the Flamingo Parkway bridge, not on top of it: stand on the brick road on Dominoe Street, at the… |
-| ☐ | `ly:ws:-106,2022` | Gimme All Your Oil | A giant pink-red pistol balanced on its barrel in a plaza painted with bright stripes, next to the highway on the south side of the Decor District. Scan it from the… |
-| ☐ | `ly:ws:1990,1562` | Princess Robot Bubblegum Statue | Three gold-bronze sculptures outside the Y Hotel, by the car park on the south side: one is an anime girl's head with huge eyes. Guides differ on which one takes the… |
-| ☐ | `ly:ws:-253,1462` | Catalan Blvd Garden | A tall blue hand with a bird perched on one fingertip, in a brick waterfront plaza lined with palms, east of Lombank in Bayside. Scan it from the plaza. |
-| ☐ | `ly:ws:1840,1446` | Vice Museum of Art Sculpture | A stack of four giant smiley faces on the lawn outside the Vice Museum of Art, just south of the canal. Scan it from the pavement. |
-| ☐ | `ly:ws:-4141,1162` | Buckskin Swamp Totem | A tall carved wooden totem pole in a small clearing among the reeds and trees, north of the Kowaachobee Cafe & Bar. Follow the dirt path up to it. |
-| ☐ | `ly:ws:803,931` | Blanco Memorial | A tall white stone column with statues of soldiers round the base, in the middle of Salton Memorial Island (north of Starfish Island). You need a boat or helicopter.… |
-| ☐ | `ly:ws:-90,688` | Flam Gummies | Giant gummy bears standing in the bay, just off the covered boardwalk behind the Future Leonida Art Museum at Panos Plaza. Scan them from the railing. |
-| ☐ | `ly:ws:-6634,394` | The Grand Turkey of Capri | A big bronze turkey in a top hat with its tail fanned out, on a low stone plinth in Capri's waterfront park, south-west of the train station. Walk up the path and scan… |
-| ☐ | `ly:ws:-374,-387` | Leonida Snow | Two long metal beams crossed in an X on top of a grassy slope, at the south end of the waterfront park where Catalan Boulevard meets Mariner's Highway. Scan them from… |
-| ☐ | `ly:ws:-749,-870` | Pixel Fountain | A frozen splash built from blue and turquoise cubes on a round base, on the island between the roads where Catalan Boulevard meets South Vice Avenue. Scan it from the… |
-| ☐ | `ly:ws:-1158,-1920` | Colossus | A huge bronze figure made of angular boulders (from some sides it just looks like a pile of copper rocks), in the middle of the Marina Vista Circle roundabout, beside… |
-| ☐ | `ly:ws:-1459,-4691` | Triangler Sculpture | A leaping marlin with a long pointed bill, standing in the water on the west shore of Corsair Key. Park at the picnic area with the blue-roofed shelter and scan it from… |
-| ☐ | `ly:ws:-2701,-4723` | Grassrivers Visitor Center Statue | A bronze manatee with a bird on its back, on a stepped base in a round planted bed outside the visitor centre on Old Fort Road, just west of Grassrivers Cafe & Deli.… |
 
-## 2. Secrets (58)
+## 2. Secrets (53)
 
 Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -116,7 +51,6 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 |-|-|-|-|-|
 | ☐ | `e37` | The pilot, the yacht and the paraglider | Grassrivers wetlands, then open sea west of Bobcat Key | Ch 1 |
 | ☐ | `e40` | The NPC who knows | Yellow house garage in northern Bellville, near Andy's vape delivery | Ch 1 |
-| ☐ | `e43` | Mill Station Radar Base drug | Mill Station Radar Base, Grassrivers, across the bridge north of Watson Bay | Ch 1 |
 | ☐ | `e61` | The flamingo spill | Featherstone Island, Lummox County: a wrecked freighter on the beach | Ch 1 |
 | ☐ | `e64` | An actual Easter egg | The very tall red-and-white radio mast in Bluegrass, south Vice-Dale County, north of Hamlet. | Ch 1 |
 | ☐ | `e68` | The man who stares back | A house deck near Donnie's caravan, south Key Lento | Ch 1 |
@@ -138,13 +72,10 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `e131` | Vespucci Island garage keyboard (one source: may not exist) | A garage on Vespucci Island | Ch 1 |
 | ☐ | `e132` | Terminator 2 gunman (one source: may not exist) | Hospital escape in Discharge Time, the last Chapter 1 mission | Ch 1 |
 | ☐ | `e133` | Cornfield voice (one source: may not exist) | A cornfield north of Belville, at night | Ch 1 |
-| ☐ | `e134` | Fossilised footprints (one source: may not exist) | A rock near the water far from the city (no exact spot given) | Ch 1 |
-| ☐ | `e135` | VICE CITY sign (one source: may not exist) | West Vice-Dale, between Three Toe Lake and Vice City airport | Ch 1 |
 | ☐ | `e136` | Electric Fang arcade cabinet | Electric Fang Tattoo, Coral Avenue, Stockyard, Vice City (same building as the Hub Gallery). Ultimate Edition only | Ch 1 |
 | ☐ | `e137` | Bluegrass weapons warehouse | Hangar with a big blue sliding door by the construction site under the railway bridge, Bluegrass (south of Vice City airport, north of Hamlet and… | Ch 1 |
 | ☐ | `e139` | Stranger Things cave | A cave below the rocks by Manifest Canyon, Kelly County | Ch 1 |
 | ☐ | `e140` | Back to the Future car (FLX PWRD Blista) | Outside the garage of the northernmost beachfront mansion on Flamingo Parkway, Waning Sands, Leonard County (just north of Vinewood Beach) | Ch 1 |
-| ☐ | `e142` | Saw trap on Hyde Island | Hyde Island, north Lummox County (sail over from the docks due south on the Moreau River). It can also start in Vice City if you help a woman load a… | Ch 1 |
 | ☐ | `e143` | CJ's house (Grove Street tribute) | Bush Court, a rounded dead end in western Hamlet, east of Boone Speedway with the prison to the north | Ch 1 |
 | ☐ | `e144` | Gold boat in the Forbes Marine shed | Inside the Forbes Marine private boat warehouse, Waning Sands, Leonard County | Ch 1 |
 | ☐ | `e145` | Rainbow watch (Crowex Octane Kaleidoscope) | The last island of Casanova Island, north-east Vice City: the fifth house along from the main road | Ch 1 |
@@ -152,7 +83,7 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `e149` | The Vault stair messages (one source: may not exist) | The Vault nightclub, Downtown Vice City | Ch 1 |
 | ☐ | `e150` | Batman figurines hatch (one source: may not exist) | An underwater hatch off the western-most island off the coast of Borrachero Sound, north of the Gulf of Leonida | Ch 1 |
 | ☐ | `e151` | Three mystery payphones (one source: may not exist) | Three payphones spread around Leonida (spots not yet listed by the guides) | Ch 1 |
-| ☐ | `e39` | La Llorona | The road just north of Bret's Killtelligence Provisions, Lummox County | Ch 2 |
+| ☐ | `e39` | La Llorona | Six night roads in the north. Best one: Sassafras Road in Tallaloko, where it goes under the railway bridge, just north of Bret's shop | Ch 2 |
 | ☐ | `e56` | Pineapple bus stop | Cicada Avenue near Bluegrass, north of Hamlet | Ch 2 |
 | ☐ | `e81` | Belpoint wreck safe and meteorite | Belpoint, the small island west of Capri in Capri Sound | Ch 2 |
 | ☐ | `e82` | Abandoned laundromat wall safe | An abandoned laundry in north-west Belville, a little south of the Biker Hideout (The Thirsty Wolf) | Ch 2 |
@@ -168,12 +99,11 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `e111` | Kalaga dam controls (one source: may not exist) | The dam north of Redshaw's Gas Station, Lummox County | Ch 2 |
 | ☐ | `e113` | Trailer-roof mini golf (one source: may not exist) | A trailer in Port Gellhorn | Ch 2 |
 | ☐ | `e114` | Photo of Ulfsstaðr (one source: may not exist) | An empty abandoned house in Kelly County, about a mile south-east of the Ulfsstaðr watchtower | Ch 2 |
-| ☐ | `e147` | Love tree (Old Goliath) | The giant banyan tree called Old Goliath, Ambrosia, Kelly County | Ch 2 |
 | ☐ | `e146` | President Russo pool flashback | The memorial plaque by the Lampedusa Hotel pool, Washington Beach, Vice Beach | Ch 3 |
 | ☐ | `e152` | Niko Bellic's car (one source: may not exist) | A garage at a house in Belville, close to Andy's new place from Chapter 3 | Ch 3 |
 | ☐ | `e138` | Niko Bellic cameo | Two cutscenes near the end of the story, in the Giorgio shipping job | Ch 5 |
 
-## 3. Encounters (38)
+## 3. Encounters (37)
 
 Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list. Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).
 
@@ -198,7 +128,6 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `r151` | Cashier with an asthma attack (one source: may not exist) | A shop in Port Gellhorn, while you rob it | Ch 2 |
 | ☐ | `r24` | No Paws Clause (fox costume) | Miramar Drive, Crosstown, Vice City, about 9 p.m. to 4 a.m. (look for a police helicopter spotlight; also seen in Bayside) | Ch 3 |
 | ☐ | `r27` | Bayside Lombank robbery | Bayside, Vice City | Ch 3 |
-| ☐ | `r30` | Scared Shit storage unit | Big House Storage, Crosstown, Vice City, after Caught Slipping | Ch 3 |
 | ☐ | `r48` | Deal under the overpass | A dark lot under an elevated road, a minute from Yasmani's shop, at night | Ch 3 |
 | ☐ | `r49` | Cop tied to a chair (one source: may not exist) | Vice City: crooked officers beating a bound colleague | Ch 3 |
 | ☐ | `r52` | Gunman in the passenger seat | Vice City, from Chapter 3: sit alone in a parked car. Most reliable in the car park behind Yasmani's shop, Little Cuba | Ch 3 |
@@ -218,7 +147,7 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `r149` | Stressed Sahara courier | Beside her broken-down Sahara truck on a freeway; no fixed spot | Ch 3 |
 | ☐ | `r68` | Mistaken for the valet (one source: may not exist) | Front entrance of the Y hotel, Vice City, about halfway through Chapter 4 | Ch 4 |
 
-## 4. Finds (21)
+## 4. Finds (16)
 
 Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a video frame. For video, search YouTube for `GTA 6` plus the name in the list.
 
@@ -229,8 +158,6 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `m13` | Tow hitch | Most cars that aren't sports or super cars can be given a tow hitch at a mod shop, for boat trailers and towing. You can't take a trailer into a Pay… | Ch 1 |
 | ☐ | `c23` | Knife flights: Vice City (40) | Fly a plane between two towers with the wings vertical, then level out. Each counts as a stunt. After the first, the map lists them under… | Ch 1 |
 | ☐ | `c24` | Tomás' photo | Home Sweet Home: after the fight in Jason's burning house, take the framed photo of Lucia's son from the small shelf just left of the front door… | Ch 1 |
-| ☐ | `g39` | Hamlet warehouse full of loot | A long red warehouse east of Hamlet, under the map's South Vice label. Everyone inside is already dead: a stash bag, a Type 9 SMG, cocaine in the… | Ch 1 |
-| ☐ | `s9` | Lucia's yacht sunglasses | Day Release: while Lucia looks for Mattia on the yacht, walk along the middle deck and talk to the couple by the railing at the stairs down. They… | Ch 1 |
 | ☐ | `s10` | Donnie's aviators | Don Gone: on the shelf by the bathroom and bedroom doorway in Donnie's trailer, Key Lento. Pick them up before you leave, then claim them at your… | Ch 1 |
 | ☐ | `p15` | Scuttlebutt Drive Garage (reward, size not stated) | Key Lento, behind the kayak business on Sunbelt. Reward for finishing all of Cal's fishing dares as Jason (the last is a cobia over 21 lb 1 oz:… | Ch 1 |
 | ☐ | `c36` | Ahol street art (112) | Ahol's Geographies of Trash: 112 pieces of junk with painted eyes, in 11 sets: containers 15, cones 13, pallets 13, buckets 11, mattresses 10,… | Ch 1 |
@@ -240,11 +167,8 @@ Try in this order: GTA BOOM (search the name), GTABase, gta6bible.com, then a vi
 | ☐ | `v36` | Emerus on a car transporter | On the bend by the Gellhorn sign near Gellhorn Raceway, on the back of a parked truck. Unhook it and drive off. It has a tracker, so keep moving if… | Ch 2 |
 | ☐ | `s19` | Extra Sara's Salon styles (Ultimate) | A second set of hair and beard styles for both Jason and Lucia joins Sara's Unisex Salon in Hamlet from Chapter 2. The salon itself shows on the map… | Ch 2 |
 | ☐ | `g24` | Photo/Shoot weapon variants | Reward from Photo/Shoot. | Ch 4 |
-| ☐ | `v20` | Company Cars picks | Choose your favourites at the dealership. | Ch 4 |
 | ☐ | `g54` | DWNPLY's K17 | Headliners: once you've dealt with DWNPLY in the break room, choose to stay in the club. Head for the stage, go left through the door to the right… | Ch 4 |
-| ☐ | `g59` | Pete's KZ-59 | The Last Mile: Passing the Torch (Pilot Pete, Jason, Chapter 4): in the back room behind the red door of Pete's hangar at Sundown Private Airfield,… | Ch 4 |
 | ☐ | `s13` | Nola outfit from Watch It | Watch It: Dre'Quan offers two free looks, Nola Relaxed Attire and Nola Refined Attire. Jason keeps the one you pick and Dre'Quan wears the other.… | Ch 4 |
-| ☐ | `g53` | Raul's 1922 | Raul's office upstairs in the heist planning garage, Stockyard (Vice City): on the table next to his sunglasses. Guides disagree on when it's there… | Ch 5 |
 
 ## 5. Outfits, worn (34)
 
@@ -287,7 +211,7 @@ These outfit cards still show a drawing. Each needs one clear front-on photo of 
 | ☐ | `of-y2k-l4` | Lucia | Lip Gloss | Baddie Zipped Hoodie (Fuchsia), top |
 | ☐ | `of-y2k-l5` | Lucia | Zebra Crossing | All of it: Halterneck Crop Top (Black); Flared Leggings (Gray & Lime Zebra Paint); Leather Platform Boots (Black Mono) |
 
-## 6. Clothes (33)
+## 6. Clothes (31)
 
 Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.
 
@@ -303,7 +227,6 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 | ☐ | `xci-found-earned-and-given-not-sold-genuine-cowboy-hat` | Genuine Cowboy Hat | $5 to $35 · Ch 2 · yard sale, Port Gellhorn |
 | ☐ | `xci-found-earned-and-given-not-sold-american-flag-aviators` | American Flag Aviators | Free · Ch 1 · sea hut off Permit Keys |
 | ☐ | `xci-found-earned-and-given-not-sold-red-tiger-print-shirt` | Red Tiger Print Shirt | Free · Ch 1 · boot of the red convertible, Waxman Island |
-| ☐ | `xci-found-earned-and-given-not-sold-tommy-vercetti-hawaiian-shirt` | Tommy Vercetti Hawaiian Shirt | Free · Ch 3 · Vice City portal reward |
 | ☐ | `xci-found-earned-and-given-not-sold-flat-earther-s-hat` | Flat Earther's Hat | Free · Ch 3 · hotel bar, Vice Beach |
 | ☐ | `xci-found-earned-and-given-not-sold-stanley-engines-cap` | Stanley Engines Cap | Free · Ch 2 · Caleb's tractor revenge |
 | ☐ | `xci-found-earned-and-given-not-sold-sahara-mirage-cap` | Sahara Mirage Cap | Free · Ch 3 · Crashed Sahara truck |
@@ -314,7 +237,6 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 | ☐ | `xci-found-earned-and-given-not-sold-unique-ski-mask` | Unique Ski Mask | Free · Ch 3 · jewellery store, Ocean Beach |
 | ☐ | `xci-found-earned-and-given-not-sold-camo-hunting-outfit` | Camo Hunting Outfit | Free · Ch 2 · Bret's target deck |
 | ☐ | `xci-found-earned-and-given-not-sold-cellerica-cap` | Cellerica Cap | Free · Ch 3 · Andy's welcome kit |
-| ☐ | `xci-found-earned-and-given-not-sold-lucia-s-free-sunglasses` | Lucia's Free Sunglasses | Free · Ch 1 · yacht, Day Release (missable) |
 | ☐ | `xci-found-earned-and-given-not-sold-mr-enigma-x-peewees-cap-and-t-shirt` | Mr Enigma x Peewees Cap and T-Shirt | Free · claim at the Belville Peewees |
 | ☐ | `xci-found-earned-and-given-not-sold-circles-of-hell-shirt` | Circles of Hell Shirt | Free · Ch 2 · Circles of Hell house |
 | ☐ | `xci-found-earned-and-given-not-sold-nola-relaxed-attire-nola-refined-attire` | Nola Relaxed Attire / Nola Refined Attire | Free · Ch 4 · Dre'Quan's Watch It |
@@ -327,7 +249,7 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 | ☐ | `xci-souvenir-shops-boat-charter-t-shirt` | Boat Charter T-Shirt | $35 |
 | ☐ | `xci-souvenir-shops-boat-charter-tank` | Boat Charter Tank | $32 |
 
-## 7. Shops (20)
+## 7. Shops (19)
 
 A photo of the shop front. Source: a shop tour video, or the shop's page on gta6bible.com or GTABase.
 
@@ -347,7 +269,6 @@ A photo of the shop front. Source: a shop tour video, or the shop's page on gta6
 | ☐ | `hs12` | Clip & Fade | Hair | Stockyard, next to Stock 305, Vice-Dale |
 | ☐ | `hs14` | Oomph! | Hair | Washington Beach, Vice Beach, at the Y Hotel by its fitness club, Vice-Dale |
 | ☐ | `xs2` | Layin' Ink | Tattoos | Hamlet, Vice-Dale |
-| ☐ | `xs4` | Hyper Ink | Tattoos | Little Cuba, Vice-Dale |
 | ☐ | `xs5` | Cross My Heart | Tattoos | Crosstown, Vice-Dale |
 | ☐ | `n16` | Black Eagle | Gun shop | Balsero, west Vice City, next to Griffin Shooting Range |
 | ☐ | `o3` | Two Wheel Fury Motorsport | Mod shop | West of Southside |
