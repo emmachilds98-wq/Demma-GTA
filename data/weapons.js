@@ -218,7 +218,7 @@ const WUNQ = [
  ["uv44","Double Cross Vatra","w13","f","Seabed west of Bobcat Key, under floating bodies.",1,"",""],
  ["uv45","Kolts & Associates Vatra","w13","g","June Warehouse gang operation, Port Gellhorn: gun case on the workbench by the fridge.",2,"go5",""],
  ["uv46","Pocketblast DSG","w47","s","Griffin Shooting Range, Vice City: about $2,840.",0,"a6",""],
- ["uv47","Eris Fresh DSG","w47","g","Guides disagree: an Ultimate Edition extra (two guides), or the Illegal Goods Store gang operation in Southside (one guide).",3,"",""],
+ ["uv47","Eris Fresh DSG","w47","g","Ultimate Edition: inside the Illegal Goods Store, the big white and green warehouse near the Lucky Longhorn in north Southside. Take the Tropical Manchez bike and break open the safe (no keypad) while you're there. It's an extra, so it doesn't count towards the 39 gang operations.",3,"",""],
  ["uv48","Dazzler DW-9","w11","s","Iron & Oak, Stockyard: about $3,680.",0,"n18",""],
  ["uv49","Furry DW-9","w11","e","No Paws Clause: help the fox costume crew escape the police.",3,"r24",""],
  ["uv50","Crabshack VF5","w8","f","Boathouse at the Pelican Valley research outpost (door code 0212).",1,"g11",""],

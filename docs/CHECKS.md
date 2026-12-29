@@ -66,3 +66,4 @@ Update it whenever a push adds a tab, a mark, a data type, a source or a check. 
 - **"About 140 m south-east of …" on map spots** comes from `nearLm` in `index.html`: exact named places in `GPL` plus the WAiNK landmarks, within 900 m. A bad name there is fixed in `GPL`, or skipped in `NLG`.
 - **Animals** (29 Dec 2026): `ANW` (name to places, best first), `ANG` (m = Mediator, s = SM-69, the rest W-22) and `ANV` (top price) in `data/finds.js`, keyed by the exact `ANIMALS` name. Shown by `anWhere` in the Animals list and in search.
 - **Challenges and trophies** (29 Dec 2026): how-to lists in `CHALH` (by challenge name) and `TRH` (by trophy id) in `data/secrets.js`, shown by `howUl` as "How to do it". Renaming a challenge in `CHAL` needs the same change in `CHALH`.
+- **Gang operations** (29 Dec 2026): `GOPH` in `data/secrets.js`, steps by `GOPS` number; the card shows them in place of `GOPS[7]` (which search still uses). Smash 'n' grab stores: `LYPT` keys `sg:x,y`.

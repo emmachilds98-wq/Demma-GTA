@@ -30,7 +30,7 @@ Measured by how much each entry says. Plain wording, quick to follow mid-game. D
 | T4 | **Cars with no place** (57) | "Seen around" or nothing | R3 above |
 | T5 | **Unique guns and cars** (`WUNQ`, `VSPOT`) | Short place line | What it does better, exact spot, missable or not |
 | T6 | **Magazines** (`MAGS`, 28) | Place line | Where to stand, what it teaches |
-| T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | A line or two | Way in, guards, loot, when it refills |
+| T7 | **Gang operations** (`GOPS`, 39) and **robberies** (`ROBS`, 45) | Done 29 Dec: `GOPH` (all 39), `sg` stores (35) in `LYPT`. Left: 22 banks, 7 payday loans | Way in, guards, loot, when it refills |
 | T8 | **Challenges** (`CHAL`) | Done 29 Dec, all 80 (`CHALH`) | Easiest place and method |
 | T9 | **Secrets** (R5) | Short steps on some | Steps, times, rewards |
 | T10 | **Activities** (`ACT`, 33), gun shops, food and health items | Fair | Prices, best pick, rewards |

@@ -260,3 +260,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Positive Mental Attitude: older guides call it missable (Chapter 1 balcony); gamingcave.net (13 Dec) and GTA Playbook say it isn't. The trophy card says both; the tag "Possibly missable" stays until a third agrees.
 - Throttled: over 100 mph for 2 miles (PowerPyx, GTA Playbook), not 2 minutes. Card text corrected.
 - Tequesta Swim: PowerPyx says go round Waxman Island's east side under the bridge; GTA Playbook says straight. Card follows PowerPyx.
+- Shop safe codes (29 Dec 2026): map notes give fixed codes for Avery Pawn 5107, Kowalski 9665, Pawn City 3562 and Blanc & Giroux 2025; GTA Playbook (several pages) says every shop rolls a new code each time. We say "changes every time" and keep the number as one player's. Gang hideout codes are fixed.
+- Exotic Animals Front key valuable: the small safe (Overgear, PowerPyx) or the vent cash (gtanswers). Card says take both.
+- M7 Compound KZ-59: always on the north workbench (gtanswers, Overgear) or only on a later visit (MetaForge). Eris Fresh DSG confirmed at the Ultimate Edition Illegal Goods Store (four guides).
