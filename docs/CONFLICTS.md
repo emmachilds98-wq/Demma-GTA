@@ -283,3 +283,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - La Llorona (e39): GTA Playbook says 9 p.m. to 5 a.m.; GTA Rocks says about 1 to 4 a.m. Card gives both.
 - Karen of Lake Bonner (e25): our row said Chapter 1, but the fourth body needs the Cut-Off Tool (Chapter 3). Moved to Ch 3 (docs/chapter-moves.json).
 - Tootsie (e46): GTA Rocks says no fixed reward; GTA Playbook says $1,000 for loading her. Card keeps $1,000 (GTA Playbook played it).
+- Sound4Sound safe: $1,457 (older guide) or $9,046 (GTA Playbook). Both shown.
+- Leonida Carrier Warehouse safe: $7,000 to $12,000 or $18,359 (GTA Playbook). Both shown.
+- Saving the Twin Flames safety vest: one guide puts it in the Dodos job, another in Billy's second mission. Card says so.
