@@ -10,7 +10,7 @@
 | Source | Good for | Reach | Independent? |
 |---|---|---|---|
 | Open GTA 6 Map (github fbritoferreira/gta6, `public/data/locations.json`, CC BY 4.0) | 10,000+ positions, random-event text, shops, standout cars. Game x = x*32-16384, y = 16384-y*32 | raw | Yes, the main map. Copied by many (below) |
-| gtadb.org (CC BY 4.0) | Landmarks, base map tiles | PC or FC (cloud blocked) | Yes |
+| gtadb.org (CC BY 4.0) | Landmarks (`map.gtadb.org/data/6/landmarks.json`: 7,604 named places with street, area, county), base map tiles | PC or FC (cloud blocked) | Yes |
 | GTA VI Field Guide (gtafieldguide.com) | Second map for exact pins; discovery pages with cited outlets | K for pages; map dots PC | Yes as a map (its spots come from GTABase) |
 | GTA 6 Wiki (gta6wiki.wiki) | Missions, mechanics, characters, collectibles | FC | Yes |
 | MapGenie | Second position only | PC | Yes |

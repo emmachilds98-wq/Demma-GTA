@@ -552,7 +552,7 @@ const mapFull = on => { document.body.classList.toggle("mapfs", on); const w = d
 addEventListener("hashchange", () => { if (document.body.classList.contains("mapfs")) mapFull(false); });
 addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("mapfs") && $("#mapFS").hidden && $("#pinSheet").hidden) mapFull(false); });
 if (st.mapf) { Object.assign(mapF, st.mapf.t || {}); /* 5 Dec 2026 migration: garages split from "Items & garages" (col); an old save's col switch carries over to both */ if (st.mapf.t && st.mapf.t.gar === undefined && "col" in st.mapf.t) mapF.gar = st.mapf.t.col; mapWho = st.mapf.who || "all"; mapReg = st.mapf.reg || "all"; mapUE = !!st.mapf.ue; mapHideDone = !!st.mapf.hd; mapNoSp = !!st.mapf.nsp; mapDue = !!st.mapf.due; mapMS = !!st.mapf.ms; mapATM = st.mapf.atm === undefined ? true : !!st.mapf.atm; mapL = {...(st.mapf.l || {})}; mapMine = !!st.mapf.mine; mapWant = !!st.mapf.want; mapOff = !!st.mapf.off; mapK = st.mapf.k || {}; if (st.mapf.pc) Object.assign(mapPC, st.mapf.pc); }
-const LYON = () => Object.fromEntries(LYS().map(k => [k, 1]));
+const LYON = () => Object.fromEntries(LYS().map(k => [k, LAYERS[k].off ? 0 : 1]));
 /* Emma, 5 Dec 19:21: "add all pins by default unless turned off": ATMs and every extra layer start on; a layer missing from the save is on */
 mapL = {...LYON(), ...mapL};
 if (!st.mf3) { mapATM = true; mapL = LYON(); st.mf3 = 1; }

@@ -15,7 +15,7 @@
 | 1 | Map left side (live), V1, shared card and header styles, V18 mark | V2 short answers (`SHORT` in `data/tldr.js`), V5 spot groups (`ONEOF` in `data/map.js`): **done** |
 | 2 | Your look dress-up, V11 | V12: compare clothes, add real gaps: **done** |
 | 3 | V2, V3, V10 | V21, V22, V23, V24: **done** (V21 steps are in `WALK` under v25, e16, e148; app thread shows them on the cards) |
-| 4 | V5, V6, V7 (moving ticks needs a recorded migration) | V13, V25 map data |
+| 4 | V5, V6, V7 (moving ticks needs a recorded migration) | V13, V25 map data: **done** (`ENTERB`/`LAYERS.eb`, `ADDR`, `COUNTYL` in `data/map.js`) |
 | 5 | V13, V16, V25 on the map | V9, V19 facts, and any data V14, V17, V20 need |
 | 6 | V9, V14, V17, V19, V20 pages | V26 |
 | Last | V15, then how V8 photos show on a pin | V8 photos and V19 faces, on the PC, once everything else is done |
