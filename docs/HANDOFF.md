@@ -70,6 +70,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 29 Dec 2026 (app lane, upgrade plan 4; Emma: "continue improvement work across all areas"): a full page for all 447 missions, side quests, secrets and encounters (facts, before you start, where, steps, choices, tips, pictures, next), opened from cards, search, map pins and the Next up box; a "how to hack" answer; smaller Back and Top circles, clear of Collect's row arrows. Checks: accuracy 0, smoke 0, regress 396 at 360/420/1280.
 *Newest first, three lines at most. Older entries: `docs/archive/HANDOFF-to-28-Dec-2026.md`.*
 - 28 Dec 2026 (data lane): car sale prices now the lower figure (Leonida360 card scans, 107 rows); 11 missions got a `pro` line ("Keep your Professional rating"), app: one row added in walkHtml. Checks passed.
 - 28 Dec 2026 (data lane, on Opus; Emma: "Do a review with our new sources of how we can keep upgrading... Keep our files up to date"): ranked queue in `docs/UPGRADE-PLAN.md`, one source list in `docs/SOURCES.md`, this file cut from 191 KB (old copy in the archive), starter prompts, CLAUDE.md and the content lane refreshed. 24 of the "If it goes wrong" lines corrected against quoted text. Checks: accuracy 0, smoke 0.
