@@ -69,3 +69,33 @@ Another broad site hunt without a patch or a named gap; "thin" encounters (they 
 
 ## Paused by Emma (ask first)
 Goal start screen, saved hunt routes, mission info line. Idea not started: the in-game-style gun and car menu (`docs/archive/HANDOFF-to-28-Dec-2026.md` §4a).
+## Large upgrade: design, menus, pictures and features (app-lane review, 29 Dec 2026)
+*Emma: "now we know we can add more to the priv site make a review of the designs and info we can get now, anymore pictures and other gaps like that and plan a large upgrade". This builds on the tables above (data work R1 to R6 and T1 to T10 stays with the data lane) and adds the design, menu, picture and feature side. Waiting for Emma's go-ahead before the big parts start. The GTABase pin-photo job and the YouTube outfit video stay on hold until she says.*
+
+### What the review found (live app at phone width, Chapter 3)
+- **Pictures are the biggest gap now that the private site can take any site's pictures.** Public counts: 229 of 505 finds, secrets and encounters have no picture; cars 181 of 618; 20 shops; 41 salon looks and 46 outfits still drawn. The private site has 6,715 pictures and room for about 4,600 more files before Cloudflare's 20,000-file limit.
+- **Pictures are shown small.** Collect rows have a small thumbnail; Secrets and encounters are text-first. Your look is the one place that is photo-led, and it is the best-looking page.
+- **Menus are text tiles.** My stuff and Guide are grids of words with a few mismatched emoji; nothing shows what is inside.
+- **The two floating circles (Back and Top) sit over row arrows** on Collect and Your look.
+- **The map's left icon rail** (11 icons, plus the top chips) is crowded on a phone.
+- **Data still good:** chapter labels, search, walkthroughs, Undo and offline all checked fine in rounds 1 to 4.
+
+### Ranked plan
+| # | Upgrade | What changes for Emma | Lane, model, size |
+|---|---|---|---|
+| U1 | **Photo-led cards everywhere** | Collect, Secrets, encounters and Hunt lists get a big photo at the top of each card when there is one (like Your look), with a Grid or List switch. Items without a photo still show, lower down (already sorted that way since 28 Dec) | App, Opus, medium |
+| U2 | **Pin tap opens a photo sheet** | Tapping a map pin slides up a sheet with a big photo first, then "what to look for", "where to stand" and Done. Swipe for the next nearest unfound spot of the same kind | App, Opus, medium |
+| U3 | **Fill the picture gaps on the private site** | In order: Chapter 3 secrets and encounters (about 63 and 29), shops (20), outfits worn (46), drawn salon looks (41), then cars (437). Sources: GTA BOOM pages, GTA Playbook, the new sites below, Rockstar media. Bulk copying is fine for the private site | Pictures (PC), Sonnet, large |
+| U4 | **Picture menus** | My stuff, Guide and Collect tabs get picture tiles (a real game photo per section on the private site, a drawn icon on the public one) and one consistent icon set instead of emoji | App, Opus, small |
+| U5 | **Area pages** | One page per area (Vice City, Keys, Port Gellhorn, Grassrivers, Ambrosia, Mount Kalaga): hero photo, what's open in your chapter, unfound finds, secrets, shops and garages there, each one tap to the map | App + Data, Opus then Sonnet, medium |
+| U6 | **Missables cross-check** | Compare our Missables with GTA 6 Missables' 3,788-item list (its own data file), chapter by chapter, and add what we lack in our own words. Also check weapon variants against GTA Bay's 130 (11 can be lost) | Data, Sonnet, medium |
+| U7 | **Map tidy** | Fold the left rail into 5 tabs plus "More", and make the pin key and Hide spoilers one tap from the map | App, Opus, small |
+| U8 | **Floating buttons fix** | Back and Top move into one small pill that never covers a row; hidden while a sheet is open | App, Opus, small |
+| U9 | **Who's who with faces** | Character and contact pages with portraits (private site), where you meet them and what they unlock, spoiler-labelled by chapter | Data + Pictures, Sonnet, small |
+| U10 | **Car and gun pages in the game's own style** (the idea not started in the archive) | A full-width photo, the stat bars and price the way the in-game menu shows them, Can I keep it? chips under it | App, Opus, medium (ask first: listed as an idea) |
+| U11 | **What's new since the last patch** | One short page listing what the last refresh added or changed, so Emma can see new finds without hunting | App, Sonnet, small |
+| U12 | **Source refresh on every content refresh** | The standing task in `docs/SOURCES.md` "Source refresh": scan known sites for new pages, look for new sites, keep a last-scanned date per site | Data, Sonnet, each refresh |
+
+**Suggested order:** U8 and U4 first (small, visible at once), then U1 and U2 (the biggest design gain), U3 running on the PC alongside, then U6 and U5, then the rest. U1, U2 and U5 are worth doing before U3 finishes: they make every new picture count.
+
+**Size check:** U1, U2, U5 and U10 are about a day each for one Opus thread; U3 is several PC sessions. Ask Emma before starting U3's car pictures (437) and U10.

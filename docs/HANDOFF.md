@@ -35,6 +35,7 @@
   - **Reader summaries can invent details**: when reading a page through a web reader, ask it to quote the section and write from the quote.
   - **An item without its own pin** is placed by the first town name in its text, so give it a `GMAN` pin.
   - **How to Everything** videos are allowed; judge each on its footage (she never ruled it out).
+- **Source refresh** (29 Dec): every content refresh also scans the known sites for new pages and looks for new sites (`docs/SOURCES.md` "Source refresh", with a last-scanned date per site). Tied to refreshes, not a schedule.
 - **Plans live on GitHub** (7 Dec): write each batch's plan here and in `docs/NEXT-SESSION-PROMPT.md` so another team can take over.
 
 ## 2. State (29 Dec 2026)
