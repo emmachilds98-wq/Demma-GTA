@@ -14,8 +14,8 @@ What newer sites have that we still lack is mostly **how-to answers and per-thin
 |---|---|---|---|
 | R1 | ~~How-to answers missing from the guide~~ | Done 29 Dec: the last slugs checked (lockers, eating out, fences, cash machines, trolley, nails, gloves, wrestling, quick fixes). Nothing left on the list | Data |
 | R2 | **Chapter 3 then 4 mission pages** | Done 29 Dec for Chapters 3 and 4 (Playbook only). Compare each with its GTA Playbook and Lootmapped page: choices and what they change, what's missable, pay, fail points, tips | Data |
-| R3 | **Where to find particular cars** | 57 road vehicles have no place or "seen around". Playbook has about 80 one-car pages | Data |
-| R4 | **One-line "what to look for" on the barest map layers** | Stunts, races, under-bridge, luxury watches, fishing hotspots, arcade machines (names only). Belongs with the pins work | Pins |
+| R3 | ~~Where to find particular cars~~ | Done: 20 of the list have no place, and 29 Dec rechecks found no source with one (blimp, taxi vans, police and rescue models). Recheck only after a patch | Data |
+| R4 | ~~One-line "what to look for" on the barest map layers~~ | Done 29 Dec: 130 stunt jumps, 40 knife flights, 202 bridges; races, watches and fishing already had text. **Next barest** (pins with under 45 characters): safes 163, free weapon pickups 134, standout vehicles 189, meteorites 109, hidden packages 126, SCOOP boxes 124 | Pins |
 | R5 | **Secrets Playbook covers in depth** | tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher: check steps and rewards | Data |
 | R6 | One-source confirmations (item 5 below; about 45 done 29 Dec, 14 more the same evening; left, searched twice with no second source: e126, e130, e150, r35, r123, r144 reward, v38, and register prices for v7, v14, v29, v51) and new patch notes (next expected about 4 Jan, rumour) | | Data |
 
