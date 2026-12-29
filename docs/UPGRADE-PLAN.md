@@ -7,6 +7,18 @@
 - Every mission but one entry has a walkthrough. "If it goes wrong" now covers 25 of 38 in Chapter 3 and 24 of 50 in Chapters 4 and 5.
 - Two site hunts on 28 Dec found almost nothing we lack. The gains now are in **accuracy, depth per mission, pictures and ease of use**, not more lists.
 
+## Review of 29 Dec 2026 (Emma: "do a review ... for further work to add now and where detail can be added")
+What newer sites have that we still lack is mostly **how-to answers and per-thing detail**, not whole lists. Checked against GTA Playbook (about 500 answer pages), Long Road to 100, Lootmapped (550 guides) and new side-activity guides. Order:
+
+| # | Add or deepen | Detail | Lane |
+|---|---|---|---|
+| R1 | **How-to answers missing from the guide** | Done 29 Dec: all 23 special animals, car rental, long trailer, speed, Zephyr Islands, police cat, Dolos. Next to check, one GTA Playbook slug each: store-weapons, stash-bags, house-robbery, flea-market, yard-sales, metal-detector, barn-finds, car-dealerships, waiting-times, aggressive-npcs, its-a-date, dates, christmas, ring-the-bell, backyard-wrestling, nails, restaurants, drugs, fences, permanent-stat-boosts, challenges | Data |
+| R2 | **Chapter 3 then 4 mission pages** | Compare each with its GTA Playbook and Lootmapped page: choices and what they change, what's missable, pay, fail points, tips | Data |
+| R3 | **Where to find particular cars** | 57 road vehicles have no place or "seen around". Playbook has about 80 one-car pages | Data |
+| R4 | **One-line "what to look for" on the barest map layers** | Stunts, races, under-bridge, luxury watches, fishing hotspots, arcade machines (names only). Belongs with the pins work | Pins |
+| R5 | **Secrets Playbook covers in depth** | tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher: check steps and rewards | Data |
+| R6 | One-source confirmations (item 5 below) and new patch notes (next expected about 4 Jan, rumour) | | Data |
+
 ## Ranked
 | # | Upgrade | Why | How | Lane, size |
 |---|---|---|---|---|
