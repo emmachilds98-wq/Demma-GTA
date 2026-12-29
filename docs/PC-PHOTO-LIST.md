@@ -2,19 +2,19 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**233 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**214 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 11 |
-| 2. Secrets | 53 |
+| 2. Secrets | 52 |
 | 3. Encounters | 37 |
 | 4. Finds | 16 |
 | 5. Outfits, worn | 34 |
-| 6. Clothes | 31 |
+| 6. Clothes | 30 |
 | 7. Shops | 19 |
-| 8. Cars and guns | 32 |
-| 9. Map sets (one photo per spot) | 3232 |
+| 8. Cars and guns | 15 |
+| 9. Map sets (one photo per spot) | 3208 |
 
 ## How to work through it
 
@@ -43,7 +43,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (53)
+## 2. Secrets (52)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -91,7 +91,6 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e86` | Gang Panther (secret animal for Bret) | South-east side of the Frampton Islands, far north-east of Lummox County | Ch 2 |
 | ☐ | `e93` | Belpoint massacre and Max Manhours | Belpoint, the narrow island west of Capri (best at night, follow the party lights) | Ch 2 |
 | ☐ | `e95` | We Came Together | Game Horde video game shop, Port Gellhorn | Ch 2 |
-| ☐ | `e101` | Jurassic Park tour car | On the grass outside a single-storey house in Millport, North Leonard County | Ch 2 |
 | ☐ | `e105` | Arugula, Shirley's dog (one source: may not exist) | Shirley's house, Key Lento | Ch 2 |
 | ☐ | `e108` | Rottweiler house (one source: may not exist) | A house near the Ambrosia Rodeo | Ch 2 |
 | ☐ | `e109` | Mannequin Town (one source: may not exist) | Crashed railway cars near Redhill train station, Lummox County | Ch 2 |
@@ -211,7 +210,7 @@ These outfit cards still show a drawing. Each needs one clear front-on photo of 
 | ☐ | `of-y2k-l4` | Lucia | Lip Gloss | Baddie Zipped Hoodie (Fuchsia), top |
 | ☐ | `of-y2k-l5` | Lucia | Zebra Crossing | All of it: Halterneck Crop Top (Black); Flared Leggings (Gray & Lime Zebra Paint); Leather Platform Boots (Black Mono) |
 
-## 6. Clothes (31)
+## 6. Clothes (30)
 
 Nearly all are rewards, so look for the mission or encounter video, not the shop. Souvenir ones are at Island Dreams, Key Lento.
 
@@ -224,7 +223,6 @@ Nearly all are rewards, so look for the mission or encounter video, not the shop
 | ☐ | `xci-found-earned-and-given-not-sold-matching-hand-tattoos` | Matching Hand Tattoos | Cost of the tattoo · Ch 3 · Jason and Lucia together |
 | ☐ | `xci-found-earned-and-given-not-sold-cherry-popper-t-shirt` | Cherry Popper T-Shirt | Free · Ch 1 · ice cream truck, Grassrivers |
 | ☐ | `xci-found-earned-and-given-not-sold-luchador-mask` | Luchador Mask | Free · Ch 1 · beat the match at B.A.M., Hamlet |
-| ☐ | `xci-found-earned-and-given-not-sold-genuine-cowboy-hat` | Genuine Cowboy Hat | $5 to $35 · Ch 2 · yard sale, Port Gellhorn |
 | ☐ | `xci-found-earned-and-given-not-sold-american-flag-aviators` | American Flag Aviators | Free · Ch 1 · sea hut off Permit Keys |
 | ☐ | `xci-found-earned-and-given-not-sold-red-tiger-print-shirt` | Red Tiger Print Shirt | Free · Ch 1 · boot of the red convertible, Waxman Island |
 | ☐ | `xci-found-earned-and-given-not-sold-flat-earther-s-hat` | Flat Earther's Hat | Free · Ch 3 · hotel bar, Vice Beach |
@@ -275,33 +273,16 @@ A photo of the shop front. Source: a shop tour video, or the shop's page on GTAB
 | ☐ | `o11` | Dirt Merchants | Mod shop | South of Port Gellhorn |
 | ☐ | `o14` | Ledford Motorcycle Workshop | Mod shop | Grayson shoreline |
 
-## 8. Cars and guns (32)
+## 8. Cars and guns (15)
 
 Source: GTABase, PowerPyx or gta6vehiclelist.com car pages, then a video frame. Police, taxi and scenery versions come last.
 
 |  | Id | Name | Kind |
 |-|-|-|-|
-| ☐ | `w76` | Girardi Vero | Shotgun |
-| ☐ | `d1` | Progen Emerus | Hypercar |
-| ☐ | `d9` | Vapid Dominator | Muscle |
-| ☐ | `d11` | Maibatsu Penumbra | Sports coupe |
-| ☐ | `d26` | '96 Pegassi Infernus | Luxury supercar, 1990s |
 | ☐ | `d47` | '59 Albany DeVanity | Muscle car, 1950s |
-| ☐ | `d52` | '77 Imponte Phoenix | Muscle car, 1970s |
-| ☐ | `d53` | '72 Declasse Picador | Muscle pickup, 1970s |
-| ☐ | `d54` | '56 Vapid Slamvan | Muscle pickup, 1950s |
-| ☐ | `d71` | Ascot Paragon | Luxury coupe, 2010s |
-| ☐ | `d73` | '82 Imponte Ruiner | Muscle coupe, 1980s |
 | ☐ | `d87` | '20 Declasse Impaler | Saloon, 2020s |
 | ☐ | `d91` | '71 Declasse Parkland | Estate, 1970s |
-| ☐ | `d128` | '73 BF Injection | Off-roader, 1970s |
-| ☐ | `d141` | '86 Declasse Rancher | Pickup, 1980s |
-| ☐ | `d148` | '81 Declasse Walton | Pickup, 1980s |
-| ☐ | `d151` | '98 Declasse Burrito | Van, 1990s |
-| ☐ | `d164` | Western Zombie Bobber | Chopper, 2000s |
 | ☐ | `d165` | Maibatsu Boomazoom | Scooter, 2000s |
-| ☐ | `d169` | '72 Western Cliffhanger | Dirt bike, 1970s |
-| ☐ | `d227` | Buckingham Volatus | Luxury helicopter, 2010s |
 | ☐ | `d285` | Amloco | Intercity train on the Amloco rail network between Vice City and the other towns; scenery, no stats published |
 | ☐ | `d302` | Interstate ’99 Stockade Police | Vehicle; no stats published |
 | ☐ | `d303` | Karin Vivanite Taxi | Van; Fourth generation Toyota Sienna (XL40); 4 seats; no stats published |
@@ -322,7 +303,7 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 |-|-|-|-|-|
 | `cd` | Collectible cards | 555 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
 | `cf` | Cocaine Flamingos | 125 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
-| `uw` | Unique weapon pickups | 30 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
+| `uw` | Unique weapon pickups | 6 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
 | `kt` | Kenton's treasures | 55 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
 | `ud` | Underwater finds and shipwrecks | 45 of 45 | The wreck or sight on the seabed | Dive-site guide video |
 | `md` | Meditation spots | 11 of 11 | The mat and the view | Meditation guide video |
