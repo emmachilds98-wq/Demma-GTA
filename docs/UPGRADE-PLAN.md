@@ -12,7 +12,7 @@ What newer sites have that we still lack is mostly **how-to answers and per-thin
 
 | # | Add or deepen | Detail | Lane |
 |---|---|---|---|
-| R1 | **How-to answers missing from the guide** | Done 29 Dec: all 23 special animals, car rental, long trailer, speed, Zephyr Islands, police cat, Dolos. Next to check, one GTA Playbook slug each: store-weapons, stash-bags, house-robbery, flea-market, yard-sales, metal-detector, barn-finds, car-dealerships, waiting-times, aggressive-npcs, its-a-date, dates, christmas, ring-the-bell, backyard-wrestling, nails, restaurants, drugs, fences, permanent-stat-boosts, challenges | Data |
+| R1 | ~~How-to answers missing from the guide~~ | Done 29 Dec: the last slugs checked (lockers, eating out, fences, cash machines, trolley, nails, gloves, wrestling, quick fixes). Nothing left on the list | Data |
 | R2 | **Chapter 3 then 4 mission pages** | Done 29 Dec for Chapters 3 and 4 (Playbook only). Compare each with its GTA Playbook and Lootmapped page: choices and what they change, what's missable, pay, fail points, tips | Data |
 | R3 | **Where to find particular cars** | 57 road vehicles have no place or "seen around". Playbook has about 80 one-car pages | Data |
 | R4 | **One-line "what to look for" on the barest map layers** | Stunts, races, under-bridge, luxury watches, fishing hotspots, arcade machines (names only). Belongs with the pins work | Pins |

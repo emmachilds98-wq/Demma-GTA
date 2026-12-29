@@ -5042,6 +5042,19 @@ const QALIAS = [[/^aliens$/, "alien"], [/^ultimate( edition)? (cars?|vehicles?|g
 /* 14 Dec 2026 search pass (Emma: "what about the search"): everyday questions get a Best answer on top: the exact guide card that answers them, with a button to its section.
    Each row: [pattern on the whole question, [[tip group, tip title], …]]. Titles must match TIPS exactly (check_accuracy doesn't know these; the regress test does). */
 const QBEST = [
+  /* 29 Dec 2026: how-to answers batch */
+  [/\bgloves?\b/, [["Clothes and tattoos", "Can I get gloves?"]]],
+  [/\bnail(s| salons?| polish)?\b|\bmanicure\b/, [["Clothes and tattoos", "Which salons do nails"]]],
+  [/\bshopping (trolley|cart)s?\b|^(trolley|cart)s?$/, [["Pushing and flipping", "Shopping trolley: carry more loot"], ["Pushing and flipping", "Where to find a trolley"]]],
+  [/\bdrive ?-?thr(u|ough)\b/, [["Eating out: menus, drive-thru, free meals", "Drive-thru"]]],
+  [/\bfree (food|meals?)\b/, [["Eating out: menus, drive-thru, free meals", "Free meals at Peewees"]]],
+  [/\brob\w* (a |the )?(restaurants?|diners?|fast food)\b/, [["Eating out: menus, drive-thru, free meals", "Robbing a restaurant"]]],
+  [/^(restaurants?|fast food|eat(ing)?( out)?|where to eat)$/, [["Eating out: menus, drive-thru, free meals", "Is a meal worth it?"], ["Eating out: menus, drive-thru, free meals", "Where each chain is"]]],
+  [/\bunowned\b|\bdiscard\b.*\b(guns?|weapons?)\b/, [["Guns at a glance", "The locker asks to discard my guns"]]],
+  [/\bweapons? lockers?\b/, [["Guns at a glance", "Green: the weapon locker"], ["Guns at a glance", "Garages with a weapon locker"]]],
+  [/\bpending\b/, [["Why can't I…? Quick fixes", "Get my money"]]],
+  [/\bsold out\b/, [["Why can't I…? Quick fixes", "Buy a gun"]]],
+  [/\b(rob|steal|tow)\w* (an? |the )?(atms?|cash machines?)\b/, [["Selling stolen goods (fences)", "Robbing a cash machine"]]],
   /* 28 Dec 2026 search pass 4: 62 everyday searches tried at Chapter 3; these had no answer or a wrong one. An optional third entry is a test on her chapter. */
   [/\b(advanced|car|gps) trackers?\b|\btracker (issue|bar|fills?)\b/, [["Cars", "Tracker cars: let your partner drive"], ["Cars", "Randy's Wish List: where seven cars turned up"]]],
   [/\brandy'?s?( kozlov'?s?)? (car|cars|wish ?list|list|car list)\b/, [["Cars", "Randy's Wish List: where seven cars turned up"], ["Cars", "Tracker cars: let your partner drive"]]],
