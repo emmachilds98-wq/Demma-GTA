@@ -35,8 +35,11 @@ const srv = http.createServer((q, r) => {
 
   const settle = (ms = 250) => p.waitForTimeout(ms);
   const closeWelcome = () => p.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } });
+  /* 29 Dec 2026: SMOKE_SHOTS=<dir> also saves a phone-width picture of every view checked (one run gives the checks and the look; no separate script) */
+  const SHOTS = process.env.SMOKE_SHOTS; let shotN = 0; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  const shot = async name => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, String(++shotN).padStart(2, "0") + "-" + name.replace(/[^a-z0-9]+/gi, "_").slice(0, 40) + ".png") }); };
   const check = async name => {
-    where = name;
+    where = name; await shot(name);
     const r = await p.evaluate(() => {
       const on = document.querySelector(".view.on") || document.body;
       return { sw: document.documentElement.scrollWidth, iw: innerWidth, text: (on.innerText || "").trim().length };
@@ -61,7 +64,7 @@ const srv = http.createServer((q, r) => {
 
   // home screen (top bar brand button)
   where = "home screen";
-  await p.click("#brandBtn"); await settle(); if (!(await p.evaluate(() => !document.querySelector("#sideNav").hidden && document.querySelectorAll("#sideNav [data-sn]").length > 20))) fails.push("[home] the logo didn't open the menu");
+  await p.click("#brandBtn"); await settle(); await shot("side menu"); if (!(await p.evaluate(() => !document.querySelector("#sideNav").hidden && document.querySelectorAll("#sideNav [data-sn]").length > 20))) fails.push("[home] the logo didn't open the menu");
   await p.evaluate(() => document.querySelector('#sideNav [data-sn="now"]').click()); await settle(); if (!(await p.evaluate(() => /^#(now|missions)$/.test(location.hash) && document.body.dataset.view === "missions" && document.querySelector("#sideNav").hidden && document.querySelector("#welcome").hidden))) fails.push("[home] the menu's next-mission link didn't go to Missions");
   await p.evaluate(() => document.querySelector("#nowHB").click()); await settle(); /* HOME-PLAN A: setup is the "Where you are" sheet, from the chapter title */
   const wOpen = await p.evaluate(() => { const w = document.querySelector("#welcome"); return w && !w.hidden && w.innerText.trim().length > 20; });

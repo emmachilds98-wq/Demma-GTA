@@ -4,6 +4,8 @@
 
 **Use less** (Emma, 8 Dec 2026: "find more for less usage"; three accounts keep hitting limits; full rules in `docs/HANDOFF.md` §3): at most two lane threads plus pictures on her PC; bigger batches with one push, one go-live and one short Log entry each; Sonnet for routine work (data entry, pins, picture capture, merges), Opus for reviews, planning, tricky fixes and UI; standard effort, no subagents; bulk sources first (whole datasets, list pages) and grep `docs/SWEEP-SEEN.md` before reading a source; checks once per batch (accuracy and smoke always, regress only when the UI, map or search changed); grep and line ranges, never whole big files; one chat reply per finished batch; push each complete piece live as soon as it's done, without asking (Emma 10 Dec: so nothing is lost at usage limits); no outbound "see more" links where our own version covers it (own words, credited). Ask Emma before using more power.
 
+**Checks by what changed** (Emma, 29 Dec 2026: "make the usage and time spent on checks less"): docs-only pushes need no app checks; data text needs `check_accuracy.js`; app code adds `smoke.js` and `regress.js` at 420 px only. Short output (`| tail -3`), rerun only what failed, look with `SMOKE_SHOTS` or `tools/look.js` instead of new scripts. Table and working rules: `docs/CHECKS.md` "Check by what changed".
+
 **Project commands** (in `.claude/skills/`):
 - **/stills-batch**: one batch of CC BY YouTube stills, from search to live. Local desktop-app sessions only; YouTube blocks cloud sessions.
 - **/go-live**: commit, push to `main`, and prove the Pages deploy ran and the site serves the new files (`tools/check_live.py`). Use once per finished batch. A push alone isn't enough: batch 13's push never started a deploy.
