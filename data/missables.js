@@ -47,7 +47,7 @@ const MISS = [
  // Chapter 3 (ends at The Cartel Heist)
  ["m3-2", 3, "Dubious Provenance: parts 2 and 3 (Halifax's follow-ups) need the statue handed over and close when the chapter ends.", "", ""],
  ["m3-23", 3, "Race Against Yago: start it the moment the hourglass shows. Missing it ends Yago's chain (no Brother To Brother, no Yago's car).", "", "t"],
- ["m3-32", 3, "Brother To Brother: only reachable if you didn't miss Race Against Yago; closes with the chapter.", "", ""],
+ ["m3-32", 3, "Brother To Brother: only reachable if you didn't miss Race Against Yago. No timer (one reviewer did it in Chapter 4), but do it now to be safe.", "", ""],
  ["m3-15", 3, "Lorena's payments have no map marker: send both before the chapter ends.", "one video", ""],
  ["m3-29", 3, "Safe Word: finish all three safecracking stages to get Gil's Kalinga .50.", "one guide", "m"],
  ["m3-10", 3, "Buddy?: one guide says killing Kyle here removes the Red Hulk easter egg for good. Sparing him keeps it.", "one guide", "m"],

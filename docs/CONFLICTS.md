@@ -272,3 +272,9 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Evergreen Cabin poem email (e10): BURG lab east of Little Hardin Island (older guides) or west of Mile Zero Air Station (GTA Playbook). Card gives both. Jewellery: over $60,000, or $19,200 to $76,800; card uses the range.
 - In the Tall Grass and Cornfield voice (e48, e133) are the same event; e133 points to e48.
 - The man who stares back (e68): he can be beaten by throwing him off the tower (GTA Playbook) or a close shotgun blast (older guide).
+
+- 1010 murals post (c8, v10): gone by about 46% (Beebom), 50 to 51% (Game Rant), 55% (others); some players still found it in Chapter 4. Card says 46 to 55%, do it early.
+- Class Act Comet (v16): unlocked (one guide) or Key Cloner, alarm and advanced tracker (IGN's car card). Card follows IGN.
+- No Paws Clause cash (r24): $12,500 and $15,000 both seen on reward screens.
+- Ferris wheel scene (e129): 3 of 4 hearts (GameSpot, gta6-life) or 4 of 4 (Power Up Gaming).
+- Brother To Brother: Eurogamer finished it in Chapter 4, so it doesn't close with Chapter 3; Race Against Yago is the timed one.
