@@ -1,5 +1,7 @@
 # Pin checks (5–6 Dec 2026)
 
+**29 Dec 2026, WAiNK:** four No Flusher tags exact as `landmark` (The Banana Hole, Bean Machine, Jollies, The Wash Haus: guides place the tag outside that shop, gtadb landmark within 40 m). Thicc Herbie: -4915,-7171 is the viewpoint lay-by to scan from, -4437,-6865 the blimp's own pad. Tags "Downtown Pawn" and "Peewees, Rockridge" are one map only; three guides put all 15 in Vice Beach.
+
 Emma: "make sure every pin remaining has location checked". Every dashed (ring) pin on the map, what was checked, and why it isn't solid yet. Solid pins have their source in `docs/pins-sources.json`; shaded areas (`GRAND`) are random encounters by design.
 
 Sources checked for each pin: gtadb.org landmarks, Open GTA 6 Map (CC BY 4.0), GTA 6 Wiki text, our own guide text. Rule (docs/ACCURACY.md §4): solid needs a landmark, two sources within ~50 m, or a still. Fan-map shop spots are solid by Emma's choice (`GFAN`).

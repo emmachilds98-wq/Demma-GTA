@@ -71,6 +71,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 29 Dec 2026 (Emma: "photos for all things like this so I know where to find and better pin info"): all 108 WAiNK scan pins say what to look for and where to stand (two or three guides each); No Flusher tags named by place; pictures on map spots (`LYPT`, ids `ly:`) shown on the pin's short card and Hunt list; picture viewer no longer sits under the map buttons. Two one-map tags marked doubtful. **Next:** photos for the rest from the PC (`docs/PICTURE-QUEUE.md` top), then the same text for the other sets (UPGRADE-PLAN 3b).
 - 29 Dec 2026 (Emma: "a layer with all the best spots where those cars spawn"): Randy's car list layer (`rw`, 32 spots, short drives), a box on his quest card with Delivered ticks (`st.rwd`), a Quest maps tab in the Map index, and "Show only this" (`lyOnly`, never saved). 23 of his cars' spots moved there from Standout vehicles.
 - 29 Dec 2026 (app lane, upgrade plan 4; Emma: "continue improvement work across all areas"): a full page for all 447 missions, side quests, secrets and encounters (facts, before you start, where, steps, choices, tips, pictures, next), opened from cards, search, map pins and the Next up box; a "how to hack" answer; smaller Back and Top circles, clear of Collect's row arrows. Checks: accuracy 0, smoke 0, regress 396 at 360/420/1280.
 *Newest first, three lines at most. Older entries: `docs/archive/HANDOFF-to-28-Dec-2026.md`.*

@@ -37,6 +37,13 @@
 
 Eggflag (secrets with dated sources; best second source), gtascoop (encounter index naming an outlet per row), Dexerto NPC wiki, GameSpot, Beebom, gta6guides.cc. All K. **These are one source, not many** (same text as Open GTA 6 Map / GTABase): gtaforever, gtabest, GTA Town map, tildrix, jeffed, gta6crew, districtvi, gta6guideshub, wikigtavi.
 
+### Collectibles, spot by spot (29 Dec 2026)
+| Source | Good for | Reach | Independent? |
+|---|---|---|---|
+| Long Road to 100 (longroadto100.com/guides/) | **One line per spot: where it is and exactly what to look for**, for every 100% set (cards, flamingos, WAiNK, underwater, stunts, hoops, treasure, meditation, robberies, reading, styles) plus doubloons, meteorites, unique weapons and cars. Read in full so far: WAiNK only | K, one page per set (`max_chars` 60000) | Text yes; positions come from GTAVIMap, so never a second map |
+| GTA BOOM collectible routes (gtaboom.com) | What to scan and where to stand, plus a map and a screenshot per stop | K for text; pictures PC only, private site only | Yes |
+| Open Leonida (openleonida.com/map/) | Short look of each spot, tag places by shop name | K | Yes |
+
 ## Vehicles, guns, shops, looks
 - Vehicles: Rock Paper Shotgun class guides, GTA Master, HTH Gaming, MetaForge (stats, speeds, gun ballistics), Dexerto wiki (plain sale prices), GTABase (sale prices run 10% higher, the GTA+ figure), leonidapayouts.com and gtamapped.com (tables that mix the two), tracker.gg.
 - Guns: MetaForge, GamerGuides and Wikily (attachment names and prices).

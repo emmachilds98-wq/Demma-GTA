@@ -44,7 +44,7 @@ const hook = `window.__acc = () => ({
       if (w.startAt && !ok(w.startAt)) bad.push(k + " startAt " + JSON.stringify(w.startAt));
       (w.parts || []).forEach(p => (p[3] || []).forEach(x => { if (x && typeof x === "object" && !Array.isArray(x)) { if (!x.t) bad.push(k + " guide step without text"); if (x.at && !ok(x.at)) bad.push(k + " step " + JSON.stringify(x.at)); if (x.pic && typeof OPI !== "undefined" && OPI[x.pic] === undefined && !require("fs").existsSync("img/o/" + x.pic + ".jpg")) bad.push(k + " step picture " + x.pic); } else if (Array.isArray(x)) { const l = Array.isArray(x[1]) ? x[1] : x.length > 2 ? x.slice(1) : x[1]; if (typeof l === "string" && /^q:[0-9]+$/.test(l)) { if (!(typeof QPINS !== "undefined" && QPINS[k] && QPINS[k].pts[+l.slice(2)])) bad.push(k + " step " + l); } else if (!ok(l)) bad.push(k + " step " + JSON.stringify(l)); } })); }));
     return bad; })(),
-  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
+  mapPins: mapItems().map(m => [m.id, m.n, m.ch]), gman: Object.keys(GMAN), gexact: Object.keys(GMAN).filter(k => GMAN[k].length === 2), grand: [...GRAND], pics: Object.keys(OFF), lypt: Object.keys(LYPT), lyptPics: Object.values(LYPT).flatMap(o => o.p || []).map(x => x[0]).filter(k => k.startsWith("pp-") ? PPI[k.slice(3)] === undefined : OPI[k] === undefined), layers: typeof LAYERS === "undefined" ? {} : LAYERS, lateUnlabelled: mapItems().filter(i => i.ch > st.ch && !/data-ch=/.test(pinHtml(i))).map(i => [i.id, i.ch]),
 });`;
 const end = html.lastIndexOf("\n}\n", html.lastIndexOf("</script>"));
 html = html.slice(0, end) + "\n" + hook + html.slice(end);
@@ -116,7 +116,11 @@ const srv = http.createServer((q, r) => {
       else if (q[2] === 0 && q[5] === "fanmap") out.push(`LAYERS ${k} point ${n + 1}: one fan map alone can't be exact (ACCURACY §4)`); });
   });
   d.grand.filter(k => !ids.has(k)).forEach(k => out.push(`GRAND area ${k}: no item with that id`));
-  d.pics.filter(k => !/^(gal|wk):/.test(k) && !ids.has(k)).forEach(k => out.push(`pictures attached to ${k}: no item with that id (check it's a gallery or a row id)`));
+  /* pictures on a map spot: "ly:<layer>:<x>,<y>" (LYPT in data/map.js, or pics.json) must match a spot, and so must every LYPT key */
+  const lyAt = k => { const m = /^(?:ly:)?(\w+):(-?\d+),(-?\d+)$/.exec(k); return !!m && !!d.layers[m[1]] && d.layers[m[1]].pts.some(q => q[0] === +m[2] && q[1] === +m[3]); };
+  d.lypt.filter(k => !lyAt(k)).forEach(k => out.push(`LYPT ${k}: no map spot at that position`));
+  d.lyptPics.forEach(k => out.push(`LYPT picture ${k}: no such picture`));
+  d.pics.filter(k => !/^(gal|wk):/.test(k) && !(k.startsWith("ly:") && lyAt(k)) && !ids.has(k)).forEach(k => out.push(`pictures attached to ${k}: no item with that id (check it's a gallery or a row id)`));
   try {
     const sj = JSON.parse(fs.readFileSync(path.join(root, "tools/video-stills/stills.json"), "utf8"));
     const st = Array.isArray(sj) ? sj : sj.stills || [];

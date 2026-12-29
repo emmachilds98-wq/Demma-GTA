@@ -594,3 +594,6 @@ Result: the app already holds almost everything these add. Don't repeat the hunt
 - **GTA Playbook** (gtaplaybook.com): all 495 answers pages read through wp-json (29 Dec). Used for 37 encounter rewrites and 9 new encounters. Not used yet: its secret pages (tootsie, la-llorona, killer-karen, talking-parrot, bigfoot, haunted-lighthouse, psychic, hyde-island, ufo, no-flusher).
 - **GTA Rocks** (gtarocks.com/en/random-events): all 65 pages read. Agrees with GTA Playbook on most; added Sahara courier (r149), older self (r150), asthma cashier (r151). Not added: the scammer behind the glass (no place known).
 - Seen, not read yet: Vice City Reload (10 easter eggs, safe codes, missions), metaforge random encounters (lists 20 Dumpster Lawyer spots), gta6.house character library.
+
+## WAiNK scans (29 Dec 2026)
+- Read in full: Long Road to 100 (108), GTA BOOM county pages (108), Open Leonida (108). They differ on what takes the scan at five places (Princess Robot Bubblegum, Friends of Freedom, Grayson Assembly, St. Lucia Lighthouse, Spanish Ruins): the pins give both.

@@ -51,6 +51,8 @@ Brief approved by Emma on 15 Dec 2026 ("Write plans for how teams can check thes
 - Randy's cars (29 Dec 2026): `RWL` (15 cars) and `LAYERS.rw` in `data/map.js`. A spot belongs to a car when its name contains the car's word, so keep those words in names. Delivered ticks are `st.rwd[key]`, apart from `done`. A layer with `drop:[x,y,name]` shows each spot's distance to it. Keep far-off spots out.
 - Travel (28 Dec 2026): the Getting around tips (`TIPS` group in `data/info.js`, How it works page) and the `tp` map layer go together. A tip row with `{ly:"<layer>"}` gets a "Show on the map" button. A layer can carry `lines` (`[label, [[x,y],...], colour, dashed, sub-chip key]`), drawn as route lines with a tooltip; only draw a line a source gives (the ferry crossing), never a guessed track. `LYSUB.tp` groups spots by name and text (`txt:1`), since bus stops are named by street.
 
+- Map spot details and pictures (29 Dec 2026): `LYPT` in `data/map.js`, keyed `<layer>:<x>,<y>`, gives any layer spot its text, a better name and pictures; the pin's short card then shows the whole text and up to two pictures. Private pictures use the item id `ly:<layer>:<x>,<y>` in pics.json. Moving a spot means moving its key (`check_accuracy.js` fails on a key with no spot or a missing picture). Each text says what it looks like, then where to stand.
+
 ## Keeping this file current
 Update it whenever a push adds a tab, a mark, a data type, a source or a check. If a rule here and CLAUDE.md disagree, fix one of them in the same push.
 
