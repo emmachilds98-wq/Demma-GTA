@@ -50,6 +50,7 @@ const wDraw = () => {
 const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
+{ const cb = $("#clueTog"); if (cb) { const t = () => { cb.textContent = st.clue === 1 ? "On: turn off" : "Off: turn on"; cb.setAttribute("aria-pressed", st.clue === 1); }; t(); cb.onclick = () => { st.clue = st.clue === 1 ? 0 : 1; save(); sync(); t(); }; } }
 { const sp = $("#spoTog"); if (sp) { sp.textContent = st.spo === 1 ? "On: turn off" : "Off: turn on"; sp.onclick = () => setSpo(st.spo !== 1); } }
 { const u = $("#ueTog"); if (u) { u.textContent = st.noUE ? "Off: turn on" : "On: turn off"; u.onclick = () => setUE(!!st.noUE); } }
 /* one-time tip in iPhone/iPad Safari: add to Home Screen (never shown when already opened from the Home Screen) */

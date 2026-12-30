@@ -39,10 +39,10 @@
 | V10 | **Done 30 Dec.** Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
 | V11 | Outfit card: total price, number of shops, trip that skips Got pieces (reuse `lktrip`) | GamerFits, GTA BOOM wardrobe | A, S |
 | V12 | **Done 29 Dec.** Other sites' 4,232 to 7,700 count every colour; compared by name there are 2,607 (hair and tattoos included). 118 real gaps added; hats and glasses off people are one tip | Vice and Seek | D, M |
-| V13 | Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
+| V13 | **Done 30 Dec.** Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
 | V14 | Own idea: "On your way", up to three unfound things near a mission's start or end | | A, S |
 | V15 | **LAST, with V8.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
-| V16 | "Clue first" switch: area and one hint, "I'm stuck" shows the pin | Leonida Leads | A, S |
+| V16 | **Done 30 Dec.** "Clue first" switch: area and one hint, "I'm stuck" shows the pin | Leonida Leads | A, S |
 | V17 | What's new page (U11) | Field Guide, vice-city.app | A, S |
 | V18 | One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |
 | V19 | People pages (facts first; faces wait with V8) and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
@@ -51,7 +51,7 @@
 | V22 | Last ~25 shop and petrol safes (GTA Playbook safe-locations) | | D, S |
 | V23 | Criminal Profile: kind choices that raise it, what a bad one costs | | D, S |
 | V24 | Photo mode spots (24) and settings | HeistAtlas | D, S |
-| V25 | Street line on pins, county borders | gtadb | D + A, M |
+| V25 | **Done 30 Dec.** Street line on pins, county borders | gtadb | D + A, M |
 | V26 | Where ordinary cars park (420 to 621 spawns) | MapGenie | D, B |
 
 **Older plans, never built** (all read 29 Dec): V13, V18, V23, V25, V26 above, plus second sources for one-report entries (item 5), tattoos worn per style, a picture per walkthrough step, Collect folded by type. **Paused or turned down by her:** goal or time-based start screen, saved routes, mission info line, scene-only encounters, automatic weekly leads job, updating the old artifact copy.
