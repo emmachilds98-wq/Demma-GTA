@@ -81,6 +81,7 @@ def rep(p):
 a = rep(np.r_[z0, c1]); s = least_squares(res, np.r_[z0, c1], bounds=(np.r_[z0 - .4, lo], np.r_[z0 + .4, up]), loss='soft_l1', x_scale='jac', max_nfev=60); b = rep(s.x); print('error', a, '->', b)
 f = full(s.x[:3 * nq]); print({n: f[cp.index(v)].round(3).tolist() for n, v in {**one, **two}.items()})
 d = np.zeros_like(V0); h = V0[:, 1] > 6.25; d[h] = ker(V0[h], A) @ Ki @ f; d *= np.clip((V0[:, 1] - 6.25) / .35, 0, 1)[:, None]
+w = np.exp(-((V0[:, 1] - 7.05) / .38) ** 4) * np.clip((V0[:, 2] - .15) / .5, 0, 1) * np.clip((np.abs(V0[:, 0]) - .22) / .25, 0, 1) * (np.abs(V0[:, 0]) < .9); d[:, 0] += .022 * w * np.sign(V0[:, 0])      # by eye, beside the pictures: a little fuller through the cheeks and jaw
 for n in 'lr': d[eye[n]] = d[eye[n]].mean(0) - [0, -.014, .02]      # eyeballs move as a whole, a touch deeper than the lids
 kk = np.abs(d).max(1) > 5e-4; np.savez_compressed('wt/figure3d/build/lucia_face.npz', i=np.where(kk)[0].astype('i4'), d=d[kk].astype('f4'))
 np.savez('fitcam.npz', V=V0 + d, V0=V0, **{k: s.x[3 * nq + 7 * i:3 * nq + 7 * i + 7] for i, k in enumerate(ks)})
