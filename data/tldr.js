@@ -543,6 +543,7 @@ const TLDR = {
 "r188": "Don't get out for the estate agent: he steals your car.",
 "r189": "After a range challenge, a dealer may ask you to demonstrate a gun.",
 "r190": "Threaten the man stealing your car and he may give you a robbery tip.",
+"r191": "Give a man a cigarette by the water in Key Lento and he does a trick with it.",
 "a1": "Lift weights during a Workout Window to raise Strength (health). Jason's safehouse has a free set.",
 "a2": "Run, swim, cycle or kayak to raise Cardio (stamina). Eat and sleep too.",
 "a3": "Basketball, fishing, golf, pool, meditation and ranges all build Focus.",
