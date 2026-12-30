@@ -323,3 +323,6 @@ body.vi{--grad:linear-gradient(180deg,#e81494,#c70d7e)}body.vi .ab.pri,body.vi .
 body.vf #colList.bigph .it.co:has(.cart.pic) .tg{position:relative}body.vf #colList.bigph .it.co:has(.cart.pic) .tg>.cgx,body.vf #colList.bigph .it.co:has(.cart.pic) .tg>:last-child:not(.tx){margin-right:16px;align-self:center}
 .toast.toast{border-radius:14px}
 body.vf .dbtop small{display:block}
+/* look sheet and small pictures */
+body.vi .lkinfo h3,body.vi .lks h3{font:700 28px/1.05 "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:.005em}body.vi .gth{border-color:var(--vline)!important;border-radius:10px}body.vi .lkx:focus-visible{outline:3px solid #fff}
+@media(max-width:560px){body.vi .lkbig{max-width:none;width:100%}body.vi .lkbig>img,body.vi .lkbig>button img{width:100%;border-radius:14px}}

@@ -60,7 +60,7 @@ Emma: "We need to make sure all old pages fit in our new design structure and wh
 | 5. Guns | `#collect/g` (special guns), `/myguns`, `/wb` (gun builder) | Guns | Done 30 Dec: Special guns, Mine, Gun builder, Tables, all from the Guns tabs |
 | 6. Around the world | `#gear`, `#play`, `#cheats`, `#collect/s`, `#photos` | World | Done 30 Dec |
 | 7. Warnings | `#missables`, `#avoid`, `#side/boost`, `#side/rew` | Missions | Done 30 Dec: Missables and Don'ts sit with the guides; side missions with Missions |
-| 8. Pop-ups | look sheet (`#lkSheet`), map pin sheet (`#pinSheet`), search results, side menu, welcome, brief, picture viewer, near-me and route sheets | Same design as the pages | Search, welcome, where-you-are and buttons done 30 Dec; still to polish: look sheet, picture viewer, near-me and route sheets |
+| 8. Pop-ups | look sheet (`#lkSheet`), map pin sheet (`#pinSheet`), search results, side menu, welcome, brief, picture viewer, near-me and route sheets | Same design as the pages | Search, welcome, where-you-are and buttons done 30 Dec; look sheet, picture viewer, pin and near-me sheets match too |
 
 **How the old pages are framed** (30 Dec): `js/vi-pages.js` (`VP`). `P` is the one list of older pages (icon, title, line, group, tab name); a new old-style page needs a row there. The pages keep their code, ids and ticks; the look is `body.vf` in `css/vi.css`. Plain links to a page with a new version open the new one (`NEW`). The old look loads none of this.
 
