@@ -1890,3 +1890,8 @@ img.imgx{visibility:hidden}
 @media(max-width:700px){body:not([data-view=map]) #fabPill{left:auto;right:12px;transform:none}body:not([data-view=map]) #fabPill.fpz:not([style*="none"]){transform:translateY(140%)}}
 /* one main button per open card, in the redesign's pink (Emma's concept, 30 Dec 2026) */
 @media(max-width:700px){.it.ms.open>.hd>.ipq.w{background:linear-gradient(90deg,#ff2d95,#d61f9c);color:#fff;border:0;box-shadow:0 4px 16px #ff2d9533}}
+
+/* Tattoo kinds (30 Dec 2026): the tag on each card and the heading above each group */
+.ttk{align-self:flex-start;display:inline-block;color:#fff;font:700 11px Archivo,sans-serif;border-radius:999px;padding:2px 8px;margin:2px 0}
+.lkgrid .tth{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;margin:10px 0 0}.tth b{font:800 18px Archivo,sans-serif}.tth span{font-size:14px;opacity:.8}
+[data-ttc] i{font-style:normal;opacity:.7}

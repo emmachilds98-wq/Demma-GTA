@@ -291,3 +291,4 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Scam call centre (e192): Waning Sands (three fan maps) or by Lake Leonida in Ambrosia (Sportskeeda). Card uses the maps.
 - Teal snorkel pickup (e188): locked or open, guides disagree. Card says bring the Key Cloner.
 - '92 Mammoth Patriot (e198): Southpoint Airfield in every guide; PC Gamer also lists one at Mile Zero Air Station.
+- **Evolution Sculpture and Mandala Portrait tattoos** (30 Dec 2026): Strength 4/4 for Evolution (Game8), or both listed after a Chapter 4 gym mission (GTA 6 Fits). Open; the cards say so.

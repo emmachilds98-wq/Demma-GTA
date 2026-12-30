@@ -63,7 +63,7 @@ Object.assign(GMAN, {
  e27:[-3360,4243], e26:[-3194,4074,80], mt8:[-3194,4074], v42:[-3184,3750,60], v35:[-2573,4237,80], v39:[-3587,3990,80],
  v40:[-6950,3696,80], v41:[-4130,8142], mt4:[-5984,3392,80], mt5:[-5088,3889,80], mt6:[-4505,3836], e46:[-5046,3386,400],
  e41:[-6026,3787,200], e95:[-6365,3885,60], e12:[-5835,5264], e31:[-5872,5552,100],
- mt9:[-2820,-3350,60], e22:[-2815,-3345,150], e43:[-4950,-2548], ml5:[-2680,-3500,300],
+ mt9:[-2820,-3350,60], e22:[-2815,-3345,150], e43:[-4950,-2548], ml4:[-2628,-3469,60], ml5:[-2804,-3322,60],
  e88:[-2253,-5574,100], e102:[-3392,-6854], r55:[-2339,-5811,120], e100:[-8086,-6806,150],
  e34:[-4074,7392,150], e35:[-3110,6250,40], e65:[-5613,6624], e91:[-5443,6589,150], e92:[-272,3738,120],
  mt12:[-5433,6512,150], mt13:[-5708,6791,80], mt15:[-3980,8451,80]
@@ -1529,13 +1529,13 @@ Object.assign(LYPT, {
  "cp:1327,-12": {d:"Scuba gear on the dock. Put it on for wrecks and dive sites; a metal detector comes with it."},
  "cp:1397,-85": {d:"Scuba gear on the dock. Put it on for wrecks and dive sites; a metal detector comes with it."},
  "cp:1378,-147": {d:"Scuba gear on the dock. Put it on for wrecks and dive sites; a metal detector comes with it."},
- "cp:-1005,1494": {d:"One of four posters in La Perle. Scan them all with your phone to unlock a hidden radio station."},
- "cp:-1050,1392": {d:"One of four posters in La Perle. Scan them all with your phone to unlock a hidden radio station."},
- "cp:-934,1309": {d:"One of four posters in La Perle. Scan them all with your phone to unlock a hidden radio station."},
- "cp:-678,1200": {d:"One of four posters in La Perle. Scan them all with your phone to unlock a hidden radio station."},
- "cp:-790,483": {d:"Scan the red gas-mask poster inside The Vault nightclub with your phone to unlock The Vault Radio."},
- "cp:-749,483": {d:"Scan the red gas-mask poster inside The Vault nightclub with your phone to unlock The Vault Radio."},
- "cp:-784,474": {d:"Scan the red gas-mask poster inside The Vault nightclub with your phone to unlock The Vault Radio."}
+ "cp:-1005,1494": {d:"In Drip Drops, on the counter by the clerk. One of four posters: scan them all with WAiNK to unlock The Sniper of La Perle, a mixtape under On Demand."},
+ "cp:-1050,1392": {d:"In TWA Ponya Tattoo, on the small table to the right of the door. One of four posters: scan them all with WAiNK to unlock The Sniper of La Perle, a mixtape under On Demand."},
+ "cp:-934,1309": {d:"In Aunt Zola's Soul Food, on the noticeboard to the left of the door. One of four posters: scan them all with WAiNK to unlock The Sniper of La Perle, a mixtape under On Demand."},
+ "cp:-678,1200": {d:"Upstairs in the recording room at Jack of Hearts, on a flight case with a desk fan (Chapter 3). One of four posters: scan them all with WAiNK to unlock The Sniper of La Perle, a mixtape under On Demand."},
+ "cp:-790,483": {d:"By the ticket desk in The Vault nightclub: scan the red gas-mask poster with WAiNK to unlock The Vault Radio."},
+ "cp:-749,483": {d:"By the ticket desk in The Vault nightclub: scan the red gas-mask poster with WAiNK to unlock The Vault Radio."},
+ "cp:-784,474": {d:"By the ticket desk in The Vault nightclub: scan the red gas-mask poster with WAiNK to unlock The Vault Radio."}
 });
 Object.assign(LYPT, {
  "bk:1510,1814": {
