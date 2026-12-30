@@ -11,7 +11,7 @@ const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map",
 /* 29 Dec 2026: the app's styles and script left index.html for app.css and js/*.js (UPGRADE-PLAN E1); they travel with the page like the data files. Keep APP in index.html's load order. */
 const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "looks"].map(n => "js/" + n + ".js").concat("app.css");
 /* the redesign preview (?vi=1, docs/DIRECTION.md): saved with each version, so it always matches the app and opens offline */
-const VIP = ["css/vi.css", "js/vi-videos.js", "js/vi.js"];
+const VIP = ["css/vi.css", "js/vi-videos.js", "js/vi.js", "js/vi-next.js"];
 const CORE = ["./", "index.html", "build.js", ...DATA, ...APP, ...VIP, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
@@ -41,6 +41,7 @@ const refresh = () => busy || (busy = (async () => { const v = await liveV(); if
 self.addEventListener("install", e => { e.waitUntil(self.skipWaiting()); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP && !k.startsWith(APPK)).map(k => caches.delete(k))))
   .then(async () => { const c = await caches.open(CACHE); for (const r of await c.keys()) if (SHELL.has(new URL(r.url).pathname.slice(new URL("./", location).pathname.length))) await c.delete(r); /* single files the old worker kept */ })
+  .then(async () => { const c = await caches.open(CACHE); if (/^leonida-app-/.test(await (await c.match(NOW) || new Response("")).text())) await c.delete(NOW); /* a new worker starts from the live site once, so an older version saved on the phone can't be what opens (30 Dec 2026, Emma: "My version goes to the old one now") */ })
   .then(() => self.clients.claim())); });
 self.addEventListener("message", e => { if (e.data !== "refresh") return; const c = e.source; e.waitUntil(refresh().then(v => { if (c) c.postMessage({ready: v}); })); });
 self.addEventListener("fetch", e => {
