@@ -794,8 +794,13 @@ const RADIO = [
  ["rd20","Worldwide FM","m","Jazz, house and world music","Gilles Peterson"],
  ["rd21","The Wipe","t","Talk: Ask Dr. Nita, El Otro Lado, She Got Assets","Anitta (Dr. Nita), John Leguizamo (Enrique \"El Enigma\" Romero), Janelle James (Tish)"],
  ["rd22","WKTT","t","Talk: The Richard Bastion Show, Hit the Bricks","Jason Sudeikis (Richard Bastion), Stavros Halkias (Dominic \"The Brick\" Brizzolato)"],
- ["rd23","The Vault Radio","h","Dance and electronic","DJ Pretzel","Scan the red gas-mask poster inside The Vault nightclub, Downtown Vice City."],
- ["rd24","Second hidden station","h","Reported as Kodak Black's The Sniper of La Perle (sources differ)","Kodak Black (reported)","Scan the four posters in La Perle and at Jack of Hearts."]
+ ["rd23", "The Vault Radio", "h", "House and techno; a full station on the radio dial", "DJ Pretzel", "Scan the red gas-mask poster by the ticket desk in The Vault nightclub, NW 7th Street, Downtown.", ["DJ Koze: XTC", "Bob Moses: Nothing But You (DJ Tennis Remix)", "Róisín Murphy: Simulation (Mano Le Tough Remix)", "Argoman: Chimicalissimo", "Jimi Jules & Black Coffee: Trippy Yeah", "Adana Twins ft. Glowal: My Computer", "Skream & FLETCH: Lost Without You", "Âme: Rej", "Jaden Thompson & Rampa ft. Nafe Smallz: Personal", "PAWSA ft. Nate Dogg: PICK UP THE PHONE", "Pryda: Armed", "Barry Can't Swim: Return to Bhibo", "Junior Jack, Tube & Berger: E Samba 2018", "Cajmere ft. Dajae: Brighter Days (Marco Lys Remix)", "Dom Dolla & Solomun: Damn", "Michael Bibi & KinAhau ft. Audio Bullys: Different Side", "KETTAMA & Chris Stussy: Don't Play Around", "Notre Dame: Yumi", "Daphni: Ye Ye", "Four Tet: Baby (Tony Romera Remix)", "SG Lewis & DJ Seinfeld: Simple Times", "Renato Cohen: Bismuth", "Lana Del Rey: West Coast (Solomun Remix)", "Real Dimez: FTH (Pawsa Remix)"]],
+ ["rd24", "The Sniper of La Perle", "h", "Haitian and Miami rap mixtape, about 40 minutes; it plays under On Demand, not on the dial", "Kodak Black, with Michaël Brun", "Scan all four posters: three in La Perle and one at Jack of Hearts. The last one needs Chapter 3.", ["5Lan ft. TonyMix: Kanpe devan'm", "Alan Cavé: Chokola", "Barikad Crew: Ou Paka Gangster", "Billy Blue: Fresh From Head To Toe", "Black Dada: Imma Zoe", "Carimi: Are You Ready", "DJ Platinum D: Ou Pa Ka Fè Sa", "Djakout: La Familia", "Emeline Michel: Flanm", "John Wicks ft. Kodak Black: Haiti", "King Posse: Koul Non", "Kodak Black: 300 Blackout", "Kodak Black: Haitian Scarface", "Michaël Brun, J Balvin, SAINt JHN, Charly Black & J Perry: Jessica", "Naïka: 6:45", "R Dydy: Magic Gouyad #6", "Roody Roodboy: Tranble", "Top Adlerman: Ville", "T-Vice: Tu Me Touches", "Wyclef Jean ft. Ms. Lauryn Hill, Celia Cruz & Jeni Fujita: Guantanamera", "Zenglen: Child Support", "Kodak Black & Michaël Brun: Tèt Kale Bobis"]],
+ ["rd25", "Drunk Kings", "p", "Podcast: rap interviews over drinks", "N.O.R.E. and DJ EFN"],
+ ["rd26", "Final Act", "p", "Podcast", "Not known"],
+ ["rd27", "F*** Marry Murder", "p", "Podcast", "Not known"],
+ ["rd28", "The Safe Trap", "p", "Podcast", "Freddie Gibbs and The Alchemist"],
+ ["rd29", "Vice City True Stories", "p", "Podcast: true crime from the city", "Billy Corben"]
 ];
 /* codes: [name, code, where, chapter, flags] */
 const CODES = [
@@ -1051,6 +1056,8 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2026-12-30","Tattoos now sorted into Signature, Standard, Award and Special, with how to earn each award design.",""],
+  ["2026-12-30","The hidden Kodak Black mixtape: every poster, where to play it and the full track list.","e16"],
   ["2026-12-29","12 more secrets: hidden cars and bikes, a cruise ship you can board, a scam call centre and more.","e187"],
  ["2026-12-29","Savings and bank limits: when each one goes up.","tip:Savings limit and bank limit: when they go up"],
  ["2026-12-29","Map: see which cars turn up in each area.","ly:oc"],

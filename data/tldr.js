@@ -183,7 +183,7 @@ const TLDR = {
 "e13": "Freddie's fenced compound, north shore of Lake Leonida. $6,250–$10,000 and his gold Dubsta.",
 "e14": "Get arrested quietly at Beacon Circle, Capri. A unique shotgun; missable.",
 "e15": "Follow the No Flusher toilet tags round Vice Beach. A trackerless Thrax supercar.",
-"e16": "Downtown and La Perle, Vice City. Two extra radio stations for 100%.",
+"e16": "Downtown and La Perle, Vice City. Scan posters for an extra radio station and a mixtape; both count for 100%.",
 "e18": "Research outpost in the Pelican Valley swamp. A crab scene, a safe and the Crabshack VF5.",
 "e19": "Swim far out in open water. Cool Dog brings about $1,200 and sunglasses.",
 "e20": "Five yellow buoys mark seabed labs. Meteorites, cash and a bracelet.",

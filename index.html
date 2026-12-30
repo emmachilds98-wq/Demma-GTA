@@ -412,6 +412,7 @@
       <li><a href="https://howtovideogame.com/gta-6-get-grillz">HowToVideoGame, theclick.gg, gta6.house, gta6-japan, GameRant: grill sets, looks and which parlours sell them</a>; <a href="https://game8.co/games/GTA-6/archives/638678">Game8</a>, <a href="https://gtafits.com/items/jewelry">GTA 6 Fits</a> and <a href="https://gtatown.com/style">GTA Town</a>: jewellery and watches; <a href="https://consolyte.gg/articles/gta-6-car-customization-every-mod-option">consolyte.gg</a>, gtaboss.gg, gtaviceguides.com, rankedboost.com: the mod shop menu (facts only, in our own words)</li>
       <li><a href="https://howtovideogame.com/gta-6-piercings">HowToVideoGame, GTA Playbook, GameRant, Viced, getvicekeys, iplaygta6, Game8, Dexerto: grills, piercings and jewellery (facts only)</a></li>
       <li><a href="https://viced.gg/vehicles/fastest-boats">Viced: order of the fastest boats</a>; <a href="https://www.gamespot.com/articles/fastest-land-air-and-sea-vehicles-in-gta-6-and-how-to-get-them/">GameSpot</a> and <a href="https://www.redbull.com/qa-en/gta-6-fastest-cars-and-vehicles">Red Bull</a>: fastest boat and aircraft (facts only)</li>
+      <li><a href="https://gtatown.com/">GTA Town</a>, <a href="https://allthings.how/">allthings.how</a>, <a href="https://vulkk.com/">Vulkk</a> and <a href="https://www.billboard.com/">Billboard</a>: tattoo lists and hidden playlists; facts only, in our own words.</li>
       <li><a href="https://gtafits.com/">GTA 6 Fits: second source for jewellery, watches, glasses, hats and piercings (prices, shops and who can wear them; facts only)</a></li>
       <li><a href="https://www.powerpyx.com/?p=367985">PowerPyx: full walkthrough, all missions</a></li>
       <li><a href="https://www.powerpyx.com/?p=374431">PowerPyx: Strangers &amp; Freaks</a></li>
@@ -510,6 +511,10 @@
 <script src="js/menu.js"></script>
 <script src="js/events.js"></script>
 <script src="js/home.js"></script>
+<script>/* the new design (docs/DIRECTION.md): the normal look on the private site since 30 Dec 2026 (Emma: "make that the main design now"); ?vi=0 or Settings > Old look goes back, ?vi=1 opens it anywhere */
+{ const q = /[?&]vi=([01])\b/.exec(location.search), K = "leonida-old", pv = document.body.classList.contains("priv"); let old = false; try { if (q && pv) q[1] === "0" ? localStorage.setItem(K, 1) : localStorage.removeItem(K); old = !!localStorage.getItem(K); } catch (e) {}
+  if (q ? q[1] === "1" : pv && !old) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script>');
+  else if (pv) { document.getElementById("sub-home").insertAdjacentHTML("afterbegin", '<div class="mtiles"><button type="button" class="mtile" id="viTry"><b>Back to the new look</b><small>Your progress is the same in both</small></button></div>'); document.getElementById("viTry").onclick = () => { localStorage.removeItem(K); location.href = "./#vi/home"; if (!location.search) location.reload(); }; } }</script>
 <script src="js/looks.js"></script>
 <script>bootOk();</script>
 

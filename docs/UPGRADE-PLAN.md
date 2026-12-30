@@ -1,5 +1,7 @@
 # Upgrade plan (review of 28 Dec 2026)
 
+> **Design, menus and order of work: `docs/DIRECTION.md`** (30 Dec 2026). This file stays the queue for content and fixes. Items that change how a page looks or is laid out (V2, V9, V15, V18, V19, V20, and anything touching the header, tabs, home, Your look or My stuff) wait for the redesign stage that names them; data, accuracy and bug items carry on.
+
 *The one ranked queue for new work. Sources: `docs/SOURCES.md`. Emma is in Chapter 3: chat replies give counts, never later names. Check an item is still open first (`git log`, HANDOFF Log); strike it here when done, and add new ideas here, not in new files.*
 
 ## Where the guide stands (measured, not guessed)
