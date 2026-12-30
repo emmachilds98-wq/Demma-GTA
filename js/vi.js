@@ -309,7 +309,7 @@ document.addEventListener("change", e => { if (e.target.id === "viPf") { if (e.t
 addEventListener("keydown", e => { if (e.key === "Escape") { menu(false); document.body.classList.remove("vi-q"); } if (/^(ctrl|meta)k$/.test((e.ctrlKey ? "ctrl" : e.metaKey ? "meta" : "") + e.key.toLowerCase())) { e.preventDefault(); $("[data-vi=find]").click(); } });
 /* the floating Back button names our pages properly ("Home", not "Vi") */
 const bk0 = window.bkSync; window.bkSync = function () { bk0(); const s = $("#bkBtn span"); if (s) s.textContent = /^vi\b/i.test(s.textContent) ? "Back" : s.textContent.replace(/^Now$/, "Home"); };
-const start = () => { document.documentElement.dataset.theme = "dark"; document.documentElement.classList.add("vi"); document.body.classList.add("vi"); pfFix(); frame(); if (!location.hash) history.replaceState(history.state, "", "#vi/home");
+const start = () => { document.documentElement.dataset.theme = "dark"; document.documentElement.classList.add("vi"); document.body.classList.add("vi"); ["itemPg", "welcome"].forEach(i => document.body.append(document.getElementById(i))); /* they sat inside the old page, which is hidden on the new ones, so they opened unseen */ pfFix(); frame(); if (!location.hash) history.replaceState(history.state, "", "#vi/home");
   addEventListener("hashchange", show); addEventListener("popstate", show); new MutationObserver(() => { if (document.body.dataset.view === "res" && document.body.classList.contains("vi-on")) document.body.classList.remove("vi-on"); }).observe(document.body, {attributes:true, attributeFilter:["data-view"]}); show(); };
 return {start, cut, dec, enc, paint, ic, head, E, pic, pages:PG};
 })();
