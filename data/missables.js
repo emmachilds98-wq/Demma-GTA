@@ -76,5 +76,6 @@ const SAME = [
  ["sq3-6", "e14"],    // Capri Cops, By Invitation Only: side job and secret with the full steps
  ["r9", "r115"],      // Harper's dog rescue, two places it can start
  ["r142", "r185"],    // Rococo Rich robbery, the Senators
- ["r46", "r189"]      // Jackson at the shooting range
+ ["r46", "r189"],     // Jackson at the shooting range
+ ["e48", "e133"]      // In the Tall Grass: the cornfield voice is the same scare
 ];

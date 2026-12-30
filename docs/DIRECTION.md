@@ -169,6 +169,13 @@ Each stage ends with phone and computer pictures for Emma, then goes live only a
 9. **3D trial**, only if the go or no-go test passes.
 10. **Tidy up**: remove the old tab bar and styles, after two weeks with no problems.
 
+## Dropped on purpose (keep this list current)
+Before a redesign goes live, every function of the old page is checked in the new one (rule in `docs/CHECKS.md` "No lost functions"). What isn't carried over is listed here, with why, for Emma to confirm.
+| Old function | Where it was | Why it isn't in the new design | Emma's call |
+|---|---|---|---|
+| Outfit remixer ("Mix a new one") | Your look → Outfit ideas | The Studio's "Surprise me" does the same from single pieces | Asked 30 Dec |
+| Full clothes card on tap | Your look clothes cards | Not dropped: back since 30 Dec as the i button on every Studio piece | n/a |
+
 ## 16. Testing, release and going back
 - Before each stage: `check_accuracy.js`, `smoke.js` and `regress.js`, plus the new pages at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px: no errors, no sideways scroll, nothing smaller than a fingertip, saved progress identical before and after.
 - Release: branch, draft pull request, Emma's yes, merge, deploy check.

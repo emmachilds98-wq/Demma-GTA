@@ -1056,6 +1056,14 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2026-12-30","Area pages list their neighbourhoods (what each is based on, what to look for, which gang), and Who's who shows how people know each other.",""],
+  ["2026-12-30","Mission pages show up to three things you haven't done near where the mission starts.",""],
+  ["2026-12-30","Exact map spots now say which street and area they are near, and the map has an optional County lines switch.",""],
+  ["2026-12-30","New Clue first switch in Settings: secrets and encounters open with just the area and a hint, until you tap I'm stuck.",""],
+  ["2026-12-30","One set of ticks: a collection ticked in Collect is ticked on the map too, and a find with several possible spots clears the others when you tick one.",""],
+  ["2026-12-30","Challenges and 100%: each collection line has a button that shows only the ones you have left on the map.",""],
+  ["2026-12-30","Search: the top three results now sit above the groups, and your recent searches show when you tap the search box.",""],
+  ["2026-12-30","A short answer box at the top of secrets, encounters, activities and side quests, and on their map pins.","e1"],
   ["2026-12-30","22 more small encounters: a thief in your boot, robbers shedding cash, police planting drugs, odd pets and more.","r170"],
   ["2026-12-30","A walkthrough video for nearly every mission, plus side quests, activities, card sets and encounters.",""],
   ["2026-12-30","Tattoos now sorted into Signature, Standard, Award and Special, with how to earn each award design.",""],

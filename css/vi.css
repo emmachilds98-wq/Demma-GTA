@@ -326,3 +326,12 @@ body.vf .dbtop small{display:block}
 /* look sheet and small pictures */
 body.vi .lkinfo h3,body.vi .lks h3{font:700 28px/1.05 "Barlow Condensed",sans-serif!important;text-transform:none!important;letter-spacing:.005em}body.vi .gth{border-color:var(--vline)!important;border-radius:10px}body.vi .lkx:focus-visible{outline:3px solid #fff}
 @media(max-width:560px){body.vi .lkbig{max-width:none;width:100%}body.vi .lkbig>img,body.vi .lkbig>button img{width:100%;border-radius:14px}}
+/* V2 short answer box, new look */
+body.vi .sa{margin:8px 0;padding:9px 12px;border-radius:12px;border-left:3px solid #ff4fa3;background:rgba(255,79,163,.09)}body.vi .sa>b{display:block;font:700 11px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff7dbb;margin-bottom:2px}body.vi .sa>p{margin:0;line-height:1.45}
+/* V10 top results, new look */
+body.vi .stop>button{border-color:rgba(255,255,255,.14);background:rgba(30,20,50,.8)}
+/* V9 neighbourhoods, V19 ties, V17 news (js/vi-world.js) */
+body.vi .vw-nb{display:grid;gap:8px}body.vi .vw-nb details{border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(30,20,50,.6);padding:10px 14px}body.vi .vw-nb summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;list-style:none}body.vi .vw-nb summary small{flex:1 0 100%;opacity:.7}body.vi .vw-nb p,body.vi .vw-nb ul{margin:8px 0 0}body.vi .vw-nb .vi-btn{margin-top:10px}body.vi .vw-nw{display:grid;gap:8px}body.vi .vw-nw .vi-card{display:block;padding:12px 14px}body.vi .vw-nw p{margin:4px 0 0}body.vi .vw-nw .vi-btn{margin-top:8px}
+/* Character Studio: Details button and Special tag (js/vi.js cardH) */
+body.vi .vi-it{position:relative}body.vi .vi-det{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,8,22,.78);color:#fff;font:italic 700 15px Georgia,serif;cursor:pointer}body.vi .vi-itp{position:relative}body.vi .vi-spc{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:10px;background:#ffd23f;color:#1a1228;font:800 10.5px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal}body.vi .cidet .lkinfo p{margin:6px 0}
+body.vi .cidet .vi-cur>button{display:none}body.vi .cidet>.lkpic{display:block;width:100%;border:0;padding:0;background:none}body.vi .cidet>.lkpic img{width:100%;max-height:52vh;object-fit:contain}body.vi .cidet .vi-mk{display:flex;margin-top:10px}
