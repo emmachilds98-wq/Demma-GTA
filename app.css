@@ -1911,3 +1911,5 @@ img.imgx{visibility:hidden}
 .stop{display:grid;gap:6px;margin:4px 0 12px}.stop>b{font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff7dbb}.stop>button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 14px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--card,#1d1530);color:inherit;font:inherit;text-align:left;cursor:pointer}.stop>button span{font-weight:700}.stop>button small{opacity:.7;font-size:12px}
 .sflash{outline:2px solid #ff4fa3;outline-offset:2px}
 #qRec{position:fixed;z-index:60;display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:14px;background:#1a1228;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.5)}#qRec[hidden]{display:none}#qRec small{flex:1 0 100%;opacity:.7;font-size:12px}#qRec button{padding:6px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}#qRec .qrx{margin-left:auto;opacity:.7}
+/* V7 */
+.hca .hcleft{margin-top:6px}

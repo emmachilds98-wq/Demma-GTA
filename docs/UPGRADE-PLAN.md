@@ -31,9 +31,9 @@
 | V2 | **Done 30 Dec.** "Short answer" box first on every quest, find and pin; then photo, then steps (words are in `TLDR` and `ENCX.start`) | GTA Playbook | A + D, M |
 | V3 | **Done 30 Dec.** Side missions list: text at full width, Walkthrough button under it | MetaForge checklist | A, S |
 | ~~V4~~ | **NOT PICKED, don't build.** Map zoomed out shows area names with "N left"; real pins when zoomed in; hold a type to see only it. Every pin stays on by default (her rule) | Long Road to 100 | A, M |
-| V5 | Tick one spot, clear the item's other possible spots (we have nothing like it) | GTABase, the thing players praise most | A + D, M |
-| V6 | One set of ticks: Collect ticks and map-set ticks (`st.lyf`) joined, with a recorded migration | MetaForge | A, M |
-| V7 | 100% page in the game's own three groups, each line opening only its remaining pins | MetaForge | A, S |
+| V5 | **Done 30 Dec.** Tick one spot, clear the item's other possible spots (we have nothing like it) | GTABase, the thing players praise most | A + D, M |
+| V6 | **Done 30 Dec.** One set of ticks: Collect ticks and map-set ticks (`st.lyf`) joined, with a recorded migration | MetaForge | A, M |
+| V7 | **Done 30 Dec.** 100% page in the game's own three groups, each line opening only its remaining pins | MetaForge | A, S |
 | V8 | **LAST, after everything else.** Photo on every pin (the GTABase job above). The PC thread found only about 850 of 3,000 pins match safely by name; tell Emma before it restarts | GTABase | P, B |
 | V9 | Area pages (U5) | | A + D, M |
 | V10 | **Done 30 Dec.** Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
