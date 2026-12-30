@@ -6,7 +6,7 @@ from scipy import sparse
 from scipy.sparse import csgraph
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageDraw, ImageFilter
-import figures, hair, shell
+import figures, hair, shell, flop
 who = sys.argv[1]; F = figures.FIG[who]; G = F['sex']
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/data'); os.makedirs(OUT, exist_ok=True)
 NB = 13380; CACHE = A + '/../simcache'; os.makedirs(CACHE, exist_ok=True)
@@ -57,7 +57,7 @@ def empty_box(n=128):       # biggest square of the picture that no body part us
 class Mesh:
     """clothing mesh with a sparse map S from the original fitted vertices, so it can be split and cut"""
     def __init__(s, g):
-        s.g = g; s.c = hair.Hair(ref, W, TB, g) if 'gen' in g else shell.Shell(ref, W, TB, TBT, BVT, g) if 'shell' in g else Clo(g['src']); n = len(s.c.i)
+        s.g = g; s.c = hair.Hair(ref, W, TB, g) if 'gen' in g else flop.Flop(ref, W, TB, g, (bones('foot_l', 'ball_l'), bones('foot_r', 'ball_r'))) if 'flop' in g else shell.Shell(ref, W, TB, TBT, BVT, g) if 'shell' in g else Clo(g['src']); n = len(s.c.i)
         s.S = sparse.identity(n, format='csr'); s.F = s.c.F; s.FT = s.c.FT; s.VT = s.c.VT
         for _ in range(g.get('split', 0)): s.subdiv()
         if g.get('cut'): s.cut(g['cut'])
@@ -70,11 +70,13 @@ class Mesh:
         if g.get('hem'): s.hem = shell.Hem(s, g['hem']); s.F = np.r_[s.F, s.hem.F]; s.FT = np.r_[s.FT, s.hem.FT]
         if g.get('hood'): s.hood = shell.Hood(empty_box()); f, t, v = s.hood.topo(s.F.max() + 1, len(s.VT)); s.F = np.r_[s.F, f]; s.FT = np.r_[s.FT, t]; s.VT = np.r_[s.VT, v]
     def finish(s, X):
+        if s.g.get('legs') and not hasattr(s, 'side'): s.side = (s.S @ s.c.fit(ref))[:, 0] > 0
         if 'shell' in s.g:      # irons out pinches left by the simulation
             if not hasattr(s, 'av'): e = np.unique(np.sort(np.r_[s.F0[:, [0, 1]], s.F0[:, [1, 2]], s.F0[:, [2, 0]]], 1), axis=0); n = len(X); a = sparse.coo_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); s.av = sparse.diags(1 / np.asarray(a.sum(1)).ravel()) @ a
             Y = X
             for _ in range(6): Y = .5 * Y + .5 * (s.av @ Y); Y = Y + .25 * (Y - s.av @ Y)
             n = vnorm(X, s.F0); d = ((Y - X) * n).sum(1, keepdims=True); X = Y + n * np.clip(-d - .015, 0, None)
+        if s.g.get('legs'): k = X[:, 1] < -.35; X = X.copy(); X[k, 0] = np.where(s.side[k], np.maximum(X[k, 0], .012), np.minimum(X[k, 0], -.012))      # the two legs never cross
         if s.hem:       # even out the cut edges
             e = s.hem.e; X = X.copy(); c = np.bincount(e.ravel(), minlength=len(X)); r = s.hem.r
             for _ in range(10):
@@ -148,6 +150,7 @@ def drape(X, T, col, o):
     np.save(kf, P); return P
 import inspect; SIMSRC = inspect.getsource(drape).encode()
 
+ARM = W[np.unique(TB)][:, bones('lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')].sum(1) > .3
 GAR = {g['id']: Mesh(g) for g in F['garments'] + F['parts']}
 def corner(a):
     """positions of everything for one body shape"""
@@ -158,6 +161,7 @@ def corner(a):
         if g.get('grow'): X = X + vnorm(X, M.F0) * g['grow']
         if g.get('sim'):
             use = np.array([not (k in g.get('under', {}) and g['under'][k](x[None])[0]) for k, x in zip(own, cx)]) if g.get('under') else slice(None)     # parts squashed flat below do not push it out
+            if g.get('nohit'): use = np.arange(len(cx))[use]; use = use[~((use < len(ARM)) & ARM[np.minimum(use, len(ARM) - 1)])]     # forearms and hands do not push it
             X = drape(X, M.F0, (cx[use], cn[use]), g['sim'])
             if g['sim'].get('solid', 1): cx = np.r_[cx, X]; cn = np.r_[cn, vnorm(X, M.F0)]; own += [g['id']] * len(X)
         out[g['id']] = M.finish(X)

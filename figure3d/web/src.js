@@ -12,7 +12,7 @@ function fabric(kind) {            // small repeating bump so cloth doesn't look
     let v = kind === 'skin' ? 128 + (Math.random() - .5) * 120 : kind === 'denim' ? 128 + 70 * Math.sin((x + y) * Math.PI / 4) + 30 * Math.sin(x * Math.PI / 2) : 128 + 60 * Math.sin(x * Math.PI / 4) * Math.cos((y + (x >> 3) % 2 * 4) * Math.PI / 4);
     v += (Math.random() - .5) * 40; const i = (y * n + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255;
   }
-  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar({ denim: 14, skin: 22 }[kind] || 18); t.anisotropy = 4; return weave[kind] = t;
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar({ denim: 46, skin: 22 }[kind] || 36); t.anisotropy = 4; return weave[kind] = t;
 }
 
 export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {}) {
@@ -21,9 +21,9 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .5, 200);
   const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .34; pm.dispose();
-  const key = new THREE.DirectionalLight(0xffead6, 2.9); key.position.set(-9, 26, 16); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
+  const key = new THREE.DirectionalLight(0xfff0e0, 2.8); key.position.set(-9, 26, 16); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 19, bottom: -2, near: 5, far: 60 }); key.target.position.set(0, 8, 0);
-  const rim = new THREE.DirectionalLight(0xd8d0ff, .45); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
+  const rim = new THREE.DirectionalLight(0xd8d0ff, .25); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
   const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.ShadowMaterial({ opacity: .45 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
   const root = new THREE.Group(); S.add(root);
   const TL = new THREE.TextureLoader(), jobs = [];
@@ -67,13 +67,20 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
     } return r;
   }
   function layer(q, k) {             // cloth never sinks into what is worn below it, whatever the sliders say
+    const p = q.p, D = q.push ||= new Float32Array(p.length), E = q.push2 ||= new Float32Array(p.length), C = q.cnt ||= new Float32Array(p.length / 3), T = q.tri;
     for (const u in M) {
       if (u === k) break; const b = M[u]; if (u !== 'body' && !(b.m.kind === 'cloth' && b.m.slot !== 'Shoes' && st.worn[u])) continue;
-      const near = (q.near ||= {})[u] ||= nearest(q.p, b.p, u === 'body'), p = q.p, B = b.p, N = b.n, gap = u === 'body' ? .035 : .075;
+      const near = (q.near ||= {})[u] ||= nearest(p, b.p, u === 'body'), B = b.p, N = b.n, gap = u === 'body' ? .035 : .06; let any = 0; D.fill(0);
       for (let i = 0; i < near.length; i++) {
         const j = near[i]; if (j < 0 || (b.seen && !b.seen[j / 3])) continue; const x = N[j], y = N[j + 1], z = N[j + 2], l = Math.hypot(x, y, z) || 1, a = i * 3, d = ((p[a] - B[j]) * x + (p[a + 1] - B[j + 1]) * y + (p[a + 2] - B[j + 2]) * z) / l;
-        if (d < gap) { const t = Math.min(gap - d, .6) / l; p[a] += x * t; p[a + 1] += y * t; p[a + 2] += z * t; }
+        if (d < gap) { const t = Math.min(gap - d, .6) / l; D[a] = x * t; D[a + 1] = y * t; D[a + 2] = z * t; any = 1; }
       }
+      if (!any) continue;
+      for (let r = 0; r < 3; r++) {  // spread each push to its neighbours, so the cloth swells smoothly instead of denting
+        E.fill(0); C.fill(0); for (let i = 0; i < T.length; i += 3) { const a = T[i], b = T[i + 1], c = T[i + 2]; for (let w = 0; w < 3; w++) { const s = D[a * 3 + w] + D[b * 3 + w] + D[c * 3 + w]; E[a * 3 + w] += s; E[b * 3 + w] += s; E[c * 3 + w] += s; } C[a] += 3; C[b] += 3; C[c] += 3; }
+        for (let i = 0; i < C.length; i++) { if (!C[i]) continue; const a = i * 3, x = E[a] / C[i], y = E[a + 1] / C[i], z = E[a + 2] / C[i]; if (x * x + y * y + z * z > D[a] ** 2 + D[a + 1] ** 2 + D[a + 2] ** 2) { D[a] = x; D[a + 1] = y; D[a + 2] = z; } }
+      }
+      for (let i = 0; i < p.length; i++) p[i] += D[i];
     }
   }
   function shape() {

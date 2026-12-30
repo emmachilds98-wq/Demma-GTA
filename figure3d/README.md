@@ -8,6 +8,7 @@ Our own turning Lucia with body sliders and four fitted garments. Trial only: no
 - `build/mh.py` reads MakeHuman's base body, shape targets, rig and fitted clothes. `build/figures.py` says what each figure is made of. `build/build.py lucia` writes `web/data/`.
 - The body is built at 3 weights x 3 fitness levels. For each of the 9, shorts, tee and jacket go through a small cloth simulation on that body, and the page blends between them. Definition, bust, waist and hips are simple add-ons, not simulated.
 - The tee and zipped hoodie are our own (`build/shell.py`): grown from the body surface, cut to a pattern, draped, then given folded hems and a lofted hood. Their zip, cords, ribs and pocket are painted by place; see-through parts of the picture keep their own colour. This is the way to make the rest of the wardrobe.
+- The denim shorts are made the same way (belt, buckle, stitching and pockets painted by place); the flip-flops are built round the foot in `build/flop.py`.
 - The hair is our own (`build/hair.py`): 430 strips combed over the skull from a centre parting. Length, wave and how far it is combed back are settings (`gen`).
 - Cloth results are kept in `simcache/`, so a face or hair change does not redo them. `QUICK=1` skips the poke-through check while trying looks.
 - The viewer also pushes each layer clear of the one below it on every slider change (`layer` in `src.js`).
@@ -22,7 +23,7 @@ Folder `FIG3D_ROOT` (default: three levels up from `build/`) needs `mpfb/` (spar
 The app thread's hook: set `window.VI3D = {ok:true, mount(el, who, picks, cam), body(who)}`. `mount` runs on every paint, so keep one figure and move its canvas into `el`. `cam` "up" is our `top`. `picks` comes from `duPicks(who)` and needs a table from shop piece to garment shape and colour.
 
 ## Known gaps
-Similar to in-game Lucia, not an exact likeness. Slider extremes (thinnest or heaviest body with full hips) still crumple the tee at the side and can show a speck of shorts. The hoodie closes at the chest; the game's outfit picture wears it fully open. Flip-flops are strappy, the game's are plain thongs. No logos. Painted-on underwear. Not tested on a real iPhone.
+Similar to in-game Lucia, not an exact likeness: the hair is flatter at the front than the game's. The hoodie closes at the chest; the game's outfit picture wears it fully open. No logos. The belt is painted on, not a separate piece. Painted-on underwear. Not tested on a real iPhone.
 
 ## Credits
-Body, eyes, brows, lashes, skin: MakeHuman (CC0). Hair, tee and hoodie: our own. Shorts: punkduck (CC BY). Flip-flops: Elvaerwyn (CC BY). All changed to fit. three.js (MIT). CC BY names must go in the app's Credits if this ships.
+Body, eyes, brows, lashes, skin: MakeHuman (CC0). Hair, tee, hoodie, shorts and flip-flops: our own. All changed to fit. three.js (MIT). CC BY names must go in the app's Credits if this ships.
