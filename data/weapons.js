@@ -195,7 +195,7 @@ const WUNQ = [
  ["uv21","EJ's K17","w1","f","By the body of dirt racer EJ next to the railway in Manifest Canyon, Kelly County. It only appears after Billy's job Twist Wrist, Smash, Grab (one fan map).",2,"",""],
  ["uv22","DWNPLY's K17","w1","m","Headliners: stay in the club after the break room.",4,"g54","x"],
  ["uv23","Stoner K17 MCD","w42","f","Nightstand of room 115, Big Day Motel, off US-35 north of Ambrosia.",2,"g21",""],
- ["uv24","Dumpster K17 MCD","w42","e","The Dumpster Lawyer gives it to you at the second meeting, on Shore Ct in Ocean Beach. Hand over some narcotics when asked.",3,"r44",""],
+ ["uv24","Dumpster K17 MCD","w42","e","The Dumpster Lawyer gives it to you when you meet him carrying a stash bag and share some of it, usually at the second or third meeting. He turns up in different Vice City alleys.",3,"r44",""],
  ["uv25","Rogue Alpha DRX","w43","s","Quickscope, Downtown Vice City: about $4,410.",0,"n15",""],
  ["uv26","The Patriarch DRX","w43","f","On the bottom of Kalaga Reservoir (south-west side) beside a sunken car; luggage on the bank marks it.",2,"g49",""],
  ["uv27","Mahi Nipper .38","w7","s","Chuck's Tackle & Shot, Key Lento: about $1,160.",0,"n2",""],

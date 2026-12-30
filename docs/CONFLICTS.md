@@ -292,3 +292,7 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - Teal snorkel pickup (e188): locked or open, guides disagree. Card says bring the Key Cloner.
 - '92 Mammoth Patriot (e198): Southpoint Airfield in every guide; PC Gamer also lists one at Mile Zero Air Station.
 - **Evolution Sculpture and Mandala Portrait tattoos** (30 Dec 2026): Strength 4/4 for Evolution (Game8), or both listed after a Chapter 4 gym mission (GTA 6 Fits). Open; the cards say so.
+- **Freddie's compound** (30 Dec 2026, Emma played it: water tower first, drones there). Both routes are real: VGC, gta6story and gtavimaps used the water tower first, PowerPyx and most copies the tunnel first; gta6fg, sidekwest and discoverleonida say he blocks whichever you used. Card now gives both. Lesson: when guides differ on an order, look for a choice before picking one.
+- **Dumpster lawyer** (`r44`, 30 Dec 2026): GTA Playbook gave three fixed dumpsters in order; Vice, IGN, games.gg and Screen Rant say random dumpsters, any order. Card uses the second.
+- **Kenton's wrecks** (`sq1-1`, 30 Dec 2026): Urca de Cinco Torres moved from the first set to after Check in With Kenton (six guides).
+- **¡Dale Mamba!** (`sq3-2`): after about five deliveries (most guides) or only in Chapter 4 (leonidanote, overgear). Card gives both.
