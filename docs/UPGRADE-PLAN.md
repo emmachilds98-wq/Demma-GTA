@@ -106,8 +106,8 @@ GTABase's map has about 4,900 player photos, one per spot: safes 267, meteorites
 1. The matching used words only (`tools/match_pins.py`, private repo): name, area and where-text, best match both ways, and the area has to agree. GTABase scrambles its position file (`markers.js`) on purpose, so **don't decode or use it**. About 1,300 pins have wording too plain to match ("Meteorite Fragment", "Hidden package") and are left without a photo rather than guessed.
 2. On Emma's PC, in the private repo: `python jobs/gtabase_named.py <out> every_pin1.json`. One request every 3 seconds, about 2 hours; it resumes, and stops itself if the site refuses. Never speed it up. Push to `claude/pc-photos` `inbox/every_pin1/` every 300.
 3. For each part: `python tools/pics_match.py spots <folder> 0 60 sheet.jpg`, look, then `... batch <folder> 0 60 batch.json <numbers to leave out>` and `... add <folder> batch.json`. Leave out map-only, wrong, nude or leaked-looking ones.
-4. Build with `tools/private_pics.py`, run `pics_match.py ids`, push, deploy, run `tools/pc_photos.js`. Pictures at most 1280 px wide and about 120 KB. **Wait for the app thread's split of pin photos out of the start-up file before publishing this batch** (load time).
-5. Space: the private deploy stops at 19,500 files; this list fits. SCOOP boxes, bridges and loot boxes are left out.
+4. Build with `tools/private_pics.py`, run `pics_match.py ids`, push, deploy, run `tools/pc_photos.js`. Pictures at most 1280 px wide and about 120 KB. The load time fixes are live (30 Dec), so nothing holds this batch up; the deploy makes the small copies.
+5. Space: the private deploy stops at 19,500 files and had 15,168 on 30 Dec; this list adds 1,876, or up to twice that if small copies count, so publish half first and check the count. SCOOP boxes, bridges and loot boxes are left out.
 
 ## Ranked
 | # | Upgrade | Why | How | Lane, size |
