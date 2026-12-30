@@ -299,3 +299,10 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - **Buddy?** (Kyle 3, 30 Dec 2026): the card only had the hazmat-suit route. Eight guides (Push Square, games.gg, heistatlas, techwiser among them) also give the stay-hidden route; both end with Kyle alive if you don't shoot. Card gives both.
 - **Monty's 1922**: missable (eurogamer, atlasofvice) or found later by the pool (GTA Playbook, gta6-life, gtadojo). Card says take it now, pool as a fallback.
 - **Race Against Yago**: GTABase, PowerPyx and Beebom say Brother To Brother needs it; GameRiv cites players who got it anyway.
+
+- **Operation Savage Glory** (30 Dec 2026): older guides listed the stages in different orders. Six step-by-step guides agree: bridge pier (Lucia), cargo ship (Jason), bridge house, dive and offices (Lucia), base, ride out. Two or three pier charges: card says follow the markers.
+- **Endings** (Protective Custody, The End of the Road): eight distinct endings (GTABase, VGC, The Loadout, gta6land, Heist Atlas); 13 to 16 counts savings variants. Splitting up plus Shoot (GTABase, GamesRadar, Eurogamer) or Take Deal (VGC, PowerPyx) for the tower ending: card gives Shoot and notes the other. Relationship needed for the bridge: Crazy in Love (Heist Atlas) or Hot Together (Eurogamer); best ending needs Hot Together either way.
+- **Can they break up?**: our tip said no. Choices at the end of Chapter 4 and the start of Protective Custody say yes, at a low relationship only.
+- **Eddie Acosta's price**: $20,000 (Polygon, Screen Rant) or $50,000 (GTABase, gta.guide). gta6pocket and gtadojo saw both in different runs. Card gives both.
+- **Dirty Work**: a missed prompt doesn't fail it (most guides). **Pilot Pete** Passing the Torch starts at Sundown Private Airfield (six guides); Port Gellhorn is where you land.
+- **Fully Catered**: over the roof unseen (PowerPyx) or straight in and lose the police (Output Lag, others). Card gives both.
