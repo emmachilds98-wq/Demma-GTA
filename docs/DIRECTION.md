@@ -2,7 +2,7 @@
 
 *Emma's master direction (29 Dec 2026, 23:58) and her two concept pictures (30 Dec, 00:06), turned into one plan. This file says what we are building and in what order. If another file disagrees about design, menus, features or order, this file wins. Standing rules: `docs/HANDOFF.md` §1. Content queue: `docs/UPGRADE-PLAN.md`.*
 
-**Status, 30 Dec 2026: proposed.** A working preview sits behind `?vi=1`. The normal address is unchanged. No live page is replaced until Emma has seen it and said yes.
+**Status, 30 Dec 2026: preview approved by Emma to go up beside the live app** (00:58, "Yes, as a separate preview"). It opens with `?vi=1`. The normal address is unchanged. No live page is replaced until Emma has seen it and said yes.
 
 ## 1. Vision
 One private place for Emma and Dave to plan how they play GTA VI: dress Jason and Lucia, find anything in Leonida, plan cars and garages, follow the story and see what each of them has done. It should look like the game's own world: dark purple, neon pink, Vice City at dusk, big real pictures. It works properly on a phone first and uses the space on a computer. The app is called **GTA VI**.
@@ -136,7 +136,7 @@ At most two working threads, no subagents, pictures only when Emma's PC is on (h
 ## 15. Order of work
 Each stage ends with phone and computer pictures for Emma, then goes live only after her yes.
 
-1. **Preview for approval**: frame, Home, Studio, Vehicles, Collections, profiles, Guides. *Built, waiting for Emma.*
+1. **Preview for approval**: frame, Home, Studio, Vehicles, Collections, profiles, Guides. *Up beside the live app; waiting for what Emma thinks of it.*
 2. **Switch on the frame**: new top bar, bottom bar, menu and Home on the private site.
 3. **Studio live**, with shopping stops in driving order.
 4. **Vehicles and Collections live**; My stuff and Collect addresses point to them.
