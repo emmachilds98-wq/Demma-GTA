@@ -1936,3 +1936,7 @@ img.imgx{visibility:hidden}
 .lookg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0 12px}
 .lookt{display:flex;flex-direction:column;padding:0;border:1px solid rgba(127,127,127,.35);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25);color:inherit;text-align:left;cursor:pointer;font:inherit}
 .lookt img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}.lookt span{padding:6px 8px;display:flex;flex-direction:column;gap:2px}.lookt b{font-size:13px;line-height:1.25}.lookt small{font-size:12px;opacity:.8}
+/* Q4: outfit pieces laid out (looks.js ofLay) */
+.oflay{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}.oflay.n1{grid-template-columns:1fr}.oflay.n3 button:first-child{grid-row:span 2}
+.oflay button{padding:0;border:0;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden;cursor:zoom-in}.oflay img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;display:block;max-height:none}.oflay.n3 button:first-child img{aspect-ratio:auto}
+.oflay.n2 img{aspect-ratio:9/16}

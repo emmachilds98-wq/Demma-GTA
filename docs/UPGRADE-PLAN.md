@@ -63,11 +63,11 @@ Ranked by how often she sees it. "Done" items are live; "PC" needs pictures from
 |---|---|---|---|
 | Q1 | Dress up figure | Done: 18 real in-game example looks (private, `du-fig-J/L`, pose button), labelled "Example look, not your picks"; our drawing of her picks is the last pose | PC: worn layers per piece on one body at max fitness (`du-<xci id>-<J/L>-<pose>`) so the figure shows her own picks |
 | Q2 | Guide's main tiles | Done: official Rockstar scenes behind each tile (`MTPIC`, js/map.js) | More tiles as they get a fitting scene |
-| Q3 | Who's who (V19) | Words only | Official art already in the app for Jason, Lucia, Boobie, Cal, Dre'Quan, Brian, Raul and Dimez (`ra-*`, `boobie*`, `cal*`, `dre*`): use them as faces when V19 is built; others PC |
-| Q4 | Outfit cards' hero | About 89 of 233 still drawn (144 have a private photo) | PC: one worn photo each, or a whole-outfit cut-out like the dress-up figures |
+| Q3 | Who's who (V19) | Done: faces on Who's who from official art; V19 "Who knows who" live | Official art already in the app for Jason, Lucia, Boobie, Cal, Dre'Quan, Brian, Raul and Dimez (`ra-*`, `boobie*`, `cal*`, `dre*`): use them as faces when V19 is built; others PC |
+| Q4 | Outfit cards' hero | 30 Dec: outfits with no worn photo show each piece worn in the game's shop (`ofLay`, js/looks.js); drawn now 38 of 233 on the private site (46 public) | PC: one worn photo each, or a whole-outfit cut-out like the dress-up figures |
 | Q5 | Clothes rows and slots | 429 of 1,695 have no public picture; most have a private render | PC: the rest (section 6 of the photo list) |
-| Q6 | Secrets, encounters, finds | 60, 22 and 22 have no picture anywhere | PC list sections 2 to 4 |
-| Q7 | Map pin sheet | Most pins have no photo | V8, last (Emma: photos after everything else) |
+| Q6 | Secrets, encounters, finds | After the pin photos (30 Dec, private site): 55, 54 and 5 have no picture (place photos cover none of them) | PC list sections 2 to 4 |
+| Q7 | Map pin sheet | 851 pins have a photo (V8 batch, 30 Dec); the rest need GTABase positions | V8, last (Emma: photos after everything else) |
 
 ## Review of 29 Dec 2026 (Emma: "do a review ... for further work to add now and where detail can be added")
 What newer sites have that we still lack is mostly **how-to answers and per-thing detail**, not whole lists. Checked against GTA Playbook (about 500 answer pages), Long Road to 100, Lootmapped (550 guides) and new side-activity guides. Order:
