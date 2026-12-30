@@ -130,3 +130,5 @@ html.vi{color-scheme:dark!important}body.vi .fdj,body.vi .tjmp{top:calc(var(--hd
 html.vi #lookBox .lk:has([data-lk="theme"]),html.vi #lookBox .lk:has([data-lk="acc"]),html.vi #lookBox .lk:has([data-lk="style"]){display:none}
 /* the real Jason and Lucia */
 .vi-dress.real{aspect-ratio:540/1120}.vi-dress.real canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 14px #000a) brightness(1.18) contrast(1.04)}.vi-stage>.vi-dress.real{height:calc(100% - 52px);bottom:26px}
+/* the note about pieces and colours sits at the foot of the stage, clear of the face */
+.vi-stage .vi-lab{inset:12px 12px 8px;max-width:none;pointer-events:none}.vi-stage .vi-lab>*{max-width:40%}.vi-stage .vi-lab>.vi-off{position:absolute;left:0;right:0;bottom:0;max-width:none;margin:0;text-align:center;font-size:11.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vi-stage .vi-lab>.vi-off[hidden]{display:none}
