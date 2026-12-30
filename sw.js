@@ -11,7 +11,7 @@ const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map",
 /* 29 Dec 2026: the app's styles and script left index.html for app.css and js/*.js (UPGRADE-PLAN E1); they travel with the page like the data files. Keep APP in index.html's load order. */
 const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "looks"].map(n => "js/" + n + ".js").concat("app.css");
 /* the redesign preview (?vi=1, docs/DIRECTION.md): saved with each version, so it always matches the app and opens offline */
-const VIP = ["css/vi.css", "js/vi-videos.js", "js/vi.js", "js/vi-next.js", "js/vi-world.js", "js/vi-more.js"];
+const VIP = ["css/vi.css", "js/vi-videos.js", "js/vi.js", "js/vi-next.js", "js/vi-world.js", "js/vi-more.js", "js/vi-pages.js"];
 const CORE = ["./", "index.html", "build.js", ...DATA, ...APP, ...VIP, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
