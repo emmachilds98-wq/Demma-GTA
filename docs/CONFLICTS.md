@@ -314,3 +314,10 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - r180 beaten biker: usually Hog Stars Garage; gta6map.io says only "a Final Chapter location". The Moreland 850 is one guide.
 - r141 ATM woman: "aim first" replaced. gta6.house, Showgamer and Informant agree she robs you either way and that you can knock her out and take it back.
 - r51 mixed two events: the mother and daughter are r21 (Key Lento).
+
+## 30 Dec 2026, where-to-look pass
+- e72: one Kraken became three (zero1gaming gives places and depths); the underwater list has one entry. The two extra are one guide.
+- e85: the safe is in the Pro Shop, not the clubhouse (Game Rant, GTA Playbook, GTA 6 Japan).
+- e99 signpost: Permit Keys large island (two guides and our pin) against the piano island (Beebom, GTA Scoop). Kept Permit Keys, other noted on the card.
+- v6 drift Elegy: "locked garage" was wrong; GTA Rookie and Leonida Motor Club find the yellow door unlocked, plus an office door.
+- v5 Wyman: PowerPyx reports a payment bug if started around Chapter 4 (via GTA6versity). Advice added.
