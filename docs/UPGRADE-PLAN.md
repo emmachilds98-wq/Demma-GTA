@@ -41,7 +41,7 @@
 | V12 | **Done 29 Dec.** Other sites' 4,232 to 7,700 count every colour; compared by name there are 2,607 (hair and tattoos included). 118 real gaps added; hats and glasses off people are one tip | Vice and Seek | D, M |
 | V13 | **Done 30 Dec.** Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
 | V14 | **Done 30 Dec.** Own idea: "On your way", up to three unfound things near a mission's start or end | | A, S |
-| V15 | **LAST, with V8.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
+| V15 | **Done 30 Dec.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
 | V16 | **Done 30 Dec.** "Clue first" switch: area and one hint, "I'm stuck" shows the pin | Leonida Leads | A, S |
 | V17 | **Done 30 Dec.** What's new page (U11) | Field Guide, vice-city.app | A, S |
 | V18 | **Done 30 Dec.** One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |

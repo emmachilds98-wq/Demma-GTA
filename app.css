@@ -1932,3 +1932,7 @@ img.imgx{visibility:hidden}
 .keyb .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.keyb .wide{width:100%;margin-top:8px}.keyb .lkx{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
 .keyb .msg{min-height:1.2em;font-size:14px}.keyb .msg.err{color:#ff8a8a}
 .keyb a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* V15 What it looks like around here (map.js openLook) */
+.lookg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0 12px}
+.lookt{display:flex;flex-direction:column;padding:0;border:1px solid rgba(127,127,127,.35);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25);color:inherit;text-align:left;cursor:pointer;font:inherit}
+.lookt img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}.lookt span{padding:6px 8px;display:flex;flex-direction:column;gap:2px}.lookt b{font-size:13px;line-height:1.25}.lookt small{font-size:12px;opacity:.8}

@@ -280,7 +280,7 @@ document.addEventListener("click", e => {
   const ns = e.target.closest("[data-nsave],[data-ndel]"); if (ns) { const id = ns.dataset.nsave || ns.dataset.ndel, w = ns.closest(".mynw"), v = ns.dataset.nsave ? w.querySelector("textarea").value.trim() : ""; st.notes = st.notes || {}; if (v) st.notes[id] = v; else delete st.notes[id]; save(); document.querySelectorAll(`.mynw[data-nid="${id}"]`).forEach(x => { x.innerHTML = noteHtml(id); }); document.querySelectorAll(`[data-note="${id}"]`).forEach(x => { x.textContent = v ? "Edit note" : "Add note"; }); return; }
   const sh = e.target.closest("[data-share]"); if (sh) { shareItem(sh.dataset.share, !!sh.dataset.shmap); return; }
   const shp = e.target.closest("[data-shp]"); if (shp) { const n = shp.dataset.shn || "Map spot"; shareLink(n, "GTA VI map: " + n, "p=" + shp.dataset.shp); return; }
-  const myb = e.target.closest("[data-myadd],[data-myopen],[data-mysave],[data-mydel],[data-near],[data-pgo],[data-plan],[data-planmap]"); if (myb && myClick(myb)) return;
+  const myb = e.target.closest("[data-myadd],[data-myopen],[data-mysave],[data-mydel],[data-near],[data-look],[data-pgo],[data-plan],[data-planmap]"); if (myb && myClick(myb)) return;
   const pn = e.target.closest("[data-pin]"); if (pn) { openPin(pn.dataset.pin); return; }
   const pd = e.target.closest("[data-pdone]"); if (pd) { const id = pd.dataset.pdone, v = !st.done[id]; doneSet(id, v); renderMap(); openPin(id); if (v) gAsk(id); return; }
   if (e.target.closest("[data-pclose]")) { $("#pinSheet").hidden = true; renderIxRail(); return; }
