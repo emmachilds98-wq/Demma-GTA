@@ -88,6 +88,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 30 Dec, 04:15 (data thread; Emma: "keep improving the info and videos"): new `data/videos.js` (`VIDS2`, 301 links to 247 videos): 136 of 146 missions, every side quest, every activity, legendary animals, card sets and about 90 encounters and secrets. The redesign thread shows them. 21 new encounters `r170`-`r190` from Open GTA 6 Map, several backed by a video. Still without a video: missions with no recording found (mostly payments and calls).
 - 30 Dec (photo thread; Emma: "review additions for pc"): all PC picture jobs in one ordered table at the top of `docs/PC-PHOTO-JOBS.md`. New job `jobs/gtafits_gaps.py` (private repo) for tattoos and clothes with no picture and the colours the Studio tints. Private site at 15,457 of 19,500 files.
 - 30 Dec, 03:25 (redesign thread; Emma: "My version goes to the old one now"): the private site can't fall back to the old look from an old saved copy (a new `sw.js` opens the live site once) or a leftover setting (key is now `leonida-old-2`; `?vi=0` does nothing there). The old look has "Back to the new look" at the top of Missions and More.
 - 30 Dec, 03:20 (redesign thread): new map screen and Missions page (`#vi/missions`) are normal in the new look (`js/vi-next.js`, end of `css/vi.css`; Emma said yes from pictures). The old `#missions` page stays under "Every mission card" and in the old look. New save key: `st.mapSets`, her named map filters.

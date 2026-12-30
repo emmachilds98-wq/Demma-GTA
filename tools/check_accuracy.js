@@ -31,6 +31,7 @@ const hook = `window.__acc = () => ({
     ...MODS.map(s => ["MODS", s[0], s[1], s[7] ? 1 : SHOP_CH[s[5]] || 0]), ...PNS.map(s => ["PNS", s[0], s[1], SHOP_CH[s[4]] || 0]),
     ...LOOKS.map(l => ["LOOKS", l.id, l.n, 0]), ...RADIO.map(r => ["RADIO", r[0], r[1], 0]), ...JEWEL.map(x => ["JEWEL", exId("jw", [x[2], x[3]]), x[2], 0]), ...["J", "L"].flatMap(w => [...GRILLZ.map(g => ["GRILLZ", exId("gz", [w, g[0], g[1]]), g[1], 0]), ...PIERCE.filter(x => x[0] === w).map(x => ["PIERCE", exId("pc", [w, x[2], x[3]]), x[2], 0])]), ...new Map([...(typeof CLOTHES !== "undefined" ? CLOTHES.flatMap(([b, rows]) => rows.map(r => ["CLOTHES", exId("ci", [b, r[0]]), r[0], 0])) : []), ...(typeof TATTOOS !== "undefined" ? TATTOOS.flatMap(([b, rows]) => rows.map(r => ["TATTOOS", exId("tt", [b, r[0]]), r[0], 0])) : [])].map(x => [x[1], x])).values(), ...WIKI.map(w => ["WIKI", w[0], w[1], 0]),
   ],
+  vids: typeof VIDS2 === "undefined" ? [] : VIDS2.flatMap((v, i) => [...(/^[\\w-]{11}$/.test(v[0]) ? [] : ["bad YouTube id " + v[0]]), ...v[4].filter(id => !nameOf(id) || nameOf(id) === id).map(id => v[1] + " links to no such item: " + id), ...(VIDS2.findIndex(w => w[0] === v[0] && w[5] === v[5] && w[4][0] === v[4][0]) < i ? ["listed twice: " + v[1]] : [])]),
   /* REVIEW-3 #1: how many place, shop and mission names in card text become links, and shop-like names that match nothing (lane 2: fix the spelling or add the shop) */
   names: (() => { const ix = nameIx(), tx = [...COL.map(c => c[3]), ...ENC.flatMap(e => [e[4], e[5]]), ...SECRETS.flatMap(x => [x[3], ...(x[4] || [])]), ...ALL.flatMap(m => [m.o, m.tip, m.hs, m.get]), ...Object.values(SIDE).flatMap(l => l.map(x => x[1])),
       ...(typeof WALK === "undefined" ? [] : Object.values(WALK).flatMap(w => [w.start, w.need, w.fail, w.done, ...(w.parts || []).flatMap(p => (p[3] || []).map(x => x && x.t ? x.t : x))]))].filter(Boolean).map(String);
@@ -193,6 +194,7 @@ const srv = http.createServer((q, r) => {
     if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
     if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
   if (d.wrefs && d.wrefs.length) out.push(`walkthrough map links that point at nothing (${d.wrefs.length}): ${d.wrefs.slice(0, 12).join("; ")}`);
+  (d.vids || []).forEach(m => out.push("videos: " + m));
   if (d.names) out.push(`names (info): ${d.names.n} mentions of ${d.names.names} place, shop and mission names link in card text` + (d.names.miss.length ? `; shop-like names with no match (${d.names.miss.length}): ${d.names.miss.join("; ")}` : ""));
   errors.forEach(e => out.push("console error: " + e));
   // site size (REVIEW-2 #14): GitHub Pages sites are limited to 1 GB; warn past 800 MB so pictures can move out before it bites
