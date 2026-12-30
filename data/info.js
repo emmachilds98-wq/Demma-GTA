@@ -1056,6 +1056,7 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2026-12-30","The Character Studio is now a wardrobe: a real in-game Jason or Lucia with your pieces as big tiles around them, Full, Upper, Face and Feet views, undo and redo, and Catalogue, Body, My looks and Shop tabs.",""],
   ["2026-12-30","Outfit cards without a full-body photo now show each piece as worn in the game's shop, instead of a drawing.",""],
   ["2026-12-30","Lost? Around here on the map (and on each area page) shows photos of the nearest spots with how far and which way they are, so you can match what you see.",""],
   ["2026-12-30","Your ticks now back up online on their own on every device. Save your backup key once (your phone can keep it in Passwords), and if a phone ever clears the app, Welcome back brings everything back.",""],
