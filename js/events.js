@@ -336,7 +336,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-colonly]")) { st.colOnly = st.colOnly ? 0 : 1; if (st.colOnly) st.colHide = false; save(); renderCollect(); sync(); return; }
   if (e.target.closest("[data-hd]") || e.target.closest("#hdBtn")) { st.hideDone = st.hideDone === false; save(); sync(); return; }
   const b = e.target.closest("[data-v],[data-go],[data-f],[data-tp],[data-cf],[data-sub],[data-bkcopy],#expBtn,#bkMake,#bkCopy,#bkLoad,#bkFile,#bkLater,#rsAsk,#rsYes,#rsNo");
-  if (!b || b === document.body || b === document.documentElement) return;
+  if (!b || b === document.body || b === document.documentElement || (b.dataset.v && (b.dataset.vi || b.dataset.vn || b.dataset.vw))) return; /* the new pages' buttons use data-v for their own value */
   if (b.dataset.v) { const tab = b.closest("#tabs"), vw = document.body.dataset.view;
     /* 14 Dec 2026 (Emma: "when clicking bottom tab buttons again it should bring me to the top of the page"): a second tap on the tab you're on scrolls up; a tap at the top still goes to that tab's start */
     if (tab && b.classList.contains("on") && window.scrollY > 40) { window.scrollTo({top:0, behavior:"smooth"}); return; }
