@@ -87,6 +87,9 @@ The Pages workflow runs `check_accuracy.js` and `smoke.js` again before every de
 - **Never use `body:has()` or `html:has()`** in `app.css`: each one re-checked about 40,000 elements on every small change. Use the `o-…` classes on `<body>` (`o-lightbox`, `o-itemPg`, `o-ips`, `o-pinSheet`, `o-mapFS`, `o-gask`, `o-sideNav`), set in `js/core.js`; add a new full-screen layer to that list. Write them as `body.o-x:not(#_)`: the `:not(#_)` keeps the rule as strong as the `:has(#x)` it replaced.
 - **Private pictures**: the deploy makes a small copy (400 px) of every one that lacks it (`tools/private_thumbs.py`) and sets `EXTRA.tall`. Small copies travel in 512 bundles; the number is in both `tools/bundle_thumbs.py` and `functions/_middleware.js`.
 
+## Card layout (30 Dec 2026, Emma: "a bit cramped and overfilled with info")
+Styles: "Calm cards" at the end of `app.css`; they cover every `.it.ms` card. First line: tick, title, arrow. Then badges on their own line. An open card has **one** main button (pink, full width on a phone); on a closed card it is an icon. Sections are split by space and one thin line, never a box inside a box; detail is laid out better, not removed. The Back/Top buttons sit bottom right and shrink to icons while reading down. The redesign (Emma's concept pictures, `?vi=1` files) builds on this.
+
 ## Keeping this file current
 Update it whenever a push adds a tab, a mark, a data type, a source or a check. If a rule here and CLAUDE.md disagree, fix one of them in the same push.
 

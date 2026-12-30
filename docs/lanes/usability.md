@@ -18,7 +18,7 @@
 **Since handover**: Clothes grouped by wearer (one control: the switch, now Jason / Both / Lucia via `st.lkWho="B"`), Now Areas swipe row with hint `#areasHint`. **Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
-- 30 Dec: dark screens, Your look start-up bug, faster tabs and saved whole versions (CHECKS "Start-up, saving and speed"). Next: calmer cards from Emma's screenshot, then the open V items in UPGRADE-PLAN.
+- 30 Dec: dark screens, Your look start-up bug, faster tabs and saved whole versions (CHECKS "Start-up, saving and speed"). Calmer cards done too. Next: first load; the open V items wait for the redesign plan.
 - 29 Dec 2026: `easyT` for long text, 33 activity pages, pin card and Hunt row fixes. Next: watch pages that grow as the data lanes add detail.
 - 29 Dec: full pages for missions, side quests, secrets and encounters (`ipStory`). regress 396. Next: the same page for activities, and the Back circle still touches the arrows on Missions a little.
 - 28 Dec: search pass 4 (question answers, fewer wrong guesses) and screen fixes; HANDOFF Log has the list. regress 392. Next: Activities before guns for shared names ("golf"), a "how to hack" answer, then one page per thing for missions and secrets.
