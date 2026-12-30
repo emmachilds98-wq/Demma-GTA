@@ -25,9 +25,9 @@
 **Tasks.** Each stands alone. Take the first open one, finish it, push it, stop.
 | # | Task | Needs | Done when |
 |---|---|---|---|
-| 1 | Better light and skin, eye and hair materials in the viewer | Nothing new | Same figure looks more natural in front, three-quarter and phone-size pictures; old look still selectable |
+| 1 | **First version done 30 Dec** (`look: 2` in `src.js`; `?look=1` shows the old one). Better light and skin, eye and hair materials in the viewer. Reuse on the new head | Nothing new | Same figure looks more natural in front, three-quarter and phone-size pictures; old look still selectable |
 | 2 | Reference notes for Lucia: head shape, brows, lips, hairline, two hairstyles, in words with video times | Nothing new | One page another person could sculpt from |
-| 3 | Install Unreal Engine 5.8, MetaHuman and Blender | **Emma's yes**, and Emma signs in to Epic | A stock MetaHuman opens |
+| 3 | Unreal Engine 5.9 is being installed by Emma (30 Dec, `C:\Program Files\Epic Games\UE_5.9`). Still to add: **MetaHuman Creator Core Data** (launcher, Library, arrow by Launch, Options) and Blender | Emma finishes the installs | A stock MetaHuman opens |
 | 4 | Shape Lucia's head in MetaHuman Creator, starting from its presets | 2, 3 | Clay pictures beside the official screenshots |
 | 5 | Skin, eyes and brows on that head | 4 | One front and one three-quarter picture |
 | 6 | Two hairstyles as hair cards | 3 | Each one shown on the head |
@@ -86,9 +86,9 @@ Code is in draft PR 100, branch `claude/project-thread-dhtftx`, folder `figure3d
 
 **On Emma's PC only** (git-ignored, `Demma-GTA/.fig3d/`): `refs/` (35 Rockstar originals at 3840x2160), `rg.py` (reference crops), `shade.py` (our head in clay from each picture's camera), `cmp5.py` (side-by-side sheet), the Python setup in `venv/`, `go.sh`. If that folder is gone, download the originals again from rockstargames.com/VI/media/screenshots.
 
-**In the private pictures repo** (`Demma-GTA-pics`): 18 real full looks in `figures/` (12 Lucia, 6 Jason), and about 1,600 shop pieces cut out and sharpened (`tools/figure/README.md`). Those are the picture source for clothes colours and prints.
+**In the private pictures repo** (`Demma-GTA-pics`): 18 real full looks in `figures/` (12 Lucia, 6 Jason), and about 1,600 shop pieces cut out and sharpened (`tools/figure/README.md`). Look at those for clothes colours and prints; redraw, don't copy pixels.
 
-**The PC**: RTX 5070 (12 GB), 32 GB memory, about 198 GB free. The Epic Games Launcher is there; no installed Unreal Engine or Blender turned up in a quick look. A Blender connector is listed for Claude but needs Blender running with its add-on.
+**The PC**: RTX 5070 (12 GB), 32 GB memory, about 198 GB free. The Epic Games Launcher is there and Unreal Engine 5.9 was installing on 30 Dec. **Blender itself is not installed** (C: and D: checked); only Claude's Blender connector is, and it needs Blender running with its add-on. D: has about 1.8 TB free.
 
 ## 4. Reference pictures
 **Lucia: https://www.youtube.com/watch?v=xfYu3PIdrNk** (Emma's pick; MrRedRivers, 10:32, 4K). Sampled at four points, not watched in full. It is a much better reference than anything used so far: large, sharp, calm expression, camera close.
@@ -138,7 +138,7 @@ Code is in draft PR 100, branch `claude/project-thread-dhtftx`, folder `figure3d
 ## 6. Before starting: Emma's yes is needed for
 | Item | Size or cost | Needed for |
 |---|---|---|
-| Unreal Engine 5.8 + MetaHuman Creator Core Data | Roughly 40 GB (estimate) plus about 16 GB download and 35 GB free space | Stage 1 |
+| Unreal Engine 5.9 + MetaHuman Creator Core Data (steps below were written from the 5.8 guide) | Roughly 40 GB (estimate) plus about 16 GB download and 35 GB free space | Stage 1 |
 | Epic account sign-in, and accepting its terms | Free; Emma does this personally | Stage 1. MetaHuman's rigging uses Epic's online service |
 | Blender | Free | Stage 1 |
 | Hair card add-on | Free (AnyHair, Apache licence, cards still in beta) or Hair Tool, $52 | Stage 2, only if MetaHuman's own hair isn't close |

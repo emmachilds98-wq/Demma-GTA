@@ -33,3 +33,6 @@ Body, eyes, brows, lashes, skin: MakeHuman (CC0). Hair, tee, hoodie, shorts and 
 The face here is the measured one (commit 9263998c). A second one built from Rockstar's 4K screenshots was judged worse by the user on 30 Dec 2026; it is kept in commit 5af79746 (`git show 5af79746:figure3d/build/face_paint.py`).
 
 MetaForge's wardrobe: its terms forbid bots, scripts and automated tools without permission, so tools must not open or drive it.
+
+## Light and materials
+`createFigure(..., {look})`: 2 (default) is the salon-style light with softer skin, lid shadow on the eyes and shinier hair; 1 is the first version, unchanged. On the test page add `?look=1`. Same model and pictures in both.

@@ -15,16 +15,32 @@ function fabric(kind) {            // small repeating bump so cloth doesn't look
   g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar({ denim: 46, skin: 22 }[kind] || 36); t.anisotropy = 4; return weave[kind] = t;
 }
 
-export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {}) {
+function studio() {                 // soft salon-style light: one big window, a dim fill and two thin strips behind
+  const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.SphereGeometry(30, 24, 16), new THREE.MeshBasicMaterial({ color: '#2b2633', side: THREE.BackSide })));
+  for (const [w, h, x, y, z, c, k] of [[16, 18, -15, 9, 14, '#fff1e2', 5], [12, 14, 18, 5, 10, '#cfd8ff', 1.1], [3, 18, -17, 6, -13, '#ffd9ec', 5], [3, 18, 17, 6, -13, '#d5ccff', 6], [20, 20, 0, 22, 0, '#fff6ee', 1.3]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  } return s;
+}
+const skinLight = s => {            // light bleeds a little past the shadow edge, red furthest, as it does in real skin
+  s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert', 'float nl = dot( geometryNormal, directLight.direction ); vec3 wr = vec3( .34, .13, .08 ); vec3 bleed = max( ( vec3( nl ) + wr ) / ( ( 1. + wr ) * ( 1. + wr ) ), 0. ) * directLight.color; reflectedLight.directDiffuse += bleed * BRDF_Lambert'));
+};
+const eyeShade = s => {             // the upper lid throws a soft shadow over the eyeball
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOn = normal;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOn;').replace('#include <map_fragment>', '#include <map_fragment>\nfloat ey = normalize( vOn ).y, ex = abs( normalize( vOn ).x ); diffuseColor.rgb *= mix( 1., .42, smoothstep( .02, .42, ey ) ) * mix( 1., .72, smoothstep( .3, .75, ex ) );');
+};
+
+export async function createFigure(canvas, { base = 'data/', who = 'lucia', look = 2 } = {}) {   // look 1 = the first light and materials, kept as they were
   const [meta, buf] = await Promise.all([fetch(`${base}${who}.json`).then(r => r.json()), fetch(`${base}${who}.bin.gz`).then(gunzip)]);
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (look > 1) R.toneMappingExposure = 1.38;
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .5, 200);
-  const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .34; pm.dispose();
+  const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(look > 1 ? studio() : new RoomEnvironment(), look > 1 ? .02 : .04).texture; S.environmentIntensity = look > 1 ? .72 : .34; pm.dispose();
   const key = new THREE.DirectionalLight(0xfff0e0, 2.8); key.position.set(-9, 26, 16); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 19, bottom: -2, near: 5, far: 60 }); key.target.position.set(0, 8, 0);
   const rim = new THREE.DirectionalLight(0xd8d0ff, .25); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
   const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.ShadowMaterial({ opacity: .45 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+  if (look > 1) { key.intensity = 2.3; key.position.set(-10, 25, 17); key.shadow.radius = 9; rim.intensity = .7; fill.intensity = .6; }
   const root = new THREE.Group(); S.add(root);
   const TL = new THREE.TextureLoader(), jobs = [];
   const tex = (f, srgb) => { let t; jobs.push(new Promise((ok, no) => { t = TL.load(base + f, () => { draw(); ok(); }, undefined, no); })); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -46,6 +62,11 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
     else if (m.kind === 'hair') mt = new THREE.MeshStandardMaterial({ map: map_, roughness: .5, side: THREE.DoubleSide, alphaTest: .02, transparent: true, depthWrite: false });
     else { mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: m.fabric === 'rubber' ? .6 : .88, side: THREE.DoubleSide, sheen: m.fabric === 'rubber' ? 0 : .3, sheenRoughness: .7 }); if (m.fabric !== 'rubber') { mt.bumpMap = fabric(m.fabric); mt.bumpScale = .6; } }
     if (m.kind === 'skin') { mt.bumpMap = fabric('skin'); mt.bumpScale = .25; }
+    if (look > 1) {
+      if (m.kind === 'skin') { Object.assign(mt, { roughness: .52, sheen: .12, clearcoat: .16, clearcoatRoughness: .36, specularIntensity: .6 }); mt.bumpScale = .4; mt.onBeforeCompile = skinLight; }
+      else if (m.kind === 'eye') { Object.assign(mt, { roughness: .22, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .3 }); mt.onBeforeCompile = eyeShade; }
+      else if (m.id === 'hair') Object.assign(mt, { roughness: .5, specularIntensity: .38, envMapIntensity: .3 });
+    }
     if (m.trim) mt.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 tx = texture2D(map, vMapUv); diffuseColor.rgb = mix(tx.rgb, diffuseColor.rgb * tx.rgb, clamp((tx.a - .255) / .745, 0., 1.));'); };   // zips and prints keep their own colour
     if (m.nrm) { mt.normalMap = tex(m.nrm); mt.bumpMap = null; }
     const o = new THREE.Mesh(g, mt); o.castShadow = m.kind !== 'eye' && m.id !== 'lashes'; o.receiveShadow = true; o.frustumCulled = false; root.add(o);
