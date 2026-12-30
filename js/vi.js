@@ -51,7 +51,7 @@ const reP = () => { const a = $("#viPills"), b = $("#viPl"); if (a) a.innerHTML 
 const NAV = [["home", "Home", "home"], ["studio", "Character", "shirt"], ["map", "Map", "pin"], ["cars", "Vehicles", "car"], ["world", "World", "globe"], ["guides", "Guides", "play"], ["collections", "Collections", "cup"]];
 const OLD = {map:"map"}; /* pages the frame opens that are still the existing ones */
 const addr = k => OLD[k] || "vi/" + k;
-const areaOf = h => { const m = /^vi\/([a-z]+)/.exec(h); if (m) return {profile:"collections", outfits:"studio", more:"more"}[m[1]] || m[1];
+const areaOf = h => { const m = /^vi\/([a-z]+)/.exec(h); if (m) return {profile:"collections", outfits:"studio", more:"more", money:"world", police:"world", guns:"world", garages:"world", radio:"world"}[m[1]] || m[1];
   if (/^(map|p=)/.test(h)) return "map"; if (/^looks/.test(h) || h === "collect/s") return "studio"; if (/^collect\/(v|vdb|mycars|cb|m|p)\b/.test(h) || /^i=d/.test(h)) return "cars"; if (/^collect|^chal|^trophies/.test(h)) return "collections"; if (/^(wiki|radio|play|money|crime|photos|secrets|codes)/.test(h)) return "world"; if (/^(missions|now|ch\d|side)/.test(h)) return "missions"; if (/^(tips|how|bugs|gear|missables|avoid|$)/.test(h)) return "guides"; return "more"; };
 const frame = () => {
   document.body.insertAdjacentHTML("afterbegin", `<header class="vi-top"><div class="vi-topin"><a class="vi-logo" href="#vi/home" aria-label="GTA VI: home"><b>GTA</b><i>VI</i></a>
