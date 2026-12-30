@@ -108,8 +108,8 @@ const runName = () => st.run || "Playthrough 1";
 const runStoreCur = a => { const nm = runName(); a = a.filter(r => r.name !== nm); a.push({name:nm, at:Date.now(), s:JSON.stringify(st)}); return a; };
 const runPut = (a, next) => { try { localStorage.setItem(RUNK, JSON.stringify(a)); localStorage.setItem("leonida-guide", next); return true; } catch (e) { toast("This phone's storage is full: nothing was switched. Make a backup file first."); return false; } };
 const runSwitch = nm => { const a0 = runsGet(), r = a0.find(x => x.name === nm); if (!r || nm === runName()) return; snap("before switching playthrough"); const a = runStoreCur(a0).filter(x => x.name !== nm); if (runPut(a, r.s)) location.reload(); };
-const runNew = nm => { nm = String(nm || "").trim().slice(0, 40) || "Playthrough " + (runsGet().length + 2); if (nm === runName() || runsGet().some(r => r.name === nm)) { toast("That name is taken: pick another."); return; }
-  snap("before starting a new playthrough"); const fresh = {done:{}, ch:1, rel:3, sav:5000, pj:"Professional", pl:"Professional", reveal:{}, shield:true, v2:1, run:nm}; RUN_KEEP.forEach(k => { if (st[k] !== undefined) fresh[k] = st[k]; });
+const runNew = (nm, extra) => { nm = String(nm || "").trim().slice(0, 40) || "Playthrough " + (runsGet().length + 2); if (nm === runName() || runsGet().some(r => r.name === nm)) { toast("That name is taken: pick another."); return; }
+  snap("before starting a new playthrough"); const fresh = {done:{}, ch:1, rel:3, sav:5000, pj:"Professional", pl:"Professional", reveal:{}, shield:true, v2:1, run:nm}; RUN_KEEP.forEach(k => { if (st[k] !== undefined) fresh[k] = st[k]; }); Object.assign(fresh, extra || {});
   if (runPut(runStoreCur(runsGet()), JSON.stringify(fresh))) location.reload(); };
 const runDraw = () => { const el = $("#runBox"); if (!el) return; const a = runsGet().filter(r => r.name !== runName()), ago = t => new Date(t).toLocaleDateString("en-GB", {day:"numeric", month:"short"});
   const cnt = r => { try { return Object.values(JSON.parse(r.s).done || {}).filter(Boolean).length; } catch (e) { return 0; } };
