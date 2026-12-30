@@ -13,6 +13,18 @@ NB = 13380; CACHE = A + '/../simcache'; os.makedirs(CACHE, exist_ok=True)
 CORN = [(w, m) for w in (0, 1, 2) for m in (0, 1, 2)]
 WN = ['minweight', 'averageweight', 'maxweight']; MN = ['minmuscle', 'averagemuscle', 'maxmuscle']
 
+_calm = []
+def calm(V):        # she always wears a bra: smooth the tips, so they never print through clothes
+    if not _calm:
+        F_ = BF[BG == 'body']; e = np.unique(np.sort(np.r_[F_[:, [0, 1]], F_[:, [1, 2]], F_[:, [2, 0]]], 1), axis=0); n = len(V)
+        a = sparse.coo_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); u = np.unique(F_); P = V[u]; L = []
+        for q in (1, -1):
+            k = u[(P[:, 0] * q > .3) & (P[:, 0] * q < 1.3) & (P[:, 1] > 2.6) & (P[:, 1] < 4.9)]; t = V[k[V[k, 2].argmax()]]; L.append(k[np.linalg.norm(V[k] - t, axis=1) < .34])
+        r = np.concatenate(L); a = a[r]; _calm.append((r, sparse.diags(1 / np.asarray(a.sum(1)).ravel()) @ a))
+    r, a = _calm[0]; V = V.copy()
+    for _ in range(40): V[r] = a @ V
+    return V
+
 def shape(w, m, extra=()):
     V = BV.copy(); c = f'{MN[m]}-{WN[w]}'
     for e, k in F['ethnic'].items(): V += k * target(f'macrodetails/{e}-{G}-young')
@@ -22,7 +34,7 @@ def shape(w, m, extra=()):
     if G == 'female':
         for n, k in F['breast'].items(): V += k * target(f'breast/female-young-{c}-{n}')
     for n, k in list(F['detail'].items()) + list(extra): V += k * target(n)
-    return V
+    return calm(V) if G == 'female' else V
 
 def vnorm(X, T):
     n = np.zeros_like(X); a = np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]])
@@ -58,6 +70,11 @@ class Mesh:
         if g.get('hem'): s.hem = shell.Hem(s, g['hem']); s.F = np.r_[s.F, s.hem.F]; s.FT = np.r_[s.FT, s.hem.FT]
         if g.get('hood'): s.hood = shell.Hood(empty_box()); f, t, v = s.hood.topo(s.F.max() + 1, len(s.VT)); s.F = np.r_[s.F, f]; s.FT = np.r_[s.FT, t]; s.VT = np.r_[s.VT, v]
     def finish(s, X):
+        if 'shell' in s.g:      # irons out pinches left by the simulation
+            if not hasattr(s, 'av'): e = np.unique(np.sort(np.r_[s.F0[:, [0, 1]], s.F0[:, [1, 2]], s.F0[:, [2, 0]]], 1), axis=0); n = len(X); a = sparse.coo_matrix((np.ones(len(e) * 2), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); s.av = sparse.diags(1 / np.asarray(a.sum(1)).ravel()) @ a
+            Y = X
+            for _ in range(6): Y = .5 * Y + .5 * (s.av @ Y); Y = Y + .25 * (Y - s.av @ Y)
+            n = vnorm(X, s.F0); d = ((Y - X) * n).sum(1, keepdims=True); X = Y + n * np.clip(-d - .015, 0, None)
         if s.hem:       # even out the cut edges
             e = s.hem.e; X = X.copy(); c = np.bincount(e.ravel(), minlength=len(X)); r = s.hem.r
             for _ in range(10):
@@ -147,7 +164,10 @@ def corner(a):
     return out
 def extra(e):
     V0 = shape(1, 1); V = shape(1, 1, e); o = {'body': (skin(V, W, pose_apply(V, R)) - skin(V0, W, pose_apply(V0, R)))[:NB]}
-    for k, M in GAR.items(): o[k] = M.finish(M.posed(V)) - M.finish(M.posed(V0))
+    B = skin(V0, W, pose_apply(V0, R))[:NB]; use = np.unique(TB); tr = cKDTree(B[use])
+    for k, M in GAR.items():
+        if M.g['kind'] != 'cloth': o[k] = M.posed(V) - M.posed(V0); continue
+        X = M.finish(M.posed(V0)); d, i = tr.query(X, k=8); w = 1 / (d + .05) ** 2; w /= w.sum(1, keepdims=True); o[k] = (o['body'][use][i] * w[..., None]).sum(1)     # every layer moves with the skin below it, so none overtakes another
     return o
 def sharpen(X, T, k=6):
     e = np.unique(np.sort(np.r_[T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1), axis=0); n = len(X)
@@ -197,6 +217,7 @@ if __name__ == '__main__':
     if d:
         fit = C[(1, 2)]['body']; s_ = sharpen(fit, TB); mask = np.clip((5.3 - base['body'][:, 1]) / .6, 0, 1) * (W[:NB, [BI[b] for b in BONES if any(x in b for x in ('hand', 'thumb', 'index', 'middle', 'ring', 'pinky', 'foot', 'ball'))]].sum(1) < .3)
         mask *= np.clip(np.maximum(base['body'][:, 1] - 2.2, -.9 - base['body'][:, 1]) / .3, 0, 1)   # none under the waistband, where cloth sits tight
+        if G == 'female': b_ = base['body']; mask *= 1 - np.clip((4.9 - b_[:, 1]) / .3, 0, 1) * np.clip((b_[:, 1] - 2.7) / .3, 0, 1) * np.clip((b_[:, 2] - .2) / .3, 0, 1)      # not on the chest
         d[0][1]['body'] += s_ * mask[:, None] * F.get('defsharp', 1.0)
     meta = {'who': who, 'morphs': [m[0] for m in morph], 'meshes': [], 'defaults': F['defaults']}; blob = io.BytesIO()
     def put(a, diff=False):   # byte planes (and differences for indices) squeeze far better in gzip

@@ -4,7 +4,7 @@ from PIL import Image, ImageFilter
 from scipy.spatial import cKDTree
 C = np.array([0, 7.85, .5])                                   # middle of the skull (decimetres)
 AZ = [0, 18, 34, 48, 60, 72, 84, 100, 125, 155, 180]          # angle round the head, 0 = straight ahead
-HL = [8.24, 8.27, 8.24, 8.12, 7.95, 7.80, 7.62, 7.50, 7.20, 6.98, 6.92]     # height of the hairline there
+HL = [8.24, 8.20, 8.12, 7.99, 7.84, 7.72, 7.58, 7.50, 7.20, 6.98, 6.92]     # height of the hairline there
 def az(P): return np.degrees(np.arctan2(np.abs(P[..., 0]), P[..., 2] - C[2]))
 def above(P):
     """how far a point is above the hairline"""
@@ -12,7 +12,7 @@ def above(P):
 
 class Hair:
     def __init__(s, V, W, faces, g):
-        o = dict(n=430, seg=13, end=6.42, width=(.16, .27), lift=.03, wave=0, taper=.10, back=1.0, seed=5); o.update(g['gen']); r = np.random.default_rng(o['seed'])
+        o = dict(n=430, seg=13, end=6.42, width=(.16, .27), lift=.045, wave=0, taper=.10, back=1.0, seed=5); o.update(g['gen']); r = np.random.default_rng(o['seed'])
         u = np.unique(faces); u = u[V[u, 1] > 6.6]; H = V[u]; ear = (np.abs(H[:, 0]) > .70) & (H[:, 1] < 7.85); H = H[~ear]; hu = u[~ear]
         rad = H - C; hn = rad / np.linalg.norm(rad, axis=1, keepdims=True); tree = cKDTree(H)
         def ground(p):      # smooth height above the skull and outward direction
@@ -41,7 +41,8 @@ class Hair:
                     if o['back'] and q[2] > .22: q[2] -= .02
                 d = q - p; L += np.linalg.norm(d); d /= np.linalg.norm(d); p = q; path.append(p); nn.append(n)
             path = np.array(path); nn = np.array(nn); s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-            if s_[-1] < .25: continue
+            low = path[path[:, 1] < 7.1]
+            if s_[-1] < .25 or (len(low) and (np.hypot(low[:, 0], low[:, 2] - .33)[low[:, 2] > .1] < .62).any()): continue      # none may stray under the chin
             tt = np.linspace(0, s_[-1], seg + 1); Q = np.stack([np.interp(tt, s_, path[:, j]) for j in range(3)], 1); N = np.stack([np.interp(tt, s_, nn[:, j]) for j in range(3)], 1)
             out = Q - np.array([0, 0, .45]); out[:, 1] = 0; out /= np.linalg.norm(out, axis=1, keepdims=True) + 1e-6; m = np.clip((7.5 - Q[:, 1]) / .5, 0, 1)[:, None]; N = N * (1 - m) + out * m
             D = np.gradient(Q, axis=0); D /= np.linalg.norm(D, axis=1, keepdims=True) + 1e-9

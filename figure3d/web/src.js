@@ -23,7 +23,7 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
   const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .34; pm.dispose();
   const key = new THREE.DirectionalLight(0xffead6, 2.9); key.position.set(-9, 26, 16); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 19, bottom: -2, near: 5, far: 60 }); key.target.position.set(0, 8, 0);
-  const rim = new THREE.DirectionalLight(0xc9a8ff, .7); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
+  const rim = new THREE.DirectionalLight(0xd8d0ff, .45); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
   const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.ShadowMaterial({ opacity: .45 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
   const root = new THREE.Group(); S.add(root);
   const TL = new THREE.TextureLoader(), jobs = [];
@@ -46,7 +46,7 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
     else if (m.kind === 'hair') mt = new THREE.MeshStandardMaterial({ map: map_, roughness: .5, side: THREE.DoubleSide, alphaTest: .02, transparent: true, depthWrite: false });
     else { mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: m.fabric === 'rubber' ? .6 : .88, side: THREE.DoubleSide, sheen: m.fabric === 'rubber' ? 0 : .3, sheenRoughness: .7 }); if (m.fabric !== 'rubber') { mt.bumpMap = fabric(m.fabric); mt.bumpScale = .6; } }
     if (m.kind === 'skin') { mt.bumpMap = fabric('skin'); mt.bumpScale = .25; }
-    if (m.trim) mt.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 tx = texture2D(map, vMapUv); diffuseColor.rgb = mix(tx.rgb, diffuseColor.rgb * tx.rgb, tx.a);'); };   // zips and prints keep their own colour
+    if (m.trim) mt.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 tx = texture2D(map, vMapUv); diffuseColor.rgb = mix(tx.rgb, diffuseColor.rgb * tx.rgb, clamp((tx.a - .255) / .745, 0., 1.));'); };   // zips and prints keep their own colour
     if (m.nrm) { mt.normalMap = tex(m.nrm); mt.bumpMap = null; }
     const o = new THREE.Mesh(g, mt); o.castShadow = m.kind !== 'eye' && m.id !== 'lashes'; o.receiveShadow = true; o.frustumCulled = false; root.add(o);
     if (m.id === 'hair') { const f = mt.clone(); f.alphaTest = .03; f.transparent = true; f.depthWrite = false; const o2 = new THREE.Mesh(g, f); o2.renderOrder = 2; o2.receiveShadow = true; o2.frustumCulled = false; o.add(o2); soft.push(f); }   // second pass: soft strand ends over the solid middle
@@ -58,11 +58,30 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
     const w = {}, hat = (v, i) => Math.max(0, 1 - Math.abs(v * 2 - i));
     for (const n of meta.morphs) { const c = /^w(\d)m(\d)$/.exec(n); w[n] = c ? hat(st.weight, +c[1]) * hat(st.fitness, +c[2]) : st[n] || 0; } return meta.morphs.map(n => w[n]);
   }
+  function nearest(p, u, bare) {           // for every cloth point, the closest point of the layer below (found once)
+    const c = .3, H = new Map(), key = (x, y, z) => (x + 512) * 1048576 + (y + 512) * 1024 + z + 512, r = new Int32Array(p.length / 3).fill(-1);
+    for (let j = 0; j < u.length; j += 3) { if (bare && Math.abs(u[j]) > 1.58 && u[j + 1] < 3.5) continue; const k = key(Math.floor(u[j] / c), Math.floor(u[j + 1] / c), Math.floor(u[j + 2] / c)); let a = H.get(k); if (!a) H.set(k, a = []); a.push(j); }
+    for (let i = 0; i < p.length; i += 3) {
+      const X = Math.floor(p[i] / c), Y = Math.floor(p[i + 1] / c), Z = Math.floor(p[i + 2] / c); let best = .14;
+      for (let x = X - 1; x <= X + 1; x++) for (let y = Y - 1; y <= Y + 1; y++) for (let z = Z - 1; z <= Z + 1; z++) { const a = H.get(key(x, y, z)); if (a) for (const j of a) { const d = (p[i] - u[j]) ** 2 + (p[i + 1] - u[j + 1]) ** 2 + (p[i + 2] - u[j + 2]) ** 2; if (d < best) { best = d; r[i / 3] = j; } } }
+    } return r;
+  }
+  function layer(q, k) {             // cloth never sinks into what is worn below it, whatever the sliders say
+    for (const u in M) {
+      if (u === k) break; const b = M[u]; if (u !== 'body' && !(b.m.kind === 'cloth' && b.m.slot !== 'Shoes' && st.worn[u])) continue;
+      const near = (q.near ||= {})[u] ||= nearest(q.p, b.p, u === 'body'), p = q.p, B = b.p, N = b.n, gap = u === 'body' ? .035 : .075;
+      for (let i = 0; i < near.length; i++) {
+        const j = near[i]; if (j < 0 || (b.seen && !b.seen[j / 3])) continue; const x = N[j], y = N[j + 1], z = N[j + 2], l = Math.hypot(x, y, z) || 1, a = i * 3, d = ((p[a] - B[j]) * x + (p[a + 1] - B[j + 1]) * y + (p[a + 2] - B[j + 2]) * z) / l;
+        if (d < gap) { const t = Math.min(gap - d, .6) / l; p[a] += x * t; p[a + 1] += y * t; p[a + 2] += z * t; }
+      }
+    }
+  }
   function shape() {
     const w = weights(); let lo = 1e9;
     for (const k in M) {
       const q = M[k], { p, p0, n, tri, map } = q; p.set(p0);
       q.d.forEach((d, i) => { const f = d && w[i]; if (f) for (let j = 0; j < d.length; j++) p[j] += d[j] * f; });
+      if (q.m.kind === 'cloth' && q.m.slot !== 'Shoes' && st.worn[k]) layer(q, k);
       n.fill(0);
       for (let i = 0; i < tri.length; i += 3) {
         const a = tri[i] * 3, b = tri[i + 1] * 3, c = tri[i + 2] * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
@@ -81,9 +100,9 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
   }
   function dress() {
     for (const k in M) {
-      const q = M[k], hs = Object.entries(q.hide).filter(([g]) => st.worn[g]).map(([, b]) => b), src = q.idx, dst = q.g.index.array; let n = 0;
+      const q = M[k], hs = Object.entries(q.hide).filter(([g]) => st.worn[g]).map(([, b]) => b), src = q.idx, dst = q.g.index.array; let n = 0; if (q.m.colours) q.seen = new Uint8Array(q.p.length / 3);
       if (q.m.colours) { q.o.visible = !!st.worn[k]; q.o.material.color.set(st.colour[k]).multiplyScalar(1.45); }
-      for (let t = 0; t < src.length / 3; t++) if (!hs.some(b => b[t >> 3] >> (7 - (t & 7)) & 1)) { dst[n++] = src[t * 3]; dst[n++] = src[t * 3 + 1]; dst[n++] = src[t * 3 + 2]; }
+      for (let t = 0; t < src.length / 3; t++) if (!hs.some(b => b[t >> 3] >> (7 - (t & 7)) & 1)) { dst[n++] = src[t * 3]; dst[n++] = src[t * 3 + 1]; dst[n++] = src[t * 3 + 2]; if (q.seen) for (let c = 0; c < 3; c++) q.seen[q.map[src[t * 3 + c]]] = 1; }
       q.g.setDrawRange(0, n); q.g.index.needsUpdate = true;
     }
     shape();
