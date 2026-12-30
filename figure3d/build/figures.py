@@ -40,7 +40,7 @@ def paint_lucia(a, P, r):
     m = np.clip(brief + bra + strap, 0, 1)[..., None]; a = a * (1 - m) + dark * m
     # scalp: dark under the hair, with a soft uneven edge like fine baby hairs
     n = r.normal(0, 1, (256, 1024)); n = np.asarray(Image.fromarray(n.astype('f4')).resize(x.shape[::-1], Image.BILINEAR)); e = hair.above(P[..., :3]); hd = (y > 6.8) & (ax < .74)
-    h = (sm(-.09, .10, e + .016 * n) * (.93 + .06 * sm(8.2, 8.35, y)) * hd)[..., None]; a = a * (1 - h) + np.array([.038, .034, .033]) * h
+    h = (sm(-.09, .10, e + .035 * n) * (.93 + .06 * sm(8.2, 8.35, y)) * hd)[..., None]; a = a * (1 - h) + np.array([.038, .034, .033]) * h
     return a
 
 THEM, TCUFF = 1.12, 3.55
@@ -122,7 +122,7 @@ FIG['lucia'].update(
             'waist': [('torso/measure-waist-circ-incr', .8), ('stomach/stomach-pregnant-incr', .12)], 'hips': [('torso/measure-hips-circ-incr', .55), ('buttocks/buttocks-volume-incr', .3)]},
     defsharp=1.3, defaults={'weight': .5, 'fitness': 1.0, 'definition': 0, 'bust': 0, 'waist': 0, 'hips': 0},
     parts=[dict(id='eyes', src='high-poly', kind='eye', tex=__import__('mh').A + '/makehuman_system_assets_cc0/eyes/materials/brown_eye.png', credit=CC0, texfn=dark_eye), dict(id='lashes', src='eyelashes01', kind='hair', credit=CC0, size=512),
-           dict(id='hair', gen=dict(back=.55, lift=.05), kind='hair', credit='our own', texfn=lambda im, M, X: hair.strands((31, 25, 22)))],
+           dict(id='hair', gen=dict(back=.55, lift=.028, n=560, width=(.12, .22)), kind='hair', credit='our own', texfn=lambda im, M, X: hair.strands((31, 25, 22)))],
     garments=[
       dict(id='shorts', name='Pre-loved denim shorts', slot='Bottoms', kind='cloth', fabric='denim', split=1, cut=shorts_cut, cover=.45, rim=.14, credit='our own', texfn=shorts_tex, size=1536, hem=.05, legs=True, nohit=True,
            shell=dict(bones=__import__('mh').bones('spine', 'pelvis', 'thigh'), off=shorts_off, smooth=16), sim=dict(size=1.0, hold=shorts_hold, gap=.06, steps=45, grav=.004, bend=.5),

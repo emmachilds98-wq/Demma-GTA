@@ -34,7 +34,7 @@ pool = even(take('pool', 'Lucia_Caminos_02'), (py > edge) & (py < 7.86), .10)   
 gun = even(take('gun', 'Lucia_Caminos_13'), ax > .3, .0)                                         # only the bridge of the nose, which sunglasses hide in the other
 wp = np.maximum(sm(.03, -.05, py - edge), sm(7.865, 7.92, py)); wg = sm(.12, .07, ax) * sm(7.80, 7.74, py) * (1 - wp); wm = sm(.13, .06, ax) * sm(7.74, 7.80, py) * (1 - wp); wp = wp + wm; ws = np.clip(1 - wp - wg, 0, 1)
 r = near_ * ws[..., None] + pool * wp[..., None] + gun * wg[..., None]
-soft = np.maximum(.55 * np.exp(-((ax - .30) / .24) ** 4 - ((py - 7.68) / .15) ** 4) * (1 - np.exp(-((ax - .28) / .20) ** 4 - ((py - 7.665) / .062) ** 4)) * ~ell(.30, 7.815, .27, .055), .55 * sm(7.86, 7.95, py)); soft = gf(soft, 5)[..., None]      # less eye shadow, a calmer forehead
+soft = np.maximum(.55 * np.exp(-((ax - .30) / .24) ** 4 - ((py - 7.68) / .15) ** 4) * (1 - np.exp(-((ax - .28) / .20) ** 4 - ((py - 7.665) / .062) ** 4)) * ~ell(.30, 7.815, .27, .055), np.maximum(.8 * sm(7.86, 7.95, py), .6 * sm(.15, .10, ax) * sm(7.42, 7.5, py) * sm(7.86, 7.8, py))); soft = gf(soft, 5)[..., None]      # less eye shadow, a calmer forehead
 q = r.mean(2, keepdims=True); r = r * (1 - soft) + (.45 * (.6 * q + .4 * r) + .55) * soft
 side = np.interp(py, [6.6, 6.75, 7.0, 7.25, 7.5, 7.7, 7.9, 8.1], [.18, .28, .40, .48, .54, .56, .52, .42])      # how far out the pictures are clean, by height
 al = have * sm(0, .13, side + .05 - ax) * sm(.12, .4, nz) * sm(6.62, 6.74, py) * sm(8.13, 8.0, py)
