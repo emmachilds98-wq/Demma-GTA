@@ -2,6 +2,7 @@
 // Usage (repo root): node tools/look.js "#collect" [--ch 3] [--width 420] [--click "<css>"]... [--eval "<js>"]... [--wait 1500] [--shot out.png]
 //   Serves the repo, seeds a save at the chapter given (welcome closed), opens the address, runs each --click (a JS click, so overlays never block it)
 //   and --eval in order, prints each --eval result on one line, page errors last, and saves a phone-width picture when --shot is given.
+//   --q "?vi=1" adds a query, e.g. to open the new design.
 // Prints only what you asked for. Changes nothing in the repo.
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
@@ -16,7 +17,7 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }), errs = [];
   p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
   await p.addInitScript(c => { if (!sessionStorage.getItem("look")) { sessionStorage.setItem("look", 1); localStorage.setItem("leonida-guide", JSON.stringify({ done: {}, ch: c, fch: c, v2: 1 })); } }, ch);
-  await p.goto(`http://localhost:${srv.address().port}/${hash}`); await p.waitForTimeout(WAIT);
+  await p.goto(`http://localhost:${srv.address().port}/${one("--q", "")}${hash}`); await p.waitForTimeout(WAIT);
   await p.evaluate(() => { const w = document.querySelector("#welcome"); if (w && !w.hidden) { const x = w.querySelector("[data-wclose]"); if (x) x.click(); } }); await p.waitForTimeout(300);
   for (const [k, v] of steps) {
     if (k === "--click") { const ok = await p.evaluate(s => { const e = document.querySelector(s); if (e) e.click(); return !!e; }, v); if (!ok) console.log(`click: nothing matches ${v}`); await p.waitForTimeout(WAIT); }
