@@ -21,13 +21,17 @@ const SHELL = new Set(CORE);
    data always match. NOW (in CACHE) names the version in use. A page asks "refresh" after opening (verChk in js/core.js); the worker then fetches the new version
    in the background and answers "ready". No saved copy yet, or "dev" (local previews): straight from the network, as before. */
 const APPK = "leonida-app-", NOW = "app-now";
+/* 30 Dec 2026 (Emma, iPhone: "Response served by service worker has redirections", nothing opened): Cloudflare answers /index.html with a redirect to /, and a browser
+   refuses to open a page from a saved answer that was redirected. So the page is only ever fetched as "./", and every answer goes through clean(), which also repairs a bad copy already on a phone. */
+const clean = async r => r && r.redirected ? new Response(await r.blob(), {status: r.status, statusText: r.statusText, headers: {"content-type": r.headers.get("content-type") || "text/html; charset=utf-8", "date": r.headers.get("date") || new Date().toUTCString()}}) : r;
+const GET = CORE.filter(u => u !== "index.html");
 const inUse = async () => { const r = await (await caches.open(CACHE)).match(NOW), k = r && await r.text(); return k && await caches.has(k) ? k : ""; };
 const liveV = async () => { try { const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}); return r.ok ? (await r.json()).v || "" : ""; } catch (e) { return ""; } };
 const pinned = new Map(); /* which version each open page started with: its later files come from the same one */
 let navAt = 0, busy = null;
 const refresh = () => busy || (busy = (async () => { const v = await liveV(); if (!v) return ""; const k = APPK + v; if (await inUse() === k) return v;
   await caches.delete(k); const c = await caches.open(k); /* "no-cache": unchanged files answer 304, so only what changed is downloaded */
-  try { let i = 0; await Promise.all(Array.from({length: 6}, async () => { while (i < CORE.length) { const u = CORE[i++], r = await fetch(u, {cache: "no-cache"}); if (!r.ok) throw u; await c.put(u === "./" ? "index.html" : u, r); } }));
+  try { let i = 0; await Promise.all(Array.from({length: 6}, async () => { while (i < GET.length) { const u = GET[i++], r = await fetch(u, {cache: "no-cache"}); if (!r.ok) throw u; await c.put(u === "./" ? "index.html" : u, await clean(r)); } }));
     const b = await (await c.match("build.js")).text(); if (!b.includes(v) || await liveV() !== v) throw "version moved on"; }
   catch (e) { await caches.delete(k); return ""; }
   while (Date.now() - navAt < 8000) await new Promise(r => setTimeout(r, 1000)); /* never swap while a page is still loading its files */
@@ -49,7 +53,7 @@ self.addEventListener("fetch", e => {
   if (page || SHELL.has(rel)) { if (r.cache === "reload" || r.cache === "no-store" || u.searchParams.has("fresh")) return;
     const key = page ? "index.html" : rel;
     e.respondWith((async () => { let k = pinned.get(e.clientId); if (page) { navAt = Date.now(); k = await inUse(); if (e.resultingClientId && k) { pinned.set(e.resultingClientId, k); if (pinned.size > 12) pinned.delete(pinned.keys().next().value); } } else if (!k) k = await inUse();
-      const hit = k && await caches.open(k).then(c => c.match(key)); return hit || fetch(r).catch(async () => (await caches.match(key)) || Response.error()); })());
+      const hit = k && await caches.open(k).then(c => c.match(key)); return hit ? clean(hit) : fetch(r).catch(async () => (await clean(await caches.match(key))) || Response.error()); })());
     return;
   }
   const opt = {ignoreSearch: !/\/(mt|pt)\//.test(u.pathname)};

@@ -53,6 +53,8 @@ jobs:
         run: node tools/check_accuracy.js
       - name: Smoke (every view at 420 px)
         run: node tools/smoke.js
+      - name: Saved copy (service worker) opens, recovers and works offline
+        run: node tools/check_sw.js
 
   deploy:
     needs: checks
