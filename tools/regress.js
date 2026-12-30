@@ -957,6 +957,24 @@ const srv = http.createServer((q, r) => {
     const n0 = await q.evaluate(() => +document.body.dataset.lyn); await q.evaluate(() => document.querySelector('#pinSheet .mfr[data-mf="pc:gas"]').click()); await q.waitForTimeout(600);
     const n1 = await q.evaluate(() => +document.body.dataset.lyn); t(n0 - n1 === 2 || n1 - n0 === 2, "fan layers: the joined spots follow the Gas stations switch", n0 + " -> " + n1);
     await ctx3.close(); }
+  // 30 Dec 2026 (Emma: "Your look now stays on guide"; dark screens): the app must start cleanly from ANY saved place, and the tab bar must work straight after
+  { const bad = [], subs = await p.evaluate(() => SUBS.filter(x => x !== "home")), cats = await p.evaluate(() => LKAREA.flatMap(a => a[2])); /* every Your look tab and every Guide page */
+    const c5 = await b.newContext({ viewport: { width: W, height: 860 }, serviceWorkers: "block" }), q = await c5.newPage(); q.setDefaultTimeout(8000); let er = []; q.on("pageerror", e => er.push(e.message)); q.on("console", m => { if (m.type() === "error" && /Error/.test(m.text())) er.push(m.text().slice(0, 90)); });
+    await q.route("**/blank.html", r => r.fulfill({ contentType: "text/html", body: "<p>blank" })); await q.goto(base + "blank.html");
+    for (const [sub, lkCat] of [...subs.map(x => [x, "h"]), ...[...new Set([...cats, "of", "mine"])].map(x => ["looks", x])]) { er = [];
+      await q.goto(base + "blank.html"); await q.evaluate(o => localStorage.setItem("leonida-guide", JSON.stringify(o)), { ch: 3, fch: 3, done: { "m1-0": 1 }, welc: 1, v2: 1, sub, lkCat });
+      await q.goto(base + "index.html#more"); await q.waitForFunction(() => document.documentElement.classList.contains("up")).catch(() => er.push("never opened")); await q.click("#tabs [data-v=looks]").catch(() => er.push("tab not tappable")); await q.waitForTimeout(60);
+      const st = await q.evaluate(() => { const o = [...document.querySelectorAll(".sub")].filter(x => x.offsetHeight).map(x => x.id).join(); return o === "sub-looks" && getComputedStyle(document.getElementById("boot")).display === "none" ? "" : "shows " + (o || "nothing"); }); if (st || er.length) bad.push(`${sub}/${lkCat}: ${st} ${er[0] || ""}`); }
+    t(!bad.length, "start-up: opens from every saved page and Your look opens from its tab", bad.slice(0, 4).join("; "));
+    /* a page whose drawing breaks still opens, with a line and Try again */
+    const sd = await q.evaluate(() => { const k = renderMoney; SUBD.add("money"); const o = SUBR.money; SUBR.money = () => { throw new Error("test"); }; go("money", true); const r = !!document.querySelector("#sub-money.on>.drawer:not([hidden])"); SUBR.money = o; SUBD.add("money"); go("tips", true); go("money", true); return r && document.querySelector("#sub-money>.drawer").hidden; });
+    t(sd, "start-up: a page that fails to draw still opens and says so");
+    /* full-screen layers set body classes (app.css relies on them) */
+    const oc = await q.evaluate(async () => { const w = () => new Promise(r => setTimeout(r, 60)), L = document.getElementById("lightbox"); L.hidden = false; await w(); const a = document.body.classList.contains("o-lightbox"); L.hidden = true; await w(); return a && !document.body.classList.contains("o-lightbox"); });
+    t(oc, "layers: opening and closing the picture viewer sets and clears its body class");
+    await q.evaluate(() => { location.hash = "photos"; }); await q.waitForTimeout(500); await q.route(/\/(img|op)\/.*/, r => r.abort());
+    const lb = await q.evaluate(async () => { const g = document.querySelector("#sub-photos [data-gview]").dataset.gview; lbOpen(g, picsOf(g).length - 1); for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 100)); const e = document.querySelector("#lightbox .lbno"); if (e && /didn't load/.test(e.textContent)) return true; } return document.getElementById("lightbox").innerHTML.slice(0, 200); }).catch(e => String(e));
+    t(lb === true, "picture viewer: a picture that can't load says so instead of a dark screen", String(lb)); await c5.close(); }
   await b.close(); srv.close();
   console.log(`width ${W}: ${ok.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : ""));
   process.exit(fails.length ? 1 : 0);

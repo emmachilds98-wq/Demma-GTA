@@ -29,6 +29,20 @@
 </header>
 <div class="snav" id="sideNav" hidden><div class="snbg" data-snx></div><nav class="snp" aria-label="All areas of the guide"></nav></div>
 
+<!-- 30 Dec 2026 (Emma: dark screens): shown until the app has started; if a file fails or takes too long it says so and offers a fresh try, never a blank page -->
+<div id="boot" role="status"><i aria-hidden="true"></i><b>Opening the guide…</b><p hidden></p><button type="button" hidden>Try again</button></div>
+<script>
+(() => { const B = document.getElementById("boot"), up = () => document.documentElement.classList.contains("up"), K = "lgBoot"; let bad = false, lost = false;
+  const fresh = async () => { try { if (window.caches) for (const k of await caches.keys()) if (k !== "leonida-keep") await caches.delete(k); if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) {} location.reload(); };
+  const say = t => { if (up()) return; B.classList.add("bad"); B.querySelector("b").textContent = "The guide didn't open fully"; const p = B.querySelector("p"); p.textContent = t; p.hidden = false; B.querySelector("button").hidden = false; };
+  const fail = () => { if (up() || bad) return; bad = true; let n = 0; try { n = +sessionStorage.getItem(K) || 0; } catch (e) {}
+    if (!n && navigator.onLine) { try { sessionStorage.setItem(K, 1); } catch (e) { say("Your ticks are safe. Tap to load it again."); return; } setTimeout(() => { if (!up()) fresh(); }, 600); } /* one quiet retry with a clean copy */
+    else say(navigator.onLine ? "Your ticks are safe. Tap to load it again." : "There's no signal and no saved copy yet. Your ticks are safe."); };
+  addEventListener("error", e => { const t = e.target; if (t && (t.tagName === "SCRIPT" || t.rel === "stylesheet")) { lost = true; fail(); } else if (e.error && !up()) fail(); }, true);
+  window.bootOk = () => { let n = 0; try { n = +sessionStorage.getItem(K) || 0; } catch (e) {} if (bad && (lost || !n)) return; /* a missing file, or a first slip: retry; a slip that stays still opens the app */ document.documentElement.classList.add("up"); try { sessionStorage.removeItem(K); } catch (e) {} };
+  setTimeout(() => { if (!up() && !bad) { B.querySelector("b").textContent = "Still loading: the signal looks weak…"; const b = B.querySelector("button"); b.hidden = false; } }, 12000);
+  B.querySelector("button").addEventListener("click", fresh); })();
+</script>
 <main class="app">
   <div class="welc" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wH"></div>
   <div class="welc ipg" id="itemPg" hidden role="dialog" aria-modal="true" aria-labelledby="ipH"></div>
@@ -497,6 +511,7 @@
 <script src="js/events.js"></script>
 <script src="js/home.js"></script>
 <script src="js/looks.js"></script>
+<script>bootOk();</script>
 
 </body>
 </html>

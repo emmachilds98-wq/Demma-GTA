@@ -311,9 +311,10 @@ document.addEventListener("click", e => {
   /* Emma 8 Dec 2026: "a refresh button on the top bar somewhere to pull the latest version". Asks the service worker to update, fetches the page and data
      files past every cache (the service worker stores the fresh copies) and reloads; a note after the reload says it worked */
   if (e.target.closest("#rfBtn")) { const b = $("#rfBtn"); if (b.classList.contains("go")) return; b.classList.add("go");
-    (async () => { try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (er) {}
-      const urls = ["./", "index.html", ...[...document.querySelectorAll('script[src^="data/"]')].map(x => x.getAttribute("src"))];
-      await Promise.all(urls.map(u => fetch(u, {cache:"reload"}).catch(() => {})));
+    (async () => { try { const n = navigator.serviceWorker, r = n && await n.getRegistration(); if (r) await r.update();
+        /* the worker fetches the whole new version first, so the reload is quick and never half old, half new (30 Dec 2026) */
+        if (n && n.controller) await new Promise(res => { n.addEventListener("message", res, {once:true}); n.controller.postMessage("refresh"); setTimeout(res, 45000); });
+        else await Promise.all(["./", ...[...document.querySelectorAll("script[src],link[rel=stylesheet]")].map(x => x.getAttribute("src") || x.getAttribute("href"))].map(u => fetch(u, {cache:"reload"}).catch(() => {}))); } catch (er) {}
       try { sessionStorage.setItem("rfDone", 1); } catch (er) {} location.reload(); })(); return; }
   if (e.target.closest("#brandBtn")) { if (st.wNeed) { welcome(); return; } if (!$("#sideNav").hidden) { snClose(); return; } snOpen(); return; }
   if (e.target.closest("[data-snx]")) { snClose(); return; }

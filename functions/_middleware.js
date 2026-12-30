@@ -11,12 +11,12 @@ const locked = () => new Response(`<!doctype html><html lang="en-GB"><head><meta
 <form onsubmit="var v=this.k.value.trim(),m=/[?&]key=([^&#]+)/.exec(v);location.href='/?key='+(m?m[1]:encodeURIComponent(v))+location.hash;return false"><input name="k" autocomplete="off" aria-label="Link or key"><button>Open</button></form></main></body></html>`,
   {status: 403, headers: {"content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow"}});
 
-/* 14 Dec 2026: thumbnails live in 256 bundles on the private site (tools/bundle_thumbs.py, Cloudflare's 20,000-file limit).
-   /op/t/<name> is answered from op/tb/<fnv1a(name) % 256>.bin: 4-byte index length, JSON index {name: [offset, length]}, bytes. */
+/* 14 Dec 2026: thumbnails live in 512 bundles (256 until 30 Dec 2026) on the private site (tools/bundle_thumbs.py, Cloudflare's 20,000-file limit).
+   /op/t/<name> is answered from op/tb/<fnv1a(name) % 512>.bin: 4-byte index length, JSON index {name: [offset, length]}, bytes. */
 const TB = new Map();
 const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
 const thumb = async (ctx, url, name) => {
-  const b = fnv(name) % 256;
+  const b = fnv(name) % 512;
   let e = TB.get(b);
   if (!e) {
     const r = await ctx.env.ASSETS.fetch(new URL("/op/tb/" + b + ".bin", url));

@@ -1,6 +1,5 @@
 /* Offline cache for the guide (docs/archive/REVIEW.md item 2).
-   The page and its data files (data/*.js): network first, so a new version shows as soon as there is signal; the saved copy when offline.
-   The data files go with the page, so the page never runs with an older copy of its data.
+   The page, its script and its data files: the saved copy at once, whole versions only (see APPK below).
    Everything else (map, fonts, pictures, tiles): the saved copy at once, refreshed in the background.
    Map tiles (mt/, pt/) match their ?v= too, so bumping the tile version in index.html really fetches new tiles.
    More > "Check for update" still clears all of this and reloads (except the offline copy).
@@ -14,36 +13,48 @@ const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events",
 const CORE = ["./", "index.html", "build.js", ...DATA, ...APP, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
   "vendor/fonts/Archivo-normal-400-800.woff2", "vendor/fonts/Archivo-italic-700-900.woff2",
   "vendor/fonts/BarlowCondensed-normal-600.woff2", "vendor/fonts/BarlowCondensed-normal-700.woff2", "vendor/fonts/BarlowCondensed-normal-800.woff2"];
-let staleUntil = 0; /* set when the page opened from the saved copy: its data files follow it for a minute */
-let upd = false; /* true when this worker replaces an older one: open pages then reload into the new version (9 Dec 2026) */
-self.addEventListener("install", e => { upd = !!self.registration.active; e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())
-  .then(() => upd && self.clients.matchAll({type: "window"}).then(cs => cs.forEach(c => c.navigate(c.url).catch(() => {}))))); });
+const SHELL = new Set(CORE);
+/* 30 Dec 2026 (Emma: dark screens and slow opening): the app itself (page, styles, script, data) now opens from the saved copy at once, on any signal.
+   Each version is saved whole in its own cache, "leonida-app-<commit>", and only becomes the one in use when every file of it has arrived, so page, script and
+   data always match. NOW (in CACHE) names the version in use. A page asks "refresh" after opening (verChk in js/core.js); the worker then fetches the new version
+   in the background and answers "ready". No saved copy yet, or "dev" (local previews): straight from the network, as before. */
+const APPK = "leonida-app-", NOW = "app-now";
+const inUse = async () => { const r = await (await caches.open(CACHE)).match(NOW), k = r && await r.text(); return k && await caches.has(k) ? k : ""; };
+const liveV = async () => { try { const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}); return r.ok ? (await r.json()).v || "" : ""; } catch (e) { return ""; } };
+const pinned = new Map(); /* which version each open page started with: its later files come from the same one */
+let navAt = 0, busy = null;
+const refresh = () => busy || (busy = (async () => { const v = await liveV(); if (!v) return ""; const k = APPK + v; if (await inUse() === k) return v;
+  await caches.delete(k); const c = await caches.open(k); /* "no-cache": unchanged files answer 304, so only what changed is downloaded */
+  try { let i = 0; await Promise.all(Array.from({length: 6}, async () => { while (i < CORE.length) { const u = CORE[i++], r = await fetch(u, {cache: "no-cache"}); if (!r.ok) throw u; await c.put(u === "./" ? "index.html" : u, r); } }));
+    const b = await (await c.match("build.js")).text(); if (!b.includes(v) || await liveV() !== v) throw "version moved on"; }
+  catch (e) { await caches.delete(k); return ""; }
+  while (Date.now() - navAt < 8000) await new Promise(r => setTimeout(r, 1000)); /* never swap while a page is still loading its files */
+  const old = await inUse(); await (await caches.open(CACHE)).put(NOW, new Response(k));
+  for (const x of await caches.keys()) if (x.startsWith(APPK) && x !== k && x !== old) await caches.delete(x);
+  return v; })().catch(() => "").finally(() => { busy = null; }));
+self.addEventListener("install", e => { e.waitUntil(self.skipWaiting()); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP && !k.startsWith(APPK)).map(k => caches.delete(k))))
+  .then(async () => { const c = await caches.open(CACHE); for (const r of await c.keys()) if (SHELL.has(new URL(r.url).pathname.slice(new URL("./", location).pathname.length))) await c.delete(r); /* single files the old worker kept */ })
+  .then(() => self.clients.claim())); });
+self.addEventListener("message", e => { if (e.data !== "refresh") return; const c = e.source; e.waitUntil(refresh().then(v => { if (c) c.postMessage({ready: v}); })); });
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin || u.pathname.includes("/api/")) return; /* api/sync (cross-device sync) always goes to the network */
   if (u.pathname.startsWith("/cdn-cgi/")) return; /* 11 Dec 2026: Cloudflare Access sign-in pages, never cached as the app */
   if (/\/version\.json$/.test(u.pathname)) return; /* always the network: it says which version is live */
-  const page = r.mode === "navigate" || /\/(index\.html)?$/.test(u.pathname);
-  const data = /\/((?:data|js)\/[\w-]+\.js|build\.js|app\.css)$/.exec(u.pathname);
-  if (page || data) {
-    const key = page ? "index.html" : data[1];
-    /* 28 Dec 2026 (round four): on a weak signal the app used to wait for the network before opening (100 s in a test with a slow connection).
-       Now the page waits at most 3 s, then opens from the saved copy; its data files then come from the saved copy too, so page and data always match.
-       The fresh copy still downloads in the background, and the app's own version check offers it once it's in. */
-    const net = fetch(r).then(res => { if (res.ok) { const c = res.clone(); e.waitUntil(caches.open(CACHE).then(ca => ca.put(key, c))); } return res; });
-    const saved = () => caches.match(key);
-    if (!page && Date.now() < staleUntil) { e.respondWith(saved().then(hit => hit || net)); e.waitUntil(net.catch(() => {})); return; }
-    e.respondWith(new Promise(done => { let over = false;
-      const t = setTimeout(() => saved().then(hit => { if (hit && !over) { over = true; if (page) staleUntil = Date.now() + 60000; done(hit); } }), page ? 3000 : 8000);
-      net.then(res => { if (!over) { over = true; clearTimeout(t); if (page) staleUntil = 0; done(res); } })
-        .catch(() => saved().then(hit => { if (!over) { over = true; clearTimeout(t); done(hit || Response.error()); } })); }));
-    e.waitUntil(net.catch(() => {}));
+  if (u.searchParams.has("key")) return; /* the private site's share link sets its cookie on the server */
+  const page = r.mode === "navigate" ? /\/(index\.html)?$/.test(u.pathname) : /\/index\.html$/.test(u.pathname), rel = u.pathname.slice(new URL("./", location).pathname.length);
+  if (page || SHELL.has(rel)) { if (r.cache === "reload" || r.cache === "no-store" || u.searchParams.has("fresh")) return;
+    const key = page ? "index.html" : rel;
+    e.respondWith((async () => { let k = pinned.get(e.clientId); if (page) { navAt = Date.now(); k = await inUse(); if (e.resultingClientId && k) { pinned.set(e.resultingClientId, k); if (pinned.size > 12) pinned.delete(pinned.keys().next().value); } } else if (!k) k = await inUse();
+      const hit = k && await caches.open(k).then(c => c.match(key)); return hit || fetch(r).catch(async () => (await caches.match(key)) || Response.error()); })());
     return;
   }
   const opt = {ignoreSearch: !/\/(mt|pt)\//.test(u.pathname)};
   e.respondWith(caches.open(KEEP).then(kc => kc.match(r, opt)).then(kept => kept || caches.open(CACHE).then(ca => ca.match(r, opt).then(hit => {
-    const net = fetch(r).then(res => { if (res.ok && res.type === "basic") ca.put(r, res.clone()).then(() => { if (++puts % 40 === 0) trim(); }); return res; }).catch(() => hit);
+    /* a saved picture or tile is used as it is for a week; it used to be downloaded again every time it was shown */
+    if (hit && Date.now() - (Date.parse(hit.headers.get("date")) || 0) < 6048e5) return hit;
+    const net = fetch(r).then(res => { if (res.ok && res.type === "basic") ca.put(r, res.clone()).then(() => { if (++puts % 40 === 0) trim(); }).catch(() => {}); return res; }).catch(() => hit || Response.error());
     if (hit) { e.waitUntil(net); return hit; }
     return net;
   }))));

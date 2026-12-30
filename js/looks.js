@@ -811,19 +811,6 @@ document.addEventListener("input", e => { if (e.target.id === "lkQ") { lkV.q = e
 document.addEventListener("change", e => { const t = e.target; if (t.id === "lkSal") { lkV.sal = +t.value; lkV.show = 48; renderLooks(); } else if (t.id === "lkSort") { lkV.sort = t.value; renderLooks(); } else if (t.id === "ciS") { ciV.ord = t.value; ciV.show = 80; renderLooks(); } else if (t.id === "ttS") { ttV.ord = t.value; ttV.show = 80; renderLooks(); } else if (t.id === "lkShow") { if (t.value === "all") delete st.lkHf; else st.lkHf = t.value; lkV.show = 48; save(); renderLooks(); } else if (t.matches && t.matches("input[data-id^=mj],input[data-id^=ml]") && t.closest("#sub-looks")) setTimeout(renderLooks, 0); });
 /* the guide's search also finds looks */
 $("#q").addEventListener("sqdone", e => { const q = e.target.value.trim().toLowerCase(); if (q.length < 2) return; const has = sqHas(q), an = c => (LKAREA.find(a => a[2].includes(c)) || [0, ""])[1], hits = LOOKS.filter(l => has(l.n + " " + an(l.c) + " " + (l.w === "J" ? "jason" : l.w === "L" ? "lucia" : ""))).slice(0, 24); if (!hits.length) return; $("#resH").textContent = "Results"; const emp = $("#resList .empty"); if (emp) emp.remove(); $("#resList").insertAdjacentHTML("beforeend", `<div class="grp">Looks</div><div class="lkgrid">${hits.map(lkCard).join("")}</div>`); });
-if (document.body.dataset.view === "more" && st.sub === "looks") renderLooks(); /* otherwise setSub("looks") draws it when first opened (REVIEW-2 #7) */
-
-
-
-{ const nx = nextMain(); if (nx) st.ch = nx.ch; }
-if (st.fch === undefined) st.fch = st.ch;
-$("#colTabs button").classList.add("on");
-setSub(SUBS.includes(st.sub) ? st.sub : "money");
-applyLook(); tracker(); renderFiltered(); fromHash();
-/* Emma, 6 Dec 2026 (iPhone): the browser's top strip took a fixed near-black colour, which darkened the very top above a light bar.
-   It now takes the top bar's own colour, and follows theme and style changes */
-{ const syncTop = () => { const h = document.querySelector("header.top"), m = document.querySelector('meta[name="theme-color"]'); if (!h || !m) return; const c = getComputedStyle(h).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") m.setAttribute("content", c); };
-  syncTop(); new MutationObserver(syncTop).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "data-style", "class"]}); try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTop); } catch (e) {} }
 /* Dress up (29 Dec 2026, Emma picked V11 and "The dress up is especially better than ours I want that"): GamerFits-style builder on the Outfits tab.
    The character stands in the middle with a slot for each part down both sides, the running total sits top right and a Directions bar says how many shop stops it takes.
    Picks are saved per character in st.dress {J|L: {slot: [brand, piece, colour]}}; pieces ticked Got cost nothing and need no stop. Everything comes from CLOTHES, so prices, pictures and pins match the Clothes cards. */
@@ -878,3 +865,19 @@ document.addEventListener("click", e => { const t = e.target, on = q => t.closes
   else if (on("[data-dushuf]")) { st.dress = st.dress || {}; const P = st.dress[w] = {}; ["top", "bot", "shoe", ...DUS.slice(0).map(x => x[0]).filter(s => !["top", "bot", "shoe"].includes(s) && Math.random() < .4)].forEach(s => { const q = duV.q; duV.q = ""; const R = duRows(w, s).filter(x => !/^Found/.test(x.b)); duV.q = q; if (R.length) { const x = R[Math.random() * R.length | 0], cs = ciCols(x.r); P[s] = [x.b, x.n, cs[Math.random() * cs.length | 0] || ""]; } }); save(); sync(); renderLooks(); }
 });
 document.addEventListener("input", e => { if (e.target.id !== "duQ") return; duV.q = e.target.value; duV.show = 30; const box = document.querySelector(".du .durows"); if (box) box.innerHTML = duList(duWho(st.lkWho || "J")); });
+
+/* START-UP: keep this the last block of the last script. 30 Dec 2026: Dress up was added below it, so opening the app on Your look > Outfits drew the page before Dress up existed,
+   stopped the whole start-up and left the Guide page showing under every tab until the saved page changed */
+if (document.body.dataset.view === "more" && st.sub === "looks") safeDraw("sub-looks", renderLooks); /* otherwise setSub("looks") draws it when first opened (REVIEW-2 #7) */
+
+
+
+{ const nx = nextMain(); if (nx) st.ch = nx.ch; }
+if (st.fch === undefined) st.fch = st.ch;
+$("#colTabs button").classList.add("on");
+setSub(SUBS.includes(st.sub) ? st.sub : "money");
+applyLook(); tracker(); renderFiltered(); fromHash();
+/* Emma, 6 Dec 2026 (iPhone): the browser's top strip took a fixed near-black colour, which darkened the very top above a light bar.
+   It now takes the top bar's own colour, and follows theme and style changes */
+{ const syncTop = () => { const h = document.querySelector("header.top"), m = document.querySelector('meta[name="theme-color"]'); if (!h || !m) return; const c = getComputedStyle(h).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") m.setAttribute("content", c); };
+  syncTop(); new MutationObserver(syncTop).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme", "data-style", "class"]}); try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncTop); } catch (e) {} }
