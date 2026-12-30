@@ -48,6 +48,9 @@ const ipSpot = id => { const i = mapAll("all").find(x => x.id === id); if (!i) r
 const clueOn = id => st.clue === 1 && !st.done[id] && /^[er]\d/.test(id);
 const clueHint = id => { const X = (id[0] === "e" ? (typeof SECX !== "undefined" && SECX[id]) : (typeof ENCX !== "undefined" && ENCX[id])) || {}; return typeof X.start === "string" ? X.start.replace(/<[^>]+>/g, "") : ""; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-unclue]"); if (!b) return; const w = b.closest(".win"); if (w) w.classList.remove("clue"); b.closest(".cluebx").remove(); });
+/* V14 (29 Dec 2026, Emma's own idea "On your way"): up to three secrets, encounters, finds or activities open at her chapter and not done, within about 600 m of where a mission starts */
+const onWay = g => { if (!g || typeof mapAll !== "function") return ""; const c = st.ch || 1, L = mapAll(c).filter(i => ["sec", "enc", "col", "act"].includes(i.t) && !st.done[i.id] && i.ch <= c).map(i => { const p = placeOf(i); return p && p.g && p.how !== "rand" ? [i, Math.hypot(p.g[0] - g[0], p.g[1] - g[1])] : null; }).filter(x => x && x[1] < 600).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  return L.length ? `<div class="onway"><b>On your way</b>${L.map(([i, d]) => `<button type="button" class="lnk" data-mpin="${i.id}">${i.n}</button> <small>${typeLab(i)} · ${fmtD(d)}</small>`).join("<br>")}</div>` : ""; };
 const saTx = id => (typeof SHORT !== "undefined" && SHORT[id]) || "";
 const saBox = (id, lead) => { const t = saTx(id); return t ? `<div class="iplead sa"><b>Short answer</b><p>${t}</p></div>` : lead ? `<p class="iplead">${lead}</p>` : ""; };
 const ipPage = (id, o) => { const S = o.secs.filter(x => x[2]), ls = o.list || [], got = ls.filter(x => st.done[x[0]]).length, ix = ls.findIndex(x => x[0] === id), nav = (x, l) => x ? `<button type="button" class="ab" data-ipg="${x[0]}">${l === "p" ? "‹ " : ""}${x[1]}${l === "n" ? " ›" : ""}</button>` : "";
@@ -76,7 +79,7 @@ const ipStory = id => { let x;
     return ipPage(id, {name:x.n, sub:`Chapter ${x.ch} · ${x.t === "m" ? "story mission" : x.t === "s" ? "side quest" : "optional mission"} · ${mNo(x)} of ${L.length}`, bds:badges(x) + missB(id) + ptBadge(id), lead:x.o,
       facts:ipRow("Play as", x.w ? WHOT[x.w].replace(/^Play as |^Uses both: t/, a => /^U/.test(a) ? "Both: t" : "") : "Check the map icon") + ipRow("How to start", W && W.start ? "" : x.hs) + ipRow("You get", x.get),
       secs:[["pre", "Before", ipMiss(id) + (x.fl.includes("p") ? '<div class="cal r"><b>No return</b><p>Finish what you want from this chapter and make a manual save first.</p></div>' : "") + missionLinks(id) + waitCal(waitOf(id, x.n)), "Before you start"],
-        ["map", "Where", sp ? ipFig(sp.g, sp.exact ? 0 : 150, `data-msmap="${id}"`, sp.near) : "", "Where it starts"], ["st", "Steps", W ? walkHtml(x.n, 1) : "", "Step by step"],
+        ["map", "Where", sp ? ipFig(sp.g, sp.exact ? 0 : 150, `data-msmap="${id}"`, sp.near) + onWay(sp.g) : "", "Where it starts"], ["st", "Steps", W ? walkHtml(x.n, 1) : "", "Step by step"],
         ["ch", "Choices", CHOICES[x.n] ? choiceBox(x.n) : x.pk ? `<div class="pk">Pick: ${x.pk}</div>` : ""], ["tip", "Tips", (x.tip ? tipHtml(x.tip) : "") + (W && W.tips && W.tips.length ? `<div class="tipl"><ul>${W.tips.map(t => `<li>${t}</li>`).join("")}</ul></div>` : "")], ["pic", "Pictures", wkStrip(WKM[x.n], x.ch, id, 1)]],
       gl:[["Video walkthrough", vidUrl(x.n, " walkthrough")]], map:msBtn(x), photo:0, more:`Chapter ${x.ch} missions`, list:L.map(m => [m.id, m.n, m.ch])}); }
   if (/^sq/.test(id)) { const k = id.slice(2).split("-"); x = (SIDE[k[0]] || [])[+k[1]]; if (!x) return ""; const W = typeof WALK !== "undefined" && WALK[id], ch = sqCh(id), fl = x[2] || "";

@@ -1056,6 +1056,8 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2026-12-30","Area pages list their neighbourhoods (what each is based on, what to look for, which gang), and Who's who shows how people know each other.",""],
+  ["2026-12-30","Mission pages show up to three things you haven't done near where the mission starts.",""],
   ["2026-12-30","Exact map spots now say which street and area they are near, and the map has an optional County lines switch.",""],
   ["2026-12-30","New Clue first switch in Settings: secrets and encounters open with just the area and a hint, until you tap I'm stuck.",""],
   ["2026-12-30","One set of ticks: a collection ticked in Collect is ticked on the map too, and a find with several possible spots clears the others when you tick one.",""],

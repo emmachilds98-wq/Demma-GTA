@@ -35,18 +35,18 @@
 | V6 | **Done 30 Dec.** One set of ticks: Collect ticks and map-set ticks (`st.lyf`) joined, with a recorded migration | MetaForge | A, M |
 | V7 | **Done 30 Dec.** 100% page in the game's own three groups, each line opening only its remaining pins | MetaForge | A, S |
 | V8 | **LAST, after everything else.** Photo on every pin (the GTABase job above). The PC thread found only about 850 of 3,000 pins match safely by name; tell Emma before it restarts | GTABase | P, B |
-| V9 | Area pages (U5) | | A + D, M |
+| V9 | **Done 30 Dec.** Area pages (U5) | | A + D, M |
 | V10 | **Done 30 Dec.** Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
 | V11 | Outfit card: total price, number of shops, trip that skips Got pieces (reuse `lktrip`) | GamerFits, GTA BOOM wardrobe | A, S |
 | V12 | **Done 29 Dec.** Other sites' 4,232 to 7,700 count every colour; compared by name there are 2,607 (hair and tattoos included). 118 real gaps added; hats and glasses off people are one tip | Vice and Seek | D, M |
 | V13 | **Done 30 Dec.** Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
-| V14 | Own idea: "On your way", up to three unfound things near a mission's start or end | | A, S |
+| V14 | **Done 30 Dec.** Own idea: "On your way", up to three unfound things near a mission's start or end | | A, S |
 | V15 | **LAST, with V8.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
 | V16 | **Done 30 Dec.** "Clue first" switch: area and one hint, "I'm stuck" shows the pin | Leonida Leads | A, S |
-| V17 | What's new page (U11) | Field Guide, vice-city.app | A, S |
+| V17 | **Done 30 Dec.** What's new page (U11) | Field Guide, vice-city.app | A, S |
 | V18 | One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |
-| V19 | People pages (facts first; faces wait with V8) and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
-| V20 | Car and gun pages in the game's style (U10) | | A, M |
+| V19 | **Done 30 Dec.** People pages (facts first; faces wait with V8) and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
+| V20 | **Covered 30 Dec by the redesign's Vehicles and Guns pages.** Car and gun pages in the game's style (U10) | | A, M |
 | V21 | Loose tick lists: v25's 17 SCOOP container cars need spots; g57 card should count its own 4, not 412; ~~Moses' Futo and Hellion pins~~ (already on the vehicles layer); e16 posters and e148 signs need ticks; confirm Riata 3 (-2585,-4520) and Kit Car 1 (840,1383). Use `{tick,name,at,t}` steps (`docs/CHECKS.md`) | | D, S |
 | V22 | Last ~25 shop and petrol safes (GTA Playbook safe-locations) | | D, S |
 | V23 | Criminal Profile: kind choices that raise it, what a bad one costs | | D, S |

@@ -1917,3 +1917,5 @@ img.imgx{visibility:hidden}
 .ps .addr{margin:2px 0 6px;font-size:13px;opacity:.75}.ctyl span{display:block;text-align:center;font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffd23f;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
 /* V16 clue first */
 .win.clue :is(.sa,.iplead,.ipf,.ipj,section,.acts,.ipact,.ipbs,.vi-vs,.vw-side,.iphero,.gal){display:none!important}.win.clue.vw-i{grid-template-columns:1fr!important}.cluebx{margin:10px 0;padding:12px 14px;border-radius:14px;border:1px dashed #ffd23f;background:rgba(255,210,63,.07)}.cluebx>b{display:block;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;margin-bottom:4px}.cluebx p{margin:4px 0}.cluebx .ab{margin-top:8px}
+/* V14 */
+.onway{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(31,163,106,.1);border-left:3px solid #1fa36a;line-height:1.7}.onway>b{display:block;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3fd08f}.onway small{opacity:.7}
