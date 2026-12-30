@@ -138,7 +138,7 @@ Each stage ends with phone and computer pictures for Emma, then goes live only a
 
 1. **Preview for approval**: frame, Home, Studio, Vehicles, Collections, profiles, Guides. *Up beside the live app; waiting for what Emma thinks of it.*
 2. **Switch on the frame**: new top bar, bottom bar, menu, Home, Studio, Vehicles, Collections and Guides on the private site. *Done, 30 Dec.*
-3. **Studio live**, with shopping stops in driving order. *Real Jason and Lucia done, 30 Dec; tattoos and driving order next.*
+3. **Studio live**, with shopping stops in driving order. *Done, 30 Dec: real Jason and Lucia, tattoos by kind, stops nearest first.*
 4. **Vehicles and Collections live**; My stuff and Collect addresses point to them.
 5. **Map**: desktop panels, phone place card, saved filters, favourites, darker tiles.
 6. **Item pages, missions and World** in the new look, picture first. Takes in V2, V18, V19, V20 and V9 of the queue.
