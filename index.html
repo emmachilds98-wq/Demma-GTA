@@ -511,7 +511,7 @@
 <script src="js/menu.js"></script>
 <script src="js/events.js"></script>
 <script src="js/home.js"></script>
-<script>/* the redesign preview, only with ?vi=1 (docs/DIRECTION.md) */ if (/[?&]vi=1\b/.test(location.search)) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script>');</script>
+<script>/* the redesign preview, only with ?vi=1 (docs/DIRECTION.md) */ if (/[?&]vi=1\b/.test(location.search)) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script>'); else if (document.body.classList.contains("priv")) document.getElementById("sub-home").insertAdjacentHTML("afterbegin", '<div class="mtiles"><button type="button" class="mtile" id="viTry"><b>Try the new look</b><small>Preview. Your progress is the same in both</small></button></div>'), document.getElementById("viTry").onclick = () => { location.href = "./?vi=1#vi/home"; };</script>
 <script src="js/looks.js"></script>
 <script>bootOk();</script>
 

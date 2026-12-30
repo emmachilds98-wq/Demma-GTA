@@ -5,6 +5,7 @@ decision history; this file is the how-to. Never print or commit a secret value:
 
 ## What it is
 - **Address:** https://demma-gta.pages.dev/ (Cloudflare Pages project `demma-gta`, production branch `main`, on Emma's Cloudflare account).
+- **In-app browsers count as a new browser:** a link tapped inside the Claude app has no cookie and shows the locked page, so send Emma to a button inside her app rather than a bare address. The locked page keeps the rest of the address (such as `?vi=1`) after the key is pasted.
 - **Gate:** a share link, not a sign-in (Emma: "share with a friend without knowing their email"). `https://demma-gta.pages.dev/?key=<SITE_KEY>`
   sets a 400-day cookie (`demma_k`, a hash of the key) and drops the key from the address. No cookie = a "This guide is private" page (HTTP 403)
   with a box to paste the link or key. Code: `functions/_middleware.js` (runs on Cloudflare only; GitHub Pages ignores it).
