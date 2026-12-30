@@ -1,7 +1,7 @@
-/* js/vi-next.js: the next screens of the redesign (docs/DIRECTION.md stages 5 and 6), shown only with ?next=1 until Emma has seen pictures and said yes.
+/* js/vi-next.js: the next screens of the redesign (docs/DIRECTION.md stages 5 and 6). Normal in the new look since 30 Dec 2026 (Emma: yes to both, from pictures); the old look keeps the old pages.
    Map: the same map, pins, filters and cards as js/map.js, laid out like her concept (title, search, kinds, map, place card, quick tools). Missions: #vi/missions, same data and ticks as Missions.
    Saves one new thing: st.mapSets = [{n:name, f:a copy of st.mapf}], her named filter sets. */
-if (/[?&]next=1\b/.test(location.search)) { const VN = (() => {
+const VN = (() => {
 const {ic, head, E, paint, pic} = VI, q = (s, r) => (r || document).querySelector(s);
 /* ---- Map ---- */
 const CN = {per:"Yours and ATMs", sto:"Missions", qst:"Quest maps", rob:"Robberies", act:"Activities", exp:"Collectibles", veh:"Vehicles", wea:"Weapons", sty:"Style", food:"Food", oth:"Services"}, CO = ["sto", "act", "exp", "sty", "wea", "food", "veh", "rob", "qst", "oth", "per"];
@@ -53,7 +53,7 @@ const missions = () => { const nx = nextMain(); if (!S.ch) S.ch = nx ? nx.ch : 5
   + (waits.length ? `<details class="vi-card vi-sec"><summary>Waiting on a call or text (${waits.length})</summary><div>${waits.map(k => { const w = WAITS[k], id = waitKeyId(k); return `<div class="vn-wr"><div><b>${E(clean(nameOf(id)))}</b><small>${E(clean(w.t))}</small></div><button type="button" class="vi-btn ghost sm" data-wdone="${id}" data-vi="re">It came</button></div>`; }).join("")}</div></details>` : "")
   + `<div class="vi-tabs vn-tabs" role="tablist" aria-label="Missions">${[["story", "Story"], ["side", "Side jobs and secrets"]].map(([k, n]) => `<button type="button" role="tab" data-vn="tab" data-v="${k}" aria-selected="${S.tab === k}" class="${S.tab === k ? "on" : ""}">${n}</button>`).join("")}</div>`
   + (S.tab === "story" ? `<div class="vn-chs" role="group" aria-label="Chapter">${[1, 2, 3, 4, 5].map(k => { const A = MAIN.filter(m => m.ch === k), d = A.filter(m => st.done[m.id]).length; return `<button type="button" data-vn="ch" data-v="${k}" class="${S.ch === k ? "on" : ""}" aria-pressed="${S.ch === k}"><b>${k}</b><small>${d === A.length ? "Done" : k === c ? "You're here" : `${d} of ${A.length}`}</small>${bar(d, A.length)}</button>`; }).join("")}</div>${story(nx)}` : side())
-  + `<div class="vi-tiles vn-more">${[["missables", "alert", "Can be missed"], ["how", "ask", "Can't find a mission?"], ["money", "dollar", "Money plan"], ["trophies", "cup", "Trophies"]].map(t => `<a class="vi-tile" href="#${t[0]}">${ic(t[1])}<b>${t[2]}</b></a>`).join("")}</div>`; };
+  + `<div class="vi-tiles vn-more">${[["missables", "alert", "Can be missed"], ["how", "ask", "Can't find a mission?"], ["money", "dollar", "Money plan"], ["trophies", "cup", "Trophies"], ["missions", "book", "Every mission card", 1]].map(t => `<a class="vi-tile" href="#${t[0]}">${ic(t[1])}<b>${t[2]}</b></a>`).join("")}</div>`; };
 const MAIN = ALL.filter(m => m.t === "m");
 document.addEventListener("click", e => { const b = e.target.closest("[data-vn]"); if (!b) return; const k = b.dataset.vn, v = b.dataset.v;
   if (k === "mark" || k === "route") return armed(k); if (k === "near") return openNear("c");
@@ -69,4 +69,4 @@ document.addEventListener("change", e => { if (e.target.matches(".vn-row input[d
 q("#undoB").addEventListener("click", () => { if (/^#vi\/missions/.test(location.hash)) setTimeout(() => paint(1), 0); });
 VI.pages.missions = missions;
 return {start() { document.body.classList.add("vn"); const go = () => { if (document.body.dataset.view === "map" && /^#(map|p=)/.test(location.hash)) map(); }; go(); addEventListener("hashchange", () => setTimeout(go, 60)); if (/^#vi\/missions/.test(location.hash)) paint(); }};
-})(); addEventListener("DOMContentLoaded", VN.start); }
+})(); addEventListener("DOMContentLoaded", VN.start);

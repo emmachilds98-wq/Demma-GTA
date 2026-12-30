@@ -38,13 +38,13 @@ It is an independent companion. It never claims to change the game or a save, an
 | Home | Missions list | Hero picture, Continue Your Journey, six tiles, one line about what can be missed | Preview built |
 | Character Studio | Your look, Dress up | Section 6 | Preview built |
 | Saved outfits | One unsaved outfit each | Name, edit, copy, favourite, compare two, share by link, delete | Preview built |
-| Map | Full map | Same map and pins; new frame, then the concept's filter list, place card and quick tools | Frame only |
+| Map | Full map | Same map and pins; new frame, then the concept's filter list, place card and quick tools | Live on the private site |
 | Vehicles | Four Collect tabs | Type chips, big picture, stat bars, similar cars, favourites, garage | Preview built |
 | World | Spread over Guide | Who's who, secrets, codes, activities, money, police, shops, guns, properties, radio | Hub built; inner pages still old |
 | Guides and videos | Outbound YouTube searches | Player, what the video covers, topics, search, written guides | Preview built |
 | Collections | Collect, My stuff | A card per profile, a tile per collection with real counts | Preview built |
 | Profile | Hidden in Backup | Portrait, progress, their outfits, cars, pins, wanted | Preview built |
-| Missions | Landing page | Same content in the new look, reached from Home | Colours only |
+| Missions | Landing page | Same content in the new look, reached from Home | Live on the private site (`#vi/missions`) |
 | Item pages | Text first | Picture first, one main button, facts below | Not started |
 | Settings, help | More pages | Same options in the new look | Not started |
 
