@@ -1,13 +1,13 @@
 # Photos to get on Emma's PC
 
-*Made by `node tools/pc_photos.js <pics repo>` on 2026-12-29. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
+*Made by `node tools/pc_photos.js <pics repo>` on 2026-12-30. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**295 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**294 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 9 |
-| 2. Secrets | 69 |
+| 2. Secrets | 68 |
 | 3. Encounters | 21 |
 | 4. Finds | 12 |
 | 5. Outfits, worn | 34 |
@@ -41,7 +41,7 @@ Source: GTA BOOM shows a screenshot for each of the 108 stops, on four pages tha
 | ☐ | `ly:wn:-3814,-2660` | #NoFlushers | Scan it to get a small odd quest line. |
 | ☐ | `ly:wn:-777,481` | The Vault Poster | Scan “THE VAULT” poster with WAiNK at the entrance of the club. |
 
-## 2. Secrets (69)
+## 2. Secrets (68)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Eggflag links the video behind most of them. The pictures thread already looked at the guide sites on 29 Dec and found nothing, so go straight to video for the older ones.
 
@@ -93,7 +93,6 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e192` | The scam call centre | A garage in Waning Sands, northern Vice City | Ch 1 |
 | ☐ | `e194` | Garbage Island | Open water west of Bobcat Key, on the way to SOS Island. It isn't on the pause map | Ch 1 |
 | ☐ | `e196` | The stylist's rimless glasses | Clip & Fade, Stockyard, Vice City, next to Stock 305 | Ch 1 |
-| ☐ | `e197` | The burnished superbike (one source: may not exist) | The terracotta mansion on Sabal Circle, Starfish Island: a tall arch with dark wooden double doors, across from the tall monument | Ch 1 |
 | ☐ | `e198` | The army truck in the old hangar | Southpoint Airfield, the small airstrip south of Hamlet by Gullet Marsh | Ch 1 |
 | ☐ | `e82` | Abandoned laundromat wall safe | An abandoned laundry in north-west Belville, a little south of the Biker Hideout (The Thirsty Wolf) | Ch 2 |
 | ☐ | `e83` | Joel's guitar in the mushroom house (one source: may not exist) | The mushroom-shaped buildings near the East Lummox County bridge where the ghost girl appears at midnight | Ch 2 |

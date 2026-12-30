@@ -145,6 +145,15 @@ const srv = http.createServer((q, r) => {
   await p.evaluate(() => { location.hash = "collect/wdb/sp"; }); await settle(300);
   if (!(await p.evaluate(() => { const b = document.querySelector('[data-dbs="sp"]'); return b && b.classList.contains("on"); }))) fails.push("[ux] #collect/wdb/sp didn't open Shop vs special");
 
+  /* 30 Dec 2026: on the new design an item must open where she can see it, keep the address, and close back to the same page */
+  where = "new look"; await p.goto(base + "/?vi=1#vi/missions"); await settle(1500);
+  await p.locator('#vi [data-vi="item"]').first().click(); await settle(500);
+  const it = await p.evaluate(() => { const w = document.querySelector("#itemPg .win"); return [!!w && w.offsetHeight > 100, location.hash]; });
+  if (!it[0]) fails.push("[new look] an item opened but can't be seen");
+  if (it[1] !== "#vi/missions") fails.push(`[new look] opening an item changed the address to ${it[1]}`);
+  await p.click("#itemPg [data-ipx]"); await settle(400);
+  if (!(await p.evaluate(() => document.body.classList.contains("vi-on")))) fails.push("[new look] closing an item left the new page");
+
   await b.close(); srv.close();
   if (notes.length) console.log([...new Set(notes)].map(n => "note: " + n).join("\n"));
   const uniq = [...new Set(fails)];

@@ -88,6 +88,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 30 Dec (photo thread; Emma: "review additions for pc"): all PC picture jobs in one ordered table at the top of `docs/PC-PHOTO-JOBS.md`. New job `jobs/gtafits_gaps.py` (private repo) for tattoos and clothes with no picture and the colours the Studio tints. Private site at 15,457 of 19,500 files.
 - 30 Dec, 03:25 (redesign thread; Emma: "My version goes to the old one now"): the private site can't fall back to the old look from an old saved copy (a new `sw.js` opens the live site once) or a leftover setting (key is now `leonida-old-2`; `?vi=0` does nothing there). The old look has "Back to the new look" at the top of Missions and More.
 - 30 Dec, 03:20 (redesign thread): new map screen and Missions page (`#vi/missions`) are normal in the new look (`js/vi-next.js`, end of `css/vi.css`; Emma said yes from pictures). The old `#missions` page stays under "Every mission card" and in the old look. New save key: `st.mapSets`, her named map filters.
 - 30 Dec, 03:15 (app thread; Emma, iPhone: "Response served by service worker has redirections"): private site opens again; `sw.js` never keeps a redirected page and repairs one already saved. New check `tools/check_sw.js`, run in every deploy. Details: CHECKS "Start-up, saving and speed".
