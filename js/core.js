@@ -22,6 +22,14 @@ delete st.colHide; delete st.colOnly;
 /* old ids → kept ids, applied on load and to restored codes. Never drop a tick: carry it over. Add new pairs here (and in tools/inventory.json "moved"). */
 const MOVED = [["r31","e52"],["g55","g45"],["g56","g31"],["e76","e19"],["e42","e9"],["e17","e64"],["e87","e26"]];
 const migrate = o => { o.reveal = o.reveal || {}; o.done = o.done && typeof o.done === "object" ? o.done : {};
+  /* V6 migration (30 Dec 2026, recorded): a Collect set row and its hunt-layer spots become one tick. Once per save: a ticked row whose spots aren't all found gets every spot found
+     (added spots listed in o.v6m.add); a row not ticked whose spots are all found gets ticked (o.v6m.tick). Nothing is removed. */
+  if (!o.v6 && typeof LAYERS !== "undefined" && typeof COL !== "undefined") { o.v6 = 1; o.lyf = o.lyf || {}; const m = {at:new Date().toISOString().slice(0, 16), add:{}, tick:[]}, R = {}, hu = k => LAYERS[k] && !LAYERS[k].order && (["collectible", "hobby", "stunt"].includes(LAYERS[k].kind) || k === "lw" || k === "so");
+    const cn = new Set(COL.map(c => c[0])); Object.keys(LAYERS).filter(hu).forEach(k => { const it = (LAYERS[k].items || []).filter(x => cn.has(x)); if (it.length === 1) (R[it[0]] = R[it[0]] || []).push(k); });
+    Object.entries(R).forEach(([c, ks]) => { const has = k => { const T = o.lyf[k] || []; return LAYERS[k].pts.map(q => T.some(g => Math.abs(g[0] - q[0]) < 1 && Math.abs(g[1] - q[1]) < 1)); };
+      if (o.done[c]) ks.forEach(k => { const h = has(k), add = LAYERS[k].pts.filter((q, i) => !h[i]).map(q => [q[0], q[1], q[3]]); if (add.length) { o.lyf[k] = (o.lyf[k] || []).concat(add); m.add[k] = add.length; } });
+      else if (ks.every(k => has(k).every(Boolean))) { o.done[c] = true; m.tick.push(c); } });
+    if (Object.keys(m.add).length || m.tick.length) { o.v6m = m; migrate.dirty = 1; } }
   MOVED.forEach(([a, b]) => { if (o.done[a]) { o.done[b] = true; delete o.done[a]; } if (o.notes && o.notes[a] && !o.notes[b]) { o.notes[b] = o.notes[a]; delete o.notes[a]; } });
   /* 12 Dec 2026 (Emma OK'd): the clothes group "Masks seen in footage (shop unknown)" became "Free masks to pick up" (their spots are known now); Want/Got ticks, notes and done move to the new ids */
   [["xci-masks-seen-in-footage-shop-unknown-", "xci-free-masks-to-pick-up-"]].forEach(([a, b]) => ["lk", "notes", "done"].forEach(f => { const m = o[f]; if (!m || typeof m !== "object") return; Object.keys(m).forEach(k => { if (k.startsWith(a)) { const n = b + k.slice(a.length); if (m[n] === undefined) m[n] = m[k]; delete m[k]; migrate.dirty = 1; } }); }));

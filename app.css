@@ -1898,3 +1898,18 @@ img.imgx{visibility:hidden}
 /* the satellite-style map (30 Dec 2026) */
 .satb{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff59;background:#120a28e6;color:#fff;font:700 14.5px Archivo,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0008}
 #lmap.sat{background:#0f3a4c!important}#lmap.sat:not(.night) .leaflet-tile-pane{filter:none!important}#lmap.sat.hion:not(.night) .leaflet-tile-pane{filter:brightness(.72)!important}#lmap.sat.night .leaflet-tile-pane{filter:brightness(.5) saturate(.8) hue-rotate(12deg)!important}
+/* V2 short answer box (js/pages.js saBox) */
+.sa{margin:8px 0;padding:9px 12px;border-radius:12px;border-left:3px solid #ff4fa3;background:rgba(255,79,163,.09)}.sa>b{display:block;font:700 11px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff7dbb;margin-bottom:2px}.sa>p{margin:0;line-height:1.45}
+/* V3 (29 Dec 2026, Emma picked "Wider cards in the side missions list", MetaForge checklist): on a phone the card text runs the full width and the Walkthrough button sits under it, lined up with the text, open or closed */
+@media(max-width:700px){
+ .it.ms>.hd{flex-wrap:wrap;row-gap:0}
+ .it.ms>.hd>.tg{flex:1 1 calc(100% - 50px)}
+ .it.ms:not(.open)>.hd>.ipq{order:9;flex:none;height:34px;margin:0 0 10px 36px;padding:0 14px;gap:7px;border-radius:17px;font-size:13px}
+ .it.ms:not(.open)>.hd>.ipq span{display:inline}
+}
+/* V10 top results and recent searches (js/menu.js sTop, sRec) */
+.stop{display:grid;gap:6px;margin:4px 0 12px}.stop>b{font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ff7dbb}.stop>button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 14px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--card,#1d1530);color:inherit;font:inherit;text-align:left;cursor:pointer}.stop>button span{font-weight:700}.stop>button small{opacity:.7;font-size:12px}
+.sflash{outline:2px solid #ff4fa3;outline-offset:2px}
+#qRec{position:fixed;z-index:60;display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-radius:14px;background:#1a1228;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.5)}#qRec[hidden]{display:none}#qRec small{flex:1 0 100%;opacity:.7;font-size:12px}#qRec button{padding:6px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}#qRec .qrx{margin-left:auto;opacity:.7}
+/* V7 */
+.hca .hcleft{margin-top:6px}

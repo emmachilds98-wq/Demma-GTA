@@ -468,7 +468,7 @@ const search = (q, warm, fixed) => {
   const jmp0 = (() => { const gs = []; res.forEach(r => { const m = /^<div class="grp">([^<]+)/.exec(r); if (m && !gs.includes(m[1].trim())) gs.push(m[1].trim()); }); return gs.filter(g => g !== "Best answer").length > 2 ? `<nav class="sjump" aria-label="Jump to">${gs.map((g, i) => [g, i]).filter(x => x[0] !== "Best answer").slice(0, 10).map(([g, i]) => `<button type="button" data-sjump="${i}">${g}</button>`).join("")}</nav>` : ""; })();
   const jmp = ""; void jmp0;
   $("#resList").innerHTML = scope + jmp + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`);
-  sFold();
+  sFold(); sTop(); sRecAdd(q);
   setView("res");
   $$("#tabs button").forEach(b => b.classList.remove("on"));
   sync();
@@ -484,6 +484,20 @@ const sFold = () => { const L = $("#resList"); if (!L) return; const gs = [...L.
     while (n && !n.classList.contains("grp") && !n.classList.contains("empty")) { items.push(n); n = n.nextElementSibling; }
     if (!sm.querySelector(".ct")) sm.insertAdjacentHTML("beforeend", ` <span class="ct">${items.filter(x => x.matches(".it, .sq, .mn, .ms, .co")).length || items.length}</span>`);
     sm.insertAdjacentHTML("beforeend", '<span class="chv" aria-hidden="true">▾</span>'); d.appendChild(sm); items.forEach(x => d.appendChild(x)); if (one || /^Best answer/.test(g.textContent.trim()) || (g === gs[0] && !L.querySelector(".qans, .qbest"))) d.open = true; /* 28 Dec 2026: with no answer card the best group opens, so results show without a tap */ g.replaceWith(d); }); };
+/* V10 (29 Dec 2026, Emma picked "Search that opens the best answer"; Viced): with no answer card, the first result of the top three groups sits above the folds; one tap opens it where it is */
+const sTop = () => { const L = $("#resList"); if (!L || L.querySelector(".qans, .qbest")) return; const gs = [...L.querySelectorAll(":scope>details.sgrp")]; if (gs.length < 2) return; const T = [];
+  gs.forEach((d, gi) => { if (T.length >= 3 || d.open) return; const it = d.querySelector(".it, .sq, .mn, .ms, .co"); if (!it) return; const nm = (it.querySelector(".nm, h3, .row1 b, b") || it).textContent.replace(/\s+/g, " ").trim().slice(0, 70); if (nm) T.push([gi, nm, d.querySelector("summary").textContent.replace(/[▾▴\d\s]+$/g, "").trim()]); });
+  if (T.length) gs[0].insertAdjacentHTML("beforebegin", `<div class="stop"><b>Top results</b>${T.map(([gi, nm, g]) => `<button type="button" data-stop="${gi}"><span>${nm}</span><small>${g}</small></button>`).join("")}</div>`); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-stop]"); if (!b) return; const d = $$("#resList>details.sgrp")[+b.dataset.stop]; if (!d) return; d.open = true; const it = d.querySelector(".it, .sq, .mn, .ms, .co"); if (!it) return; if (it.classList.contains("mn") && !it.classList.contains("open")) { const t = it.querySelector(".tg"); if (t) t.click(); }
+  scrollTo(0, Math.max(0, it.getBoundingClientRect().top + scrollY - (typeof jOff === "function" ? jOff() : 120) - 8)); it.classList.add("sflash"); setTimeout(() => it.classList.remove("sflash"), 1600); });
+/* V10: recent searches, on this device only (not in the save), shown under the search box when it is empty and focused */
+const SRK = "leonida-recentq", sRec = () => { try { return JSON.parse(localStorage.getItem(SRK)) || []; } catch (e) { return []; } }, sRecSet = l => { try { localStorage.setItem(SRK, JSON.stringify(l)); } catch (e) {} };
+let sRecT; const sRecAdd = q => { q = (q || "").trim(); if (q.length < 3 || q === "qqzzxwarm") return; clearTimeout(sRecT); sRecT = setTimeout(() => { const lq = q.toLowerCase(); sRecSet([q, ...sRec().filter(x => x.toLowerCase() !== lq && !lq.startsWith(x.toLowerCase()))].slice(0, 6)); }, 1500); };
+{ const box = document.createElement("div"), qi = $("#q"); box.id = "qRec"; box.hidden = true; document.body.appendChild(box);
+  const show = () => { const l = sRec(); if (qi.value.trim() || !l.length) { box.hidden = true; return; } const r = qi.getBoundingClientRect(); box.style.top = (r.bottom + 6) + "px"; box.style.left = Math.max(8, Math.min(r.left, innerWidth - 268)) + "px"; box.style.width = Math.min(innerWidth - 16, Math.max(r.width, 260)) + "px";
+    box.innerHTML = `<small>Recent searches</small>${l.map(x => `<button type="button" data-qrec="${sqEsc(x)}">${sqEsc(x)}</button>`).join("")}<button type="button" class="qrx" data-qrec="">Clear</button>`; box.hidden = false; };
+  qi.addEventListener("focus", () => setTimeout(show, 60)); qi.addEventListener("input", show); qi.addEventListener("blur", () => setTimeout(() => { box.hidden = true; }, 200));
+  box.addEventListener("pointerdown", e => e.preventDefault()); box.addEventListener("click", e => { const b = e.target.closest("[data-qrec]"); if (!b) return; const v = b.dataset.qrec; box.hidden = true; if (!v) return sRecSet([]); qi.value = v; qi.dispatchEvent(new Event("input", {bubbles:true})); qi.blur(); }); }
 const LOOK = [
  ["theme","Theme",[["dark","Night"],["light","Day"],["auto","Match phone"]]],
  ["acc","Accent colour",[["coral","Coral","#d8333d"],["teal","Lagoon","#08807f"],["gold","Sunset gold","#a35f00"],["violet","Violet","#6d3fd1"]]],

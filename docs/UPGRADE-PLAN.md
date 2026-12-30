@@ -28,15 +28,15 @@
 | # | Upgrade | Best example | Lane, size |
 |---|---|---|---|
 | V1 | Clear the top of every page: one heading, one filter button, first card near the top (Collect's first item starts about two thirds down) | GTA 6 Missables, GTA Playbook | A, M |
-| V2 | "Short answer" box first on every quest, find and pin; then photo, then steps (words are in `TLDR` and `ENCX.start`) | GTA Playbook | A + D, M |
-| V3 | Side missions list: text at full width, Walkthrough button under it | MetaForge checklist | A, S |
+| V2 | **Done 30 Dec.** "Short answer" box first on every quest, find and pin; then photo, then steps (words are in `TLDR` and `ENCX.start`) | GTA Playbook | A + D, M |
+| V3 | **Done 30 Dec.** Side missions list: text at full width, Walkthrough button under it | MetaForge checklist | A, S |
 | ~~V4~~ | **NOT PICKED, don't build.** Map zoomed out shows area names with "N left"; real pins when zoomed in; hold a type to see only it. Every pin stays on by default (her rule) | Long Road to 100 | A, M |
-| V5 | Tick one spot, clear the item's other possible spots (we have nothing like it) | GTABase, the thing players praise most | A + D, M |
-| V6 | One set of ticks: Collect ticks and map-set ticks (`st.lyf`) joined, with a recorded migration | MetaForge | A, M |
-| V7 | 100% page in the game's own three groups, each line opening only its remaining pins | MetaForge | A, S |
+| V5 | **Done 30 Dec.** Tick one spot, clear the item's other possible spots (we have nothing like it) | GTABase, the thing players praise most | A + D, M |
+| V6 | **Done 30 Dec.** One set of ticks: Collect ticks and map-set ticks (`st.lyf`) joined, with a recorded migration | MetaForge | A, M |
+| V7 | **Done 30 Dec.** 100% page in the game's own three groups, each line opening only its remaining pins | MetaForge | A, S |
 | V8 | **LAST, after everything else.** Photo on every pin (the GTABase job above). The PC thread found only about 850 of 3,000 pins match safely by name; tell Emma before it restarts | GTABase | P, B |
 | V9 | Area pages (U5) | | A + D, M |
-| V10 | Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
+| V10 | **Done 30 Dec.** Search opens the top three results; keep recent searches ("safe code" gives 11 closed groups) | Viced | A, S |
 | V11 | Outfit card: total price, number of shops, trip that skips Got pieces (reuse `lktrip`) | GamerFits, GTA BOOM wardrobe | A, S |
 | V12 | **Done 29 Dec.** Other sites' 4,232 to 7,700 count every colour; compared by name there are 2,607 (hair and tattoos included). 118 real gaps added; hats and glasses off people are one tip | Vice and Seek | D, M |
 | V13 | Layer of buildings you can enter (dark blue roofs on the game map; try reading them off our own tiles) | gta6map.city (1,133) | D, M |
