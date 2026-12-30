@@ -1,6 +1,6 @@
 # 3D Lucia and Jason: the plan
 
-*Written 30 Dec 2026 for the team that will build it. It stands on its own. Prices and licences were read on 30 Dec 2026; check them again before paying or installing. Nothing below has been built yet unless it says so.*
+*Written 30 Dec 2026 for the team that will build it. It stands on its own. Prices and licences were read on 30 Dec 2026; check them again before paying or installing. Nothing below has been built yet unless it says so; **§14 has the current status**.*
 
 ## 0. Read this first
 **What this is**: a dress-up page in a private, non-commercial fan guide to GTA VI, used by the two people playing it. We are making our own turning 3D figures of Lucia and Jason so outfits can be tried on. Both are fictional adult characters. The figures always wear clothes or plain underwear.
@@ -266,5 +266,26 @@ The hook is live on `main` in `js/vi.js` (search `VI3D`). A script sets:
 
 ## 13. Not checked
 The MetaHuman steps come from Epic's documentation and were not tried. Not known: how close MetaHuman's presets and tools can get to these two faces, how scriptable MetaHuman Creator is on this PC, its exact slider names, and speed on Emma's iPhone. Stage 1 and 2 answer all four.
+
+## 14. Status and customisation (added 30 Dec 2026, evening)
+**Status**: tasks 2 to 6 are done and task 7 runs locally. Lucia's head (v1 to v8, v9 in progress), pictures, scripts and the phone-size test page are in the **private** pictures repo, branch `claude/project-thread-nslctd`, `figure3d/lucia/` and `figure3d/webtest/`. The page is not on any site and has not been tried on a real phone. Finish checking the MetaHuman licence for web use before putting it on one.
+
+**Emma's answers so far** (30 Dec): "do improvements on all"; "Close keep going"; "We're getting better over time. Keep working on her"; "just get the face right mainly". None of these is a yes to the body, clothes, Jason or going online.
+
+**What she wants to customise**: "We will want to custom the hair, makeup and clothes and jewellery as well as the grills and nails as well as any other in game customisation there is for her so we should have that in mind". Face first; none of this is started. Build every part so it can be swapped:
+
+| Part | How it should be built |
+|---|---|
+| Skin | Bare, with her moles. No make-up baked in |
+| Make-up | Overlay textures on the skin layout: eyes, lips, cheeks, each with colour and strength |
+| Brows and lashes | Separate pieces |
+| Hair | One swappable piece per style, colour set by a value, loaded one at a time |
+| Tattoos | Overlay on the same skin layout, for face, neck, arms, torso and legs |
+| Grills | Fitted over a separate teeth mesh, so teeth stay their own piece. Needs a slightly open mouth to show |
+| Nails | Separate from the hands: length, shape and colour |
+| Jewellery, piercings, glasses, hats, masks, watches, bags | Fixed attachment points on ears, nose, neck, wrists, fingers and head. Hats need a flattened version of each hairstyle |
+| Clothes | As in stage 4 |
+
+Save all of it as plain data with each outfit, next to the slider values, so old saved outfits still load. Take the list of what the game offers from the app's own data (`data/looks.js`, `data/shops.js`, `data/outfits.js`) and check it is complete before building each part.
 
 **Sources**: Epic's [MetaHuman licence](https://www.metahuman.com/license), [import](https://dev.epicgames.com/documentation/metahuman/metahuman-creator-import-tools-in-unreal-engine?application_version=5.8) and [export](https://dev.epicgames.com/documentation/metahuman/metahuman-creator-export-tool-in-unreal-engine) guides, [hardware needs](https://dev.epicgames.com/documentation/en-us/metahuman/hardware-requirements?application_version=5.7) and [5.8 notes](https://metahuman.com/news/metahuman-5-8-is-now-available); [core data size](https://note.com/arcnel/n/n971d19572962?hl=en) (one user's report); [Headshot 3](https://www.reallusion.com/character-creator/headshot); [Hunyuan3D licence](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE); [TRELLIS.2 needs](https://eurokommerz.at/blog/image-to-3d-model-generation-gpu-server); [sculpt tool prices](https://hokai.io/guides/best-ai-3d-model-generators-2026); [Skullptor licence](https://raw.githubusercontent.com/ubisoft/ubisoft-laforge-Skullptor/main/LICENSE.txt); [AnyHair](https://github.com/baitouwuya/any-hair); [Hair Tool](https://flippednormals.com/products/hair-tool-for-blender); [GarmentCode](https://pypi.org/project/pygarment) and [its simulator](https://github.com/maria-korosteleva/NvidiaWarp-GarmentCode); [SwiftTailor](https://github.com/Qualcomm-AI-research/garment-gen); [ChatGarment](https://github.com/biansy000/ChatGarment); [OmniFabric](https://github.com/humansensinglab/OmniFabric).
