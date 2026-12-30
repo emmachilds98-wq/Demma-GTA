@@ -472,7 +472,7 @@ const mapHi = (id, pts) => { mapHiX(); if (!LM || !pts.length) return; hiId = id
    Hooks every marker and dot; clusters (which zoom), the highlight's own marker and the waypoint are left alone. Tapping empty map clears it, like before. */
 const RADS = {}, radK = ll => (+ll[0]).toFixed(3) + "," + (+ll[1]).toFixed(3);
 const tapHi = m => { if (!LM || (LHi && LHi.hasLayer(m))) return; const o = m.options || {}, h = o.icon && o.icon.options && o.icon.options.html || "";
-  if (/class="(mcl|wpm|stm)/.test(h)) return; const c = (/--c:([^;"]+)/.exec(h) || [])[1] || o.fillColor || o.color || "#ff2e88", ll = m.getLatLng && m.getLatLng(); if (!ll) return;
+  if (/class="(mcl|wpm|stm|vntr)/.test(h)) return; const c = (/--c:([^;"]+)/.exec(h) || [])[1] || o.fillColor || o.color || "#ff2e88", ll = m.getLatLng && m.getLatLng(); if (!ll) return;
   setTimeout(() => { if ($("#pinSheet").hidden) return; mapHi("t:" + ll.lat.toFixed(2) + "," + ll.lng.toFixed(2), [{ll:[ll.lat, ll.lng], c, n:o.title || ($("#pinSheet h3") || {}).textContent || "", go:() => m.fire("click")}]); /* 15 Dec 2026 (Emma: bugs when using pins to view more info): the ring sits on top of the pin, so tapping it again reopens the pin instead of doing nothing */ const r = RADS[radK([ll.lat, ll.lng])]; if (r && LHi) L.circle(ll, {radius:r, weight:1.2, dashArray:"3 5", color:c, opacity:.8, fillOpacity:.05, interactive:false}).addTo(LHi); }, 0); };
 if (typeof L !== "undefined") { L.Marker.addInitHook(function () { this.on("click", () => tapHi(this)); }); L.CircleMarker.addInitHook(function () { this.on("click", () => tapHi(this)); }); }
 const qDraw = (id, fit) => { const Q = QPINS[id]; if (!Q || !LM) return; mapHiX(); hiId = "q:" + id; LHi = L.layerGroup().addTo(LM); const dn = qDone(id), ll = [];

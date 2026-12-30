@@ -129,7 +129,7 @@ const cmpT = id => id[0] === "u" ? "w" : id[0];
 const cmpSrc = t => t === "w" ? WDB.concat(WUNQ.filter(v => WVST[v[0]]).map(v => gbRow(v[0])).filter(Boolean)) : VDB;
 const cmpL = t => ((st.cmp || {})[t] || []).filter(id => cmpSrc(t).some(x => x[0] === id));
 const cmpBtn = id => { const on = cmpL(cmpT(id)).includes(id); return `<button class="ab cmpb${on ? " on" : ""}" type="button" data-cmp="${id}" aria-pressed="${on}">${on ? "✓ In compare" : "+ Compare"}</button>`; };
-const cmpNow = () => !$("#itemPg").hidden ? (ipCmp || (ipCur ? ipCur[0] : "")) : document.body.dataset.view === "collect" && (cat === "wdb" || cat === "vdb") ? (cat === "wdb" ? "w" : "d") : "";
+const cmpNow = () => !$("#itemPg").hidden ? (ipCmp || (ipCur ? ipCur[0] : "")) : document.body.dataset.view === "collect" && (cat === "wdb" || cat === "vdb") ? (cat === "wdb" ? "w" : "d") : document.body.classList.contains("vi-on") && /^#vi\/cars/.test(location.hash) ? "d" : "";
 const cmpBar = () => { let el = $("#cmpBar"); if (!el) { document.body.insertAdjacentHTML("beforeend", '<div id="cmpBar" class="cmpbar" role="region" aria-label="Compare" hidden></div>'); el = $("#cmpBar"); }
   const t = cmpNow(), l = t ? cmpL(t) : [], nm = t === "w" ? ["gun", "guns"] : ["car", "cars"];
   if (!l.length || ipCmp) { el.hidden = true; return; }
@@ -151,7 +151,7 @@ const cmpHtml = t => { const isW = t === "w", L = cmpL(t).map(id => cmpSrc(t).fi
   else { const vi = x => (typeof VINFO !== "undefined" && VINFO[x[0]]) || []; rows += row("Register to keep", L.map(x => vi(x)[0] ? -vi(x)[0] : null), v => v ? money(-v) : "–") + row("Moses pays", L.map(x => vi(x)[1] && vi(x)[2] === "n" ? vi(x)[1] : null), v => v ? "about " + money(v) : "–") + row("Tracker", L.map(x => ({n:"None", s:"Standard", a:"Advanced"})[vi(x)[2]] || "–")); }
   return `<div class="win"><div class="iptop"><button class="ipback" type="button" data-ipx>‹ ${isW ? "Gun stats" : "All vehicles"}</button></div>
   <h2 id="ipH">Compare ${isW ? "guns" : "cars"}</h2><p class="ipsub">Stock stats out of 10. The best in each row is highlighted.${isW ? " Special versions can be added from their cards." : " Cheapest to register and the quickest times count as best."} Performance and ballistics: MetaForge, one source.</p>
-  <div class="gbtw"><table class="gbtab cmpt"><thead><tr><th></th>${L.map(x => `<th><button class="lnk" type="button" data-ipg="${x[0]}">${x[1]}</button><small>${cls(x)}</small></th>`).join("")}</tr></thead><tbody>${rows}
+  <div class="gbtw"><table class="gbtab cmpt"><thead><tr><th></th>${L.map(x => `<th>${(p => p ? `<img class="cmpi" src="${thumb(p.url)}" alt="">` : "")(picsOf(x[0])[0])}<button class="lnk" type="button" data-ipg="${x[0]}">${x[1]}</button><small>${cls(x)}</small></th>`).join("")}</tr></thead><tbody>${rows}
   <tr><th></th>${L.map(x => `<td><button class="ab sm" type="button" data-cmp="${x[0]}">Remove</button></td>`).join("")}</tr></tbody></table></div>
   ${L.length < 3 ? `<p class="note">You can add one more from ${isW ? "Gun" : "Car"} stats.</p>` : ""}${isW ? "" : '<p class="note">To compare with upgrades fitted, use <button class="lnk" type="button" data-cbw="">Car builder</button>.</p>'}</div>`; };
 const cmpOpen = t => { if (cmpL(t).length < 2) return; ipCur = ""; ipCmp = t; const el = $("#itemPg"); el.innerHTML = cmpHtml(t); el.hidden = false; el.scrollTop = 0; cmpBar(); };
@@ -163,7 +163,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-cmp]
   st.cmp[t] = l; save();
   if (ipCmp && !$("#itemPg").hidden) { if (l.length < 2) { ipCmp = ""; ipClose(); } else $("#itemPg").innerHTML = cmpHtml(t); }
   $$("[data-cmp]").forEach(x => { if (cmpT(x.dataset.cmp) === t && !x.closest(".cmpt")) x.outerHTML = cmpBtn(x.dataset.cmp); }); cmpBar(); });
-{ const mo = new MutationObserver(() => { if ($("#itemPg").hidden) ipCmp = ""; cmpBar(); }); mo.observe($("#itemPg"), {attributes:true, attributeFilter:["hidden"]}); mo.observe(document.body, {attributes:true, attributeFilter:["data-view"]}); }
+{ const mo = new MutationObserver(() => { if ($("#itemPg").hidden) ipCmp = ""; cmpBar(); }); mo.observe($("#itemPg"), {attributes:true, attributeFilter:["hidden"]}); mo.observe(document.body, {attributes:true, attributeFilter:["data-view", "data-vp", "class"]}); }
 
 /* ===== Gun builder: pick a gun and its Ammu-Nation parts, watch the stats move, compare up to three builds.
    Part effects were read off the Hawk & Little Mediator's Modify menu (tech4gamers, 23 Nov 2026); its part names and prices were checked on screen in gun-shop footage on 9 Dec (tools/video-stills/gun-attachments.json: muzzles, optics, lights, magazines and the 14-inch barrel all match; two more foregrips added); the Treadbound foregrips' effects were read again on the Moreland 850 (vAnother Level, launch streams, 10 Dec); the Duke 556's menu at Phil's Ammu-Nation (Solo Supra, 10 Dec) adds its Treadbound Tactical foregrip, aftermarket iron sight and stocks; the suppressors and the light stock match a second guide (RetroBroker, allgtaworld). Other guns may move slightly differently. ===== */

@@ -164,3 +164,6 @@ These are Emma's to settle. The preview follows the "for now" column.
 | Rich pictures everywhere | The public guide only takes openly licensed pictures | Full pictures on the private site only |
 | Study every listed site | Sites that block tools stay blocked | Vice and Seek not opened |
 | Photos on every place now | "Stop photos and PC use until all other done" (29 Dec, 21:50) | Stage 8 |
+
+## Taken from the second review (30 Dec 2026)
+Emma chose "All five, in that order" from another team's review: (1) Home with photo tiles, what's left in the chapter, recently viewed and favourites; (2) Compare on the Vehicles page; (3) outfit price and Save always in view on a phone; (4) sunset pages and brighter pictures on Vehicles, picture rows in Collections; (5) an outfit's shops as one numbered trip on the map (`VN.trip`). Recently viewed is kept per profile on the device (`leonida-recent`), not in the save. Not taken: the "Demma GTA" name, built-in Dave and Emma, a turning 3D character. Later: lists shared between profiles.
