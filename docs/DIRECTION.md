@@ -24,13 +24,13 @@ It is an independent companion. It never claims to change the game or a save, an
 | **Adapted** | My stuff and Collect become **Collections**; car parts of both move to **Vehicles** | One place for "what have I got", one for cars |
 | **Adapted** | Your look and Dress up become **Character Studio** | Same clothes data, picture first |
 | **Adapted** | Guide splits into **World**, **Guides** and **Settings** | The old Guide tab was a drawer of everything |
-| **Adapted** | Playthroughs become **Dave and Emma profiles** | They already keep separate progress |
+| **Adapted** | Playthroughs become **profiles with their own name and photo** | They already keep separate progress |
 | **Retired once the new pages are live** | The six-tab bar, the old side menu, the extra page styles and the light "classic" looks | One design to look after. Old addresses keep working |
 | **Not carried over** | GTA V features, trailer and rumour content, real accounts and passwords | Wrong game, out of date, not needed for two people |
 
 ## 4. Menu and pages
-- **Phone**: Home, Character, Map, Vehicles, More along the bottom. The menu button holds World, Guides, Collections, Dave, Emma, Settings and Help.
-- **Computer**: Home, Character, Map, Vehicles, World, Guides, Collections along the top, with Dave, Emma, search and settings on the right.
+- **Phone**: Home, Character, Map, Vehicles, More along the bottom. The menu button holds World, Guides, Collections, your profiles, Settings and Help.
+- **Computer**: Home, Character, Map, Vehicles, World, Guides, Collections along the top, with your profiles, search and settings on the right.
 - One app and one address for both.
 
 | Screen | Today | Proposed | State |
@@ -42,7 +42,7 @@ It is an independent companion. It never claims to change the game or a save, an
 | Vehicles | Four Collect tabs | Type chips, big picture, stat bars, similar cars, favourites, garage | Preview built |
 | World | Spread over Guide | Who's who, secrets, codes, activities, money, police, shops, guns, properties, radio | Hub built; inner pages still old |
 | Guides and videos | Outbound YouTube searches | Player, what the video covers, topics, search, written guides | Preview built |
-| Collections | Collect, My stuff | Dave and Emma cards, a tile per collection with real counts | Preview built |
+| Collections | Collect, My stuff | A card per profile, a tile per collection with real counts | Preview built |
 | Profile | Hidden in Backup | Portrait, progress, their outfits, cars, pins, wanted | Preview built |
 | Missions | Landing page | Same content in the new look, reached from Home | Colours only |
 | Item pages | Text first | Picture first, one main button, facts below | Not started |
@@ -102,7 +102,9 @@ Keep Leaflet, our tiles, all 49 layers and every pin. Add, in order: the new fra
 ## 9. Vehicles
 Keep `VDB` (613), `VINFO`, `VSPEC` and `VSPOT`. The bars show what was tested: speed, acceleration, road handling, off-road, strength. The concept's "Braking" and "Traction" have no checked source, so they aren't shown. Next: compare two with the better figure marked, garages holding named cars, and a clean studio-style picture for each car.
 
-## 10. Dave and Emma
+## 10. Profiles
+
+30 Dec 2026, Emma ("So not me and Dave"): names and photos are the player's own. No profile is built in; someone new starts as "Player 1" with a random Jason or Lucia photo. Where this section says Dave and Emma, read "each profile".
 - A profile is a named playthrough with its own ticks, garage, clothes, outfits and sync code. Setting one up keeps a copy first.
 - The preview switches between them on one device and shows both totals.
 - **Next stage**: see each other's progress across two phones. Each adds the other's sync code once; the app reads it and never writes to it. The code stays on the device and out of links and logs.
