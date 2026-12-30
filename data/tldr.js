@@ -422,7 +422,7 @@ const TLDR = {
 "r65": "A paranoid prepper's countryside bunker. Cash.",
 "r66": "Another crew is robbing your target. Their loot, $1,000–15,000.",
 "r67": "Influencer on a Vice City overpass. No reward for saving him.",
-"r68": "Mistaken for the valet at the Y hotel. A Furia supercar worth over $25,000.",
+"r68": "A guest at the Y Hotel takes you for the valet and leaves his keys: a one-off Furia worth $25,000 to $30,000.",
 "r70": "Behind the Christmas house, Key Lento. A rare-animal find.",
 "r71": "The VR gamer's house on Dolphin Drive. About $1,100 and a luxury watch.",
 "r72": "Shark and a cocaine boat off the Shoeless Keys. About $1,200–1,600 of cocaine.",
