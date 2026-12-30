@@ -223,3 +223,4 @@ body.vn.mapfs .bkfab{display:none!important}
 @media(max-width:1099px){body.vn .lfwrap.fs #lmap{order:1!important}body.vn .lfwrap.fs #hiBar{order:2}body.vn .lfwrap.fs #vnRow{order:3}body.vn .lfwrap.fs .mtop{order:4}body.vn .lfwrap.fs{padding:max(8px,env(safe-area-inset-top,0px)) 8px max(10px,env(safe-area-inset-bottom,0px))!important}body.vn .lfwrap.fs #mapMore{top:auto;bottom:58px}}
 @media(max-width:1099px){body.vn .lfwrap .mqs{position:absolute;left:0;right:0;top:56px;background:#150c2c;border-color:var(--vline)}body.vn .lfwrap.fs .mqs{top:auto;bottom:56px;max-height:46vh}}
 body.vi.mapfs #itemPg{z-index:1150}
+.vi-yt{display:inline-flex;align-items:center;min-height:44px;color:#ff8dcf;font-weight:600;font-size:14px}
