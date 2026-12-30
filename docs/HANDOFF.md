@@ -88,6 +88,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
+- 30 Dec, 05:20 (redesign thread): every older page now sits in the new design (Emma: "Yes, all of them"). `js/vi-pages.js` gives them the header, tabs and cards; Settings and Save and sync are re-ordered with their real controls. Page list and how it works: `docs/DIRECTION.md` "Old pages still to move". Checks: accuracy 0, smoke 0 (now opens each of these pages), regress 413 passed. Left: polish of the look sheet, picture viewer, near-me and route sheets.
 - 30 Dec, 06:40 (content thread): one-source encounters. 19 of the 50 now have a second source and lose the `r` flag; most got fuller steps. r115 joined to r9 (Harper), r185 to r142 (Rococo Rich), r189 to r46 (Jackson) in `SAME`. Still one-source: mostly scene-only ones that exist only on Open GTA 6 Map and its copies.
 - 30 Dec, 06:00 (redesign thread): `#vi/ideas` (outfit ideas on the real Jason and Lucia, Try it on, Want every piece, saved in `st.ofs` as before), hair kinds and magazine styles in the Studio, `#looks` links open the Studio. Cloth on the figures got its depth back.
 - 30 Dec, 05:45 (redesign thread; Emma: "improve the way Lucia and Jason are dressed"): `drawFig` in `js/vi.js` rebuilt with a sheet per layer, soft shadows and one light; tops stay inside jackets, missing feet and sleeves fixed. No new picture packs. Details: `docs/DIRECTION.md` section 6.

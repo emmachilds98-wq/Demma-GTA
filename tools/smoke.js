@@ -155,6 +155,9 @@ const srv = http.createServer((q, r) => {
   if (!(await p.evaluate(() => document.body.classList.contains("vi-on")))) fails.push("[new look] closing an item left the new page");
   for (const h of ["world", "world/r-VC", "world/people", "world/secrets", "world/encounters", "world/activities", "world/shops", "world/codes", "guides", "money", "police", "guns", "garages", "radio", "cars", "collections", "studio", "home", "mine", "ideas"]) { where = "new look " + h; await p.evaluate(h => { location.hash = "vi/" + h; }, h); await settle(300);
     const r = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.querySelector("#vi").innerText.length]); if (r[0] > 2) fails.push(`[${where}] ${r[0]} px too wide`); if (r[1] < 200) fails.push(`[${where}] page is empty`); }
+  /* the older pages inside the new design (js/vi-pages.js): each one gets its own header and stays inside the screen */
+  for (const h of await p.evaluate(() => Object.keys(VP.P).filter(k => !["res", "looks", "now"].includes(k)))) { where = "new look #" + h; await p.evaluate(h => { location.hash = h === "collect/all" ? "collect" : h === "home" ? "more" : h; }, h); await settle(300);
+    const r = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.body.classList.contains("vf") && document.body.dataset.vf, (document.querySelector("#vfH h1") || {}).textContent]); if (r[0] > 2) fails.push(`[${where}] ${r[0]} px too wide`); if (r[1] !== h || !r[2]) fails.push(`[${where}] shows ${r[1]} instead`); }
 
   await b.close(); srv.close();
   if (notes.length) console.log([...new Set(notes)].map(n => "note: " + n).join("\n"));
