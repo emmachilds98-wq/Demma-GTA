@@ -9,10 +9,10 @@ function fabric(kind) {            // small repeating bump so cloth doesn't look
   if (weave[kind]) return weave[kind];
   const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    let v = kind === 'denim' ? 128 + 70 * Math.sin((x + y) * Math.PI / 4) + 30 * Math.sin(x * Math.PI / 2) : 128 + 60 * Math.sin(x * Math.PI / 4) * Math.cos((y + (x >> 3) % 2 * 4) * Math.PI / 4);
+    let v = kind === 'skin' ? 128 + (Math.random() - .5) * 120 : kind === 'denim' ? 128 + 70 * Math.sin((x + y) * Math.PI / 4) + 30 * Math.sin(x * Math.PI / 2) : 128 + 60 * Math.sin(x * Math.PI / 4) * Math.cos((y + (x >> 3) % 2 * 4) * Math.PI / 4);
     v += (Math.random() - .5) * 40; const i = (y * n + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255;
   }
-  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(kind === 'denim' ? 14 : 18, kind === 'denim' ? 14 : 18); t.anisotropy = 4; return weave[kind] = t;
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar({ denim: 14, skin: 22 }[kind] || 18); t.anisotropy = 4; return weave[kind] = t;
 }
 
 export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {}) {
@@ -20,15 +20,15 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .5, 200);
-  const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .38; pm.dispose();
-  const key = new THREE.DirectionalLight(0xffe2c4, 2.7); key.position.set(-9, 26, 16); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
+  const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture; S.environmentIntensity = .34; pm.dispose();
+  const key = new THREE.DirectionalLight(0xffead6, 2.9); key.position.set(-9, 26, 16); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5;
   Object.assign(key.shadow.camera, { left: -8, right: 8, top: 19, bottom: -2, near: 5, far: 60 }); key.target.position.set(0, 8, 0);
-  const rim = new THREE.DirectionalLight(0xc58bff, .9); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
+  const rim = new THREE.DirectionalLight(0xc9a8ff, .7); rim.position.set(12, 14, -14); const fill = new THREE.DirectionalLight(0xbfd0ff, .5); fill.position.set(12, 8, 14); const rig = new THREE.Group(); rig.add(key, key.target, rim, fill); S.add(rig);   // the lights turn with the camera, so her back is lit too
   const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 48), new THREE.ShadowMaterial({ opacity: .45 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
   const root = new THREE.Group(); S.add(root);
   const TL = new THREE.TextureLoader(), jobs = [];
   const tex = (f, srgb) => { let t; jobs.push(new Promise((ok, no) => { t = TL.load(base + f, () => { draw(); ok(); }, undefined, no); })); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const st = { ...meta.defaults, worn: {}, colour: {} }, M = {};
+  const soft = []; const st = { ...meta.defaults, worn: {}, colour: {} }, M = {};
   const U8 = new Uint8Array(buf);
   function arr(T, [o, n], diff) {    // undo the byte planes and differences written by build.py
     const w = T.BYTES_PER_ELEMENT, b = new Uint8Array(n * w); for (let k = 0; k < w; k++) for (let i = 0, s = o + k * n; i < n; i++) b[i * w + k] = U8[s + i];
@@ -40,12 +40,16 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(map.length * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(map.length * 3), 3));
     g.setAttribute('uv', new THREE.BufferAttribute(planes(m.uv, 2, 1 / 8192), 2)); g.setIndex(new THREE.BufferAttribute(idx.slice(), 1));
     let mt; const map_ = tex(m.tex, true);
-    if (m.kind === 'skin') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .56, sheen: .12, sheenRoughness: .5, sheenColor: new THREE.Color('#ff9a78'), specularIntensity: .55 });
-    else if (m.kind === 'eye') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .12, clearcoat: 1, alphaTest: .5 });
-    else if (m.kind === 'hair') mt = new THREE.MeshStandardMaterial({ map: map_, roughness: .5, side: THREE.DoubleSide, alphaTest: m.id === 'hair' ? .3 : .02, alphaToCoverage: m.id === 'hair', transparent: m.id !== 'hair', depthWrite: m.id === 'hair' });
+    if (m.kind === 'skin') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .56, sheen: .06, sheenRoughness: .5, sheenColor: new THREE.Color('#ff9a78'), specularIntensity: .55 });
+    else if (m.kind === 'eye') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .3, clearcoat: .8, clearcoatRoughness: .06, envMapIntensity: .55, alphaTest: .5 });
+    else if (m.id === 'hair') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .46, specularIntensity: .5, envMapIntensity: .5, side: THREE.DoubleSide, alphaTest: .55 });
+    else if (m.kind === 'hair') mt = new THREE.MeshStandardMaterial({ map: map_, roughness: .5, side: THREE.DoubleSide, alphaTest: .02, transparent: true, depthWrite: false });
     else { mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: m.fabric === 'rubber' ? .6 : .88, side: THREE.DoubleSide, sheen: m.fabric === 'rubber' ? 0 : .3, sheenRoughness: .7 }); if (m.fabric !== 'rubber') { mt.bumpMap = fabric(m.fabric); mt.bumpScale = .6; } }
+    if (m.kind === 'skin') { mt.bumpMap = fabric('skin'); mt.bumpScale = .25; }
+    if (m.trim) mt.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 tx = texture2D(map, vMapUv); diffuseColor.rgb = mix(tx.rgb, diffuseColor.rgb * tx.rgb, tx.a);'); };   // zips and prints keep their own colour
     if (m.nrm) { mt.normalMap = tex(m.nrm); mt.bumpMap = null; }
     const o = new THREE.Mesh(g, mt); o.castShadow = m.kind !== 'eye' && m.id !== 'lashes'; o.receiveShadow = true; o.frustumCulled = false; root.add(o);
+    if (m.id === 'hair') { const f = mt.clone(); f.alphaTest = .03; f.transparent = true; f.depthWrite = false; const o2 = new THREE.Mesh(g, f); o2.renderOrder = 2; o2.receiveShadow = true; o2.frustumCulled = false; o.add(o2); soft.push(f); }   // second pass: soft strand ends over the solid middle
     const p0 = planes(m.pos, 3, 1 / 2000), tri = new Uint32Array(idx.length); for (let i = 0; i < idx.length; i++) tri[i] = map[idx[i]];
     M[m.id] = { m, o, g, map, idx, tri, p0, p: new Float32Array(p0.length), n: new Float32Array(p0.length), d: m.d.map(d => d ? planes(d, 3, .001) : null), hide: Object.fromEntries(Object.entries(m.hide || {}).map(([k, v]) => [k, arr(Uint8Array, v)])) };
     if (m.colours) { st.worn[m.id] = true; st.colour[m.id] = m.colours[0][1]; }
@@ -63,6 +67,10 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
       for (let i = 0; i < tri.length; i += 3) {
         const a = tri[i] * 3, b = tri[i + 1] * 3, c = tri[i + 2] * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
         const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; n[a] += x; n[a + 1] += y; n[a + 2] += z; n[b] += x; n[b + 1] += y; n[b + 2] += z; n[c] += x; n[c + 1] += y; n[c + 2] += z;
+      }
+      if (k === 'eyes') { const c = [[0, 0, 0, 0], [0, 0, 0, 0]]; for (let j = 0; j < p.length; j += 3) { const s = c[p[j] > 0 ? 1 : 0]; s[0] += p[j]; s[1] += p[j + 1]; s[2] += p[j + 2]; s[3]++; } for (let j = 0; j < p.length; j += 3) { const s = c[p[j] > 0 ? 1 : 0]; n[j] = p[j] - s[0] / s[3]; n[j + 1] = p[j + 1] - s[1] / s[3]; n[j + 2] = p[j + 2] - s[2] / s[3] + .06; } }   // smooth round shine
+      if (k === 'hair') for (let j = 0; j < p.length; j += 3) {   // light hair as one rounded shape, with only a little of each strip's own angle
+        const l = Math.hypot(n[j], n[j + 1], n[j + 2]) || 1, x = p[j], y = Math.max(0, p[j + 1] - 7.7), z = p[j + 2] - .45, r = Math.hypot(x, y, z) || 1; n[j] = n[j] / l * .3 + x / r; n[j + 1] = n[j + 1] / l * .3 + y / r; n[j + 2] = n[j + 2] / l * .3 + z / r;
       }
       const P = q.g.attributes.position, N = q.g.attributes.normal;
       for (let i = 0; i < map.length; i++) { const j = map[i] * 3, l = Math.hypot(n[j], n[j + 1], n[j + 2]) || 1; P.array[i * 3] = p[j]; P.array[i * 3 + 1] = p[j + 1]; P.array[i * 3 + 2] = p[j + 2]; N.array[i * 3] = n[j] / l; N.array[i * 3 + 1] = n[j + 1] / l; N.array[i * 3 + 2] = n[j + 2] / l; }
@@ -91,8 +99,8 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
   cam.position.set(0, 9.5, 45); C.target.set(0, 8.35, 0); size(); view('full', true); dress(); await Promise.all(jobs);
   const F = { frames: 0, draws: 0 };
   (function loop() { if (dead) return; requestAnimationFrame(loop); if (goal) { const v = cam.position.clone().sub(C.target), l = v.length(), k = .14; C.target.y += (goal.y - C.target.y) * k; v.setLength(l + (goal.d - l) * k); cam.position.copy(C.target).add(v); if (Math.abs(l - goal.d) < .03) goal = null; draw(); } C.update(); rig.rotation.y = Math.atan2(cam.position.x, cam.position.z); F.frames++; if (want) { want = false; R.render(S, cam); F.draws++; } })();
-  return { meta, state: st, stats: F, view, turn, render: () => R.render(S, cam),
+  return { meta, state: st, stats: F, view, turn, render: () => { rig.rotation.y = Math.atan2(cam.position.x, cam.position.z); R.render(S, cam); },
     set(k, v) { st[k] = v; shape(); }, wear(id, on) { st.worn[id] = on; dress(); }, colour(id, c) { st.colour[id] = c; dress(); },
     reset() { Object.assign(st, meta.defaults); shape(); },
-    dispose() { dead = true; ro.disconnect(); C.dispose(); for (const k in M) { M[k].g.dispose(); M[k].o.material.map.dispose(); M[k].o.material.dispose(); } R.dispose(); } };
+    dispose() { dead = true; ro.disconnect(); C.dispose(); for (const k in M) { M[k].g.dispose(); M[k].o.material.map.dispose(); M[k].o.material.dispose(); } soft.forEach(f => f.dispose()); R.dispose(); } };
 }

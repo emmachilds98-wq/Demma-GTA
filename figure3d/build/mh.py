@@ -55,6 +55,7 @@ for b, l in _w.items():
         for i, w in l: W[int(i), BI[b]] = w
 s = W.sum(1); W[s == 0, BI.get('Root', 0)] = 1; W /= W.sum(1, keepdims=True)
 
+def bones(*n): return [BI[b] for b in BONES if any(b.startswith(x) for x in n)]
 def head(V, b):
     h = _r[b]['head']
     if h.get('strategy') == 'CUBE': return joint(V, h['cube_name'].replace('joint-', ''))

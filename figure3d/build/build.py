@@ -6,10 +6,10 @@ from scipy import sparse
 from scipy.sparse import csgraph
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageDraw, ImageFilter
-import figures
+import figures, hair, shell
 who = sys.argv[1]; F = figures.FIG[who]; G = F['sex']
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/data'); os.makedirs(OUT, exist_ok=True)
-NB = 13380
+NB = 13380; CACHE = A + '/../simcache'; os.makedirs(CACHE, exist_ok=True)
 CORN = [(w, m) for w in (0, 1, 2) for m in (0, 1, 2)]
 WN = ['minweight', 'averageweight', 'maxweight']; MN = ['minmuscle', 'averagemuscle', 'maxmuscle']
 
@@ -32,16 +32,38 @@ def vnorm(X, T):
 BODYF = BG == 'body'; TB = BF[BODYF]; TBT = BFT[BODYF]
 ref = shape(1, 1); R = make_pose(ref, F['pose'])
 
+def empty_box(n=128):       # biggest square of the picture that no body part uses
+    c = np.zeros((n, n), int); q = BVT[TBT]
+    for a in np.linspace(0, 1, 7):
+        for b in np.linspace(0, 1 - a, 7): p = (q[:, 0] * a + q[:, 1] * b + q[:, 2] * (1 - a - b)) * n; p = np.clip(p.astype(int), 0, n - 1); c[p[:, 0], p[:, 1]] = 1
+    b = np.zeros((n + 1, n + 1), int); best = (0, 0, 0)
+    for i in range(n):
+        for j in range(n):
+            if not c[i, j]: b[i + 1, j + 1] = 1 + min(b[i, j], b[i, j + 1], b[i + 1, j]); best = max(best, (b[i + 1, j + 1], i, j))
+    k, i, j = best; print('free square', k, '/', n) if __name__ == '__main__' else 0; return ((i - k + 3) / n, (j - k + 3) / n, (i - 2) / n, (j - 2) / n)
+
 class Mesh:
     """clothing mesh with a sparse map S from the original fitted vertices, so it can be split and cut"""
     def __init__(s, g):
-        s.g = g; s.c = Clo(g['src']); n = len(s.c.i)
+        s.g = g; s.c = hair.Hair(ref, W, TB, g) if 'gen' in g else shell.Shell(ref, W, TB, TBT, BVT, g) if 'shell' in g else Clo(g['src']); n = len(s.c.i)
         s.S = sparse.identity(n, format='csr'); s.F = s.c.F; s.FT = s.c.FT; s.VT = s.c.VT
         for _ in range(g.get('split', 0)): s.subdiv()
         if g.get('cut'): s.cut(g['cut'])
         if g.get('solo'): s.biggest(g['solo'])
         u = np.unique(s.F); re_ = -np.ones(s.S.shape[0], int); re_[u] = np.arange(len(u)); s.S = s.S[u]; s.F = re_[s.F]
-        s.W = s.S @ s.c.W; s.W /= s.W.sum(1, keepdims=True)
+        s.W = s.S @ s.c.W; s.W /= s.W.sum(1, keepdims=True); s.F0, s.hem, s.hood = s.F, None, None      # F0: the cloth that is simulated; hems and hood are added after
+        if g.get('hood'):
+            X = s.posed(ref); r = np.unique(shell.rim_loops(s.F)); s.neck = r[(X[r, 1] > 5.0) & (np.abs(X[r, 0]) < 1.3)]
+            s.neck = s.neck[(np.hypot(X[s.neck, 0], X[s.neck, 2]) < 1.1) & (X[s.neck, 1] > 5.25)]
+        if g.get('hem'): s.hem = shell.Hem(s, g['hem']); s.F = np.r_[s.F, s.hem.F]; s.FT = np.r_[s.FT, s.hem.FT]
+        if g.get('hood'): s.hood = shell.Hood(empty_box()); f, t, v = s.hood.topo(s.F.max() + 1, len(s.VT)); s.F = np.r_[s.F, f]; s.FT = np.r_[s.FT, t]; s.VT = np.r_[s.VT, v]
+    def finish(s, X):
+        if s.hem:       # even out the cut edges
+            e = s.hem.e; X = X.copy(); c = np.bincount(e.ravel(), minlength=len(X)); r = s.hem.r
+            for _ in range(10):
+                m = np.stack([np.bincount(e[:, 0], X[e[:, 1], k], len(X)) + np.bincount(e[:, 1], X[e[:, 0], k], len(X)) for k in range(3)], 1); X[r] = .4 * X[r] + .6 * m[r] / c[r][:, None]
+        n = vnorm(X, s.F0) if s.hem or s.hood else None; Y = s.hem.add(X, n) if s.hem else X
+        return np.r_[Y, s.hood.make(X, s.neck)] if s.hood else Y
     def biggest(s, share):      # drop loose scraps (zip teeth, linings) left by a cut
         n = s.S.shape[0]; e = np.r_[s.F[:, :2], s.F[:, 1:]]; _, lab = sparse.csgraph.connected_components(sparse.coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)), False)
         k = np.bincount(lab[s.F[:, 0]]); ok = k[lab[s.F[:, 0]]] > share * len(s.F); s.F = s.F[ok]; s.FT = s.FT[ok]
@@ -81,6 +103,10 @@ def pose_g(X, WX, V): return skin(X, WX, pose_apply(V, R))
 
 def drape(X, T, col, o):
     """small cloth simulation: stretch + bend springs, gravity, soft hold to the fitted shape, collision with what is underneath"""
+    cx, cn = col; low = cx[:, 1] < 6.6; cx, cn = cx[low], cn[low]     # the head never touches clothes
+    hd = o.get('hold', .01); hd = hd(X)[:, None] if callable(hd) else hd
+    import hashlib, inspect; key = hashlib.sha1(b''.join(np.round(q, 6).tobytes() for q in (X, cx, cn, np.asarray(hd, float))) + T.tobytes() + repr(sorted((k, v) for k, v in o.items() if not callable(v))).encode() + SIMSRC).hexdigest(); kf = f'{CACHE}/{key}.npy'
+    if os.path.exists(kf): return np.load(kf)       # same shape and cloth as an earlier build
     P = X.copy(); e = np.unique(np.sort(np.r_[T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1), axis=0)
     nb = {}
     for a, b, c in T:
@@ -89,8 +115,7 @@ def drape(X, T, col, o):
     st = np.r_[np.full(len(e), .9), np.full(len(bd), o.get('bend', .12))]
     r0 = np.linalg.norm(X[L[:, 0]] - X[L[:, 1]], axis=1) * o.get('size', 1.0)
     cnt = np.bincount(L.ravel(), minlength=len(X)) * .5 + 1e-9
-    cx, cn = col; tree = cKDTree(cx); vel = np.zeros_like(P); th = o.get('gap', .06); hold = o.get('hold', .01); g = o.get('grav', .02)
-    if callable(hold): hold = hold(X)[:, None]
+    tree = cKDTree(cx); vel = np.zeros_like(P); th = o.get('gap', .06); hold = hd; g = o.get('grav', .02)
     for it in range(o.get('steps', 120)):
         Q = P + vel * .92; Q[:, 1] -= g; Q += (X - Q) * hold
         for _ in range(o.get('iter', 14)):
@@ -103,24 +128,26 @@ def drape(X, T, col, o):
         dep = (dd * w).sum(1); nn = (n * w[..., None]).sum(1); nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9
         hit = (dep < th) & (dep > -1.2); Q[hit] += nn[hit] * (th - dep[hit])[:, None]
         v = Q - P; v[hit] *= .3; vel = np.clip(v, -.15, .15); P = Q
-    return P
+    np.save(kf, P); return P
+import inspect; SIMSRC = inspect.getsource(drape).encode()
 
 GAR = {g['id']: Mesh(g) for g in F['garments'] + F['parts']}
 def corner(a):
     """positions of everything for one body shape"""
     V = shape(*a); RT = pose_apply(V, R); full = skin(V, W, RT); B = full[:NB]; n = vnorm(full, TB)[:NB]
-    use = np.unique(TB); out = {'body': B}; cx, cn = B[use], n[use]
+    use = np.unique(TB); out = {'body': B}; cx, cn = B[use], n[use]; own = ['body'] * len(cx)
     for g in F['garments'] + F['parts']:
         M = GAR[g['id']]; X = M.posed(V)
-        if g.get('grow'): X = X + vnorm(X, M.F) * g['grow']
+        if g.get('grow'): X = X + vnorm(X, M.F0) * g['grow']
         if g.get('sim'):
-            X = drape(X, M.F, (cx, cn), g['sim'])
-            if g['sim'].get('solid', 1): cx = np.r_[cx, X]; cn = np.r_[cn, vnorm(X, M.F)]
-        out[g['id']] = X
+            use = np.array([not (k in g.get('under', {}) and g['under'][k](x[None])[0]) for k, x in zip(own, cx)]) if g.get('under') else slice(None)     # parts squashed flat below do not push it out
+            X = drape(X, M.F0, (cx[use], cn[use]), g['sim'])
+            if g['sim'].get('solid', 1): cx = np.r_[cx, X]; cn = np.r_[cn, vnorm(X, M.F0)]; own += [g['id']] * len(X)
+        out[g['id']] = M.finish(X)
     return out
 def extra(e):
     V0 = shape(1, 1); V = shape(1, 1, e); o = {'body': (skin(V, W, pose_apply(V, R)) - skin(V0, W, pose_apply(V0, R)))[:NB]}
-    for k, M in GAR.items(): o[k] = M.posed(V) - M.posed(V0)
+    for k, M in GAR.items(): o[k] = M.finish(M.posed(V)) - M.finish(M.posed(V0))
     return o
 def sharpen(X, T, k=6):
     e = np.unique(np.sort(np.r_[T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1), axis=0); n = len(X)
@@ -129,14 +156,14 @@ def sharpen(X, T, k=6):
     for _ in range(k): S = .5 * S + .5 * (A_ @ S) / dg[:, None]
     return X - S
 
+from concurrent.futures import ThreadPoolExecutor
+POOL = ThreadPoolExecutor(6); JOBS = []     # pictures are packed side by side
 def img(a, name, q=86, size=None):
     im = a if isinstance(a, Image.Image) else Image.fromarray(np.clip(a, 0, 255).astype('uint8'))
     if size and im.width > size: im = im.resize((size, size), Image.LANCZOS)
-    im.save(f'{OUT}/{who}-{name}.webp', quality=q, method=6)
+    JOBS.append(POOL.submit(im.save, f'{OUT}/{who}-{name}.webp', quality=q, method=4 if os.environ.get('QUICK') else 6, exact=True))
 
-def skin_tex(Bp):
-    p = glob.glob(f'{A}/**/skins/{F["skin"]}/**/*.png', recursive=True); p = max(p, key=os.path.getsize); im = Image.open(p).convert('RGB').resize((2048, 2048))
-    a = np.asarray(im).astype(float) / 255; m = a[500:1000, 500:900].reshape(-1, 3).mean(0); tn = np.array(F['tone']) / 255; lum = a.mean(2, keepdims=True); a = np.clip(.72 * a * tn / m + .28 * tn * lum / m.mean(), 0, 1)
+def place(Bp):
     # posed position of every texel, for painting by place (underwear, stubble)
     arm = W[:NB, [BI[b] for b in BONES if any(x in b for x in ('arm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky'))]].sum(1); Bp = np.c_[Bp, arm]; P = np.zeros((1024, 1024, 4), 'f4'); hit = np.zeros((1024, 1024), bool)
     for f, t in zip(TB, TBT):
@@ -148,9 +175,14 @@ def skin_tex(Bp):
         k = (u > -.15) & (v > -.15) & (u + v < 1.15); X = Bp[f[0]] + u[..., None] * (Bp[f[1]] - Bp[f[0]]) + v[..., None] * (Bp[f[2]] - Bp[f[0]])
         P[yy[k], xx[k]] = X[k]; hit[yy[k], xx[k]] = True
     P = np.stack([np.asarray(Image.fromarray(P[..., k]).resize((2048, 2048), Image.BILINEAR)) for k in range(4)], 2)
+    return P
+def skin_tex(Bp):
+    p = glob.glob(f'{A}/**/skins/{F["skin"]}/**/*.png', recursive=True); p = max(p, key=os.path.getsize); im = Image.open(p).convert('RGB').resize((2048, 2048))
+    a = np.asarray(im).astype(float) / 255; m = a[500:1000, 500:900].reshape(-1, 3).mean(0); tn = np.array(F['tone']) / 255; lum = a.mean(2, keepdims=True); a = np.clip(.72 * a * tn / m + .28 * tn * lum / m.mean(), 0, 1)
+    P = place(Bp)
     return F['paint'](a, P, np.random.default_rng(1)) * 255
 
-def skin_job(): V = shape(1, 1); img(skin_tex(skin(V, W, pose_apply(V, R))[:NB]), 'skin', 90)
+def skin_job(): V = shape(1, 1); img(skin_tex(skin(V, W, pose_apply(V, R))[:NB]), 'skin', 90); [j.result() for j in JOBS]
 
 if __name__ == '__main__':
     import time; t0 = time.time()
@@ -191,21 +223,23 @@ if __name__ == '__main__':
             if g['id'] == tid or (tid != 'body' and F['garments'].index(next(x for x in F['garments'] if x['id'] == tid)) > F['garments'].index(g)): continue
             c = np.ones(len(base[tid]), bool)
             for k in ((1, 1), (0, 0), (2, 2), (2, 0), (1, 2)): c &= covered(C[k][tid], T, C[k][g['id']], GAR[g['id']].F, g['cover'], g.get('rim', .32))
+            if tid in g.get('under', {}): c |= g['under'][tid](base[tid])
             f = c[T].all(1); HID.update({g['id']: (f, 0)} if tid == 'body' else {}); hide.setdefault(tid, {})[g['id']] = put(np.packbits(f)); print(tid, 'under', g['id'], int(f.sum()), '/', len(f))
-    add('body', base['body'], TB, TBT, BVT, {'kind': 'skin', 'tex': f'{who}-skin.webp', 'hide': hide.get('body', {})})
+    print('cover', round(time.time() - t0, 1)); add('body', base['body'], TB, TBT, BVT, {'kind': 'skin', 'tex': f'{who}-skin.webp', 'hide': hide.get('body', {})})
     for g in F['parts'] + F['garments']:
         M = GAR[g['id']]; info = {k: v for k, v in g.items() if k in ('kind', 'name', 'colours', 'slot', 'rough', 'fabric', 'opt')}
         info['hide'] = hide.get(g['id'], {}); info['credit'] = g['credit']
         src = M.c.mat.get('diffuseTexture') if 'tex' not in g else g['tex']
-        if g.get('texfn'): t = g['texfn'](Image.open(src).convert('RGBA') if src and os.path.exists(src) else None, M, base[g['id']])
+        if g.get('texfn'): t = g['texfn'](Image.open(src).convert('RGBA') if src and os.path.exists(src) else None, M, place(base['body']) if 'shell' in g else base[g['id']])
         else: t = Image.open(src)
-        img(t, g['id'], size=g.get('size', 1024)); info['tex'] = f"{who}-{g['id']}.webp"
+        info['trim'] = int('shell' in g); img(t, g['id'], size=g.get('size', 1024)); info['tex'] = f"{who}-{g['id']}.webp"
         nm = M.c.mat.get('normalmapTexture')
         if nm and os.path.exists(nm) and g.get('nrm', 1): img(Image.open(nm).convert('RGB'), g['id'] + '-n', 88, 1024); info['nrm'] = f"{who}-{g['id']}-n.webp"
         add(g['id'], base[g['id']], M.F, M.FT, M.VT, info)
     # poke-through check on slider mixes that were not simulated: visible skin that sits outside the cloth covering it
-    mm = dict(morph); hat = lambda v, i: max(0, 1 - abs(v * 2 - i)); worst = {}
-    for t in ((.25, 1, 0, 0), (.75, 1, 0, 0), (.25, .25, 0, 0), (.75, .75, 0, 0), (.5, .75, 0, 0), (1, 1, 1, 1), (.5, 1, 1, 1), (0, .5, 0, 1), (0, 1, 0, 0, 1), (.5, 1, 0, 0, 1)):
+    print('export', round(time.time() - t0, 1)); mm = dict(morph); hat = lambda v, i: max(0, 1 - abs(v * 2 - i)); worst = {}
+    QUICK = os.environ.get('QUICK')     # looks only: skips the poke-through check
+    for t in () if QUICK else ((.25, 1, 0, 0), (.75, 1, 0, 0), (.25, .25, 0, 0), (.75, .75, 0, 0), (.5, .75, 0, 0), (1, 1, 1, 1), (.5, 1, 1, 1), (0, .5, 0, 1), (0, 1, 0, 0, 1), (.5, 1, 0, 0, 1)):
         P = {k: base[k] + sum(hat(t[0], c[0]) * hat(t[1], c[1]) * mm[f'w{c[0]}m{c[1]}'][k] for c in CORN if c != (1, 1)) + t[2] * mm['waist'][k] + t[3] * mm['hips'][k] + (t[4] if len(t) > 4 else 0) * mm['definition'][k] for k in base}
         nb_ = vnorm(P['body'], TB)
         for g in order:
@@ -213,5 +247,5 @@ if __name__ == '__main__':
             cg = P[g['id']][M.F].mean(1); d, i = cKDTree(P['body']).query(cg); inside = (((cg - P['body'][i]) * nb_[i]).sum(1) < -.03) & vis[i] & (d < .3)
             worst[g['id']] = max(worst.get(g['id'], (0,)), (round(100 * inside.mean(), 2), t))
     print('worst poke-through, % of cloth triangles:', worst)
-    b = blob.getvalue(); z = gzip.compress(b, 9); open(f'{OUT}/{who}.bin.gz', 'wb').write(z); json.dump(meta, open(f'{OUT}/{who}.json', 'w'))
+    [j.result() for j in JOBS]; b = blob.getvalue(); z = gzip.compress(b, 6 if QUICK else 9); open(f'{OUT}/{who}.bin.gz', 'wb').write(z); json.dump(meta, open(f'{OUT}/{who}.json', 'w'))
     print('bin', len(b) // 1024, 'KB ->', len(z) // 1024, 'KB; tris', sum(len(GAR[g['id']].F) for g in F['parts'] + F['garments']) + len(TB), round(time.time() - t0, 1), 's')
