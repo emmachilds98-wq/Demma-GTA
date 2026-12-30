@@ -70,7 +70,7 @@ Read on 29 Dec 2026. Details and dates: `docs/SOURCES.md`.
 ## 6. Character Studio
 **What works in the preview**: Jason and Lucia tabs; seven parts (hats, tops, bottoms, glasses, jackets, extras, shoes); colours; search and sort; owned and wanted; running total; shopping list grouped by shop with map pins; save, name, edit, copy, favourite, compare, share. Picks use the same saved data as today's Dress up, so nothing is lost either way.
 
-**The picture on the stage** is the real shop picture of each piece, cut out and laid on a plain form. The other looks on the strip are real in-game example pictures and say so. These pictures are for the private site only; the public guide shows fewer.
+**The picture on the stage** (since 30 Dec, private site) is the real Jason or Lucia, built from in-game shop pictures, with about 1,600 real pieces cut and fitted to them. They face you and don't turn. Colours with no picture are tinted and say so. Watches, chains, masks, swimwear and pieces with no picture are listed as "Not shown on the figure". How it's made: `tools/figure/README.md` in the private pictures repo. The public guide keeps the plain form. The other looks on the strip are real in-game example pictures and say so. These pictures are for the private site only; the public guide shows fewer.
 
 **3D, tested for real on 29 Dec.** Both of the Wardrobe project's free bodies render, turn and zoom in the browser. But:
 - they are plain mannequins, not Jason and Lucia;
@@ -138,7 +138,7 @@ Each stage ends with phone and computer pictures for Emma, then goes live only a
 
 1. **Preview for approval**: frame, Home, Studio, Vehicles, Collections, profiles, Guides. *Up beside the live app; waiting for what Emma thinks of it.*
 2. **Switch on the frame**: new top bar, bottom bar, menu, Home, Studio, Vehicles, Collections and Guides on the private site. *Done, 30 Dec.*
-3. **Studio live**, with shopping stops in driving order.
+3. **Studio live**, with shopping stops in driving order. *Real Jason and Lucia done, 30 Dec; tattoos and driving order next.*
 4. **Vehicles and Collections live**; My stuff and Collect addresses point to them.
 5. **Map**: desktop panels, phone place card, saved filters, favourites, darker tiles.
 6. **Item pages, missions and World** in the new look, picture first. Takes in V2, V18, V19, V20 and V9 of the queue.
