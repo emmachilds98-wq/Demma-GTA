@@ -6,7 +6,9 @@
    6 Dec 2026 (REVIEW-2 #8): "Save for offline" (More > Backup) puts pictures and map tiles in a second cache, KEEP, which is never trimmed;
    everything else that gets cached as you browse is capped at about 300 MB (oldest dropped first). */
 const CACHE = "leonida-v2"; /* v2 (5 Dec 2026): clears tiles cached before the map icon clean-up */
-const KEEP = "leonida-keep", CAP = 300 * 1048576;
+/* 30 Dec 2026 (Emma's iPhone Home Screen app opened empty): iOS can wipe a whole site's stored data, saved progress included, when it holds a lot; on iPhone and iPad the browsing cache stays under 80 MB */
+const IOS = /iPhone|iPad|iPod/.test(self.navigator.userAgent || "") || (/Macintosh/.test(self.navigator.userAgent || "") && (self.navigator.maxTouchPoints || 0) > 1);
+const KEEP = "leonida-keep", CAP = (IOS ? 80 : 300) * 1048576;
 const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "outfits", "wiki", "stills", "extra", "steps", "bugs", "gear", "missables", "tldr", "videos"].map(n => "data/" + n + ".js");
 /* 29 Dec 2026: the app's styles and script left index.html for app.css and js/*.js (UPGRADE-PLAN E1); they travel with the page like the data files. Keep APP in index.html's load order. */
 const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "looks"].map(n => "js/" + n + ".js").concat("app.css");

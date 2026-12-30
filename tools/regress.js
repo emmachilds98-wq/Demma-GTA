@@ -883,7 +883,7 @@ const srv = http.createServer((q, r) => {
     await q.evaluate(() => document.querySelector("#wChk").click()); await q.waitForTimeout(600);
     t(await q.evaluate(() => /2 own pins/.test(document.querySelector(".wmove").innerText) && /2 notes|3 notes/.test(document.querySelector(".wmove").innerText)), "Check it counts the notes and own pins", await q.evaluate(() => document.querySelector(".wmove").innerText.slice(0, 160)));
     await q.evaluate(() => document.querySelector("#wLoad").click()); await q.waitForTimeout(800);
-    const got = await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide"))), skip = new Set(["wNeed", "v2", "bkAt", "lnkAt", "sub"]);
+    const got = await q.evaluate(() => JSON.parse(localStorage.getItem("leonida-guide"))), skip = new Set(["wNeed", "v2", "bkAt", "lnkAt", "sub", "sync", "keySaved", "keyLater"]);
     const diff = [...new Set([...Object.keys(ref), ...Object.keys(got)])].filter(k => !skip.has(k) && JSON.stringify(ref[k]) !== JSON.stringify(got[k]));
     t(!diff.length && got.myPins.length === 2 && got.notes.zzN === "note é ✓", "private site: every saved key arrives from the Move button", diff.join(", "));
     await q.goto("https://emmachilds98-wq.github.io/Demma-GTA/#now"); await q.waitForTimeout(1000);

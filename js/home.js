@@ -82,7 +82,7 @@ $("#welcome").addEventListener("click", e => {
     st.ch = ALL[idx].ch; st.fch = st.ch; delete st.wNeed; save(); if (wSpoChg) { location.reload(); return; } wClose(); renderFiltered(); go("now", true); window.scrollTo(0, 0);
   }
 });
-if (st.wNeed) welcome();
+if (st.wNeed) { if (PRIV && FIRST && !/^#(b|sync)=/.test(location.hash)) rsOpen(); else welcome(); }
 /* search is in the address (#q=grill): the first letters add a history entry, more typing just updates it */
 let qFrom = "#now";
 $("#q").addEventListener("input", e => { const v = e.target.value.trim(), onQ = navHash().startsWith("#q=");
@@ -147,3 +147,9 @@ addEventListener("resize", fadeAll); addEventListener("hashchange", fadeAll);
 { const mt = $("#mapT"); if (mt) { mt.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && mt.scrollWidth > mt.clientWidth) { mt.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false}); $$(".lfwrap .msc").forEach(b => b.addEventListener("click", () => mt.scrollBy({left:+b.dataset.msc * mt.clientWidth * 0.7, behavior:"smooth"}))); } }
 new MutationObserver(rs => { if (rs.some(r => !(r.target.closest && r.target.closest("#lmap, .inview")))) fadeAll(); }).observe(document.body, /* 9 Dec 2026: map pin redraws (thousands of nodes on a zoom) no longer re-measure every chip row */ {childList:true, subtree:true, attributes:true, attributeFilter:["data-view", "data-sub", "hidden"]}); fadeAll();
 /* moved to data/looks.js: LOOKS_RAW */
+
+/* 30 Dec 2026 (Emma's iPhone lost every tick): with real progress, no sync and no backup in the last 7 days, a one-line reminder sits above the page until she syncs, backs up or taps Later (back after 3 days) */
+{ const n = Object.keys(st.done || {}).filter(k => st.done[k]).length, old = !st.bkAt || Date.now() - st.bkAt > 7 * 864e5, later = +(st.bkNag || 0) > Date.now();
+  if (n >= 10 && !st.sync && old && !later && !FIRST) { const d = document.createElement("div"); d.id = "bkNag"; d.setAttribute("role", "status");
+    d.innerHTML = `<span>Your ${n} ticks live only on this phone. Turn on sync or save a backup so they can't be lost.</span><a href="#backup" class="btn">Keep them safe</a><button type="button" class="btn ghost" data-bknag>Later</button>`;
+    document.body.prepend(d); d.addEventListener("click", e => { if (e.target.closest("[data-bknag]")) { st.bkNag = Date.now() + 3 * 864e5; save(); d.remove(); } else if (e.target.closest("a")) d.remove(); }); } }

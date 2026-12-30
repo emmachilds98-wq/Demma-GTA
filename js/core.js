@@ -17,6 +17,8 @@ const snap = (why, raw) => { try { raw = raw || localStorage.getItem("leonida-gu
 let RAW = null; try { RAW = localStorage.getItem("leonida-guide"); } catch (e) {}
 try { const s = JSON.parse(RAW || "null"); if (s && typeof s === "object") st = Object.assign(st, s); else FIRST = true; }
 catch (e) { try { if (!localStorage.getItem("leonida-guide-unreadable")) localStorage.setItem("leonida-guide-unreadable", RAW); } catch (e2) {} }
+/* 30 Dec 2026 (Emma's iPhone Home Screen app opened with no saves): ask the browser on every start to keep this site's storage, so the phone doesn't clear it to make room */
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) {}
 /* 16 Dec 2026 (Emma: "Make sure found and non found items in collect show by default"): the Collect filter starts at All each time the app opens */
 delete st.colHide; delete st.colOnly;
 /* old ids → kept ids, applied on load and to restored codes. Never drop a tick: carry it over. Add new pairs here (and in tools/inventory.json "moved"). */
@@ -232,7 +234,8 @@ const openSet = new Set();
 const isOpen = id => openSet.has(id);
 /* GAPS #5 (wave 3): single-source details read the same everywhere: "(one guide …)", "(one source)", "(unconfirmed)" in card text get one amber italic style.
    The card-level "Unconfirmed" badge stays only for rows flagged r (the whole thing unconfirmed). */
-const UNC_RE = /\((?:one (?:source|guide|report)|unconfirmed|single source)[^)]*\)|\bOne guide only\b/gi, unc = t => String(t == null ? "" : t).replace(UNC_RE, m => `<span class="unc um">${m}</span>`);
+const UNC_RE = /\((?:one (?:source|guide|report)|unconfirmed|single source)[^)]*\)|\bOne guide only\b/gi, unc = t => String(t == null ? "" : t).replace(UNC_RE, m => tmark(m)); /* V18 (29 Dec 2026, Emma picked "One clear trust mark"): every "(one source)", "(one guide)", "(unconfirmed)" becomes the same One report mark; the original words stay in its tooltip */
+const tmark = m => `<span class="unc um tm" title="${String(m || "Only one source so far").replace(/[()"]/g, "")}">One report</span>`;
 const head = (id, name, bds, has) => { bds = bds || ""; if (!/>(Gone after|Timed)/.test(bds)) bds += missB(id); bds += notPath(id) + ptBadge(id); /* 13 Dec 2026: no second badge where the card already flags it */ return `<div class="hd"><input type="checkbox" data-id="${id}" aria-label="Done: ${name.replace(/<[^>]+>|"/g,"")}"><button class="tg" type="button" aria-expanded="${isOpen(id)}"${has ? "" : " disabled"}><span class="tx"><span class="nm">${name}</span>${bds ? `<span class="bds">${bds}</span>` : ""}${typeof TLDR !== "undefined" && TLDR[id] ? `<span class="tldr">${TLDR[id]}</span>` : ""}</span></button>${IPS.test(id) && !/^a\d/.test(id) ? ipQ(id, name) : ""}</div>`; };
 /* 29 Dec 2026 (Emma: "make it more prominent we have more in depth walkthroughs when looking at smaller mission cards. i find myself sometimes looking for the right button"):
    every mission, side job, secret and encounter card carries the same button in the same place, at the right of its title row, open or closed: "Walkthrough" when it has steps, otherwise "Guide". It opens the full page. */

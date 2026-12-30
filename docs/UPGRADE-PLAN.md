@@ -44,7 +44,7 @@
 | V15 | **LAST, with V8.** Own idea: photo grid of nearby spots, to work out where you are | | A, M after V8 |
 | V16 | **Done 30 Dec.** "Clue first" switch: area and one hint, "I'm stuck" shows the pin | Leonida Leads | A, S |
 | V17 | **Done 30 Dec.** What's new page (U11) | Field Guide, vice-city.app | A, S |
-| V18 | One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |
+| V18 | **Done 30 Dec.** One trust mark (Confirmed / One report) in one place, replacing the text phrases | Field Guide | A, S |
 | V19 | **Done 30 Dec.** People pages (facts first; faces wait with V8) and a who-knows-who (U9) | GTA 6 Bible | D + P, M |
 | V20 | **Covered 30 Dec by the redesign's Vehicles and Guns pages.** Car and gun pages in the game's style (U10) | | A, M |
 | V21 | Loose tick lists: v25's 17 SCOOP container cars need spots; g57 card should count its own 4, not 412; ~~Moses' Futo and Hellion pins~~ (already on the vehicles layer); e16 posters and e148 signs need ticks; confirm Riata 3 (-2585,-4520) and Kit Car 1 (840,1383). Use `{tick,name,at,t}` steps (`docs/CHECKS.md`) | | D, S |

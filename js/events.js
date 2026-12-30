@@ -55,7 +55,7 @@ const anyCode = async s => { s = (s || "").trim(); const m = /#b=(LFG[12]\..+)$/
    only where both have a value). Device-only settings (map style, text size and the like) never travel. st.sync = {c, id, v, at}
    lives in the playthrough, so each playthrough syncs (or not) on its own. A copy goes to "Copies on this phone" before
    anything from the other device is applied. Syncs on open, on coming back to the app, and 4 s after a change. */
-const SY_DEV = new Set(["sync", "mapStyle", "mapSat", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf", "hfo", "myTab", "colOnly"]);
+const SY_DEV = new Set(["bkNag", "sync", "keySaved", "keyLater", "mapStyle", "mapSat", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf", "hfo", "myTab", "colOnly"]);
 const syJ = x => JSON.stringify(x), syIsM = x => !!x && typeof x === "object" && !Array.isArray(x);
 const syData = o => { const d = {}; Object.keys(o).forEach(k => { if (!SY_DEV.has(k) && o[k] !== undefined) d[k] = o[k]; }); return JSON.parse(syJ(d)); };
 const syPick = (b, l, r, join) => { const jb = syJ(b), jl = syJ(l), jr = syJ(r); if (join) return r !== undefined ? r : l; if (jl === jr) return l; if (jl !== jb && jr !== jb) return l === undefined ? r : l; return jl !== jb ? l : r; };
@@ -71,7 +71,7 @@ let syBusy = false, syMsg = "", syOff = false, syT = 0, syApplying = false, syPe
 const syNow = async (join) => { clearTimeout(syT); const S = st.sync; if (!PRIV || !S || !S.id || syBusy) return; syBusy = true; syMsg = "Syncing…"; syDraw();
   try { for (let i = 0; i < 4; i++) {
     const r = await fetch("api/sync?id=" + S.id, {cache:"no-store"}); if (r.status === 503) { syOff = true; syMsg = ""; return; } if (!r.ok) throw new Error("HTTP " + r.status); syOff = false;
-    const R = await r.json(), L = syData(st), B = syBase(S.id), J = join || !B;
+    const R = await r.json(), L = syData(st), B = syBase(S.id), J = join || !B || syGuard(B, L);
     const M = R.v ? syMerge(J ? {} : B, L, R.data || {}, J) : L;
     let v = R.v | 0; if (!R.v || syJ(M) !== syJ(R.data)) { const p = await fetch("api/sync?id=" + S.id, {method:"PUT", headers:{"content-type":"application/json"}, body:syJ({base:v, data:M})}); if (p.status === 409) continue; if (!p.ok) throw new Error("HTTP " + p.status); v = (await p.json()).v; }
     try { localStorage.setItem(syBK(S.id), syJ(M)); } catch (e) {}
@@ -82,12 +82,47 @@ const syNow = async (join) => { clearTimeout(syT); const S = st.sync; if (!PRIV 
     syMsg = ""; return; }
     throw new Error("busy"); } catch (e) { syMsg = navigator.onLine === false ? "Offline: will sync when you're back online." : "Couldn't sync just now (" + e.message + "). It tries again on its own."; }
   finally { syBusy = false; syDraw(); } };
-syQ = () => { if (syApplying || !st.sync || !PRIV) return; clearTimeout(syT); syT = setTimeout(() => syNow(), 4000); };
+syQ = () => { if (!st.sync && PRIV) { syAuto(); return; } if (syApplying || !st.sync || !PRIV) return; clearTimeout(syT); syT = setTimeout(() => syNow(), 4000); };
+/* 30 Dec 2026 (Emma's iPhone Home Screen app opened empty and every tick was gone; "make sure it doesn't happen again from any device"). On the private site:
+   1. Automatic backup: a device with no sync code gets its own at once and syncs every change (each profile and each friend has their own code, so saves never mix).
+   2. A wiped device finds its copy again through the backup key = the sync code, kept outside the app: saved in the phone's Passwords (iCloud Keychain / the browser's
+      password manager, offered on every device of that account), emailed or copied. A one-line reminder stays until the key is saved once (st.keySaved).
+   3. An app that opens empty shows "Welcome back?" first: the Passwords list offers the key, Restore brings the copy back; "I'm new" goes on to the welcome.
+   4. A much smaller save never replaces a fuller one: in syNow, a device that lost more than half its ticks since the last sync takes the cloud copy instead (syGuard).
+   The cloud keeps every overwritten copy for 60 days (functions/api/sync.js). */
+const syDone = o => Object.keys((o && o.done) || {}).filter(k => o.done[k]).length;
+const syGuard = (B, L) => { const b = syDone(B), l = syDone(L); return b >= 10 && l < b / 2; };
+let syAutoOn = false;
+const syAuto = async () => { if (!PRIV || st.sync || st.wNeed || syOff || syAutoOn) return; syAutoOn = true; try { const c = syNew(); st.sync = {c, id:await syId(c), v:0, at:0, auto:1}; save(); syNow(); keyNag(); } catch (e) {} syAutoOn = false; };
+const keyUser = () => "GTA VI saves";
+const keyForm = (mode) => `<form class="keyf" data-keyf="${mode}" autocomplete="on"><label>Name<input name="username" autocomplete="username" value="${nEsc(keyUser())}" autocapitalize="off"></label><label>Backup key<input name="password" type="${mode === "save" ? "text" : "password"}" autocomplete="${mode === "save" ? "new-password" : "current-password"}" autocapitalize="characters" spellcheck="false" ${mode === "save" ? `value="${syFmt(st.sync.c)}" readonly` : 'placeholder="Tap here: your phone may offer it"'}></label><button class="btn" type="submit">${mode === "save" ? "Save in my Passwords" : "Restore my ticks"}</button></form>`;
+const keySheet = () => { if (!st.sync) return; const el = document.createElement("div"); el.id = "keySh"; el.className = "keysh"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  const link = location.href.split("#")[0].split("?")[0] + "#sync=" + syFmt(st.sync.c);
+  el.innerHTML = `<div class="keyb"><button type="button" class="lkx" data-keyx aria-label="Close">×</button><h2>Keep your backup key</h2><p>Your ticks are backed up online on their own. If this phone ever clears the app, this key brings them back on any device. Save it once in one of these ways:</p>${keyForm("save")}<div class="row"><a class="btn ghost" href="mailto:?subject=${encodeURIComponent("My GTA VI guide backup key")}&body=${encodeURIComponent("Backup key: " + syFmt(st.sync.c) + "\nOpen this to get my ticks back on any device:\n" + link)}" data-keyok>Email it to myself</a><button type="button" class="btn ghost" data-keycopy>Copy key</button></div><p class="note">Keep it to yourself: anyone with the key and the site link can see and change your ticks.</p><div class="msg" id="keyM"></div></div>`;
+  document.body.append(el); };
+const keyNag = () => { if (!PRIV || !st.sync || st.keySaved || $("#keyNag") || +(st.keyLater || 0) > Date.now()) return; const d = document.createElement("div"); d.id = "keyNag"; d.setAttribute("role", "status");
+  d.innerHTML = `<span>Your ticks back up online on their own. Save your backup key once, so a cleared phone can get them back.</span><button type="button" class="btn" data-keyopen>Save my key</button><button type="button" class="btn ghost" data-keylater>Later</button>`; document.body.prepend(d); };
+const keyDone = how => { st.keySaved = how || 1; save(); const n = $("#keyNag"); if (n) n.remove(); };
+const rsOpen = () => { const el = document.createElement("div"); el.id = "keySh"; el.className = "keysh rs"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = `<div class="keyb"><h2>Welcome back?</h2><p>This app has no ticks on this device. If you've used the guide before, your ticks are backed up online: pick your backup key (your phone may offer it from Passwords) and tap Restore.</p>${keyForm("restore")}<div class="msg" id="keyM"></div><button type="button" class="btn ghost wide" data-rsnew>I'm new here</button></div>`; document.body.append(el); };
+document.addEventListener("submit", async e => { const f = e.target.closest("[data-keyf]"); if (!f) return; e.preventDefault(); const m = $("#keyM");
+  if (f.dataset.keyf === "save") { keyDone("pw"); if (m) { m.className = "msg"; m.textContent = "If your phone offered to save it, tap Save. You can also email or copy it below."; } setTimeout(() => { f.remove(); }, 400); return; }
+  const c = syNorm(f.password.value); if (c.length < 12) { m.className = "msg err"; m.textContent = "That key looks too short. It has 16 letters and numbers."; return; }
+  m.className = "msg"; m.textContent = "Looking for your ticks…"; try { const id = await syId(c), r = await fetch("api/sync?id=" + id, {cache:"no-store"}); const R = r.ok ? await r.json() : null;
+    if (!R || !R.v) { m.className = "msg err"; m.textContent = r.ok ? "No saves found for that key. Check it and try again." : "Couldn't reach the backup just now. Try again with signal."; return; }
+    snap("before restoring from the backup key"); st.sync = {c, id, v:0, at:0}; delete st.wNeed; st.keySaved = "restored"; save(); await syNow(true); m.textContent = `Restored ${syDone(st)} ticks.`; setTimeout(() => location.reload(), 700); }
+  catch (er) { m.className = "msg err"; m.textContent = "Couldn't restore just now (" + er.message + "). Try again."; } });
+document.addEventListener("click", e => { const t = e.target;
+  if (t.closest("[data-keyopen]")) { keySheet(); return; } if (t.closest("[data-keylater]")) { st.keyLater = Date.now() + 2 * 864e5; save(); $("#keyNag").remove(); return; }
+  if (t.closest("[data-keyx]")) { $("#keySh").remove(); return; } if (t.closest("[data-keyok]")) { keyDone("mail"); return; }
+  if (t.closest("[data-keycopy]")) { try { navigator.clipboard.writeText(syFmt(st.sync.c)).catch(() => {}); } catch (er) {} keyDone("copy"); const m = $("#keyM"); if (m) { m.className = "msg"; m.textContent = "Copied. Paste it somewhere safe, like Notes."; } return; }
+  if (t.closest("[data-rsnew]")) { $("#keySh").remove(); if (typeof welcome === "function") welcome(); } });
+if (PRIV && !st.wNeed) setTimeout(() => { if (!st.sync) syAuto(); else keyNag(); }, 1500);
 const syAgo = t => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : new Date(t).toLocaleDateString("en-GB", {day:"numeric", month:"short"}); };
 const syDraw = () => { const box = $("#syBox"), ui = $("#syUI"); if (!box || !ui) return; box.hidden = !PRIV; if (!PRIV) return; const S = st.sync;
   ui.innerHTML = syOff ? `<p class="note">Sync isn't switched on for the private site yet. Your progress is safe on this device; use a backup file or progress link meanwhile.</p>`
   : S ? `<p class="note">This device syncs with code <b class="sycode">${syFmt(S.c)}</b>. Last synced: ${syAgo(S.at)}.${syMsg ? " " + nEsc(syMsg) : ""}</p>
-<div class="row"><button class="btn" type="button" data-sy="now">Sync now</button><button class="btn ghost" type="button" data-sy="link">Copy link for my other device</button></div>
+<div class="row"><button class="btn" type="button" data-sy="now">Sync now</button><button class="btn ghost" type="button" data-sy="link">Copy link for my other device</button><button class="btn ghost" type="button" data-keyopen>Save my backup key</button></div>
 <p class="note">On your other phone, tablet or PC, open that link (or type the code below "Join"), and its ticks, notes, pins and wish list join these. Keep the code to yourself: anyone with it and the site link can see and change your progress. Your own photos stay on each device.</p>
 <div class="row"><button class="btn ghost" type="button" data-sy="stop">Stop syncing this device</button></div><div class="msg" id="syM"></div>`
   : `<p class="note">Ticks, notes, your own pins, wish list and story progress can follow you between phone, tablet and PC. Each person makes their own sync code, so friends using the same site link keep their own progress.</p>

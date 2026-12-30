@@ -1919,3 +1919,16 @@ img.imgx{visibility:hidden}
 .win.clue :is(.sa,.iplead,.ipf,.ipj,section,.acts,.ipact,.ipbs,.vi-vs,.vw-side,.iphero,.gal){display:none!important}.win.clue.vw-i{grid-template-columns:1fr!important}.cluebx{margin:10px 0;padding:12px 14px;border-radius:14px;border:1px dashed #ffd23f;background:rgba(255,210,63,.07)}.cluebx>b{display:block;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd23f;margin-bottom:4px}.cluebx p{margin:4px 0}.cluebx .ab{margin-top:8px}
 /* V14 */
 .onway{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(31,163,106,.1);border-left:3px solid #1fa36a;line-height:1.7}.onway>b{display:block;font:700 12px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#3fd08f}.onway small{opacity:.7}
+/* V18 one trust mark */
+.unc.tm{display:inline-block;font-style:normal;font:700 11px/1.5 system-ui,sans-serif;padding:0 7px;border-radius:9px;background:rgba(255,210,63,.14);color:#ffd23f;border:1px solid rgba(255,210,63,.35);vertical-align:1px;white-space:nowrap}
+/* backup reminder (js/home.js) */
+#bkNag,#keyNag{position:relative;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:#3a2a05;color:#ffe9a8;border-bottom:1px solid #ffd23f;font-size:14px}#bkNag span,#keyNag span{flex:1 1 220px}#bkNag .btn,#keyNag .btn{padding:6px 12px;font-size:13px}
+/* 30 Dec 2026: backup key sheet and "Welcome back?" restore screen (events.js syAuto/keySheet/rsOpen) */
+.keysh{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.keyb{position:relative;width:100%;max-width:420px;background:#16121f;color:#f3eefc;border:1px solid #ff4fa3;border-radius:14px;padding:20px 18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.keyb h2{margin:0 0 8px;font-size:20px}.keyb p{margin:0 0 12px;line-height:1.45;font-size:15px}
+.keyf{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}.keyf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cbbfe0}
+.keyf input{font:inherit;font-size:16px;padding:10px 12px;border-radius:9px;border:1px solid #5b4a7a;background:#0d0a14;color:#fff;letter-spacing:.04em}
+.keyb .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.keyb .wide{width:100%;margin-top:8px}.keyb .lkx{position:absolute;top:8px;right:10px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.keyb .msg{min-height:1.2em;font-size:14px}.keyb .msg.err{color:#ff8a8a}
+.keyb a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
