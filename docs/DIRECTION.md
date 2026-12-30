@@ -53,7 +53,7 @@ Emma: "We need to make sure all old pages fit in our new design structure and wh
 
 | Group | Old pages (address) | New home | State |
 |---|---|---|---|
-| 1. Your look | `#looks` (hair, clothes, jewellery, tattoos, makeup, nails, beards, piercings, grills, My items) | Character Studio and `#vi/mine` | Hair to grills, Want and Got on every card and My items done 30 Dec. Left: outfit ideas (`of`), magazine list (`mag`), salon and shop filters, then send `#looks` to the Studio |
+| 1. Your look | `#looks` (hair, clothes, outfit ideas, jewellery, tattoos, makeup, nails, beards, piercings, grills, My items) | Character Studio, `#vi/ideas`, `#vi/mine` | Done 30 Dec: `#looks` and its tabs open the matching part (`fromLooks` in `js/vi.js`). The old page is only in the old look. Left out: the outfit remixer |
 | 2. Settings and help | `#look`, `#backup`, `#more`, `#tips`, `#how`, `#bugs` | Settings; Guides | To do |
 | 3. Progress | `#chal`, `#trophies`, `#collect`, `#collect/hunt`, `#collect/mine`, `#collect/c`, `#collect/u` | Collections | To do |
 | 4. Vehicles | `#collect/v`, `/mycars`, `/vdb`, `/cb` (car builder), `/m` (mods) | Vehicle Garage | Garage covers `/vdb` and favourites; the rest to do |
