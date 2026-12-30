@@ -3,7 +3,8 @@
 *Refreshed 29 Dec 2026 for a team with only GitHub and Emma's PC. State and rules: `docs/HANDOFF.md`. What to do: `docs/UPGRADE-PLAN.md`. Where facts come from: `docs/SOURCES.md`. How to check: `docs/CHECKS.md`.*
 
 ## Start here
-- **What it is**: Emma's own GTA VI story guide, a one-page web app. She is in Chapter 3 with the Ultimate Edition and wants no spoilers in chat (counts, never later names).
+- **The plan**: `docs/DIRECTION.md` (redesign, 30 Dec 2026). Read it before any design, menu or page work. The preview is behind `?vi=1`; Emma approves each screen before it replaces a live one.
+- **What it is**: Emma and Dave's own GTA VI companion, a one-page web app. She is in Chapter 3 with the Ultimate Edition and wants no spoilers in chat (counts, never later names).
 - **Two repos**: `emmachilds98-wq/Demma-GTA` (public: app, data, docs) and `emmachilds98-wq/Demma-GTA-pics` (private: pictures from other sites). Never put the second one's pictures in the first.
 - **Two sites, one push**: a push to `main` publishes https://emmachilds98-wq.github.io/Demma-GTA/ and her private copy https://demma-gta.pages.dev/ (`docs/CLOUDFLARE.md`).
 - **You must be signed in to**: Claude, and GitHub with write access to both repos. The Cloudflare secrets and the picture key are already stored in the public repo's GitHub settings, and no team needs their values. Emma has the share link to the private site.
@@ -28,7 +29,7 @@ Paste one block into a new Claude Code session. Cloud is fine for the app and da
 
 **App or data thread** (replace LANE with the lane file name, e.g. `content`):
 ```text
-Take over the LANE lane of my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git pull, then read only CLAUDE.md, docs/HANDOFF.md §1-3, docs/UPGRADE-PLAN.md and the top of docs/lanes/LANE.md (plus docs/ACCURACY.md and docs/SOURCES.md if you touch facts or pins). Take the top open item for this lane in UPGRADE-PLAN as one big batch: bulk sources first, grep docs/SWEEP-SEEN.md before reading any source. At the end: only the checks docs/CHECKS.md "Check by what changed" lists for this batch, with output cut to the last lines (| tail -3); look at changed screens with tools/look.js or SMOKE_SHOTS, not new scripts. Push live straight away without asking: pull main, commit, git push origin HEAD:main HEAD:<your branch>, confirm the Pages run passed. Then one Log entry in HANDOFF (max 3 lines), strike the item in UPGRADE-PLAN, one Progress line in the lane file. Standard effort, no subagents, grep and line ranges only, one short spoiler-free reply when it's live (I'm in Chapter 3: counts, never later names). I never take screenshots: don't ask.
+Take over the LANE lane of my GTA VI guide (repo emmachilds98-wq/Demma-GTA). git pull, then read only CLAUDE.md, docs/DIRECTION.md, docs/HANDOFF.md §1-3, docs/UPGRADE-PLAN.md and the top of docs/lanes/LANE.md (plus docs/ACCURACY.md and docs/SOURCES.md if you touch facts or pins). Take the top open item for this lane in UPGRADE-PLAN as one big batch: bulk sources first, grep docs/SWEEP-SEEN.md before reading any source. At the end: only the checks docs/CHECKS.md "Check by what changed" lists for this batch, with output cut to the last lines (| tail -3); look at changed screens with tools/look.js or SMOKE_SHOTS, not new scripts. Push live straight away without asking: pull main, commit, git push origin HEAD:main HEAD:<your branch>, confirm the Pages run passed. Then one Log entry in HANDOFF (max 3 lines), strike the item in UPGRADE-PLAN, one Progress line in the lane file. Standard effort, no subagents, grep and line ranges only, one short spoiler-free reply when it's live (I'm in Chapter 3: counts, never later names). I never take screenshots: don't ask.
 ```
 
 **Pictures thread** (desktop app on my PC):

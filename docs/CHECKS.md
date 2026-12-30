@@ -103,3 +103,6 @@ Update it whenever a push adds a tab, a mark, a data type, a source or a check. 
 - **Animals** (29 Dec 2026): `ANW` (name to places, best first), `ANG` (m = Mediator, s = SM-69, the rest W-22) and `ANV` (top price) in `data/finds.js`, keyed by the exact `ANIMALS` name. Shown by `anWhere` in the Animals list and in search.
 - **Challenges and trophies** (29 Dec 2026): how-to lists in `CHALH` (by challenge name) and `TRH` (by trophy id) in `data/secrets.js`, shown by `howUl` as "How to do it". Renaming a challenge in `CHAL` needs the same change in `CHALH`.
 - **Gang operations** (29 Dec 2026): `GOPH` in `data/secrets.js`, steps by `GOPS` number; the card shows them in place of `GOPS[7]` (which search still uses). Smash 'n' grab stores: `LYPT` keys `sg:x,y`.
+
+## The redesign preview (`?vi=1`)
+`css/vi.css`, `js/vi.js` and `js/vi-videos.js` load only with `?vi=1`. Test every `#vi/…` page at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px: no errors, no sideways scroll, nothing to tap under 40 px. Saving, copying, sharing and deleting an outfit must leave ticks unchanged, and switching between Dave and Emma must bring back the same saved data. Before it becomes the normal look: extend `smoke.js` and `regress.js` to the new pages.
