@@ -106,3 +106,4 @@ Update it whenever a push adds a tab, a mark, a data type, a source or a check. 
 
 ## The new design (normal on the private site; `?vi=1` elsewhere)
 `css/vi.css`, `js/vi.js` and `js/vi-videos.js` load on the private site (locally `?priv=1`) and with `?vi=1`. Test every `#vi/…` page at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px: no errors, no sideways scroll, nothing to tap under 40 px. Saving, copying, sharing and deleting an outfit must leave ticks unchanged, and switching between Dave and Emma must bring back the same saved data. Before it becomes the normal look: extend `smoke.js` and `regress.js` to the new pages.
+- Studio figures (30 Dec 2026, private site): after new clothes pictures are added, refit them with the private repo's `tools/figure/README.md`, look at every `qa.py` sheet, and pack under a new version name. A piece that doesn't fit goes in `mkskip.py`, never on the figure badly.

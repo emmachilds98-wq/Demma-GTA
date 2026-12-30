@@ -128,3 +128,5 @@ body.vi main.app h1,body.vi main.app h2{font-style:normal!important;text-transfo
 html.vi{color-scheme:dark!important}body.vi .fdj,body.vi .tjmp{top:calc(var(--hdrH,0px) + var(--vtop) + env(safe-area-inset-top,0px))}body.vi [id]{scroll-margin-top:calc(var(--vtop) + 70px)}
 /* these three settings only change the old look */
 html.vi #lookBox .lk:has([data-lk="theme"]),html.vi #lookBox .lk:has([data-lk="acc"]),html.vi #lookBox .lk:has([data-lk="style"]){display:none}
+/* the real Jason and Lucia */
+.vi-dress.real{aspect-ratio:540/1120}.vi-dress.real canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 14px #000a) brightness(1.18) contrast(1.04)}.vi-stage>.vi-dress.real{height:calc(100% - 52px);bottom:26px}
