@@ -1,7 +1,7 @@
-/* js/vi-world.js: the World pages and the picture-first item page of the redesign (docs/DIRECTION.md stage 6), shown only with ?next=1 until Emma has seen pictures and said yes.
+/* js/vi-world.js: the World pages and the picture-first item page of the redesign (docs/DIRECTION.md stage 6). Normal on the new design since 30 Dec 2026 (Emma: "Yes, both").
    World: #vi/world, #vi/world/r-VC (an area), #vi/world/people, /secrets, /encounters, /activities, /shops, /codes. Same data, ticks and full pages as before.
    Item page: the page js/pages.js builds, put in a new order (picture, name, buttons, facts, the rest). Nothing is taken out. */
-if (/[?&]next=1\b/.test(location.search)) { const VW = (() => {
+const VW = (() => {
 const {ic, head, E, pic, paint, MAG, vidsOf} = VI, q = (s, r) => (r || document).querySelector(s), clean = t => String(t || "").replace(/<[^>]+>/g, ""), n0 = n => n.toLocaleString("en-GB");
 const AR = {VC:["vc01", "Vice City"], KY:["keys01", "The Keys"], GR:["gr02", "Hamlet and Grassrivers"], PG:["pg02", "Port Gellhorn and Kelly County"], AM:["amb02", "Ambrosia and Millport"], LX:["kal02", "Lummox and Mount Kalaga"], LE:["", "Leonard County"]}, OGK = {VC:"vc", KY:"keys", GR:"gr", PG:"pg", AM:"amb", LX:"kal"};
 const apic = r => AR[r] && AR[r][0] ? oimg(AR[r][0]) : (() => { const x = SECRETS.find(s => SEC_REG[s[0]] === r && pic(s[0])); return x ? pic(x[0]) : ""; })();
@@ -44,11 +44,12 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-vw]"
 document.addEventListener("input", e => { if (e.target.id === "vwQ") { S.q = e.target.value; S.show = 24; q("#vwG").innerHTML = grid(S.p); } if (e.target.id === "vwC") { S.q = e.target.value; q("#vwG").innerHTML = cgrid(); } });
 document.addEventListener("change", e => { if (e.target.matches(".vw-c input[data-id]")) setTimeout(() => { if (/^#vi\/world/.test(location.hash)) paint(1); }, 0); });
 /* ---- the item page: picture first ---- */
-const item = () => { const el = q("#itemPg"), w = q(".win", el); if (!w || w.dataset.vw || el.hidden) return; w.dataset.vw = 1; const id = el.dataset.self, top = q(".iptop", w), h2 = q("#ipH", w), P = picsOf(id) || []; w.classList.add("vw-i");
+const item = () => { const el = q("#itemPg"), w = q(".win", el); if (!w || w.dataset.vw || el.hidden || !ipCur) return; /* the compare page uses the same box */ w.dataset.vw = 1; const id = el.dataset.self, top = q(".iptop", w), h2 = q("#ipH", w), P = picsOf(id) || []; w.classList.add("vw-i");
   const side = document.createElement("div"), main = document.createElement("div"); side.className = "vw-side"; main.className = "vw-main"; const own = q(".iphero", w), gal = q(":scope>.gal", w), sub = q(".ipsub", w), bds = q(":scope>.bds", w), lead = q(".iplead", w), acts = q(":scope>.acts", w) || q(":scope>.ipact", w), one = q(":scope>.ipbs", w), vs = q(":scope>.vi-vs", w);
   if (own) side.append(own); else if (P.length) { const b = document.createElement("button"); b.type = "button"; b.className = "vw-big"; b.dataset.gview = id; const gi = Math.max(0, P.findIndex(x => !/\bmap\b/i.test(x.cap || ""))); /* a real view first, a map picture only if that is all there is */ b.dataset.gi = gi; b.setAttribute("aria-label", "Open the picture"); const im = document.createElement("img"); im.alt = ""; im.src = P[gi].url; b.append(im); side.append(b); }
   if (gal && (own || P.length > 1)) side.append(gal);
   [...w.children].forEach(c => { if (c !== top) main.append(c); }); const pri = acts && ([...acts.querySelectorAll("[data-mpin],[data-msmap],[data-mly]")][0]); if (pri) { pri.classList.add("vw-pri"); acts.prepend(pri); if (/^Show rough spot$/.test(pri.textContent.trim())) pri.textContent = "Show on map (rough spot)"; }
   let at = lead || bds || sub || h2; [one, acts, vs].forEach(x => { if (x) { at.after(x); at = x; } }); w.append(side, main); if (!side.children.length) { side.remove(); w.classList.add("nopic"); } };
 return {start() { new MutationObserver(item).observe(q("#itemPg"), {childList:true, attributes:true, attributeFilter:["hidden"]}); if (/^#vi\/world/.test(location.hash)) paint(); }};
-})(); addEventListener("DOMContentLoaded", VW.start); }
+})();
+addEventListener("DOMContentLoaded", VW.start);

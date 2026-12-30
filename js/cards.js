@@ -359,7 +359,7 @@ const renderGops = () => { const f = F(), ok = g => f === "all" || g[4] <= f; co
 const goSync = () => { const n = GOPS.filter(g => st.done["go" + g[0]]).length; st.hcn = st.hcn || {}; st.hcn[2] = n; st.done.hc2 = n >= 39; };
 const renderCrime = () => {
   const f = F(), ok = k => f === "all" || k <= f;
-  $("#robList").innerHTML = ROB.filter(r => ok(r[1])).map(robRow).join("");
+  $("#crList").innerHTML = ROB.filter(r => ok(r[1])).map(robRow).join("");
   $("#robLater").innerHTML = f !== "all" && ROB.some(r => r[1] > f) ? `<p class="note">${ROB.filter(r => r[1] > f).length} bigger types open later.</p>` : "";
   renderGops();
   $("#fenceList").innerHTML = FENCE.filter(r => f === "all" || (r[2] <= f && !(r[2] === 1 && f > 1))).map(fenceRow).join("") + (f !== "all" && FENCE.some(r => r[2] > f) ? laterLn(FENCE.filter(r => r[2] > f).length, "fences open") : "") + '<div class="it tip"><div class="nm">Good to know</div><p>Everything in a bag goes to one fence at that fence\'s rates, so sort drugs from jewellery and bills where you can. No fence publishes dollar prices, only the tiers above (highlight a fence on the map to see them). No guide has found a way to use any fence before its story mission: hold loot in your car boot or a garage until a better one opens.</p><p>Let your partner sell: put the bag in your personal car boot, hold D-pad Right and choose to fence it. A little less money, it isn\'t always offered, and that character must have met the fence. ' + FENCE_PNS + '</p></div>';

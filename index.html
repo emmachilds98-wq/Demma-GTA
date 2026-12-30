@@ -215,7 +215,7 @@
     <div class="sub" id="sub-crime">
       <p class="lead">"Take both": your partner carries the second bag.</p>
       <h2>What you can rob</h2>
-      <div class="gc" id="robList"></div><div id="robLater"></div>
+      <div class="gc" id="crList"></div><div id="robLater"></div>
       <h2>Gang operations <span class="ct" id="goN"></span></h2>
       <p class="note">Illegal Operations on the map. Done once you take every key valuable; one per gang earns Pest Control.</p>
       <div id="goList"></div>
@@ -515,7 +515,7 @@
 <script src="js/home.js"></script>
 <script>/* the new design (docs/DIRECTION.md): the normal look on the private site since 30 Dec 2026 (Emma: "make that the main design now"); "Use the old look" in the menu goes back, ?vi=1 opens it anywhere. An address can't switch it off, and the key was renamed at 03:20 so an old choice saved on a phone no longer holds (Emma: "My version goes to the old one now") */
 { const q = /[?&]vi=([01])\b/.exec(location.search), K = "leonida-old-2", pv = document.body.classList.contains("priv"); let old = false; try { if (q && q[1] === "1") localStorage.removeItem(K); old = !!localStorage.getItem(K); } catch (e) {}
-  if (q && q[1] === "1" || pv && !old) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script><script src="js/vi-next.js"><\/script><script src="js/vi-world.js"><\/script>');
+  if (q && q[1] === "1" || pv && !old) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script><script src="js/vi-next.js"><\/script><script src="js/vi-world.js"><\/script><script src="js/vi-more.js"><\/script>');
   else if (pv) { const h = '<div class="mtiles"><button type="button" class="mtile viTry"><b>Back to the new look</b><small>Your progress is the same in both</small></button></div>'; ["sub-home", "v-missions"].forEach(i => document.getElementById(i).insertAdjacentHTML("afterbegin", h));
     document.querySelectorAll(".viTry").forEach(b => { b.onclick = () => { localStorage.removeItem(K); location.hash = "vi/home"; location.reload(); }; }); } }</script>
 <script src="js/looks.js"></script>
