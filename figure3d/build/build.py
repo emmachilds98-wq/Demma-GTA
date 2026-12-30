@@ -205,6 +205,7 @@ def skin_tex(Bp):
     p = glob.glob(f'{A}/**/skins/{F["skin"]}/**/*.png', recursive=True); p = max(p, key=os.path.getsize); im = Image.open(p).convert('RGB').resize((2048, 2048))
     a = np.asarray(im).astype(float) / 255; m = a[500:1000, 500:900].reshape(-1, 3).mean(0); tn = np.array(F['tone']) / 255; lum = a.mean(2, keepdims=True); a = np.clip(.72 * a * tn / m + .28 * tn * lum / m.mean(), 0, 1)
     P = place(Bp)
+    if 'face' in F: a = figures.face_on(a, place(shape(1, 2)[:NB]), F['face'], tn)
     return F['paint'](a, P, np.random.default_rng(1)) * 255
 
 def skin_job(): V = shape(1, 1); img(skin_tex(skin(V, W, pose_apply(V, R))[:NB]), 'skin', 90); [j.result() for j in JOBS]

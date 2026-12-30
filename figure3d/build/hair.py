@@ -4,7 +4,7 @@ from PIL import Image, ImageFilter
 from scipy.spatial import cKDTree
 C = np.array([0, 7.85, .5])                                   # middle of the skull (decimetres)
 AZ = [0, 18, 34, 48, 60, 72, 84, 100, 125, 155, 180]          # angle round the head, 0 = straight ahead
-HL = [8.24, 8.20, 8.12, 7.99, 7.84, 7.72, 7.58, 7.50, 7.20, 6.98, 6.92]     # height of the hairline there
+HL = [8.15, 8.13, 8.06, 7.95, 7.83, 7.72, 7.58, 7.50, 7.20, 6.98, 6.92]     # height of the hairline there
 def az(P): return np.degrees(np.arctan2(np.abs(P[..., 0]), P[..., 2] - C[2]))
 def above(P):
     """how far a point is above the hairline"""
