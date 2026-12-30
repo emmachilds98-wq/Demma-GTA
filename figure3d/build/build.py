@@ -34,6 +34,7 @@ def shape(w, m, extra=()):
     if G == 'female':
         for n, k in F['breast'].items(): V += k * target(f'breast/female-young-{c}-{n}')
     for n, k in list(F['detail'].items()) + list(extra): V += k * target(n)
+    if 'warp' in F: q = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), F['warp'])); V[q['i']] += q['d']      # small smooth nudges that put the features where they were measured
     return calm(V) if G == 'female' else V
 
 def vnorm(X, T):
