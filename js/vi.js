@@ -28,7 +28,15 @@ const lc = n => String(n || "").trim().toLowerCase(), free = (n, L) => { const T
 const names = () => [runName(), ...runsGet().map(r => r.name)];
 /* give a save its photo and name once. A save from before profiles had photos keeps the name and photo it already showed here; nothing else in it changes */
 const pfGive = (s, run, others) => { if (s.pf && s.pf.p) return run; const had = Object.values(s.done || {}).some(Boolean) || (s.ch || 1) > 1, dave = lc(run) === "dave"; let n = run;
-  if (!n || /^Playthrough 1$/.test(n)) n = free(had && PRIV ? "Emma" : "Player 1", others); s.pf = {p:had ? (dave ? "jr" : "lr") : rndP(), n}; return n; };
+  if (!n || /^Playthrough 1$/.test(n)) n = free("Player 1", others); s.pf = {p:had ? (dave ? "jr" : "lr") : rndP(), n, ask:1}; return n; };
+/* 30 Dec 2026 (Emma: "make sure emma doesnt come up for everyone and it is only for me, new devices should just be asked their name"): no name is built into the app.
+   A device whose profile got the old default name, or none, is asked once; her own devices keep their name with one tap ("That's my name"), and a restore brings her name back */
+const nmAsk = () => st.pf && !st.pf.ok && !st.wNeed && (!navigator.webdriver || window.__nmTest) && /* test runs: only when a test asks for it */ (st.pf.ask || st.pf.n === "Emma");
+const nmOpen = () => { if (!nmAsk() || $("#nmSh")) return; const el = document.createElement("div"); el.id = "nmSh"; el.className = "keysh"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+  el.innerHTML = `<div class="keyb"><h2>What's your name?</h2><p>It shows on your profile and greetings, on this device and any you link with your backup key.</p><form class="keyf" id="nmF"><label>Your name<input name="n" maxlength="24" autocomplete="nickname" required></label><button class="btn" type="submit">Save</button></form>${st.pf.n === "Emma" ? `<button type="button" class="btn ghost wide" data-nmkeep>That's my name, keep it</button>` : ""}</div>`; document.body.append(el); };
+const nmSet = n => { const T = runsGet().map(r => r.name).filter(x => lc(x) !== lc(st.run)); n = free(n.trim().slice(0, 24), T); st.run = n; st.pf.n = n; st.pf.ok = 1; delete st.pf.ask; save(); sync(); };
+document.addEventListener("submit", e => { if (e.target.id !== "nmF") return; e.preventDefault(); const v = e.target.n.value.trim(); if (!v) return; nmSet(v); $("#nmSh").remove(); paint(1); });
+document.addEventListener("click", e => { if (!e.target.closest("[data-nmkeep]")) return; st.pf.ok = 1; delete st.pf.ask; save(); sync(); $("#nmSh").remove(); });
 const pfFix = () => { const a = runsGet().filter(r => r.name !== st.run); let ch = 0;
   a.forEach((r, i) => { try { const o = JSON.parse(r.s); if (o.pf && o.pf.p) return; const n = pfGive(o, r.name, [st.run, ...a.filter(x => x !== r).map(x => x.name)]); o.run = n; a[i] = {name:n, at:r.at, s:JSON.stringify(o)}; ch = 1; } catch (e) {} });
   if (ch) try { localStorage.setItem(RUNK, JSON.stringify(a)); } catch (e) {}
@@ -352,7 +360,7 @@ const paint = keep => { const m = /^vi\/([a-z-]+)(?:\/(.*))?$/.exec(at), el = $(
   if (m[1] === "ideas") drawIdeas(el);
   if (m[1] === "outfits") (st.fits || []).forEach(f => { const d = el.querySelector(`[data-fit="${f.i}"] .vi-dress`); if (d) layOut(d, f.w, fitP(f)); });
   if (m[1] === "look") { const f = dec(m[2] || ""), d = el.querySelector(".vi-dress"); if (f && d) layOut(d, f.w, fitP(f)); } };
-const show = () => { if (location.hash === "#looks" && !/[?&]oldlook=1/.test(location.search)) { const t = fromLooks(); if (t) history.replaceState(null, "", "#" + t); } const h = location.hash.slice(1), mine = /^vi\//.test(h); menu(false); document.body.classList.toggle("vi-on", mine); document.body.classList.remove("vi-q"); const r0 = runName() + (st.pf || {}).p; pfFix(); if (r0 !== runName() + (st.pf || {}).p || !show.on) reP(); show.on = 1; if (mine) { at = h; paint(); } mark(h); };
+const show = () => { if (location.hash === "#looks" && !/[?&]oldlook=1/.test(location.search)) { const t = fromLooks(); if (t) history.replaceState(null, "", "#" + t); } const h = location.hash.slice(1), mine = /^vi\//.test(h); menu(false); document.body.classList.toggle("vi-on", mine); document.body.classList.remove("vi-q"); const r0 = runName() + (st.pf || {}).p; pfFix(); if (r0 !== runName() + (st.pf || {}).p || !show.on) reP(); show.on = 1; setTimeout(nmOpen, 600); if (mine) { at = h; paint(); } mark(h); };
 /* put a whole outfit on, never losing an unsaved one */
 const wearNow = (w, p, n) => { st.dress = st.dress || {}; const c = st.dress[w]; if (c && Object.keys(c).length && !(st.fits || []).some(x => x.w === w && JSON.stringify(x.p) === JSON.stringify(c)) && JSON.stringify(c) !== JSON.stringify(p)) addFit(w, "Before " + n.slice(0, 30), c); st.dress[w] = JSON.parse(JSON.stringify(p)); save(); S.who = w; S.i = 0; S.init = 1; location.hash = "vi/studio"; };
 /* the old Your look page opens its new home; the old address and its tabs keep working */

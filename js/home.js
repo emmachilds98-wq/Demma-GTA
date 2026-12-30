@@ -2,7 +2,7 @@
    Part of the app script (split from index.html on 29 Dec 2026). The js/*.js files load in order after data/*.js and share one global scope:
    a const here is visible to the files after it. Keep app code here and plain data in data/*.js. */
 /* ===== Home screen (first visit, and the brand button in the top bar): your next mission, areas, shortcuts, then "where are you in the story" lower down ===== */
-let wCh = 0, wSel = "", wPick = false;
+let wCh = 0, wSel = "", wPick = false, wNm = "";
 const wEsc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const WSUB = {KY:"", GR:"Hamlet", PG:"Kelly County", AM:"Millport", LX:"Lummox", LE:"Belville, Waning Sands", VC:""};
 const WICO = {now:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>', missions:'<circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M11 6h9M11 12h9M11 18h9"/>', collect:'<path d="M4 8h16l-1.5 11h-13Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>', secrets:'<path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.2 5.8L12 16.1 7.1 19l1.2-5.8L4 9.3l5.6-.7Z"/>', looks:'<path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><circle cx="12" cy="8" r="4"/>', play:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/>', tips:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="17.5" cy="13" r=".9"/>'};
@@ -37,7 +37,7 @@ const wDraw = () => {
   const who = nx && {J:"Jason", L:"Lucia", B:"Jason and Lucia"}[nx.w];
   el.innerHTML = `<div class="win"><div class="wtop"><span class="kick">GTA VI guide</span>${first ? "" : `<button class="wx" type="button" data-wclose="1" aria-label="Close">×</button>`}</div><h1 id="wH">${first ? "Welcome to Leonida" : "Where you are"}</h1>
   ${first || PRIV ? wMoveHtml() : ""}
-  ${first ? `<div class="wnew"><b>New here? Welcome!</b> Scroll down for three quick steps: where you are, your game and how you like to play. Then the guide shows what's next. <span aria-hidden="true">↓</span></div>` : ""}<div class="wwhere" id="wWhere"><h2><span class="wn">1</span>Where are you?</h2><p class="lead">Earlier missions get ticked.</p>
+  ${first ? `<div class="wnew"><b>New here? Welcome!</b> Scroll down for three quick steps: where you are, your game and how you like to play. Then the guide shows what's next. <span aria-hidden="true">↓</span></div>` : ""}${first ? `<div class="wname"><label for="wName"><b>Your name</b> <small>shows on your profile</small></label><input id="wName" maxlength="24" autocomplete="nickname" placeholder="Your name" value="${wEsc(wNm)}"></div>` : ""}<div class="wwhere" id="wWhere"><h2><span class="wn">1</span>Where are you?</h2><p class="lead">Earlier missions get ticked.</p>
   <h3>Your chapter</h3><div class="wgrid">${chs.map(c => `<button data-wch="${c[0]}" class="${wCh === c[0] && (c[0] || wSel) ? "on" : ""}">${c[1]}<small>${c[2]}</small></button>`).join("")}</div>
   ${list.length ? `<h3 id="wMl">Which story mission is next?</h3><div class="wml">${list.map((m, i) => `<button data-wm="${m.id}" class="${wSel === m.id ? "on" : ""}"><i>${i + 1}</i>${wEsc(m.n)}</button>`).join("")}</div>` : wCh && nx ? `<p class="wnow">Next story mission: <b>${wEsc(nx.n)}</b> <button class="lnk" type="button" data-wpick="1">Pick a different one</button></p>` : ""}
   <h2><span class="wn">2</span>Your game</h2><div class="wue"><b>Ultimate Edition?</b><button type="button" data-wue="1" class="${st.noUE ? "" : "on"}">Yes</button><button type="button" data-wue="0" class="${st.noUE ? "on" : ""}">No</button></div>
@@ -49,6 +49,7 @@ const wDraw = () => {
 };
 const welcome = () => { wPick = false; const nx = nextMain(); wCh = nx ? nx.ch : 0; wSel = nx ? nx.id : ""; if (nx && nx === ALL.find(m => m.t === "m")) wCh = 0; wDraw(); $("#welcome").hidden = false; document.body.classList.add("welc-on"); $("#welcome").scrollTop = 0; };
 const wClose = () => { $("#welcome").hidden = true; document.body.classList.remove("welc-on"); };
+document.addEventListener("input", e => { if (e.target.id === "wName") wNm = e.target.value; });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("#welcome").hidden && !st.wNeed) wClose(); });
 { const cb = $("#clueTog"); if (cb) { const t = () => { cb.textContent = st.clue === 1 ? "On: turn off" : "Off: turn on"; cb.setAttribute("aria-pressed", st.clue === 1); }; t(); cb.onclick = () => { st.clue = st.clue === 1 ? 0 : 1; save(); sync(); t(); }; } }
 { const sp = $("#spoTog"); if (sp) { sp.textContent = st.spo === 1 ? "On: turn off" : "Off: turn on"; sp.onclick = () => setSpo(st.spo !== 1); } }
@@ -75,7 +76,7 @@ $("#welcome").addEventListener("click", e => {
   if (b.id === "wChk") { const v = $("#wCode").value; wPeek(v).then(r => { if (r) { wPend = v; wChk = r; wDraw(); } else { const m = $("#wMsg"); m.className = "msg err"; m.textContent = "That link or code didn't work. Check it was copied in full."; } }); return; }
   if (b.id === "wUnchk") { wChk = null; wDraw(); return; }
   if (b.id === "wLoad" && wChk) { const ok = readCode(wChk.c); wChk = null; wPend = ""; if (ok) { delete st.wNeed; save(); wClose(); go("now", true); toast("Your progress is here."); } else { wDraw(); const m = $("#wMsg"); m.className = "msg err"; m.textContent = "That code didn't work. Check it was copied in full."; } return; }
-  if (b.id === "wGo" && wSel) {
+  if (b.id === "wGo" && wSel) { if (wNm.trim()) { st.run = wNm.trim().slice(0, 24); st.pf = Object.assign(st.pf || {}, {n:st.run, ok:1}); delete st.pf.ask; }
     const idx = ALL.findIndex(m => m.id === wSel); if (idx < 0) return;
     if (Object.keys(st.done).length) snap("before changing where you are in the story");
     ALL.forEach((m, i) => { if (m.t === "m") { if (i < idx) st.done[m.id] = true; else delete st.done[m.id]; } });
