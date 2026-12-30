@@ -306,3 +306,11 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - **Eddie Acosta's price**: $20,000 (Polygon, Screen Rant) or $50,000 (GTABase, gta.guide). gta6pocket and gtadojo saw both in different runs. Card gives both.
 - **Dirty Work**: a missed prompt doesn't fail it (most guides). **Pilot Pete** Passing the Torch starts at Sundown Private Airfield (six guides); Port Gellhorn is where you land.
 - **Fully Catered**: over the roof unseen (PowerPyx) or straight in and lose the police (Output Lag, others). Card gives both.
+
+## 30 Dec 2026, one-source encounters checked again
+- r145 tracked man: our card said he can't be saved. Vice Tide and GTA 6 Japan report that pushing him clear before paying lets him run off and drop the wallet, while Warn doesn't help. Both shown; the saving is marked as one report.
+- r140 Status Auto: "take the thief's Growler" and "follow them to Chatfield Storage" are both reported (gta6map.io players). Both shown.
+- r143 car bomb: not tied to gun shops. Also after a gym and a tattoo shop (Vice Missions, GTA6 Ops, a YouTube recording); trigger unknown.
+- r180 beaten biker: usually Hog Stars Garage; gta6map.io says only "a Final Chapter location". The Moreland 850 is one guide.
+- r141 ATM woman: "aim first" replaced. gta6.house, Showgamer and Informant agree she robs you either way and that you can knock her out and take it back.
+- r51 mixed two events: the mother and daughter are r21 (Key Lento).
