@@ -123,3 +123,6 @@ Run it **every time the guide's content is refreshed** (a patch, a "refresh ever
 | Every site in "New sites found 29 Dec 2026" | as listed | not yet (found 29 Dec) |
 
 **Walkthrough videos** (30 Dec 2026): GTA Series Videos (one video per mission, card sets, playlists by chapter), Perfect Score (whole chapters with a time for every mission), NRMgamingHD (about 100 encounters, one each), THE GAMER EYES (strange encounters), PowerPyx and HarryNinetyFour (side quests). YouTube blocks cloud sessions: read a video or playlist page through the Keenable web reader (channel, chapters, transcript). Links go in `VIDS2`. They also work as on-screen evidence that an encounter exists.
+
+- **gta6map.io** `/location/random-event` (30 Dec 2026): 216 encounters with player reports of what varied and what it paid. Read as text through Keenable (`max_chars` 90000). Separate from Open GTA 6 Map, so it counts as a second source for what happens (not for exact pins).
+- **leonidapedia.wiki**: do not use. It publishes scripts and trigger names taken from the game files.
