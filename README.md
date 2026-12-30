@@ -6,7 +6,7 @@ Emma and Dave's private companion for playing GTA VI (released 19 November 2026)
 - Public guide: https://emmachilds98-wq.github.io/Demma-GTA/
 - Private copy with all the pictures: Cloudflare Pages, opened by a share link (`docs/CLOUDFLARE.md`).
 - Both are published from `main`.
-- **Redesign preview**: add `?vi=1` to the address. Nothing changes without it.
+- **New design**: the private copy opens in it. On the public guide, add `?vi=1`.
 
 ## Working on it
 - `docs/DIRECTION.md`: **what we are building and in what order. Start here.**
