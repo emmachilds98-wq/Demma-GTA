@@ -296,3 +296,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - **Dumpster lawyer** (`r44`, 30 Dec 2026): GTA Playbook gave three fixed dumpsters in order; Vice, IGN, games.gg and Screen Rant say random dumpsters, any order. Card uses the second.
 - **Kenton's wrecks** (`sq1-1`, 30 Dec 2026): Urca de Cinco Torres moved from the first set to after Check in With Kenton (six guides).
 - **¡Dale Mamba!** (`sq3-2`): after about five deliveries (most guides) or only in Chapter 4 (leonidanote, overgear). Card gives both.
+- **Buddy?** (Kyle 3, 30 Dec 2026): the card only had the hazmat-suit route. Eight guides (Push Square, games.gg, heistatlas, techwiser among them) also give the stay-hidden route; both end with Kyle alive if you don't shoot. Card gives both.
+- **Monty's 1922**: missable (eurogamer, atlasofvice) or found later by the pool (GTA Playbook, gta6-life, gtadojo). Card says take it now, pool as a fallback.
+- **Race Against Yago**: GTABase, PowerPyx and Beebom say Brother To Brother needs it; GameRiv cites players who got it anyway.
