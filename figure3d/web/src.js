@@ -40,8 +40,8 @@ export async function createFigure(canvas, { base = 'data/', who = 'lucia' } = {
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(map.length * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(map.length * 3), 3));
     g.setAttribute('uv', new THREE.BufferAttribute(planes(m.uv, 2, 1 / 8192), 2)); g.setIndex(new THREE.BufferAttribute(idx.slice(), 1));
     let mt; const map_ = tex(m.tex, true);
-    if (m.kind === 'skin') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .56, specularIntensity: .55 });
-    else if (m.kind === 'eye') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .7, specularIntensity: .12, clearcoat: .5, clearcoatRoughness: .04, envMapIntensity: .22, alphaTest: .5 });
+    if (m.kind === 'skin') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .56, sheen: .06, sheenRoughness: .5, sheenColor: new THREE.Color('#ff9a78'), specularIntensity: .55 });
+    else if (m.kind === 'eye') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .3, clearcoat: .8, clearcoatRoughness: .06, envMapIntensity: .55, alphaTest: .5 });
     else if (m.id === 'hair') mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: .46, specularIntensity: .5, envMapIntensity: .5, side: THREE.DoubleSide, alphaTest: .55 });
     else if (m.kind === 'hair') mt = new THREE.MeshStandardMaterial({ map: map_, roughness: .5, side: THREE.DoubleSide, alphaTest: .02, transparent: true, depthWrite: false });
     else { mt = new THREE.MeshPhysicalMaterial({ map: map_, roughness: m.fabric === 'rubber' ? .6 : .88, side: THREE.DoubleSide, sheen: m.fabric === 'rubber' ? 0 : .3, sheenRoughness: .7 }); if (m.fabric !== 'rubber') { mt.bumpMap = fabric(m.fabric); mt.bumpScale = .6; } }

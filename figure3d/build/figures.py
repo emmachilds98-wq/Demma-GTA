@@ -15,9 +15,9 @@ def heather(im, M, X):
     return Image.fromarray(np.repeat(np.clip(212 + n, 0, 255)[..., None], 3, 2).astype('uint8'))
 def dark_eye(im, M, X):     # deep brown iris, slightly warm white
     a = np.asarray(im.convert('RGBA')).astype(float) / 255; c = a[..., :3]; sat = (c.max(2) - c.min(2)) / (c.max(2) + 1e-6); k = sm(.22, .4, sat)[..., None]; l = c.mean(2, keepdims=True)
-    a[..., :3] = c * np.array([.60, .555, .52]) * (1 - k) + np.clip(l * np.array([1.0, .56, .34]) * 1.45, 0, 1) * k
+    a[..., :3] = c * np.array([.70, .665, .63]) * (1 - k) + np.clip(l * np.array([1.0, .58, .36]) * 1.05, 0, 1) * k
     im = Image.fromarray((a * 255).astype('uint8')); n = im.width; R = int(n * .165); g = np.hypot(*np.mgrid[-R:R, -R:R]) / R; mask = Image.fromarray((sm(1, .86, g) * 255).astype('uint8'))      # a slightly bigger iris, on both eyes
-    for u, v in ((.7075, .295), (.29, .71)): c_ = (int(u * n), int(v * n)); q = int(R / 1.08); im.paste(im.crop((c_[0] - q, c_[1] - q, c_[0] + q, c_[1] + q)).resize((2 * R, 2 * R), Image.BICUBIC), (c_[0] - R, c_[1] - R), mask)
+    for u, v in ((.7075, .295), (.29, .71)): c_ = (int(u * n), int(v * n)); q = int(R / 1.16); im.paste(im.crop((c_[0] - q, c_[1] - q, c_[0] + q, c_[1] + q)).resize((2 * R, 2 * R), Image.BICUBIC), (c_[0] - R, c_[1] - R), mask)
     return im
 def tint(rgb, gain=1.0):
     def f(im, M, X):
@@ -25,12 +25,6 @@ def tint(rgb, gain=1.0):
     return f
 
 MOLES = [(.23, 7.24, .010), (-.34, 7.10, .010), (-.16, 6.72, .011)]
-def face_on(a, P, f, tn):     # lay the front view made by face_paint.py onto the skin, by position
-    from scipy.ndimage import map_coordinates as mc
-    d = __import__('os').path.dirname(__file__) + '/'; im = np.asarray(Image.open(d + f + '.webp').convert('RGBA')) / 255.; z = np.load(d + f + '_z.npz')['z'].astype(float); S = 700
-    u, v = (P[..., 0] + .75) * S, (8.15 - P[..., 1]) * S; k = (u > 0) & (u < im.shape[1] - 1) & (v > 0) & (v < im.shape[0] - 1) & (P[..., 2] > .3); u, v = u[k], v[k]
-    c = np.stack([mc(im[..., i], [v, u], order=1) for i in range(4)], 1); al = (c[:, 3] * (P[..., 2][k] > mc(z, [v / 4, u / 4], order=1, mode='nearest') - .05))[:, None]; a = a.copy(); a[k] = a[k] * (1 - al) + np.clip(c[:, :3] * 2 * tn, 0, 1) * al; return a
-
 def paint_lucia(a, P, r):
     x, y, z = P[..., 0], P[..., 1], P[..., 2]; ax = np.abs(x); dark = np.array([.075, .07, .08])
     body = sm(.62, .5, P[..., 3]) * (ax < 1.9)
@@ -40,7 +34,15 @@ def paint_lucia(a, P, r):
     m = np.clip(brief + bra + strap, 0, 1)[..., None]; a = a * (1 - m) + dark * m
     # scalp: dark under the hair, with a soft uneven edge like fine baby hairs
     n = r.normal(0, 1, (256, 1024)); n = np.asarray(Image.fromarray(n.astype('f4')).resize(x.shape[::-1], Image.BILINEAR)); e = hair.above(P[..., :3]); hd = (y > 6.8) & (ax < .74)
-    h = (sm(-.09, .10, e + .035 * n) * (.93 + .06 * sm(8.2, 8.35, y)) * hd)[..., None]; a = a * (1 - h) + np.array([.038, .034, .033]) * h
+    h = (sm(-.09, .10, e + .016 * n) * .93 * hd)[..., None]; a = a * (1 - h) + np.array([.055, .043, .038]) * h
+    d = np.sqrt(((ax - .26) / .25) ** 2 + ((y - 7.60) / .115) ** 2); k = (sm(1.25, .55, d) * .34 * (z > .8))[..., None]; a = a * (1 - k) + a * np.array([.42, .34, .34]) * k     # darker lids and lashes line
+    # lips: a muted mauve brown; cheeks: a little warmth; fine freckles and uneven skin over nose and cheeks
+    lp = np.sqrt((ax / .285) ** 2 + (np.abs(y - 6.995) / (.105 - .05 * (ax / .285) ** 2)) ** 2); k = (sm(1.02, .80, lp) * (z > 1.1) * .42)[..., None]; g = a.mean(2, keepdims=True); a = a * (1 - k) + g * np.array([1.20, .86, .80]) * k
+    k = (np.exp(-((ax - .46) / .17) ** 2 - ((y - 7.33) / .15) ** 2) * (z > .7) * .07)[..., None]; a = a * (1 - k * np.array([.35, 1, 1]))
+    face = np.exp(-(ax / .5) ** 4 - ((y - 7.38) / .26) ** 4) * (z > .8); f = np.asarray(Image.fromarray(r.normal(0, 1, (900, 900)).astype('f4')).resize(x.shape[::-1], Image.BICUBIC)); b = np.asarray(Image.fromarray(r.normal(0, 1, (170, 170)).astype('f4')).resize(x.shape[::-1], Image.BICUBIC))
+    a = a * (1 - (np.clip(f - 1.75, 0, 1) * .42 * face)[..., None] * np.array([.7, 1, 1.1])) * (1 + (b * .016 * (y > 6.4) * (z > .4))[..., None])
+    # small moles: beside the nose, on the cheek, above the lip and on the chin
+    for q in MOLES: d = np.sqrt((x - q[0]) ** 2 + (y - q[1]) ** 2); k = (sm(q[2] * 1.5, q[2] * .5, d) * .75 * (z > .9))[..., None]; a = a * (1 - k) + np.array([.17, .09, .06]) * k
     return a
 
 THEM, TCUFF = 1.12, 3.55
@@ -113,16 +115,20 @@ FIG['lucia'].update(
     breast={'averagecup-maxfirmness': .5},
     musclemax=.6, detail={'stomach/stomach-tone-decr': .35, 'torso/measure-waist-circ-decr': .55, 'arms/measure-upperarm-circ-decr': .35, 'torso/measure-shoulder-dist-decr': .45, 'torso/measure-hips-circ-incr': .3, 'neck/neck-scale-horiz-decr': .5,
         # face: broad jaw and rounded chin, wide nose with a round tip, full wide lips, low straight brows, high cheekbones
-        'mouth/mouth-lowerlip-volume-incr': .3, 'mouth/mouth-upperlip-volume-incr': .35, 'chin/chin-width-incr': .2, **{f'cheek/{s}-cheek-{k}': v for s in 'lr' for k, v in (('volume-incr', .55), ('inner-incr', .3))}},
-    warp='lucia_face.npz', face='lucia_face',
+        'head/head-oval': .3, 'chin/chin-width-incr': .55, 'chin/chin-height-decr': .2, 'chin/chin-jaw-drop-decr': .15,
+        'mouth/mouth-lowerlip-volume-incr': .3, 'mouth/mouth-upperlip-volume-incr': .4, 'mouth/mouth-upperlip-height-incr': .25, 'mouth/mouth-scale-horiz-incr': .05, 'mouth/mouth-cupidsbow-incr': .2,
+        'nose/nose-width2-incr': .15, 'nose/nose-point-width-decr': .15, 'nose/nose-point-up': .25, 'nose/nose-scale-vert-decr': .2, 'nose/nose-scale-depth-decr': .2,
+        'forehead/forehead-temple-decr': .1, 'eyebrows/eyebrows-trans-up': .08, 'eyebrows/eyebrows-angle-up': .5, 'forehead/forehead-scale-vert-decr': .2,
+        **{f'cheek/{s}-cheek-bones-incr': .7 for s in 'lr'}, **{f'cheek/{s}-cheek-volume-incr': .05 for s in 'lr'}, **{f'eyes/{s}-eye-corner2-up': .15 for s in 'lr'}, **{f'eyes/{s}-eye-height2-decr': .6 for s in 'lr'}, **{f'eyes/{s}-eye-scale-incr': .1 for s in 'lr'}, **{f'eyes/{s}-eye-eyefold-down': .4 for s in 'lr'}, **{f'eyes/{s}-eye-height1-decr': .35 for s in 'lr'}, **{f'eyes/{s}-eye-height3-decr': .35 for s in 'lr'}},
+    warp='lucia_face.npz',
     pose={'upperarm_l': ('dir', 'lowerarm_l', (.21, -1, -.05)), 'lowerarm_l': ('dir', 'hand_l', (.10, -1, .26)), 'upperarm_r': ('dir', 'lowerarm_r', (-.21, -1, -.05)), 'lowerarm_r': ('dir', 'hand_r', (-.07, -1, .36)),
           'thigh_l': ('dir', 'calf_l', (.03, -1, .035)), 'calf_l': ('dir', 'foot_l', (.05, -1, -.07)), 'thigh_r': ('dir', 'calf_r', (-.07, -1, .11)), 'calf_r': ('dir', 'foot_r', (-.06, -1, -.10)), 'foot_l': __import__('mh').axis((0, 1, 0), 8), 'foot_r': __import__('mh').axis((0, 1, 0), -16), **curl()},
     skin='young_caucasian_female2', tone=(136, 101, 79), paint=paint_lucia,
     extras={'definition': [('stomach/stomach-tone-incr', 1.0)], 'bust': [('torso/measure-bust-circ-incr', .6), ('breast/breast-volume-vert-up', .2)],
             'waist': [('torso/measure-waist-circ-incr', .8), ('stomach/stomach-pregnant-incr', .12)], 'hips': [('torso/measure-hips-circ-incr', .55), ('buttocks/buttocks-volume-incr', .3)]},
     defsharp=1.3, defaults={'weight': .5, 'fitness': 1.0, 'definition': 0, 'bust': 0, 'waist': 0, 'hips': 0},
-    parts=[dict(id='eyes', src='high-poly', kind='eye', tex=__import__('mh').A + '/makehuman_system_assets_cc0/eyes/materials/brown_eye.png', credit=CC0, texfn=dark_eye), dict(id='lashes', src='eyelashes01', kind='hair', credit=CC0, size=512),
-           dict(id='hair', gen=dict(back=.55, lift=.028, n=560, width=(.12, .22)), kind='hair', credit='our own', texfn=lambda im, M, X: hair.strands((31, 25, 22)))],
+    parts=[dict(id='eyes', src='high-poly', kind='eye', tex=__import__('mh').A + '/makehuman_system_assets_cc0/eyes/materials/brown_eye.png', credit=CC0, texfn=dark_eye), dict(id='brows', src='eyebrow001', kind='hair', credit=CC0, size=512), dict(id='lashes', src='eyelashes01', kind='hair', credit=CC0, size=512),
+           dict(id='hair', gen=dict(back=.55, lift=.05), kind='hair', credit='our own', texfn=lambda im, M, X: hair.strands((31, 25, 22)))],
     garments=[
       dict(id='shorts', name='Pre-loved denim shorts', slot='Bottoms', kind='cloth', fabric='denim', split=1, cut=shorts_cut, cover=.45, rim=.14, credit='our own', texfn=shorts_tex, size=1536, hem=.05, legs=True, nohit=True,
            shell=dict(bones=__import__('mh').bones('spine', 'pelvis', 'thigh'), off=shorts_off, smooth=16), sim=dict(size=1.0, hold=shorts_hold, gap=.06, steps=45, grav=.004, bend=.5),
