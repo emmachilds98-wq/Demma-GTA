@@ -260,7 +260,7 @@ const show = () => { const h = location.hash.slice(1), mine = /^vi\//.test(h); m
 const setSlot = (s, v) => { st.dress = st.dress || {}; const P0 = st.dress[S.who] = st.dress[S.who] || {}; if (v) P0[s] = v; else delete P0[s]; S.i = 0; save(); };
 document.addEventListener("click", e => { const b = on(e.target, "[data-vi]"); if (!b) { if (on(e.target, "#vi [data-sn],#vi [data-lkmap],#vi [data-mq]")) setTimeout(show, 30); return; } const k = b.dataset.vi, v = b.dataset.v, w = S.who, fc = on(b, "[data-fit]"), f = fc && (st.fits || []).find(x => x.i === fc.dataset.fit);
   if (k === "menu") return menu(true); if (k === "menux") return menu(false);
-  if (k === "old") { try { localStorage.setItem("leonida-old", 1); } catch (e) {} if (/[?&]vi=1/.test(location.search)) location.href = PRIV && !/priv=1/.test(location.search) ? "./?vi=0#missions" : location.search.replace("vi=1", "vi=0") + "#missions"; else { location.hash = "missions"; location.reload(); } return; }
+  if (k === "old") { try { localStorage.setItem("leonida-old-2", 1); } catch (e) {} if (/[?&]vi=1/.test(location.search)) location.href = location.pathname + (/priv=1/.test(location.search) ? "?priv=1" : "") + "#missions"; else { location.hash = "missions"; location.reload(); } return; }
   if (k === "find") { document.body.classList.toggle("vi-q"); const q = $("#q"); if (document.body.classList.contains("vi-q")) q.focus(); return; }
   if (k === "who") { S.who = v; S.show = 24; S.q = ""; S.i = duPicks(v).length || !fitBad ? 0 : 1; return paint(1); }
   if (k === "slot") { S.slot = v; S.show = 24; S.q = ""; paint(1); if (on(b, ".vi-rail") && innerWidth < 900) $(".vi-cat").scrollIntoView({block:"start", behavior:"smooth"}); return; }

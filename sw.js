@@ -41,6 +41,7 @@ const refresh = () => busy || (busy = (async () => { const v = await liveV(); if
 self.addEventListener("install", e => { e.waitUntil(self.skipWaiting()); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== KEEP && !k.startsWith(APPK)).map(k => caches.delete(k))))
   .then(async () => { const c = await caches.open(CACHE); for (const r of await c.keys()) if (SHELL.has(new URL(r.url).pathname.slice(new URL("./", location).pathname.length))) await c.delete(r); /* single files the old worker kept */ })
+  .then(async () => { const c = await caches.open(CACHE); if (/^leonida-app-/.test(await (await c.match(NOW) || new Response("")).text())) await c.delete(NOW); /* a new worker starts from the live site once, so an older version saved on the phone can't be what opens (30 Dec 2026, Emma: "My version goes to the old one now") */ })
   .then(() => self.clients.claim())); });
 self.addEventListener("message", e => { if (e.data !== "refresh") return; const c = e.source; e.waitUntil(refresh().then(v => { if (c) c.postMessage({ready: v}); })); });
 self.addEventListener("fetch", e => {
