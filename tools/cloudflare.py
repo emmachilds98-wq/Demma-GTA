@@ -182,6 +182,14 @@ def verify(sha):
         print("thumbnail %s: HTTP %s, %s bytes" % (tn, c3, len(b3 or b"")))
         if c3 != 200 or not (h3.get("Content-Type") or "").startswith("image/"):
             bad.append("thumbnail op/t/%s gave HTTP %s" % (tn, c3))
+        fb = os.path.join("_cf", "op", "fb")  # 30 Dec 2026: small full-size private pictures are bundled too
+        if os.path.isdir(fb) and os.listdir(fb):
+            buf = open(os.path.join(fb, sorted(os.listdir(fb))[0]), "rb").read()
+            fn, (_, size) = sorted(json.loads(buf[4:4 + int.from_bytes(buf[:4], "little")]).items())[0]
+            c4, _, b4 = get(base + "op/f/" + fn, ck)
+            print("bundled full picture: HTTP %s, %s of %d bytes" % (c4, len(b4 or b""), size))
+            if c4 != 200 or len(b4 or b"") != size:
+                bad.append("a bundled full picture gave HTTP %s" % c4)
     if bad:
         sys.exit("; ".join(bad))
     print("private site is live at %s (share link = that address + ?key=<SITE_KEY>)" % base)

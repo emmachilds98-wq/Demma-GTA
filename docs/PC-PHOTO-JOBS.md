@@ -18,7 +18,7 @@ Everything is ready to run; nothing below needs Emma beyond the PC being on. Pri
 
 - Jobs 1 and 3 read GTA 6 Fits, job 2 reads GTABase, so 1 or 3 can run beside 2. Each keeps its own pace of one request every 3 seconds.
 - `gtafits_gaps.py <out> --plan` says how many of the wanted pictures the site has, before any picture is fetched. Names it can't find are written to `not-found.json`.
-- **File limit:** the private site had 15,457 files on 30 Dec and stops at 19,500. Jobs 1 and 2 fit (about 17,600). Job 3 fits only in part unless the deploy bundles small full-size pictures (asked of the app thread); without that, stop at about 1,700 colours.
+- **File limit:** the private site had 15,457 files on 30 Dec and stops at 19,500. Since 30 Dec the deploy also bundles small full-size pictures (the clothing ones), so jobs 1 to 3 all fit. Check the count in the deploy log after each batch.
 - After jobs 1 and 3 the Studio figures need their new pieces cut and fitted: `tools/figure/README.md` in the private repo, with a new version name.
 - "Not shown on the figure" (chains, watches, masks) is mostly a fitting job, not a missing picture: most already have a shop picture.
 

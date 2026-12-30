@@ -1056,6 +1056,8 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2026-12-30","21 more small encounters: a thief in your boot, robbers shedding cash, police planting drugs, odd pets and more.","r170"],
+  ["2026-12-30","A walkthrough video for nearly every mission, plus side quests, activities, card sets and encounters.",""],
   ["2026-12-30","Tattoos now sorted into Signature, Standard, Award and Special, with how to earn each award design.",""],
   ["2026-12-30","The hidden Kodak Black mixtape: every poster, where to play it and the full track list.","e16"],
   ["2026-12-29","12 more secrets: hidden cars and bikes, a cruise ship you can board, a scam call centre and more.","e187"],

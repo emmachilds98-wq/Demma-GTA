@@ -7,7 +7,7 @@
    everything else that gets cached as you browse is capped at about 300 MB (oldest dropped first). */
 const CACHE = "leonida-v2"; /* v2 (5 Dec 2026): clears tiles cached before the map icon clean-up */
 const KEEP = "leonida-keep", CAP = 300 * 1048576;
-const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "outfits", "wiki", "stills", "extra", "steps", "bugs", "gear", "missables", "tldr"].map(n => "data/" + n + ".js");
+const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "outfits", "wiki", "stills", "extra", "steps", "bugs", "gear", "missables", "tldr", "videos"].map(n => "data/" + n + ".js");
 /* 29 Dec 2026: the app's styles and script left index.html for app.css and js/*.js (UPGRADE-PLAN E1); they travel with the page like the data files. Keep APP in index.html's load order. */
 const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "looks"].map(n => "js/" + n + ".js").concat("app.css");
 /* the redesign preview (?vi=1, docs/DIRECTION.md): saved with each version, so it always matches the app and opens offline */
