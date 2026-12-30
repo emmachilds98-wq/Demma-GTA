@@ -153,7 +153,7 @@ const srv = http.createServer((q, r) => {
   if (it[1] !== "#vi/missions") fails.push(`[new look] opening an item changed the address to ${it[1]}`);
   await p.click("#itemPg [data-ipx]"); await settle(400);
   if (!(await p.evaluate(() => document.body.classList.contains("vi-on")))) fails.push("[new look] closing an item left the new page");
-  for (const h of ["world", "world/r-VC", "world/people", "world/secrets", "world/encounters", "world/activities", "world/shops", "world/codes", "guides", "money", "police", "guns", "garages", "radio", "cars", "collections", "studio", "home"]) { where = "new look " + h; await p.evaluate(h => { location.hash = "vi/" + h; }, h); await settle(300);
+  for (const h of ["world", "world/r-VC", "world/people", "world/secrets", "world/encounters", "world/activities", "world/shops", "world/codes", "guides", "money", "police", "guns", "garages", "radio", "cars", "collections", "studio", "home", "mine", "ideas"]) { where = "new look " + h; await p.evaluate(h => { location.hash = "vi/" + h; }, h); await settle(300);
     const r = await p.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.querySelector("#vi").innerText.length]); if (r[0] > 2) fails.push(`[${where}] ${r[0]} px too wide`); if (r[1] < 200) fails.push(`[${where}] page is empty`); }
 
   await b.close(); srv.close();
