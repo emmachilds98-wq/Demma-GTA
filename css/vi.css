@@ -335,3 +335,26 @@ body.vi .vw-nb{display:grid;gap:8px}body.vi .vw-nb details{border:1px solid rgba
 /* Character Studio: Details button and Special tag (js/vi.js cardH) */
 body.vi .vi-it{position:relative}body.vi .vi-det{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,8,22,.78);color:#fff;font:italic 700 15px Georgia,serif;cursor:pointer}body.vi .vi-itp{position:relative}body.vi .vi-spc{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:10px;background:#ffd23f;color:#1a1228;font:800 10.5px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal}body.vi .cidet .lkinfo p{margin:6px 0}
 body.vi .cidet .vi-cur>button{display:none}body.vi .cidet>.lkpic{display:block;width:100%;border:0;padding:0;background:none}body.vi .cidet>.lkpic img{width:100%;max-height:52vh;object-fit:contain}body.vi .cidet .vi-mk{display:flex;margin-top:10px}
+/* Studio tile view (30 Dec 2026): real example figure in the middle, the picked pieces as large tiles around it */
+.vi-tcol{position:absolute;top:58px;bottom:84px;width:27%;display:grid;grid-template-rows:repeat(4,1fr);gap:6px;z-index:3}.vi-tcol.l{left:8px}.vi-tcol.r{right:8px}
+.vi-tile{position:relative;min-height:0;display:flex;flex-direction:column;padding:0;border:1px solid var(--vline);border-radius:12px;overflow:hidden;background:#140a2de6;color:#fff;cursor:pointer;text-align:left;font:inherit}
+.vi-tile img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%;display:block;background:#0c0620}
+.vi-tile i{flex:1;display:grid;place-items:center;min-height:0;color:#b9a3e8;opacity:.7}.vi-tile i .vi-i{width:26px;height:26px}
+.vi-tile span{display:block;padding:3px 6px 4px;background:#140a2df2}.vi-tile b{display:block;font-size:11.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vi-tile small{display:block;font-size:10.5px;color:#d7c8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-tile:not(.has) b{color:#cdbcf0;font-weight:600}.vi-tile.on{border-color:#ff4fa3;box-shadow:0 0 0 2px #ff4fa366}
+.vi-tfig{border:0;padding:0;background:none;cursor:pointer;overflow:hidden;width:42%;top:50px;bottom:84px;height:auto;display:flex;justify-content:center;align-items:flex-end}
+.vi-tfig img{height:100%;width:auto;max-width:none;transition:transform .35s ease}.vi-tfig.cam-up img{transform:scale(2.05);transform-origin:50% 0}.vi-tfig.cam-feet img{transform:scale(2.3);transform-origin:50% 100%}
+.vi-cam{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:4px;z-index:4;background:#140a2de6;border:1px solid var(--vline);border-radius:999px;padding:3px}
+.vi-cam button{border:0;background:none;color:#e9defc;font:600 12px/1 inherit;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}.vi-cam button.on{background:#ff4fa3;color:#fff}
+.vi-teg{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:11px;color:#e9defc;text-shadow:0 1px 4px #000;z-index:4;pointer-events:none}
+.vi-lab.tm>*{max-width:none!important}.vi-untry{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:5;border:1px solid var(--vline);background:#140a2de6;color:#fff;border-radius:999px;padding:7px 12px;font:600 12px/1 inherit;cursor:pointer}
+.vi-tfig.cam-face img{transform:scale(4.2);transform-origin:50% 3%}
+.vi-ur{position:absolute;right:10px;top:10px;display:flex;gap:4px;z-index:5}.vi-ur button{width:36px;height:36px;border-radius:50%;border:1px solid var(--vline);background:#140a2de6;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.vi-ur button:disabled{opacity:.35;cursor:default}.vi-ur svg{width:18px;height:18px}
+.vi-curb{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.vi-curb button{border:1px solid var(--vline);background:#140a2de6;color:#e9defc;border-radius:999px;padding:7px 11px;font:600 12.5px/1 inherit;cursor:pointer}.vi-curb button.on{background:#ff4fa3;border-color:#ff4fa3;color:#fff}
+.vi-stage .vi-tcol{top:56px}
+.vi-cur{flex-wrap:wrap}.vi-curb{flex:1 1 100%}
+.vi-ptabs{display:grid;grid-template-columns:repeat(4,1fr);background:#170d31;border:1px solid var(--vline2);border-radius:12px;overflow:hidden}.vi-ptabs button{min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:#cdbcf0;font:700 13px/1.1 inherit;cursor:pointer;padding:4px}.vi-ptabs button.on{color:#fff;border-bottom-color:#ff4fa3;background:#ff4fa31a}
+.vi-myl{display:grid;gap:8px}.vi-myr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:#140a2de6}.vi-myr>div{flex:1;min-width:0}.vi-myr b{display:block}.vi-myr small{color:var(--vmut)}
+@media(max-width:999px){.vi-out:not(.pon){display:none}.vi-studio.tm>.vi-stage{position:sticky;top:calc(var(--vtop) + 4px);z-index:5;height:min(440px,50svh);min-height:340px}}
+@media(min-width:1000px){.vi-studio{grid-template-areas:"tabs stage out" "pt stage out" "cat stage out" "cat strip out";grid-template-rows:auto auto 1fr auto}.vi-ptabs{grid-area:pt}.vi-myl{grid-area:cat}}
+.vi-tile span{width:100%;box-sizing:border-box;min-width:0;text-align:left}.vi-tile{align-items:stretch}
