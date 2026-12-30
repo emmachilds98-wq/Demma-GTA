@@ -1,6 +1,6 @@
-/* js/vi-more.js: Money, Robbery and police, Guns, Garages and Radio in the new design (docs/DIRECTION.md stage 6), shown only with ?next=1 until Emma has seen pictures and said yes.
+/* js/vi-more.js: Money, Robbery and police, Guns, Garages and Radio in the new design (docs/DIRECTION.md stage 6). Normal on the new design since 30 Dec 2026 (Emma: "Yes, all five").
    Pages: #vi/money, #vi/police, #vi/guns, #vi/garages, #vi/radio. Same data and ticks as the old pages, which stay as they are. */
-if (/[?&]next=1\b/.test(location.search)) { const VMO = (() => {
+const VMO = (() => {
 const {ic, head, E, pic, paint, MAG, vidsOf} = VI, q = (s, r) => (r || document).querySelector(s), clean = t => String(t || "").replace(/<[^>]+>/g, ""), ch = () => st.ch || 1;
 let S = {}; const D0 = {money:{t:"earn"}, police:{t:"rob"}, guns:{c:"all", o:"dmg", q:"", id:"", show:24}, garages:{t:"all"}, radio:{t:"m"}};
 const s = p => S[p] || (S[p] = Object.assign({late:0}, D0[p]));
@@ -71,4 +71,4 @@ document.addEventListener("input", e => { const t = e.target; if (t.id === "vmQ"
   if (t.id === "vmSav") { st.sav = Math.max(0, +t.value || 0); save(); tracker(); const nx = TIERS.find(x => st.sav < x[0]); q("#vmBar").style.width = Math.min(100, st.sav / 20000) + "%"; q("#vmNx").textContent = nx ? `Next goal ${money(nx[0])}: ${money(nx[0] - st.sav)} to go. The best ending needs $2 million.` : "You've reached the last goal."; } });
 document.addEventListener("change", e => { if (at() && e.target.matches("#vi input[data-id]")) setTimeout(() => paint(1), 0); });
 return {start() { if (at()) paint(); }};
-})(); addEventListener("DOMContentLoaded", VMO.start); }
+})(); addEventListener("DOMContentLoaded", VMO.start);

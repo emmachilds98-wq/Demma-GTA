@@ -55,7 +55,7 @@ const anyCode = async s => { s = (s || "").trim(); const m = /#b=(LFG[12]\..+)$/
    only where both have a value). Device-only settings (map style, text size and the like) never travel. st.sync = {c, id, v, at}
    lives in the playthrough, so each playthrough syncs (or not) on its own. A copy goes to "Copies on this phone" before
    anything from the other device is applied. Syncs on open, on coming back to the app, and 4 s after a change. */
-const SY_DEV = new Set(["sync", "mapStyle", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf", "hfo", "myTab", "colOnly"]);
+const SY_DEV = new Set(["sync", "mapStyle", "mapSat", "mapLab", "mapNight", "mapFold", "pinOp", "a2hs", "persistAsk", "bkFileAt", "bkAt", "offCh", "offAt", "lkSz", "lkSm", "lkBig", "reduce", "style", "look", "sub", "nowTab", "dbTab", "run", "dnOpen", "hf", "hfo", "myTab", "colOnly"]);
 const syJ = x => JSON.stringify(x), syIsM = x => !!x && typeof x === "object" && !Array.isArray(x);
 const syData = o => { const d = {}; Object.keys(o).forEach(k => { if (!SY_DEV.has(k) && o[k] !== undefined) d[k] = o[k]; }); return JSON.parse(syJ(d)); };
 const syPick = (b, l, r, join) => { const jb = syJ(b), jl = syJ(l), jr = syJ(r); if (join) return r !== undefined ? r : l; if (jl === jr) return l; if (jl !== jb && jr !== jb) return l === undefined ? r : l; return jl !== jb ? l : r; };
@@ -102,7 +102,7 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
   else if (a === "stop" && st.sync) { delete st.sync; save(); syDraw(); } });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && st.sync) syNow(); });
 if (PRIV) setTimeout(() => { if (st.sync) syNow(); }, 1500);
-const RUNK = "leonida-guide-runs", RUN_KEEP = ["noUE", "spo", "look", "style", "mapStyle", "mapLab", "mapNight", "reduce", "a2hs", "persistAsk", "secSeen", "lookTouched", "lkNoUE", "pinOp"];
+const RUNK = "leonida-guide-runs", RUN_KEEP = ["noUE", "spo", "look", "style", "mapStyle", "mapSat", "mapLab", "mapNight", "reduce", "a2hs", "persistAsk", "secSeen", "lookTouched", "lkNoUE", "pinOp"];
 const runsGet = () => { try { const a = JSON.parse(localStorage.getItem(RUNK) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
 const runName = () => st.run || "Playthrough 1";
 const runStoreCur = a => { const nm = runName(); a = a.filter(r => r.name !== nm); a.push({name:nm, at:Date.now(), s:JSON.stringify(st)}); return a; };

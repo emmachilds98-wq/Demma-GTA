@@ -40,13 +40,31 @@ It is an independent companion. It never claims to change the game or a save, an
 | Saved outfits | One unsaved outfit each | Name, edit, copy, favourite, compare two, share by link, delete | Preview built |
 | Map | Full map | Same map and pins; new frame, then the concept's filter list, place card and quick tools | Live on the private site |
 | Vehicles | Four Collect tabs | Type chips, big picture, stat bars, similar cars, favourites, garage | Preview built |
-| World | Spread over Guide | Who's who, secrets, codes, activities, money, police, shops, guns, properties, radio | Areas, who's who, secrets, encounters, activities, shops and codes normal since 30 Dec (`js/vi-world.js`, her yes); money, police, guns, garages and radio are a preview (`?next=1`, `js/vi-more.js`) |
+| World | Spread over Guide | Who's who, secrets, codes, activities, money, police, shops, guns, properties, radio | Areas, who's who, secrets, encounters, activities, shops and codes (`js/vi-world.js`), then money, police, guns, garages and radio (`js/vi-more.js`), all normal since 30 Dec, her yes |
 | Guides and videos | Outbound YouTube searches | Player, what the video covers, topics, search, written guides | Preview built |
 | Collections | Collect, My stuff | A card per profile, a tile per collection with real counts | Preview built |
 | Profile | Hidden in Backup | Portrait, progress, their outfits, cars, pins, wanted | Preview built |
 | Missions | Landing page | Same content in the new look, reached from Home | Live on the private site (`#vi/missions`) |
 | Item pages | Text first | Picture first, one main button, facts below | Done 30 Dec (`js/vi-world.js`, her yes), with Watch videos |
 | Settings, help | More pages | Same options in the new look | Not started |
+
+## Old pages still to move into the new design (30 Dec 2026)
+Emma: "We need to make sure all old pages fit in our new design structure and where we need to we redesign them to match the general trend we've gone with in every way." Work down this list; keep every old address, tick and mark working; show pictures before replacing a big page. Tick a line here when it is live.
+
+| Group | Old pages (address) | New home | State |
+|---|---|---|---|
+| 1. Your look | `#looks` (hair, clothes, jewellery, tattoos, makeup, nails, beards, piercings, grills, My items) | Character Studio and `#vi/mine` | Hair to grills, Want and Got on every card and My items done 30 Dec. Left: outfit ideas (`of`), magazine list (`mag`), salon and shop filters, then send `#looks` to the Studio |
+| 2. Settings and help | `#look`, `#backup`, `#more`, `#tips`, `#how`, `#bugs` | Settings; Guides | To do |
+| 3. Progress | `#chal`, `#trophies`, `#collect`, `#collect/hunt`, `#collect/mine`, `#collect/c`, `#collect/u` | Collections | To do |
+| 4. Vehicles | `#collect/v`, `/mycars`, `/vdb`, `/cb` (car builder), `/m` (mods) | Vehicle Garage | Garage covers `/vdb` and favourites; the rest to do |
+| 5. Guns | `#collect/g` (special guns), `/myguns`, `/wb` (gun builder) | Guns | To do |
+| 6. Around the world | `#gear`, `#play`, `#cheats`, `#collect/s`, `#photos` | World | To do |
+| 7. Warnings | `#missables`, `#avoid`, `#side/boost`, `#side/rew` | Missions | To do |
+| 8. Pop-ups | look sheet (`#lkSheet`), map pin sheet (`#pinSheet`), search results, side menu, welcome, brief, picture viewer, near-me and route sheets | Same design as the pages | To do |
+
+**Satellite map** (30 Dec, Emma: optional, "default should be as is like the game"): a Satellite button on the map, off by default and kept per device. Our own drawing made from the CC BY gtadb map tiles by `tools/sat_tiles.py` (`ms/`), not a photo and not game files. Re-run it if `mt/` changes.
+
+**Merged compendium** (30 Dec, Emma: "merge the compendium of hairs, tattoos and clothes to our dress up page and make sure we can still mark stuff we want and have"): picks are ids in `st.dress[who].x`; marks are still `st.lk` (1 Want, 2 Got), shared with the old page.
 
 ## 5. How we compare
 Read on 29 Dec 2026. Details and dates: `docs/SOURCES.md`.
