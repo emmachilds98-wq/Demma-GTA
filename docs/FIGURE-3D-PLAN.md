@@ -2,10 +2,43 @@
 
 *Written 30 Dec 2026 for the team that will build it. It stands on its own. Prices and licences were read on 30 Dec 2026; check them again before paying or installing. Nothing below has been built yet unless it says so.*
 
+## 0. Read this first
+**What this is**: a dress-up page in a private, non-commercial fan guide to GTA VI, used by the two people playing it. We are making our own turning 3D figures of Lucia and Jason so outfits can be tried on. Both are fictional adult characters. The figures always wear clothes or plain underwear.
+
+**What goes in**
+- Our own models, built with MakeHuman (CC0) today and MetaHuman or Blender next, each used under its own licence.
+- Hair and clothes we make ourselves.
+- Rockstar's published screenshots and salon videos, looked at for shape, colour and style.
+
+**What stays out**: game files, leaked or extracted models, anything from MetaForge or GTA 6 Fits, downloaded videos, and photos of real people.
+
+**Whose design it is**: the characters belong to Rockstar Games and Take-Two. This is unofficial fan work, and nobody has given us permission for it. The figure is for the private site only: not sold, not offered for download, not on the public guide.
+
+**Where picture pixels are used**
+| Part | Pixels from pictures? |
+|---|---|
+| Current face, hair and body | The skin, eyes and lashes start from MakeHuman's CC0 pictures, repainted. Rockstar pictures were used to measure where features sit |
+| 4K face (commit `5af79746`) | **Yes.** Its skin was made from Rockstar's 4K screenshots, which are Rockstar's copyright. It is kept for the record and is not the way forward |
+| New face in this plan | No. Skin is matched by eye and painted |
+| Clothes in this plan | No. Shop pictures are looked at; colours and prints are redrawn |
+
+**Tasks.** Each stands alone. Take the first open one, finish it, push it, stop.
+| # | Task | Needs | Done when |
+|---|---|---|---|
+| 1 | Better light and skin, eye and hair materials in the viewer | Nothing new | Same figure looks more natural in front, three-quarter and phone-size pictures; old look still selectable |
+| 2 | Reference notes for Lucia: head shape, brows, lips, hairline, two hairstyles, in words with video times | Nothing new | One page another person could sculpt from |
+| 3 | Install Unreal Engine 5.8, MetaHuman and Blender | **Emma's yes**, and Emma signs in to Epic | A stock MetaHuman opens |
+| 4 | Shape Lucia's head in MetaHuman Creator, starting from its presets | 2, 3 | Clay pictures beside the official screenshots |
+| 5 | Skin, eyes and brows on that head | 4 | One front and one three-quarter picture |
+| 6 | Two hairstyles as hair cards | 3 | Each one shown on the head |
+| 7 | Put head and hair in our web viewer | 1, 5, 6 | Turns smoothly on a phone. **Show Emma (gate 1)** |
+
+Later tasks (body, clothes, Jason, Studio) are stages 3 to 7 in §7 and wait for Emma's answer at gate 1. If something here seems wrong to you, say which step and why, and carry on with the tasks it doesn't touch.
+
 ## 1. The short version
 - **Goal**: Lucia and Jason as turning 3D figures in the Studio, looking as close to the game as we can get, with clothes that fit and drape, changeable hair, colours, body sliders, camera views, saved looks, undo and pictures.
 - **What failed**: a generic free body (MakeHuman) with a face, hair and clothes built by code. Five rounds, last verdict "worse". Don't start another round of tweaks on it.
-- **Recommended**: make both people as **MetaHumans** (Epic's realistic digital humans, free for this use), with the head shape taken from a multi-view sculpt matched to game close-ups. Then export to our own light web viewer and dress them with our own cloth.
+- **Recommended**: make both people as **MetaHumans** (Epic's realistic digital humans, free for this use), with the head shaped by hand in its own tools to match official pictures. Then export to our own light web viewer and dress them with our own cloth.
 - **First step**: a **face and hair test of Lucia only** (stages 0 to 2). Emma judges it before any body, clothes or Jason work.
 - **Expect**: a convincing likeness in the same style and quality class, not the game's own model. Skin, eyes and hair should improve most. The exact likeness is the main risk, and nothing guarantees it.
 
@@ -74,16 +107,17 @@ Code is in draft PR 100, branch `claude/project-thread-dhtftx`, folder `figure3d
 **Gaps**: no exact front, exact side or back of the head was seen. The salon light is coloured and comes from one side. Both characters may wear different make-up between shots. If a view is missing, watch other salon and tattoo videos before guessing.
 
 **Rules for using them**
-- Neither video is Creative Commons. Use single frames grabbed while watching, on Emma's PC, for **private** reference. Never download the video. Never put a frame, or a texture made from one, in this public repo or on the public guide.
+- Neither video is Creative Commons. **Watch them and write notes.** Don't download them, save frames, upload them anywhere or make textures from them.
+- For measuring and side-by-side sheets use Rockstar's published 4K screenshots (§3). Keep those sheets out of this public repo.
 - YouTube shows adverts after most jumps. Let the video play on, or make few jumps.
-- Collect about 12 to 15 frames per person: buzz cut near side, three-quarter both ways if available, nearest to front, tied-back hair, and 4 to 6 hairstyles.
+- Note the time of 12 to 15 useful moments per person: buzz cut near side, three-quarter both ways if available, nearest to front, tied-back hair, and 4 to 6 hairstyles.
 
 ## 5. The options, compared
 | Method | Likely realism | Clothes and sliders | Cost | Main risk |
 |---|---|---|---|---|
-| **A. MetaHuman, head from a matched sculpt (recommended)** | High for skin, eyes, teeth and hair; likeness depends on the sculpt | Yes. Every body shares one layout, so shapes blend and clothes carry over | Free under $1M a year; optional sculpt tool about $20 to $30 for a month | Likeness; the web export needs work |
+| **A. MetaHuman, head shaped in its own tools (recommended)** | High for skin, eyes, teeth and hair; likeness depends on the shaping | Yes. Every body shares one layout, so shapes blend and clothes carry over | Free under $1M a year | Likeness; the web export needs work |
 | B. Character Creator 5 + Headshot 3 | High; makes the head **and its skin** from front and side pictures | Yes, with its own body, clothes and hair library | About $498 list for a starter bundle; Headshot alone $199 | Cost; web use of its content must be checked in its licence first |
-| C. Straight image-to-3D (Tripo, Rodin and similar) | Good from afar, soft or melted up close; hair is a lump | No. Each result has a different layout, no sliders | $20 to $30 a month | Not usable as the final figure. Good as the **sculpt** for A |
+| C. Straight image-to-3D (Tripo, Rodin and similar) | Good from afar, soft or melted up close; hair is a lump | No. Each result has a different layout, no sliders | $20 to $30 a month | Not usable as the final figure, and it would mean uploading pictures we don't own. Not used |
 | D. Reconstruct from video frames (photogrammetry, Gaussian heads) | Could be very high from the filmed side | Poor: hard to dress, reshape or change hair | Free tools | The salon camera barely moves round and the hair changes. Skullptor, the best new head tool, is licensed for research only |
 | E. Hand sculpt in Blender | As good as the sculptor | Yes, if built on the MetaHuman layout | Free | Needs real character-art skill; Claude alone is weak here |
 | F. Pay a character artist | Highest | Yes, if asked for (§5 note) | Get quotes; not priced here | Money, time, and they must work from pictures, not game files |
@@ -107,28 +141,26 @@ Code is in draft PR 100, branch `claude/project-thread-dhtftx`, folder `figure3d
 | Unreal Engine 5.8 + MetaHuman Creator Core Data | Roughly 40 GB (estimate) plus about 16 GB download and 35 GB free space | Stage 1 |
 | Epic account sign-in, and accepting its terms | Free; Emma does this personally | Stage 1. MetaHuman's rigging uses Epic's online service |
 | Blender | Free | Stage 1 |
-| One month of a sculpt tool, private plan | About $20 to $30; Emma pays personally | Stage 1. Uploads reference frames to that company |
 | Hair card add-on | Free (AnyHair, Apache licence, cards still in beta) or Hair Tool, $52 | Stage 2, only if MetaHuman's own hair isn't close |
 
-Ask for them together, once. If Emma doesn't want to upload frames or pay, use the no-upload route in stage 1.
+Ask for them together, once. Nothing in this plan uploads pictures to another company.
 
 ## 7. The build, stage by stage
 Work on the branch, never in the live app. **Stop at each gate until Emma has answered.**
 
 ### Stage 0: references and the comparison sheet
-1. Collect the frames in §4 for Lucia. Note time, hairstyle and light for each.
-2. Mark features and solve each frame's camera with `face_fit.py` from `5af79746`. Use several starting turns; cameras settled on wrong turns before.
-3. Build one comparison sheet: game frame and ours, same camera, same crop, similar light. Include one at the size the figure will really have on a phone.
+1. Write the notes in §4 for Lucia: time, hairstyle and light for each moment, then her features in words.
+2. Mark features in Rockstar's 4K screenshots and solve each picture's camera with `face_fit.py` from `5af79746`. Use several starting turns; cameras settled on wrong turns before.
+3. Build one comparison sheet: official screenshot and ours, same camera, same crop, similar light. Include one at the size the figure will really have on a phone.
 
 *Done when*: at least five solved cameras cover near-side to near-front, and features drawn back on the frames land where they should.
 
 ### Stage 1: Lucia's head
-1. **Get a sculpt.** Give the sculpt tool 3 to 4 frames with the hair out of the way (buzz cut near-side, tied-back three-quarter, nearest to front). Make 4 to 6 tries and compare them in plain grey clay, not with their textures, which hide bad shape.
-   *No-upload route*: pick and blend the nearest MetaHuman presets, then shape them with its own sculpt tools against the solved cameras.
-2. **Turn it into a MetaHuman** with Import > From Custom Mesh, head only. Place the key points by hand round the eyelids, nose wings and lip line.
+1. **Start from presets.** Blend the nearest MetaHuman presets for overall head shape, then shape skull, jaw, eyes, nose and lips with its sculpt tools, using the notes and the solved cameras.
+2. **If the tools can't reach a shape**, export the head, adjust it in Blender, and bring it back with Import > From Custom Mesh. Place the key points by hand round the eyelids, nose wings and lip line.
 3. **Correct it from the cameras.** Export the head, compare in clay from every solved camera, and fix the largest error first: skull and jaw width, eye size and spacing, lids, nose, lips. Bring it back with From Template. Repeat two or three times at most.
 4. **Skin.** Start from MetaHuman's own skin at the nearest tone, with its pores and fine detail. Match overall colour, then add her particular marks (moles, freckles, brow shape, lip colour) by hand in neutral light. **Do not project photos over the whole face**: that is what went wrong in round 5.
-5. **Eyes and brows.** Use MetaHuman's eyes, set the iris colour from the brightest frame, and choose or shape brows separately on each side.
+5. **Eyes and brows.** Use MetaHuman's eyes, choose the iris colour by eye, and choose or shape brows separately on each side.
 
 *Check*: view it in Unreal first. If it doesn't look like her there, the web version won't either.
 
@@ -139,7 +171,7 @@ Work on the branch, never in the live app. **Stop at each gate until Emma has an
 4. Put it in our viewer. New materials: skin with soft light bleed, two-layer shine and pores; eyes with a wet surface and a soft shadow under the lids; hair with shine along the strands. Try three.js's standard renderer first; use the newer WebGPU one only if it proves reliable on Emma's iPhone.
 5. Light it like the salon frames: one large soft light, a gentle fill, a rim light, and filmic colour.
 
-**GATE 1: show Emma** Lucia head and shoulders, both hairstyles, front, three-quarter and side, beside the game frames, **plus the turning test page on a phone**. Ask one question: does this read as Lucia?
+**GATE 1: show Emma** Lucia head and shoulders, both hairstyles, front, three-quarter and side, beside official screenshots, **plus the turning test page on a phone**. Ask one question: does this read as Lucia?
 - Yes: go on.
 - Close: one more round on the points Emma names.
 - No: stop. Offer B (check its web licence and cost first) or F. No third round.
@@ -158,7 +190,7 @@ About 1,700 shop pieces come down to roughly 40 to 55 garment shapes (older esti
 1. **Pilot of six**: fitted tee, tank, open zipped hoodie, denim shorts, long trousers, a dress. Add shoes and one hat.
 2. **Shape and drape.** Use our `shell.py` for close-fitting pieces. For loose or tailored ones try GarmentCode, which sews flat patterns and drapes them on a chosen body (MIT; its simulator is for non-commercial use only). Drape on all nine bodies so folds change with size.
 3. **Detail**: real thickness at hems and cuffs, seams, stitching, buttons and zips, plus a fabric weave map. Flat, paint-only detail is a large part of why ours looked cheap.
-4. **Colour and prints** from the shop pictures. These show one angle, so backs must be plain or worked out, and labelled as such where unsure.
+4. **Colour and prints** redrawn by us, looking at the shop pictures. Leave real or in-game brand logos plain. The pictures show one angle, so backs must be plain or worked out, and labelled as such where unsure.
 5. **Layers**: a fixed order (underwear, top, jacket), hidden skin under cloth, and the existing poke-through check. Aim for under 1% on every pair at every slider corner. The old figures were 0.08% shorts, 1.23% tee and 1.64% hoodie.
 
 New tools can guess a sewing pattern from one picture (SwiftTailor, BSD licence; ChatGarment, Apache licence). Try one on three pieces before relying on it. Avoid OmniFabric unless each part's licence has been checked: some exclude the UK.
@@ -189,7 +221,7 @@ The hook is live on `main` in `js/vi.js` (search `VI3D`). A script sets:
 - Load everything only when the Studio opens.
 - Follow `docs/CHECKS.md` for app changes, and keep `sw.js` and `index.html` in step.
 
-**Where files go**: this repo is public. MetaHuman files, anything textured from game pictures or video frames, and the finished figures go in the **private** repo and site only. Code and this plan can stay here.
+**Where files go**: this repo is public. MetaHuman files and the finished figures go in the **private** repo and site only. Code and this plan can stay here.
 
 **Budgets to aim for** (our targets, not measured): first view under 8 MB; each hairstyle or garment under 1 MB; under 150,000 triangles on screen; steady 30 frames a second on Emma's iPhone. Use 2K face maps, 1K elsewhere, and compressed textures and meshes. The 40 MB of the open-source route is far too heavy as it is.
 
@@ -233,6 +265,6 @@ The hook is live on `main` in `js/vi.js` (search `VI3D`). A script sets:
 - Ask before installing, paying, uploading or signing up.
 
 ## 13. Not checked
-The MetaHuman steps come from Epic's documentation and were not tried. Not known: how good a sculpt the paid tools make of these two faces, how scriptable MetaHuman Creator is on this PC, its exact slider names, and speed on Emma's iPhone. Stage 1 and 2 answer all four.
+The MetaHuman steps come from Epic's documentation and were not tried. Not known: how close MetaHuman's presets and tools can get to these two faces, how scriptable MetaHuman Creator is on this PC, its exact slider names, and speed on Emma's iPhone. Stage 1 and 2 answer all four.
 
 **Sources**: Epic's [MetaHuman licence](https://www.metahuman.com/license), [import](https://dev.epicgames.com/documentation/metahuman/metahuman-creator-import-tools-in-unreal-engine?application_version=5.8) and [export](https://dev.epicgames.com/documentation/metahuman/metahuman-creator-export-tool-in-unreal-engine) guides, [hardware needs](https://dev.epicgames.com/documentation/en-us/metahuman/hardware-requirements?application_version=5.7) and [5.8 notes](https://metahuman.com/news/metahuman-5-8-is-now-available); [core data size](https://note.com/arcnel/n/n971d19572962?hl=en) (one user's report); [Headshot 3](https://www.reallusion.com/character-creator/headshot); [Hunyuan3D licence](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE); [TRELLIS.2 needs](https://eurokommerz.at/blog/image-to-3d-model-generation-gpu-server); [sculpt tool prices](https://hokai.io/guides/best-ai-3d-model-generators-2026); [Skullptor licence](https://raw.githubusercontent.com/ubisoft/ubisoft-laforge-Skullptor/main/LICENSE.txt); [AnyHair](https://github.com/baitouwuya/any-hair); [Hair Tool](https://flippednormals.com/products/hair-tool-for-blender); [GarmentCode](https://pypi.org/project/pygarment) and [its simulator](https://github.com/maria-korosteleva/NvidiaWarp-GarmentCode); [SwiftTailor](https://github.com/Qualcomm-AI-research/garment-gen); [ChatGarment](https://github.com/biansy000/ChatGarment); [OmniFabric](https://github.com/humansensinglab/OmniFabric).
