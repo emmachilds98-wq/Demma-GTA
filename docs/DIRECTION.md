@@ -54,13 +54,15 @@ Emma: "We need to make sure all old pages fit in our new design structure and wh
 | Group | Old pages (address) | New home | State |
 |---|---|---|---|
 | 1. Your look | `#looks` (hair, clothes, outfit ideas, jewellery, tattoos, makeup, nails, beards, piercings, grills, My items) | Character Studio, `#vi/ideas`, `#vi/mine` | Done 30 Dec: `#looks` and its tabs open the matching part (`fromLooks` in `js/vi.js`). The old page is only in the old look. Left out: the outfit remixer |
-| 2. Settings and help | `#look`, `#backup`, `#more`, `#tips`, `#how`, `#bugs` | Settings; Guides | To do |
-| 3. Progress | `#chal`, `#trophies`, `#collect`, `#collect/hunt`, `#collect/mine`, `#collect/c`, `#collect/u` | Collections | To do |
-| 4. Vehicles | `#collect/v`, `/mycars`, `/vdb`, `/cb` (car builder), `/m` (mods) | Vehicle Garage | Garage covers `/vdb` and favourites; the rest to do |
-| 5. Guns | `#collect/g` (special guns), `/myguns`, `/wb` (gun builder) | Guns | To do |
-| 6. Around the world | `#gear`, `#play`, `#cheats`, `#collect/s`, `#photos` | World | To do |
-| 7. Warnings | `#missables`, `#avoid`, `#side/boost`, `#side/rew` | Missions | To do |
-| 8. Pop-ups | look sheet (`#lkSheet`), map pin sheet (`#pinSheet`), search results, side menu, welcome, brief, picture viewer, near-me and route sheets | Same design as the pages | To do |
+| 2. Settings and help | `#look`, `#backup`, `#more`, `#tips`, `#how`, `#bugs` | Settings; Guides | Done 30 Dec: Settings and Save and sync are cards with their real controls moved in; Controls, How it works and Game bugs have the new header, tabs and cards |
+| 3. Progress | `#chal`, `#trophies`, `#collect`, `#collect/hunt`, `#collect/mine`, `#collect/c`, `#collect/u` | Collections | Done 30 Dec: new header, one row of tabs, picture cards, progress tiles |
+| 4. Vehicles | `#collect/v`, `/mycars`, `/vdb`, `/cb` (car builder), `/m` (mods) | Vehicle Garage | Done 30 Dec: To find, Mine, Car builder, Mods and paint, Tables, all from the Vehicles tabs |
+| 5. Guns | `#collect/g` (special guns), `/myguns`, `/wb` (gun builder) | Guns | Done 30 Dec: Special guns, Mine, Gun builder, Tables, all from the Guns tabs |
+| 6. Around the world | `#gear`, `#play`, `#cheats`, `#collect/s`, `#photos` | World | Done 30 Dec |
+| 7. Warnings | `#missables`, `#avoid`, `#side/boost`, `#side/rew` | Missions | Done 30 Dec: Missables and Don'ts sit with the guides; side missions with Missions |
+| 8. Pop-ups | look sheet (`#lkSheet`), map pin sheet (`#pinSheet`), search results, side menu, welcome, brief, picture viewer, near-me and route sheets | Same design as the pages | Search, welcome, where-you-are and buttons done 30 Dec; look sheet, picture viewer, pin and near-me sheets match too |
+
+**How the old pages are framed** (30 Dec): `js/vi-pages.js` (`VP`). `P` is the one list of older pages (icon, title, line, group, tab name); a new old-style page needs a row there. The pages keep their code, ids and ticks; the look is `body.vf` in `css/vi.css`. Plain links to a page with a new version open the new one (`NEW`). The old look loads none of this.
 
 **Satellite map** (30 Dec, Emma: optional, "default should be as is like the game"): a Satellite button on the map, off by default and kept per device. Our own drawing made from the CC BY gtadb map tiles by `tools/sat_tiles.py` (`ms/`), not a photo and not game files. Re-run it if `mt/` changes.
 
