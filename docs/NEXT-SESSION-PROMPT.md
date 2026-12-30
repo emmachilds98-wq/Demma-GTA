@@ -3,7 +3,7 @@
 *Refreshed 29 Dec 2026 for a team with only GitHub and Emma's PC. State and rules: `docs/HANDOFF.md`. What to do: `docs/UPGRADE-PLAN.md`. Where facts come from: `docs/SOURCES.md`. How to check: `docs/CHECKS.md`.*
 
 ## Start here
-- **The plan**: `docs/DIRECTION.md` (redesign, 30 Dec 2026). Read it before any design, menu or page work. The preview is behind `?vi=1`; Emma approves each screen before it replaces a live one.
+- **The plan**: `docs/DIRECTION.md` (redesign, 30 Dec 2026). Read it before any design, menu or page work. The new design is the normal one on the private site and `?vi=1` elsewhere; Emma approves each screen before it replaces a live one.
 - **What it is**: Emma and Dave's own GTA VI companion, a one-page web app. She is in Chapter 3 with the Ultimate Edition and wants no spoilers in chat (counts, never later names).
 - **Two repos**: `emmachilds98-wq/Demma-GTA` (public: app, data, docs) and `emmachilds98-wq/Demma-GTA-pics` (private: pictures from other sites). Never put the second one's pictures in the first.
 - **Two sites, one push**: a push to `main` publishes https://emmachilds98-wq.github.io/Demma-GTA/ and her private copy https://demma-gta.pages.dev/ (`docs/CLOUDFLARE.md`).

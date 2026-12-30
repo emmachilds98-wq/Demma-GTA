@@ -30,7 +30,7 @@ body.vi.vi-on>#vi{display:block;outline:0;max-width:1320px;margin:0 auto;padding
 .vi-menu nav{position:absolute;inset:0 0 0 auto;width:min(320px,86vw);overflow:auto;background:linear-gradient(180deg,#1b0f3a,#0d0720);border-left:1px solid var(--vline);padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 30px}
 .vi-mh{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px 8px}
 .vi-menu a{display:flex;align-items:center;gap:16px;min-height:50px;padding:0 14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;font-size:17px}.vi-menu a .vi-i{color:#b98cff}.vi-menu a.on{background:linear-gradient(90deg,#c0148855,#6a2bd040)}.vi-menu a.on .vi-i{color:var(--vpink)}.vi-menu hr{border:0;border-top:1px solid var(--vline2);margin:10px 0}
-body.vi-mo{overflow:hidden}
+.vi-menu .vi-btn{margin-top:14px}body.vi-mo{overflow:hidden}
 /* type and basic parts */
 #vi{font-family:Archivo,system-ui,sans-serif;font-size:16px;line-height:1.4;color:#fff}#vi h1,#vi h2,#vi h3,#vi p{margin:0}
 #vi h1,#vi h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.005em;line-height:1.05;color:#fff;text-wrap:balance;font-style:normal!important;text-transform:none!important;text-shadow:none!important;transform:none!important;background:none;-webkit-text-fill-color:currentColor}#vi h1{font-size:32px}#vi h2{font-size:24px}#vi h3{font-size:16px;font-weight:700;margin:14px 0 4px}
@@ -125,3 +125,6 @@ html.vi{background:#0b0618!important}html.vi body.vi{min-height:100vh;box-sizing
 @media(max-width:600px){.vi-h>.vi-btn{padding:0 10px;font-size:13.5px}.vi-h{gap:10px}.vi-h p{font-size:14px}.vi-hi .vi-i{width:34px;height:34px}}
 body.vi main.app h1,body.vi main.app h2{font-style:normal!important;text-transform:none!important;text-shadow:none!important}body.vi header.top::after,body.vi header.top::before{display:none!important}
 .vi-h>.vi-btn{flex:none}.vi-bar{background:#0d0720}
+html.vi{color-scheme:dark!important}body.vi .fdj,body.vi .tjmp{top:calc(var(--hdrH,0px) + var(--vtop) + env(safe-area-inset-top,0px))}body.vi [id]{scroll-margin-top:calc(var(--vtop) + 70px)}
+/* these three settings only change the old look */
+html.vi #lookBox .lk:has([data-lk="theme"]),html.vi #lookBox .lk:has([data-lk="acc"]),html.vi #lookBox .lk:has([data-lk="style"]){display:none}

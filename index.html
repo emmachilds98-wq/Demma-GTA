@@ -511,7 +511,10 @@
 <script src="js/menu.js"></script>
 <script src="js/events.js"></script>
 <script src="js/home.js"></script>
-<script>/* the redesign preview, only with ?vi=1 (docs/DIRECTION.md) */ if (/[?&]vi=1\b/.test(location.search)) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script>');</script>
+<script>/* the new design (docs/DIRECTION.md): the normal look on the private site since 30 Dec 2026 (Emma: "make that the main design now"); ?vi=0 or Settings > Old look goes back, ?vi=1 opens it anywhere */
+{ const q = /[?&]vi=([01])\b/.exec(location.search), K = "leonida-old", pv = document.body.classList.contains("priv"); let old = false; try { if (q && pv) q[1] === "0" ? localStorage.setItem(K, 1) : localStorage.removeItem(K); old = !!localStorage.getItem(K); } catch (e) {}
+  if (q ? q[1] === "1" : pv && !old) document.write('<link rel="stylesheet" href="css/vi.css"><script src="js/vi-videos.js"><\/script><script src="js/vi.js"><\/script>');
+  else if (pv) { document.getElementById("sub-home").insertAdjacentHTML("afterbegin", '<div class="mtiles"><button type="button" class="mtile" id="viTry"><b>Back to the new look</b><small>Your progress is the same in both</small></button></div>'); document.getElementById("viTry").onclick = () => { localStorage.removeItem(K); location.href = "./#vi/home"; if (!location.search) location.reload(); }; } }</script>
 <script src="js/looks.js"></script>
 <script>bootOk();</script>
 
