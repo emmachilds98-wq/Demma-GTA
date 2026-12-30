@@ -2,13 +2,13 @@
 
 *Made by `node tools/pc_photos.js <pics repo>` on 2026-12-30. Run it again after adding pictures: anything done drops off. Don't edit by hand.*
 
-**294 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
+**315 photos in the named lists below**, then the big map sets at the end. Emma asked for this list on 29 Dec 2026 ("Make a list for all photos needed via pc for when I'm next there"). Emma never takes screenshots: Claude fetches these when the PC is on and the Claude desktop app is open.
 
 | List | Photos |
 |-|-|
 | 1. WAiNK scans | 9 |
 | 2. Secrets | 68 |
-| 3. Encounters | 21 |
+| 3. Encounters | 42 |
 | 4. Finds | 12 |
 | 5. Outfits, worn | 34 |
 | 6. Clothes | 141 |
@@ -116,7 +116,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `e195` | The card in Fleeca's storage room | Fleeca bank, Peacock Bay, southern Vice City | Ch 3 |
 | ☐ | `e138` | Niko Bellic cameo | Two cutscenes near the end of the story, in the Giorgio shipping job | Ch 5 |
 
-## 3. Encounters (21)
+## 3. Encounters (42)
 
 Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6bible.com checks for humans: leave it alone). For video, search YouTube for `GTA 6` plus the name in the list. Two long videos cover many at once: `2xg0XW2vEl0` (every random encounter) and `nry5ziEJA-Y` (Vice City).
 
@@ -126,23 +126,44 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `r59` | Home film studio (one source: may not exist) | A suburban house east of Jason's house, Key Lento | Ch 1 |
 | ☐ | `r60` | Stilt house after a shootout (one source: may not exist) | Stilt houses out at sea, north-east of Corsair Key | Ch 1 |
 | ☐ | `r61` | Dropped brick and an airboat chase | A house on stilts out in the swamp | Ch 1 |
-| ☐ | `r73` | Night drug deal on Abismo Key (one source: may not exist) | West side of Abismo Key, after dark: cars and an airboat round a stash lit by flares | Ch 1 |
+| ☐ | `r73` | Night drug deal on Abismo Key | West side of Abismo Key, after dark: cars and an airboat round a stash lit by flares | Ch 1 |
 | ☐ | `r108` | Naked photoshoot by the pier (one source: may not exist) | By a pier in Key Lento | Ch 1 |
 | ☐ | `r139` | Strange noises (the parrot) | Three Sheets Liquor, Key Lento | Ch 1 |
 | ☐ | `r150` | Your older self | Eager Beaver Express petrol station, Port Gellhorn | Ch 1 |
 | ☐ | `r153` | Man cuffed to the bed | The same six houses as the VR gamer: Gambit Bay, Ambrosia (two), Capri and Tortoise Lake (two) | Ch 1 |
 | ☐ | `r169` | The raccoon lady (one source: may not exist) | About 230 m south of the Intersection, Key Lento | Ch 1 |
+| ☐ | `r171` | Police plant drugs on a man | An alley by Hamlet Thrift and the LTD Gas station, Hamlet. Also Crosstown and by Jackson Firearms in Vice City | Ch 1 |
+| ☐ | `r172` | Thief in your boot | Wherever you park with a stash bag in the boot: by the Cheeky Mutineer in Key Lento, Gellhorn Avenue in Port Gellhorn, and north Hamlet | Ch 1 |
+| ☐ | `r173` | A parcel, then a killing | By the LTD Gas station on Penny Bun Street, Hamlet | Ch 1 |
+| ☐ | `r175` | The van with an alligator in it (one source: may not exist) | Penny Bun Street, Hamlet. Also Buckskin Swamp, Port Gellhorn's outskirts and Balsero (fan map) | Ch 1 |
+| ☐ | `r179` | Odd pets out for a walk (one source: may not exist) | Flamingo: Washington Beach side of Vice City. Crocodile: Vice Beach sand. Rainbow poodle: Ocean Beach. Bobcat: Crosstown, about 2 p.m. Goat: by the… | Ch 1 |
+| ☐ | `r191` | The cigarette trick | Outdoor bars and shorelines around Key Lento and its islands, often after dark. Also Vice Beach and Waning Sands | Ch 1 |
 | ☐ | `r5` | Car stunt bet | Two people outside a store in Port Gellhorn | Ch 2 |
 | ☐ | `r6` | Egg toss | A stranded driver near Port Gellhorn | Ch 2 |
-| ☐ | `r146` | The self-driving Coil Raiden (one source: may not exist) | Belville, Leonard County | Ch 2 |
-| ☐ | `r147` | Python in a car boot (one source: may not exist) | Belville, Leonard County | Ch 2 |
+| ☐ | `r146` | The self-driving Coil Raiden | Belville, Leonard County | Ch 2 |
+| ☐ | `r147` | Python in a car boot | Belville, Leonard County | Ch 2 |
 | ☐ | `r160` | Other surprising shop clerks | Shops anywhere; the sleepy one is on shift about 7 p.m. to 6 a.m. | Ch 2 |
+| ☐ | `r170` | Robbers drop the takings | Cash Flow Loans on Gellhorn Avenue, Port Gellhorn. A fan map also has one in Crosstown, Vice City | Ch 2 |
+| ☐ | `r180` | Beaten for leaving the bikers (one source: may not exist) | West of Grayson near the Hoffman Observatory, about 10 p.m. Also by Grayson railway station and east of Ambrosia | Ch 2 |
+| ☐ | `r183` | Locked out of her car (one source: may not exist) | The Pawn & Gun car park, Port Gellhorn | Ch 2 |
+| ☐ | `r184` | The clerk who wants to be robbed (one source: may not exist) | Uncle Jack's Liquor, Port Gellhorn; also a shop in north Grayson | Ch 2 |
+| ☐ | `r187` | Two bucks with locked antlers (one source: may not exist) | By the Lawton Co. Paper Mill, west Kalaga; also far west of Port Gellhorn | Ch 2 |
 | ☐ | `r48` | Deal under the overpass | A dark lot under an elevated road, a minute from Yasmani's shop, at night | Ch 3 |
 | ☐ | `r52` | Gunman in the passenger seat | Vice City, from Chapter 3: sit alone in a parked car. Most reliable in the car park behind Yasmani's shop, Little Cuba | Ch 3 |
 | ☐ | `r66` | Rival robbers get there first | Convenience, liquor and jewellery stores, banks, and armoured cash trucks in Vice City | Ch 3 |
-| ☐ | `r125` | Car theft lesson (one source: may not exist) | A parking garage in Ocean Beach, Vice Beach | Ch 3 |
+| ☐ | `r125` | Car theft lesson | A parking garage in Ocean Beach, Vice Beach | Ch 3 |
 | ☐ | `r131` | Street ambush | Tequesta, Vice City (one map puts it outside a store in Rockridge) | Ch 3 |
 | ☐ | `r161` | Suspect on the run | Vice Beach | Ch 3 |
+| ☐ | `r176` | Breakout from a police car (one source: may not exist) | Ocean Beach, inland from the One Stop Liquor store | Ch 3 |
+| ☐ | `r177` | Three-car crash and a stolen car (one source: may not exist) | The road by Vargo's Gas and Hugo's Quick-Mart, near the Vice-Dale Police Department. Also further north by the beach road | Ch 3 |
+| ☐ | `r178` | What do you earn? street interview | The beach side of South Beach, Vice City; also Ocean Beach and Downtown (fan map) | Ch 3 |
+| ☐ | `r181` | A tip for a cigarette (one source: may not exist) | Bayside and La Perle streets, Vice City, often outside a shop; also under a bridge near Washington Beach | Ch 3 |
+| ☐ | `r182` | Tied up in his own trailer (one source: may not exist) | A trailer near Evergreen Shopping Mall, Waning Sands, at night | Ch 3 |
+| ☐ | `r185` | Four bikes and a jewellery shop (one source: may not exist) | A jewellery shop near This / That, Ocean Beach | Ch 3 |
+| ☐ | `r186` | Kitty Claps in your car | Vice City car parks: the one by the Shorefront bank in Ocean Beach, Downtown, Bayside and Tequesta | Ch 3 |
+| ☐ | `r188` | The estate agent takes your car (one source: may not exist) | Washington Beach, Vice Beach | Ch 3 |
+| ☐ | `r189` | Show off a gun for clients (one source: may not exist) | Griffin Shooting Range, north-west Vice City | Ch 3 |
+| ☐ | `r190` | Car thief with a tip (one source: may not exist) | Car parks in Downtown and Bayside, Vice City | Ch 3 |
 
 ## 4. Finds (12)
 
@@ -156,7 +177,7 @@ Try in this order: GTA BOOM (search the name), GTABase, then a video frame (gta6
 | ☐ | `c24` | Tomás' photo | Home Sweet Home: after the fight in Jason's burning house, take the framed photo of Lucia's son from the small shelf just left of the front door… | Ch 1 |
 | ☐ | `v33` | Dom's Vamos (Fast & Furious) | Red '74 Declasse Vamos with two black stripes and a blower through the bonnet, in the garage of a cream two-storey waterfront villa in west Capri,… | Ch 1 |
 | ☐ | `c36` | Ahol street art (112) | Ahol's Geographies of Trash: 112 pieces of junk with painted eyes, in 11 sets: containers 15, cones 13, pallets 13, buckets 11, mattresses 10,… | Ch 1 |
-| ☐ | `g6` | Shotgun on the motel bed | In your room during Checking Out. Take it before leaving the room. | Ch 2 |
+| ☐ | `g6` | Shotgun on the motel bed | Your room at the Starlet Motel, on the bed, as Checking Out begins. Pick it up as Jason before you leave the room: you can't go back for it. | Ch 2 |
 | ☐ | `g42` | Ambrosia motel pistol and safe 4242 | An open motel room by the car park at the top of Ambrosia: a pistol on the side, weed and cash. The man in the bathroom keeps repeating the safe… | Ch 2 |
 | ☐ | `v36` | Emerus on a car transporter | On the bend by the Gellhorn sign near Gellhorn Raceway, on the back of a parked truck. Unhook it and drive off. It has a tracker, so keep moving if… | Ch 2 |
 | ☐ | `s19` | Extra Sara's Salon styles (Ultimate) | A second set of hair and beard styles for both Jason and Lucia joins Sara's Unisex Salon in Hamlet from Chapter 2. The salon itself shows on the map… | Ch 2 |
