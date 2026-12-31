@@ -268,11 +268,15 @@ The hook is live on `main` in `js/vi.js` (search `VI3D`). A script sets:
 The MetaHuman steps come from Epic's documentation and were not tried. Not known: how close MetaHuman's presets and tools can get to these two faces, how scriptable MetaHuman Creator is on this PC, its exact slider names, and speed on Emma's iPhone. Stage 1 and 2 answer all four.
 
 ## 14. Status and customisation (added 30 Dec 2026, evening)
-**Status**: tasks 2 to 6 are done and task 7 runs locally. Lucia's head (v1 to v8, v9 in progress), pictures, scripts and the phone-size test page are in the **private** pictures repo, branch `claude/project-thread-nslctd`, `figure3d/lucia/` and `figure3d/webtest/`. The page is not on any site and has not been tried on a real phone. Finish checking the MetaHuman licence for web use before putting it on one.
+**Status (31 Dec 2026, 10:30)**: Lucia's face (v13b), body with nine sliders, and her default look are built and work in a phone-size test page on Emma's PC. Files are in the **private** pictures repo, branch `claude/project-thread-nslctd`: `figure3d/lucia/` (notes, sheets, scripts) and the newest `figure3d/webtest-v*/` (slot list from v16 on: `data/slots.json`). Large files are only on the PC, in `D:\DemmaFigures` and its dated backups. The page is not on any site and has not been tried on a real phone. Finish checking the MetaHuman licence for web use before putting it on one.
 
-**Emma's answers so far** (30 Dec): "do improvements on all"; "Close keep going"; "We're getting better over time. Keep working on her"; "just get the face right mainly". None of these is a yes to the body, clothes, Jason or going online.
+- **Default look**: what she wears when first played freely, at the start of Chapter 2: long loose waves, no make-up, black biker jacket (our own back design), pale cami, black cargo trousers, dark belt, charcoal high-tops, thin gold hoops and bracelet, short bare nails.
+- **Swappable now**: hair, make-up, top, bottoms, belt, jacket, shoes, earrings, bracelet, nails. **Empty slots**: lipstick, necklace, left wrist, rings, glasses, hat, piercings, grills, tattoos.
+- **Weakest parts**: the long waves up close, and the triangle count when dressed (about 189,000 drawn; target 150,000).
 
-**What she wants to customise**: "We will want to custom the hair, makeup and clothes and jewellery as well as the grills and nails as well as any other in game customisation there is for her so we should have that in mind". Face first; none of this is started. Build every part so it can be swapped:
+**Emma's answers** (31 Dec): yes to starting the body; body "looks good so far"; asked for the strongest version to be rebalanced (done, waiting for her view); asked for the default look with swappable parts. Not approved: a wider clothes range, Jason, going online. Choices made while she slept are listed in `LUCIA-NOTES.md`.
+
+**What she wants to customise**: "We will want to custom the hair, makeup and clothes and jewellery as well as the grills and nails as well as any other in game customisation there is for her so we should have that in mind". Build every part so it can be swapped:
 
 | Part | How it should be built |
 |---|---|
