@@ -859,7 +859,7 @@ const placeOf0 = i => { if (gPlace.has(i.id)) return gPlace.get(i.id);
   for (let k = 0; k < 80; k++) { const a = (h % 6283) / 1000, d = Math.sqrt(((h >>> 13) % 1000) / 1000) * rad * (1 + k / 8); h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const x = at[0] + Math.cos(a) * d, y = at[1] + Math.sin(a) * d; if (onLand(x, y)) { out = [x, y]; break; } }
   const r = {g:out, how, near, pk}; gPlace.set(i.id, r); return r; };
 /* moved to data/map.js: TOWNS, JUMPS */
-let LZ7 = null, LM = null, LPins = null, LPlaces = null, LTowns = null, mapPlaces = 0, mapLabels = st.mapLab === 1 ? 1 : 0, mapSel = null, LBase = {};
+let LZ7 = null, LZ8 = null, LM = null, LPins = null, LPlaces = null, LTowns = null, mapPlaces = 0, mapLabels = st.mapLab === 1 ? 1 : 0, mapSel = null, LBase = {};
 /* moved to data/map.js: PPI */
 const PPC = {}, PPL = {};
 const plPic = k => GPL[k] && GPL[k][7] && PPI[GPL[k][7]] !== undefined ? GPL[k][7] : "";
@@ -870,7 +870,7 @@ const PIC = {gar:'<path d="M12 3 2 9v12h3V11h14v10h3V9zM7 13h10v2H7zm0 3.5h10v2H
 /* 12 Dec 2026 map upgrade (Emma: "focus down to one map ... best scalability, definition ... removing the city names"): one base map, gtadb's label-free "day" set (tools/day_tiles.py, real detail to zoom 6, AI zoom 7 on the private site). The official poster style is gone; an old saved style is ignored. */
 const mapStyle = () => st.mapSat && LBase.sat ? "sat" : "det";
 /* 30 Dec 2026 (Emma: "a optional change to realistic satellite type view ... default should be as is like the game"): our own painted satellite look (ms/, tools/sat_tiles.py), same grid, so pins stay put. st.mapSat is kept on this device only. */
-const satApply = () => { if (!LM) return; const k = mapStyle(), o = k === "sat" ? "det" : "sat"; LBase[o].remove(); if (LZ7 && k === "sat") LZ7.det.remove(); LBase[k].addTo(LM).bringToBack(); if (LZ7 && k === "det") LZ7.det.addTo(LM); $("#lmap").classList.toggle("sat", k === "sat"); const b = $("#satB"); if (b) { b.textContent = k === "sat" ? "Game map" : "Satellite"; b.setAttribute("aria-label", k === "sat" ? "Switch to the game-style map" : "Switch to the satellite-style map"); } };
+const satApply = () => { if (!LM) return; const k = mapStyle(), o = k === "sat" ? "det" : "sat"; LBase[o].remove(); [LZ7 && LZ7[o], LZ8].forEach(l => l && l.remove()); LBase[k].addTo(LM).bringToBack(); if (LZ7 && LZ7[k]) LZ7[k].addTo(LM); if (LZ8 && k === "sat") LZ8.addTo(LM); LM.setMaxZoom(LZ8 && k === "sat" ? 7.6 : LZ7 && LZ7.det ? 7 : MAXZ); $("#lmap").classList.toggle("sat", k === "sat"); const b = $("#satB"); if (b) { b.textContent = k === "sat" ? "Game map" : "Satellite"; b.setAttribute("aria-label", k === "sat" ? "Switch to the game-style map" : "Switch to the satellite-style map"); } };
 const SatBtn = () => { const C = L.control({position:"topright"}); C.onAdd = () => { const b = L.DomUtil.create("button", "satb"); b.type = "button"; b.id = "satB"; L.DomEvent.disableClickPropagation(b); b.onclick = () => { st.mapSat = st.mapSat ? 0 : 1; save(); satApply(); }; return b; }; return C; };
 /* item pins take their Index tab's shape too (11 Dec 2026), drawn with CSS corners so the deadline, star and Ch badges still sit right */
 const itShp = i => i.t === "act" ? "hex" : i.t === "gop" || i.kind === "Fence" ? "diamond" : i.kind === "Ammu-Nation" || (i.t === "col" && i.ck === "g") ? "shield" : ["car", "style", "shop"].includes(i.t) || (i.t === "col" && "vms".includes(i.ck)) ? "square" : "circle";
@@ -887,11 +887,15 @@ const initLeaflet = () => {
   /* 14 Dec 2026 (Emma: full-screen or zoomed-out map sat in a blue square off to one side, ringed in near-black): the furthest you can zoom out is the whole of Leonida filling the screen, so it stays centred in one sea colour */
   { const fitMin = () => { const z = LM.getBoundsZoom([[-9180 / 16, 0], [0, 6600 / 16]], false); if (isFinite(z)) LM.setMinZoom(Math.max(-1, Math.min(z, 2) - 0.1)); }; LM.on("resize", fitMin); setTimeout(fitMin, 0); }
   const tlo = {updateWhenZooming:false, tileSize:1024, minZoom:-2, maxZoom:7, minNativeZoom:0, maxNativeZoom:4, bounds:tb, noWrap:true, errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", attribution:""};
-  LBase.det = L.tileLayer("mt/{z}/{x}_{y}." + TEXT + "?v=9", {...tlo, maxNativeZoom:6}); LBase.sat = L.tileLayer("ms/{z}/{x}_{y}.webp?v=1", {...tlo, maxNativeZoom:6}); SatBtn().addTo(LM); satApply(); /* town names are an optional overlay (Map tools → Town names), off unless she switched them on */
+  LBase.det = L.tileLayer("mt/{z}/{x}_{y}." + TEXT + "?v=9", {...tlo, maxNativeZoom:6}); LBase.sat = L.tileLayer("ms/{z}/{x}_{y}.webp?v=2", {...tlo, maxZoom:8, maxNativeZoom:6}); SatBtn().addTo(LM); satApply(); /* town names are an optional overlay (Map tools → Town names), off unless she switched them on */
   /* 11 Dec 2026 (Emma: "increase zoom definition now in cloudflare"): the private site also has zoom-7 tiles (tools/tiles_z7.py: one 2048 px AI-sharpened tile per zoom-6 tile, release map-z7, unpacked by pages.yml).
      They sit over the base layer from zoom 5.5 on sharp (retina) screens, 6.3 otherwise, and the map zooms one level deeper. Only once a HEAD check finds them; the public site never has them. LZ7 holds the two layers. */
   const hiLay = p => L.tileLayer(p + "/7/{x}_{y}.webp?v=2", {tileSize:2048, minZoom:devicePixelRatio > 1.4 ? 5.5 : 6.3, maxZoom:7, minNativeZoom:7, maxNativeZoom:7, bounds:tb, noWrap:true, keepBuffer:1, errorTileUrl:tlo.errorTileUrl, attribution:""});
-  if (PRIV) fetch("mt/7/day.txt", {method:"HEAD"}).then(r => { if (!r.ok) return; LZ7 = {det:hiLay("mt")}; /* day.txt marks zoom-7 tiles made from the day map, so old Yanis-style tiles are never mixed in */ LM.setMaxZoom(7); satApply(); }).catch(() => {});
+  if (PRIV) fetch("mt/7/day.txt", {method:"HEAD"}).then(r => { if (!r.ok) return; LZ7 = {...LZ7, det:hiLay("mt")}; /* day.txt marks zoom-7 tiles made from the day map, so old Yanis-style tiles are never mixed in */ satApply(); }).catch(() => {});
+  /* 1 Jan 2027 (Emma: "improve the detail of the satellite map as you zoom"): the satellite-style map was repainted at 12.5 cm a pixel (tools/sat_tiles.py). The private site has its zoom 7 and, from zoom 6.5, zoom 8
+     (release ms-z8, packed by tools/bundle_thumbs.py), and zooms a little deeper than the game map. Nothing kept outside the view: each tile is 16 MB once opened, and iPhones run out of memory. */
+  if (PRIV) fetch("ms/7/day.txt", {method:"HEAD"}).then(r => { if (!r.ok) return; const lay = (z, min) => L.tileLayer("ms/" + z + "/{x}_{y}.webp?v=2", {tileSize:2048, minZoom:min, maxZoom:8, minNativeZoom:z, maxNativeZoom:z, bounds:tb, noWrap:true, keepBuffer:0, updateWhenZooming:false, errorTileUrl:tlo.errorTileUrl, attribution:""}), hd = devicePixelRatio > 1.4;
+    LZ7 = {...LZ7, sat:lay(7, hd ? 5.5 : 6.5)}; LZ8 = lay(8, hd ? 6.5 : 7.5); satApply(); }).catch(() => {});
     LM.zoomControl.setPosition("bottomright"); if (window.__noBrief) window.__lm = LM; /* tests only */
   LPlaces = L.layerGroup(); LTowns = L.layerGroup().addTo(LM); LPins = L.layerGroup().addTo(LM);
   LPlaces.addTo(LM);

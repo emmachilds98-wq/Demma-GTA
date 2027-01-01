@@ -64,7 +64,7 @@ Emma: "We need to make sure all old pages fit in our new design structure and wh
 
 **How the old pages are framed** (30 Dec): `js/vi-pages.js` (`VP`). `P` is the one list of older pages (icon, title, line, group, tab name); a new old-style page needs a row there. The pages keep their code, ids and ticks; the look is `body.vf` in `css/vi.css`. Plain links to a page with a new version open the new one (`NEW`). The old look loads none of this.
 
-**Satellite map** (30 Dec, Emma: optional, "default should be as is like the game"): a Satellite button on the map, off by default and kept per device. Our own drawing made from the CC BY gtadb map tiles by `tools/sat_tiles.py` (`ms/`), not a photo and not game files. Re-run it if `mt/` changes.
+**Satellite map** (30 Dec, Emma: optional, "default should be as is like the game"; repainted 1 Jan 2027, "improve the detail of the satellite map as you zoom"): a Satellite button on the map, off by default and kept per device. Our own drawing made from the CC BY gtadb map tiles by `tools/sat_tiles.py`, not a photo and not game files. Painted at 12.5 cm a pixel (zoom 8) by the workflow **Satellite map tiles** and halved down: zoom 0 to 6 in `ms/` (both sites), zoom 7 and 8 on the private site only (`docs/CLOUDFLARE.md`). Shapes (coast, roads, buildings, roof lines, pools) are the map's; trees, roof colours, roof units and road markings are decoration. Re-run it if `mt/` or `map-z7` changes.
 
 **Merged compendium** (30 Dec, Emma: "merge the compendium of hairs, tattoos and clothes to our dress up page and make sure we can still mark stuff we want and have"): picks are ids in `st.dress[who].x`; marks are still `st.lk` (1 Want, 2 Got), shared with the old page.
 

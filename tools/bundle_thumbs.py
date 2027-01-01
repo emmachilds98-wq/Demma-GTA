@@ -10,6 +10,7 @@ the index), the index as JSON {"<name>": [offset, length]}, then the pictures' b
 functions/_middleware.js answers /op/t/<name> from the bundle, so the app and its URLs are unchanged.
 30 Dec 2026: full-size private pictures at most 600 px wide (op/f/px-*.webp: clothes, jewellery) go the same way into op/fb/<n>.bin,
 which made room for the pin photos. Bigger pictures stay plain files; the function falls back to them.
+1 Jan 2027: the satellite-style map's zoom 7 and 8 tiles (ms/7, ms/8) go into ms/b/<x>_<y>.bin, one per zoom-6 tile, named "<zoom>-<x>_<y>.webp" inside.
 Only the private copy is bundled: GitHub Pages has no functions and keeps the plain files.
 """
 import json, os, re, struct, sys
@@ -27,10 +28,10 @@ def fnv(s):
     return h
 
 
-def bundle(kind, src, dst, names):
+def bundle(kind, src, dst, names, key=lambda f: fnv(f) % N):
     groups = {}
     for f in names:
-        groups.setdefault(fnv(f) % N, []).append(f)
+        groups.setdefault(key(f), []).append(f)
     os.makedirs(dst, exist_ok=True)
     for b, fs in groups.items():
         idx, data, off = {}, [], 0
@@ -40,11 +41,11 @@ def bundle(kind, src, dst, names):
             data.append(raw)
             off += len(raw)
         head = json.dumps(idx, separators=(",", ":")).encode("utf-8")
-        with open(os.path.join(dst, "%d.bin" % b), "wb") as o:
+        with open(os.path.join(dst, "%s.bin" % b), "wb") as o:
             o.write(struct.pack("<I", len(head)) + head + b"".join(data))
     # check every picture can be read back from its bundle before removing the plain files
     for b, fs in groups.items():
-        buf = open(os.path.join(dst, "%d.bin" % b), "rb").read()
+        buf = open(os.path.join(dst, "%s.bin" % b), "rb").read()
         n = struct.unpack("<I", buf[:4])[0]
         idx = json.loads(buf[4:4 + n])
         for f in fs:
@@ -69,3 +70,16 @@ t, f = os.path.join(op, "t"), os.path.join(op, "f")
 bundle("thumbnails", t, os.path.join(op, "tb"), sorted(x for x in os.listdir(t) if re.fullmatch(r"[\w-]+\.(jpg|webp)", x)))
 if os.path.isdir(f):
     bundle("small full pictures", f, os.path.join(op, "fb"), sorted(x for x in os.listdir(f) if re.fullmatch(r"px-[\w-]+\.webp", x) and narrow(os.path.join(f, x))))
+ms = os.path.join(site, "ms")
+if os.path.isdir(os.path.join(ms, "8")):
+    def parent(f):
+        z, x, y = map(int, re.match(r"(\d)-(\d+)_(\d+)", f).groups())
+        return "%d_%d" % (x >> (z - 7), y >> (z - 7))
+    flat = os.path.join(ms, "flat")
+    os.makedirs(flat)
+    for z in ("7", "8"):
+        for x in os.listdir(os.path.join(ms, z)):
+            if x.endswith(".webp"):
+                os.rename(os.path.join(ms, z, x), os.path.join(flat, z + "-" + x))
+    bundle("satellite tiles", flat, os.path.join(ms, "b"), sorted(os.listdir(flat)), parent)
+    os.rmdir(flat)

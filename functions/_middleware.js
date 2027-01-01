@@ -34,6 +34,23 @@ const thumb = async (ctx, url, dir, name) => {
     "cache-control": "public, max-age=86400", "x-robots-tag": "noindex, nofollow"}});
 };
 
+/* 1 Jan 2027: the satellite-style map's zoom 7 and 8 tiles, one bundle per zoom-6 tile (ms/b/<x>_<y>.bin, same layout). About 1.5 MB each, so only a few are kept. */
+const SB = new Map();
+const satTile = async (ctx, url, z, x, y) => {
+  const b = z === 7 ? x + "_" + y : (x >> 1) + "_" + (y >> 1), none = () => new Response("Not found", {status: 404, headers: {"cache-control": "public, max-age=3600"}});
+  let e = SB.get(b);
+  if (!e) {
+    const r = await ctx.env.ASSETS.fetch(new URL("/ms/b/" + b + ".bin", url));
+    if (!r.ok) return none(); /* open sea: zoom 6 stays in view */
+    const buf = await r.arrayBuffer(), n = new DataView(buf).getUint32(0, true);
+    e = {idx: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n};
+    if (SB.size > 7) SB.delete(SB.keys().next().value);
+    SB.set(b, e);
+  }
+  const t = e.idx[z + "-" + x + "_" + y + ".webp"];
+  return t ? new Response(e.buf.slice(e.at + t[0], e.at + t[0] + t[1]), {headers: {"content-type": "image/webp", "cache-control": "public, max-age=604800", "x-robots-tag": "noindex, nofollow"}}) : none();
+};
+
 export async function onRequest(ctx) {
   const key = ctx.env.SITE_KEY;
   if (!key) return locked(); /* never open by accident */
@@ -49,6 +66,8 @@ export async function onRequest(ctx) {
   if (!ck || ck.slice(COOKIE.length + 1) !== want) return locked();
   const tm = /^\/op\/(?:t\/([\w-]+\.(?:jpg|webp))|f\/(px-[\w-]+\.webp))$/.exec(url.pathname);
   if (tm) { const r = await thumb(ctx, url, tm[1] ? "tb" : "fb", tm[1] || tm[2]); if (r) return r; }
+  const sm = /^\/ms\/([78])\/(\d+)_(\d+)\.webp$/.exec(url.pathname);
+  if (sm) return satTile(ctx, url, +sm[1], +sm[2], +sm[3]);
   const res = await ctx.next();
   const out = new Response(res.body, res);
   out.headers.set("x-robots-tag", "noindex, nofollow");

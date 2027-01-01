@@ -1,7 +1,7 @@
 /* Offline cache for the guide (docs/archive/REVIEW.md item 2).
    The page, its script and its data files: the saved copy at once, whole versions only (see APPK below).
    Everything else (map, fonts, pictures, tiles): the saved copy at once, refreshed in the background.
-   Map tiles (mt/, pt/) match their ?v= too, so bumping the tile version in index.html really fetches new tiles.
+   Map tiles (mt/, ms/) match their ?v= too, so bumping the tile version in index.html really fetches new tiles.
    More > "Check for update" still clears all of this and reloads (except the offline copy).
    6 Dec 2026 (REVIEW-2 #8): "Save for offline" (More > Backup) puts pictures and map tiles in a second cache, KEEP, which is never trimmed;
    everything else that gets cached as you browse is capped at about 300 MB (oldest dropped first). */
@@ -59,7 +59,7 @@ self.addEventListener("fetch", e => {
       const hit = k && await caches.open(k).then(c => c.match(key)); return hit ? clean(hit) : fetch(r).catch(async () => (await clean(await caches.match(key))) || Response.error()); })());
     return;
   }
-  const opt = {ignoreSearch: !/\/(mt|pt)\//.test(u.pathname)};
+  const opt = {ignoreSearch: !/\/(mt|pt|ms)\//.test(u.pathname)};
   e.respondWith(caches.open(KEEP).then(kc => kc.match(r, opt)).then(kept => kept || caches.open(CACHE).then(ca => ca.match(r, opt).then(hit => {
     /* a saved picture or tile is used as it is for a week; it used to be downloaded again every time it was shown */
     if (hit && Date.now() - (Date.parse(hit.headers.get("date")) || 0) < 6048e5) return hit;

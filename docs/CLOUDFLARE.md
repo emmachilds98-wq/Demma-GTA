@@ -103,6 +103,12 @@ hand, 20 shards, ~30 min) and publishes release `map-z7` (`mt7.tar`, `pt7.tar`).
 1,800 files; mind the 19,500 guard). The app adds the layers only when `PRIV` and a HEAD check finds `mt/7/18_17.webp`, then allows zoom 7.
 Re-run the workflow whenever `mt/6` or `pt/6` change. GitHub Pages never gets these files.
 
+## Satellite map zoom 7 and 8 (private only, 1 Jan 2027)
+Run **Satellite map tiles** (`sat-tiles.yml`, by hand, 20 shards) after `tools/sat_tiles.py`, `mt/` or `map-z7` changes. It fills release `ms-z8`: `ms78.tar` (zoom 7 and 8, 2048 px tiles) is unpacked by the
+Cloudflare step and packed by `tools/bundle_thumbs.py` into `ms/b/<x>_<y>.bin`, one file per zoom-6 tile, so it costs about 750 files, not 3,500; `functions/_middleware.js` answers `/ms/7/…` and `/ms/8/…` from them
+(a missing one is open sea). `ms06.tar` (zoom 0 to 6) must be unpacked over `ms/` and committed by hand, then bump `ms/…?v=` in `js/map.js` and `js/cards.js`. The app looks for `ms/7/day.txt`; without it, satellite stops at zoom 6.
+To test a few tiles: `python3 tools/sat_tiles.py paint <dir with mt/7> <out> box x0 y0 x1 y1`.
+
 ## Cross-device sync (private only, 11 Dec 2026)
 Emma: "how can we make keeping between devices easier". More → Backup → "Keep your devices in step": each person makes a 16-character
 sync code (or opens `#sync=<code>` from their other device and taps Join). `functions/api/sync.js` stores one copy per hashed code in Workers
