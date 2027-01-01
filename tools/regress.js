@@ -486,8 +486,11 @@ const srv = http.createServer((q, r) => {
     t(!!wm, "walkthrough: at least one step carries a map spot");
     if (wm) { const before = JSON.stringify((await state()).done); await p.evaluate(() => { location.hash = "missions"; }); await wait(900);
       const ok = await p.evaluate(() => { const b = document.querySelector(".view.on .wmap[data-wpt]"); if (!b) return false; b.click(); return true; }); await wait(1300);
-      const r = await p.evaluate(() => ({ h: location.hash, hi: document.querySelectorAll("#lmap .mhi").length }));
+      const r = await p.evaluate(() => ({ h: location.hash, hi: document.querySelectorAll("#lmap .mhi,#lmap .qn.on").length }));
       t(ok && r.h === "#map" && r.hi === 1, "walkthrough: a step's Map button opens the map with that spot highlighted", JSON.stringify(r));
+      /* js/quest.js, 1 Jan 2027: stop by stop on the map, and back to the same step in the guide */
+      const q1 = await p.evaluate(async () => { const S = qmStops("sq2-3"), z = ms => new Promise(f => setTimeout(f, ms)); qmOpen("sq2-3", 0); await z(700); document.querySelector("#pinSheet .qmnv .pri").click(); await z(500); const n = document.querySelector("#lmap .qn.on").textContent; document.querySelector("#pinSheet [data-qmback]").click(); await z(300); const o = !document.querySelector("#itemPg").hidden && !!document.querySelector("#itemPg .qmf") && document.querySelector("#pinSheet").hidden; ipClose(); return [S.length > 5, n, o]; });
+      t(q1[0] && q1[1] === "2" && q1[2], "quest on the map: Next stop moves on and Back to the guide opens the same step", JSON.stringify(q1));
       t(JSON.stringify((await state()).done) === before, "walkthrough Map button: ticks untouched"); } }
   // Emma 8 Dec 2026 picks (ideas 2-5) and the refresh button: night map, #p= share links, one progress page for every set, ranked tables; all display only
   { const st0 = JSON.stringify((await state()).done);
