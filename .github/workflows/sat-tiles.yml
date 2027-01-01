@@ -1,0 +1,63 @@
+# The satellite-style map (Emma, 1 Jan 2027: "improve the detail of the satellite map as you zoom").
+# Run by hand (Actions -> "Satellite map tiles" -> Run workflow) after the map tiles (mt/, release map-z7) or tools/sat_tiles.py change.
+# Zoom 7 and 8 go to the release "ms-z8" (ms78.tar), which the Cloudflare step in pages.yml unpacks for the private site; zoom 0 to 6 go
+# there as ms06.tar, to be unpacked over ms/ and committed (both sites use those). Bump the ms/ ?v= in js/map.js and js/cards.js afterwards.
+name: Satellite map tiles
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sat-tiles
+  cancel-in-progress: false
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            mt/5
+            tools/sat_tiles.py
+          sparse-checkout-cone-mode: false
+      - name: Paint this shard
+        run: |
+          pip install -q numpy scipy pillow opencv-python-headless
+          mkdir z7 && curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/releases/download/map-z7/mt7.tar" | tar -xf - -C z7
+          python3 tools/sat_tiles.py paint z7 out ${{ matrix.shard }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ms-${{ matrix.shard }}
+          path: out/ms
+          retention-days: 3
+  publish:
+    needs: paint
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/sat_tiles.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ms-*
+          path: out/ms
+          merge-multiple: true
+      - name: Publish release ms-z8
+        run: |
+          pip install -q numpy scipy pillow opencv-python-headless
+          test "$(ls out/ms/6 | wc -l)" -gt 900; test "$(ls out/ms/8 | wc -l)" -gt 1000
+          python3 tools/sat_tiles.py down out
+          du -sh out/ms/*; for z in 6 7 8; do ls out/ms/$z | wc -l; done
+          cd out; date -u +%F > ms/7/day.txt  # the app only looks for zoom 7 and 8 when this marker is there
+          tar -cf ms06.tar ms/0 ms/1 ms/2 ms/3 ms/4 ms/5 ms/6; tar -cf ms78.tar ms/7 ms/8
+          gh release view ms-z8 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ms-z8 -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Satellite-style map tiles" \
+            --notes "Made by tools/sat_tiles.py from the gtadb.org map tiles (CC BY 4.0, changed). Not app code; ms78.tar is unpacked by pages.yml, ms06.tar is committed as ms/."
+          gh release upload ms-z8 ms06.tar ms78.tar --clobber -R "$GITHUB_REPOSITORY"

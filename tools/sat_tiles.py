@@ -1,110 +1,288 @@
 #!/usr/bin/env python3
-"""The optional satellite-style map (30 Dec 2026, Emma: "a optional change to realistic satellite type view ... default should be as is").
+"""The optional satellite-style map (30 Dec 2026, Emma: "a optional change to realistic satellite type view ... default should be as is";
+redrawn 1 Jan 2027, Emma: "improve the detail of the satellite map as you zoom").
 
-Paints `ms/<z>/<x>_<y>.webp` (zoom 0-6) from our own game-style tiles in `mt/` (gtadb.org day set, CC BY 4.0): every pixel is sorted
-by colour into water, green land, sand, road, roof or town ground, then painted with textures made here (trees, grass, ripples, roof
-shadows). It is a drawing in a satellite style, not a photograph and not game imagery: the satellite maps other sites use are rendered
-from extracted game files, which this project never uses. Same grid as mt/, so pins don't move.
-Run after any change to mt/:  python3 tools/sat_tiles.py [x0 y0 x1 y1  (zoom-6 tiles, for a test into /tmp/ms)]
-Needs numpy, scipy, Pillow. About 5 minutes on 4 cores."""
-import os, sys, numpy as np
-from multiprocessing import Pool
+Paints satellite-style tiles from our own game-style map (gtadb.org day set, CC BY 4.0), so pins never move. Shapes are real: coast, roads,
+car parks, buildings, roof lines, pools, hills. Surfaces are our own painting: roof colours, roof units, trees, lawns, road markings, waves.
+It is a drawing, not a photograph and not game imagery: the satellite maps other sites use are rendered from extracted game files, which
+this project never uses.
+
+Zoom 8 (12.5 cm a pixel) is painted from the zoom-7 tiles (release map-z7), then halved down to zoom 0, so every zoom shows the same place.
+  <out>/ms/0..6  1024 px tiles, committed to this repo as ms/ (both sites)
+  <out>/ms/7, 8  2048 px tiles (zoom 7: one per zoom-6 tile, same name; zoom 8: four per zoom-6 tile), private site only, release ms-z8.
+                 Open-sea tiles are left out: zoom 6 already says all there is.
+Runs in Actions (.github/workflows/sat-tiles.yml):
+  python3 tools/sat_tiles.py paint <dir with mt/7> <out> <shard> <shards>     zoom 8, 7 and 6
+  python3 tools/sat_tiles.py paint <dir with mt/7> <out> box x0 y0 x1 y1      a test, in zoom-6 tile numbers
+  python3 tools/sat_tiles.py down <out>                                       zoom 5 to 0, once every shard is in one folder
+Needs numpy, scipy, Pillow, opencv-python-headless."""
+import os, sys, time, numpy as np, cv2
+import multiprocessing as mp
+from concurrent.futures import ProcessPoolExecutor  # says so when a worker dies, where Pool would wait for ever
 from PIL import Image
 from scipy import ndimage as nd
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-T, PAD, N = 1024, 40, 4096
-OUT = os.path.join(R, "ms")
-SEA = (47, 144, 176)
+SEA = (47, 144, 176); PM = 8           # pixels per metre at zoom 8
+S, PAD = 2048, 192; F = S + 2 * PAD    # painted tile, its margin (24 m), and both together
+W5, H5 = 13 * 1024, 18 * 1024          # the whole map at zoom 5 (1 m a pixel)
+cv2.setNumThreads(1)
+s = lambda v, lo, hi: np.clip((v - lo) / (hi - lo), 0, 1)
+lumof = lambda A: A[..., 0] * .3 + A[..., 1] * .59 + A[..., 2] * .11
+blur = lambda a, sg: cv2.GaussianBlur(a, (0, 0), sg, borderType=cv2.BORDER_REPLICATE)
 
-def periodic(seed, sig):
-    a = np.random.default_rng(seed).standard_normal((N // 4, N // 4)).astype("f4")
-    a = nd.gaussian_filter(a, sig / 4, mode="wrap"); a = (a - a.mean()) / a.std()
-    return nd.zoom(np.pad(a, 1, mode="wrap"), 4, order=1)[2:2 + N, 2:2 + N] if sig > 6 else a
+# ---- what each pixel is: the nearest of these map colours ----
+WATER, SAND, GREEN, GROUND, MAIN, SIDE, DIRT, HWY, ROOF = range(9)
+PROTO = [(WATER, 47, 144, 176), (WATER, 90, 175, 200), (WATER, 70, 160, 190), (WATER, 118, 180, 198), (SAND, 196, 185, 150), (SAND, 212, 192, 140), (GREEN, 108, 155, 135), (GREEN, 75, 125, 98),
+         (GREEN, 55, 100, 72), (GREEN, 130, 170, 140), (GROUND, 155, 163, 168), (GROUND, 138, 146, 152), (MAIN, 211, 211, 222), (MAIN, 224, 224, 234), (MAIN, 202, 207, 214), (SIDE, 192, 192, 202),
+         (DIRT, 184, 195, 190), (DIRT, 172, 185, 178), (HWY, 212, 208, 190), (HWY, 224, 216, 180), (HWY, 236, 236, 214), (ROOF, 176, 190, 209), (ROOF, 150, 166, 194), (ROOF, 134, 150, 182), (ROOF, 184, 197, 216)]
+def classes(A):
+    best = np.full(A.shape[:2], 1e9, "f4"); k = np.zeros(A.shape[:2], "u1")
+    for c, *p in PROTO:
+        d = ((A - np.array(p, "f4")) ** 2).sum(-1); m = d < best; best[m] = d[m]; k[m] = c
+    return k
 
-def fine(seed, sig):
-    a = nd.gaussian_filter(np.random.default_rng(seed).standard_normal((N, N)).astype("f4"), sig, mode="wrap"); return a / a.std()
+# ---- once per run: the whole map at 1 m a pixel, so a building has one colour and a pool is a pool whichever tile it is in ----
+# roof colours: 0 none, then these; small houses get tiles and shingles, big roofs white, grey and gravel
+ROOFS = np.array([(0, 0, 0), (194, 192, 186), (178, 177, 173), (162, 161, 158), (144, 143, 141), (196, 186, 168), (178, 166, 146), (128, 127, 127),
+                  (166, 104, 76), (150, 90, 66), (178, 124, 94), (122, 112, 104), (104, 98, 94), (140, 128, 116), (214, 210, 200)], "f4")
+POOL, ONROOF, LANE = 255, 254, 253
+def prep(tmp):
+    M = np.empty((H5, W5, 3), "u1"); M[:] = SEA
+    d = os.path.join(R, "mt", "5")
+    for f in os.listdir(d):
+        x, y = map(int, f.split(".")[0].split("_")); im = np.asarray(Image.open(os.path.join(d, f)).convert("RGB")); M[y * 1024:y * 1024 + 1024, x * 1024:x * 1024 + 1024] = im[:H5 - y * 1024, :W5 - x * 1024]
+    K = np.zeros((H5, W5), "u1")
+    for y in range(0, H5, 1024):
+        A = M[y:y + 1024].astype("f4"); K[y:y + 1024] = classes(A)
+    rng = np.random.default_rng(11); T = np.zeros((H5, W5), "u1")
+    # helipads and white signs drawn on a roof are part of the roof
+    L, n = nd.label((K == MAIN) | (K == SIDE) | (K == HWY)); area = np.bincount(L.ravel()); ring = cv2.dilate((K == ROOF).astype("u1"), np.ones((5, 5), "u1")); on = np.bincount(L.ravel(), ring.ravel()); sl = nd.find_objects(L)
+    for i in np.flatnonzero((area < 900) & (on > 0)):
+        if i == 0: continue
+        a, b = sl[i - 1]; a, b = slice(max(a.start - 3, 0), a.stop + 3), slice(max(b.start - 3, 0), b.stop + 3); m = L[a, b] == i; e = cv2.dilate(m.astype("u1"), np.ones((5, 5), "u1")).astype(bool) & ~m
+        if (K[a, b][e] == ROOF).mean() > .8: K[a, b][m] = ROOF; T[a, b][m] = ONROOF
+    onroof = T == ONROOF
+    # thin yellow strips are motorway lanes, not beach
+    L, n = nd.label(K == SAND); core = np.bincount(L.ravel(), cv2.erode((K == SAND).astype("u1"), np.ones((13, 13), "u1")).ravel(), n + 1); lane = (core == 0); lane[0] = False; lane = lane[L] & (cv2.blur(((K == MAIN) | (K == HWY)).astype("f4"), (41, 41)) > .25); del L
+    L, n = nd.label(K == ROOF); area = np.bincount(L.ravel()); thick = np.zeros(n + 1, 'f4'); np.maximum.at(thick, L[K == ROOF], cv2.distanceTransform((K == ROOF).astype('u1'), cv2.DIST_L2, 5)[K == ROOF]); r = rng.random(n + 1); pick = np.zeros(n + 1, "u1")
+    box = np.array([0] + [max(a.stop - a.start, b.stop - b.start) for a, b in nd.find_objects(L)]); tank = (abs(thick * 2 - box) < 4) & (abs(area / np.maximum(box, 1) ** 2 - .785) < .13) & (box > 7)
+    small, mid = area < 330, (area >= 330) & (area < 1200)
+    of = lambda ids, q: np.array(ids, "u1")[(q * len(ids)).astype(int).clip(0, len(ids) - 1)]
+    pick[:] = of([1, 1, 2, 2, 3, 3, 4, 5, 6, 14], r); pick[mid] = of([1, 2, 3, 3, 4, 5, 6, 7, 10, 13], r[mid]); pick[small] = of([8, 8, 9, 10, 10, 11, 11, 12, 13, 13, 5, 3], r[small]); pick[tank] = 1; pick[((thick < 4.2) & (area > 90)) | ((thick < 9) & (area > 22 * thick ** 2)) | ((thick < 5) & (box > 12 * thick)) | ((box > 45) & (area < .25 * box ** 2) & (area < 1500))] = 2  # tanks white; rails, pipes and walkways concrete
+    pick[0] = 0; pick[area < 30] = 0  # slivers take the colour next to them
+    T[:] = pick[L]; T[onroof] = ONROOF; T[lane] = LANE; del L
+    L, n = nd.label(K == WATER); area = np.bincount(L.ravel()); home = cv2.blur((K == ROOF).astype('f4'), (45, 45)); home = np.bincount(L.ravel(), home.ravel()) / np.maximum(area, 1); p = (area < 700) & (home > .05); p[0] = False; T[p[L]] = POOL  # a small pond in the wild is not a swimming pool
+    np.save(tmp + "/tone.npy", T); np.save(tmp + "/map5.npy", M)
 
-def trees(seed, step, rmin, rmax):
-    """height (0-1), light from the north-west (-1..1) and a random rank per tree, wrapping at N"""
-    g = np.random.default_rng(seed); H = np.zeros((N, N), "f4"); L = H.copy(); V = np.ones((N, N), "f4")
-    for cy in range(0, N, step):
-        for cx in range(0, N, step):
-            r = g.uniform(rmin, rmax); x, y, v = cx + g.uniform(0, step), cy + g.uniform(0, step), g.random(); k = int(r) + 1
-            yy, xx = np.mgrid[-k:k + 1, -k:k + 1]; d = np.hypot(xx, yy) / r; h = np.sqrt(np.clip(1 - d * d, 0, 1)) * (r / rmax)
-            iy, ix = (yy + int(y)) % N, (xx + int(x)) % N; m = h > H[iy, ix]
-            H[iy, ix] = np.where(m, h, H[iy, ix]); L[iy, ix] = np.where(m, -(xx + yy) / (1.42 * r), L[iy, ix]); V[iy, ix] = np.where(m, v, V[iy, ix])
-    return H, L, V
-
-TX = {}
+# ---- textures made here, all wrapping, in map pixels so neighbouring tiles agree ----
+N = 8192; TX = {}
 def textures():
-    TX.update(big=periodic(1, 420), mid=periodic(2, 90), sm=periodic(3, 22), grain=fine(4, .8), soft=fine(5, 2.2), rip=nd.gaussian_filter(fine(6, 1), (1.5, 6), mode="wrap"))
-    TX["rip"] /= TX["rip"].std(); TX["tr"] = trees(7, 17, 7, 15); TX["yd"] = trees(8, 30, 6, 13)
+    for k in range(6):
+        a = np.random.default_rng(k).standard_normal((1024, 1024)).astype("f4"); a = nd.gaussian_filter(a, 1.6, mode="wrap"); TX[k] = a / a.std()
+    w = nd.gaussian_filter(np.random.default_rng(9).standard_normal((1024, 1024)).astype("f4"), (1.4, 4.5), mode="wrap"); TX["w"] = w / w.std()
+    for name, seed, step, lo, hi, palm in (("tree", 21, 54, 17, 42, 0), ("yard", 22, 88, 14, 34, 0), ("palm", 23, 84, 15, 23, 1)): TX[name] = stamps(seed, step, lo, hi, palm)
+    TX["unit"] = units()
 
-def src(x, y):
-    p = os.path.join(R, "mt", "6", f"{x}_{y}.jpg")
-    return Image.open(p).convert("RGB") if os.path.exists(p) else None
+def noise(k, size, x0, y0, n=F):
+    """size = metres per blob"""
+    f = 3.2 / (size * PM); g = np.arange(n, dtype="f8") + .5
+    u = ((g + x0) * f) % 1024; v = ((g + y0) * f) % 1024
+    return cv2.remap(TX[k], np.broadcast_to(u.astype("f4"), (n, n)).copy(), np.broadcast_to(v.astype("f4")[:, None], (n, n)).copy(), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
 
-def paint(a):
-    x, y = a; c = src(x, y)
-    if c is None: return 0
-    S = T + 2 * PAD; im = Image.new("RGB", (S, S), SEA)
-    for i in (-1, 0, 1):
-        for j in (-1, 0, 1):
-            t = c if not (i or j) else src(x + i, y + j)
-            if t: im.paste(t, (PAD + i * T, PAD + j * T))
-    A = np.asarray(im, "f4"); r, g, b = A[..., 0], A[..., 1], A[..., 2]; lum = r * .3 + g * .59 + b * .11
-    ix = (np.arange(S) + x * T - PAD) % N; iy = (np.arange(S) + y * T - PAD) % N; tx = lambda t: t[np.ix_(iy, ix)]
-    ix3 = ((np.arange(S) + x * T - PAD) // 3 + 777) % N; iy3 = ((np.arange(S) + y * T - PAD) // 3 + 333) % N; wide = TX["big"][np.ix_(iy3, ix3)]
-    big, mid, sm, grain, soft = (tx(TX[k]) for k in ("big", "mid", "sm", "grain", "soft"))
-    s = lambda v, lo, hi: np.clip((v - lo) / (hi - lo), 0, 1)
-    water = s(b - r, 48, 66); sand = s(r - b, 34, 48) * s(214 - g, 0, 10) * s(r - g, -4, 6)
-    green = s(g - np.maximum(r, b), 5, 13) * (1 - s(lum, 176, 196)); roof = s(b - r, 15, 24) * s(g - r, 5, 11); road = s(lum, 181, 192)
-    W = np.zeros((6, S, S), "f4"); left = np.ones((S, S), "f4")
-    for i, w in ((0, water), (1, sand), (2, green), (4, roof), (3, road)): W[i] = left * w; left = left * (1 - w)
-    W[5] = left; W = nd.gaussian_filter(W, (0, .7, .7))
-    col = lambda *c: np.array(c, "f4")
-    mix = lambda a, c, t: a * (1 - t[..., None]) + c * t[..., None]
-    f = lambda c, k: (np.asarray(c, "f4") if np.ndim(c) == 3 else np.broadcast_to(col(*c), (S, S, 3))) * k[..., None]
-    # water: the source's own depth steps, smoothed
-    dep = nd.gaussian_filter(s(lum, 122, 158), 9); shore = nd.gaussian_filter(1 - W[0], 13)
-    wc = mix(mix(np.broadcast_to(col(12, 47, 62), (S, S, 3)), col(24, 84, 92), dep), col(72, 122, 112), np.clip(shore * 1.5 - .12, 0, .75)); wc = f(wc, 1 + .035 * tx(TX["rip"]) + .03 * mid + .03 * wide)
-    relief = np.clip(lum / np.maximum(nd.gaussian_filter(lum * W[2], 60) / np.maximum(nd.gaussian_filter(W[2], 60), .02), 60), .6, 1.35) ** 1.7
-    dry = s(r - b, -20, 25)
-    grass = mix(mix(np.broadcast_to(col(70, 84, 44), (S, S, 3)), col(98, 98, 56), s(mid + .6 * wide, -.4, 2)), col(112, 104, 62), dry * .6)
-    grass = f(grass, (1 + .05 * grain + .06 * soft + .05 * sm) * relief)
-    H, Lt, V = (tx(t) for t in TX["tr"]); near = nd.gaussian_filter(W[3] + W[4], 9)
-    dens = np.clip(.52 + .34 * wide + .26 * big + .22 * mid - 1.3 * near + .25 * (1 - s(lum, 118, 150)), 0, .97); tree = s(dens - V, 0, .05) * s(H, .05, .3) * s(W[2], .5, .9)
-    tcol = f(mix(np.broadcast_to(col(38, 54, 27), (S, S, 3)), col(60, 72, 34), s(V * 1.7 + .2 * soft, .3, 1.5)), (.78 + .36 * Lt + .14 * H + .09 * grain) * relief ** .7)
-    sc = f((190, 174, 138), 1 + .035 * grain + .05 * sm + .03 * mid)
-    hw = s(r - b, 6, 26); rc = f(mix(np.broadcast_to(col(126, 123, 118), (S, S, 3)), col(150, 145, 132), hw), 1 + .015 * soft + .025 * mid + .02 * grain)
-    tone = s(mid + .35 * big, -1.7, 1.7); fc = mix(mix(np.broadcast_to(col(112, 108, 106), (S, S, 3)), col(196, 192, 184), tone), col(164, 124, 94), s(-.35 * mid + big, .7, 1.1) * .5); fc = f(fc, np.clip(lum / 165, .72, 1.25) * (1 + .03 * grain + .03 * soft))
-    uc = mix(mix(np.broadcast_to(col(108, 104, 94), (S, S, 3)), col(134, 126, 110), s(sm, -.6, 1.6)), col(76, 86, 50), s(mid + .8 * sm + .4 * big, .2, 1.1) * .85); uc = f(uc, 1 + .06 * grain + .07 * soft)
-    out = wc * W[0][..., None] + sc * W[1][..., None] + grass * W[2][..., None] + rc * W[3][..., None] + fc * W[4][..., None] + uc * W[5][..., None]
-    # shade: roofs throw a shadow to the south-east, trees a small one
-    sh = np.zeros((S, S), "f4")
-    for k in range(3, 14, 2): sh = np.maximum(sh, nd.shift(W[4], (k, k), order=0))
-    out *= (1 - .5 * nd.gaussian_filter(np.clip(sh - W[4], 0, 1), 1.2) * (1 - .6 * W[0] - .55 * W[3]))[..., None]
-    out = mix(out, tcol, tree) * (1 - .42 * np.clip(nd.shift(tree, (5, 5), order=0) - tree, 0, 1) * (1 - W[0] - .75 * W[3]))[..., None]
-    # a few trees in yards, parks and along streets
-    H, Lt, V = (tx(t) for t in TX["yd"]); yard = s(np.clip(.3 + .2 * mid + .12 * big, 0, .6) - V, 0, .04) * s(H, .05, .3) * s(nd.gaussian_filter(W[5], 4), .55, .85)
-    out = mix(out, f((50, 66, 34), .8 + .38 * Lt + .1 * grain), yard); out *= (1 - .4 * np.clip(nd.shift(yard, (6, 6), order=0) - yard, 0, 1) * W[5])[..., None]
-    out = Image.fromarray(np.clip(out[PAD:-PAD, PAD:-PAD] * 1.1 + 2, 0, 255).astype("u1")); out.save(f"{OUT}/6/{x}_{y}.webp", quality=58, method=5); return 1
+def stamps(seed, step, lo, hi, palm):
+    """crowns seen from above: height, a random rank per tree, and where its trunk is (so a whole tree is kept or left out)"""
+    g = np.random.default_rng(seed); H = np.zeros((N, N), "f4"); V = np.zeros((N, N), "u1"); DX = np.zeros((N, N), "i1"); DY = DX.copy()
+    n = N // step; st = N / n
+    for cy in range(n):
+        for cx in range(n):
+            r = lo + (hi - lo) * g.random() ** 1.5; x, y = int((cx + g.random()) * st), int((cy + g.random()) * st); k = int(r * 1.3) + 1
+            yy, xx = np.mgrid[-k:k + 1, -k:k + 1].astype("f4"); d = np.hypot(xx, yy); th = np.arctan2(yy, xx); p = g.random(4) * 6.28
+            if palm: q = g.integers(7, 10); edge = r * (.34 + .66 * np.abs(np.cos(th * q / 2 + p[0])) ** .7); h = np.clip(1 - (d / edge) ** 1.6, 0, 1) * .9 + .1 * (d < edge)
+            else: edge = r * (1 + .1 * np.sin(3 * th + p[0]) + .08 * np.sin(5 * th + p[1]) + .07 * np.sin(8 * th + p[2]) + .05 * np.sin(13 * th + p[3])); h = np.sqrt(np.clip(1 - (d / edge) ** 2, 0, 1))
+            h *= .45 + .55 * r / hi; iy, ix = np.ix_((np.arange(-k, k + 1) + y) % N, (np.arange(-k, k + 1) + x) % N); m = h > H[iy, ix]
+            for a, v in ((H, h), (V, int(g.random() * 255)), (DX, -xx), (DY, -yy)): a[iy, ix] = np.where(m, v, a[iy, ix])
+    leaf = nd.gaussian_filter(np.random.default_rng(seed + 50).standard_normal((N, N)).astype("f4"), 2.6, mode="wrap"); leaf /= leaf.std()
+    big = H * 16 + (0 if palm else leaf * 1.1) * (H > 0); L = np.zeros((N, N), "f4"); L[1:, 1:] = big[1:, 1:] - big[:-1, :-1]
+    return [(H * 255).astype("u1"), V, DX, DY, np.clip(L * 42 + 128, 0, 255).astype("u1")]
+
+def units():
+    """roof air units: a few boxes, each with its trunk offset as above"""
+    g = np.random.default_rng(31); H = np.zeros((N, N), "u1"); V = H.copy(); DX = np.zeros((N, N), "i1"); DY = DX.copy(); step = 72; n = N // step
+    for cy in range(n):
+        for cx in range(n):
+            a, b = int(g.integers(5, 13)), int(g.integers(5, 10)); x, y = cx * step + int(g.integers(14, 58)), cy * step + int(g.integers(14, 58)); v = int(g.random() * 255)
+            yy, xx = np.mgrid[-b - 2:b + 3, -a - 2:a + 3]; h = np.where((abs(xx) <= a) & (abs(yy) <= b), 225, 0); h[(abs(xx) == a) | (abs(yy) == b)] = np.minimum(h, 190)[(abs(xx) == a) | (abs(yy) == b)]
+            for c in ((-a // 2, a // 2) if a > 8 else (0,)): h[(np.hypot(xx - c, yy) < min(a, b) * .55)] = 105
+            iy, ix = np.ix_((yy[:, 0] + y) % N, (xx[0] + x) % N); H[iy, ix] = h; V[iy, ix] = v; DX[iy, ix] = -xx; DY[iy, ix] = -yy
+    return [H, V, DX, DY]
+
+G = {}
+def t7(x, y):
+    p = f"{G['src']}/mt/7/{x}_{y}.webp"
+    return np.asarray(Image.open(p).convert("RGB")) if os.path.exists(p) else None
+def crop7(x, y):
+    """the zoom-7 source under zoom-8 tile x,y, with its margin"""
+    p = PAD // 2; n = F // 2; X, Y = x * 1024 - p, y * 1024 - p; o = np.empty((n, n, 3), "u1"); o[:] = SEA
+    for ty in range(Y // 2048, (Y + n - 1) // 2048 + 1):
+        for tx in range(X // 2048, (X + n - 1) // 2048 + 1):
+            t = G["c"].get((tx, ty)); 
+            if t is None:
+                t = t7(tx, ty)
+                if t is None: continue
+                if len(G["c"]) > 9: G["c"].pop(next(iter(G["c"])))
+                G["c"][(tx, ty)] = t
+            a0, b0 = max(X, tx * 2048), max(Y, ty * 2048); a1, b1 = min(X + n, tx * 2048 + 2048), min(Y + n, ty * 2048 + 2048)
+            o[b0 - Y:b1 - Y, a0 - X:a1 - X] = t[b0 - ty * 2048:b1 - ty * 2048, a0 - tx * 2048:a1 - tx * 2048]
+    return o
+def crop5(a, x, y, m, fill):
+    """the 1 m map under zoom-8 tile x,y with m metres of margin"""
+    X, Y, n = x * 256 - m, y * 256 - m, 256 + 2 * m; o = np.empty((n, n) + a.shape[2:], a.dtype); o[:] = fill
+    x0, y0, x1, y1 = max(X, 0), max(Y, 0), min(X + n, W5), min(Y + n, H5)
+    if x1 > x0 and y1 > y0: o[y0 - Y:y1 - Y, x0 - X:x1 - X] = a[y0:y1, x0:x1]
+    return o
+def up5(a, m):
+    """a crop5 picture with margin m, enlarged to this tile's pixels"""
+    g = (np.arange(F, dtype="f4") + .5 - PAD) / PM + m - .5; return cv2.remap(a, np.broadcast_to(g, (F, F)).copy(), np.broadcast_to(g[:, None], (F, F)).copy(), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+up2 = lambda a: cv2.resize(a, (F, F), interpolation=cv2.INTER_CUBIC)
+def move(a, k): o = np.zeros_like(a); o[k:, k:] = a[:-k, :-k]; return o
+
+def paint(x, y):
+    """zoom-8 tile x,y as RGB, or None for open sea"""
+    A7 = crop7(x, y); k7 = classes(A7.astype("f4"))
+    if (k7 != WATER).sum() < 60: return None
+    X0, Y0 = x * S - PAD, y * S - PAD
+    tone = crop5(G["tone"], x, y, 40, 0); onr = cv2.dilate((tone == ONROOF).astype("u1"), np.ones((5, 5), "u1")); tone = np.where(tone == ONROOF, 0, tone).astype("u1")
+    k7[(k7 == SAND) & (cv2.resize((tone[16:-16, 16:-16] == LANE).astype("u1"), None, fx=4, fy=4, interpolation=cv2.INTER_NEAREST) > 0)] = HWY
+    if onr.any(): z = cv2.resize(onr[40 - PAD // PM:-(40 - PAD // PM), 40 - PAD // PM:-(40 - PAD // PM)], (F // 2, F // 2), interpolation=cv2.INTER_NEAREST); k7[(z > 0) & np.isin(k7, (MAIN, SIDE, HWY, GROUND))] = ROOF
+    # each kind of ground as a soft mask with a clean edge
+    W = []
+    for c in range(9): W.append(blur((k7 == c).astype("f4"), 1.5))
+    k7 = np.argmax(np.stack(W), 0); W = np.stack([np.clip(up2(blur((k7 == c).astype("f4"), 1.7)), 0, 1) ** 5 for c in range(9)]); W /= W.sum(0) + 1e-9
+    wat, sand, green, ground, main, side, dirt, hwy, roof = W
+    lum = lumof(up2(A7).astype("f4")); n = lambda k, size: noise(k, size, X0, Y0)
+    n03, n1, n4, n14, n45, n220 = n(0, .35), n(1, 1.1), n(2, 4), n(3, 14), n(4, 45), n(5, 220); grain = n(5, .18)
+    dist = lambda m: cv2.resize(cv2.distanceTransform((m[::2, ::2] > .5).astype("u1"), cv2.DIST_L2, 5) / (PM / 2), (F, F), interpolation=cv2.INTER_LINEAR)  # metres
+    C = lambda *c: np.broadcast_to(np.array(c, "f4"), (F, F, 3))
+    mix = lambda a, c, t: a + (c - a) * t[..., None]
+    O = np.zeros((F, F, 3), "f4")
+    def put(w, c, k=None): O[:] += (c if k is None else c * k[..., None]) * w[..., None]
+    # hills and water depth come from the 1 m map, which sees further than this tile
+    M = crop5(G["map5"], x, y, 110, SEA).astype("f4"); l5 = lumof(M); k5 = classes(M); g5 = (k5 == GREEN).astype("f4"); w5 = (k5 == WATER).astype("f4")
+    rel = up5(np.clip(l5 * g5 + blur(l5 * g5, 2) / np.maximum(blur(g5, 2), .05) * (1 - g5), 60, 200), 110) / up5(np.maximum(blur(l5 * g5, 28) / np.maximum(blur(g5, 28), .03), 60), 110)
+    rel = np.clip(blur(rel, 6), .6, 1.3) ** 1.6
+    dep = up5(blur(l5 * w5, 5) / np.maximum(blur(w5, 5), .05), 110); shore = up5(blur(1 - w5, 7), 110)
+    pool = up5(blur((cv2.dilate((tone == POOL).astype("u1"), np.ones((5, 5), "u1"))).astype("f4"), .6), 40)
+    # water
+    if wat.max() > .01:
+        swell = noise("w", 1.6, X0, Y0); c = mix(mix(C(13, 50, 66), C(24, 86, 96), s(dep, 122, 158)), C(74, 128, 120), np.clip(shore * 1.5 - .1, 0, .75))
+        c = c * (1 + .045 * swell + .03 * n14 + .03 * n220 + .02 * n1)[..., None]
+        pc = C(78, 176, 190) * (1 + .05 * n1 + .05 * np.abs(n03))[..., None]; c = mix(c, pc, s(pool, .3, .6)); edge = dist(wat)
+        foam = s(blur(sand, 14), .05, .3) * s(1.5 + .5 * n4 - edge, 0, .5) * s(n03 + n1, -1.2, .6); c = mix(c, C(214, 220, 212), foam * .65); put(wat, c)
+    # sand: ripples, darker where it is wet
+    if sand.max() > .01:
+        wet = s(blur(wat, 22), .04, .45); put(sand, mix(C(206, 188, 150), C(150, 130, 98), wet * .75), 1 + .03 * grain + .035 * n03 + .03 * n1 + .03 * n14 + .03 * n45)
+    road = main + side + hwy + dirt; dR = dist(1 - road); dB = dist(1 - roof)
+    lawn = mix(mix(C(84, 98, 50), C(108, 108, 62), s(n14 + .8 * n45, -.3, 1.9)), C(62, 78, 38), s(n4 + .5 * n220, .2, 1.8)); lawn = lawn * (1 + .07 * grain + .08 * n03 + .05 * n1)[..., None]
+    wood = up5(blur(g5, 9), 110)
+    if green.max() > .01: put(green, lawn * rel[..., None])
+    # town ground: paving by the road, then yards, lawns and concrete
+    if ground.max() > .01:
+        plot = mix(C(150, 145, 134), C(132, 127, 117), s(n14, -.8, 1.4)); plot = plot * (1 + .03 * grain + .035 * n03 + .04 * n1 + .03 * n4)[..., None]
+        yard = s(n14 * .9 + n45 * .8 + .25 * n4, .0, .45) * s(dR, 2.4, 2.7); plot = mix(plot, lawn, yard * .92)
+        pave = (dR < 2.3).astype("f4") * s(blur(main, 20), .05, .15); slab = ((((np.arange(F) + X0) % 12) == 0)[None] | (((np.arange(F) + Y0) % 12) == 0)[:, None]) * .06
+        plot = mix(plot, C(172, 168, 160) * (1 + .03 * n03 + .03 * n4 - slab)[..., None], pave); put(ground, plot)
+    else: yard = np.zeros((F, F), "f4")
+    # roads
+    if road.max() > .01:
+        wear = 1 + .025 * grain + .03 * n03 + .035 * n4 + .04 * n14
+        bd = blur(dirt, 40); track = s(bd / (bd + blur(side, 40) + 1e-4), .1, .45)  # a track is dirt all along, not in patches
+        put(dirt + side, mix(C(126, 125, 123), mix(C(164, 144, 110), C(140, 122, 92), s(n4, -1, 1.5)), track), wear + .03 * n1 * track); beachy = s(up5(blur((k5 == SAND).astype('f4'), 16), 110), .35, .6); put(main, mix(C(92, 92, 95), C(178, 168, 150), beachy), wear); put(hwy, C(106, 105, 104), wear)
+        m = main + hwy  # markings: a yellow middle line, white lanes and edges, from how far each point is from the kerb
+        if m.max() > .5:
+            d = dist(m); e = blur(d, 3); gx, gy = cv2.Sobel(e, cv2.CV_32F, 1, 0, scale=PM / 8), cv2.Sobel(e, cv2.CV_32F, 0, 1, scale=PM / 8); gr = np.hypot(gx, gy)
+            r0 = ((gr < .3) & (d > 2.4) & (d < 14)).astype("f4"); w = np.maximum(blur(r0, 34), 1e-4); mean = blur(r0 * d, 34) / w; sd = np.sqrt(np.maximum(blur(r0 * d * d, 34) / w - mean ** 2, 0))
+            calm = 1 - s(blur(s(sd, .3, .5) * (w > 2e-3), 14), .15, .5)  # no markings where roads meet or widen
+            mid = s(.5 - gr, 0, .2) * s(d, 2.4, 2.8) * s(15 - d, 0, 1) * calm
+            near = blur(cv2.dilate((mid > .5).astype("f4"), np.ones((9, 9), "u1")), 4)
+            th = np.round(np.arctan2(gx, -gy) / (np.pi / 18)) * (np.pi / 18); along = ((np.arange(F) + X0)[None] % 65536) * np.cos(th) + ((np.arange(F) + Y0)[:, None] % 65536) * np.sin(th)
+            dash = ((along % 72) < 26).astype("f4"); fl = s(gr, .8, .92); ln = lambda at: s(.16 - np.abs(d - at), 0, .1) * fl * (1 - s(near, .05, .3))
+            paintw = blur(np.maximum(ln(3.5), ln(7)) * dash * calm * .75 + ln(.55) * .4, .7) * (1 - beachy); O[:] = mix(O, C(206, 204, 196), paintw * s(m, .5, .9) * s(n4, -2.2, -.6))
+            O[:] = mix(O, C(190, 158, 76), blur(s(mid, .35, .8), .7) * .6 * (1 - beachy) * s(m, .5, .9))
+    # shadows of buildings, longer for the darker (bigger) blocks; the sun is in the north-west
+    R7 = cv2.morphologyEx((roof > .5).astype('f4'), cv2.MORPH_OPEN, np.ones((13, 13), 'u1')); sh = np.zeros((F, F), "f4"); tall = blur(s(182 - lum, 0, 12) * roof, 24) / np.maximum(blur(roof, 24), .03)
+    for k in range(4, 76, 4): sh = np.maximum(sh, move(R7 * (k < 26 + 46 * tall), k))
+    O *= (1 - .56 * blur(sh, 1.6) * (1 - roof) * (1 - .55 * wat))[..., None]
+    # trees: kept or left out whole, by what is under the trunk
+    ix, iy = (np.arange(F) + X0) % N, (np.arange(F) + Y0) % N; gx, gy = np.meshgrid(np.arange(F, dtype="f4"), np.arange(F, dtype="f4"))
+    def crowns(name, dens, c1, c2):
+        H, V, DX, DY, L = (t[np.ix_(iy, ix)] for t in TX[name]); at = cv2.remap(dens, gx + DX, gy + DY, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+        t = ((at > V / 255 + .004) & (H > 0)).astype("f4"); t = blur(t, .8); v = V / 255.
+        shade = np.clip(blur(move(t, 10), 2) - t, 0, 1); O[:] *= (1 - .48 * shade * (1 - .7 * roof) * (1 - .5 * wat))[..., None]
+        c = mix(C(*c1), C(*c2), s((v * 7.3) % 1 + .25 * n1, 0, 1.2)) * ((.5 + .62 * H / 255.) * (1 + (L.astype("f4") - 128) / 190.) * (1 + .05 * grain))[..., None]
+        O[:] = mix(O, c, t * (1 - roof))
+    room = s(dR, 1, 1.6) * s(dB, 1.2, 1.8)
+    if green.max() > .3: crowns("tree", (np.clip(.46 + .3 * n220 + .26 * n45 + .12 * n14 + .3 * (1 - rel), .02, .96) * s(wood, .3, .8) * room * (green > .5)).astype("f4"), (40, 56, 27), (66, 80, 36))
+    if ground.max() > .3 or green.max() > .3:
+        crowns("yard", (np.clip(.2 + .5 * yard + .1 * n45, 0, .8) * room * (ground > .5)).astype("f4"), (46, 62, 30), (74, 88, 42))
+        beach = s(blur(sand, 40), .03, .2); crowns("palm", (np.clip(.16 + .5 * beach, 0, .7) * room * ((ground > .5) | ((green > .5) & (beach > .2)))).astype("f4"), (62, 80, 40), (92, 104, 54))
+    # roofs: one colour a building, its own lines and slopes from the map, a low wall round the edge, units on the big ones
+    if roof.max() > .01:
+        tn = np.where(tone >= LANE, 0, tone); ii = cv2.distanceTransformWithLabels((tn == 0).astype("u1"), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)[1] if (tn > 0).any() else None
+        if ii is None: cmap = np.full((336, 336, 3), 176, "f4"); flat = np.ones((336, 336), "f4")
+        else: lut = np.zeros(ii.max() + 1, "u1"); lut[ii[tn > 0]] = tn[tn > 0]; near = lut[ii]; cmap = ROOFS[near]; flat = (~np.isin(near, (8, 9, 10, 11, 12, 13))).astype("f4")
+        c = up5(cmap, 40); flat = up5(flat, 40); base = blur(lum * roof, 60) / np.maximum(blur(roof, 60), .02); det = np.clip((lum - base) / 62, -.55, .3); dr = dist(roof)
+        rows = 1 + (1 - flat) * .05 * np.sin((np.arange(F) + Y0)[:, None] * 1.1)  # tile courses
+        k = (1 + det) * rows * (1 + .02 * grain + .025 * n03 + .03 * n4 + .035 * n14 + flat * .03 * n1)
+        rim = flat * s(.55 - dr, 0, .15); inner = flat * s(.3 - np.abs(dr - .85), 0, .2); k *= 1 + .1 * rim - .16 * inner; c = c * k[..., None]
+        H, V, DX, DY = (t[np.ix_(iy, ix)] for t in TX["unit"]); okm = (s(dr, 2.4, 2.6) * (flat > .9) * s(det, -.12, -.06) * .34).astype("f4")
+        at = cv2.remap(okm, gx + DX, gy + DY, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); u = ((at > V / 255 + .004) & (H > 0)).astype("f4")
+        c *= (1 - .45 * np.clip(blur(move(u, 5), .8) - u, 0, 1))[..., None]; c = mix(c, H[..., None].astype("f4") * np.array((.97, .97, .95), "f4"), blur(u, .6) * .9); O[:] = O * (1 - roof[..., None]) + c * roof[..., None]
+    # thin map lines (walls, piers, fences) everywhere else
+    O *= (1 - .3 * s(blur(lum, 5) - lum, 5, 22) * (1 - roof) * (ground + wat * .6 + side * .5))[..., None]
+    return np.clip(O[PAD:-PAD, PAD:-PAD] * 1.05 + 2, 0, 255).astype("u1")
+
+def one(a):
+    """everything under one zoom-6 tile"""
+    x, y = a; out = G["out"]; src = t7(x, y)
+    if src is None: return 0
+    Z = np.zeros((2 * S, 2 * S, 3), "u1"); land = 0
+    for j in (0, 1):
+        for i in (0, 1):
+            t = paint(2 * x + i, 2 * y + j)
+            if t is None:  # open sea: the same water, painted from the 1 m map only
+                M = crop5(G["map5"], 2 * x + i, 2 * y + j, 110, SEA).astype("f4"); X0, Y0 = (2 * x + i) * S - PAD, (2 * y + j) * S - PAD; w5 = (classes(M) == WATER).astype("f4")
+                dep = s(up5(blur(lumof(M) * w5, 5) / np.maximum(blur(w5, 5), .05), 110), 122, 158)[..., None]; c = np.array((13, 50, 66), "f4") * (1 - dep) + np.array((24, 86, 96), "f4") * dep
+                sho = np.clip(up5(blur(1 - w5, 7), 110) * 1.5 - .1, 0, .75)[..., None]; c = c * (1 - sho) + np.array((74, 128, 120), "f4") * sho
+                c = c * (1 + .045 * noise("w", 1.6, X0, Y0) + .03 * noise(3, 14, X0, Y0) + .03 * noise(5, 220, X0, Y0) + .02 * noise(1, 1.1, X0, Y0))[..., None]; t = np.clip(c[PAD:-PAD, PAD:-PAD] * 1.05 + 2, 0, 255).astype("u1")
+            else: land += 1; Image.fromarray(t).save(f"{out}/ms/8/{2 * x + i}_{2 * y + j}.webp", quality=56, method=4)
+            Z[j * S:j * S + S, i * S:i * S + S] = t
+    im = Image.fromarray(Z)
+    if land: im.resize((S, S), Image.BOX).save(f"{out}/ms/7/{x}_{y}.webp", quality=60, method=4)
+    im.resize((1024, 1024), Image.BOX).save(f"{out}/ms/6/{x}_{y}.webp", quality=62, method=5); return land
 
 def halve(a):
-    z, x, y = a; im = Image.new("RGB", (2 * T, 2 * T), (12, 47, 62)); n = 0
+    z, x, y = a; out = G["out"]; im = Image.new("RGB", (2048, 2048), (15, 54, 71)); n = 0
     for i in (0, 1):
         for j in (0, 1):
-            p = f"{OUT}/{z + 1}/{2 * x + i}_{2 * y + j}.webp"
-            if os.path.exists(p): im.paste(Image.open(p), (i * T, j * T)); n += 1
-    if n: im.resize((T, T), Image.BOX).save(f"{OUT}/{z}/{x}_{y}.webp", quality=66, method=5)
+            p = f"{out}/ms/{z + 1}/{2 * x + i}_{2 * y + j}.webp"
+            if os.path.exists(p): im.paste(Image.open(p), (i * 1024, j * 1024)); n += 1
+    if n: im.resize((1024, 1024), Image.BOX).save(f"{out}/ms/{z}/{x}_{y}.webp", quality=68, method=5)
     return n
 
 if __name__ == "__main__":
-    Image.MAX_IMAGE_PIXELS = None; box = [int(v) for v in sys.argv[1:5]]
-    if box: OUT = "/tmp/ms"
-    for z in range(7): os.makedirs(f"{OUT}/{z}", exist_ok=True)
-    textures(); L = [tuple(map(int, f[:-4].split("_"))) for f in os.listdir(os.path.join(R, "mt", "6"))]
-    if box: L = [t for t in L if box[0] <= t[0] <= box[2] and box[1] <= t[1] <= box[3]]
-    with Pool(4) as p:
-        print("z6", sum(p.imap_unordered(paint, L, 4)), flush=True)
-        for z in range(5, -1, -1): L = sorted({(x // 2, y // 2) for x, y in L}); print(f"z{z}", sum(1 for n in p.imap_unordered(halve, [(z, *t) for t in L]) if n), flush=True)
+    what = sys.argv[1]; t0 = time.time()
+    if what == "down":
+        G["out"] = sys.argv[2]; L = [tuple(map(int, f[:-5].split("_"))) for f in os.listdir(G["out"] + "/ms/6")]
+        with ProcessPoolExecutor(4, mp.get_context('fork')) as p:
+            for z in range(5, -1, -1): os.makedirs(f"{G['out']}/ms/{z}", exist_ok=True); L = sorted({(x // 2, y // 2) for x, y in L}); print(f"z{z}", sum(1 for n in p.map(halve, [(z, *t) for t in L]) if n), flush=True)
+    else:
+        G.update(src=sys.argv[2], out=sys.argv[3], c={}); tmp = G["out"] + "/tmp"; [os.makedirs(d, exist_ok=True) for d in (tmp, *(f"{G['out']}/ms/{z}" for z in (6, 7, 8)))]
+        if not os.path.exists(tmp + "/map5.npy"): prep(tmp); print(f"whole map read {time.time() - t0:.0f}s", flush=True)
+        G["tone"], G["map5"] = np.load(tmp + "/tone.npy", mmap_mode="r"), np.load(tmp + "/map5.npy", mmap_mode="r"); textures(); print(f"textures {time.time() - t0:.0f}s", flush=True)
+        L = sorted(tuple(map(int, f[:-5].split("_"))) for f in os.listdir(G["src"] + "/mt/7") if f.endswith(".webp"))
+        if sys.argv[4] == "box": b = list(map(int, sys.argv[5:9])); L = [t for t in L if b[0] <= t[0] <= b[2] and b[1] <= t[1] <= b[3]]
+        else: L = L[int(sys.argv[4])::int(sys.argv[5])]
+        with ProcessPoolExecutor(4, mp.get_context('fork')) as p:
+            for i, n in enumerate(p.map(one, L)):
+                if i % 10 == 0: print(f"{i + 1}/{len(L)} {time.time() - t0:.0f}s", flush=True)
+        print("done", len(L), f"{time.time() - t0:.0f}s")
