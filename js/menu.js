@@ -137,7 +137,7 @@ const QBEST = [
   [/\b(hijack|steal|jack)\b.*\b(cars?|vehicles?|bus)\b|^steal(ing)? cars?$/, [["Stealing cars", "Getting in"], ["Stealing cars", "Tracker car, no police"]]],
   [/\b(store|park|keep|save)\b.*\b(my )?(cars?|vehicles?|bikes?)\b/, [["Homes and garages", "How many cars can I keep?"], ["Homes and garages", "What a garage gives you"]]],
   [/\b(call|phone|ring|text)\b.*\b(someone|people|contacts?|friends?|back)\b|^contacts?$/, [["Phone apps", "Contacts"], ["Waiting or stuck", "Call them yourself"]]],
-  [/^(safe ?houses?|apartments?|homes?|houses?|where do i live)$/, [["Homes and garages", "Can I buy a house or business?"], ["Map icons: what they mean", "Home and clothes"]]],
+  [/^((jason|lucia)'?s? )?(safe ?houses?|apartments?|homes?|houses?|where do i live)$/, [["Homes and garages", "Can I buy a house or business?"], ["Map icons: what they mean", "Home and clothes"]]],
   [/^(business(es)?|night ?clubs?|launder(ing)?( money)?|money launder\w*|laundry money|empire)$/, [["Homes and garages", "Can I buy a house or business?"]]],
   [/\bbullet ?proof\b.*\b(tyres?|tires?|glass|windows?|cars?)\b|\barmou?red cars?\b/, [["Cars", "Mod shop prices and unlocks"], ["Myths checked", "Myth: the gang cars are fully bulletproof"]]],
   [/\b(radio|podcasts?)\b/, [["Driving", "Radio and podcasts"], ["Little extras", "Radio on foot"]]],
@@ -289,7 +289,7 @@ const PAGEIX = [
   ["collect/hunt/so", "Standout cars by set", "281 one-off cars in 25 sets, with Found ticks", /^(standouts?( (cars?|vehicles?|sets?))?|unique cars?|car sets?|one.off cars?)$/],
   ["missables", "Missables", "Everything you can miss, chapter by chapter", /^(missables?|missable (items?|things|finds|stuff|missions?|quests?|jobs?)|what can i miss|can i miss( anything)?|points? of no return|no return|lost (at|after) (the )?chapter( end)?|missed( (something|anything|stuff|things|items?))?|(did|have) i missed?( (anything|something))?|what (did|have) i missed?)$/],
   ["now", "Before the chapter ends", "Deadlines, missables and the in-order list for your chapter (top of Missions)", /^(deadlines?|missables?|missable (items?|things|finds|stuff)|before (the )?chapter ends?|chapter (prep|end|ending)|prep( list)?|point of no return|what (can|could|will) i miss)$/],
-  ["collect/p", "Garages", "Free and bought garages, prices and the cars that come with them", /^(garages?|free garages?|propert(y|ies)|safe ?houses?|car storage|where to (keep|store|save) (my )?cars?)$/],
+  ["collect/p", "Garages", "Free and bought garages, prices and the cars that come with them", /^(garages?|free garages?|propert(y|ies)|safe ?houses?|(jason|lucia)'?s? (safe ?house|house|home|apartment)|car storage|where to (keep|store|save) (my )?cars?)$/],
   ["side", "Side missions and encounters", "Side quests, encounters, gang ops and secrets: walkthroughs, rewards, missable", /^(side ?(quests?|jobs?|missions?|stories|content)|encounters?|random (events?|encounters?)|strangers?( (and|&) freaks)?|missable side( quests?)?)$/],
   ["gear", "Healing, food and gear", "Zombix, food, drinks, equipment and the carry limit", /^(heal(ing)?|health|food|drinks?|eat(ing)?|zombix|adrenaline|armou?r|body armou?r|consumables?|hunger|snacks?|equipment|gear|tools?|carry limit|how many guns|slim jim|snap gun|pry bar|cut-?off tool|key cloner|binoculars|metal detector|flashlight|dye pack jammer|masks?|headphones)$/],
   ["bugs", "Known bugs", "Game bugs, patches and fixes", /^(bugs?|glitch(es)?|known bugs?|patch(es)?|patch notes|updates?|fix(es)?|missing (clothes|outfits?)|outfits? (gone|missing|disappeared))$/],
@@ -302,6 +302,10 @@ const PAGEIX = [
   ["wiki", "Wiki", "Who's who and GTA 6 Wiki pictures", /^(wiki|who'?s who|people|characters?|cast)$/],
   ["photos", "Photos", "Official shots and your own", /^(photos?|pictures?|gallery|screenshots?)$/],
   ["backup", "Story and backup", "Change chapter, save or restore a backup, keep devices in step", /^(backup|back ?up|save( my)? (progress|data)|restore|transfer|export|new phone|change chapter|my progress|sync|syncing|sync code|keep (my )?devices in step|other devices?|two devices|another device|bring (my )?progress over|move (my )?progress|playthroughs?|share (my )?progress)$/],
+  ["vi/studio", "Character Studio", "Dress Jason and Lucia, try pieces on and save looks", /^(character studio|studio|dress ?up|wardrobe|try on|outfit (maker|builder)|clothes|(jason|lucia)'?s? (outfits?|clothes|clothing|looks?|wardrobe)|(outfits?|clothes|clothing) (for )?(jason|lucia))$/],
+  ["vi/cars", "Vehicle Garage", "Browse, compare and build cars, with Owned and Favourites", /^(vehicle garage|car garage|my garage|cars|vehicles|car browser)$/],
+  ["vi/world", "World", "Areas, people and what's out there", /^(world|areas?|regions?|neighbou?rhoods?|leonida|places to go)$/],
+  ["vi/guides", "Guides and videos", "Walkthrough videos and guides", /^(guides?|videos?|video (centre|center)|walkthrough videos?)$/],
   ["look", "Look", "Theme, text size and credits", /^(theme|dark mode|light mode|text size|font size|settings|credits|sources)$/]];
 const pageHits = q => { const t = q.replace(/\s+(page|list|tab)$/, ""); return PAGEIX.filter(x => x[3].test(t)); };
 /* text a search scores on: the card without its buttons rows (Map, Photos, Video, Right / Not right), so "photos" or "map" don't match every card */
@@ -424,7 +428,8 @@ const search = (q, warm, fixed) => {
   const score = (x, txt) => { const n = (x.n || "").replace(/<[^>]*>/g, "").toLowerCase(), al = (AL[x.id] || []).map(a => String(a).toLowerCase());
     if (n && (n === q || n === "the " + q || (/^d\d/.test(x.id || "") && n.split(" ").slice(1).join(" ") === q))) return 0; if (n && n.startsWith(q)) return 1; if (n && wordAt(n)) return 1.5; if (n && n.includes(q) && q.length > 3) return 3.5; /* 13 Dec 2026 review: "hack" inside "Shack" ranks below real hits */
     if (al.some(a => a.includes(q) || (a.length > 3 && (" " + q + " ").includes(" " + a + " ")))) return 3;
-    if (txt.includes(q)) return wordAt(txt) ? 4 : q.length > 3 ? 5.5 : -1; /* inside a word: last, and not at all for 2–3 letters ("bat" in "bathrobe") */ if (words.length > 1 && words.every(w => txt.includes(w) || al.some(a => a.includes(w)))) return 5; return -1; };
+    if (txt.includes(q)) return wordAt(txt) ? 4 : q.length > 3 ? 5.5 : -1; /* inside a word: last, and not at all for 2–3 letters ("bat" in "bathrobe") */ if (words.length > 1 && words.every((w, i) => wRe[i].test(txt) || al.some(a => wRe[i].test(a)))) return 5; return -1; }; /* 2 Jan 2027: each word of a longer search must start a word ("gun van" isn't "Caravan") */
+  const wRe = words.map(w => new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   const out = [], best = [], extra = searchExtra(q).map(x => `<div class="grp">${x[0]}</div>` + x[1]).join("");
   /* 9 Dec 2026 (Emma: search lagged a second or two): each card's search text is parsed once and kept (SQTX, keyed by its HTML, so a ticked or changed card is parsed again);
      only the hits are turned back into cards, and only the first few of a long group: the rest are built when you tap Show all */

@@ -357,7 +357,7 @@ body.vi .cidet .vi-cur>button{display:none}body.vi .cidet>.lkpic{display:block;w
 .vi-cur{flex-wrap:wrap}.vi-curb{flex:1 1 100%}
 .vi-ptabs{display:grid;grid-template-columns:repeat(4,1fr);background:#170d31;border:1px solid var(--vline2);border-radius:12px;overflow:hidden}.vi-ptabs button{min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:#cdbcf0;font:700 13px/1.1 inherit;cursor:pointer;padding:4px}.vi-ptabs button.on{color:#fff;border-bottom-color:#ff4fa3;background:#ff4fa31a}
 .vi-myl{display:grid;gap:8px}.vi-myr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:#140a2de6}.vi-myr>div{flex:1;min-width:0}.vi-myr b{display:block}.vi-myr small{color:var(--vmut)}
-@media(max-width:999px){.vi-out:not(.pon){display:none}.vi-studio.tm>.vi-stage{position:sticky;top:calc(var(--vtop) + 4px);z-index:5;height:min(440px,50svh);min-height:340px}}
+@media(max-width:999px){.vi-out:not(.pon){display:none}.vi-studio.tm>.vi-stage{position:sticky;top:calc(var(--vtop) + 4px);z-index:5;height:min(440px,50svh);min-height:340px;box-shadow:24px 0 0 var(--vbg),-24px 0 0 var(--vbg),0 -8px 0 var(--vbg)}} /* nothing peeks out beside the pinned figure (2 Jan 2027) */
 @media(min-width:1000px){.vi-studio{grid-template-areas:"tabs stage out" "pt stage out" "cat stage out" "cat strip out";grid-template-rows:auto auto 1fr auto}.vi-ptabs{grid-area:pt}.vi-myl{grid-area:cat}}
 .vi-tcol .vi-tile span{width:100%;box-sizing:border-box;min-width:0;text-align:left}.vi-tcol .vi-tile{align-items:stretch}
 
@@ -367,3 +367,4 @@ body.vi #bkNag .btn,body.vi #keyNag .btn{display:inline-flex;align-items:center;
 /* Studio tiles on a phone (1 Jan 2027): the piece's picture fills the tile with its name over the bottom edge; before, the words left the picture a few pixels */
 .vi-tcol .vi-tile.has img{position:absolute;inset:0;height:100%}.vi-tcol .vi-tile.has span{position:relative;margin-top:auto;padding-top:14px;background:linear-gradient(180deg,#140a2d00,#140a2df2 55%)}
 @media(max-width:999px){.vi-tcol .vi-tile.has small{display:none}body.vi .cmpbar{left:12px;right:auto;max-width:calc(100% - 116px)}}
+body:not(.vf) #vfH{display:none} /* the page head of an older page never stays on the map (2 Jan 2027) */

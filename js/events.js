@@ -359,7 +359,7 @@ document.addEventListener("click", e => {
     if (sni.dataset.sntg) { const tg = sni.dataset.sntg; setTimeout(() => { const x = document.createElement("button"); x.dataset.sub = tPageOf(tg); x.dataset.tipg = tg; x.hidden = true; $("#sub-home").appendChild(x); x.click(); x.remove(); }, 60); return; }
     if (c) setTimeout(() => { const b = document.querySelector(`#chbar [data-f="${c}"]`); if (b) b.click(); }, 60); return; }
   if (e.target.closest("#appUpd")) { appUpdate(); return; }
-  if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } go(g2.dataset.go2, true); return; }
+  if (g2) { if ($("#pinSheet")) $("#pinSheet").hidden = true; if (g2.dataset.ch2) { st.fch = +g2.dataset.ch2; save(); renderFiltered(); } if (/^vi\//.test(g2.dataset.go2)) { location.hash = g2.dataset.go2; return; } /* new-design pages route by address (2 Jan 2027) */ go(g2.dataset.go2, true); return; }
   /* collectible hunt: open a set, pick an area, hide found, tick a spot (the map and an open spot card redraw) */
   const huk = e.target.closest("[data-huk]"); if (huk) { huK = huk.dataset.huk; huA = ""; renderCollect(); window.scrollTo(0, 0); return; }
   const hus = e.target.closest("[data-husort]"); if (hus) { st.huSort = hus.dataset.husort; save(); renderCollect(); return; }
