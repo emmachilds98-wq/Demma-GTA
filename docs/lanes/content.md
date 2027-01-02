@@ -2,7 +2,7 @@
 
 **Owns**: rows in `data/*.js` except pictures; `docs/SWEEP-SEEN.md`, `docs/CONFLICTS.md`, `docs/SOURCES.md`. Map pins: `docs/lanes/map.md`. Looks: `docs/lanes/looks.md`. Older progress: `docs/archive/content-lane-to-28-Dec-2026.md`.
 
-**Next step**: `docs/UPGRADE-PLAN.md` item 1 (sale prices, small), then item 2 (Professional rating line on each mission, with the choice and missable check).
+**Next step**: the content rows of `docs/UPGRADE-PLAN.md`, in stage order (C1 first, once the user has agreed the plan).
 
 **Useful to know**
 - Walkthroughs: `WALKM` (missions) and `WALK` (side jobs) in `data/missions.js`; later additions sit at the end of the file as `Object.assign` lines. The card shows `need`, `fail` ("If it goes wrong"), `done`, `reward`, `u` (unsure) and `src`.
