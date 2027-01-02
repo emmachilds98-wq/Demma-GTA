@@ -29,7 +29,7 @@ const sync = () => {
   [1,2,3,4,5].forEach(k => { const l = ALL.filter(m => m.ch === k && m.t === "m"); const d = l.filter(m => st.done[m.id]).length; $("#pb" + k).style.width = (d / l.length * 100) + "%"; $("#pt" + k).textContent = d + " of " + l.length + " story missions done" + (xo => xo ? `, ${xo} optional` : "")(ALL.filter(m => m.ch === k && m.t !== "m").length) + (ENDS[k] && d < l.length ? " · ends at " + ENDS[k].m : ""); });
   $$(".stn").forEach(b => { const n = +b.dataset.go.slice(2); b.classList.toggle("done", n < st.ch); b.classList.toggle("here", n === st.ch); });
   $("#expBtn").textContent = expAll ? "Collapse all" : "Expand all";
-  $("#chPanels").classList.toggle("hidedone", true); dnFold();
+  $("#chPanels").classList.toggle("hidedone", true); dnFold(); lrFold();
   $("#hdBtn").textContent = st.hideDone !== false ? "Show done" : "Hide done";
   [1,2,3,4,5].forEach(k => { const d = ALL.filter(m => m.ch === k && st.done[m.id]).length; const el = $("#hdn" + k); if (el) el.innerHTML = ""; }); /* 14 Dec 2026: the "N done" fold row in each chapter list replaces this note and the Show done button */
   $$(".endb[data-endch]").forEach(b => { const k = +b.dataset.endch; const ei = endIdx(k); const passed = ei >= 0 && st.done[ALL[ei].id]; b.classList.toggle("done", !!passed); const l = $("#left" + k); if (l) l.innerHTML = leftBtns(k); if (passed) b.querySelector("h4").textContent = `Chapter ${k} ended at ${ENDS[k].m}`; });
@@ -48,6 +48,11 @@ document.addEventListener("click", e => { if (!e.target.closest("[data-hometop]"
 const dnFold = () => $$("#chPanels .panel").forEach(pn => { const tl = pn.querySelector(".tl"); if (!tl) return; const n = tl.querySelectorAll(".ms.done").length, k = pn.id.slice(3); let b = tl.querySelector(":scope > .dnf");
   if (!n) { if (b) b.hidden = true; return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "dnf"; b.dataset.dnf = k; tl.prepend(b); } b.hidden = false;
   const open = !!(st.dnOpen && st.dnOpen[k]); pn.classList.toggle("dnopen", open); b.setAttribute("aria-expanded", open); b.innerHTML = `<b>✓</b> ${n} mission${n === 1 ? "" : "s"} done in Chapter ${k} <span class="note" style="margin:0">${open ? "tap to fold" : "tap to show"}</span><span class="chv" aria-hidden="true">▾</span>`; });
+/* 2 Jan 2027 (Emma: "search as if you're a user"): a chapter shows its next 6 missions; the rest of the chapter sits behind one button (remembered, like the done fold) */
+const LRN = 6, lrFold = () => $$("#chPanels .panel").forEach(pn => { const tl = pn.querySelector(".tl"); if (!tl) return; const k = pn.id.slice(3); let u = 0, cut = null, n = 0; [...tl.children].forEach(c => { c.classList.remove("lrh"); if (c.classList.contains("dnf") || c.classList.contains("lrf")) return; if (c.classList.contains("ms") && !c.classList.contains("done")) { u++; if (u === LRN + 1) cut = c; } if (cut) { c.classList.add("lrh"); if (c.classList.contains("ms")) n++; } });
+  let b = tl.querySelector(":scope > .lrf"); if (!n) { if (b) b.remove(); pn.classList.remove("lropen"); return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "dnf lrf"; b.dataset.lrf = k; } tl.append(b);
+  const open = !!(st.lrOpen && st.lrOpen[k]); pn.classList.toggle("lropen", open); b.setAttribute("aria-expanded", open); b.innerHTML = `${open ? "Fold the rest of" : `Show ${n} more mission${n === 1 ? "" : "s"} in`} Chapter ${k}<span class="chv" aria-hidden="true">▾</span>`; if (open) tl.append(b); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-lrf]"); if (!b) return; const k = b.dataset.lrf; st.lrOpen = st.lrOpen || {}; if (st.lrOpen[k]) delete st.lrOpen[k]; else st.lrOpen[k] = 1; save(); lrFold(); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-dnf]"); if (!b) return; const k = b.dataset.dnf; st.dnOpen = st.dnOpen || {}; if (st.dnOpen[k]) delete st.dnOpen[k]; else st.dnOpen[k] = 1; save(); dnFold(); });
 const HFS = [["wait", "#waitBox .waitc", ".wh"], ["want", "#wantBox", ".gh"], ["due", "#endBlk", ":scope > .gh"], ["more", "#more2", ".m2h"]];
 const hfApply = () => HFS.forEach(([k, cs, hs]) => { const c = document.querySelector(cs), h = c && c.querySelector(hs); if (!h) return; h.classList.add("hfh"); h.dataset.hf = k; h.setAttribute("role", "button"); h.tabIndex = 0; const f = HFD.has(k) ? !(st.hfo && st.hfo[k]) : !!(st.hf && st.hf[k]); c.classList.toggle("hfold", f); h.setAttribute("aria-expanded", !f); });
@@ -145,7 +150,7 @@ const subLazy = () => Object.keys(SUBR).forEach(k => { if (document.body.dataset
 const FOLDP = ["secrets", "chal", "cheats"], fdOpen = {};
 const fdKey = (sub, g) => sub + ":" + ((g.querySelector("b") || g).textContent.replace(/\d+(\/\d+)?|\bof\b/g, "").trim());
 const fdObs = {};
-const fdApply = sub => { const el = document.getElementById("sub-" + sub); if (!el) return; const o = fdObs[sub]; if (o) o.disconnect();
+const fdApply = sub => { const el = document.getElementById("sub-" + sub) || document.getElementById(sub); if (!el) return; const o = fdObs[sub]; if (o) o.disconnect();
   const body = g => { const o = []; let n = g.nextElementSibling; while (n && !n.classList.contains("gh") && n.tagName !== "H2" && !n.classList.contains("fdj")) { o.push(n); n = n.nextElementSibling; } return o; };
   const G = [...el.querySelectorAll(".gh")].filter(g => g.offsetParent !== null && body(g).some(n => n.classList.contains("gc")));
   G.forEach((g, i) => { const k = fdKey(sub, g); if (!g.dataset.fd) { g.dataset.fd = k; g.setAttribute("role", "button"); g.tabIndex = 0; g.insertAdjacentHTML("beforeend", '<span class="cgx" aria-hidden="true"></span>'); }
@@ -153,7 +158,7 @@ const fdApply = sub => { const el = document.getElementById("sub-" + sub); if (!
   let j = el.querySelector(":scope > .fdj"); if (G.length > 2) { const h = `<span class="fdjl">Jump to</span>` + G.map(g => `<button type="button" data-fdj="${nEsc(g.dataset.fd)}">${nEsc(g.dataset.fd.split(":")[1])}</button>`).join("");
     if (!j) { j = document.createElement("div"); j.className = "jumps fdj"; const at = el.querySelector(":scope > .crumb"); at ? at.after(j) : el.prepend(j); } if (j.innerHTML !== h) j.innerHTML = h; } else if (j) j.remove();
   if (o) o.observe(el, {childList:true, subtree:true}); };
-const fdWatch = sub => { if (fdObs[sub]) return; const el = document.getElementById("sub-" + sub); if (!el) return; let t = 0; fdObs[sub] = new MutationObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(() => fdApply(sub)); }); fdObs[sub].observe(el, {childList:true, subtree:true}); };
+const fdWatch = sub => { if (fdObs[sub]) return; const el = document.getElementById("sub-" + sub) || document.getElementById(sub); if (!el) return; let t = 0; fdObs[sub] = new MutationObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(() => fdApply(sub)); }); fdObs[sub].observe(el, {childList:true, subtree:true}); };
 document.addEventListener("click", e => { const g = e.target.closest(".gh[data-fd]"); if (g && !e.target.closest("button,a,input")) { const sub = g.dataset.fd.split(":")[0]; fdOpen[g.dataset.fd] = g.classList.contains("fdc"); fdApply(sub); return; }
   const j = e.target.closest("[data-fdj]"); if (j) { const k = j.dataset.fdj, sub = k.split(":")[0]; fdOpen[k] = true; fdApply(sub); const g = [...document.querySelectorAll(".gh[data-fd]")].find(x => x.dataset.fd === k); if (g) { g.scrollIntoView({block:"start"}); window.scrollBy(0, -jOff()); } } });
 document.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".gh[data-fd]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.click(); } });

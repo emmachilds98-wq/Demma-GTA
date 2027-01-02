@@ -1056,6 +1056,7 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2027-01-02","Shorter pages: Side missions fold into groups with the first 12 of each showing, and a chapter shows your next 6 missions with the rest one tap away. Continue your journey on Home opens your next mission. Collections has a Grab next list of finds open now, with map buttons.",""],
   ["2027-01-02","Search now says plainly when nothing in the guide has that name, so you know it may not be in the game. Character Studio fits the whole figure on a phone before you pick anything.",""],
   ["2027-01-02","Search finds Character Studio, Vehicle Garage, World and Guides by name, and \"Lucia outfit\", \"Jason clothes\" or \"Lucia safehouse\" now go to the right place. The map no longer carries the Missions heading above it.",""],
   ["2027-01-02","Satellite map, round two: straighter walls and corners, finer grass and trees up close. If you saved it for offline, save it again.",""],
