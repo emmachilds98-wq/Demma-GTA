@@ -1419,4 +1419,18 @@ const SHORT = {
 "mt15":"On a pew in the abandoned church in Bonanza.",
 "mt16":"At the top of the ranger tower in Mount Kalaga park.",
 "mt17":"On the sleeping mat at the Lover's rock camp.",
+/* Side quests (C9, 2 Jan 2027) */
+"sq0-0":"Scan the 'Don't Flush' poster in the Corsair Key toilet with WAiNK, then meet Dr. Merle at Frank's Waffles at night.",
+"sq0-1":"Break into Freddie's compound once, talk on the intercom, then return when he texts and go in the other way.",
+"sq0-2":"Two protests start it, in either order (Noah and Rosebud), then Twin Flames and Dodo, Rise!.",
+"sq0-4":"Lucia only: knock out the two junkies by the van and drive it to the Cellerica warehouse in Belville.",
+"sq2-1":"Deliver each car Moses texts to his Port Gellhorn shop, then collect the Sultan and register it at once.",
+"sq2-4":"Go alone to the Circles of Hell house between midnight and 4 a.m. for a permanent health boost.",
+"sq3-0":"Lucia only: take Andy's five jobs in order from their Belville house.",
+"sq3-2":"Check Randy's Wish List in the pause Map's Robberies tab, not the phone, and collect what they want.",
+"sq3-3":"Take out Tyrone's Kitty Litter labs; in Spin On This, chase Rocky through the tunnel.",
+"sq3-4":"Yasmani sends phone jobs after Boobie Time; use their winch truck for the Mega Mart ATM.",
+"sq3-5":"Steal the police cruiser for Billy's Impaler job, then do the raceway robbery in Hometown Heroes.",
+"sq3-7":"Rob Dunk's three drug stashes in Kelly County and sell what you find at his trailer.",
+"sq4-0":"Jason only: after Pool Day, fly Pete's timed drops; the hangar safe code is 3718.",
 };
