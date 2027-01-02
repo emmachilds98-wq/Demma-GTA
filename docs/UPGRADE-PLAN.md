@@ -23,7 +23,7 @@ Size: S = one short batch, M = most of a day, L = several sessions.
 | # | Work | Lane |
 |---|---|---|
 | ~~G1~~ | Gun area as the worked example: ranking with reasons, "Is it good?", the shared Linked box (`relBox`) on every item page, shops list the guns they sell. On main 2 Jan | App |
-| G2 | Gun facts refreshed from the sources (never started; only touches `data/weapons.js`) | Content, S |
+| ~~G2~~ | ~~Gun facts refreshed from the sources~~ Done 2 Jan: shop guns' prices and ratings checked against a full list; Kozlov Hind and W-22 fixed, differences in CONFLICTS. No patch since 8 Dec changed a weapon. Special versions and gun parts not rechecked | Content, S |
 | G3 | Map: pick several pins from map search; each collection quest as its own pin group, easy to clear | App |
 
 ## Stage 1: connect everything (brief parts 3, 8, 9)
