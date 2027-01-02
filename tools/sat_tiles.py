@@ -69,9 +69,13 @@ def prep(tmp):
     small, mid = area < 330, (area >= 330) & (area < 1200)
     of = lambda ids, q: np.array(ids, "u1")[(q * len(ids)).astype(int).clip(0, len(ids) - 1)]
     pick[:] = of([1, 1, 2, 2, 3, 3, 4, 5, 6, 14], r); pick[mid] = of([1, 2, 3, 3, 4, 5, 6, 7, 10, 13], r[mid]); pick[small] = of([8, 8, 9, 10, 10, 11, 11, 12, 13, 13, 5, 3], r[small]); pick[tank] = 1; pick[((thick < 4.2) & (area > 90)) | ((thick < 9) & (area > 22 * thick ** 2)) | ((thick < 5) & (box > 12 * thick)) | ((box > 45) & (area < .25 * box ** 2) & (area < 1500))] = 2  # tanks white; rails, pipes and walkways concrete
-    pick[0] = 0; pick[area < 30] = 0  # slivers take the colour next to them
+    J, m = nd.label(cv2.dilate((K == ROOF).astype("u1"), np.ones((5, 5), "u1"))); size = np.array([0] + [max(a.stop - a.start, b.stop - b.start) for a, b in nd.find_objects(J)]); home = np.zeros(n + 1, "i4"); home[L[K == ROOF]] = J[K == ROOF]; del J
+    pick[(size[home] > 200) & (pick >= 8) & (pick <= 13) & (thick < 9)] = 2  # no roof tiles on a stretch of viaduct
+    thin = (size[home] > 90) & (thick < 4.6); pick[0] = 0; pick[area < 30] = 0; pick[thin] = 2; pick[0] = 0  # slivers take the colour next to them
     T[:] = pick[L]; T[onroof] = ONROOF; T[lane] = LANE; del L
     L, n = nd.label(K == WATER); area = np.bincount(L.ravel()); home = cv2.blur((K == ROOF).astype('f4'), (45, 45)); home = np.bincount(L.ravel(), home.ravel()) / np.maximum(area, 1); p = (area < 700) & (home > .05); p[0] = False; T[p[L]] = POOL  # a small pond in the wild is not a swimming pool
+    # blocks: buildings that touch, with room round them, for walls()
+    L, n = nd.label(cv2.dilate(((K == ROOF) | onroof).astype("u1"), np.ones((5, 5), "u1"))); np.save(tmp + "/blocks.npy", np.array([(a.start, b.start, a.stop, b.stop) for a, b in nd.find_objects(L)], "i4")); np.save(tmp + "/block.npy", np.where(L > 0, (L - 1) % 65000 + 1, 0).astype("u2")); del L
     np.save(tmp + "/tone.npy", T); np.save(tmp + "/map5.npy", M)
 
 # ---- textures made here, all wrapping, in map pixels so neighbouring tiles agree ----
@@ -102,7 +106,8 @@ def stamps(seed, step, lo, hi, palm):
             h *= .45 + .55 * r / hi; iy, ix = np.ix_((np.arange(-k, k + 1) + y) % N, (np.arange(-k, k + 1) + x) % N); m = h > H[iy, ix]
             for a, v in ((H, h), (V, int(g.random() * 255)), (DX, -xx), (DY, -yy)): a[iy, ix] = np.where(m, v, a[iy, ix])
     leaf = nd.gaussian_filter(np.random.default_rng(seed + 50).standard_normal((N, N)).astype("f4"), 2.6, mode="wrap"); leaf /= leaf.std()
-    big = H * 16 + (0 if palm else leaf * 1.1) * (H > 0); L = np.zeros((N, N), "f4"); L[1:, 1:] = big[1:, 1:] - big[:-1, :-1]
+    fine = nd.gaussian_filter(np.random.default_rng(seed + 60).standard_normal((N, N)).astype("f4"), 1.2, mode="wrap"); fine /= fine.std()
+    big = H * 16 + (0 if palm else leaf * 1.1 + fine * .55) * (H > 0); L = np.zeros((N, N), "f4"); L[1:, 1:] = big[1:, 1:] - big[:-1, :-1]
     return [(H * 255).astype("u1"), V, DX, DY, np.clip(L * 42 + 128, 0, 255).astype("u1")]
 
 def units():
@@ -122,8 +127,10 @@ def t7(x, y):
     return np.asarray(Image.open(p).convert("RGB")) if os.path.exists(p) else None
 def crop7(x, y):
     """the zoom-7 source under zoom-8 tile x,y, with its margin"""
-    p = PAD // 2; n = F // 2; X, Y = x * 1024 - p, y * 1024 - p; o = np.empty((n, n, 3), "u1"); o[:] = SEA
-    for ty in range(Y // 2048, (Y + n - 1) // 2048 + 1):
+    p = PAD // 2; n = F // 2; return rect7(x * 1024 - p, y * 1024 - p, n, n)
+def rect7(X, Y, n, m):
+    o = np.empty((m, n, 3), "u1"); o[:] = SEA
+    for ty in range(Y // 2048, (Y + m - 1) // 2048 + 1):
         for tx in range(X // 2048, (X + n - 1) // 2048 + 1):
             t = G["c"].get((tx, ty)); 
             if t is None:
@@ -131,9 +138,45 @@ def crop7(x, y):
                 if t is None: continue
                 if len(G["c"]) > 9: G["c"].pop(next(iter(G["c"])))
                 G["c"][(tx, ty)] = t
-            a0, b0 = max(X, tx * 2048), max(Y, ty * 2048); a1, b1 = min(X + n, tx * 2048 + 2048), min(Y + n, ty * 2048 + 2048)
+            a0, b0 = max(X, tx * 2048), max(Y, ty * 2048); a1, b1 = min(X + n, tx * 2048 + 2048), min(Y + m, ty * 2048 + 2048)
             o[b0 - Y:b1 - Y, a0 - X:a1 - X] = t[b0 - ty * 2048:b1 - ty * 2048, a0 - tx * 2048:a1 - tx * 2048]
     return o
+def corners(p):
+    """a short slanted cut between two long walls is a rounded-off corner: bring the corner back (sixteenths of a metre)"""
+    out, n = [], len(p)
+    if n < 5: return p
+    e = np.roll(p, -1, 0) - p; L = np.hypot(*e.T); skip = set()
+    for i in range(n):
+        a, b = (i - 1) % n, (i + 1) % n; j = (i + 1) % n
+        if i in skip: continue
+        if L[i] < 42 and L[a] > 34 and L[b] > 34:
+            cr = e[a][0] * e[b][1] - e[a][1] * e[b][0]
+            if abs(cr) > .8 * L[a] * L[b]:
+                u = ((p[j] - p[i])[0] * e[b][1] - (p[j] - p[i])[1] * e[b][0]) / cr; q = p[i] + u * e[a]
+                if u >= 0 and np.hypot(*(q - p[i])) < 44: out.append(q); skip.add(j); continue
+        out.append(p[i])
+    if 0 in skip and len(out) > 4: out = out[1:]  # the cut ran over the start of the outline
+    return np.array(out)
+def walls(i):
+    """block i (buildings that touch): its outline as straight walls, in zoom-7 pixels of the whole map. Worked out from the whole block, so every tile gets the same walls"""
+    if i not in G["w"]:
+        y0, x0, y1, x1 = (int(v) * 4 for v in G["blocks"][i]); A = rect7(x0, y0, x1 - x0, y1 - y0); k = classes(A.astype("f4"))
+        t = np.asarray(G["tone"][y0 // 4:y1 // 4, x0 // 4:x1 // 4]); t = cv2.resize(cv2.dilate((t == ONROOF).astype("u1"), np.ones((5, 5), "u1")), (k.shape[1], k.shape[0]), interpolation=cv2.INTER_NEAREST); k[(t > 0) & np.isin(k, (MAIN, SIDE, HWY, GROUND))] = ROOF
+        own = np.asarray(G["block"][y0 // 4:y1 // 4, x0 // 4:x1 // 4]) == i % 65000 + 1; k[cv2.resize(own.astype("u1"), (k.shape[1], k.shape[0]), interpolation=cv2.INTER_NEAREST) == 0] = GROUND  # not the neighbours
+        big = cv2.resize(blur((k == ROOF).astype("f4"), 1.5), None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC); C, _ = cv2.findContours((big > .5).astype("u1"), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+        G["w"][i] = [(corners(cv2.approxPolyDP(c, 8, True).reshape(-1, 2).astype("f8")) + .5) / 4 + (x0, y0) for c in C if cv2.contourArea(c) > 500]
+        if len(G["w"]) > 900: G["w"].pop(next(iter(G["w"])))
+    return G["w"][i]
+def straight(x, y, mask):
+    """the soft roof mask of zoom-8 tile x,y with every block of normal size redrawn from walls(); long viaducts keep their curves"""
+    X, Y = x * 256 - PAD // PM, y * 256 - PAD // PM; n = F // PM; B = G["blocks"]; hit = np.flatnonzero((B[:, 0] < Y + n) & (B[:, 2] > Y) & (B[:, 1] < X + n) & (B[:, 3] > X)); keep = np.ones((F, F), "u1"); P = []
+    for i in hit:
+        y0, x0, y1, x1 = B[i]
+        if max(y1 - y0, x1 - x0) > 420: continue
+        P += walls(int(i)); sub = crop5(G["block"], x, y, PAD // PM, 0) if i == hit[0] or "sub" not in locals() else sub; keep[cv2.resize((sub == (i % 65000) + 1).astype("u1"), (F, F), interpolation=cv2.INTER_NEAREST) > 0] = 0
+    o = np.zeros((F, F), "u1")
+    if P: cv2.fillPoly(o, [np.round((p * 2 - (x * S - PAD, y * S - PAD)) * 16).astype("i4") for p in P], 255, cv2.LINE_AA, 4)
+    return np.maximum(mask * keep, o / np.float32(255))
 def crop5(a, x, y, m, fill):
     """the 1 m map under zoom-8 tile x,y with m metres of margin"""
     X, Y, n = x * 256 - m, y * 256 - m, 256 + 2 * m; o = np.empty((n, n) + a.shape[2:], a.dtype); o[:] = fill
@@ -158,6 +201,7 @@ def paint(x, y):
     W = []
     for c in range(9): W.append(blur((k7 == c).astype("f4"), 1.5))
     k7 = np.argmax(np.stack(W), 0); W = np.stack([np.clip(up2(blur((k7 == c).astype("f4"), 1.7)), 0, 1) ** 5 for c in range(9)]); W /= W.sum(0) + 1e-9
+    if W[ROOF].max() > .01: new = straight(x, y, W[ROOF]); W[:ROOF] *= ((1 - new) / np.maximum(1 - W[ROOF], .02)).clip(0, 50); W[ROOF] = new; gap = (1 - W.sum(0)).clip(0, 1); near = np.stack([blur(W[c], 7) for c in range(ROOF)]) + 1e-5; W[:ROOF] += gap * near / near.sum(0); W /= W.sum(0) + 1e-9  # what lies beside the wall fills any gap
     wat, sand, green, ground, main, side, dirt, hwy, roof = W
     lum = lumof(up2(A7).astype("f4")); n = lambda k, size: noise(k, size, X0, Y0)
     n03, n1, n4, n14, n45, n220 = n(0, .35), n(1, 1.1), n(2, 4), n(3, 14), n(4, 45), n(5, 220); grain = n(5, .18)
@@ -182,7 +226,7 @@ def paint(x, y):
     if sand.max() > .01:
         wet = s(blur(wat, 22), .04, .45); put(sand, mix(C(206, 188, 150), C(150, 130, 98), wet * .75), 1 + .03 * grain + .035 * n03 + .03 * n1 + .03 * n14 + .03 * n45)
     road = main + side + hwy + dirt; dR = dist(1 - road); dB = dist(1 - roof)
-    lawn = mix(mix(C(84, 98, 50), C(108, 108, 62), s(n14 + .8 * n45, -.3, 1.9)), C(62, 78, 38), s(n4 + .5 * n220, .2, 1.8)); lawn = lawn * (1 + .07 * grain + .08 * n03 + .05 * n1)[..., None]
+    lawn = mix(mix(C(84, 98, 50), C(108, 108, 62), s(n14 + .8 * n45, -.3, 1.9)), C(62, 78, 38), s(n4 + .5 * n220, .2, 1.8)); lawn = lawn * (1 + .11 * grain + .09 * n03 + .05 * n1)[..., None]
     wood = up5(blur(g5, 9), 110)
     if green.max() > .01: put(green, lawn * rel[..., None])
     # town ground: paving by the road, then yards, lawns and concrete
@@ -233,12 +277,14 @@ def paint(x, y):
         c = up5(cmap, 40); flat = up5(flat, 40); base = blur(lum * roof, 60) / np.maximum(blur(roof, 60), .02); det = np.clip((lum - base) / 62, -.55, .3); dr = dist(roof)
         rows = 1 + (1 - flat) * .05 * np.sin((np.arange(F) + Y0)[:, None] * 1.1)  # tile courses
         k = (1 + det) * rows * (1 + .02 * grain + .025 * n03 + .03 * n4 + .035 * n14 + flat * .03 * n1)
-        rim = flat * s(.55 - dr, 0, .15); inner = flat * s(.3 - np.abs(dr - .85), 0, .2); k *= 1 + .1 * rim - .16 * inner; c = c * k[..., None]
+        seam = flat * (s(np.abs(((np.arange(F) + X0)[None] % 26) - 13) - 12, 0, 1) * .05 + s(np.abs(((np.arange(F) + Y0)[:, None] % 88) - 44) - 43, 0, 1) * .04) * s(dr, 1, 1.3); k *= 1 - seam  # sheets of roofing felt
+        rim = flat * s(.45 - dr, 0, .12); inner = flat * s(.3 - np.abs(dr - .85), 0, .2); k *= 1 + .06 * rim - .2 * inner; c = c * k[..., None]
         H, V, DX, DY = (t[np.ix_(iy, ix)] for t in TX["unit"]); okm = (s(dr, 2.4, 2.6) * (flat > .9) * s(det, -.12, -.06) * .34).astype("f4")
         at = cv2.remap(okm, gx + DX, gy + DY, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); u = ((at > V / 255 + .004) & (H > 0)).astype("f4")
         c *= (1 - .45 * np.clip(blur(move(u, 5), .8) - u, 0, 1))[..., None]; c = mix(c, H[..., None].astype("f4") * np.array((.97, .97, .95), "f4"), blur(u, .6) * .9); O[:] = O * (1 - roof[..., None]) + c * roof[..., None]
     # thin map lines (walls, piers, fences) everywhere else
     O *= (1 - .3 * s(blur(lum, 5) - lum, 5, 22) * (1 - roof) * (ground + wat * .6 + side * .5))[..., None]
+    O += .45 * (O - blur(O, 1.1))  # a last touch of sharpness
     return np.clip(O[PAD:-PAD, PAD:-PAD] * 1.05 + 2, 0, 255).astype("u1")
 
 def one(a):
@@ -254,7 +300,7 @@ def one(a):
                 dep = s(up5(blur(lumof(M) * w5, 5) / np.maximum(blur(w5, 5), .05), 110), 122, 158)[..., None]; c = np.array((13, 50, 66), "f4") * (1 - dep) + np.array((24, 86, 96), "f4") * dep
                 sho = np.clip(up5(blur(1 - w5, 7), 110) * 1.5 - .1, 0, .75)[..., None]; c = c * (1 - sho) + np.array((74, 128, 120), "f4") * sho
                 c = c * (1 + .045 * noise("w", 1.6, X0, Y0) + .03 * noise(3, 14, X0, Y0) + .03 * noise(5, 220, X0, Y0) + .02 * noise(1, 1.1, X0, Y0))[..., None]; t = np.clip(c[PAD:-PAD, PAD:-PAD] * 1.05 + 2, 0, 255).astype("u1")
-            else: land += 1; Image.fromarray(t).save(f"{out}/ms/8/{2 * x + i}_{2 * y + j}.webp", quality=56, method=4)
+            else: land += 1; Image.fromarray(t).save(f"{out}/ms/8/{2 * x + i}_{2 * y + j}.webp", quality=62, method=4)
             Z[j * S:j * S + S, i * S:i * S + S] = t
     im = Image.fromarray(Z)
     if land: im.resize((S, S), Image.BOX).save(f"{out}/ms/7/{x}_{y}.webp", quality=60, method=4)
@@ -276,9 +322,9 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(4, mp.get_context('fork')) as p:
             for z in range(5, -1, -1): os.makedirs(f"{G['out']}/ms/{z}", exist_ok=True); L = sorted({(x // 2, y // 2) for x, y in L}); print(f"z{z}", sum(1 for n in p.map(halve, [(z, *t) for t in L]) if n), flush=True)
     else:
-        G.update(src=sys.argv[2], out=sys.argv[3], c={}); tmp = G["out"] + "/tmp"; [os.makedirs(d, exist_ok=True) for d in (tmp, *(f"{G['out']}/ms/{z}" for z in (6, 7, 8)))]
+        G.update(src=sys.argv[2], out=sys.argv[3], c={}, w={}); tmp = G["out"] + "/tmp"; [os.makedirs(d, exist_ok=True) for d in (tmp, *(f"{G['out']}/ms/{z}" for z in (6, 7, 8)))]
         if not os.path.exists(tmp + "/map5.npy"): prep(tmp); print(f"whole map read {time.time() - t0:.0f}s", flush=True)
-        G["tone"], G["map5"] = np.load(tmp + "/tone.npy", mmap_mode="r"), np.load(tmp + "/map5.npy", mmap_mode="r"); textures(); print(f"textures {time.time() - t0:.0f}s", flush=True)
+        G["tone"], G["map5"] = np.load(tmp + "/tone.npy", mmap_mode="r"), np.load(tmp + "/map5.npy", mmap_mode="r"); G["blocks"], G["block"] = np.load(tmp + "/blocks.npy"), np.load(tmp + "/block.npy", mmap_mode="r"); textures(); print(f"textures {time.time() - t0:.0f}s", flush=True)
         L = sorted(tuple(map(int, f[:-5].split("_"))) for f in os.listdir(G["src"] + "/mt/7") if f.endswith(".webp"))
         if sys.argv[4] == "box": b = list(map(int, sys.argv[5:9])); L = [t for t in L if b[0] <= t[0] <= b[2] and b[1] <= t[1] <= b[3]]
         else: L = L[int(sys.argv[4])::int(sys.argv[5])]
