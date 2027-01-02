@@ -1,6 +1,6 @@
 # 3D Lucia and Jason: the plan
 
-*Written 30 Dec 2026 for the team that will build it. It stands on its own. Prices and licences were read on 30 Dec 2026; check them again before paying or installing. Nothing below has been built yet unless it says so.*
+*Written 30 Dec 2026 for the team that will build it. It stands on its own. Prices and licences were read on 30 Dec 2026; check them again before paying or installing. Nothing below has been built yet unless it says so; **§14 has the current status**.*
 
 ## 0. Read this first
 **What this is**: a dress-up page in a private, non-commercial fan guide to GTA VI, used by the two people playing it. We are making our own turning 3D figures of Lucia and Jason so outfits can be tried on. Both are fictional adult characters. The figures always wear clothes or plain underwear.
@@ -266,5 +266,33 @@ The hook is live on `main` in `js/vi.js` (search `VI3D`). A script sets:
 
 ## 13. Not checked
 The MetaHuman steps come from Epic's documentation and were not tried. Not known: how close MetaHuman's presets and tools can get to these two faces, how scriptable MetaHuman Creator is on this PC, its exact slider names, and speed on Emma's iPhone. Stage 1 and 2 answer all four.
+
+## 14. Status and customisation (added 30 Dec 2026, evening)
+**Status (2 Jan 2027, 05:30)**: Lucia's face (v39), body with nine sliders, and her default look are built and work in a phone-size test page on Emma's PC. Files are in the **private** pictures repo, branch `claude/project-thread-nslctd`: `figure3d/lucia/` (notes, sheets, scripts) and the newest `figure3d/webtest-v*/` (slot list from v16 on: `data/slots.json`). Large files are only on the PC, in `D:\DemmaFigures` and its dated backups. The page is not on any site and has not been tried on a real phone. Finish checking the MetaHuman licence for web use before putting it on one.
+
+- **Default look**: what she wears when first played freely, at the start of Chapter 2: long loose waves, no make-up, black biker jacket (our own back design), pale cami, black cargo trousers, dark belt, charcoal high-tops, thin gold hoops and bracelet, short bare nails.
+- **Swappable now**: hair, make-up, top, bottoms, belt, jacket, shoes, earrings, bracelet, nails. **Empty slots**: lipstick, necklace, left wrist, rings, glasses, hat, piercings, grills, tattoos.
+- **What made her look like a Sim** (Emma, 31 Dec): the page's flat lamps and grey background, no light passing through skin, and over-smoothed painted skin. Fixed in v30 to v32 with sky light, light spreading under the skin, the original MetaHuman skin map tinted to her tone, and hair drawn as single strands. Judge likeness only at a game picture's own angle, lens and expression.
+- **Since v32**: golden skin and low warm sun (v33), curlier waves and single-hair brows (v34), leather, fabric and knit detail (v35), hands, trainers, cleaner trousers and a working Shoulders slider (v36), relaxed pose with breathing and blinking, switchable, plain pose kept (v37). Brows, eyes, lips and matte jacket (v38). Face shape fitted to three calm salon views, clearer eyes and lids, finer lashes, fuller brows, more even and lighter skin (v39). How to rebuild: top of `LUCIA-NOTES.md`.
+- **Waiting for Emma**: default shoulders, current or about 1.6 cm narrower each side (preset `v35-slim-shoulders`). The default stays as it is until she picks.
+- **Weakest parts**: skin outdoors lighter than in Rockstar's sunset stills, brow tails too solid, lashes a little heavy, closed eyelid slightly puffy in a blink, trainers a little chunky. First download 8 MB. Never tested on a real phone: do that before she goes in the app.
+
+**Emma's answers** (31 Dec): yes to starting the body; body "looks good so far"; asked for the strongest version to be rebalanced (done, waiting for her view); asked for the default look with swappable parts. Not approved: a wider clothes range, Jason, going online. Choices made while she slept are listed in `LUCIA-NOTES.md`.
+
+**What she wants to customise**: "We will want to custom the hair, makeup and clothes and jewellery as well as the grills and nails as well as any other in game customisation there is for her so we should have that in mind". Build every part so it can be swapped:
+
+| Part | How it should be built |
+|---|---|
+| Skin | Bare, with her moles. No make-up baked in |
+| Make-up | Overlay textures on the skin layout: eyes, lips, cheeks, each with colour and strength |
+| Brows and lashes | Separate pieces |
+| Hair | One swappable piece per style, colour set by a value, loaded one at a time |
+| Tattoos | Overlay on the same skin layout, for face, neck, arms, torso and legs |
+| Grills | Fitted over a separate teeth mesh, so teeth stay their own piece. Needs a slightly open mouth to show |
+| Nails | Separate from the hands: length, shape and colour |
+| Jewellery, piercings, glasses, hats, masks, watches, bags | Fixed attachment points on ears, nose, neck, wrists, fingers and head. Hats need a flattened version of each hairstyle |
+| Clothes | As in stage 4 |
+
+Save all of it as plain data with each outfit, next to the slider values, so old saved outfits still load. Take the list of what the game offers from the app's own data (`data/looks.js`, `data/shops.js`, `data/outfits.js`) and check it is complete before building each part.
 
 **Sources**: Epic's [MetaHuman licence](https://www.metahuman.com/license), [import](https://dev.epicgames.com/documentation/metahuman/metahuman-creator-import-tools-in-unreal-engine?application_version=5.8) and [export](https://dev.epicgames.com/documentation/metahuman/metahuman-creator-export-tool-in-unreal-engine) guides, [hardware needs](https://dev.epicgames.com/documentation/en-us/metahuman/hardware-requirements?application_version=5.7) and [5.8 notes](https://metahuman.com/news/metahuman-5-8-is-now-available); [core data size](https://note.com/arcnel/n/n971d19572962?hl=en) (one user's report); [Headshot 3](https://www.reallusion.com/character-creator/headshot); [Hunyuan3D licence](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE); [TRELLIS.2 needs](https://eurokommerz.at/blog/image-to-3d-model-generation-gpu-server); [sculpt tool prices](https://hokai.io/guides/best-ai-3d-model-generators-2026); [Skullptor licence](https://raw.githubusercontent.com/ubisoft/ubisoft-laforge-Skullptor/main/LICENSE.txt); [AnyHair](https://github.com/baitouwuya/any-hair); [Hair Tool](https://flippednormals.com/products/hair-tool-for-blender); [GarmentCode](https://pypi.org/project/pygarment) and [its simulator](https://github.com/maria-korosteleva/NvidiaWarp-GarmentCode); [SwiftTailor](https://github.com/Qualcomm-AI-research/garment-gen); [ChatGarment](https://github.com/biansy000/ChatGarment); [OmniFabric](https://github.com/humansensinglab/OmniFabric).
