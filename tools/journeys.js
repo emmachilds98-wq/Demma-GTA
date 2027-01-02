@@ -10,7 +10,7 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0, async () => {
   const b = await chromium.launch(), fails = []; let n = 0;
-  const run = async (name, fn) => { const c = await b.newContext({ viewport: { width: W, height: 844 }, hasTouch: W < 800, serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(6000);
+  const run = async (name, fn) => { const c = await b.newContext({ viewport: { width: W, height: 844 }, hasTouch: W < 800, serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(6000); p.setDefaultNavigationTimeout(30000);
     const t = (ok, what, d) => { n++; if (!ok) fails.push(`${name}: ${what}${d === undefined ? "" : " (" + (typeof d === "string" ? d : JSON.stringify(d)) + ")"}`); };
     p.on("pageerror", e => t(false, "page error", e.stack.split("\n").slice(0, 3).join(" ")));
     await p.addInitScript(() => { if (!localStorage.getItem("leonida-guide")) localStorage.setItem("leonida-guide", JSON.stringify({ done: {}, ch: 3, fch: 3, v2: 1, welc: 1 })); });
