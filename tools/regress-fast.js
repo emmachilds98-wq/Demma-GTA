@@ -3,7 +3,7 @@
 // It cuts regress.js at the comments listed in CUTS (each part starts from the same fresh seeded save) and gives every part the shared helpers.
 // A new scenario goes in regress.js as before. If a cut's comment is reworded, this stops and says so rather than skipping anything.
 const fs = require("fs"), path = require("path"), { spawn } = require("child_process");
-const CUTS = ["  // REVIEW-3 batch 1, clearer cards and pins", "  // HOME-PLAN A and B: Now is the one home", "  // collectible hunt (wave 3 UX lane", "  // 12 Dec 2026 (Emma: \"Bring my progress over\" plus a full transfer check)"];
+const CUTS = ["  // Map index column (6 Dec 2026)", "  // storage safety (5 Dec 2026", "  // REVIEW-3 batch 1, clearer cards and pins", "  // HOME-PLAN A and B: Now is the one home", "  // collectible hunt (wave 3 UX lane", "  // 12 Dec 2026 (Emma: \"Bring my progress over\" plus a full transfer check)"];
 const src = fs.readFileSync(path.join(__dirname, "regress.js"), "utf8").split("\n"), arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : ""; };
 const start = src.findIndex(l => l.startsWith("  // first screen (REVIEW-2 item 9)")), end = src.findIndex(l => l.startsWith("  await b.close(); srv.close();"));
 const at = CUTS.map(c => { const H = src.map((l, i) => l.startsWith(c) ? i : -1).filter(i => i >= 0); if (H.length !== 1) { console.log(`regress-fast: cut "${c.trim()}" found ${H.length} times; fix CUTS`); process.exit(1); } return H[0]; });

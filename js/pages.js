@@ -138,7 +138,7 @@ const ipHtml = id => {
 /* 2 Jan 2027 (upgrade plan A2): never lose your place. ipTrail holds the pages opened one from another, so Back goes to the one before;
    pgRet holds the page (and its trail) you left for the map or another screen, so Back opens it again at the same spot. Nothing here is saved. */
 let ipTrail = [], pgRet = [];
-const IPLEAD = "[data-jump],[data-pin],[data-mpin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc],[data-mly],[data-lyo],[data-mq],[data-matm],[data-wpt],[data-msmap],[data-qshow],[data-qstep],[data-go2],[data-sub]";
+const IPLEAD = "[data-jump],[data-pin],[data-mpin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc],[data-mly],[data-lyo],[data-mq],[data-matm],[data-wpt],[data-msmap],[data-qshow],[data-qstep],[data-go2],[data-sub],a[href^='#vi/']";
 const pgKeep = () => { const el = $("#itemPg"); if (el.hidden || !ipCur) return; const t = pgRet[pgRet.length - 1]; if (t && t.id === ipCur && t.h === navHash() && t.d === navDepth()) pgRet.pop(); pgRet.push({h:navHash(), d:navDepth(), id:ipCur, y:el.scrollTop, trail:ipTrail.slice()}); if (pgRet.length > 20) pgRet.shift(); };
 const ipTo = (id, y) => { if (!ipOpen(id)) return false; const el = $("#itemPg"); el.scrollTop = y; requestAnimationFrame(() => { if (ipCur === id) el.scrollTop = y; }); return true; }; /* twice: folds and pictures can still be settling */
 /* Back inside a page opened from another page: true when it went to the one before */
