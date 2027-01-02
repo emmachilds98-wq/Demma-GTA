@@ -174,4 +174,8 @@ const RELS = [
  ["m5-9","with","brian-heder","his marina"],
  ["m5-9","with","cal-hampton","you drive to his house"],
  ["m5-9","with","giorgio-gallo","the target"],
+ /* Side quests, secrets and encounters: people */
+ ["e86","with","bret-vogel","one of Bret's legendary animals"],
+ ["e118","with","mandy","Mandy's house"],
+ ["e124","with","boobie-ike","in Boobie's crew"],
 ];
