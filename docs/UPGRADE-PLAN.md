@@ -34,7 +34,7 @@ Size: S = one short batch, M = most of a day, L = several sessions.
 | **A3** | Car, gun and people names in text become links | Mission, secret, find, shop and place names link already; these three never do. 193 car pages name another car | App, S |
 | **A4** | A page per character: who they are, missions, quests, where to meet them, what they unlock, who they know | Tapping a person opens a picture and nothing else. Later people are only counted ("8 more appear"), which breaks the rule that nothing is hidden: show them with a chapter label | App, M |
 | **C1** | Fill `RELS` rows for what no data file says: each mission's people, places, cars, guns, rewards and needs; then side quests, secrets and encounters | Only story facts we already hold, so mostly sorting, little research | Content, L. Chapter 3 first, then 2, 1, 4, 5. People rows (`with`) show once A4 is live |
-| **C2** | Give the 77 finds with no area one | Area pages can't list them | Content, S |
+| ~~C2~~ | ~~Give the 77 finds with no area one~~ Done 2 Jan: 25 given an area; the other 52 are spread over several areas or their spot isn't known, so none was guessed | Area pages can't list them | Content, S |
 | **Q1** | Extend the link check: wrong type for the kind, and doubled links. Missing records already fail the check | Brief part 14 | App, S, with A1 |
 
 Done when: no story mission, gun, find or person page is a dead end, and every link leads back.
