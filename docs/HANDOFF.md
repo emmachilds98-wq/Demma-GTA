@@ -41,7 +41,7 @@
 
 ## 2. State (29 Dec 2026)
 - **Live**: https://emmachilds98-wq.github.io/Demma-GTA/ serves `main`. Cloud sessions can't open github.io: a green Pages run is the proof.
-- **Size**: 4,833 items, 410 exact pins, 234 dashed, 39 areas, about 8,600 map pins; site 567 MB (deploy fails over 950 MB). `.git` is large; rewriting history needs Emma's OK.
+- **Size** (2 Jan 2027): 5,145 items, 437 exact pins, 290 dashed, 39 areas, about 8,700 map pins; site 630 MB; private site 17,265 files (stops at 19,500) (deploy fails over 950 MB). `.git` is large; rewriting history needs Emma's OK.
 - **Protection**: `tools/inventory.json` lists every id; the checker fails if one disappears without a "moved" entry.
 - **Already in the app** (don't rebuild): chapter bar that never touches progress; all-chapter search with everyday-question answers; grouped map with Hide spoilers, Near here, Getting around layer and routes; Your look with outfits; walkthroughs with "If it goes wrong"; Hunt list; My stuff with garages and builders; full pages for cars, guns, finds, shops and looks; Missables; Known bugs; notes, own pins, backup, offline, self-update.
 - **What to do next**: `docs/UPGRADE-PLAN.md` (ranked). **Sources**: `docs/SOURCES.md`. **Checks**: `docs/CHECKS.md`.
