@@ -329,3 +329,5 @@ Our 613 card spots come from fan maps; GTA Playbook maps all 480 cards (one per 
 - Sniper ratings (Laird 350, SM-69, SMS-01, FF-SR, FF-50): lists differ on accuracy, handling and range (a fitted scope raises them). The app keeps the higher set; ProgressBar and GTA Viki give 7.0 to 8.0 accuracy. Not changed.
 - "Girardi Vero" (w76) has no ratings and the same price as the Girardi Verro (w33); full gun lists show only the Verro. Probably the same gun. Row kept (ids are never removed).
 - 2 Jan 2027, r71 VR gamer's hours: one map says 2–6:30 p.m., a TikTok says 11 a.m.–2 p.m., gtaproguide/gta6gang say who is home is random. Page now says reports differ.
+
+2 Jan 2027 follow-up: refitting on the shared cards (median 5 m) showed most of the 'disagreements' were the fit. 414 card spots now have two maps (solid pins), 29 more are marked Uncertain (Playbook has that card over 300 m away), 58 stay Doubtful, the rest stay single-map. Flamingos: 33 more confirmed. Ahol art: 111 confirmed.
