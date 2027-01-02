@@ -6,3 +6,4 @@ __pycache__/
 .claude/settings.local.json
 _pics/
 _cf/
+tools/.regress-part*.tmp.js
