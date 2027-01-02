@@ -46,7 +46,7 @@ Done when: no story mission, gun, find or person page is a dead end, and every l
 | ~~C3~~ | ~~A short answer on every page that lacks one~~ Done 2 Jan: missions, activities, secrets, encounters and finds (finds wait on `ipFind` showing them). Shop pages have none and weren't in the row | | |
 | ~~A6~~ live 2 Jan | Cars and guns make their short answer from the facts (best use, price, where) | No writing needed for 689 pages | App, S |
 | ~~A7~~ live 2 Jan | Area pages also list missions, finds, cars and guns, and a neighbourhood opens its own list | Areas show only secrets, encounters, activities and shops; 37 neighbourhoods show a few lines | App, M |
-| **C4** | Written place for the cars that only have a map button or a mod shop | 310 of 613 say where one was seen. Use the car-area map layer; say "not known" for the rest | Content, M |
+| **C4** | Written place for the cars that only have a map button or a mod shop | 310 of 613 say where one was seen. Use the car-area map layer; say "not known" for the rest. **First batch done 2 Jan:** `VGET` has 593 of 613 cars (384 with a written spot, 209 with only the areas it is often seen in). Next: second sources for the "one source" rows | Content, M |
 
 ## Stage 3: search that answers (brief part 5)
 | # | Work | Why (measured) | Lane, size |
