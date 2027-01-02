@@ -2,7 +2,27 @@
 
 *The one ranked queue for new work. It turns the user's full product brief (`docs/PRODUCT-BRIEF.md`, 2 Jan 2027) into stages. The audit behind it: `docs/AUDIT-2-JAN-2027.md`. Design and menus: `docs/DIRECTION.md`. Strike a row when it is live, and add new ideas here, not in new files. Older tables, nearly all done: `docs/archive/UPGRADE-PLAN-to-2-Jan-2027.md`.*
 
-**Status: agreed by the user on 2 Jan 2027 and running, smallest jobs first across all stages (S, then M, then L, PC pictures last).**
+**Status (2 Jan 2027, later): the roadmap below sets the order. Stages 0 to 6 further down are nearly all live and keep the detail.**
+
+## Roadmap: the order from 2 Jan 2027
+From the user's two briefs of 2 Jan. What exists and what is missing, feature by feature: `docs/AUDIT-ROADMAP.md`. Extend what is there, never build a second one. Phases 2 to 5 wait for the user to see the audit.
+
+| # | Work | Lane | State |
+|---|---|---|---|
+| **1a** | Search: exact answers first, with typed tests (`tools/journeys.js`) | App | On main 2 Jan |
+| **1b** | C4: "How to get it" near the top of vehicle pages (`VGET`, `vGetBox`); 209 of 613 still without an exact spot | Content + App | App part on main 2 Jan, facts ongoing |
+| **1c** | C7: second sources for the 276 dashed pins | Content | Ongoing |
+| **1d** | Pictures: P1, P4, Q4, then P2 and P3 | Pictures, PC | When the PC is on |
+| **2a** | A16: one "What should I do next?" card on Home, joining Grab next, On your way and Left in Chapter | App, M | **Proposal, needs a yes** |
+| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | After the audit is seen |
+| **2c** | One percentage per area | App, S | After the audit is seen |
+| **2d** | Clear one collection, with a second tap and an undo | App, S | After the audit is seen |
+| **3a** | A19: calmer opening view of the map | App, M | **Proposal, needs a yes** |
+| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | After the audit is seen |
+| **4b** | About 90 records with no linked item (finds 30, cars 30, encounters 13, guns 8, secrets 7) | Content | After the audit is seen |
+| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | After the audit is seen |
+| **5b** | Way into "Got some time?" (`renderPlan`, `js/map.js`) from Home and search | App, S | With 2a |
+| **6** | Polish pass on phone and computer, then remove the old look's code | App | Last |
 
 **The aim**: find it, understand it, see it, do it, see what's next. No new redesign, no id changes, no new tabs. Saved progress stays as it is.
 
@@ -139,7 +159,7 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 | 3D figures | Own thread on the PC |
 | Outfit video on the PC | On hold until the user says |
 
-**Paused or turned down by the user, don't build**: goal or time-based start screen, saved routes, mission info line, scene-only encounters, automatic weekly check, updating the old artifact copy, "N left" map view (V4).
+**Paused or turned down by the user, don't build**: goal or time-based start screen (the roadmap of 2 Jan asks for suggestions again: row 2a, as a proposal), saved routes, mission info line, scene-only encounters, automatic weekly check, updating the old artifact copy, "N left" map view (V4).
 **Skip**: 3D maps, chatbots, accounts, contests, another broad site hunt without a patch or a named gap.
 
 ## Ready to start: a photo for every map pin (private site)
