@@ -118,7 +118,7 @@ const saCar = x => { const same = VDB.filter(r => r[2] === x[2]), cl = (VCLS.fin
   const R = [[4, "top speed"], [5, "acceleration"], [6, "handling"], [7, "off-road driving"]].filter(([k]) => +x[k] > 0).map(([k, n]) => [same.filter(r => +r[k] > +x[k]).length + 1, n, same.filter(r => +r[k] > 0).length]).sort((a, b) => a[0] - b[0]);
   if (R.length && R[0][2] > 3) o.push(R[0][0] <= R[0][2] / 3 ? `Best at ${R[0][1]}: #${R[0][0]} of ${R[0][2]} in ${cl}.` : `An everyday choice in ${cl}: its best stat is ${R[0][1]}, #${R[0][0]} of ${R[0][2]}.`);
   if (i[0]) o.push(`About $${i[0].toLocaleString("en-GB")} to register.`);
-  const sp = typeof VSPOT !== "undefined" && VSPOT[x[0]]; o.push(sp ? `Guides found one ${saCut(sp, 150)}.` : i[4] ? (/^(gift|reward|bought|the |a |an |on |in |at )/i.test(i[4]) ? `Where: ${saCut(i[4], 120)}.` : `Often seen around ${saCut(i[4], 120)}.`) : x[9] ? "It has its own find card, linked below." : "No guide says where to find one yet.");
+  const sp = typeof VSPOT !== "undefined" && VSPOT[x[0]]; const vg = vGet(x[0]); o.push(vg ? vg.how === "unknown" ? vg.where && !/^no fixed spot$/i.test(vg.where) ? saCut(vg.where, 120) + "." : "No fixed spot known yet." : `${{parked:"Parked", driven:"Driven around", mission:"From a mission", bought:"Bought", reward:"A reward"}[vg.how]}${vg.sure === "seen" ? " (seen there, not promised)" : ""}: ${saCut(vg.where || "see below", 120)}${vg.ch > (st.ch || 1) ? ` (Chapter ${vg.ch})` : ""}.` : sp ? `Guides found one ${saCut(sp, 150)}.` : i[4] ? (/^(gift|reward|bought|the |a |an |on |in |at )/i.test(i[4]) ? `Where: ${saCut(i[4], 120)}.` : `Often seen around ${saCut(i[4], 120)}.`) : x[9] ? "It has its own find card, linked below." : "No guide says where to find one yet.");
   return o.join(" "); };
 const saGun = w => { const r = typeof wRankOf === "function" && wRankOf(w), k = typeof WSTOCK !== "undefined" && WSTOCK[w[0]], o = [];
   if (r) { const up = wWhy(w, r.L).up; o.push(`${r.i ? "#" + (r.i + 1) + " of " + r.n : "The best of " + r.n} ${wClsN(w[2]).replace("snipers & marksman", "sniper and marksman rifles")} all round${up.length ? ", with " + wJoin(up.slice(0, 2)) : ""}.`); }
@@ -135,7 +135,7 @@ const ipHtml = id => {
     : ipRow("Class", x[3]) + ipRow("Register to keep", vi[0] ? money(vi[0]) : "") + ipRow("Moses pays", vi[1] && vi[2] === "n" ? "about " + money(vi[1]) : "") + ipRow("Tracker", {n:"None", s:"Standard", a:"Advanced"}[vi[2]] || "") + ipRow("Mod specialist", vi[3] || "");
   const bars = isW ? ipBar("Damage", same, 4, x) + ipBar("Accuracy", same, 5, x) + ipBar("Handling", same, 6, x) + ipBar("Range", same, 7, x)
     : ipBar("Speed", same, 4, x) + ipBar("Acceleration", same, 5, x) + ipBar("Road handling", same, 6, x) + ipBar("Off-road", same, 7, x) + ipBar("Strength", same, 8, x);
-  const get = isW ? wGet(x) : `${vKeep(x)}${!vi.length && typeof VSPOT !== "undefined" && VSPOT[id] ? `<div class="cal t"><b>Where to find one</b><p>Guides found one ${VSPOT[id]}.</p></div>` : ""}${x[9] ? `<div class="cal t"><b>Where to get one</b><div class="jls">${jl(x[9], "t")}</div></div>` : ""}`; /* the same order on every page (plan A5): picture, short answer, main button, key facts, how to get it, then stats and the rest */
+  const get = isW ? wGet(x) : vKeep(x, 1); /* the same order on every page (plan A5): picture, short answer, main button, key facts, how to get it, then stats and the rest */
   const extra = isW ? `${/bank/.test(x[9]) ? '<p class="note">"(bank)" means you pay by card, so you need a BuckMe account.</p>' : ""}${GNOTE[id] ? `<p class="note">${GNOTE[id]}</p>` : ""}${wvWays(x)}`
     : `${vNoMod(x) ? "" : `<button class="ab gbgo" data-cbw="${id}">Build a custom one</button>`}`;
   const sk = isW ? "Damage" : "Speed", rest = same.slice().sort((a, b) => (b[4] || 0) - (a[4] || 0) || a[1].localeCompare(b[1]));
@@ -144,6 +144,7 @@ const ipHtml = id => {
   <h2 id="ipH">${x[1]}</h2><p class="ipsub">${cl}${x[3] && x[3] !== cl ? " · " + x[3] : ""}</p>
   <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
   ${(t => t ? `<div class="iplead sa"><b>Short answer</b><p>${t}</p></div>` : "")(isW ? saGun(x) : saCar(x))}
+  ${isW ? "" : vGetBox(x)}
   ${facts ? `<div class="ipf">${facts}</div>` : ""}
   ${get}
   ${isW && typeof wRankHtml === "function" && wRankOf(x) ? `<div class="cal g wqa"><b>Is it good?</b>${wRankHtml(x)}</div>` : isW && typeof wNow === "function" ? `<div class="cal g wqa"><b>Getting it</b><p class="note">${wNow(x)}</p></div>` : ""}
