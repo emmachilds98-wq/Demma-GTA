@@ -2,7 +2,7 @@
 
 **Owns**: rows in `data/*.js` except pictures; `docs/SWEEP-SEEN.md`, `docs/CONFLICTS.md`, `docs/SOURCES.md`. Map pins: `docs/lanes/map.md`. Looks: `docs/lanes/looks.md`. Older progress: `docs/archive/content-lane-to-28-Dec-2026.md`.
 
-**Next step** (2 Jan 2027): C1, C2, C3, C5, C6, C8, C9 and C10 are done. Now, from the user's 2 Jan brief: C4 first batch is in (`VGET`, 593 cars); now C7 (doubtful card spots, dashed pins, one-source entries).
+**Next step** (2 Jan 2027, later): C4 (`VGET`) and C7 are done for this pass: card, flamingo and Ahol spots checked against a second map, three one-source entries settled. Left: about 276 dashed pins and some one-source details (r65, r74, r119, r123, e8, e158 and others), which need a source not yet seen; second sources for `VGET` rows marked one source. No new PC needed.
 
 **Useful to know**
 - Walkthroughs: `WALKM` (missions) and `WALK` (side jobs) in `data/missions.js`; later additions sit at the end of the file as `Object.assign` lines. The card shows `need`, `fail` ("If it goes wrong"), `done`, `reward`, `u` (unsure) and `src`.
