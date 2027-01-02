@@ -18,9 +18,9 @@ From the user's two briefs of 2 Jan. What exists and what is missing, feature by
 | **2c** | One percentage per area | App, S | On main 2 Jan |
 | **2d** | Clear one collection, with a second tap and an undo | App, S | On main 2 Jan |
 | **3a** | A19: calmer opening view of the map | App, M | Yes from the user 2 Jan; on main 2 Jan |
-| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | Go (audit seen 2 Jan) |
+| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | On main 2 Jan |
 | **4b** | About 90 records with no linked item (finds 30, cars 30, encounters 13, guns 8, secrets 7) | Content | Go (audit seen 2 Jan) |
-| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | Go (audit seen 2 Jan) |
+| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | On main 2 Jan |
 | **5b** | A session planner (15, 30, 60 minutes). The old one was removed on 14 Dec 2026 at the user's request (`renderPlan` in `js/map.js` is unused) | App, S | **Ask first** |
 | **6** | Polish pass on phone and computer, then remove the old look's code | App | Last |
 
