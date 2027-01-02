@@ -161,3 +161,4 @@ Newest first, last 6 only; older entries are at the top of `docs/archive/HISTORY
 - 2 Jan (content lane): C2 done. 25 finds given an area (`COL_REG`); 52 span several areas or have no known spot, so left without. Checks: accuracy 0. Next: C4.
 - 2 Jan (content lane): C1 story missions linked in all chapters (169 rows with secrets and encounters; `data/rel.js`), gap-review rows added to the plan, G2 gun check done. Side quest people rows wait on the checker; other record links wait on `page_audit.js`.
 - 2 Jan (content lane): C3 done (short answers for missions, activities, secrets, encounters, finds in `data/tldr.js`), C1 rounded off. Finds pages need `saBox` in `ipFind` (app). Checks: accuracy and smoke 0. Next: C6 places on mission steps.
+- 2 Jan (content lane): C6, C8 checked (nothing to add without guessing). C7: r145 and r199 confirmed by a second source, r71 hours logged as a clash. Other one-report side details stay marked; C7 is ongoing.

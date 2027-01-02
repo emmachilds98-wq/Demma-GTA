@@ -328,3 +328,4 @@ Our 613 card spots come from fan maps; GTA Playbook maps all 480 cards (one per 
 - Gun check, 2 Jan 2027: Kozlov Hind accuracy and handling were 3.5 and 7.1; Leonida Hub, ProgressBar and GTA Viki say 4.5 and 6.1, now followed. Wortham W-22: $1,100 at the two hunting stores and free from Bret's first deck (GTA6 Guides, Leonida Lab, HeistAtlas).
 - Sniper ratings (Laird 350, SM-69, SMS-01, FF-SR, FF-50): lists differ on accuracy, handling and range (a fitted scope raises them). The app keeps the higher set; ProgressBar and GTA Viki give 7.0 to 8.0 accuracy. Not changed.
 - "Girardi Vero" (w76) has no ratings and the same price as the Girardi Verro (w33); full gun lists show only the Verro. Probably the same gun. Row kept (ids are never removed).
+- 2 Jan 2027, r71 VR gamer's hours: one map says 2–6:30 p.m., a TikTok says 11 a.m.–2 p.m., gtaproguide/gta6gang say who is home is random. Page now says reports differ.
