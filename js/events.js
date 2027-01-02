@@ -18,6 +18,9 @@ const nameIx = () => { if (NIX) return NIX; const m = new Map(), add = (n, a) =>
   GPL.forEach((p, k) => { if (/\s/.test(p[0]) || p[0].length >= 8) add(p[0], {mplc:k}); });
   /* other spellings in card text (content lane, optional NAMEAL in data: {"Starlet Motel": "The Starlet Motel" or an item id}) */
   if (typeof NAMEAL !== "undefined") Object.keys(NAMEAL).forEach(n => { const t = NAMEAL[n], a = m.get(t) || (mapAll("all").some(i => i.id === t) ? {mpin:t} : ALL.some(x => x.id === t) ? {jump:t} : null); if (a) add(n, a); });
+  /* 2 Jan 2027 (upgrade plan A3): cars and guns by their full name open their page; a car also without its year when only one car has that name. One-word gun names (Wrench, Hammer) stay plain text */
+  { const c = {}; VDB.forEach(v => { const n = v[1].replace(/^'\d\d /, ""); (c[n] = c[n] || []).push(v[0]); }); VDB.forEach(v => { if (/\s/.test(v[1])) add(v[1], {ipg:v[0]}); }); Object.keys(c).forEach(n => { if (c[n].length === 1 && /\s/.test(n)) add(n, {ipg:c[n][0]}); }); }
+  WDB.forEach(w => { if (/\s/.test(w[1]) && w[0] !== "w46") add(w[1], {ipg:w[0]}); }); WUNQ.forEach(u => { if (u[2] && /\s/.test(u[1])) add(u[1], {ipg:u[2]}); });
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   NIX = {m, re:new RegExp("(?<![\\w'’-])(" + [...m.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\w’-])", "g")}; return NIX; };
 const nlinkify = el => { if (!el || el.dataset.nl) return 0; el.dataset.nl = 1; const ix = nameIx(), it = el.closest(".it"), sx = el.closest("[data-self]"), self = it ? it.dataset.mid : sx ? sx.dataset.self : "", used = new Set(); let n = 0;
@@ -25,7 +28,7 @@ const nlinkify = el => { if (!el || el.dataset.nl) return 0; el.dataset.nl = 1; 
   while (tw.nextNode()) nodes.push(tw.currentNode);
   nodes.forEach(t => { const tx = t.nodeValue; ix.re.lastIndex = 0; let mm, last = 0; const frag = document.createDocumentFragment();
     while ((mm = ix.re.exec(tx))) { const nm = mm[1], a = ix.m.get(nm); if (used.has(nm) || !a || Object.values(a)[0] === self || (a.mplc !== undefined && String(a.mplc) === self)) continue; used.add(nm);
-      frag.append(tx.slice(last, mm.index)); const b = document.createElement("button"); b.type = "button"; b.className = "nlk"; const k = Object.keys(a)[0]; b.dataset[k] = a[k]; b.textContent = nm; const wk = k === "jump" && wkOf(a[k]); if (wk) { b.classList.add("wk"); b.title = "Full walkthrough in " + wkWhere(wk); } b.setAttribute("aria-label", (k === "jump" ? (wk ? "Full walkthrough: " : "Open the guide for ") : "On the map: ") + nm); frag.append(b); last = mm.index + nm.length; n++; }
+      frag.append(tx.slice(last, mm.index)); const b = document.createElement("button"); b.type = "button"; b.className = "nlk"; const k = Object.keys(a)[0]; b.dataset[k] = a[k]; b.textContent = nm; const wk = k === "jump" && wkOf(a[k]); if (wk) { b.classList.add("wk"); b.title = "Full walkthrough in " + wkWhere(wk); } b.setAttribute("aria-label", (k === "jump" ? (wk ? "Full walkthrough: " : "Open the guide for ") : k === "ipg" ? "Open the page for " : "On the map: ") + nm); frag.append(b); last = mm.index + nm.length; n++; }
     if (last) { frag.append(tx.slice(last)); t.replaceWith(frag); } });
   return n; };
 const nlinkOpen = root => (root || document).querySelectorAll(".it.open > .bdy:not([data-nl])").forEach(nlinkify);

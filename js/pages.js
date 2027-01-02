@@ -96,6 +96,18 @@ const ipStory = id => { let x;
       secs:[["pre", "Before", ipMiss(id), "Before you go"], ["map", "Where", whereRow(x[3], unc(x[4])) + ipSpot(id)], ["st", "What happens", stepsHtml(x[5])], ["ch", "Choices", (X.outcomes || []).length ? `<div class="eoc">${X.outcomes.map(o => `<div><b>${o[0]}</b>${o[2] ? `<span class="bd g">${o[2]}</span>` : ""}<p>${unc(o[1] || "")}</p></div>`).join("")}</div>` : ""], ["tip", "Tips", (X.tips || []).length ? `<ul class="stl">${X.tips.map(t => `<li>${unc(t)}</li>`).join("")}</ul>` : ""], ["aft", "Afterwards", X.after ? `<p>${unc(X.after)}</p>` : ""], ["src", "Source", X.src ? `<p class="note">${unc(X.src)}</p>` : ""]],
       photo:!scene, more:x[3] ? "Encounters in " + REGN[x[3]] : "More encounters", list:ENC.filter(a => a[3] === x[3]).map(a => [a[0], a[1], a[2]])}); }
   return ""; };
+/* 2 Jan 2027 (upgrade plan A6): cars and guns write their own short answer from the facts we hold: what it is best at, the price, and where. Unknown is said, never guessed */
+const saCut = (t, n) => { t = String(t).split(/\. (?=[A-Z])/)[0].replace(/\.$/, ""); if (t.length > n && /[:;]/.test(t)) t = t.split(/[:;]/)[0]; if (t.length > n) { const c = t.slice(0, n), i = Math.max(c.lastIndexOf(", "), c.lastIndexOf(" and ")); t = i > 30 ? c.slice(0, i) : c.replace(/\s+\S*$/, "") + "…"; } return (t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length ? t.replace(/\s*\([^(]*$/, "") : t; };
+const saCar = x => { const same = VDB.filter(r => r[2] === x[2]), cl = (VCLS.find(c => c[0] === x[2]) || [0, "vehicles"])[1].toLowerCase().replace(/^suvs$/, "SUVs"), i = (typeof VINFO !== "undefined" && VINFO[x[0]]) || [], o = [];
+  const R = [[4, "top speed"], [5, "acceleration"], [6, "handling"], [7, "off-road driving"]].filter(([k]) => +x[k] > 0).map(([k, n]) => [same.filter(r => +r[k] > +x[k]).length + 1, n, same.filter(r => +r[k] > 0).length]).sort((a, b) => a[0] - b[0]);
+  if (R.length && R[0][2] > 3) o.push(R[0][0] <= R[0][2] / 3 ? `Best at ${R[0][1]}: #${R[0][0]} of ${R[0][2]} in ${cl}.` : `An everyday choice in ${cl}: its best stat is ${R[0][1]}, #${R[0][0]} of ${R[0][2]}.`);
+  if (i[0]) o.push(`About $${i[0].toLocaleString("en-GB")} to register.`);
+  const sp = typeof VSPOT !== "undefined" && VSPOT[x[0]]; o.push(sp ? `Guides found one ${saCut(sp, 150)}.` : i[4] ? (/^(gift|reward|bought|the |a |an |on |in |at )/i.test(i[4]) ? `Where: ${saCut(i[4], 120)}.` : `Often seen around ${saCut(i[4], 120)}.`) : x[9] ? "It has its own find card, linked below." : "No guide says where to find one yet.");
+  return o.join(" "); };
+const saGun = w => { const r = typeof wRankOf === "function" && wRankOf(w), k = typeof WSTOCK !== "undefined" && WSTOCK[w[0]], o = [];
+  if (r) { const up = wWhy(w, r.L).up; o.push(`${r.i ? "#" + (r.i + 1) + " of " + r.n : "The best of " + r.n} ${wClsN(w[2]).replace("snipers & marksman", "sniper and marksman rifles")} all round${up.length ? ", with " + wJoin(up.slice(0, 2)) : ""}.`); }
+  const p = String(w[9] || "").replace(" (bank)", ""); if (w[0] === "w46") o.push("Ultimate Edition: free from the weapon locker."); else if (p) o.push(/^\$/.test(p) ? `${p} ${k === "h" ? "at hunting shops" : k && !/s/.test(k) ? "at the bigger gun shops" + (/h/.test(k) ? " and hunting shops" : "") : "at gun shops"}${/bank/.test(w[9]) ? ", paid by card (needs a BuckMe account)" : ""}.` : p.replace(/\.$/, "") + ".");
+  const n = WUNQ.filter(u => u[2] === w[0]).length; if (n) o.push(`${n} special version${n > 1 ? "s" : ""} to find.`); return o.join(" "); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ipj]"); if (!b) return; const s = document.getElementById("ips-" + b.dataset.ipj), el = $("#itemPg"), bar = el.querySelector(".iptop"); if (s) el.scrollTo({top:el.scrollTop + s.getBoundingClientRect().top - el.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 8}); });
 const ipHtml = id => {
   if (IPS.test(id)) return ipStory(id);
@@ -114,6 +126,7 @@ const ipHtml = id => {
   return `<div class="win"><div class="iptop"><button class="ipback" type="button" data-ipx>‹ ${isW ? "Gun stats" : "All vehicles"}</button><label class="iptk"><input type="checkbox" data-id="${id}"${st.done[id] ? " checked" : ""}> Got it</label></div>
   <h2 id="ipH">${x[1]}</h2><p class="ipsub">${cl}${x[3] && x[3] !== cl ? " · " + x[3] : ""}</p>
   <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
+  ${(t => t ? `<div class="iplead sa"><b>Short answer</b><p>${t}</p></div>` : "")(isW ? saGun(x) : saCar(x))}
   ${isW && typeof wRankHtml === "function" && wRankOf(x) ? `<div class="cal g wqa"><b>Is it good?</b>${wRankHtml(x)}</div>` : isW && typeof wNow === "function" ? `<div class="cal g wqa"><b>Getting it</b><p class="note">${wNow(x)}</p></div>` : ""}
   ${facts ? `<div class="ipf">${facts}</div>` : ""}
   ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. The "# of" number is its place among the ${cl.toLowerCase()} with that stat.</p>` : !isW && vNoMod(x) ? "" : `<p class="note">Stats not published yet.</p>`}
