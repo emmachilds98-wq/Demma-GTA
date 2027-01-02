@@ -8,7 +8,9 @@ body.vi header.top .brand,body.vi header.top .hmb,body.vi header.top #rfBtn,body
 body.vi header.top .topin{display:none}
 body.vi.vi-q header.top .topin{display:flex}
 body.vi header.top .q{flex:1}
-body.vi.vi-on>main.app,body.vi.vi-on #fabPill,body.vi.vi-on .totop,body.vi.vi-on>header.top .chbar{display:none}
+body.vi.vi-on>main.app,body.vi.vi-on>header.top .chbar{display:none}
+/* Back and Top on the new pages (1 Jan 2027): only once you have scrolled, so nothing is covered at the top; not in the Studio, which has its own bar down there */
+body.vi.vi-on #fabPill:not(:has(#toTop:not([hidden]))),body.vi.vi-on[data-vp=studio] #fabPill,body.vi.vi-on.vi-mo #fabPill{display:none}
 body.vi.vi-on:not(.vi-q)>header.top{display:none}
 body.vi>#vi{display:none}
 body.vi.vi-on>#vi{display:block;outline:0;max-width:1320px;margin:0 auto;padding:14px 16px 0}
@@ -335,13 +337,13 @@ body.vi .vw-nb{display:grid;gap:8px}body.vi .vw-nb details{border:1px solid rgba
 /* Character Studio: Details button and Special tag (js/vi.js cardH) */
 body.vi .vi-it{position:relative}body.vi .vi-det{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,8,22,.78);color:#fff;font:italic 700 15px Georgia,serif;cursor:pointer}body.vi .vi-itp{position:relative}body.vi .vi-spc{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:10px;background:#ffd23f;color:#1a1228;font:800 10.5px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal}body.vi .cidet .lkinfo p{margin:6px 0}
 body.vi .cidet .vi-cur>button{display:none}body.vi .cidet>.lkpic{display:block;width:100%;border:0;padding:0;background:none}body.vi .cidet>.lkpic img{width:100%;max-height:52vh;object-fit:contain}body.vi .cidet .vi-mk{display:flex;margin-top:10px}
-/* Studio tile view (30 Dec 2026): real example figure in the middle, the picked pieces as large tiles around it */
+/* Every rule for these tiles starts with .vi-tcol: .vi-tile alone is the menu tile on More, World and Missions (1 Jan 2027: it squashed them). Studio tile view (30 Dec 2026): real example figure in the middle, the picked pieces as large tiles around it */
 .vi-tcol{position:absolute;top:58px;bottom:84px;width:27%;display:grid;grid-template-rows:repeat(4,1fr);gap:6px;z-index:3}.vi-tcol.l{left:8px}.vi-tcol.r{right:8px}
-.vi-tile{position:relative;min-height:0;display:flex;flex-direction:column;padding:0;border:1px solid var(--vline);border-radius:12px;overflow:hidden;background:#140a2de6;color:#fff;cursor:pointer;text-align:left;font:inherit}
-.vi-tile img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%;display:block;background:#0c0620}
-.vi-tile i{flex:1;display:grid;place-items:center;min-height:0;color:#b9a3e8;opacity:.7}.vi-tile i .vi-i{width:26px;height:26px}
-.vi-tile span{display:block;padding:3px 6px 4px;background:#140a2df2}.vi-tile b{display:block;font-size:11.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vi-tile small{display:block;font-size:10.5px;color:#d7c8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vi-tile:not(.has) b{color:#cdbcf0;font-weight:600}.vi-tile.on{border-color:#ff4fa3;box-shadow:0 0 0 2px #ff4fa366}
+.vi-tcol .vi-tile{position:relative;min-height:0;display:flex;flex-direction:column;padding:0;border:1px solid var(--vline);border-radius:12px;overflow:hidden;background:#140a2de6;color:#fff;cursor:pointer;text-align:left;font:inherit}
+.vi-tcol .vi-tile img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%;display:block;background:#0c0620}
+.vi-tcol .vi-tile i{flex:1;display:grid;place-items:center;min-height:0;color:#b9a3e8;opacity:.7}.vi-tcol .vi-tile i .vi-i{width:26px;height:26px}
+.vi-tcol .vi-tile span{display:block;padding:3px 6px 4px;background:#140a2df2}.vi-tcol .vi-tile b{display:block;font-size:11.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vi-tcol .vi-tile small{display:block;font-size:10.5px;color:#d7c8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vi-tcol .vi-tile:not(.has) b{color:#cdbcf0;font-weight:600}.vi-tcol .vi-tile.on{border-color:#ff4fa3;box-shadow:0 0 0 2px #ff4fa366}
 .vi-tfig{border:0;padding:0;background:none;cursor:pointer;overflow:hidden;width:42%;top:50px;bottom:84px;height:auto;display:flex;justify-content:center;align-items:flex-end}
 .vi-tfig img{height:100%;width:auto;max-width:none;transition:transform .35s ease}.vi-tfig.cam-up img{transform:scale(2.05);transform-origin:50% 0}.vi-tfig.cam-feet img{transform:scale(2.3);transform-origin:50% 100%}
 .vi-cam{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:4px;z-index:4;background:#140a2de6;border:1px solid var(--vline);border-radius:999px;padding:3px}
@@ -357,4 +359,11 @@ body.vi .cidet .vi-cur>button{display:none}body.vi .cidet>.lkpic{display:block;w
 .vi-myl{display:grid;gap:8px}.vi-myr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--vline);border-radius:12px;background:#140a2de6}.vi-myr>div{flex:1;min-width:0}.vi-myr b{display:block}.vi-myr small{color:var(--vmut)}
 @media(max-width:999px){.vi-out:not(.pon){display:none}.vi-studio.tm>.vi-stage{position:sticky;top:calc(var(--vtop) + 4px);z-index:5;height:min(440px,50svh);min-height:340px}}
 @media(min-width:1000px){.vi-studio{grid-template-areas:"tabs stage out" "pt stage out" "cat stage out" "cat strip out";grid-template-rows:auto auto 1fr auto}.vi-ptabs{grid-area:pt}.vi-myl{grid-area:cat}}
-.vi-tile span{width:100%;box-sizing:border-box;min-width:0;text-align:left}.vi-tile{align-items:stretch}
+.vi-tcol .vi-tile span{width:100%;box-sizing:border-box;min-width:0;text-align:left}.vi-tcol .vi-tile{align-items:stretch}
+
+/* Missables rows (1 Jan 2027): Open sits beside the name, so the text below it can use the whole width */
+body.vf .misr{position:relative}body.vf .misr>.lnk{position:absolute;right:8px;top:4px;min-height:44px;padding:0 8px}body.vf .misr .nm{display:block;padding-right:52px}body.vf .misr .bds{margin-top:4px}
+body.vi #bkNag .btn,body.vi #keyNag .btn{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}body.vi #bkNag,body.vi #keyNag{background:#20143f;color:#e9defc;border-bottom:1px solid var(--vline)}
+/* Studio tiles on a phone (1 Jan 2027): the piece's picture fills the tile with its name over the bottom edge; before, the words left the picture a few pixels */
+.vi-tcol .vi-tile.has img{position:absolute;inset:0;height:100%}.vi-tcol .vi-tile.has span{position:relative;margin-top:auto;padding-top:14px;background:linear-gradient(180deg,#140a2d00,#140a2df2 55%)}
+@media(max-width:999px){.vi-tcol .vi-tile.has small{display:none}body.vi .cmpbar{left:12px;right:auto;max-width:calc(100% - 116px)}}

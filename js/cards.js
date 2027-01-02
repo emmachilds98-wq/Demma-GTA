@@ -272,8 +272,10 @@ const MISSM = typeof MISS !== "undefined" ? Object.fromEntries(MISS.filter(r => 
 const MISW = {"": "Gone after Ch ", m: "Missable: grab it during", t: "Timed: goes if you wait", w: "Leaves for a while"};
 const missB = id => { const r = id && MISSM[id]; if (!r || COLN[id]) return ""; const tt = r[2].replace(/"/g, "&quot;"); return `<span class="bd ${r[4] === "w" ? "y" : "r"}" title="${tt}">${r[4] ? MISW[r[4]] : MISW[""] + r[1]}</span>`; };
 const missKind = id => !id ? "" : COLN[id] ? "Find" : /^m\d/.test(id) ? "Mission" : /^sq/.test(id) ? "Side job" : /^r\d/.test(id) ? "Encounter" : /^e\d/.test(id) ? "Secret" : /^a\d/.test(id) ? "Activity" : /^uv/.test(id) ? "Gun" : /^t\d/.test(id) ? "Trophy" : "";
+/* long places end at a full sentence, never in the middle of a word or a tag */
+const missCut = t => { t = t.replace(/<[^>]+>/g, ""); if (t.length <= 300) return t; const s = t.slice(0, 300), i = Math.max(s.lastIndexOf(". "), s.lastIndexOf("; ")); return i > 120 ? s.slice(0, i) + "." : s.replace(/\s+\S*$/, "") + "…"; };
 const missIn = k => { const E = ENDS[k] || {}, L = [];
-  COL.filter(c => dlOf(c) === k).forEach(c => L.push({id:c[0], n:c[2], t:`Get it before ${E.m || "the chapter ends"}. ${c[3]}`.slice(0, 260), w:"", s:""}));
+  COL.filter(c => dlOf(c) === k).forEach(c => L.push({id:c[0], n:c[2], t:missCut(`Get it before ${E.m || "the chapter ends"}. ${c[3]}`), w:"", s:""}));
   (typeof MISS !== "undefined" ? MISS : []).filter(r => r[1] === k).forEach(r => L.push({id:r[0], n:r[0] ? nameOf(r[0]) : r[5], t:r[2], w:r[4] || "", s:r[3]}));
   /* 13 Dec 2026: cards already flagged gone or timed in their own data (M, SIDE and SECRETS flag "x", M flag "t") join the list too */
   const has = new Set(L.map(x => x.id)), one = t => (t || "").replace(/^([\s\S]*?\.)\s[\s\S]*$/, "$1");
@@ -285,7 +287,7 @@ const missIn = k => { const E = ENDS[k] || {}, L = [];
   return L; };
 const missRow = (x, k) => { const dn = x.id && st.done[x.id], kd = missKind(x.id);
   return `<div class="it misr${dn ? " done" : ""}"><label>${x.id ? `<input type="checkbox" data-id="${x.id}"${dn ? " checked" : ""}>` : '<i class="misdot" aria-hidden="true"></i>'}<span><b class="nm">${x.n}</b> <span class="bds">${kd ? `<span class="bd">${kd}</span>` : ""}<span class="bd ${x.w === "w" ? "y" : "r"}">${x.w ? MISW[x.w] : "Gone after Ch " + k}</span>${x.s ? `<span class="bd lo">${x.s}</span>` : ""}</span><small>${x.t}</small></span></label>${x.id ? `<button class="lnk" type="button" data-jump="${x.id}">Open</button>` : ""}</div>`; };
-const missLeft = k => missIn(k).filter(x => x.id ? !st.done[x.id] : 1).length;
+const missLeft = k => missIn(k).filter(x => x.id && !st.done[x.id]).length /* codes have no tick, so they never count as left: Home, Missions and this page show one number */;
 const renderMiss = () => { const el = $("#missList"); if (!el) return; const me = st.ch || 1;
   el.innerHTML = [1, 2, 3, 4, 5].map(k => { const E = ENDS[k] || {}, L = missIn(k), left = L.filter(x => x.id && !st.done[x.id]).length, past = k < me;
     const ord = {m:0, t:1, "":2, w:3}, srt = L.slice().sort((a, b) => (ord[a.w] - ord[b.w]) || ((a.id && st.done[a.id] ? 1 : 0) - (b.id && st.done[b.id] ? 1 : 0)));
