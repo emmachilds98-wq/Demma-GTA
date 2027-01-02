@@ -367,7 +367,7 @@ document.addEventListener("click", e => {
   const hua = e.target.closest("[data-hua]"); if (hua) { huA = hua.dataset.hua; const y = window.scrollY; renderCollect(); window.scrollTo(0, y); return; }
   if (e.target.closest("[data-huhide]")) { st.huHide = !st.huHide; save(); const y = window.scrollY; renderCollect(); window.scrollTo(0, y); return; }
   const huf = e.target.closest("[data-huf]"); if (huf) { const [k, i] = huf.dataset.huf.split(":"), n = +i; if (!isHu(k)) return; const now = huTog(k, n);
-    if (huf.closest("#pinSheet")) { drawLY(); openLY(k, n); } else { const y = window.scrollY; renderCollect(); window.scrollTo(0, y); if (LM) drawLY(); }
+    if (huf.closest(".huin")) { const bx = huf.closest(".huin"); bx.outerHTML = huIn(bx.dataset.huid, k, true); if (LM) drawLY(); } else if (huf.closest("#pinSheet")) { drawLY(); openLY(k, n); } else { const y = window.scrollY; renderCollect(); window.scrollTo(0, y); if (LM) drawLY(); }
     toast(now ? `Found: ${huCnt(k).join(" of ")}${typeof ONEOF !== "undefined" && ONEOF[k] && huGrp(k).gid.filter(x => x === huGrp(k).gid[n]).length > 1 ? " (its other possible spots are ticked too)" : ""}` : "Tick taken off"); return; }
   { const cs = e.target.closest("[data-colshow]"); if (cs) { const v = cs.dataset.colshow; st.colHide = v === "left"; st.colOnly = v === "found" ? 1 : 0; save(); renderCollect(); sync(); return; } } /* 16 Dec 2026: one All / Found / Not found choice */
   if (e.target.closest("[data-colhide]")) { st.colHide = !st.colHide; if (st.colHide) st.colOnly = 0; save(); renderCollect(); sync(); return; }
