@@ -67,7 +67,7 @@ const QBEST = [
   [/^tattoos?$/, [["Clothes and tattoos", "Tattoo menus"], ["Clothes and tattoos", "Big tattoos need a bank"]]],
   [/\bfree (clothes|clothing|hats?|glasses)\b/, [["Little extras", "Free hats and glasses off people"]]],
   [/^armou?r$/, [["Why can't I…? Quick fixes", "Wear my body armour"]]],
-  [/\b(cost|price)s?\b.*\bregister\b|\bregister(ing)?\b.*\b(cost|price)/, [["Keep or sell: rare cars", "Where to register"]]],
+  [/\b(cost|price)s?\b.*\bregister\b|\bregister(ing)?\b.*\b(cost|price)/, [["Cars", "Where to register"]]],
   [/\b(replay|repeat|go back to)\b.*\b(missions?|chapters?)\b|^mission replay$/, [["Replays, medals and saves", "No mission replay"]]],
   [/\bgloves?\b/, [["Clothes and tattoos", "Can I get gloves?"]]],
   [/\bnail(s| salons?| polish)?\b|\bmanicure\b/, [["Clothes and tattoos", "Which salons do nails"]]],
