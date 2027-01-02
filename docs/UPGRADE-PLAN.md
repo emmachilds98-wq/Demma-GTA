@@ -2,7 +2,7 @@
 
 *The one ranked queue for new work. It turns the user's full product brief (`docs/PRODUCT-BRIEF.md`, 2 Jan 2027) into stages. The audit behind it: `docs/AUDIT-2-JAN-2027.md`. Design and menus: `docs/DIRECTION.md`. Strike a row when it is live, and add new ideas here, not in new files. Older tables, nearly all done: `docs/archive/UPGRADE-PLAN-to-2-Jan-2027.md`.*
 
-**Status: waiting for the user to agree the order.** Stage 0 was already asked for and is running.
+**Status: agreed by the user on 2 Jan 2027 and running, smallest jobs first across all stages (S, then M, then L, PC pictures last).**
 
 **The aim**: find it, understand it, see it, do it, see what's next. No new redesign, no id changes, no new tabs. Saved progress stays as it is.
 
@@ -24,18 +24,18 @@ Size: S = one short batch, M = most of a day, L = several sessions.
 |---|---|---|
 | ~~G1~~ | Gun area as the worked example: ranking with reasons, "Is it good?", the shared Linked box (`relBox`) on every item page, shops list the guns they sell. On main 2 Jan | App |
 | ~~G2~~ | ~~Gun facts refreshed from the sources~~ Done 2 Jan: shop guns' prices and ratings checked against a full list; Kozlov Hind and W-22 fixed, differences in CONFLICTS. No patch since 8 Dec changed a weapon. Special versions and gun parts not rechecked | Content, S |
-| G3 | Map: pick several pins from map search; each collection quest as its own pin group, easy to clear | App |
+| ~~G3~~ live 2 Jan | Map: pick several pins from map search; each collection quest as its own pin group, easy to clear | App |
 
 ## Stage 1: connect everything (brief parts 3, 8, 9)
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
-| **A1** | Grow the shared Linked box (`relGroups`) from guns to every type, worked out from data we hold: mission with its secrets, encounters, finds and next missions; car with its shops; place with what's there. Both ways, with a small picture and the reason | Before the gun work, 2,322 links between pages and only 150 led back. Guns and their shops are now done | App, M |
-| **A2** | Back from the map returns to the page she came from, at the same scroll | Open a find, tap Show on map, tap Back: you land on the map, then the page before. The find is gone. Same from missions and cars | App, S. **Do first** |
-| **A3** | Car, gun and people names in text become links | Mission, secret, find, shop and place names link already; these three never do. 193 car pages name another car | App, S |
-| **A4** | A page per character: who they are, missions, quests, where to meet them, what they unlock, who they know | Tapping a person opens a picture and nothing else. Later people are only counted ("8 more appear"), which breaks the rule that nothing is hidden: show them with a chapter label | App, M |
+| ~~A1~~ live 2 Jan | Grow the shared Linked box (`relGroups`) from guns to every type, worked out from data we hold: mission with its secrets, encounters, finds and next missions; car with its shops; place with what's there. Both ways, with a small picture and the reason | Before the gun work, 2,322 links between pages and only 150 led back. Guns and their shops are now done | App, M |
+| ~~A2~~ live 2 Jan | Back from the map returns to the page she came from, at the same scroll | Open a find, tap Show on map, tap Back: you land on the map, then the page before. The find is gone. Same from missions and cars | App, S. **Do first** |
+| ~~A3~~ live 2 Jan | Car, gun and people names in text become links | Mission, secret, find, shop and place names link already; these three never do. 193 car pages name another car | App, S |
+| ~~A4~~ live 2 Jan | A page per character: who they are, missions, quests, where to meet them, what they unlock, who they know | Tapping a person opens a picture and nothing else. Later people are only counted ("8 more appear"), which breaks the rule that nothing is hidden: show them with a chapter label | App, M |
 | **C1** | Fill `RELS` rows for what no data file says: each mission's people, places, cars, guns, rewards and needs; then side quests, secrets and encounters | Only story facts we already hold, so mostly sorting, little research | Content, L. Chapter 3 first, then 2, 1, 4, 5. People rows (`with`) show once A4 is live |
 | ~~C2~~ | ~~Give the 77 finds with no area one~~ Done 2 Jan: 25 given an area; the other 52 are spread over several areas or their spot isn't known, so none was guessed | Area pages can't list them | Content, S |
-| **Q1** | Extend the link check: wrong type for the kind, and doubled links. Missing records already fail the check | Brief part 14 | App, S, with A1 |
+| ~~Q1~~ live 2 Jan | Extend the link check: wrong type for the kind, and doubled links. Missing records already fail the check | Brief part 14 | App, S, with A1 |
 
 Done when: no story mission, gun, find or person page is a dead end, and every link leads back.
 
@@ -44,8 +44,8 @@ Done when: no story mission, gun, find or person page is a dead end, and every l
 |---|---|---|---|
 | **A5** | Same order on every page: picture, short answer, main button, key facts, how to get or do it, map, linked. Cars and shops need it most | On a car page "Where to get one" sits under two screens of numbers; 122 of 613 cars have no map button at all | App, M |
 | **C3** | A short answer on every page that lacks one | Have one: 50 of 191 secrets, 39 of 196 encounters, 15 of 33 activities. None: 146 missions, 244 finds. Most now show a shorter one-line summary | Content, L. Missions first |
-| **A6** | Cars and guns make their short answer from the facts (best use, price, where) | No writing needed for 689 pages | App, S |
-| **A7** | Area pages also list missions, finds, cars and guns, and a neighbourhood opens its own list | Areas show only secrets, encounters, activities and shops; 37 neighbourhoods show a few lines | App, M |
+| ~~A6~~ live 2 Jan | Cars and guns make their short answer from the facts (best use, price, where) | No writing needed for 689 pages | App, S |
+| ~~A7~~ live 2 Jan | Area pages also list missions, finds, cars and guns, and a neighbourhood opens its own list | Areas show only secrets, encounters, activities and shops; 37 neighbourhoods show a few lines | App, M |
 | **C4** | Written place for the cars that only have a map button or a mod shop | 310 of 613 say where one was seen. Use the car-area map layer; say "not known" for the rest | Content, M |
 
 ## Stage 3: search that answers (brief part 5)
@@ -69,15 +69,15 @@ No page is wider than the screen at 360 px, and both sizes show the same content
 
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
-| **A11** | Bigger touch targets on Missables, Controls, Side missions and the Hunt list | 64 to 131 buttons under 32 px high on each | App, S |
+| ~~A11~~ live 2 Jan | Bigger touch targets on Missables, Controls, Side missions and the Hunt list | 64 to 131 buttons under 32 px high on each | App, S |
 | **A12** | Computer: search results and long pages use the width; links stay in view beside a walkthrough | Search is one narrow list at 1366 px | App, M |
-| **A13** | Studio: pin the figure as soon as the Save bar appears | Save bar covers the Full, Upper, Face and Feet buttons until you scroll (walk of 2 Jan, item 5) | App, S |
+| ~~A13~~ live 2 Jan | Studio: pin the figure as soon as the Save bar appears | Save bar covers the Full, Upper, Face and Feet buttons until you scroll (walk of 2 Jan, item 5) | App, S |
 
 ## Stage 6: quality (brief parts 13 to 15)
 | # | Work | Why | Lane, size |
 |---|---|---|---|
-| **Q2** | One report, `tools/page_audit.js`: pages with no link, short answer, picture, map or area, each marked Complete, Needs detail, Missing or Unconfirmed (team use only) | The audit's own scripts become a check anyone can run. Today's are in the project files, `audit/` | App, S |
-| **Q3** | The brief's five journeys as tests: car, mission, gun, area, walkthrough on a phone | A2 would have been caught | App, S |
+| ~~Q2~~ live 2 Jan | One report, `tools/page_audit.js`: pages with no link, short answer, picture, map or area, each marked Complete, Needs detail, Missing or Unconfirmed (team use only) | The audit's own scripts become a check anyone can run. Today's are in the project files, `audit/` | App, S |
+| ~~Q3~~ live 2 Jan | The brief's five journeys as tests: car, mission, gun, area, walkthrough on a phone | A2 would have been caught | App, S |
 | **C7** | Work down the Q2 list; second sources for one-report entries (25 secrets and 32 encounters still flagged) | | Content, ongoing |
 
 ## Pictures, any time the PC is free (brief part 7)
@@ -121,7 +121,7 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 | Patch check: notes, Known bugs, glitches, prices | When the user asks, or after a patch |
 | Source refresh, and finds shown in videos | With each content batch (`docs/SOURCES.md`) |
 | See each other's progress on two phones, and a shared list (`DIRECTION.md` stage 7) | After Stage 3, ask first |
-| Saved map filters, place card and darker tiles (`DIRECTION.md` stage 5) | Check what is live during G3, then list only what's missing |
+| Saved map filters, place card and darker tiles (`DIRECTION.md` stage 5) | Checked 2 Jan: all three are live in the new design (`st.mapSets`, the brief `#pinSheet` card with View details, the tile filter in `css/vi.css`). Nothing missing |
 | Remove the old look's code (`DIRECTION.md` stage 10) | Last, mid-January at the earliest |
 | 3D figures | Own thread on the PC |
 | Outfit video on the PC | On hold until the user says |

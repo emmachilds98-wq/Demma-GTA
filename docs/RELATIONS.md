@@ -8,6 +8,7 @@ From Emma's product brief (`docs/PRODUCT-BRIEF.md` §3): one relationship system
   - Special guns (`WUNQ`): base gun ⇄ special version ⇄ where it's got (`WUNQ[6]`: a find `g…`, shop `n…`, gang operation `go…`, encounter, mission).
   - Which shops stock a gun: `WSTOCK` kind → `SHOPS` type; a shop page lists the guns sold there.
   - Guns of the same type, best first (the all-round ranking).
+  - Names found in a record's own text, `COL_LINK` and story order, in both directions (`RLI`); a `RELS` row is only needed where no text or list says it.
 - **Hand-kept links** only where no data file says it: `data/rel.js`, `RELS` rows `[from id, kind, to id, note]`.
 
 | kind | from side shows | to side shows | example |

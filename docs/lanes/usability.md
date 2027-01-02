@@ -18,6 +18,7 @@
 **Since handover**: Clothes grouped by wearer (one control: the switch, now Jason / Both / Lucia via `st.lkWho="B"`), Now Areas swipe row with hint `#areasHint`. **Next steps (best first)**: (1) map filter walk at 420 (the left icon rail and chip row; Near here on the map centre already exists); (2) one page per thing (finds and shops have `ipFind`/`ipShop`, extend to missions and secrets); (3) wire tattoo pictures as the pictures lane adds `xtt-` keys; (4) remove remaining outbound links as our own versions cover them (ROADMAP UI "Gap").
 
 ## Progress (newest first; one or two lines per push: what changed, checks, next step)
+- 2 Jan 2027: upgrade plan, first app batch live (A1 to A4, A6, A7, A11, A13, Q1 to Q3, G3). Accuracy, smoke, journeys and regress pass. Next: A14, A15, A5.
 - 30 Dec: dark screens, Your look start-up bug, faster tabs and saved whole versions (CHECKS "Start-up, saving and speed"). Calmer cards done too. Next: first load; the open V items wait for the redesign plan.
 - 29 Dec 2026: `easyT` for long text, 33 activity pages, pin card and Hunt row fixes. Next: watch pages that grow as the data lanes add detail.
 - 29 Dec: full pages for missions, side quests, secrets and encounters (`ipStory`). regress 396. Next: the same page for activities, and the Back circle still touches the arrows on Missions a little.
