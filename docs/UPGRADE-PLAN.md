@@ -14,9 +14,9 @@ From the user's two briefs of 2 Jan. What exists and what is missing, feature by
 | **1c** | C7: second sources for the 276 dashed pins | Content | Ongoing |
 | **1d** | Pictures: P1, P4, Q4, then P2 and P3 | Pictures, PC | When the PC is on |
 | **2a** | A16: one "What should I do next?" card on Home, reading ticks, chapter, started walkthroughs, the next mission and wanted items | App, M | Yes from the user 2 Jan; on main 2 Jan |
-| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | Go (audit seen 2 Jan) |
-| **2c** | One percentage per area | App, S | Go (audit seen 2 Jan) |
-| **2d** | Clear one collection, with a second tap and an undo | App, S | Go (audit seen 2 Jan) |
+| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | On main 2 Jan |
+| **2c** | One percentage per area | App, S | On main 2 Jan |
+| **2d** | Clear one collection, with a second tap and an undo | App, S | On main 2 Jan |
 | **3a** | A19: calmer opening view of the map | App, M | Yes from the user 2 Jan; on main 2 Jan |
 | **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | Go (audit seen 2 Jan) |
 | **4b** | About 90 records with no linked item (finds 30, cars 30, encounters 13, guns 8, secrets 7) | Content | Go (audit seen 2 Jan) |
