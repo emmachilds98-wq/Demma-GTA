@@ -368,3 +368,4 @@ body.vi #bkNag .btn,body.vi #keyNag .btn{display:inline-flex;align-items:center;
 .vi-tcol .vi-tile.has img{position:absolute;inset:0;height:100%}.vi-tcol .vi-tile.has span{position:relative;margin-top:auto;padding-top:14px;background:linear-gradient(180deg,#140a2d00,#140a2df2 55%)}
 @media(max-width:999px){.vi-tcol .vi-tile.has small{display:none}body.vi .cmpbar{left:12px;right:auto;max-width:calc(100% - 116px)}}
 body:not(.vf) #vfH{display:none} /* the page head of an older page never stays on the map (2 Jan 2027) */
+@media(max-width:999px){.vi-acts.none{display:none}#vi[data-p=studio]:has(.vi-acts.none){padding-bottom:0!important}} /* nothing picked yet: no Save bar over the figure (2 Jan 2027) */

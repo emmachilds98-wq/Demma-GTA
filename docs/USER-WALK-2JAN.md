@@ -14,7 +14,13 @@ How: the private build at iPhone size, a Chapter 3 save with the Ultimate Editio
 
 Checked and fine: everyday questions (save game, fishing, gym, wanted level, parachute, strip club, haircut, money, heist, hospital, safe codes) give a straight answer first; no console errors on any page; nothing wider than the screen.
 
-## Next, if wanted (not started)
-1. **Studio first view on a phone:** the Save and View bar at the bottom covers the Full, Upper, Face, Feet buttons until you scroll a little. Make the figure fit above the bar.
-2. **Honest "not in the game" answers:** a search for something the game doesn't have (for example "gun van") shows loose matches without saying so. Add "Nothing called that in the guide; closest matches:".
-3. **Map pins for friends on Safari:** check a pin sheet on a real iPhone once (the test phone here taps pins through the map library, so a real tap is worth one look).
+## Second round (same day, done and live)
+8. **Studio first view on a phone:** with nothing picked yet, the empty Save and View bar is gone, so the whole figure and its Full, Upper, Face, Feet buttons fit above the menu bar. The bar comes back with the first pick.
+9. **Honest "not in the game" answers:** a search where nothing carries that name (for example "gun van" or "zombies") now opens with "Nothing in the guide is called that, so it may not be in the game", before the loose matches.
+
+## Bigger upgrades the walk showed, ranked (not started)
+1. **Fold the Side missions page.** It is about 82,000 pixels tall on a phone (445 entries in one list). Fold it by area or by type with counts, open ones first, so a player can find one job without long scrolling. The Missions page (about 12,600 pixels) would get the same treatment.
+2. **"Continue your journey" goes straight to the next mission.** Today it opens the Missions list. One tap should open the next mission's steps with its map stops.
+3. **"Grab next" on Collections.** Collections shows counts only (0 of 244 finds). Add a short list of the closest or easiest finds open in her chapter, with map buttons.
+4. **Search results by type.** Long result lists mix missions, map layers, places and Collect. Tabs at the top (All, Missions, Map, Collect, Places) would make them shorter to scan.
+5. **Studio after the first pick:** the Save bar covers the Full, Upper, Face, Feet buttons until you scroll a little. Pin the figure at once when the bar appears.
