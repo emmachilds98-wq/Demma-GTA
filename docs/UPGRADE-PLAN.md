@@ -5,7 +5,7 @@
 **Status (2 Jan 2027, later): the roadmap below sets the order. Stages 0 to 6 further down are nearly all live and keep the detail.**
 
 ## Roadmap: the order from 2 Jan 2027
-From the user's two briefs of 2 Jan. What exists and what is missing, feature by feature: `docs/AUDIT-ROADMAP.md`. Extend what is there, never build a second one. Phases 2 to 5 wait for the user to see the audit.
+From the user's two briefs of 2 Jan. What exists and what is missing, feature by feature: `docs/AUDIT-ROADMAP.md`. Extend what is there, never build a second one. Each phase goes live before the next starts, with a short report.
 
 | # | Work | Lane | State |
 |---|---|---|---|
@@ -13,15 +13,15 @@ From the user's two briefs of 2 Jan. What exists and what is missing, feature by
 | **1b** | C4: "How to get it" near the top of vehicle pages (`VGET`, `vGetBox`); 209 of 613 still without an exact spot | Content + App | App part on main 2 Jan, facts ongoing |
 | **1c** | C7: second sources for the 276 dashed pins | Content | Ongoing |
 | **1d** | Pictures: P1, P4, Q4, then P2 and P3 | Pictures, PC | When the PC is on |
-| **2a** | A16: one "What should I do next?" card on Home, joining Grab next, On your way and Left in Chapter | App, M | **Proposal, needs a yes** |
-| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | After the audit is seen |
-| **2c** | One percentage per area | App, S | After the audit is seen |
-| **2d** | Clear one collection, with a second tap and an undo | App, S | After the audit is seen |
-| **3a** | A19: calmer opening view of the map | App, M | **Proposal, needs a yes** |
-| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | After the audit is seen |
-| **4b** | About 90 records with no linked item (finds 30, cars 30, encounters 13, guns 8, secrets 7) | Content | After the audit is seen |
-| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | After the audit is seen |
-| **5b** | Way into "Got some time?" (`renderPlan`, `js/map.js`) from Home and search | App, S | With 2a |
+| **2a** | A16: one "What should I do next?" card on Home, reading ticks, chapter, started walkthroughs, the next mission and wanted items | App, M | Yes from the user 2 Jan; on main 2 Jan |
+| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | Go (audit seen 2 Jan) |
+| **2c** | One percentage per area | App, S | Go (audit seen 2 Jan) |
+| **2d** | Clear one collection, with a second tap and an undo | App, S | Go (audit seen 2 Jan) |
+| **3a** | A19: calmer opening view of the map | App, M | Yes from the user 2 Jan; on main 2 Jan |
+| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | Go (audit seen 2 Jan) |
+| **4b** | About 90 records with no linked item (finds 30, cars 30, encounters 13, guns 8, secrets 7) | Content | Go (audit seen 2 Jan) |
+| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | Go (audit seen 2 Jan) |
+| **5b** | A session planner (15, 30, 60 minutes). The old one was removed on 14 Dec 2026 at the user's request (`renderPlan` in `js/map.js` is unused) | App, S | **Ask first** |
 | **6** | Polish pass on phone and computer, then remove the old look's code | App | Last |
 
 **The aim**: find it, understand it, see it, do it, see what's next. No new redesign, no id changes, no new tabs. Saved progress stays as it is.

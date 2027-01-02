@@ -37,7 +37,7 @@ Checked on 2 January in the code and the running app. “Extend” means add to 
 | Mission pages | PARTIAL | Steps, video, rewards, choices and what’s on the way | Step pictures, and 28 with no picture on the private site | Pictures work on your PC | Each picture checked against its step |
 | People pages | PARTIAL | 80 people with their links | 51 have no picture | Pictures work on your PC | Faces checked by eye |
 | Place pages | COMPLETE | What it looks like, what’s there, what’s left, shops and missions | Area percentage, as above | Extend with that one line | As above |
-| Planning a session | PARTIAL | “Got some time?” on the map page plans stops for 15, 30 or 60 minutes, with deadlines first (`js/map.js`). “Sessions left to 100%” is on the 100% page | Hard to find, and search doesn’t lead to it | Connect it to Home and search, don’t build another | Plan fits the time and skips ticked items |
+| Planning a session | PARTIAL | "Sessions left to 100%" is on the 100% page. The old "Got some time?" planner was taken off the map on 14 Dec 2026 at the user's request; only unused code is left (`renderPlan`, `js/map.js`) | Nothing plans a 15, 30 or 60 minute session | Ask the user first whether they want a planner back | Plan fits the time and skips ticked items |
 | Your own collection | COMPLETE | Owned cars, saved outfits, favourites, a wanted list and your own notes, kept apart from game facts | Nothing found | Leave alone | Existing save tests |
 | Phone and computer | COMPLETE | Every page fits a phone, and the computer layout has side panels | A last polish pass | Leave until Phase 6 | Every page opened at phone width before each update |
 | Picture coverage | NEEDS IMPROVEMENT | Pictures on all 76 guns, all shops and 604 of 613 vehicles on the private site | 42 secrets, 29 activities, 28 missions, 23 finds and 19 encounters have none | Pictures work on your PC | Automatic missing-picture count |
@@ -60,7 +60,7 @@ Your six phases stay in your order. Most are smaller than they look, because the
 | 2. Player companion | The “next” card, in-progress marks, area percentages, clearing one collection | Your yes for the card |
 | 3. Map | The calmer opening view | Your yes |
 | 4. Connected information | Search reads the links that exist, and the last missing links | Nothing |
-| 5. Richer features | Compare and progress questions in search, and a clear way into “Got some time?” | Phase 4 for “related to” |
+| 5. Richer features | Compare and progress questions in search, and a session planner only if the user wants one back | Phase 4 for "related to" |
 | 6. Polish | One pass on phone and computer, then remove the old look’s code | All of the above |
 
 If the PC stays off, Phases 2 to 5 can run without the pictures.
@@ -95,7 +95,7 @@ Home would get one card with up to five suggestions, each with a plain reason. I
 
 - **Each row** has Show on map, Done and Not now. “Not now” hides it for the day.
 - **Spoilers:** nothing from a later chapter is suggested.
-- **Have some time?** 15, 30 and 60 minute buttons open the planner that is already on the map page.
+- **Have some time?** Left out: the planner was removed on 14 Dec 2026 at the user's request.
 - **Search:** typing “what should I do next” gives the same card.
 - **No duplicates:** it replaces “Left in Chapter” on Home and reuses “Grab next” and “On your way”.
 

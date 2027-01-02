@@ -28,7 +28,7 @@
   - **Every pin she might hunt needs** a photo, what it looks like and where to stand (29 Dec). Items such as grills, clothes and car customs need how they look, where from, and a photo or source link.
   - **No duplicates**: merge two cards about the same thing, keeping both ids working.
   - **Encounters with no reward are wanted**: put them in `ENC`, reward "Scene only (no reward)". They still need a place; one-source rows carry the `r` flag. ENC chapters follow the region (KY and GR 1, PG, AM and LX 2, VC 3), not the open-world Chapter 1 rule used for finds. Side-job walkthroughs live in `WALK` (`data/missions.js`).
-  - **Map**: shows every chapter's pins by default, later ones badged "Ch N"; buttons follow the game's colours, with clear-all and Hide spoilers. Layers she asked for: EV chargers and street food, but not bus stops. Tips can say "easiest in Ch N".
+  - **Map**: opens calm since 2 Jan 2027 (her yes): story missions, side jobs, secrets, encounters and finds up to her chapter; "Show all" brings back every pin of every chapter in one tap, later ones badged "Ch N"; filters she changes are kept; buttons follow the game's colours, with clear-all and Hide spoilers. Layers she asked for: EV chargers and street food, but not bus stops. Tips can say "easiest in Ch N".
   - **Your look** has its own tab; secrets must be easy to find; Back and Back to top buttons sit on the right; Owned and Wanted marks on My stuff and Your look.
   - **No automatic weekly check**: she says when to run one. Team notes stay out of the live app.
   - **Kept by her choice** (28 Dec): the map positions GTA6Help says come from game files. Positions only, nothing else from game files.

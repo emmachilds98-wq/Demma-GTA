@@ -54,11 +54,11 @@ const srv = http.createServer((q, r) => {
   // map: ATMs alone
   await mf("open"); await mf("reset");
   let bd = await badge(); t(!bd.on && bd.n === 0, "Defaults: no Filters badge", JSON.stringify(bd));
-  await mf("atm"); bd = await badge(); t(bd.on && bd.n === 1, "ATMs off: Filters badge shows 1", JSON.stringify(bd));
+  await mf("atm"); bd = await badge(); t(bd.on && bd.n === 1, "ATMs on: Filters badge shows 1", JSON.stringify(bd));
   t(await p.evaluate(() => !document.querySelector('#mapFS [data-mf="reset"]').classList.contains("on")), "ATMs alone: Defaults no longer looks selected");
   // close, reopen, reload
   await mf("close"); await mf("open");
-  t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="atm"]').getAttribute("aria-checked") === "false"), "ATMs switch (on by default) still off after closing and reopening");
+  t(await p.evaluate(() => document.querySelector('#mapFS [data-mf="atm"]').getAttribute("aria-checked") === "true"), "ATMs switch (off by default) still on after closing and reopening");
   await p.reload(); await wait(900); await closeW(); await wait(300);
   bd = await badge(); t(bd.on && bd.n === 1, "ATMs: badge survives reload", JSON.stringify(bd));
   // Show all -> counts agree
@@ -74,24 +74,29 @@ const srv = http.createServer((q, r) => {
   for (const k of ["sec", "enc", "act", "k:col:g", "k:col:s", "gar", "k:shop:Ammu-Nation", "k:shop:Fence", "car", "style", "gop", "atm", "due", "ue", "done", "who:J", "reg:VC"]) {
     if (!(await p.evaluate(k => !!document.querySelector(`#mapFS [data-mf="${k}"]`), k))) { fails.push(`switch ${k} missing`); continue; }
     await mf(k); const a = await badge(); await mf(k.includes(":") && !k.startsWith("k:") ? k.split(":")[0] + ":all" : k); const z = await badge();
-    t(a.n === 1 && z.n === 0, `switch ${k}: badge 1 then 0`, `${a.n} then ${z.n}`); }
+    t((k.startsWith("k:shop") ? a.n >= 1 : a.n === 1) && z.n === 0, `switch ${k}: badge on then 0`, `${a.n} then ${z.n}`); }
   // map search with the category off
-  await mf("reset"); await mf("k:shop:Ammu-Nation"); await mf("close");
+  await mf("allon"); await mf("k:shop:Ammu-Nation"); await mf("close");
   await p.fill("#mapQ", "ammu"); await p.dispatchEvent("#mapQ", "input"); await wait(400);
   t(await p.evaluate(() => /hidden by filters/.test(document.querySelector("#mapN").textContent)), "map search with Gun shops off says matches are hidden");
   await p.evaluate(() => document.querySelector('#mapN [data-mf="qall"]').click()); await wait(300);
   t((await pins()) > 0, "Show them: matching pins appear");
+  // A19 (2 Jan 2027): the opening view is calm, a search from it looks through everything, and one tap shows all
+  await p.fill("#mapQ", ""); await p.dispatchEvent("#mapQ", "input"); await mf("open"); await mf("reset"); await mf("close"); await wait(300);
+  { const calm = await pins(); t(calm > 50 && await p.evaluate(() => mapCalm() && +document.body.dataset.lyn === 0 && !document.querySelectorAll("#lmap .atmd, #lmap .blp").length && mapItems().every(i => i.ch <= st.ch && ["sec", "enc", "act", "col"].includes(i.t))), "map opens with the main things up to her chapter and nothing else", calm);
+    await p.fill("#mapQ", "ammu"); await p.dispatchEvent("#mapQ", "input"); await wait(400); t((await pins()) > 0 && await p.evaluate(() => !/hidden by filters/.test(document.querySelector("#mapN").textContent)), "map search from the opening view finds shops that start off");
+    await p.fill("#mapQ", ""); await p.dispatchEvent("#mapQ", "input"); await wait(300); await p.evaluate(() => document.querySelector('#mapT [data-mf="allon"]').click()); await wait(400); t((await pins()) > calm && await p.evaluate(() => mapAllOn()), "Show all brings back everything in one tap"); }
   await p.fill("#mapQ", ""); await p.dispatchEvent("#mapQ", "input"); await mf("open"); await mf("reset"); await mf("close");
 
   // extra layers (LAYERS): off by default, chapter-labelled chip, counted in the badge, route ticks kept apart from progress
   if (await p.evaluate(() => typeof LAYERS !== "undefined" && LAYERS.vp)) {
     const doneBefore = JSON.stringify((await state()).done);
-    await mf("open"); await mf("reset");
-    t(await p.evaluate(() => LAYERS && +document.body.dataset.lyn === Object.values(LAYERS).filter(l => !l.off).reduce((a, l) => a + l.pts.length, 0)), "layers: all on at Defaults (except the ones that start off)");
-    for (const k of await p.evaluate(() => Object.keys(LAYERS).filter(k => !LAYERS[k].off))) if (k !== "vp") await mf("ly:" + k);
+    await mf("open"); await mf("allon");
+    t(await p.evaluate(() => LAYERS && +document.body.dataset.lyn === Object.values(LAYERS).reduce((a, l) => a + l.pts.length, 0)), "layers: Show all turns every layer on");
+    await mf("reset"); await mf("ly:vp");
     t(await p.evaluate(() => /Vice City portal route · Ch 3/.test(document.querySelector('#mapFS [data-mf="ly:vp"]').textContent)), "layers: portal chip says Ch 3");
-    bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = await p.evaluate(() => Object.keys(LAYERS).filter(k => !LAYERS[k].off).length - 1);
-    t(bd.n === nl && await p.evaluate(n => +document.body.dataset.lyn === n, nv), "layers: others off, portal shows every stop, badge counts the ones off", `${bd.n}, ${nv}`);
+    bd = await badge(); const nv = await p.evaluate(() => LAYERS.vp.pts.length), nl = 1;
+    t(bd.n === nl && await p.evaluate(n => +document.body.dataset.lyn === n, nv), "layers: others off, portal shows every stop, badge counts the one switched on", `${bd.n}, ${nv}`);
     await mf("close"); await p.evaluate(() => document.querySelector(".lyd.lyr").click()); await wait(200);
     await p.evaluate(() => document.querySelector("#pinSheet [data-lyall]").click()); await wait(700); await p.evaluate(() => { const c = document.querySelector("[data-pclose]"); if (c) c.click(); }); await wait(150);
     await p.evaluate(() => [...document.querySelectorAll(".lyd:not(.lyr)")].find(e => e.closest(".leaflet-marker-icon").title === LAYERS.vp.pts[1][3]).click()); await wait(200);
@@ -103,7 +108,7 @@ const srv = http.createServer((q, r) => {
     await p.evaluate(() => document.querySelector("[data-pclose]").click());
     await mf("open"); await mf("alloff"); t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll(".lyd").length), "layers: Clear all turns them off");
     /* review 7 Dec 2026: Deadlines only hides layer spots, ATMs and places so the deadline pins aren't buried; the header says so */
-    await mf("reset"); await mf("due"); await wait(300);
+    await mf("allon"); await mf("due"); await wait(300);
     t(await p.evaluate(() => +document.body.dataset.lyn === 0 && !document.querySelectorAll("#lmap .atmd").length && /layers hidden \(Deadlines only\)/.test(document.querySelector("#mapN").textContent)), "map: Deadlines only hides layer spots and ATMs and says so");
     await mf("due"); await wait(300); t(await p.evaluate(() => +document.body.dataset.lyn > 0), "map: turning Deadlines only off brings the layer spots back");
     await mf("reset"); await mf("close"); }
@@ -123,9 +128,9 @@ const srv = http.createServer((q, r) => {
   // search
   const later = await p.evaluate(() => M[4][0][0]);
   // Focus view (REVIEW-4 #2): fewer pins on, everything back off; never saved
-  { await mf("reset"); await mf("close"); const all = await pins(); await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); const foc = await pins();
+  { await mf("open"); await mf("allon"); await mf("close"); const all = await pins(); await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); const foc = await pins();
     t(foc > 0 && foc < all, "map Focus shows fewer pins than everything", `${foc} of ${all}`);
-    await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); t((await pins()) === all, "map Focus off brings every pin back"); }
+    await p.evaluate(() => document.querySelector('[data-mf="focus"]').click()); await wait(500); t((await pins()) === all, "map Focus off brings every pin back"); await mf("open"); await mf("reset"); await mf("close"); }
   const srch = async q => { await p.evaluate(q => { location.hash = "q=" + encodeURIComponent(q); }, q); await wait(400);
     return p.evaluate(() => ({ n: document.querySelectorAll("#resList .it").length, later: document.querySelectorAll("#resList .sch.later").length, txt: document.querySelector("#resList").textContent })); }; /* 15 Dec 2026: result groups are folds, so read textContent */
   for (const q of ["Klose", "Arrow Gas", "grill", "Barnacle", "Pfister Comet", later]) { const r = await srch(q); t(r.n > 0, `search "${q}" finds something`, r.n); }
@@ -444,7 +449,7 @@ const srv = http.createServer((q, r) => {
     const top = await p.evaluate(() => { const q = document.querySelector("#mapQ").getBoundingClientRect(), f = [...document.querySelectorAll("#mapF button")], fb = f[0] && f[0].getBoundingClientRect(), t = document.querySelector("#mapT button");
       return { f: f.map(b => b.dataset.mf).join(","), row: !!fb && fb.top >= q.top - 2 && fb.bottom <= q.bottom + 2, first: t && t.dataset.mf, story: !!document.querySelector('#mapT [data-mf="story"]') && /Next mission/.test(document.querySelector('#mapT [data-mf="story"]').textContent) }; });
     t(top.f === "open,more" && top.row, "map top: one Filters button and the More tools button (11 Dec), on the search row", JSON.stringify(top));
-    t(top.first === "alloff" && top.story, "map top: Clear all pins leads the chip row; My next mission is labelled", JSON.stringify(top));
+    t(top.first === "allon" && top.story, "map top: Show all pins leads the chip row; My next mission is labelled", JSON.stringify(top)); await mf("allon"); await wait(300);
     await p.evaluate(() => document.querySelector('#mapT [data-mf="alloff"]').click()); await wait(300);
     t(await pins() === 0 && await p.evaluate(() => !!document.querySelector('#mapT [data-mf="allon"]')), "Clear all pins hides every pin and offers Show all pins");
     await p.evaluate(() => document.querySelector('#mapT [data-mf="allon"]').click()); await wait(300); t(await pins() > 100, "Show all pins brings them back");
@@ -944,7 +949,7 @@ const srv = http.createServer((q, r) => {
     const gOnly = await q.evaluate(() => LAYERS.rw.pts.filter(p => { const a = RWL.filter(c => p[3].includes(c[1])); return a.length === 1 && a[0][0] === "gro"; }).length);
     t(gOnly > 0 && await lyn() === all - gOnly && await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); return s.rwd.gro === 1 && /1 of 15 delivered/.test(document.querySelector(".rwb").textContent); }), "randy layer: Delivered hides that car's spots and is saved");
     t(await q.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("leonida-guide")).done)) === mf0, "randy layer: other ticks untouched");
-    await q.evaluate(() => document.querySelector('[data-mf="lyonly"]').click()); await q.waitForTimeout(900); t(await lyn() === n0 - gOnly, "randy layer: closing it brings her own filters back", n0 + " -> " + await lyn());
+    await q.evaluate(() => document.querySelector('[data-mf="lyonly"]').click()); await q.waitForTimeout(900); t(await lyn() === n0, "randy layer: closing it brings her own filters back", n0 + " -> " + await lyn());
     await q.evaluate(() => document.querySelector('#mapIx [data-ix="qst"]').click()); await q.waitForTimeout(400); t(await q.evaluate(() => !!document.querySelector('#pinSheet .mfr[data-mf="ly:rw"]') && !!document.querySelector('#pinSheet [data-lyo="rw"]')), "randy layer: Quest maps has its switch and Show only this");
     // 2 Jan 2027 (Emma: "give better images and enable me to enlarge them"): a spot's photo opens big with its own map button, a tap zooms in, a second tap zooms out, and the map button opens the pin
     const big = await q.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), G = Object.keys(OFF).find(k => OFF[k][0] && /img\/o\//.test(OFF[k][0])), u = OFF[G][0], P = LAYERS.rw.pts.find(p => p[3] === "Jugular (Rockridge car park)"), id = "ly:rw:" + P[0] + "," + P[1]; OFF[id] = [u]; rwDraw();
