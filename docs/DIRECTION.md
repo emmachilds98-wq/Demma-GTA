@@ -173,7 +173,7 @@ Each stage ends with phone and computer pictures for Emma, then goes live only a
 Before a redesign goes live, every function of the old page is checked in the new one (rule in `docs/CHECKS.md` "No lost functions"). What isn't carried over is listed here, with why, for Emma to confirm.
 | Old function | Where it was | Why it isn't in the new design | Emma's call |
 |---|---|---|---|
-| Outfit remixer ("Mix a new one") | Your look → Outfit ideas | The Studio's "Surprise me" does the same from single pieces | Asked 30 Dec |
+| Outfit remixer ("Mix a new one") | Your look → Outfit ideas | Not dropped: on the new Outfit ideas page since 2 Jan 2027 | Keep (2 Jan) |
 | Full clothes card on tap | Your look clothes cards | Not dropped: back since 30 Dec as the i button on every Studio piece | n/a |
 
 ## 16. Testing, release and going back

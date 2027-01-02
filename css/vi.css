@@ -376,3 +376,4 @@ body:not(.vf) #vfH{display:none} /* the page head of an older page never stays o
 @media(min-width:1000px){#resList{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#resList>*{grid-column:1/-1}#resList>details.sgrp:not([open]){grid-column:auto}
 :is(.srl,.askq) .rlx{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}:is(.srl,.askq) .rlr:nth-child(2){border-top:0}.qans:has(>.qpic){display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:20px;align-content:start}.qans>.qpic{grid-row:1/span 12;margin:0}.qans>.qpic img{height:210px;border-radius:12px}.qans:has(>.qpic)>:not(.qpic){grid-column:2}
 .ipg .vw-i.vw-w{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr)}.vw-w>.vw-main{grid-column:1;grid-row:2}.vw-w>.vw-side{grid-column:2;grid-row:2;max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:thin}.vw-w .relx{margin-top:0}}
+.vi-mix{margin:0 0 12px}.vi-mix+.vi-fits{margin-bottom:12px}

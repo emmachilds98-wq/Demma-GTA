@@ -53,7 +53,7 @@ Done when: no story mission, gun, find or person page is a dead end, and every l
 |---|---|---|---|
 | ~~A8~~ live 2 Jan | Understand question shapes: "missions with X", "things to do in X", "where are the X", "how do I complete X", "rewards", "businesses" | Of the brief's 9 example questions, 1 gets a good answer, 5 a poor one and 3 nothing. "How do I complete Credit Check" shows a different mission | App, M, after A1 (the answers come from the links) |
 | ~~A9~~ live 2 Jan | Results with a picture, type and one line, and tabs by type (All, Missions, Map, Collect, Places); the top card shows the picture too | Searching a car by name gives a card with no picture, then closed groups | App, M |
-| **C5** | Add the everyday words and questions that still miss | Names, typos and single words already work well | Content, S, after A8 |
+| ~~C5~~ done 2 Jan | Add the everyday words and questions that still miss | Names, typos and single words already work well | Content, S, after A8 |
 
 ## Stage 4: walkthroughs (brief part 6)
 Every story mission already has steps, tips, rewards and "if it goes wrong".
@@ -109,7 +109,20 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 | **P3** (needs Emma) | Extra views: car front, side, rear and inside; gun attachments; a clean studio picture per car | Brief part 7 and `DIRECTION.md` §9; large PC job | Pictures, L |
 | **A16** (needs Emma) | "Nearby things you haven't done" and "next thing to do" suggestions | Brief part 11, optional; Grab next and On your way cover part | App, M |
 
-**Waiting on Emma** (not build work): confirm dropping the outfit remixer (`DIRECTION.md` "Dropped on purpose", asked 30 Dec); play one video on her phone (never checked on a real phone, `DIRECTION.md` §12); P3 and A16 yes or no.
+**Waiting on the user** (not build work): P3, A16 and A19 yes or no. Settled 2 Jan: videos play on the user's phone; the outfit remixer stays (now in Outfit ideas).
+
+## Found by the walk of 2 Jan 2027 (after the app rows went live)
+25 pages and 75 everyday searches at phone size. Small bugs were fixed the same day; these are left, in order.
+
+| # | Work | Why | Lane, size |
+|---|---|---|---|
+| **C9** | Short answers for 13 side quests: sq0-0, sq0-1, sq0-2, sq0-4, sq2-1, sq2-4, sq3-0, sq3-2, sq3-3, sq3-4, sq3-5, sq3-7, sq4-0 | Every mission, encounter, secret, find and shop page has one | Content, S |
+| **C10** | Answers for questions with none yet: parking, where piercings and makeup are done, body armour prices, phone contacts, what 100% needs | Search finds only loose mentions or a page link | Content, S |
+| **A17** | More page: one list, not eight tiles and then the same sections again below | Missions, Vehicles, Collections, looks and Settings show twice | App, S |
+| **A18** | Guns page: the list first, with "Best of each type" as short picks that open | About two screens of reading come before the first gun | App, S |
+| **P4** | Faces for the 51 of 80 people on Who's who with no picture | They show as a letter | Pictures, M |
+| **A19** (ask first) | Map opens with fewer pins: your chapter's main things, everything else one tap away | It opens with thousands of pins and number bubbles covering the city | App, M |
+
 
 ## Carried over from older plans (still open)
 | Item | Where it goes |

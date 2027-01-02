@@ -25,7 +25,7 @@ const nameIx = () => { if (NIX) return NIX; const m = new Map(), add = (n, a) =>
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   NIX = {m, re:new RegExp("(?<![\\w'’-])(" + [...m.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\w’-])", "g")}; return NIX; };
 const nlinkify = el => { if (!el || el.dataset.nl) return 0; el.dataset.nl = 1; const ix = nameIx(), it = el.closest(".it"), sx = el.closest("[data-self]"), self = it ? it.dataset.mid : sx ? sx.dataset.self : "", used = new Set(); let n = 0;
-  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode:t => t.parentElement.closest("a,button,h3,h4,summary,label,textarea,.nlk,.hd") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}), nodes = [];
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode:t => t.parentElement.closest("a,button,h1,h2,h3,h4,summary,label,textarea,.nlk,.hd") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}), nodes = [];
   while (tw.nextNode()) nodes.push(tw.currentNode);
   nodes.forEach(t => { const tx = t.nodeValue; ix.re.lastIndex = 0; let mm, last = 0; const frag = document.createDocumentFragment();
     while ((mm = ix.re.exec(tx))) { const nm = mm[1], a = ix.m.get(nm); if (used.has(nm) || !a || Object.values(a)[0] === self || (a.mplc !== undefined && String(a.mplc) === self)) continue; used.add(nm);
