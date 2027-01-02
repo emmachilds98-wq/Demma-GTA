@@ -322,3 +322,6 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - v6 drift Elegy: "locked garage" was wrong; GTA Rookie and Leonida Motor Club find the yellow door unlocked, plus an office door.
 - v5 Wyman: PowerPyx reports a payment bug if started around Chapter 4 (via GTA6versity). Advice added.
 - Randy's cars, north Capri (-7358, 386): Open GTA 6 Map says Vitello; the car card in its own photo says Tempesta. Listed as Tempesta (2 Jan 2027).
+
+## 2 Jan 2027: collectible card spots (cd layer) vs GTA Playbook
+Our 613 card spots come from fan maps; GTA Playbook maps all 480 cards (one per card and colour). Of ours, 280 sit within 80 m of GTA Playbook's pin for the same card, 127 sit by a different card, and 206 are more than 80 m from any card it maps. Done so far: the 69 spots with only a set name as their note. 52 name a card GTA Playbook puts far away and are now marked Doubtful with its area, 11 have no name (the nearest GTA Playbook card is named when within 120 m), and 6 agree. Still to do: the other ~280 that disagree (their notes are fuller, so check them by hand).
