@@ -1954,3 +1954,9 @@ img.imgx{visibility:hidden}
 .hsrc{margin:0 0 10px}.hsrc summary{cursor:pointer;color:var(--sea);font-weight:700;font-size:13.5px} /* 2 Jan 2027 */
 .huin{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}.huin>summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--sea)}.huin .hul{border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px} /* spots on the find card (2 Jan 2027) */
 .relx{margin-top:18px}.relx h3{margin-bottom:6px}.relg{border:1px solid var(--vline, var(--line));border-radius:12px;margin:8px 0;padding:0 12px}.relg>summary{cursor:pointer;padding:10px 0;font-weight:700}.relg ul{margin:0 0 10px;padding-left:18px}.relg li{margin:4px 0}.wqa p{margin:6px 0} /* Linked box (2 Jan 2027) */
+/* 2 Jan 2027: picked pins (Pick buttons in map search, hunt lists and pin cards) */
+.hpk{flex:none;min-width:70px;min-height:44px;margin:6px 8px 6px 0;align-self:center;padding:0 10px;border:1.5px dashed var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 13px Archivo,sans-serif;cursor:pointer;white-space:nowrap}.hpk[aria-pressed="true"]{border-style:solid;background:#e07800;border-color:#e07800;color:#fff}
+.acts .hpk{margin:0;min-height:40px}.hur .hpk{min-width:66px;margin-left:-2px}
+.mqs .mqr{display:flex;align-items:center;gap:4px}.mqs .mqr>button:first-child{flex:1;min-width:0}.mqs .mqr .hpk,.mqs .mqa .hpk{display:inline-flex;width:auto;min-height:36px;margin:0;padding:0 10px;border:1.5px dashed var(--line);border-radius:999px;background:var(--card);font-size:12.5px}.mqs .mqr .hpk[aria-pressed="true"]{border-style:solid;background:#e07800;border-color:#e07800;color:#fff}
+.mqs .mqa{display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px 6px}.pkn{margin:2px 0 8px}.pka{margin:6px 0}
+@media (max-width:380px){.hur .hpk{min-width:58px;padding:0 6px}}
