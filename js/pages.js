@@ -114,6 +114,7 @@ const ipHtml = id => {
   return `<div class="win"><div class="iptop"><button class="ipback" type="button" data-ipx>‹ ${isW ? "Gun stats" : "All vehicles"}</button><label class="iptk"><input type="checkbox" data-id="${id}"${st.done[id] ? " checked" : ""}> Got it</label></div>
   <h2 id="ipH">${x[1]}</h2><p class="ipsub">${cl}${x[3] && x[3] !== cl ? " · " + x[3] : ""}</p>
   <div class="iphero">${silo(x[2], ...(isW ? wvPics(x) : [id, x[9]]))}</div>
+  ${isW && typeof wRankHtml === "function" && wRankOf(x) ? `<div class="cal g wqa"><b>Is it good?</b>${wRankHtml(x)}</div>` : isW && typeof wNow === "function" ? `<div class="cal g wqa"><b>Getting it</b><p class="note">${wNow(x)}</p></div>` : ""}
   ${facts ? `<div class="ipf">${facts}</div>` : ""}
   ${bars ? `<h3>Stats</h3><div class="sbs">${bars}</div><p class="note">Out of 10. The "# of" number is its place among the ${cl.toLowerCase()} with that stat.</p>` : !isW && vNoMod(x) ? "" : `<p class="note">Stats not published yet.</p>`}
   ${(() => { const pr = isW ? wBalRows(id) : vPerfRows(id); return pr ? `<h3>${isW ? "Ballistics" : "Performance"}</h3><div class="ipf">${pr}</div><p class="note">${isW ? "Stock gun" : "Tested stock, no upgrades"} (MetaForge, one source).</p>` : ""; })()}
@@ -121,7 +122,7 @@ const ipHtml = id => {
   <div class="ipbs">${cmpBtn(id)}</div>${extra}${isW ? wMenuBox(id) : ""}${acts(id, x[1], 1)}
   ${rest.length > 1 ? `<h3>All ${cl.toLowerCase()} <small class="ct">${got} of ${rest.length} ticked</small></h3><div class="ipcl">${rest.map(r => `<button type="button" data-ipg="${r[0]}"${r[0] === id ? ' aria-current="true"' : ""}><span>${st.done[r[0]] ? '<span class="got" aria-label="Got it">✓</span> ' : ""}${r[1]}</span><em>${r[4] ? sk + " " + r[4].toFixed(1) : ""}</em></button>`).join("")}</div>` : ""}</div>`;
 };
-const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; ipCmp = ""; const el = $("#itemPg"); el.dataset.self = id; el.innerHTML = h; el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
+const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; ipCmp = ""; const el = $("#itemPg"); el.dataset.self = id; el.innerHTML = h; if (typeof relBox === "function") { const w = el.querySelector(".win"); if (w) w.insertAdjacentHTML("beforeend", relBox(id)); } /* one shared Linked box, both ways (2 Jan 2027, js/rel.js) */ el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
 const ipClose = () => { const el = $("#itemPg"); if (el.hidden) return; el.hidden = true; ipCur = ""; };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ipg]"); if (!b) return; e.preventDefault(); const was = !$("#itemPg").hidden; ipOpen(b.dataset.ipg); if (was) $("#itemPg").scrollTop = 0; });
 document.addEventListener("click", e => { const el = $("#itemPg"); if (el.hidden || !el.contains(e.target)) return;

@@ -1056,6 +1056,7 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2027-01-02","Guns are ranked all round for each type: Guns opens on the best of each type with why it wins, what comes close and a pick that fires differently, and every gun page says how it ranks, how to get it and what it links to.",""],
   ["2027-01-02","Collection hunts are easier to follow: every spot on a Hunt list shows how to get it, with or without a photo, and short sets like the 1010 murals list their spots and steps on the card itself.",""],
   ["2027-01-02","Shorter pages: Side missions fold into groups with the first 12 of each showing, and a chapter shows your next 6 missions with the rest one tap away. Continue your journey on Home opens your next mission. Collections has a Grab next list of finds open now, with map buttons.",""],
   ["2027-01-02","Search now says plainly when nothing in the guide has that name, so you know it may not be in the game. Character Studio fits the whole figure on a phone before you pick anything.",""],

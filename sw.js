@@ -9,9 +9,9 @@ const CACHE = "leonida-v2"; /* v2 (5 Dec 2026): clears tiles cached before the m
 /* 30 Dec 2026 (Emma's iPhone Home Screen app opened empty): iOS can wipe a whole site's stored data, saved progress included, when it holds a lot; on iPhone and iPad the browsing cache stays under 80 MB */
 const IOS = /iPhone|iPad|iPod/.test(self.navigator.userAgent || "") || (/Macintosh/.test(self.navigator.userAgent || "") && (self.navigator.maxTouchPoints || 0) > 1);
 const KEEP = "leonida-keep", CAP = (IOS ? 80 : 300) * 1048576;
-const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "outfits", "wiki", "stills", "extra", "steps", "bugs", "gear", "missables", "tldr", "videos"].map(n => "data/" + n + ".js");
+const DATA = ["missions", "finds", "info", "secrets", "shops", "weapons", "map", "looks", "outfits", "wiki", "stills", "extra", "steps", "bugs", "gear", "missables", "tldr", "videos", "rel"].map(n => "data/" + n + ".js");
 /* 29 Dec 2026: the app's styles and script left index.html for app.css and js/*.js (UPGRADE-PLAN E1); they travel with the page like the data files. Keep APP in index.html's load order. */
-const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "quest", "looks"].map(n => "js/" + n + ".js").concat("app.css");
+const APP = ["core", "pics", "cards", "pages", "map", "story", "menu", "events", "home", "quest", "rel", "looks"].map(n => "js/" + n + ".js").concat("app.css");
 /* the redesign preview (?vi=1, docs/DIRECTION.md): saved with each version, so it always matches the app and opens offline */
 const VIP = ["css/vi.css", "js/vi-videos.js", "js/vi.js", "js/vi-next.js", "js/vi-world.js", "js/vi-more.js", "js/vi-pages.js"];
 const CORE = ["./", "index.html", "build.js", ...DATA, ...APP, ...VIP, "manifest.json", "icon-192.png", "vendor/leaflet/leaflet.js", "vendor/fonts/fonts.css",
