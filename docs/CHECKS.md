@@ -93,6 +93,8 @@ The Pages workflow runs `check_accuracy.js` and `smoke.js` again before every de
 - Areas (2 Jan 2027, `js/vi-world.js`): a neighbourhood's page is `#vi/world/n-<slug>`. A find joins an area by its pin, or by a neighbourhood its text names.
 - Back (2 Jan 2027, `js/pages.js`): `pgKeep()` before anything leaves an item page for the map or another view; Back then returns to that page at the same scroll. `ipTo(id)` steps from one item page to another.
 - Map search picks (2 Jan 2027): `mqPk` holds the pins ticked in map search, for this visit only; each Hunt collection has "Show only this on the map" (`lyOnly`).
+- Page addresses (2 Jan 2027, A15): an open full page carries `?i=<id>` before the `#page`; build addresses with `ipHref(id, hash)` (js/cards.js), never `location.href`, so the id doesn't leak to other pages. Share sends this address.
+- No pin of its own (2 Jan 2027, A14): `ipNoPin` in js/pages.js adds the places that serve a record (`NOPIN`, guns from `WSTOCK`, found weapons from the `wp` layer) or one line saying no spot is known. A new record without a pin needs a `NOPIN` entry; `page_audit.js --list finds --lack map` shows any.
 - Check tools (2 Jan 2027): `tools/journeys.js` walks Emma's journeys at 390 px (add one for each new page type); `tools/regress-fast.js` is `regress.js` in parallel parts with the same count (about 2 minutes; `--only N` for one part); `tools/page_audit.js` lists what each page lacks. `SITE_ROOT=<built private copy>` runs them, `smoke.js` and `look.js` on the private build.
 
 ## Start-up, saving and speed (30 Dec 2026)

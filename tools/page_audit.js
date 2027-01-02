@@ -20,11 +20,11 @@ const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split
     const K = { missions: ALL.filter(x => /^m/.test(x.id)).map(x => x.id), "side quests": ALL.filter(x => /^sq/.test(x.id)).map(x => x.id), secrets: SECRETS.map(x => x[0]), encounters: ENC.map(x => x[0]), activities: ACT.map(x => x[0]), finds: COL.map(x => x[0]), guns: WDB.map(x => x[0]), cars: VDB.map(x => x[0]), shops: sqShops().map(x => x.id) };
     const spots = new Map(mapAll("all").map(i => [i.id, i])), out = [];
     for (const k in K) for (const id of K[k]) { let h = ""; try { h = ipHtml(id) + relBox(id); } catch (e) { out.push([k, id, id, ["won't open: " + e.message], 0]); continue; } if (!h) { out.push([k, id, String(nameOf(id) || id), ["no page"], 0]); continue; }
-      const d = document.createElement("div"); d.dataset.self = id; d.innerHTML = h; d.querySelectorAll(".ipcl,.ipnv").forEach(x => x.remove()); nlinkify(d);
+      const d = document.createElement("div"); d.dataset.self = id; d.innerHTML = h; ipNoPin(id, d); d.querySelectorAll(".ipcl,.ipnv").forEach(x => x.remove()); nlinkify(d);
       const to = [...d.querySelectorAll("[data-ipg],[data-jump],.nlk,.relx [data-mpin]")].some(e => { const t = e.dataset.ipg || e.dataset.jump || e.dataset.mpin || e.textContent; return t && t !== id; });
       const i = spots.get(id), pl = i && placeOf(i), lack = [];
       if (!to) lack.push("link"); if (!d.querySelector(".iplead.sa")) lack.push("answer"); if (!picsOf(id).length && !/^[wd]\d/.test(id) || /^[wd]\d/.test(id) && !d.querySelector(".iphero img")) lack.push("picture");
-      if (!d.querySelector("[data-mpin],[data-msmap],[data-wpt],[data-pin],[data-mplc],[data-mly],[data-mlyp]")) lack.push("map");
+      if (!d.querySelector("[data-mpin],[data-msmap],[data-wpt],[data-pin],[data-mplc],[data-mly],[data-mlyp],[data-mpk],[data-lyo],.acts [data-mq],.ipnp")) lack.push("map");
       const v = /^d\d/.test(id) ? (VINFO[id] || [])[4] || VSPOT[id] : /^w\d/.test(id) ? 1 : i ? i.r || (pl && pl.g) : (SECRETS.concat(ENC).find(x => x[0] === id) || [])[3]; if (!v && !/^(missions|side quests)$/.test(k)) lack.push("area");
       out.push([k, id, String(nameOf(id) || (d.querySelector("h2") || {}).textContent || id).replace(/<[^>]*>/g, ""), lack, /\((one|1) (source|guide|map|video)\)|\bone-source\b/i.test(d.textContent) ? 1 : 0]); }
     return out; });

@@ -787,7 +787,7 @@ const shareItem = async (id, viaMap) => {
   else if (STY.find(x => x[0] === id)) { const x = STY.find(y => y[0] === id); body = `${x[2]}. ${x[3] ? x[3] + ", " : ""}${x[4]} County.`; }
   else if (/^f\d+$/.test(id)) { const x = FENCE[+id.slice(1) - 1]; if (x) { n = "Fence: " + x[0]; body = `${x[1]}. ${x[4]}`; } }
   else { const m = ALL.find(x => x.id === id); if (m) body = [m.o, m.pk ? "Pick: " + m.pk : "", m.tip ? "Tip: " + m.tip : ""].filter(Boolean).join("\n"); }
-  let link = ""; try { link = location.href.split("#")[0] + (viaMap ? "#p=" : "#i=") + id; } catch (e) {}
+  let link = ""; try { link = location.origin + (viaMap ? ipHref("", "#p=" + id) : ipHtml(id) ? ipHref(id, "") : ipHref("", "#i=" + id)); } catch (e) {}
   const text = `GTA VI: ${n}\n${body}`;
   try { if (navigator.share) { await navigator.share({title: n, text, url: link || undefined}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text + (link ? "\n" + link : "")); toast("Copied to clipboard"); } catch (e) { toast("Couldn't share from here"); }

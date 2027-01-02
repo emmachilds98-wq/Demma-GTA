@@ -19,7 +19,7 @@ const WFIRE = {"Full auto":"keeps firing while you hold the trigger: best up clo
 /* the best gun of each other fire pattern in the same type, with when to use it */
 const wAlts = (w, L) => { const seen = new Set([w[11] || ""]), o = []; L.forEach(x => { const f = x[11] || ""; if (!f || seen.has(f)) return; seen.add(f); o.push(x); }); return o; };
 const wNow = w => { const g = typeof WGET !== "undefined" && WGET[w[0]], me = st.ch || 1, sp = WUNQ.filter(u => u[2] === w[0]), spNow = sp.filter(u => (u[5] || 0) <= me).length;
-  let a = w[0] === "w46" ? "Ultimate Edition: free from the weapon locker." : "On sale now at gun shops" + (g && /sold out/i.test(g[0]) ? " (early in the story it can show sold out; check back)" : g && /Locked until/i.test(g[0]) ? ": " + g[0].replace(/\.$/, "") : "") + ".";
+  let a = w[0] === "w46" ? "Ultimate Edition: free from the weapon locker." : /^free/i.test(w[9]) ? "You find this one; gun shops don't list it." : "On sale now at gun shops" + (g && /sold out/i.test(g[0]) ? " (early in the story it can show sold out; check back)" : g && /Locked until/i.test(g[0]) ? ": " + g[0].replace(/\.$/, "") : "") + ".";
   if (sp.length) a += ` ${sp.length} special version${sp.length > 1 ? "s" : ""}: ${spNow} you can get now${sp.length > spNow ? `, ${sp.length - spNow} later in the story` : ""}.`; return a; };
 const wBtn = (x, at) => `<button type="button" class="tlnk" ${at || `data-ipg="${x[0]}"`}>${x[1]}</button>`;
 /* the ranking story for one gun: rank, why, what it's compared with, what comes close, other fire patterns */

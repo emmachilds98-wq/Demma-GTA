@@ -99,8 +99,8 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 
 | # | Work | Why | Lane, size |
 |---|---|---|---|
-| **A14** | Map buttons where they are missing outside cars; say "spot not known" where no source has one | Audit: 20 finds, 12 secrets, 12 guns, 5 side quests, 4 activities have none (later missions hide theirs on purpose) | App + Content, S |
-| **A15** | A link to every record: each full page gets its own address | Brief parts 3 and 9 ("deep links to every record"); full pages open without changing the address | App, S |
+| ~~A14~~ live 2 Jan | Map buttons where they are missing outside cars; say "spot not known" where no source has one | Audit: 20 finds, 12 secrets, 12 guns, 5 side quests, 4 activities have none (later missions hide theirs on purpose) | App + Content, S |
+| ~~A15~~ live 2 Jan | A link to every record: each full page gets its own address | Brief parts 3 and 9 ("deep links to every record"); full pages open without changing the address | App, S |
 | with **A7** | The 52 finds spread over several areas (or with no known spot) need a way to show on area pages | C2 could only give one area to 25 | Content + App, S |
 | **C8** | Pin the last standout cars: a few from the GTA6Bible list are still missing or only known to a region (`docs/STANDOUT-MISSING.md`) | Left from 11 Dec | Content, S |
 | with **C7** | 52 card spots marked Doubtful; about 10 dashed magazine and item pins (`docs/lanes/map.md`) | Left from the last team | Content, ongoing |

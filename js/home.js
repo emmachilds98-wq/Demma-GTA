@@ -102,11 +102,11 @@ $("#qx").addEventListener("click", () => { const q = $("#q"); q.value = ""; q.di
 const OVS = ["#lightbox", "#itemPg", "#lkSheet", "#pinSheet", "#mapFS"];
 const ovAny = () => OVS.some(k => { const el = $(k); return el && !el.hidden; }) || document.body.classList.contains("mapfs") || (!$("#welcome").hidden && !st.wNeed);
 const ovClose = () => { for (const k of OVS) { const el = $(k); if (el && !el.hidden) { el.hidden = true; return true; } } if (document.body.classList.contains("mapfs")) { mapFull(false); return true; } if (!$("#welcome").hidden && !st.wNeed) { wClose(); return true; } return false; };
-{ const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState(navSt({ov:1}), "", location.href); navCur = history.state; } else if (!o && s0.ov) { history.replaceState(navSt({dead:1}), "", location.href); navCur = history.state; } bkSync(); } catch (er) {} });
+{ const mo = new MutationObserver(() => { const o = ovAny(), s0 = history.state || {}; try { if (o && !s0.ov) { history.pushState(navSt({ov:1}), "", ipHref(ipShown())); navCur = history.state; } else if (!o && s0.ov) { history.replaceState(navSt({dead:1}), "", ipHref()); navCur = history.state; } bkSync(); } catch (er) {} });
   OVS.concat("#welcome").forEach(k => { const el = $(k); if (el) mo.observe(el, {attributes:true, attributeFilter:["hidden"]}); }); mo.observe(document.body, {attributes:true, attributeFilter:["class"]}); }
 window.addEventListener("popstate", () => { const left = navCur, h = navHash();
   /* a plain #link makes a new entry with no state: count it as one step on from where she was */
-  if (!history.state && h !== navLast) { try { history.replaceState({app:1, d:((left && left.d) || 0) + 1, p:navLast}, "", location.href); } catch (e) {} }
+  if (!history.state && h !== navLast) { try { history.replaceState({app:1, d:((left && left.d) || 0) + 1, p:navLast}, "", ipHref()); } catch (e) {} }
   navCur = history.state; bkSync(); if (h === navLast && ipBack()) return;
   if (ovClose()) { if (h === navLast) return; }
   else if (h === navLast && left && (left.dead || left.ov)) { history.back(); return; }
@@ -123,7 +123,7 @@ bkSync(); document.getElementById("bkBtn").addEventListener("click", e => { if (
 /* Home (Emma 13 Dec 2026): closes anything open and goes to the start of Now with a fresh trail, so Back starts again from there.
    It only changes the screen, never ticks or chapter. */
 const goHome = () => { const sn = document.getElementById("sideNav"); if (sn && !sn.hidden) sn.hidden = true; let n = 0; while (ovClose() && n++ < 8); const q = $("#q"); if (q && q.value) { q.value = ""; qxSync(); }
-  scrollMem[navHash()] = window.scrollY; try { history.pushState({app:1, d:0}, "", "#now"); } catch (er) {} navCur = history.state; navLast = "#now"; fromHash(); window.scrollTo(0, 0); bkSync(); };
+  scrollMem[navHash()] = window.scrollY; try { history.pushState({app:1, d:0}, "", ipHref("", "#now")); } catch (er) {} navCur = history.state; navLast = "#now"; fromHash(); window.scrollTo(0, 0); bkSync(); };
 document.getElementById("homeBtn").addEventListener("click", goHome);
 /* Floating Back and Top circles: press and hold (about half a second), then drag to move; the place is kept on this device only. */
 const FABK = "leonida-guide-fab"; let fabPos = {}; try { fabPos = JSON.parse(localStorage.getItem(FABK) || "{}") || {}; } catch (er) {} try { if (!localStorage.getItem(FABK + "-r")) { fabPos = {}; localStorage.removeItem(FABK); localStorage.setItem(FABK + "-r", "1"); } } catch (er) {} /* 13 Dec 2026 (Emma: "Default back to top and back buttons to right side"): moved places reset once so both start on the right */
