@@ -178,4 +178,13 @@ const RELS = [
  ["e86","with","bret-vogel","one of Bret's legendary animals"],
  ["e118","with","mandy","Mandy's house"],
  ["e124","with","boobie-ike","in Boobie's crew"],
+/* Side quest people (2 Jan 2027) */
+["sq0-4", "with", "andy", "one of Andy's jobs"],
+["sq3-0", "with", "andy", "their jobs"],
+["sq3-0", "with", "bailey", "in the closing scene"],
+["sq1-1", "with", "kenton-rees", "their dive jobs"],
+["sq1-2", "with", "cal-hampton", "Cal's challenge"],
+["sq2-2", "with", "bret-vogel", "sends the target decks"],
+["sq3-4", "with", "yasmani-cabrera", "sends the jobs"],
+["sq3-5", "with", "billy", "messages you the jobs"],
 ];
