@@ -295,7 +295,6 @@ const GNOTE = {
  w54:"IGN says it can't be bought until you get gold on every shooting range.",
  w55:"Numbers from IGN and gta6info only.",
  w56:"Its price is disputed.",
- w57:"Unconfirmed: IGN and gta6info only. Bret gives you one at the start of his hunting jobs."
 };
 const gbGuns = () => WDB.filter(w => !/knife|throw/.test(w[2]) && (w[0] !== "w46" || st.ch >= 2));
 /* special versions in the builder: a made-up WDB-style row from WVST (data/weapons.js), with the shop gun's id at [12] */
