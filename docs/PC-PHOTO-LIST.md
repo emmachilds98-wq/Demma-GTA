@@ -14,7 +14,7 @@
 | 6. Clothes | 141 |
 | 7. Shops | 0 |
 | 8. Cars and guns | 9 |
-| 9. Map sets (one photo per spot) | 2273 |
+| 9. Map sets (one photo per spot) | 2177 |
 
 ## How to work through it
 
@@ -364,24 +364,23 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 
 | Set | What | Spots with no photo | Photo should show | Source |
 |-|-|-|-|-|
-| `mu` | 1010 murals | 5 of 5 | The mural lined up from the mark, and the mark or door you go up by | KeenGamer, IGN, GTA BOOM or a 1010 murals video (private site) |
-| `cd` | Collectible cards | 549 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
-| `cf` | Cocaine Flamingos | 62 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
+| `cd` | Collectible cards | 547 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
+| `cf` | Cocaine Flamingos | 61 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
 | `uw` | Unique weapon pickups | 3 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
 | `kt` | Kenton's treasures | 48 of 55 | The treasure and the wreck or landmark by it | Long Road to 100, then a treasure guide video |
 | `ud` | Underwater finds and shipwrecks | 18 of 45 | The wreck or sight on the seabed | Dive-site guide video |
 | `md` | Meditation spots | 1 of 11 | The mat and the view | Meditation guide video |
 | `lw` | Luxury watches | 42 of 46 | The watch on its table or shelf | Watch-location video |
 | `hp` | Hidden packages | 133 of 348 | The package and the room or landmark | Hidden-package video |
-| `fs` | Safes | 121 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
+| `fs` | Safes | 120 of 313 | The safe and the door you go in by | Safe-code guide pages and videos |
 | `sc` | Safe and door codes | 9 of 27 | The keypad and where the code is written | Safe-code guide pages and videos |
-| `mt` | Meteorite fragments | 283 of 333 | The glowing rock and the landmark beside it | Meteorite video |
+| `mt` | Meteorite fragments | 282 of 333 | The glowing rock and the landmark beside it | Meteorite video |
 | `db` | Gold doubloons | 84 of 84 | The seabed spot | Doubloon video (low value: the metal detector finds them) |
-| `mb` | Magazines and books | 147 of 151 | The magazine or book on its table | Magazine-location video |
+| `mb` | Magazines and books | 143 of 151 | The magazine or book on its table | Magazine-location video |
 | `cp` | Clothing pickups and playlists | 70 of 89 | The clothing where it lies | Free-clothes video |
-| `sa` | Ahol street art | 33 of 114 | The poster or mural | Street-art video |
-| `wp` | Free weapon pickups | 212 of 250 | The weapon where it lies | Weapon-location video |
-| `so` | Standout cars | 322 of 403 | The car where it's parked | gta6bible or GTABase car page |
+| `sa` | Ahol street art | 32 of 114 | The poster or mural | Street-art video |
+| `wp` | Free weapon pickups | 210 of 250 | The weapon where it lies | Weapon-location video |
+| `so` | Standout cars | 243 of 403 | The car where it's parked | gta6bible or GTABase car page |
 | `sj` | Stunts and jumps | 131 of 257 | The ramp from the run-up | Stunt-jump video |
 
 Left off on purpose: how-to cards, radio and sound secrets, and map pins you don't hunt for (shops, buses, chargers, food, loot boxes).

@@ -4,6 +4,28 @@
 
 Pictures from other sites go **only** in the private repo (`emmachilds98-wq/Demma-GTA-pics`, keep it private) and show only on the private Cloudflare site. Never in this public repo. Why Emma's PC: the picture sites refuse cloud servers.
 
+## Where the numbers stand (measured 2 Jan 2027, content lane). Start here
+
+**Coverage** (`tools/coverage.js`, run once on the repo and once with the private repo's `site/` laid over a copy):
+
+| What has at least one picture | Public site | Private site |
+|-|-|-|
+| Finds, secrets, encounters (of 631) | 277 | 547 |
+| Salon looks (of 414) | 373 | 414 |
+| Guns and melee (of 76) | 74 | 76 |
+| Cars (of 613) | 185 | 604 |
+| Shops (of 170) | 150 | 170 |
+| Story and optional missions with a step picture (of 146) | 103 | 129 |
+
+`docs/COVERAGE.md` is the **public** column only. Who's who faces (51 of 80 missing) is the audit's figure, not re-measured. Missions with no step picture on the private site: 17, 12 of them in Chapter 4.
+
+**Three "map photo" figures measure different things:**
+- **2,177** = spots in the 18 hunting map sets with no photo yet (`docs/PC-PHOTO-LIST.md` part 9). It was 2,273 before the morning's batches. This is the gap.
+- **1,886** = the ready-matched list `jobs/every_pin1.json` (called 1,875 on 29 Dec). **805 are done**, 1,081 are left.
+- Of those 1,081, **734 fill one of the 2,177 gaps**; 347 are mostly extra map pins outside the hunting sets. So after the list is used up, about 1,450 gaps still have no matched source.
+
+**Room left (Cloudflare):** the last deploy had **17,265 files**; it stops at 19,500, so **2,235 are free**. The private repo has 8,000 pictures. Thumbnails and full pictures 600 px wide or less are bundled and cost nothing; **each wider picture costs one file**. The 734 fit. All the gaps plus the named lists (262) would not fit with room to spare: before going past about 1,500 new wide pictures, ask the app lane to bundle all full pictures (`tools/bundle_thumbs.py`), or save at 600 px. Read "private site files:" in the deploy log after each batch.
+
 ## Next PC session, in this order (reviewed 30 Dec 2026)
 
 Everything is ready to run; nothing below needs Emma beyond the PC being on. Private site only.
@@ -11,14 +33,14 @@ Everything is ready to run; nothing below needs Emma beyond the PC being on. Pri
 | # | Job | Pictures | Command (private repo, on the PC) | Time |
 |-|-|-|-|-|
 | 1 | Looks with no picture at all: the new tattoos, then bare clothes | about 129 tattoos and 138 pieces, as many as GTA 6 Fits has | `python jobs/gtafits_gaps.py <out> tattoo bare` | 15 to 25 min |
-| 2 | A photo of the exact spot, for secrets, encounters and map pins | 1886 | `python jobs/gtabase_named.py <out2> every_pin1.json` | about 2 h |
+| 2 | A photo of the exact spot, for secrets, encounters and map pins (805 already done) | 1081 left | `python jobs/gtabase_named.py <out2> every_pin1.json` | about 2 h |
 | 3 | Chains, watches and bracelets in their missing colours, then every clothes colour the Studio tints | up to 104, then 2,108 | `python jobs/gtafits_gaps.py <out> extras colours` | up to 2 h |
 | 4 | Named gaps no site has a photo of: video frames | about 60 secrets, encounters and finds | `docs/PC-PHOTO-LIST.md` parts 2 to 4, method `docs/VIDEO-STILLS.md` | several sessions |
 | 5 | Outfits shown worn, from try-on videos | 34 | `docs/PC-PHOTO-LIST.md` part 5 | one session |
 
 - Jobs 1 and 3 read GTA 6 Fits, job 2 reads GTABase, so 1 or 3 can run beside 2. Each keeps its own pace of one request every 3 seconds.
 - `gtafits_gaps.py <out> --plan` says how many of the wanted pictures the site has, before any picture is fetched. Names it can't find are written to `not-found.json`.
-- **File limit:** the private site had 13,654 files on 30 Dec and stops at 19,500. Since 30 Dec the deploy also bundles small full-size pictures (the clothing ones), so jobs 1 to 3 all fit. Check the count in the deploy log after each batch.
+- **File limit:** see "Room left" above. Check the count in the deploy log after each batch.
 - After jobs 1 and 3 the Studio figures need their new pieces cut and fitted: `tools/figure/README.md` in the private repo, with a new version name.
 - "Not shown on the figure" (chains, watches, masks) is mostly a fitting job, not a missing picture: most already have a shop picture.
 

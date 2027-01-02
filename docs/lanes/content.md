@@ -2,7 +2,7 @@
 
 **Owns**: rows in `data/*.js` except pictures; `docs/SWEEP-SEEN.md`, `docs/CONFLICTS.md`, `docs/SOURCES.md`. Map pins: `docs/lanes/map.md`. Looks: `docs/lanes/looks.md`. Older progress: `docs/archive/content-lane-to-28-Dec-2026.md`.
 
-**Next step**: the content rows of `docs/UPGRADE-PLAN.md`, in stage order (C1 first, once the user has agreed the plan).
+**Next step** (2 Jan 2027): C1, C2, C3, C5, C6, C8, C9 and C10 are done. Now, from the user's 2 Jan brief: C4 again in depth (how to get each vehicle), then C7 (doubtful card spots, dashed pins, one-source entries).
 
 **Useful to know**
 - Walkthroughs: `WALKM` (missions) and `WALK` (side jobs) in `data/missions.js`; later additions sit at the end of the file as `Object.assign` lines. The card shows `need`, `fail` ("If it goes wrong"), `done`, `reward`, `u` (unsure) and `src`.

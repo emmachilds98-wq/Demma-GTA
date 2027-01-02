@@ -62,7 +62,7 @@ Every story mission already has steps, tips, rewards and "if it goes wrong".
 |---|---|---|---|
 | ~~A10~~ live 2 Jan | Quick and Full switch on mission and side quest pages, remembered; next and previous step while playing | One long page today (Credit Check is 8 phone screens) | App, M |
 | ~~C6~~ | ~~A place on more steps~~ Checked 2 Jan: the steps without a place are mostly actions with no place named, so none added without guessing | | |
-| **P1** | A picture beside the steps of the missions without one | No step pictures: 17 of 119 story missions, 11 of them in Chapter 4 | Pictures, M |
+| **P1** | A picture beside the steps of the missions without one | No step pictures: 17 of 146 story and optional missions on the private site, 12 in Chapter 4 (re-measured 2 Jan) | Pictures, M |
 
 ## Stage 5: phone and computer (brief part 12)
 No page is wider than the screen at 360 px, and both sizes show the same content.
@@ -103,7 +103,7 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 | ~~A15~~ live 2 Jan | A link to every record: each full page gets its own address | Brief parts 3 and 9 ("deep links to every record"); full pages open without changing the address | App, S |
 | with **A7** | The 52 finds spread over several areas (or with no known spot) need a way to show on area pages | C2 could only give one area to 25 | Content + App, S |
 | ~~C8~~ | ~~Pin the last standout cars~~ Checked 2 Jan: all placed that can be; Cellerica Caddy has only an area (`docs/STANDOUT-MISSING.md`) | | |
-| with **C7** | 52 card spots marked Doubtful; about 10 dashed magazine and item pins (`docs/lanes/map.md`) | Left from the last team | Content, ongoing |
+| with **C7** | 58 card spots marked Doubtful; about 10 dashed magazine and item pins (`docs/lanes/map.md`) | Left from the last team | Content, ongoing |
 | **Q4** | Picture check: wrong or misleading pictures, and ones with no caption | Brief part 7 asks for the audit; the plan only covered missing ones | App + Content, M |
 | **P2** | Smaller picture leftovers: 41 salon looks and outfits still drawn or with no worn photo, per-style tattoo renders, cars d263 and d292; on the Studio figure, hair, masks, watches and jewellery aren't drawn (`DIRECTION.md` §6) | Left from the last team | Pictures, M |
 | **P3** (needs Emma) | Extra views: car front, side, rear and inside; gun attachments; a clean studio picture per car | Brief part 7 and `DIRECTION.md` §9; large PC job | Pictures, L |
@@ -148,7 +148,7 @@ Emma, 29 Dec 2026: "you can bulk copy but usage is low right now", "just adjust 
 
 GTABase's map has about 4,900 player photos, one per spot: safes 267, meteorites 311, flamingos 125, packages 401, cards 504, doubloons 99, Ahol art 112, stunt jumps 130, encounters 456, easter eggs 273, standout cars 281, clothing pickups 54, parachutes 67 and more. We lack a photo for about 3,000 pins (`docs/PC-PHOTO-LIST.md` §9).
 
-**State, 29 Dec 23:50: matching is done, only the fetch is left.** The list is `jobs/every_pin1.json` in the private repo: 1,875 pictures, one per spot (28 named secrets, encounters and finds first, then safes, cards, flamingos, packages, treasures, watches and so on; car pins later because they already show the car's own picture).
+**State 2 Jan 2027: 805 of the list are done, 1,081 left; figures and free space in `docs/PC-PHOTO-JOBS.md` "Where the numbers stand".** The list as built on 29 Dec: The list is `jobs/every_pin1.json` in the private repo: 1,875 pictures, one per spot (28 named secrets, encounters and finds first, then safes, cards, flamingos, packages, treasures, watches and so on; car pins later because they already show the car's own picture).
 
 1. The matching used words only (`tools/match_pins.py`, private repo): name, area and where-text, best match both ways, and the area has to agree. GTABase scrambles its position file (`markers.js`) on purpose, so **don't decode or use it**. About 1,300 pins have wording too plain to match ("Meteorite Fragment", "Hidden package") and are left without a photo rather than guessed.
 2. On Emma's PC, in the private repo: `python jobs/gtabase_named.py <out> every_pin1.json`. One request every 3 seconds, about 2 hours; it resumes, and stops itself if the site refuses. Never speed it up. Push to `claude/pc-photos` `inbox/every_pin1/` every 300.
