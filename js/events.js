@@ -223,6 +223,7 @@ document.addEventListener("change", e => {
 $("#sav").addEventListener("input", e => { st.sav = Math.max(0, +e.target.value || 0); save(); tracker(); });
 document.addEventListener("click", e => {
   const hs = e.target.closest("[data-hcs]"); if (hs) { const i = +hs.dataset.hcs; hcSet(i, ((st.hcn || {})[i] || 0) + +hs.dataset.d); return; }
+  const rwg = e.target.closest("[data-rwbig]"); if (rwg) { rwBig(rwg.dataset.rwbig, rwg.dataset.u); return; }
   const gv = e.target.closest("[data-gview]"); if (gv) { lbOpen(gv.dataset.gview, +gv.dataset.gi); return; }
   const gf = e.target.closest("[data-gf]"); if (gf) { galF = gf.dataset.gf; renderGallery(); return; }
   if (e.target.closest("[data-galall]")) { galAll = !galAll; renderGallery(); return; }
@@ -268,7 +269,7 @@ document.addEventListener("click", e => {
     if (d.lyo) { lyShow(d.lyo, true); return; }
     if (d.mly) { lyShow(d.mly); return; }
     if (d.lyall) { const k = d.lyall; if (lyOpen.has(k)) { lyOpen.delete(k); mapHiX(); drawLY(); const rt = lyRt(k), j = Math.max(0, LAYERS[k].pts.findIndex((_, x) => !rt.includes(x))); openLY(k, j); } else lyShow(k); return; }
-    if (d.mlyp) { const [k, i] = d.mlyp.split(":"), n = +i, pt = LAYERS[k] && LAYERS[k].pts[n]; if (!pt) return; if (lyOnly || (k === "rw" && !lyb.closest("#pinSheet"))) lyOnly = k === "rw" ? k : ""; mapL[k] = 1; mapOff = false; mfSave(); go("map", true); setTimeout(() => { if (!LM) return; drawLY(); LM.setView(g2ll(pt[0], pt[1]), Math.max(LM.getZoom(), 4)); openLY(k, n); mapHi("l:" + k + ":" + n, [{ll:g2ll(pt[0], pt[1]), n:pt[3], c:LYC[k] || "#7a5cff", go:() => openLY(k, n)}]); }, 250); return; }
+    if (d.mlyp) { $("#lightbox").hidden = true; const [k, i] = d.mlyp.split(":"), n = +i, pt = LAYERS[k] && LAYERS[k].pts[n]; if (!pt) return; if (lyOnly || (k === "rw" && !lyb.closest("#pinSheet"))) lyOnly = k === "rw" ? k : ""; mapL[k] = 1; mapOff = false; mfSave(); go("map", true); setTimeout(() => { if (!LM) return; drawLY(); LM.setView(g2ll(pt[0], pt[1]), Math.max(LM.getZoom(), 4)); openLY(k, n); mapHi("l:" + k + ":" + n, [{ll:g2ll(pt[0], pt[1]), n:pt[3], c:LYC[k] || "#7a5cff", go:() => openLY(k, n)}]); }, 250); return; }
     if (d.lytick) { const [k, i] = d.lytick.split(":"), n = +i; st.route = st.route || {}; const a = (st.route[k] || []).filter(x => x !== n); if (a.length === lyRt(k).length) a.push(n); st.route[k] = a; save(); drawLY(); openLY(k, n); return; }
     if (d.lyreset) { if (!d.sure) { d.sure = 1; lyb.textContent = "Tap again to reset the route"; return; } const k = d.lyreset; if (st.route) delete st.route[k]; save(); drawLY(); openLY(k, 0); toast("Route reset: start again at the first stop"); return; } }
   const jp = e.target.closest("[data-jump]");

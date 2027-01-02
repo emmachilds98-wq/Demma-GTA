@@ -321,3 +321,4 @@ Pictures lane stills (`yt-uzmdMLyvjhE-0096`, `-0126`) show "The Cheeky Mutineer"
 - e99 signpost: Permit Keys large island (two guides and our pin) against the piano island (Beebom, GTA Scoop). Kept Permit Keys, other noted on the card.
 - v6 drift Elegy: "locked garage" was wrong; GTA Rookie and Leonida Motor Club find the yellow door unlocked, plus an office door.
 - v5 Wyman: PowerPyx reports a payment bug if started around Chapter 4 (via GTA6versity). Advice added.
+- Randy's cars, north Capri (-7358, 386): Open GTA 6 Map says Vitello; the car card in its own photo says Tempesta. Listed as Tempesta (2 Jan 2027).

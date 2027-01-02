@@ -940,10 +940,17 @@ const srv = http.createServer((q, r) => {
     t(n1 === all && await q.evaluate(() => /^Only Randy's car list/.test(document.querySelector("#mapN").textContent) && !document.querySelectorAll("#lmap .atmd").length), "randy layer: the quest card shows only his car spots", n1 + " of " + all);
     t(await q.evaluate(() => RWL.every(c => LAYERS.rw.pts.some(p => p[3].includes(c[1])))), "randy layer: every car has a spot");
     await q.evaluate(() => document.querySelector('.rwb [data-rwd="gro"]').click()); await q.waitForTimeout(500);
-    t(await lyn() === all - 1 && await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); return s.rwd.gro === 1 && /1 of 15 delivered/.test(document.querySelector(".rwb").textContent); }), "randy layer: Delivered hides that car's spot and is saved");
+    const gOnly = await q.evaluate(() => LAYERS.rw.pts.filter(p => { const a = RWL.filter(c => p[3].includes(c[1])); return a.length === 1 && a[0][0] === "gro"; }).length);
+    t(gOnly > 0 && await lyn() === all - gOnly && await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("leonida-guide")); return s.rwd.gro === 1 && /1 of 15 delivered/.test(document.querySelector(".rwb").textContent); }), "randy layer: Delivered hides that car's spots and is saved");
     t(await q.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem("leonida-guide")).done)) === mf0, "randy layer: other ticks untouched");
-    await q.evaluate(() => document.querySelector('[data-mf="lyonly"]').click()); await q.waitForTimeout(900); t(await lyn() === n0 - 1, "randy layer: closing it brings her own filters back", n0 + " -> " + await lyn());
+    await q.evaluate(() => document.querySelector('[data-mf="lyonly"]').click()); await q.waitForTimeout(900); t(await lyn() === n0 - gOnly, "randy layer: closing it brings her own filters back", n0 + " -> " + await lyn());
     await q.evaluate(() => document.querySelector('#mapIx [data-ix="qst"]').click()); await q.waitForTimeout(400); t(await q.evaluate(() => !!document.querySelector('#pinSheet .mfr[data-mf="ly:rw"]') && !!document.querySelector('#pinSheet [data-lyo="rw"]')), "randy layer: Quest maps has its switch and Show only this");
+    // 2 Jan 2027 (Emma: "give better images and enable me to enlarge them"): a spot's photo opens big with its own map button, a tap zooms in, a second tap zooms out, and the map button opens the pin
+    const big = await q.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), G = Object.keys(OFF).find(k => OFF[k][0] && /img\/o\//.test(OFF[k][0])), u = OFF[G][0], P = LAYERS.rw.pts.find(p => p[3] === "Jugular (Rockridge car park)"), id = "ly:rw:" + P[0] + "," + P[1]; OFF[id] = [u]; rwDraw();
+      const b = document.querySelector('.rwb [data-rwbig="jug"]'); if (!b) return "no photo button"; b.click(); const L = document.querySelector("#lightbox"); for (let i = 0; i < 60 && !(L.querySelector("img") || {}).naturalWidth; i++) await w(100); await w(100);
+      const im = L.querySelector(".lbin img"); im.click(); const z1 = !!L.querySelector(".lbz"); L.querySelector(".lbz").click(); const z2 = !L.querySelector(".lbz") && !L.hidden, m = L.querySelector("[data-mlyp]"); m.click(); await w(900);
+      return [z1, z2, L.hidden, /Rockridge/.test(document.querySelector("#pinSheet").textContent)].join(); });
+    t(big === "true,true,true,true", "randy layer: a photo opens big, zooms, and leads to its pin", big);
     await ctx4.close(); }
   // 13 Dec 2026 (Emma: icons and filters for the private site's new dashed layers; no duplicates): a fake private data/extra.js with two one-map layers.
   // Pawn shops gets its own switch with its glyph in Robberies; the extra gas stations join the Gas stations switch (one row, not two) and follow it.
