@@ -14,14 +14,14 @@ From the user's two briefs of 2 Jan. What exists and what is missing, feature by
 | **1c** | C7: second sources for the 276 dashed pins | Content | Ongoing |
 | **1d** | Pictures: P1, P4, Q4, then P2 and P3 | Pictures, PC | When the PC is on |
 | **2a** | A16: one "What should I do next?" card on Home, reading ticks, chapter, started walkthroughs, the next mission and wanted items | App, M | Live 2 Jan |
-| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | On main 2 Jan |
-| **2c** | One percentage per area | App, S | On main 2 Jan |
-| **2d** | Clear one collection, with a second tap and an undo | App, S | On main 2 Jan |
+| **2b** | "In progress" mark from walkthrough steps (`st.wkAt`) | App, S | Live 2 Jan |
+| **2c** | One percentage per area | App, S | Live 2 Jan |
+| **2d** | Clear one collection, with a second tap and an undo | App, S | Live 2 Jan |
 | **3a** | A19: calmer opening view of the map | App, M | Live 2 Jan |
-| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | On main 2 Jan |
+| **4a** | Search reads the links in `js/rel.js` ("related to X") | App, S | Live 2 Jan |
 | **4b** | About 90 records with no linked item (finds 30, cars 30, encounters 13, guns 8, secrets 7) | Content | Go (audit seen 2 Jan) |
-| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | On main 2 Jan |
-| **5b** | A session planner (15, 30, 60 minutes). The old one was removed on 14 Dec 2026 at the user's request (`renderPlan` in `js/map.js` is unused) | App, S | **Ask first** |
+| **5a** | Search: compare X and Y, what have I found, what can I miss, missions not finished | App, M | Live 2 Jan |
+| ~~5b~~ | ~~A session planner (15, 30, 60 minutes)~~ Turned down again by the user, 2 Jan 2027: don't build. Unused `renderPlan` in `js/map.js` can go with the old look's code | | Closed |
 | **6** | Polish pass: 31 pages checked at 360, 390, 820 and 1366 px for sideways scroll, small buttons, tiny or clipped text; fixed 2 Jan. Left: remove the old look's code, mid-January at the earliest | App | Polish on main 2 Jan |
 
 **The aim**: find it, understand it, see it, do it, see what's next. No new redesign, no id changes, no new tabs. Saved progress stays as it is.
