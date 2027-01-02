@@ -163,7 +163,7 @@ const srv = http.createServer((q, r) => {
   //    the chapter bar's All and later chapters show later content with chapter labels, and never change saved progress.
   // the map shows every chapter by default (Emma, 5 Dec 19:00); a later-chapter pin must carry its "Ch N" badge
   d.lateUnlabelled.forEach(m => out.push(`map: Ch ${m[1]} pin ${m[0]} shows at Ch ${CH} without a chapter badge`));
-  if (CH < 5 && !d.mapPins.some(m => m[2] > CH)) out.push(`map: no later-chapter pin in the default view (finds open any time must not be filtered out by chapter)`);
+  if (CH < 5 && d.mapPins.some(m => m[2] > CH)) out.push(`map: the opening view shows a pin from after Ch ${CH} (A19: main things up to her chapter; Show all has the rest)`);
   const later = d.items.filter(x => x[3] > CH && String(x[2]).length >= 8);
   const earlier = [...new Set([...d.items.filter(x => !(x[3] > CH)).map(x => String(x[2])), ...(d.openNames || []).filter(n => !d.items.some(x => x[3] > CH && String(x[2]).toLowerCase() === String(n).toLowerCase()))].map(n => String(n).toLowerCase()).filter(n => n.length >= 8))].sort((a, b) => b.length - a.length);
   const earlierNames = new Set(earlier);
@@ -194,8 +194,8 @@ const srv = http.createServer((q, r) => {
       const t = (await p.evaluate(() => document.body.innerText)).toLowerCase();
       if (CH < 5 && !new RegExp("\\b(?:ch|chapter)\\s?[" + (CH + 1) + "-5]\\b").test(t)) out.push(`browse All: #${h} shows no later-chapter label`); }
     await p.evaluate(() => { location.hash = "map"; }); await p.waitForTimeout(400);
-    const all = await p.evaluate(() => window.__acc().mapPins);
-    if (CH < 5 && !all.some(m => m[2] > CH)) out.push(`browse All: the map shows no pin from after Ch ${CH}`);
+    const all = await p.evaluate(() => { const b = document.querySelector('#mapT [data-mf="allon"]'); if (b) b.click(); return window.__acc().mapPins; });
+    if (CH < 5 && !all.some(m => m[2] > CH)) out.push(`map: Show all shows no pin from after Ch ${CH}`);
     for (const f of [5, "all"]) { await pick(f); await p.waitForTimeout(200); }
     await p.reload(); await p.waitForFunction(() => window.__acc, null, { timeout: 15000 }); await p.waitForTimeout(300);
     if ((await prog()) !== before) out.push(`browse: picking other chapters changed saved progress: ${before} -> ${await prog()}`);
