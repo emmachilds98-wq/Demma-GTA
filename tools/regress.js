@@ -800,7 +800,8 @@ const srv = http.createServer((q, r) => {
     s4 = await state(); t(!s4.done["m2-21"] && !s4.done.go4, "joined records: unticking one unticks both");
     await p.evaluate(() => { const g = document.querySelector("#gask"); if (g) g.hidden = true; }); }
   // 13 Dec 2026 (Emma: a Home button that goes to the start; Back as a floating circle that also closes popped-up pages; hold and drag to move)
-  { const before = JSON.stringify(await state()); await p.evaluate(() => { location.hash = "missions"; }); await wait(400); await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
+  { await p.evaluate(() => { location.hash = "collect"; }); await wait(500); /* the first visit remembers which lists are open */
+    const before = JSON.stringify(await state()); await p.evaluate(() => { location.hash = "missions"; }); await wait(400); await p.evaluate(() => { location.hash = "collect"; }); await wait(500);
     const vis = () => p.evaluate(() => ({ h: location.hash, bk: !document.querySelector("#bkBtn").hidden, ip: !document.querySelector("#itemPg").hidden }));
     t((await vis()).bk, "back: the floating Back circle shows after moving between pages");
     await p.evaluate(() => { const a = document.createElement("button"); a.dataset.ipg = "w1"; document.body.appendChild(a); a.click(); a.remove(); }); await wait(500);

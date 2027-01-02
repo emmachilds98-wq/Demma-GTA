@@ -13,6 +13,7 @@ const marks = [start, ...at, end], parts = marks.slice(0, -1).map((a, i) => [a, 
 const whole = t => { try { new (require("vm").Script)(`(async () => {${t}\n})`); return true; } catch (e) { return false; } }, helpers = [];
 for (let i = start; i < end; i++) if (/^  const \w+ = (async )?(\w+|\([^)]*\)) => /.test(src[i])) { let j = i; while (j < i + 20 && !whole(src.slice(i, j + 1).join("\n"))) j++; helpers.push({ l: src.slice(i, j + 1).join("\n"), i }); i = j; }
 const open = '  await p.goto(base + "#now"); await wait(900); await closeW(); await wait(300);';
+src.forEach((l, i) => { if (/^  const (ch0|later) = /.test(l)) helpers.push({ l, i }); }); /* shared values the later parts read */
 const t0 = Date.now(), W = arg("--width") || "420", only = +arg("--only");
 Promise.all(parts.map(([a, z], n) => { if (only && only !== n + 1) return null;
   const body = [...src.slice(0, start), ...(n ? [open, ...helpers.filter(h => h.i < a).map(h => h.l)] : []), ...src.slice(a, z), ...src.slice(end)], f = path.join(__dirname, `.regress-part${n + 1}.tmp.js`); fs.writeFileSync(f, body.join("\n"));
