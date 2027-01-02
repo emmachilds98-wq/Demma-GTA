@@ -107,7 +107,7 @@ const ovClose = () => { for (const k of OVS) { const el = $(k); if (el && !el.hi
 window.addEventListener("popstate", () => { const left = navCur, h = navHash();
   /* a plain #link makes a new entry with no state: count it as one step on from where she was */
   if (!history.state && h !== navLast) { try { history.replaceState({app:1, d:((left && left.d) || 0) + 1, p:navLast}, "", location.href); } catch (e) {} }
-  navCur = history.state; bkSync();
+  navCur = history.state; bkSync(); if (h === navLast && ipBack()) return;
   if (ovClose()) { if (h === navLast) return; }
   else if (h === navLast && left && (left.dead || left.ov)) { history.back(); return; }
   if (h === navLast) return;

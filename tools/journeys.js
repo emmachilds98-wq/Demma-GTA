@@ -1,0 +1,34 @@
+// The player journeys from docs/PRODUCT-BRIEF.md §15 walked with real taps and the browser's own Back (2 Jan 2027, upgrade plan Q3).
+// Usage (repo root): node tools/journeys.js [--width 390] [--q "?vi=1"]    About 30 s. Exit code 1 on any failure. Changes nothing in the repo.
+// Add a step here when a journey gains a part (links, areas, search answers), so a broken way back is caught before go-live.
+const fs = require("fs"), path = require("path"), http = require("http");
+const { chromium } = require("playwright");
+const root = process.env.SITE_ROOT || path.resolve(__dirname, ".."), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const W = +arg("--width", 390), Q = arg("--q", "?vi=1");
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
+const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split("?")[0]); if (u === "/") u = "/index.html"; const f = path.join(root, u);
+  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { "content-type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0, async () => {
+  const b = await chromium.launch(), fails = []; let n = 0;
+  const run = async (name, fn) => { const c = await b.newContext({ viewport: { width: W, height: 844 }, hasTouch: W < 800, serviceWorkers: "block" }), p = await c.newPage(); p.setDefaultTimeout(6000);
+    const t = (ok, what, d) => { n++; if (!ok) fails.push(`${name}: ${what}${d === undefined ? "" : " (" + (typeof d === "string" ? d : JSON.stringify(d)) + ")"}`); };
+    p.on("pageerror", e => t(false, "page error", e.stack.split("\n").slice(0, 3).join(" ")));
+    await p.addInitScript(() => { if (!localStorage.getItem("leonida-guide")) localStorage.setItem("leonida-guide", JSON.stringify({ done: {}, ch: 3, fch: 3, v2: 1, welc: 1 })); });
+    const o = { p, t, wait: ms => p.waitForTimeout(ms || 500), ev: (f, a) => p.evaluate(f, a),
+      open: async h => { await p.goto(`http://localhost:${srv.address().port}/${Q}${h}`); await p.waitForFunction(() => document.documentElement.classList.contains("up")); await p.evaluate(() => { const x = document.querySelector("#welcome:not([hidden]) [data-wclose]"); if (x) x.click(); }); await p.waitForTimeout(700); },
+      at: () => p.evaluate(() => ({ h: location.hash, id: document.querySelector("#itemPg").hidden ? "" : ipCur, y: Math.round(document.querySelector("#itemPg").scrollTop), pin: !document.querySelector("#pinSheet").hidden, done: JSON.stringify(st.done) })),
+      tap: async s => { const l = p.locator(s).first(); await l.scrollIntoViewIfNeeded(); await l.click(); await p.waitForTimeout(700); }, back: async () => { await p.goBack(); await p.waitForTimeout(700); } };
+    try { await fn(o); } catch (e) { t(false, "stopped", String(e.message).split("\n").slice(0, 3).join(" ")); } await c.close(); };
+  /* any page: scroll down, Show on map, one Back: the same page at the same place; another Back closes it */
+  const mapAndBack = async (o, id, from) => { await o.open(from); await o.ev(i => { ipOpen(i); }, id); await o.wait(400); await o.p.locator("#itemPg [data-mpin], #itemPg [data-msmap], #itemPg [data-wpt]").first().scrollIntoViewIfNeeded(); await o.wait(200); const a = await o.at();
+    await o.tap("#itemPg [data-mpin], #itemPg [data-msmap], #itemPg [data-wpt]"); await o.wait(600); const m = await o.at(); await o.back(); const r = await o.at();
+    o.t(m.h.startsWith("#map") && !m.id, id + ": Show on map opens the map", m); o.t(r.h === from && r.id === id && Math.abs(r.y - a.y) < 60, id + ": one Back returns to the page at the same place", { a, r });
+    await o.back(); const z = await o.at(); o.t(!z.id && z.h === from, id + ": the next Back closes the page", z); o.t(z.done === a.done, id + ": ticks untouched"); };
+  await Promise.all([
+    run("car", async o => { await o.open("#collect"); const id = await o.ev(() => VDB.find(v => v[9])[0]); await mapAndBack(o, await o.ev(() => COL.find(c => mapAll("all").some(i => i.id === c[0]))[0]), "#collect"); await o.open("#collect/vdb"); await o.ev(i => { ipOpen(i); }, id); const nx = await o.ev(() => document.querySelectorAll("#itemPg .ipcl [data-ipg]:not([aria-current])")[2].dataset.ipg); await o.tap(`#itemPg .ipcl [data-ipg="${nx}"]`); o.t((await o.at()).id === nx, "similar car opens"); await o.back(); o.t((await o.at()).id === id, "Back returns to the first car", await o.at()); await o.back(); o.t(!(await o.at()).id, "next Back closes"); }),
+    run("mission", async o => { await mapAndBack(o, await o.ev(() => "m3-1").catch(() => "m3-1"), "#missions"); }),
+    run("gun", async o => { await o.open("#collect/wdb"); await o.ev(() => { ipOpen("w1"); }); const nx = await o.ev(() => [...document.querySelectorAll("#itemPg .relx [data-ipg^=w]")].map(x => x.dataset.ipg).find(i => relBox(i).includes("data-mpin"))); await o.ev(i => { const e = document.querySelector(`#itemPg .relx [data-ipg="${i}"]`); e.closest("details").open = true; }, nx); await o.tap(`#itemPg .relx [data-ipg="${nx}"]`); await o.ev(() => { const e = document.querySelector("#itemPg .relx [data-mpin]"); if (e) e.closest("details").open = true; }); await o.tap("#itemPg .relx [data-mpin]"); await o.back(); o.t((await o.at()).id === nx, "Back from the shop on the map returns to the linked gun", await o.at()); await o.tap("#itemPg [data-ipx]"); o.t((await o.at()).id === "w1", "the page's own back button goes to the gun before", await o.at()); await o.tap("#itemPg [data-ipx]"); o.t(!(await o.at()).id, "then closes"); }),
+    run("area", async o => { await o.open("#collect"); const A = await o.ev(() => { const s = SECRETS.find(x => mapAll("all").some(i => i.id === x[0]) && ipHtml(x[0])); return s[0]; }); await mapAndBack(o, A, "#vi/world"); }),
+    run("walkthrough", async o => { await o.open("#missions"); await o.ev(() => { ipOpen("sq2-3"); }); await o.wait(); const s = "#itemPg .walk[data-qw] [data-wpt]"; await o.ev(s => { const d = document.querySelector(s).closest("details"); if (d) d.open = true; }, s); await o.p.locator(s).first().scrollIntoViewIfNeeded(); const a = await o.at(); await o.tap(s); await o.tap("#pinSheet .qmnv .pri"); await o.back(); let r = await o.at(); if (!r.id) { await o.back(); r = await o.at(); } o.t(r.id === "sq2-3" && Math.abs(r.y - a.y) < 80, "Back from the map returns to the same step", { a, r }); }),
+  ]);
+  await b.close(); srv.close(); console.log(`journeys at ${W}: ${n - fails.length} passed` + (fails.length ? `, ${fails.length} failed:\n- ` + fails.join("\n- ") : "")); process.exit(fails.length ? 1 : 0); });

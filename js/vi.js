@@ -375,7 +375,7 @@ const more = () => head("more", "More", "Everything in the guide", `<button type
 /* ---- drawing and routing ---- */
 const PG = {home, studio, outfits, mine, ideas, cars, collections, guides, world, more, profile, look:shared, "profile-new":newProfile};
 let at = "";
-const paint = keep => { const m = /^vi\/([a-z-]+)(?:\/(.*))?$/.exec(at), el = $("#vi"), y = scrollY, sl = [...el.querySelectorAll(".vi-chips,.vi-cats,.vi-strip")].map(x => x.scrollLeft); el.dataset.p = document.body.dataset.vp = m[1];
+const paint = keep => { const m = /^vi\/([a-z-]+)(?:\/(.*))?$/.exec(at); if (!m) return; /* not on one of our pages */ const el = $("#vi"), y = scrollY, sl = [...el.querySelectorAll(".vi-chips,.vi-cats,.vi-strip")].map(x => x.scrollLeft); el.dataset.p = document.body.dataset.vp = m[1];
   try { el.innerHTML = PG[m[1]] ? PG[m[1]](m[2]) : home(); } catch (e) { console.error(e); el.innerHTML = `<div class="vi-card vi-pad"><p>This page didn't load.</p><button type="button" class="vi-btn" onclick="location.reload()">Try again</button></div>`; }
   if (keep) { el.querySelectorAll(".vi-chips,.vi-cats,.vi-strip").forEach((x, i) => { x.scrollLeft = sl[i] || 0; }); scrollTo(0, y); } else scrollTo(0, 0);
   if (m[1] === "studio" && window.VI3D && VI3D.ok) { const g = el.querySelector(".vi-3d"); if (g && VI3D.mount) VI3D.mount(g, S.who, duPicks(S.who), S.cam || "full"); } if (m[1] === "studio") { const d = el.querySelector(".vi-stage .vi-dress"); if (d) layOut(d, S.who, duPicks(S.who), inks(S.who).length, xs(S.who).length); }

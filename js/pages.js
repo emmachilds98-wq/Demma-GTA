@@ -122,13 +122,30 @@ const ipHtml = id => {
   <div class="ipbs">${cmpBtn(id)}</div>${extra}${isW ? wMenuBox(id) : ""}${acts(id, x[1], 1)}
   ${rest.length > 1 ? `<h3>All ${cl.toLowerCase()} <small class="ct">${got} of ${rest.length} ticked</small></h3><div class="ipcl">${rest.map(r => `<button type="button" data-ipg="${r[0]}"${r[0] === id ? ' aria-current="true"' : ""}><span>${st.done[r[0]] ? '<span class="got" aria-label="Got it">✓</span> ' : ""}${r[1]}</span><em>${r[4] ? sk + " " + r[4].toFixed(1) : ""}</em></button>`).join("")}</div>` : ""}</div>`;
 };
-const ipOpen = id => { const h = ipHtml(id); if (!h) return false; ipCur = id; ipCmp = ""; const el = $("#itemPg"); el.dataset.self = id; el.innerHTML = h; if (typeof relBox === "function") { const w = el.querySelector(".win"); if (w) w.insertAdjacentHTML("beforeend", relBox(id)); } /* one shared Linked box, both ways (2 Jan 2027, js/rel.js) */ el.hidden = false; el.scrollTop = 0; if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
+/* 2 Jan 2027 (upgrade plan A2): never lose your place. ipTrail holds the pages opened one from another, so Back goes to the one before;
+   pgRet holds the page (and its trail) you left for the map or another screen, so Back opens it again at the same spot. Nothing here is saved. */
+let ipTrail = [], pgRet = [];
+const IPLEAD = "[data-jump],[data-pin],[data-mpin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc],[data-mly],[data-lyo],[data-mq],[data-matm],[data-wpt],[data-msmap],[data-qshow],[data-qstep],[data-go2],[data-sub]";
+const pgKeep = () => { const el = $("#itemPg"); if (el.hidden || !ipCur) return; const t = pgRet[pgRet.length - 1]; if (t && t.id === ipCur && t.h === navHash() && t.d === navDepth()) pgRet.pop(); pgRet.push({h:navHash(), d:navDepth(), id:ipCur, y:el.scrollTop, trail:ipTrail.slice()}); if (pgRet.length > 20) pgRet.shift(); };
+const ipTo = (id, y) => { if (!ipOpen(id)) return false; const el = $("#itemPg"); el.scrollTop = y; requestAnimationFrame(() => { if (ipCur === id) el.scrollTop = y; }); return true; }; /* twice: folds and pictures can still be settling */
+/* Back inside a page opened from another page: true when it went to the one before */
+const ipBack = () => { const el = $("#itemPg"); if (el.hidden || !ipTrail.length || !$("#lightbox").hidden) return false; const t = ipTrail.pop(); if (!ipTo(t.id, t.y)) return false; if (!(history.state || {}).ov) { history.pushState(navSt({ov:1}), "", location.href); navCur = history.state; } bkSync(); return true; };
+/* on window, so it runs before the "close first" handler below, which would forget the page */
+window.addEventListener("click", e => { const el = $("#itemPg"), r = pgRet[pgRet.length - 1]; if (r && navHash() !== r.h && !e.target.closest("#bkBtn")) r.moved = 1;
+  if (!el.hidden && el.contains(e.target) && !e.target.closest("[data-ipx]")) { const l = e.target.closest(IPLEAD); if (l && el.contains(l)) pgKeep(); } }, true);
+window.addEventListener("popstate", () => setTimeout(() => { if (!pgRet.length || !$("#itemPg").hidden) return; const h = navHash(), d = navDepth(), r = pgRet[pgRet.length - 1];
+  /* the pin card that "Show on map" opened closes with the map: one Back, not two */
+  if (h !== r.h && d === r.d + 1 && !r.moved && /^#map/.test(h)) { r.moved = 1; history.back(); return; }
+  while (pgRet.length && pgRet[pgRet.length - 1].d > d) pgRet.pop();
+  const k = pgRet[pgRet.length - 1]; if (!k || k.h !== h || k.d !== d) return; pgRet.pop(); if (ipTo(k.id, k.y)) { ipTrail = k.trail; ipBkLab(); } }, 60));
+const ipBkLab = () => { const b = $("#itemPg .ipback"), t = ipTrail[ipTrail.length - 1]; if (b && t) b.textContent = "‹ " + rlName(t.id); };
+const ipOpen = id => { const h = ipHtml(id); if (!h) return false; if ($("#itemPg").hidden) ipTrail = []; ipCur = id; ipCmp = ""; const el = $("#itemPg"); el.dataset.self = id; el.innerHTML = h; if (typeof relBox === "function") { const w = el.querySelector(".win"); if (w) w.insertAdjacentHTML("beforeend", relBox(id)); } /* one shared Linked box, both ways (2 Jan 2027, js/rel.js) */ el.hidden = false; el.scrollTop = 0; ipBkLab(); if (typeof nlinkOpen === "function") nlinkOpen(el); return true; };
 const ipClose = () => { const el = $("#itemPg"); if (el.hidden) return; el.hidden = true; ipCur = ""; };
-document.addEventListener("click", e => { const b = e.target.closest("[data-ipg]"); if (!b) return; e.preventDefault(); const was = !$("#itemPg").hidden; ipOpen(b.dataset.ipg); if (was) $("#itemPg").scrollTop = 0; });
+document.addEventListener("click", e => { const b = e.target.closest("[data-ipg]"); if (!b) return; e.preventDefault(); const el = $("#itemPg"), was = !el.hidden; if (was && el.contains(b) && ipCur && ipCur !== b.dataset.ipg) { ipTrail.push({id:ipCur, y:el.scrollTop}); if (ipTrail.length > 20) ipTrail.shift(); } ipOpen(b.dataset.ipg); if (was) $("#itemPg").scrollTop = 0; });
 document.addEventListener("click", e => { const el = $("#itemPg"); if (el.hidden || !el.contains(e.target)) return;
-  if (e.target.closest("[data-ipx]")) { if (history.state && history.state.ov) history.back(); else ipClose(); return; }
+  if (e.target.closest("[data-ipx]")) { if (ipBack()) return; if (history.state && history.state.ov) history.back(); else ipClose(); return; }
   /* anything that leads elsewhere in the app closes the page first */
-  const lead = e.target.closest("[data-jump],[data-pin],[data-mpin],[data-cbw],[data-gbw],[data-gosp],[data-mlyp],[data-go],[data-mplc],[data-mly],[data-lyo],[data-mq],[data-matm],[data-wpt],[data-msmap],[data-qshow],[data-qstep],[data-go2],[data-sub]"); if (lead && el.contains(lead)) /* body carries data-sub itself */ ipClose(); }, true);
+  const lead = e.target.closest(IPLEAD); if (lead && el.contains(lead)) /* body carries data-sub itself */ ipClose(); }, true);
 document.addEventListener("click", e => { /* 15 Dec 2026 (Emma: the magazine link on Jason's Hipster Mustache look card did nothing): a look or shop sheet sits over every view, so any button in it that leads elsewhere closes it first */
   if (e.target.closest("#lkSheet") && e.target.closest("[data-jump],[data-pin],[data-mpin],[data-gosp],[data-mlyp],[data-go],[data-mplc],[data-mq],[data-matm],[data-wpt],[data-mly]")) $("#lkSheet").hidden = true; }, true);
 document.addEventListener("change", e => { if (ipCur && e.target.matches("#itemPg input[data-id]")) setTimeout(() => { if (ipCur) { const y = $("#itemPg").scrollTop; ipOpen(ipCur); $("#itemPg").scrollTop = y; } }, 0); });

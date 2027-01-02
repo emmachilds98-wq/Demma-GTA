@@ -1,7 +1,7 @@
 /* js/quest.js: a quest's walkthrough on the map (1 Jan 2027, Emma: "improve efficiency of linking quests and things we have with detailed pins").
    Tapping any place in a walkthrough opens the map on that stop, with every stop numbered, the step's words and photo on the card, Previous and Next, and a way
    back to the same step in the guide. Pins on the map say which quests use them (qmHere). Stops come from qmStops in js/cards.js. Saves nothing. */
-let qmRet = null, qmCur = null;
+let qmCur = null;
 const qmCid = id => typeof WALK !== "undefined" && WALK[id] ? id : CHID(id) || id;
 const qmNm = id => String(nameOf(qmCid(id)) || id).replace(/<[^>]*>/g, "");
 const qmOk = id => { const c = qmCid(id); return (newCh(c) || 1) <= (st.ch || 1); };
@@ -21,7 +21,7 @@ const qmSheet = (id, k) => { const S = qmStops(id), s = S[k], gid = gGid(id), P 
   <div class="acts"><button type="button" class="ab" data-qmback="${nEsc(id)}|${s.L[0][0]}">Back to the guide</button><button type="button" class="ab" data-wpset="${g2ll(s.g[0], s.g[1]).join(",")}">Set waypoint</button><button type="button" class="ab" data-look="g:${s.g[0]},${s.g[1]}">What it looks like here</button></div>
   <p class="note">${s.g[2] ? `Rough area: within about ${s.g[2]} m.` : "Exact spot."}</p></div>`; sh.hidden = false; sh.scrollTop = 0; ppFill(sh); };
 const qmGo = (id, k) => { const S = qmStops(id), s = S[k]; if (!s || !LM) return; qmCur = [id, k]; const ll = g2ll(s.g[0], s.g[1]); LM.setView(ll, Math.max(LM.getZoom(), s.g[2] > 300 ? 2.5 : s.g[2] > 60 ? 3.2 : 4), {animate:false}); qmDraw(id, k); qmSheet(id, k); pinInView(ll); };
-const qmOpen = (id, k) => { const pg = $("#itemPg"), here = document.body.dataset.view === "map" && pg.hidden; if (!here) { qmRet = pg.hidden ? null : {h:location.hash, id:ipCur, y:pg.scrollTop}; ipClose(); if ($("#lkSheet")) $("#lkSheet").hidden = true; lyOnly = ""; go("map", true); }
+const qmOpen = (id, k) => { const pg = $("#itemPg"), here = document.body.dataset.view === "map" && pg.hidden; if (!here) { pgKeep(); ipClose(); if ($("#lkSheet")) $("#lkSheet").hidden = true; lyOnly = ""; go("map", true); }
   setTimeout(() => qmGo(id, k), here && LM ? 0 : 300); };
 /* quests that use this place, on any exact pin's card: one tap to that stop. Only quests from chapters she has reached */
 let qmIx = null; const qmAll = () => qmIx || (qmIx = [].concat(Object.keys(typeof WALK === "undefined" ? {} : WALK), Object.keys(typeof WALKM === "undefined" ? {} : WALKM)).flatMap(id => qmStops(id).map((s, k) => ({id, k, g:s.g})).filter(x => x.g[2] <= 60)));
@@ -34,5 +34,4 @@ window.addEventListener("click", e => { const t = e.target, halt = () => { e.pre
   const r = t.closest("[data-qmback]"); if (r) { halt(); const j = r.dataset.qmback.lastIndexOf("|"), id = r.dataset.qmback.slice(0, j), n = +r.dataset.qmback.slice(j + 1); if (!ipOpen(qmCid(id))) return; $("#pinSheet").hidden = true; const pg = $("#itemPg"), li = pg.querySelector(`.walk [data-qi="${n}"]`);
     if (li) { const d = li.closest("details"); if (d) d.open = true; pg.scrollTop += li.getBoundingClientRect().top - pg.getBoundingClientRect().top - 90; li.classList.add("qmf"); setTimeout(() => li.classList.remove("qmf"), 2500); } return; }
   const w = t.closest(".walk[data-qw] [data-wpt], .walk[data-qw] [data-mplc], .walk[data-qw] [data-qstep]"); if (!w) return; const id = w.closest(".walk").dataset.qw, li = w.closest("[data-qi]"), n = li ? +li.dataset.qi : 0, k = qmStops(id).findIndex(s => s.L.some(x => x[0] === n)); if (k < 0) return; halt(); qmOpen(id, k); }, true);
-/* the phone's own Back from the map: the guide comes back open where she left it */
-window.addEventListener("popstate", () => setTimeout(() => { const r = qmRet; if (!r || !$("#itemPg").hidden) return; if (location.hash === r.h) { qmRet = null; if (ipOpen(r.id)) $("#itemPg").scrollTop = r.y; } else if (!location.hash.startsWith("#map")) qmRet = null; }, 60));
+/* Back from the map opens the guide again where she left it: pgRet in js/pages.js (2 Jan 2027) */;
