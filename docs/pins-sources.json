@@ -2578,5 +2578,47 @@
   "how": "twosrc",
   "err_m": 0,
   "date": "2026-12-29"
+ },
+ "p9": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [1667, 442] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [1660, 441] agree (7 m); pin is the midpoint",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2027-01-02"
+ },
+ "p10": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-6627, 3654] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-6632, 3651] agree (6 m); pin is the midpoint",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2027-01-02"
+ },
+ "p13": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-336, 1709] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-341, 1707] agree (5 m); pin is the midpoint",
+  "how": "twosrc",
+  "err_m": 5,
+  "date": "2027-01-02"
+ },
+ "p14": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [3, -1002] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-1, -1004] agree (4 m); pin is the midpoint",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2027-01-02"
+ },
+ "p18": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [1965, 861] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [1958, 860] agree (7 m); pin is the midpoint (the garage itself; the Stanier that unlocks it is pinned on v19)",
+  "how": "twosrc",
+  "err_m": 7,
+  "date": "2027-01-02"
+ },
+ "p19": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-4042, -2730] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-4048, -2729] agree (6 m); pin is the midpoint (the old pin was 300 m north)",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2027-01-02"
+ },
+ "p21": {
+  "src": "Open GTA 6 Map (CC BY 4.0) [-978, 1380] and GTA VI Field Guide map (gtafieldguide.com; its spots come from GTABase's map, facts only) [-985, 1373] agree (10 m); pin is the midpoint",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2027-01-02"
  }
 }
