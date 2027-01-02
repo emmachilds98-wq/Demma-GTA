@@ -2620,5 +2620,89 @@
   "how": "twosrc",
   "err_m": 10,
   "date": "2027-01-02"
+ },
+ "mj7": {
+  "src": "our fan-map spot; GTA Playbook map \"jason hipster mustache\" (with video) within 6 m",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2027-01-02"
+ },
+ "mj5": {
+  "src": "our fan-map spot; GTA Playbook map \"jason green red shards buzz cut\" (with video) within 1 m",
+  "how": "twosrc",
+  "err_m": 1,
+  "date": "2027-01-02"
+ },
+ "ml4": {
+  "src": "our fan-map spot; GTA Playbook map \"lucia gothic garnet\" (with video) within 10 m",
+  "how": "twosrc",
+  "err_m": 10,
+  "date": "2027-01-02"
+ },
+ "ml5": {
+  "src": "our fan-map spot; GTA Playbook map \"lucia ear web buzz cut\" (with video) within 12 m",
+  "how": "twosrc",
+  "err_m": 12,
+  "date": "2027-01-02"
+ },
+ "ml3": {
+  "src": "our fan-map spot; GTA Playbook map \"lucia high bun mymy clip\" (with video) within 6 m",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2027-01-02"
+ },
+ "a5": {
+  "src": "our fan-map spot; GTA Playbook map \"rodgers ranch shooting range\" (with video) within 9 m",
+  "how": "twosrc",
+  "err_m": 9,
+  "date": "2027-01-02"
+ },
+ "a6": {
+  "src": "our fan-map spot; GTA Playbook map \"griffin shooting range\" (with video) within 11 m",
+  "how": "twosrc",
+  "err_m": 11,
+  "date": "2027-01-02"
+ },
+ "a28": {
+  "src": "our fan-map spot; GTA Playbook map \"tattoo magazine tee d off dino\" (with video) within 6 m",
+  "how": "twosrc",
+  "err_m": 6,
+  "date": "2027-01-02"
+ },
+ "e134": {
+  "src": "our fan-map spot; GTA Playbook map \"fossilized prints\" (with video) within 2 m",
+  "how": "twosrc",
+  "err_m": 2,
+  "date": "2027-01-02"
+ },
+ "r54": {
+  "src": "our fan-map spot; GTA Playbook map \"burning drug plane crash hamlet crashed plane random event\" (with video) within 4 m",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2027-01-02"
+ },
+ "v10": {
+  "src": "our fan-map spot; GTA Playbook map \"95 grotti cheetah\" (with video) within 12 m",
+  "how": "twosrc",
+  "err_m": 12,
+  "date": "2027-01-02"
+ },
+ "r30": {
+  "src": "our fan-map spot; GTA Playbook map \"big house storage purple cup scared shit\" (with video) within 18 m",
+  "how": "twosrc",
+  "err_m": 18,
+  "date": "2027-01-02"
+ },
+ "v1": {
+  "src": "our fan-map spot; GTA Playbook map \"daily driver\" (with video) within 4 m",
+  "how": "twosrc",
+  "err_m": 4,
+  "date": "2027-01-02"
+ },
+ "g53": {
+  "src": "our fan-map spot; GTA Playbook map \"raul's planning room stockyard\" (with video) within 15 m",
+  "how": "twosrc",
+  "err_m": 15,
+  "date": "2027-01-02"
  }
 }
