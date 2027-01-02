@@ -33,7 +33,7 @@ Size: S = one short batch, M = most of a day, L = several sessions.
 | ~~A2~~ live 2 Jan | Back from the map returns to the page she came from, at the same scroll | Open a find, tap Show on map, tap Back: you land on the map, then the page before. The find is gone. Same from missions and cars | App, S. **Do first** |
 | ~~A3~~ live 2 Jan | Car, gun and people names in text become links | Mission, secret, find, shop and place names link already; these three never do. 193 car pages name another car | App, S |
 | ~~A4~~ live 2 Jan | A page per character: who they are, missions, quests, where to meet them, what they unlock, who they know | Tapping a person opens a picture and nothing else. Later people are only counted ("8 more appear"), which breaks the rule that nothing is hidden: show them with a chapter label | App, M |
-| **C1** | Fill `RELS` rows for what no data file says: each mission's people, places, cars, guns, rewards and needs; then side quests, secrets and encounters | Only story facts we already hold, so mostly sorting, little research | Content, L. Chapter 3 first, then 2, 1, 4, 5. People rows (`with`) show once A4 is live |
+| ~~C1~~ | ~~Fill `RELS` rows for what no data file says~~ Done 2 Jan: missions, side quest people, and obvious pairs. Pages still without a link are mostly ones with nothing true to link | | |
 | ~~C2~~ | ~~Give the 77 finds with no area one~~ Done 2 Jan: 25 given an area; the other 52 are spread over several areas or their spot isn't known, so none was guessed | Area pages can't list them | Content, S |
 | ~~Q1~~ live 2 Jan | Extend the link check: wrong type for the kind, and doubled links. Missing records already fail the check | Brief part 14 | App, S, with A1 |
 
@@ -43,7 +43,7 @@ Done when: no story mission, gun, find or person page is a dead end, and every l
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
 | **A5** | Same order on every page: picture, short answer, main button, key facts, how to get or do it, map, linked. Cars and shops need it most | On a car page "Where to get one" sits under two screens of numbers; 122 of 613 cars have no map button at all | App, M |
-| **C3** | A short answer on every page that lacks one | Have one: 50 of 191 secrets, 39 of 196 encounters, 15 of 33 activities. None: 146 missions, 244 finds. Most now show a shorter one-line summary | Content, L. Missions first |
+| ~~C3~~ | ~~A short answer on every page that lacks one~~ Done 2 Jan: missions, activities, secrets, encounters and finds (finds wait on `ipFind` showing them). Shop pages have none and weren't in the row | | |
 | ~~A6~~ live 2 Jan | Cars and guns make their short answer from the facts (best use, price, where) | No writing needed for 689 pages | App, S |
 | ~~A7~~ live 2 Jan | Area pages also list missions, finds, cars and guns, and a neighbourhood opens its own list | Areas show only secrets, encounters, activities and shops; 37 neighbourhoods show a few lines | App, M |
 | **C4** | Written place for the cars that only have a map button or a mod shop | 310 of 613 say where one was seen. Use the car-area map layer; say "not known" for the rest | Content, M |
