@@ -88,7 +88,7 @@ All in `docs/CONFLICTS.md`. Show a disputed fact as unconfirmed; on-screen evide
 - The old Claude artifact copy is frozen on purpose; only this repo is updated.
 
 ## Log
-- 2 Jan 2027 (app lane, walk of the upgraded app): outfit remixer kept and moved to Outfit ideas; search reads more everyday words; side quests have their places button on top; no record ids in card text (`tools/journeys.js` checks). Left over: `docs/UPGRADE-PLAN.md` "Found by the walk".
+- 2 Jan 2027 (app lane, walk of the upgraded app): outfit remixer kept and moved to Outfit ideas; search reads more everyday words; side quests have their places button on top; no record ids in card text (`tools/journeys.js` checks); More page lists each section once; Guns opens on the guns, with Best of each type folded. Left over: `docs/UPGRADE-PLAN.md` "Found by the walk".
 - 2 Jan 2027 (app lane, upgrade plan): A5, A8, A9, A10, A12, A14, A15 and the Q4 check tool live: one page order, question answers and picture rows in search, Quick step by step, computer layout, an address per page. How each works: `docs/CHECKS.md`. Checks: accuracy 0, smoke 0, journeys and regress pass. App rows left: A16 (needs Emma); Q4's list is with the content lane.
 - 2 Jan 2027 (app lane, upgrade plan): A1 to A4, A6, A7, A11, A13, Q1 to Q3 and G3 live: linked lists worked out both ways, a page per character and neighbourhood, Back returns to the page you left, short answers on cars and guns, map search picks. How each works: `docs/CHECKS.md`. Checks: accuracy 0, smoke 0, journeys 36, regress 415 (one timing failure under load, passed on two repeats).
   Who knows who moved from the people list to each person's page. Next: A14, A15, then A5, A8, A9, A10, A12, Q4.

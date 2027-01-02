@@ -118,8 +118,8 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 |---|---|---|---|
 | **C9** | Short answers for 13 side quests: sq0-0, sq0-1, sq0-2, sq0-4, sq2-1, sq2-4, sq3-0, sq3-2, sq3-3, sq3-4, sq3-5, sq3-7, sq4-0 | Every mission, encounter, secret, find and shop page has one | Content, S |
 | **C10** | Answers for questions with none yet: parking, where piercings and makeup are done, body armour prices, phone contacts, what 100% needs | Search finds only loose mentions or a page link | Content, S |
-| **A17** | More page: one list, not eight tiles and then the same sections again below | Missions, Vehicles, Collections, looks and Settings show twice | App, S |
-| **A18** | Guns page: the list first, with "Best of each type" as short picks that open | About two screens of reading come before the first gun | App, S |
+| ~~A17~~ live 2 Jan | More page: one list, not eight tiles and then the same sections again below | Missions, Vehicles, Collections, looks and Settings show twice | App, S |
+| ~~A18~~ live 2 Jan | Guns page: the list first, with "Best of each type" as short picks that open | About two screens of reading come before the first gun | App, S |
 | **P4** | Faces for the 51 of 80 people on Who's who with no picture | They show as a letter | Pictures, M |
 | **A19** (ask first) | Map opens with fewer pins: your chapter's main things, everything else one tap away | It opens with thousands of pins and number bubbles covering the city | App, M |
 
