@@ -42,7 +42,13 @@ const hook = `window.__acc = () => ({
   openNames: [...GPL.map(g => g[0]), ...TOWNS.map(t => t[0]), ...Object.values(typeof LAYERS === "undefined" ? {} : LAYERS).flatMap(l => [l.name, ...(l.ch > 1 ? [] : (l.pts || []).map(q => q[3]))])],
   /* walkthrough map links (8 Dec 2026): every startAt and step spot must resolve to coordinates, a GPL place name or an item with a map pin */
   /* linked records (2 Jan 2027, docs/RELATIONS.md): every RELS row names two records that exist and a known kind */
-  rels: (() => { const S = new Set([...COL, ...SECRETS, ...ENC, ...WDB, ...VDB, ...WUNQ, ...SHOPS, ...MODS, ...PNS, ...STY, ...ACT].map(x => x[0]).concat(ALL.map(m => m.id), GOPS.map(g => "go" + g[0]), mapAll("all").map(i => i.id), typeof WIKI !== "undefined" ? WIKI.map(w => w[0]) : [])); return (typeof RELS === "undefined" ? [] : RELS).filter(r => !Array.isArray(r) || !S.has(r[0]) || !S.has(r[2]) || !["at", "in", "gives", "needs", "with", "near", "like"].includes(r[1])).map(r => String(r)); })(),
+  rels: (() => { const P = new Set(ppl().map(p => p.id)), S = new Set([...COL, ...SECRETS, ...ENC, ...WDB, ...VDB, ...WUNQ, ...SHOPS, ...MODS, ...PNS, ...STY, ...ACT].map(x => x[0]).concat(ALL.map(m => m.id), GOPS.map(g => "go" + g[0]), mapAll("all").map(i => i.id), typeof WIKI !== "undefined" ? WIKI.map(w => w[0]) : [], [...P])), R = typeof RELS === "undefined" ? [] : RELS, seen = new Set(), out = [];
+    /* wrong type for the kind, and doubled links (2 Jan 2027, plan Q1) */
+    const spot = id => /^(n|o|ps|hs|ks|xs|p|e|r|a|go|f)\d+$/.test(id) || WIKI.some(w => w[0] === id && w[2] === "l") || mapAll("all").some(i => i.id === id), item = id => /^(w|d|uv|g|v|c|s|m|p|o|n|a|e|r|go)\w*\d/.test(id), TO = {at:spot, gives:item, needs:item, with:id => P.has(id)};
+    R.forEach(r => { const why = !Array.isArray(r) ? "not a row" : !S.has(r[0]) ? "unknown id " + r[0] : !S.has(r[2]) ? "unknown id " + r[2] : !["at", "in", "gives", "needs", "with", "near", "like"].includes(r[1]) ? "unknown kind" : r[0] === r[2] ? "links to itself" : TO[r[1]] && !TO[r[1]](r[2]) ? "wrong type of record for " + r[1] : r[1] === "with" && P.has(r[0]) ? "put the character second" : ""; if (why) { out.push(r + ": " + why); return; }
+      const k = /near|like/.test(r[1]) ? [r[0], r[2]].sort().join() + r[1] : r.slice(0, 3).join(); if (seen.has(k)) out.push(r + ": listed twice"); seen.add(k); }); return out; })(),
+  /* worked-out links lead back (plan A1): every one-way pair is a fault in js/rel.js */
+  oneway: (() => { rlRun(0); const o = []; RLI.forEach((m, a) => m.forEach((_, b) => { if (!RLI.has(b) || !RLI.get(b).has(a)) o.push(a + " > " + b); })); return o; })(),
   wrefs: (() => { const ids = new Set(mapAll("all").map(i => i.id)), gp = new Set(GPL.map(g => g[0])), bad = [];
     const ok = a => Array.isArray(a) ? (typeof a[0] === "number" && typeof a[1] === "number") || (typeof a[0] === "string" && (gp.has(a[0]) || ids.has(a[0]))) : typeof a === "string" && (gp.has(a) || ids.has(a));
     [typeof WALK === "undefined" ? {} : WALK, typeof WALKM === "undefined" ? {} : WALKM].forEach(W => Object.keys(W).forEach(k => { const w = W[k];
@@ -196,6 +202,7 @@ const srv = http.createServer((q, r) => {
     if (!(await pick(String(CH)))) out.push(`chapter bar: no ${CH} button`); await p.waitForTimeout(200);
     if ((await prog()) !== before) out.push("browse: going back to the current chapter changed saved progress"); }
   if (d.rels && d.rels.length) out.push(`linked-record rows (data/rel.js) that name a missing record or unknown kind (${d.rels.length}): ${d.rels.slice(0, 12).join("; ")}`);
+  if (d.oneway && d.oneway.length) out.push(`worked-out links that do not lead back (${d.oneway.length}): ${d.oneway.slice(0, 8).join("; ")}`);
   if (d.wrefs && d.wrefs.length) out.push(`walkthrough map links that point at nothing (${d.wrefs.length}): ${d.wrefs.slice(0, 12).join("; ")}`);
   (d.vids || []).forEach(m => out.push("videos: " + m));
   if (d.names) out.push(`names (info): ${d.names.n} mentions of ${d.names.names} place, shop and mission names link in card text` + (d.names.miss.length ? `; shop-like names with no match (${d.names.miss.length}): ${d.names.miss.join("; ")}` : ""));

@@ -15,7 +15,7 @@ for (let i = start; i < end; i++) if (/^  const \w+ = (async )?(\w+|\([^)]*\)) =
 const open = '  await p.goto(base + "#now"); await wait(900); await closeW(); await wait(300);';
 const t0 = Date.now(), W = arg("--width") || "420", only = +arg("--only");
 Promise.all(parts.map(([a, z], n) => { if (only && only !== n + 1) return null;
-  const body = [...src.slice(0, start), ...(n ? [...helpers.filter(h => h.i < a).map(h => h.l), open] : []), ...src.slice(a, z), ...src.slice(end)], f = path.join(__dirname, `.regress-part${n + 1}.tmp.js`); fs.writeFileSync(f, body.join("\n"));
+  const body = [...src.slice(0, start), ...(n ? [open, ...helpers.filter(h => h.i < a).map(h => h.l)] : []), ...src.slice(a, z), ...src.slice(end)], f = path.join(__dirname, `.regress-part${n + 1}.tmp.js`); fs.writeFileSync(f, body.join("\n"));
   if (process.argv.includes("--write")) return null; /* leave the part files to look at */
   return new Promise(res => { let o = ""; const c = spawn(process.execPath, [f, "--width", W]); c.stdout.on("data", d => o += d); c.stderr.on("data", d => o += d); c.on("close", code => { fs.unlinkSync(f); res({ n: n + 1, code, o, s: Math.round((Date.now() - t0) / 1000) }); }); }); }).filter(Boolean)).then(R => {
   let ok = 0, bad = 0; R.forEach(r => { const m = r.o.match(/: (\d+) passed(?:, (\d+) failed)?/); if (m) { ok += +m[1]; bad += +(m[2] || 0); } else bad++; if (r.code || !m) console.log(`part ${r.n}: ` + r.o.split("\n").filter(l => /^- |rror/.test(l)).slice(0, 12).join("\n").slice(0, 2500)); });

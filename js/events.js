@@ -21,6 +21,7 @@ const nameIx = () => { if (NIX) return NIX; const m = new Map(), add = (n, a) =>
   /* 2 Jan 2027 (upgrade plan A3): cars and guns by their full name open their page; a car also without its year when only one car has that name. One-word gun names (Wrench, Hammer) stay plain text */
   { const c = {}; VDB.forEach(v => { const n = v[1].replace(/^'\d\d /, ""); (c[n] = c[n] || []).push(v[0]); }); VDB.forEach(v => { if (/\s/.test(v[1])) add(v[1], {ipg:v[0]}); }); Object.keys(c).forEach(n => { if (c[n].length === 1 && /\s/.test(n)) add(n, {ipg:c[n][0]}); }); }
   WDB.forEach(w => { if (/\s/.test(w[1]) && w[0] !== "w46") add(w[1], {ipg:w[0]}); }); WUNQ.forEach(u => { if (u[2] && /\s/.test(u[1])) add(u[1], {ipg:u[2]}); });
+  plNames().forEach(([n, id]) => { if (n.length > 3 && !m.has(n)) m.set(n, {ipg:id}); }); /* plan A4: people */
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   NIX = {m, re:new RegExp("(?<![\\w'’-])(" + [...m.keys()].sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\w’-])", "g")}; return NIX; };
 const nlinkify = el => { if (!el || el.dataset.nl) return 0; el.dataset.nl = 1; const ix = nameIx(), it = el.closest(".it"), sx = el.closest("[data-self]"), self = it ? it.dataset.mid : sx ? sx.dataset.self : "", used = new Set(); let n = 0;

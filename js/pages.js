@@ -110,7 +110,7 @@ const saGun = w => { const r = typeof wRankOf === "function" && wRankOf(w), k = 
   const n = WUNQ.filter(u => u[2] === w[0]).length; if (n) o.push(`${n} special version${n > 1 ? "s" : ""} to find.`); return o.join(" "); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ipj]"); if (!b) return; const s = document.getElementById("ips-" + b.dataset.ipj), el = $("#itemPg"), bar = el.querySelector(".iptop"); if (s) el.scrollTo({top:el.scrollTop + s.getBoundingClientRect().top - el.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 8}); });
 const ipHtml = id => {
-  if (IPS.test(id)) return ipStory(id);
+  if (IPS.test(id)) return ipStory(id); const pr = pplBy(id); if (pr) return ipPerson(pr);
   if (!/^[wd]\d+$/.test(id)) { const c = COL.find(r => r[0] === id); if (c) return ipFind(c); const sh = sqShops().find(r => r.id === id); return sh ? ipShop(sh) : ""; }
   const isW = id[0] === "w", L = isW ? WDB.filter(w => w[0] !== "w46" || st.ch >= 2) : VDB, x = L.find(r => r[0] === id); if (!x) return "";
   const cl = ((isW ? WCLS : VCLS).find(c => c[0] === x[2]) || [0, x[3]])[1], same = L.filter(r => r[2] === x[2]), vi = (!isW && typeof VINFO !== "undefined" && VINFO[id]) || [];
