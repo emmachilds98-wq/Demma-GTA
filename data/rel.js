@@ -3,6 +3,8 @@
    list a link here only when no data file says it. Row: [from id, kind, to id, note]. Kinds: at, in, gives, needs, with, near, like. The reverse link is made automatically.
    Every id must already exist (check_accuracy.js checks). Later-chapter rows are labelled by the app, never hidden from search. */
 const RELS = [
+ ["mj1", "near", "a27", "east of the bar"],
+ ["c12", "in", "r71", "one is in the house safe"],
  /* Chapter 3 story missions */
  ["m3-0","with","boobie-ike","met at the club"],
  ["m3-0","with","drequan-priest","takes you to Boobie"],
