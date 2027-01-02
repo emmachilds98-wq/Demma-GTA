@@ -95,6 +95,11 @@ The Pages workflow runs `check_accuracy.js` and `smoke.js` again before every de
 - Map search picks (2 Jan 2027): `mqPk` holds the pins ticked in map search, for this visit only; each Hunt collection has "Show only this on the map" (`lyOnly`).
 - Page addresses (2 Jan 2027, A15): an open full page carries `?i=<id>` before the `#page`; build addresses with `ipHref(id, hash)` (js/cards.js), never `location.href`, so the id doesn't leak to other pages. Share sends this address.
 - No pin of its own (2 Jan 2027, A14): `ipNoPin` in js/pages.js adds the places that serve a record (`NOPIN`, guns from `WSTOCK`, found weapons from the `wp` layer) or one line saying no spot is known. A new record without a pin needs a `NOPIN` entry; `page_audit.js --list finds --lack map` shows any.
+- Page order (2 Jan 2027, A5): picture, short answer, main button, key facts, Watch, how to get or do it, then stats and the rest, Linked last. `item()` in js/vi-world.js moves the pieces; a vehicle's map button comes from `carMap` (exact layer name, else a place the guides name, else a line saying no exact spot is known).
+- Questions in search (2 Jan 2027, A8 and A9): `qShape(q)` in js/ask.js answers question shapes from the links; return "" to leave a search to `QBEST` and `qRank`. Result rows and tabs are `sRows`; a new search group needs a place in `SRT` (else it falls under Guide). Add a new shape to the "search answers" journey.
+- Quick and Full (2 Jan 2027, A10): `st.wq` is the choice, `st.wkAt[id]` the step she is on. Quick copies its cards from the full walkthrough on the page (`qkCards`), so steps are written once.
+- Computer width (2 Jan 2027, A12): from 1000 px, story pages put Watch and Linked in the side column (`.vw-w`).
+- Pictures (2 Jan 2027, Q4): `node tools/page_audit.js --pics same` lists one picture shown on records with no link between them (also `nocap`, `map`); look at each before changing it.
 - Check tools (2 Jan 2027): `tools/journeys.js` walks Emma's journeys at 390 px (add one for each new page type); `tools/regress-fast.js` is `regress.js` in parallel parts with the same count (about 2 minutes; `--only N` for one part); `tools/page_audit.js` lists what each page lacks. `SITE_ROOT=<built private copy>` runs them, `smoke.js` and `look.js` on the private build.
 
 ## Start-up, saving and speed (30 Dec 2026)

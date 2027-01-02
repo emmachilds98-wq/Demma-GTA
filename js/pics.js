@@ -78,7 +78,9 @@ const RGAL = {KY:"keys",GR:"gr",PG:"pg",LX:"kal",AM:"amb",VC:"vc"};
 const RPH = {KY:"keys01",GR:"gr04",PG:"pg02",LX:"kal04",AM:"amb04",VC:"vc15"};
 const CHPH = {1:"keys01",2:"pg01",3:"vc08",4:"vc26",5:"vc01"};
 const picAlt = x => String((x && (x.cap || (x.item ? nameOf(x.item) : ""))) || "").replace(/<[^>]*>/g, "").replace(/["<>&]/g, c => ({'"':"&quot;","<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
-const picsOf = id => id === "gal:mine" ? [...PH.cache.values()].flat() : [...(OFF[id] || []).map(u => ({url:u, off:u.startsWith("img/u/") ? 2 : 1, cap:CAP[u] || ""})), ...(PH.cache.get(id) || [])];
+/* place photos that came without a caption (2 Jan 2027, Q4): what they show; a shop's own photo takes its name */
+const PCAP = {"gd-L266":"Jason's house, Key Lento", "gd-L4485":"The Cherry Popper stand", "gd-L1690":"The Marbelle Hotel", "gd-L2453":"Where it happens, seen from the road"}, pcap = (u, id) => PCAP[(/#opt?:([\w-]+)$/.exec(u) || [])[1]] || (/^(n|o|k?s|hs|ks|xs|ps)\d/.test(id) && typeof sqShops === "function" ? (sqShops().find(x => x.id === id) || {}).n || "" : "");
+const picsOf = id => id === "gal:mine" ? [...PH.cache.values()].flat() : [...(OFF[id] || []).map(u => ({url:u, off:u.startsWith("img/u/") ? 2 : 1, cap:CAP[u] || pcap(u, id)})), ...(PH.cache.get(id) || [])];
 /* 28 Dec 2026 (Emma: "prioritise clothes with images from in game ... show ones without photos further down compiled lists so the results look better"): phFirst keeps a list's own order but moves entries with a real picture ahead of those without, inside each group (grp) so headings stay together. Nothing is hidden. */
 const hasPh = id => { try { return !!id && picsOf(id).length > 0; } catch (e) { return false; } };
 const phFirst = (arr, ph, grp) => { const G = new Map(), m = arr.map((x, i) => { const g = grp ? grp(x) : ""; if (!G.has(g)) G.set(g, G.size); return [G.get(g), ph(x) ? 0 : 1, i, x]; }); return m.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(a => a[3]); };

@@ -42,7 +42,7 @@ Done when: no story mission, gun, find or person page is a dead end, and every l
 ## Stage 2: complete pages (brief parts 4 and 10)
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
-| **A5** | Same order on every page: picture, short answer, main button, key facts, how to get or do it, map, linked. Cars and shops need it most | On a car page "Where to get one" sits under two screens of numbers; 122 of 613 cars have no map button at all | App, M |
+| ~~A5~~ live 2 Jan | Same order on every page: picture, short answer, main button, key facts, how to get or do it, map, linked. Cars and shops need it most | On a car page "Where to get one" sits under two screens of numbers; 122 of 613 cars have no map button at all | App, M |
 | ~~C3~~ | ~~A short answer on every page that lacks one~~ Done 2 Jan: missions, activities, secrets, encounters and finds (finds wait on `ipFind` showing them). Shop pages have none and weren't in the row | | |
 | ~~A6~~ live 2 Jan | Cars and guns make their short answer from the facts (best use, price, where) | No writing needed for 689 pages | App, S |
 | ~~A7~~ live 2 Jan | Area pages also list missions, finds, cars and guns, and a neighbourhood opens its own list | Areas show only secrets, encounters, activities and shops; 37 neighbourhoods show a few lines | App, M |
@@ -51,8 +51,8 @@ Done when: no story mission, gun, find or person page is a dead end, and every l
 ## Stage 3: search that answers (brief part 5)
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
-| **A8** | Understand question shapes: "missions with X", "things to do in X", "where are the X", "how do I complete X", "rewards", "businesses" | Of the brief's 9 example questions, 1 gets a good answer, 5 a poor one and 3 nothing. "How do I complete Credit Check" shows a different mission | App, M, after A1 (the answers come from the links) |
-| **A9** | Results with a picture, type and one line, and tabs by type (All, Missions, Map, Collect, Places); the top card shows the picture too | Searching a car by name gives a card with no picture, then closed groups | App, M |
+| ~~A8~~ live 2 Jan | Understand question shapes: "missions with X", "things to do in X", "where are the X", "how do I complete X", "rewards", "businesses" | Of the brief's 9 example questions, 1 gets a good answer, 5 a poor one and 3 nothing. "How do I complete Credit Check" shows a different mission | App, M, after A1 (the answers come from the links) |
+| ~~A9~~ live 2 Jan | Results with a picture, type and one line, and tabs by type (All, Missions, Map, Collect, Places); the top card shows the picture too | Searching a car by name gives a card with no picture, then closed groups | App, M |
 | **C5** | Add the everyday words and questions that still miss | Names, typos and single words already work well | Content, S, after A8 |
 
 ## Stage 4: walkthroughs (brief part 6)
@@ -60,7 +60,7 @@ Every story mission already has steps, tips, rewards and "if it goes wrong".
 
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
-| **A10** | Quick and Full switch on mission and side quest pages, remembered; next and previous step while playing | One long page today (Credit Check is 8 phone screens) | App, M |
+| ~~A10~~ live 2 Jan | Quick and Full switch on mission and side quest pages, remembered; next and previous step while playing | One long page today (Credit Check is 8 phone screens) | App, M |
 | **C6** | A place on more steps, so the map can follow along | 125 of 770 mission steps and 104 of 320 side quest steps have one. Many steps are actions with no place, so the aim is every step that moves you | Content, L |
 | **P1** | A picture beside the steps of the missions without one | No step pictures: 17 of 119 story missions, 11 of them in Chapter 4 | Pictures, M |
 
@@ -70,7 +70,7 @@ No page is wider than the screen at 360 px, and both sizes show the same content
 | # | Work | Why (measured) | Lane, size |
 |---|---|---|---|
 | ~~A11~~ live 2 Jan | Bigger touch targets on Missables, Controls, Side missions and the Hunt list | 64 to 131 buttons under 32 px high on each | App, S |
-| **A12** | Computer: search results and long pages use the width; links stay in view beside a walkthrough | Search is one narrow list at 1366 px | App, M |
+| ~~A12~~ live 2 Jan | Computer: search results and long pages use the width; links stay in view beside a walkthrough | Search is one narrow list at 1366 px | App, M |
 | ~~A13~~ live 2 Jan | Studio: pin the figure as soon as the Save bar appears | Save bar covers the Full, Upper, Face and Feet buttons until you scroll (walk of 2 Jan, item 5) | App, S |
 
 ## Stage 6: quality (brief parts 13 to 15)
