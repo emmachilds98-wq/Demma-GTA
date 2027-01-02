@@ -316,7 +316,7 @@ const srv = http.createServer((q, r) => {
     t(!miss.length, "activity pages: every challenge and 100% line they name exists", miss.join(", "));
     await p.evaluate(() => { location.hash = "collect/hunt/kt"; }); await wait(700);
     t(await p.evaluate(() => { const h = document.querySelector(".hur .hulk"); return !!h && h.textContent.length > 20 && h.offsetHeight > 0 && h.offsetHeight < 60; }), "hunt list: rows show the start of where to look");
-    await p.evaluate(() => document.querySelector(".hur [data-mlyp]").click()); await wait(1600);
+    await p.evaluate(() => document.querySelector(".hur [data-mlyp]").click()); await p.waitForSelector("#pinSheet .ps").catch(() => 0); await wait(1600);
     t(await p.evaluate(() => { const b = document.querySelector("#bkBtn"), s = document.querySelector("#pinSheet .ps"); if (!s || b.hidden) return false; const x = b.getBoundingClientRect(), y = s.getBoundingClientRect(); return x.bottom <= y.top + 1 || x.left >= y.right || innerWidth > 700; }), "map: the floating Back sits clear of an open pin card");
     await p.evaluate(() => { const c = document.querySelector("#pinSheet [data-pclose]"); if (c) c.click(); location.hash = "missions"; }); await wait(400); }
   { // 29 Dec 2026 (Emma: "easier to understand"): long text opens with its main point, then bullets; short text stays a paragraph
