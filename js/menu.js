@@ -144,7 +144,7 @@ const QBEST = [
   [/\b(get rich|make money|earn money|money fast|fast money|more money|need money)\b/, [["Port Gellhorn: your Chapter 2 hub", "Money routing, Chapter 2"], ["First hours and efficiency", "Don't grind early cash"]], c => c <= 2]
 ];
 /* 28 Dec 2026: answers worked out from the lists themselves: what pays in her chapter, how many missions, what's next */
-const qCalc = q => { const ch = st.ch || 1, row = (h, b, acts) => `<div class="it qbest open"><div class="row1"><b>${h}</b></div>${b}<div class="acts">${acts}</div></div>`;
+const qCalc = q => { const sh = typeof qShape === "function" ? qShape(q) : ""; if (sh) return sh; const ch = st.ch || 1, row = (h, b, acts) => `<div class="it qbest open"><div class="row1"><b>${h}</b></div>${b}<div class="acts">${acts}</div></div>`;
   if (/\b(get rich|(make|earn|need|more|free|fast|quick|easy) (money|cash)|money (fast|making|in chapter \d)|best way to (make|get) money)\b/.test(q)) { const asked = (/chapter (\d)/.exec(q) || [])[1], c = asked && +asked >= 1 && +asked <= 5 ? +asked : ch, L = EARN.filter(e => e[0] === c), R = (L.length ? L : EARN.filter(e => e[0] <= c).slice(-5)).slice(0, 6);
     return row(`What pays in Chapter ${c}`, `<ul class="qml">${R.map(e => `<li><b>${e[2]}</b>: ${e[3]}</li>`).join("")}</ul>`, `<button class="ab sm" type="button" data-go2="money">Money page: how to do each one</button>`); }
   if (/\bhow many (story )?missions\b|\bhow long is chapter \d\b|\bhow many missions (are )?(there )?in chapter \d\b/.test(q)) { const a = (/chapter (\d)/.exec(q) || [])[1], cs = a && +a >= 1 && +a <= 5 ? [+a] : [1, 2, 3, 4, 5];
@@ -356,15 +356,16 @@ const qMission = id => { const m = ALL.find(x => x.id === id); if (!m) return nu
   if (m.hs) out.push(`<p><b>How to start:</b> ${m.hs}</p>`); if (m.get) out.push(`<p><b>You get:</b> ${m.get}</p>`);
   if (CHOICES[m.n]) out.push(chSum(m.n) || `<p><b>Choices:</b> ${CHOICES[m.n].o.length} options; open the card to compare what happens.</p>`);
   if (main && (pv || nx)) out.push(`<p>${pv ? `Comes after <b>${sqEsc(pv.n)}</b>` : ""}${pv && nx ? "; " : ""}${nx ? `next is <b>${sqEsc(nx.n)}</b>` : ""}.</p>`);
-  return {title: m.n, ch: m.ch, body: out.join(""), links: jl(m.id, "t") + `<button class="jl t" type="button" data-ipg="${m.id}">Full page</button>`}; };
+  return {id, title: m.n, ch: m.ch, body: out.join(""), links: jl(m.id, "t") + `<button class="jl t" type="button" data-ipg="${m.id}">Full page</button>`}; };
 const qGeneric = (x, el, grp) => { if (!el) return null; const c = el.cloneNode(true); c.querySelectorAll(".acts,.bds,.hd input,.sch,button,svg,img,details").forEach(n => n.remove());
   const nmEl = el.querySelector(".nm,.row1 b,b"), name = (x.n ? String(x.n).replace(/<[^>]*>/g, "") : nmEl ? nmEl.textContent : "").trim();
   const ps = [...c.querySelectorAll("p")].map(p => p.textContent.trim()).filter(t => t.length > 20); let t = ps[0] || c.textContent.replace(/\s+/g, " ").trim().slice(name.length);
   if (!t || t.length < 15) return null; if (t.length > 320) t = t.slice(0, 300).replace(/\s+\S*$/, "") + "…";
+  if (/^[wd]\d/.test(x.id || "")) { const r = (x.id[0] === "w" ? WDB : VDB).find(y => y[0] === x.id); t = r ? (x.id[0] === "w" ? saGun(r) : saCar(r)) || t : t; } else if (typeof TLDR !== "undefined" && TLDR[x.id]) t = TLDR[x.id];
   const kind = grp.replace(/\s*\(.*\)$/, "").replace(/ies$/, "y").replace(/s$/, "").toLowerCase();
   /* 27 Dec 2026 journey check: a car answer keeps its "Can I keep it?" chips (tracker, key, register), so the answer is in the first card */
   const kq = el.querySelector(".vkq"), kqH = kq ? `<div class="bds vkq">${kq.innerHTML}</div>` : "";
-  return {title: name, ch: x.ch || 0, body: `<p><b>${sqEsc(name)}</b>${kind && !/^(collect|money|don't|controls|how it work|code|cheat)$/.test(kind) ? ` <small>(${sqEsc(kind)})</small>` : ""}: ${sqEsc(t)}</p>${kqH}`, links: x.id && /^(m\d|sq|e\d|r\d|a\d|[a-z]+\d)/.test(x.id) ? `<button class="jl t" data-jump="${x.id}">Open the full card</button>${IPS.test(x.id) ? `<button class="jl t" type="button" data-ipg="${x.id}">Full page</button>` : ""}` : ""}; };
+  return {id: x.id, title: name, ch: x.ch || 0, body: `<p><b>${sqEsc(name)}</b>${kind && !/^(collect|money|don't|controls|how it work|code|cheat)$/.test(kind) ? ` <small>(${sqEsc(kind)})</small>` : ""}: ${sqEsc(t)}</p>${kqH}`, links: x.id && /^(m\d|sq|e\d|r\d|a\d|[a-z]+\d)/.test(x.id) ? `<button class="jl t" data-jump="${x.id}">Open the full card</button>${rlHas(x.id) ? `<button class="jl t" type="button" data-ipg="${x.id}">Full page</button>` : ""}` : ""}; };
 /* 15 Dec 2026 (Emma: "do you mean Halifax the person and he is related to x mission from chapter 2 and you can get x reward no matter choice but one is more evil"): one line per decision: the options, what you get whichever you pick (or each one's take), and which is the good or evil one */
 const chSum = (n, key) => { const c = CHOICES[n]; if (!c) return ""; if (key && !JSON.stringify(c.o).toLowerCase().includes(key) && !n.toLowerCase().includes(key)) return ""; const D = {}; c.o.forEach(o => { const g = (/^Choice (\d+):/.exec(o[1]) || [0, "1"])[1]; (D[g] = D[g] || []).push(o); });
   const nm = o => o[1].replace(/^Choice \d+:\s*/, ""), sh = t => { t = String(t || "").replace(/<[^>]*>/g, "").replace(/\s*\([^)]*\)/g, "").trim(); return t.length > 70 ? t.slice(0, 68).replace(/\s+\S*$/, "") + "…" : t; }, sty = (O, k) => O.filter(o => o[0] !== "gne" && o[0].includes(k));
@@ -375,7 +376,7 @@ const qTied = q => { if (q.length < 4 || q.split(" ").length > 2) return null; c
   const tied = ALL.filter(m => re.test(m.n) || re.test(String(m.o || "")) || (CHOICES[m.n] && re.test(JSON.stringify(CHOICES[m.n].o)))).slice(0, 5); if (!tied.length) return null;
   const cs = tied.map(m => chSum(m.n, q.toLowerCase())).join(""); if (!cs && !tied.some(m => re.test(m.n))) return null; const nm = q.replace(/\b\w/g, c => c.toUpperCase());
   return {title: nm, ch: tied[0].ch, body: `<p><b>${sqEsc(nm)}</b> comes up in ${tied.map(m => `${sqEsc(m.n)} (Ch ${m.ch})`).join(", ")}.</p>` + cs, links: tied.map(m => jl(m.id, "t")).join("")}; };
-const qCard = a => a ? `<div class="qans" role="note"><div class="qak">${a.title ? `Did you mean <b>${sqEsc(a.title)}</b>?` : "Quick answer"} ${qChL(a.ch)}</div>${a.body}${a.links ? `<div class="jls">${a.links}</div>` : ""}</div>` : "";
+const qCard = a => a ? `<div class="qans" role="note">${(u => u ? `<button type="button" class="qpic" data-ipg="${a.id}" aria-label="Open ${sqEsc(a.title)}"><img src="${u}" alt=""></button>` : "")(a.id && rlHas(a.id) ? rlPicU(a.id) : "")}<div class="qak">${a.title ? `Did you mean <b>${sqEsc(a.title)}</b>?` : "Quick answer"} ${qChL(a.ch)}</div>${a.body}${a.links ? `<div class="jls">${a.links}</div>` : ""}</div>` : "";
 const search = (q, warm, fixed) => {
   q = q.trim().toLowerCase();
   /* 27 Dec 2026 search check (Emma: fewer taps): curly quotes, "Ammu-Nation" (the fan name for gun shops), "nearest/closest X" and "X near me" search for X; the map shows them all */
@@ -438,13 +439,13 @@ const search = (q, warm, fixed) => {
       return el.outerHTML; };
   const qb = []; QBEST.forEach(([re, L, okC]) => { if ((!okC || okC(cap)) && (re.test(q0) || re.test(q))) L.forEach(([gn, tn]) => { const g = TIPS.find(x => x[0] === gn), tt = g && g[1].find(x => x[0] === tn); if (tt && !qb.some(y => y[1] === tt)) qb.push([gn, tt]); }); });
   const qCq = q0.replace(/\?+$/, "").trim(), qCa = (() => { try { return qCalc(qCq); } catch (er) { return ""; } })(), qAsk = qb.length > 0 || !!qCa; /* a question the guide answers outright: no "Did you mean" guess on top of it */
-  const qTop = new Set(); /* names that match about as well as the best one: more than three means it isn't one clear answer */
+  const SR = []; /* what matched, for the result rows with pictures (A9) */ const qTop = new Set(); /* names that match about as well as the best one: more than three means it isn't one clear answer */
   let qBest = null;
   pool.forEach(([name, list], gi) => {
     const hits = [];
     list.forEach((x, k) => { let T = SQTX.get(x.h); if (!T) { box.innerHTML = x.h; T = [...box.children].map(scText); if (SQTX.size > 30000) SQTX.clear(); SQTX.set(x.h, T); }
       T.forEach((txt, ci) => { const s = score(x, txt); if (s < 0 || !okS(x.ch, x.id) || (x.t && qb.some(y => y[1] === x.t))) return; /* a Best answer card isn't repeated below */ hits.push([s, k, x, ci]); if (s > 0 && s <= 1.5) qTop.add(x.n); }); });
-    if (hits.length) { const phC = new Map(), phH = x => { if (!phC.has(x.id)) phC.set(x.id, hasPh(x.id) ? 0 : 1); return phC.get(x.id); }; hits.sort((a, b) => a[0] - b[0] || phH(a[2]) - phH(b[2]) || a[1] - b[1]) /* same score: the one with a picture first */; if (!qBest || hits[0][0] < qBest[0]) qBest = [hits[0][0], hits[0][2], hits[0][3], name]; const key = "sq" + gi + ":" + q, all = hits.length <= 7 || NOWX.has(key), top = all ? hits : hits.slice(0, 5);
+    if (hits.length) { hits.forEach(h => { if (h[2].id) SR.push([h[0], gi, name, h[2].id, h[2].ch || 0]); }); const phC = new Map(), phH = x => { if (!phC.has(x.id)) phC.set(x.id, hasPh(x.id) ? 0 : 1); return phC.get(x.id); }; hits.sort((a, b) => a[0] - b[0] || phH(a[2]) - phH(b[2]) || a[1] - b[1]) /* same score: the one with a picture first */; if (!qBest || hits[0][0] < qBest[0]) qBest = [hits[0][0], hits[0][2], hits[0][3], name]; const key = "sq" + gi + ":" + q, all = hits.length <= 7 || NOWX.has(key), top = all ? hits : hits.slice(0, 5);
       if (!all) SQLAZY.set(key, () => hits.slice(5).map(mk).join(""));
       out.push([hits[0][0], hits[0][2].id && /^a\d/.test(hits[0][2].id) ? 4.5 : gi /* things to do come before guns and cars of the same name ("golf") */, `<div class="grp">${name} <span class="ct">${hits.length}</span></div>` + top.map(mk).join("") + (all ? "" : `<div class="capm" hidden></div><button class="capb" type="button" data-capk="${key}">Show all ${hits.length}</button>`)]); } /* short answers first (REVIEW-4 #3): a group with more than 7 hits shows its best 5 and a Show all button */
   });
@@ -474,7 +475,7 @@ const search = (q, warm, fixed) => {
   const jmp0 = (() => { const gs = []; res.forEach(r => { const m = /^<div class="grp">([^<]+)/.exec(r); if (m && !gs.includes(m[1].trim())) gs.push(m[1].trim()); }); return gs.filter(g => g !== "Best answer").length > 2 ? `<nav class="sjump" aria-label="Jump to">${gs.map((g, i) => [g, i]).filter(x => x[0] !== "Best answer").slice(0, 10).map(([g, i]) => `<button type="button" data-sjump="${i}">${g}</button>`).join("")}</nav>` : ""; })();
   const jmp = ""; void jmp0;
   $("#resList").innerHTML = scope + jmp + (res.join("") || `<p class="empty">Nothing matches. Try a mission, a person, a place, a gun or a car. <button class="lnk" data-mq="${sqEsc(q)}">Search the map for "${sqEsc(q)}"</button></p>`);
-  sFold(); sTop(); sRecAdd(q);
+  sFold(); sRows(SR); sRecAdd(q);
   setView("res");
   $$("#tabs button").forEach(b => b.classList.remove("on"));
   sync();
@@ -490,12 +491,6 @@ const sFold = () => { const L = $("#resList"); if (!L) return; const gs = [...L.
     while (n && !n.classList.contains("grp") && !n.classList.contains("empty")) { items.push(n); n = n.nextElementSibling; }
     if (!sm.querySelector(".ct")) sm.insertAdjacentHTML("beforeend", ` <span class="ct">${items.filter(x => x.matches(".it, .sq, .mn, .ms, .co")).length || items.length}</span>`);
     sm.insertAdjacentHTML("beforeend", '<span class="chv" aria-hidden="true">▾</span>'); d.appendChild(sm); items.forEach(x => d.appendChild(x)); if (one || /^Best answer/.test(g.textContent.trim()) || (g === gs[0] && !L.querySelector(".qans, .qbest"))) d.open = true; /* 28 Dec 2026: with no answer card the best group opens, so results show without a tap */ g.replaceWith(d); }); };
-/* V10 (29 Dec 2026, Emma picked "Search that opens the best answer"; Viced): with no answer card, the first result of the top three groups sits above the folds; one tap opens it where it is */
-const sTop = () => { const L = $("#resList"); if (!L || L.querySelector(".qans, .qbest")) return; const gs = [...L.querySelectorAll(":scope>details.sgrp")]; if (gs.length < 2) return; const T = [];
-  gs.forEach((d, gi) => { if (T.length >= 3 || d.open) return; const it = d.querySelector(".it, .sq, .mn, .ms, .co"); if (!it) return; let nm = (it.querySelector(".nm, h3, .row1 b, b") || it).cloneNode(true); nm.querySelectorAll(".no,.bds").forEach(x => x.remove()); nm = nm.textContent.replace(/\s+/g, " ").trim().slice(0, 70); if (nm) T.push([gi, nm, d.querySelector("summary").textContent.replace(/[▾▴\d\s]+$/g, "").trim()]); });
-  if (T.length) gs[0].insertAdjacentHTML(/^Pages\b/.test(gs[0].textContent.trim()) ? "afterend" : "beforebegin" /* a page with that very name comes first ("codes") */, `<div class="stop"><b>Top results</b>${T.map(([gi, nm, g]) => `<button type="button" data-stop="${gi}"><span>${nm}</span><small>${g}</small></button>`).join("")}</div>`); };
-document.addEventListener("click", e => { const b = e.target.closest("[data-stop]"); if (!b) return; const d = $$("#resList>details.sgrp")[+b.dataset.stop]; if (!d) return; d.open = true; const it = d.querySelector(".it, .sq, .mn, .ms, .co"); if (!it) return; if (it.classList.contains("mn") && !it.classList.contains("open")) { const t = it.querySelector(".tg"); if (t) t.click(); }
-  scrollTo(0, Math.max(0, it.getBoundingClientRect().top + scrollY - (typeof jOff === "function" ? jOff() : 120) - 8)); it.classList.add("sflash"); setTimeout(() => it.classList.remove("sflash"), 1600); });
 /* V10: recent searches, on this device only (not in the save), shown under the search box when it is empty and focused */
 const SRK = "leonida-recentq", sRec = () => { try { return JSON.parse(localStorage.getItem(SRK)) || []; } catch (e) { return []; } }, sRecSet = l => { try { localStorage.setItem(SRK, JSON.stringify(l)); } catch (e) {} };
 let sRecT; const sRecAdd = q => { q = (q || "").trim(); if (q.length < 3 || q === "qqzzxwarm") return; clearTimeout(sRecT); sRecT = setTimeout(() => { const lq = q.toLowerCase(); sRecSet([q, ...sRec().filter(x => x.toLowerCase() !== lq && !lq.startsWith(x.toLowerCase()))].slice(0, 6)); }, 1500); };

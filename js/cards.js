@@ -864,7 +864,7 @@ const vKeepQ = (v, i) => { const f = i[5] || "", t = VTRN[i[2]];
   const c = [t ? `<span class="bd ${t[1]}">${t[0]}</span>` : `<span class="bd">Tracker not known</span>`,
     `<span class="bd${/k/.test(f) ? " c" : ""}">${/k/.test(f) ? "Keyless: Key Cloner (Ch 3)" : "Uses a key"}</span>`,
     i[0] ? `<span class="bd g">Register $${i[0].toLocaleString("en-GB")}</span>` : /q/.test(f) ? `<span class="bd">Register: not known</span>` : `<span class="bd g">Can be registered</span>`,
-    i[3] ? `<span class="bd">Specialist: ${i[3]}</span>` : "", i[6] ? `<span class="bd">${i[6]} seats</span>` : "", stoTxt(i[7]) ? `<span class="bd${i[7] === 0 ? "" : " g"}">${stoTxt(i[7])}</span>` : ""].filter(Boolean).join("");
+    i[3] ? `<span class="bd">Specialist: ${i[3]}</span>` : "", i[6] ? `<span class="bd">${i[6]} seat${+i[6] === 1 ? "" : "s"}</span>` : "", stoTxt(i[7]) ? `<span class="bd${i[7] === 0 ? "" : " g"}">${stoTxt(i[7])}</span>` : ""].filter(Boolean).join("");
   return `<div class="bds vkq" aria-label="Can I keep it?">${c}</div>${i[3] && !vNoMod(v) ? `<p class="note vsp">${vShop(i[3])}</p>` : ""}`; }; /* 15 Dec 2026 (Emma: "mod specialist for cars ... links in the card to the map locations") */
 const vKeep = v => { const i = typeof VINFO !== "undefined" && VINFO[v[0]]; if (!i) return ""; const f = i[5], shops = cbShops(v);
   const bits = [i[0] ? (/p/.test(f) ? "Register price from one guide" : "") : (/q/.test(f) ? "No guide gives a register price, or says if it can be registered" : "Can be registered, but no guide has published the price yet"), vSell(i) ? `Sell it to: ${vSell(i)[1]}` : ""].filter(Boolean).join(" · ");
