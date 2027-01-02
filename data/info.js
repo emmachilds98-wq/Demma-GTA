@@ -1056,6 +1056,7 @@ const TIES = [
 
 /* V17 What's new (29 Dec 2026): newest first, [date, what's new, jump]. jump = "ly:<layer>" opens a map layer, "tip:<tip title>" a tip, an item id opens that card, "" = no link. Both threads add one line here per batch she would notice; keep the last 30. */
 const NEWS = [
+  ["2027-01-02","Satellite map, round two: straighter walls and corners, finer grass and trees up close. If you saved it for offline, save it again.",""],
   ["2027-01-02","32 more secrets and encounters have a photo on the private site, such as the gold boat, the radar dome, the overgrown fun fair and the toy cars.",""],
   ["2027-01-02","Easier on a phone: the menu tiles on More, World and Missions are full size again, long pages have a Top button, Missables rows use the whole width, and Home, Missions and Missables now agree on how much you can still miss.",""],
   ["2027-01-02","Search: tattoo shop, grillz and money glitch now find the right thing, and a page with the name you typed comes first.",""],
