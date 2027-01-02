@@ -1958,3 +1958,6 @@ img.imgx{visibility:hidden}
 /* 2 Jan 2027 (upgrade plan A11): links inside text were 21 to 25 px high; an unseen edge makes them easy to hit without moving a line */
 .nlk,.tlnk,.lnk,.exlink{position:relative}.nlk::before,.tlnk::before,.lnk::before,.exlink::before{content:"";position:absolute;inset:-5px -3px}
 #credits li a{display:inline-block;padding:6px 0}#credits>summary{min-height:32px}
+/* 2 Jan 2027 (plan G3): + in the map search picks several pins to show together */
+.mqr{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}.mqs .mqp{display:block;width:40px;min-height:40px;padding:0;text-align:center;font-size:19px;border:1px solid var(--line);border-radius:10px}.mqs .mqp.on{background:var(--sea);border-color:var(--sea);color:#fff;font-size:16px}
+.mqg{position:sticky;bottom:-4px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 6px;background:inherit}.mqs .mqg button{display:block;text-align:center;border:1px solid var(--line)}.mqs .mqg [data-mqgo]{background:var(--sea);border-color:var(--sea);color:#fff}
