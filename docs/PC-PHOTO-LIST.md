@@ -14,7 +14,7 @@
 | 6. Clothes | 141 |
 | 7. Shops | 0 |
 | 8. Cars and guns | 9 |
-| 9. Map sets (one photo per spot) | 2268 |
+| 9. Map sets (one photo per spot) | 2273 |
 
 ## How to work through it
 
@@ -364,6 +364,7 @@ One photo per spot is the aim, most useful sets first. Print any set's spots, wi
 
 | Set | What | Spots with no photo | Photo should show | Source |
 |-|-|-|-|-|
+| `mu` | 1010 murals | 5 of 5 | The mural lined up from the mark, and the mark or door you go up by | KeenGamer, IGN, GTA BOOM or a 1010 murals video (private site) |
 | `cd` | Collectible cards | 549 of 613 | The card where it sits, or its drawing | Long Road to 100 drawing per card |
 | `cf` | Cocaine Flamingos | 62 of 128 | The flamingo and what's around it | Long Road to 100 drawing per flamingo |
 | `uw` | Unique weapon pickups | 3 of 49 | The weapon where it lies | GTA BOOM or GTABase weapon page |
