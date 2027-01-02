@@ -23,7 +23,7 @@ Size: S = one short batch, M = most of a day, L = several sessions.
 | # | Work | Lane |
 |---|---|---|
 | ~~G1~~ | Gun area as the worked example: ranking with reasons, "Is it good?", the shared Linked box (`relBox`) on every item page, shops list the guns they sell. On main 2 Jan | App |
-| G2 | Gun facts refreshed from the sources | App |
+| G2 | Gun facts refreshed from the sources (never started; only touches `data/weapons.js`) | Content, S |
 | G3 | Map: pick several pins from map search; each collection quest as its own pin group, easy to clear | App |
 
 ## Stage 1: connect everything (brief parts 3, 8, 9)
@@ -93,6 +93,23 @@ Cars, guns and shops are covered: 604 of 613, all 76 and all 170.
 A2 first: small, and it fixes a journey that breaks today. Then A1 with C1, because search answers, character pages and area pages all read from the links. Then Stage 2, then Stage 3. Stages 4 to 6 after that. Q1 goes with A1, and Q3 grows with each stage.
 
 After each stage: one short report (what changed, journeys that improved, checks run, what's left), then the next stage.
+
+## Added by the gap review (2 Jan 2027)
+Things asked for or left unfinished that had no row. Same rule as the rest: smallest first, PC pictures last.
+
+| # | Work | Why | Lane, size |
+|---|---|---|---|
+| **A14** | Map buttons where they are missing outside cars; say "spot not known" where no source has one | Audit: 20 finds, 12 secrets, 12 guns, 5 side quests, 4 activities have none (later missions hide theirs on purpose) | App + Content, S |
+| **A15** | A link to every record: each full page gets its own address | Brief parts 3 and 9 ("deep links to every record"); full pages open without changing the address | App, S |
+| with **A7** | The 52 finds spread over several areas (or with no known spot) need a way to show on area pages | C2 could only give one area to 25 | Content + App, S |
+| **C8** | Pin the last standout cars: a few from the GTA6Bible list are still missing or only known to a region (`docs/STANDOUT-MISSING.md`) | Left from 11 Dec | Content, S |
+| with **C7** | 52 card spots marked Doubtful; about 10 dashed magazine and item pins (`docs/lanes/map.md`) | Left from the last team | Content, ongoing |
+| **Q4** | Picture check: wrong or misleading pictures, and ones with no caption | Brief part 7 asks for the audit; the plan only covered missing ones | App + Content, M |
+| **P2** | Smaller picture leftovers: 41 salon looks and outfits still drawn or with no worn photo, per-style tattoo renders, cars d263 and d292; on the Studio figure, hair, masks, watches and jewellery aren't drawn (`DIRECTION.md` §6) | Left from the last team | Pictures, M |
+| **P3** (needs Emma) | Extra views: car front, side, rear and inside; gun attachments; a clean studio picture per car | Brief part 7 and `DIRECTION.md` §9; large PC job | Pictures, L |
+| **A16** (needs Emma) | "Nearby things you haven't done" and "next thing to do" suggestions | Brief part 11, optional; Grab next and On your way cover part | App, M |
+
+**Waiting on Emma** (not build work): confirm dropping the outfit remixer (`DIRECTION.md` "Dropped on purpose", asked 30 Dec); play one video on her phone (never checked on a real phone, `DIRECTION.md` §12); P3 and A16 yes or no.
 
 ## Carried over from older plans (still open)
 | Item | Where it goes |
