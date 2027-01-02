@@ -10,7 +10,8 @@ const at = CUTS.map(c => { const H = src.map((l, i) => l.startsWith(c) ? i : -1)
 if (start < 0 || end < 0 || [start, ...at, end].some((x, i, a) => i && x <= a[i - 1])) { console.log("regress-fast: regress.js changed shape; fix the cuts"); process.exit(1); }
 const marks = [start, ...at, end], parts = marks.slice(0, -1).map((a, i) => [a, marks[i + 1]]);
 /* one-line helpers defined between scenarios (const name = async x => ...) are given to the later parts too */
-const helpers = []; for (let i = start; i < end; i++) if (/^  const \w+ = (async )?(\w+|\([^)]*\)) => /.test(src[i])) { let j = i; while (!/;\s*$/.test(src[j]) || (j === i ? false : !/^  ? ?\S.*};\s*$/.test(src[j]))) j++; helpers.push({ l: src.slice(i, j + 1).join("\n"), i }); i = j; }
+const whole = t => { try { new (require("vm").Script)(`(async () => {${t}\n})`); return true; } catch (e) { return false; } }, helpers = [];
+for (let i = start; i < end; i++) if (/^  const \w+ = (async )?(\w+|\([^)]*\)) => /.test(src[i])) { let j = i; while (j < i + 20 && !whole(src.slice(i, j + 1).join("\n"))) j++; helpers.push({ l: src.slice(i, j + 1).join("\n"), i }); i = j; }
 const open = '  await p.goto(base + "#now"); await wait(900); await closeW(); await wait(300);';
 const t0 = Date.now(), W = arg("--width") || "420", only = +arg("--only");
 Promise.all(parts.map(([a, z], n) => { if (only && only !== n + 1) return null;
