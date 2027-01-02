@@ -30,6 +30,8 @@ A pin goes in `GMAN` as `[x, y]` (exact) only if one of these holds:
 - **A still or Emma's game** showing the spot clearly enough to place it on the tiles;
 - **Two independent maps agree within about 50 m** (added 5 Dec 2026): Open GTA 6 Map and the GTA VI Field Guide map (gtafieldguide.com, whose spots come from GTABase; facts only, nothing copied). The Field Guide's point spots matched 44 named gtadb landmarks with a median of 8 m and 90% within 26 m (its `rough` pins, drawn with a dashed ring there, only name an area: don't use them). Its map is in percent: game x = 129.58·x% − 10161.5, game y = 10016.5 − 180.22·y% (fitted on those 44). **MapMaster** (mapmaster.io, added 9 Dec 2026) is also independent for positions (audit 10 Dec, `docs/PIN-CHECKS.md`: own screenshots and text, 4 to 9 m random scatter that no map transform removes), though it shares Open GTA 6 Map's community event names; one frame per county map, Vice-Dale not usable. Before trusting any new map as a second source, run the same test: refit the frame on its matched pairs; a copy collapses to about 0 m, a separate survey keeps several metres of random scatter.
 
+- **GTA Playbook pins that carry a video** (cards, flamingos, Ahol art; added 2 Jan 2027) count as a second map next to the fan map, within 50 m, with the refit in `docs/SOURCES.md`.
+
 Otherwise it stays `[x, y, r]` (dashed). Areas with no fixed spot stay in `GRAND`.
 
 Record each new exact pin in `docs/pins-sources.json`:

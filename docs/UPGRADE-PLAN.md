@@ -103,7 +103,7 @@ Things asked for or left unfinished that had no row. Same rule as the rest: smal
 | ~~A15~~ live 2 Jan | A link to every record: each full page gets its own address | Brief parts 3 and 9 ("deep links to every record"); full pages open without changing the address | App, S |
 | with **A7** | The 52 finds spread over several areas (or with no known spot) need a way to show on area pages | C2 could only give one area to 25 | Content + App, S |
 | ~~C8~~ | ~~Pin the last standout cars~~ Checked 2 Jan: all placed that can be; Cellerica Caddy has only an area (`docs/STANDOUT-MISSING.md`) | | |
-| with **C7** | 58 card spots marked Doubtful; about 10 dashed magazine and item pins (`docs/lanes/map.md`) | Left from the last team | Content, ongoing |
+| with **C7** | 2 Jan: 558 card, flamingo and Ahol spots confirmed by a second map; 58 card spots Doubtful and 29 Uncertain; about 10 dashed magazine and item pins (`docs/lanes/map.md`) | Left from the last team | Content, ongoing |
 | **Q4** | Picture check: wrong or misleading pictures, and ones with no caption | Brief part 7 asks for the audit; the plan only covered missing ones | App + Content, M |
 | **P2** | Smaller picture leftovers: 41 salon looks and outfits still drawn or with no worn photo, per-style tattoo renders, cars d263 and d292; on the Studio figure, hair, masks, watches and jewellery aren't drawn (`DIRECTION.md` §6) | Left from the last team | Pictures, M |
 | **P3** (needs Emma) | Extra views: car front, side, rear and inside; gun attachments; a clean studio picture per car | Brief part 7 and `DIRECTION.md` §9; large PC job | Pictures, L |
